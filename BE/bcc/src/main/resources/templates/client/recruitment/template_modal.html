@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="template_modal">
+			<link rel="stylesheet" th:href="@{/css/client/template-modal.css(v=${@environment.getProperty('content.version')})}" />
+			<script th:src="@{/js/client/controller/job/job-template-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+			<th:block th:include="client/recruitment/template_detail_modal :: template_detail_modal" />
+			<script type="text/ng-template" id="template_modal">
+				<style>
+					@media screen and (max-width: 768px) {
+					.modal-dialog.modal-lg {
+					margin: auto;
+					padding: 0 10px; }
+				}
+				</style>
+				<div class="block" novalidate="">
+					<div class="modal-header withbtn">テンプレートを使う
+						<a href="javascript:void(0)" class="modal-header__btn" ng-click="ctrl.close()">閉じる</a>
+					</div>
+					<div class="area-offertempselect">
+						<div class="area-offertempselect__head">
+							<p class="area-offertempselect__catch">依頼の作成時間を短縮するテンプレートを<br class="sp" />使ってみませんか？</p>
+							<div class="area-offertempselect__note">
+								<p class="area-offertempselect__note__h">ご注意</p>
+								<p class="area-offertempselect__note__text">
+									オファーの開始日・終了日・集合時間など、日時に関する情報と、イメージ画像はテンプレートに含まれておりません。ご注意ください。<br />
+									申請前に必ず情報入力に不足ないか確認してください。
+								</p>
+							</div>
+							<div class="prt-flexbox prt-flexbox--spacebetween">
+								<div class="prt-flexbox__item">
+									<div class="offertemphit">
+										<p class="offertemphit__label">テンプレート登録件数：</p>
+										<p class="offertemphit__result">
+											<span class="offertemphit__result__num">{{ctrl.templates.length}}</span>
+											<span class="offertemphit__result__unit">件</span>
+										</p>
+									</div>
+								</div>
+								<div class="prt-flexbox__item">
+									<label for="filter" class="offertemppulldown">
+										<select name="" id="filter" ng-model="ctrl.filter" ng-change="ctrl.filterSearch()">
+											<option value="">依頼したいこと</option>
+											<option ng-repeat="option in ctrl.listOfferType" value="{{option.value}}">{{option.tagName}}</option>
+										</select>
+									</label>
+								</div>
+							</div><!-- .prt-flexbox -->
+						</div>
+						<ul class="offertemplist">
+							<li class="offertemplist__item" ng-class="{'offertemplist__item--pickup': template.special}" ng-repeat="template in ctrl.templates">
+								<div class="offertemplist__l">
+									<div class="offertemplist__pickup"></div>
+									<div class="offertemplist__content">
+										<div class="offertemplist__genre">
+											<p class="offertemplist__genre__label">依頼したいこと：</p>
+											<p class="offertemplist__genre__type offertemplist__genre__type--movie" ng-class="{'offertemplist__genre__type--movie' : template.offerType == 1, 'offertemplist__genre__type--sns' : template.offerType == 2,'offertemplist__genre__type--cm' : template.offerType == 3,'offertemplist__genre__type--writing' : template.offerType == 4,'offertemplist__genre__type--event' : template.offerType == 5,'offertemplist__genre__type--song' : template.offerType == 6,'offertemplist__genre__type--audition' : template.offerType == 7, 'offertemplist__genre__type--other' : template.offerType == 8}">{{ctrl.offerTypeLabel(template.offerType)}}</p>
+										</div>
+										<div class="offertemplist__name"><a href="javascript:void(0)" ng-click="ctrl.openTemplateDetail(template)">{{template.templateName}}</a></div>
+									</div>
+								</div>
+								<div class="offertemplist__r">
+									<div class="offertemplist__bnr"><a href="javascript:void(0)" ng-click="ctrl.copy(template.id)">このテンプレートを使う</a></div>
+								</div>
+							</li>
+						</ul>
+					</div><!-- .area-offertempselect -->
+				</div>
+			</script>
+		</div>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

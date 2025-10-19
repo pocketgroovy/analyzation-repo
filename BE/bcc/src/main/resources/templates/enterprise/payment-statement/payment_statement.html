@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html
+  lang="ja"
+  xmlns:th="http://www.thymeleaf.org"
+  ng-app="BijinApp"
+  th:with="active='statement',pagenamejp='明細管理',pagenameen='STATEMENT'"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>明細管理｜プロダクション機能</title>
+    <th:block th:include="enterprise/parts/css :: common"></th:block>
+    <link rel="stylesheet" href="/js/angular-rateit/dist/ng-rateit.css" />
+    <link rel="stylesheet" href="/css/enterprise/style.css" />
+    <link rel="stylesheet" href="/css/enterprise/add.css" />
+    <link rel="stylesheet" href="/css/enterprise/offer_entry-possible.css" />
+    <link rel="stylesheet" href="/css/enterprise/offer-history.css" />
+    <link rel="stylesheet" href="/css/enterprise/report_for_model.css" />
+
+    <th:block th:include="enterprise/parts/js :: base"></th:block>
+    <script
+      th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+    <!--/* controller */-->
+    <script
+      th:src="@{/js/enterprise/controller/offer_entry/payment-statement-controller.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+    <script
+      th:src="@{/js/enterprise/resource/offer-history-resource.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+  </head>
+  <body
+    ng-controller="PaymentStatementController as ctrl"
+    th:attr="ng-init='ctrl.init('+${page}+');'"
+  >
+    <!--HBLAB 20210525 Add alert modal -->
+
+    <div class="area-all" ng-init="ctrl.log()">
+      <th:block th:include="enterprise/parts/header :: header"></th:block>
+
+      <div class="area-main">
+        <div class="area-offernomination">
+          <ul class="prt-tablist">
+            <!--    <li class="prt-tablist__item taglist "><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_ENTRY_OFFER}">エントリーできるオファー</a></li>-->
+            <!--    <li class="prt-tablist__item taglist"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_ENTRY_SUBSCRIBE}">エントリーしたオファー</a></li>-->
+            <!--    <li class="prt-tablist__item castlist"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).REQUEST_MAPPING_ENTRY_NOMINATE}">指名されたオファー</a></li>-->
+            <li class="prt-tablist__item castlist">
+              <a href="/enterprise/offer-history">オファー履歴</a>
+            </li>
+            <li class="prt-tablist__item castlist current">
+              <a href="/enterprise/payment-statement">支払明細</a>
+            </li>
+            <!--    <li class="prt-tablist__item castlist"><a href="javascript:void(0)">支払明細</a></li>-->
+          </ul>
+
+          <div class="area-offernomination__head" ng-cloak="">
+            <div class="area-offernomination__head-inner">
+              <p class="area-offernomination__hit">
+                <span
+                  class="area-offernomination__hit__num"
+                  ng-bind="ctrl.page.totalElements"
+                ></span
+                ><span class="area-offernomination__hit__bold"
+                  >{{ctrl.page.metadata.total}} 件</span
+                >が該当しました
+              </p>
+              <div class="area-searchresult__foot pc" style="margin-top: 0">
+                <div class="area-searchresult__foot__col"></div>
+                <div class="area-searchresult__foot__col">
+                  <div class="search-result spmt20">
+                    <div class="search-result__pn">
+                      <div class="tac">
+                        <pagination
+                          style="margin: 0"
+                          th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                          total-items="ctrl.page.metadata.total"
+                          items-per-page="ctrl.page.metadata.pageSize"
+                          boundary-links="true"
+                          class="pagination-sm"
+                          ng-model="ctrl.page.metadata.pageNumber"
+                          ng-change="ctrl.getPage()"
+                          previous-text="&lsaquo;"
+                          next-text="&rsaquo;"
+                          first-text="&laquo;"
+                          last-text="&raquo;"
+                        >
+                        </pagination>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <ul
+            class="prt-searchresultlist"
+            ng-if="ctrl.page.totalElements != 0"
+            ng-repeat="item in ctrl.page.data"
+            style="border: 1px solid #d0dadb"
+          >
+            <li class="prt-searchresultlist__item" style="display: flex">
+              <div
+                style="
+                  width: 24%;
+                  display: flex;
+                  padding: 23px 49px;
+                  font-size: 14px;
+                  color: #333333;
+                "
+              >
+                <div>{{item.paymentDate | date:'yyyy年MM月dd日'}}</div>
+              </div>
+              <div style="display: flex; align-items: center">
+                <a
+                  href="/enterprise/payment/statement/{{ item.obfuscatedPaymentId }}"
+                  style="
+                    padding: 7px 57px;
+                    border-radius: 3px;
+                    border: solid 1px #1faede;
+                    background-color: #fff;
+                    font-size: 14px;
+                    color: #1faede;
+                    line-height: 14px;
+                  "
+                  target="_blank"
+                >
+                  支払明細
+                </a>
+              </div>
+            </li>
+          </ul>
+          <!-- .prt-searchresultlist -->
+          <div class="area-searchresult__foot">
+            <div class="area-searchresult__foot__col"></div>
+            <div class="area-searchresult__foot__col">
+              <div class="tac">
+                <pagination
+                  style="margin: 0"
+                  th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                  total-items="ctrl.page.metadata.total"
+                  items-per-page="ctrl.page.metadata.pageSize"
+                  boundary-links="true"
+                  class="pagination-sm"
+                  ng-model="ctrl.page.metadata.pageNumber"
+                  ng-change="ctrl.getPage()"
+                  previous-text="&lsaquo;"
+                  next-text="&rsaquo;"
+                  first-text="&laquo;"
+                  last-text="&raquo;"
+                >
+                </pagination>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- .area-offernomination -->
+      </div>
+      <!-- .area-main -->
+
+      <!--/* sidemenu */-->
+      <th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+      <!--/* footer */-->
+      <th:block th:include="enterprise/parts/footer :: footer"></th:block>
+    </div>
+    <!-- .area-all -->
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script
+      type="text/javascript"
+      src="//code.angularjs.org/1.4.4/i18n/angular-locale_ja-jp.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"
+    ></script>
+    <!--hblab add 16/04/2021-->
+    <script th:src="@{/js/jquery/jquery.lazy.js}"></script>
+    <script th:src="@{/js/jquery/jquery.lazy.min.js}"></script>
+    <script th:src="@{/js/jquery/lazy-load-background-image.js}"></script>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

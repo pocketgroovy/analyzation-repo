@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="client_report_list_detail_modal">
+			<script type="text/ng-template" id="client_report_list_detail_modal">
+				<div class="modal-header">評価一覧
+					<section style="padding: 20px;border-top: 1px solid #e5e5e5;">
+						<div>オファーID</div>
+						<div>
+							<span ng-if="ctrl.job.jobType==0">JB{{ctrl.job.id | zeropad:10}}</span>
+							<span ng-if="ctrl.job.jobType==1">OF{{ctrl.job.id | zeropad:10}}</span>
+						</div>
+					</section>
+					<section style="padding: 0px 20px 20px;">
+						<div>オファー名</div>
+						<div><a href="javascript:void(0);" ng-click="ctrl.openJobDetailModal(ctrl.job)">{{ctrl.job.jobName}}</a></div>
+					</section>
+					<section ng-repeat="report in ctrl.reportList" style="border-top: 1px solid #e5e5e5;">
+						<div style="display: inline-block; padding: 10px">
+							<img class="detail-image" ng-if="report.subscriber.imagePath" ng-src="{{report.subscriber.imagePath}}" /><img class="detail-image" ng-if="!report.subscriber.imagePath" src="/images/no-image.png" />
+						</div>
+						<div style="display: inline-block">{{report.subscriber.nickname}}</div>
+						<div style="display: inline-block;">
+							<style>
+								.ngrateit-star{
+									background-size: 32px;
+								}
+							</style>
+							<ng-rate-it read-only="true" step="1" ng-model="report.evaluation" star-width="32" star-height="32" resetable="false" class="custom"></ng-rate-it>
+						</div>
+						<div style="display: inline-block;" ng-click="ctrl.openClientReportDetail(report)" class="btn-detail">詳細</div>
+					</section>
+				</div>
+				<div class="modal-footer"><a class="btn btn-warning" ng-click="ctrl.dismiss()">戻る</a></div>
+			</script>
+		</div>
+	</body>
+</html>

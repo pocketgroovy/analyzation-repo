@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <div th:fragment="modal_increase_invoice_detail">
+    <script type="text/ng-template" id="modal_increase_invoice_detail">
+  <div class="area-modal">
+    <a href="javascript:void(0)" ng-click="ctrl.dismiss()" class="area-modal__close"></a>
+    <h2 class="area-modal__h">決済内容の確認</h2>
+    <div class="prt-increase">
+      <ul class="prt-increaseconfirmlist">
+        <li class="prt-increaseconfirmlist__item">
+          <div class="prt-increaseconfirmlist__th">オファー名</div>
+          <div class="prt-increaseconfirmlist__td">{{ctrl.job.jobName}}</div>
+        </li>
+        <li class="prt-increaseconfirmlist__item">
+          <div class="prt-increaseconfirmlist__th">案件ID</div>
+          <div class="prt-increaseconfirmlist__td">{{ctrl.job.jobToken}}</div>
+        </li>
+        <li class="prt-increaseconfirmlist__item">
+          <div class="prt-increaseconfirmlist__th">キャスト名</div>
+          <div class="prt-increaseconfirmlist__td">{{ctrl.subscriber.nickname}}</div>
+        </li>
+        <li class="prt-increaseconfirmlist__item">
+          <div class="prt-increaseconfirmlist__th">プロフィールコード</div>
+          <div class="prt-increaseconfirmlist__td">{{ctrl.subscriber.profileCode}}</div>
+        </li>
+        <li class="prt-increaseconfirmlist__item">
+          <div class="prt-increaseconfirmlist__th">
+            <p style="display: inline-block;">増額報酬</p>
+            <p ng-show="ctrl.settlement.increaseType == 2" style="display: inline-block;">（税込）</p>
+          </div>
+          <div class="prt-increaseconfirmlist__td">{{ctrl.settlement.remuneration | number}} 円</div>
+        </li>
+        <li class="prt-increaseconfirmlist__item">
+          <div class="prt-increaseconfirmlist__th">増額条件</div>
+          <div class="prt-increaseconfirmlist__td">{{ctrl.settlement.increaseCondition}}</div>
+        </li>
+        <li class="prt-increaseconfirmlist__item">
+          <div class="prt-increaseconfirmlist__th">
+            <p style="display: inline-block;">システム利用料</p>
+            <p ng-show="ctrl.settlement.increaseType == 2" style="display: inline-block;">（税込）</p>
+          </div>
+          <div class="prt-increaseconfirmlist__td">{{ctrl.settlement.matchingCommissionCost * (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount) + ctrl.settlement.overMatchingCommissionCost | number}} 円</div>
+        </li>
+        <li class="prt-increaseconfirmlist__item" ng-show="ctrl.settlement.increaseType != 2">
+          <div class="prt-increaseconfirmlist__th">消費税</div>
+          <div class="prt-increaseconfirmlist__td">{{ctrl.settlement.consumptionTaxCost | number}} 円</div>
+        </li>
+        <li class="prt-increaseconfirmlist__item">
+          <div class="prt-increaseconfirmlist__th"><strong>合計</strong></div>
+          <div class="prt-increaseconfirmlist__td"><strong class="prt-increaseconfirmlist__emblue">{{ctrl.settlement.invoiceAmount | number}} 円</strong></div>
+        </li>
+        <li class="prt-increaseconfirmlist__item">
+          <div class="prt-increaseconfirmlist__th">お支払い方法</div>
+          <div class="prt-increaseconfirmlist__td">
+            銀行振込（請求書発行）
+          </div>
+        </li>
+      </ul><!-- .prt-increaseconfirmlist -->
+      <form action="" class="area-modalform">
+        <div class="prt-groupstatuseditbnr prt-groupstatuseditbnr--center">
+          <div class="prt-groupstatuseditbnr__item">
+            <div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--white">
+              <a href="javascript:void(0)" ng-click="ctrl.dismiss()">戻る</a>
+            </div>
+          </div>
+          <div class="prt-groupstatuseditbnr__item">
+            <div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--blue">
+              <a href="javascript:void(0)" ng-click="ctrl.passConfirm()">この内容で決済する</a>
+            </div>
+          </div>
+        </div><!-- .prt-groupstatuseditbnr -->
+      </form><!-- .area-modalform -->
+    </div><!-- .prt-increase -->
+  </div><!-- .area-modal -->
+
+
+
+</script>
+</div>
+  <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div th:fragment="organizer_setting_invoice_modal">
+    <style>
+        label {
+            margin-bottom: 0;
+            font-weight: unset;
+        }
+
+        .label-field {
+            padding: 8px 20px 8px 0;
+            font-weight: 900;
+            font-size: 13px;
+        }
+
+        input[type="radio"] {
+            height: 22px;
+            width: 22px;
+            margin: 0;
+        }
+
+        .divider {
+            width: 100%;
+            border-top: 1px dashed #ddd;
+            margin-top: 10px;
+        }
+
+        .modal-header {
+            font-weight: 900;
+            font-size: 16px;
+        }
+
+        .msg-error {
+            color: red;
+            margin-top: 10px;
+        }
+
+        .field-error {
+            border: 1px solid red;
+        }
+
+    </style>
+    <script type="text/ng-template" id="organizer_setting_invoice_modal">
+        <form class="block" name="forms.form" novalidate="">
+            <div ng-init="ctrl.init()">
+                <div class="modal-header">
+                    振込口座・課税事業者登録番号の設定
+                </div>
+
+                <section class="modal-body form" style="padding: 0 30px 0 30px">
+                    <div>
+                        <div class="label-field">口座名義区分</div>
+                        <div style="display: flex; align-items: center">
+                            <input type="radio" name="bankAccountNameType"
+                                   value="PERSONAL" ng-model="ctrl.bankAccount.accountNameType"
+                                   ng-checked="ctrl.bankAccount.accountNameType == 'PERSONAL'"/>
+                            <div>
+                                <label for="personal" style="margin-left: 16px;">個人名義</label>
+                            </div>
+                            <input style="margin-left: 30px" type="radio" name="bankAccountNameType"
+                                   value="LEGAL" ng-model="ctrl.bankAccount.accountNameType"
+                                   ng-checked="ctrl.bankAccount.accountNameType == 'LEGAL'"/>
+                            <div>
+                                <label for="legal" style="margin-left: 16px;">法人名義</label>
+                            </div>
+                        </div>
+                        <div ng-if="ctrl.bankAccount.accountNameType == 'LEGAL'" style="margin-top: 19px">
+                            <p>半角数字13桁の法人番号を入力してください</p>
+                            <div>
+                                <input type="text" maxlength="13"
+                                       name="businessCode"
+                                       ng-class="ctrl.isBusinessCodeError ? 'field-error' : ''"
+                                       ng-required="ctrl.bankAccount.accountNameType == 'LEGAL'"
+                                       class="form-control minHeight ng-pristine ng-valid ng-touched"
+                                       ng-model="ctrl.bankAccount.businessCode"/>
+                            </div>
+                            <p class="msg-error"
+                               ng-show="ctrl.isBusinessCodeError">※13文字で入力してください（半角数字）</p>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div>
+                        <div class="label-field">金融機関</div>
+                        <div>
+                            <label class="select-wrap entypo-down-open-mini" style="overflow: initial;">
+                                <div class="searchable">
+                                    <input class="form-control"
+                                           ng-focus="ctrl.focusSearch()"
+                                           autocomplete="off"
+                                           ng-blur="ctrl.blurSearch()" type="text"
+                                           ng-model="ctrl.searchValue" name="searchText"
+                                           ng-required="true"
+                                           ng-keyup="ctrl.filterFunction()" />
+                                    <ul ng-class="ctrl.showOptions ? 'show' : 'none'">
+                                        <li ng-repeat="(key, value) in ctrl.listbanks" ng-value="key" ng-click="ctrl.clickItemBank(value, false)">
+                                            {{value.name}}
+                                        </li>
+                                    </ul>
+                                </div>
+                            </label>
+                        </div>
+                        <p class="msg-error" ng-show="ctrl.isBankNotExist">
+                            該当する金融機関はありません
+                        </p>
+                    </div>
+                    <div class="divider"></div>
+                    <div>
+                        <div class="label-field">支店名</div>
+                        <div>
+                            <label class="select-wrap entypo-down-open-mini" style="overflow: initial;">
+                                <div class="searchable">
+                                    <input class="form-control"
+                                           autocomplete="off"
+                                           ng-focus="ctrl.focusSearchBranch()"
+                                           ng-blur="ctrl.blurSearchBranch()" type="text"
+                                           ng-model="ctrl.searchValueBranch" name="searchTextBranch"
+                                           ng-required="true"
+                                           ng-keyup="ctrl.filterFunctionBranch()" />
+                                    <ul ng-class="ctrl.showOptionsBranch ? 'show' : ''" id="branch-select">
+                                        <li ng-repeat="(key, value) in ctrl.branchList" ng-value="key" ng-click="ctrl.clickItemBranch(value)">
+                                            {{value.branchName}}
+                                        </li>
+                                    </ul>
+                                </div>
+                            </label>
+                        </div>
+                        <p class="msg-error" ng-show="ctrl.isBranchNotExist">
+                            該当する金融機関の支店はありません
+                        </p>
+                    </div>
+                    <div class="divider"></div>
+                    <div>
+                        <div class="label-field">口座の種類</div>
+                        <div>
+                            <label class="select-wrap entypo-down-open-mini">
+                                <select class="select__common--grey w100per"
+                                        name="accountType" ng-model="ctrl.bankAccount.accountType" style="width: 348px">
+                                    <option value="" style="display: none"></option>
+                                    <option ng-repeat="(key, value) in ctrl.accountTypes" ng-value="key"
+                                            ng-selected="key == ctrl.bankAccount.accountType">{{value}}
+                                    </option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div>
+                        <div class="label-field">口座番号</div>
+                        <div>
+                            <input type="text" maxlength="7"
+                                   name="accountNumber"
+                                   ng-class="ctrl.isAccountNumberError ? 'field-error' : ''"
+                                   class="form-control minHeight ng-pristine ng-valid ng-touched"
+                                   ng-model="ctrl.bankAccount.accountNumber"/>
+                        </div>
+                        <p class="msg-error"
+                           ng-show="ctrl.isAccountNumberError">
+                            ※半角数字7桁以下の口座番号を入力してください。</p>
+                    </div>
+                    <div class="divider"></div>
+                    <div>
+                        <div class="label-field">口座名義（カナ）</div>
+                        <div>
+                            <input type="text"
+                                   class="form-control minHeight ng-pristine ng-valid ng-touched"
+                                   maxlength="50"
+                                   name="accountHolderNameKana"
+                                   ng-class="ctrl.isAccountHolderNameKanaError ? 'field-error' : ''"
+                                   ng-model="ctrl.bankAccount.accountHolderNameKana"/>
+                        </div>
+                        <p class="msg-error"
+                           ng-show="ctrl.isAccountHolderNameKanaError">
+                            ※全角カタカナか半角英数字で正しい口座名義を入力してください。</p>
+                    </div>
+                    <div class="divider"></div>
+                    <div>
+                        <div class="label-field">口座名義（全角）</div>
+                        <div>
+                            <input type="text"
+                                   class="form-control minHeight ng-pristine ng-valid ng-touched"
+                                   maxlength="50"
+                                   name="accountHolderName"
+                                   ng-class="ctrl.isAccountHolderNameError ? 'field-error' : ''"
+                                   ng-model="ctrl.bankAccount.accountHolderName"/>
+                        </div>
+                        <p class="msg-error"
+                           ng-show="ctrl.isAccountHolderNameError">
+                            ※漢字か半角英数字で正しい口座名義を入力してください。</p>
+                    </div>
+                    <div class="divider"></div>
+                    <div>
+                        <div class="label-field">【備考】口座名義が本名と異なる理由</div>
+                        <div>
+                            <textarea type="text"
+                                      style="height: 140px"
+                                      maxlength="500"
+                                      class="form-control minHeight ng-pristine ng-valid ng-touched"
+                                      ng-model="ctrl.bankAccount.remarks"></textarea>
+                        </div>
+                    </div>
+                    <div class="divider"></div>
+                    <div>
+                        <div class="label-field">適格請求書発行事業者登録番号</div>
+                        <div style="display: flex; align-items: center">
+                            <span style="font-size: 13px; color: #48485a; margin: 0 10px; font-family: HiraginoSans-W6; font-weight: 900;">T</span>
+                            <input type="text"
+                                   class="form-control minHeight ng-pristine ng-valid ng-touched"
+                                   maxlength="13"
+                                   name="taxCode"
+                                   ng-change="ctrl.resetIsOwnerNameNotExist()"
+                                   ng-class="ctrl.isTaxCodeError ? 'field-error' : ''"
+                                   ng-model="ctrl.bankAccount.taxCode"/>
+                        </div>
+                        <p class="msg-error"
+                           ng-show="ctrl.isTaxCodeError">
+                            ※13文字で入力してください（半角数字）</p>
+                        <p class="msg-error"
+                           ng-show="ctrl.isOwnerNameNotExist">
+                            ※該当する情報が見つかりませんでした。再度ご確認ください。</p>
+                        <p class="msg-error"
+                           ng-show="ctrl.isCallTaxInfoError">
+                            エラーが発生されました。 <br>
+                            再度に試してください。</p>
+                    </div>
+                </section>
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-pink" bootstrap-confirm="ctrl.save()"
+                   ng-disabled="ctrl.isFormError"
+                   confirm-header="振込口座・課税事業者登録番号の編集" confirm-message="編集内容を保存します。よろしいですか？">
+                    登録する
+                </a>
+                <a class="btn btn-white" bootstrap-confirm="ctrl.backToOrganizerDetail()" confirm-header="振込口座・課税事業者登録番号の編集"
+                   confirm-message="編集内容を破棄します。よろしいですか？">戻る</a>
+            </div>
+        </form>
+    </script>
+</div>
+</body>
+</html>

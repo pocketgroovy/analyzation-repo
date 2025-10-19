@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{client/common/layout}" ng-app="BijinApp">
+	<head>
+		<link rel="canonical" href="https://cloudcasting.jp/client/home/search" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />  
+		<meta property="og:url" content="https://cloudcasting.jp/client/home/search" />
+
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/alliance/common/alliance-pre-login-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210416 Add controller -->
+		<!-- resorce -->
+		<script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210416 Add resource -->
+		<script th:src="@{/js/client/controller/home/client-search-top-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/search-cast-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/common/client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/resource/home-search-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<!-- User Heat Tag -->
+		<script type="text/javascript">
+			(function(add, cla){window['UserHeatTag']=cla;window[cla]=window[cla]||function(){(window[cla].q=window[cla].q||[]).push(arguments)},window[cla].l=1*new Date();var ul=document.createElement('script');var tag = document.getElementsByTagName('script')[0];ul.async=1;ul.src=add;tag.parentNode.insertBefore(ul,tag);})('//uh.nakanohito.jp/uhj2/uh.js', '_uhtracker');_uhtracker({id:'uhG6Ruuqwi'});
+		</script>
+		<!-- End User Heat Tag -->
+
+	</head>
+	<div layout:fragment="css">
+		<style>
+			/* Google Chrome, Safari, Opera 15+, Android, iOS */
+			::-webkit-input-placeholder {
+				color: #ccc; }
+
+			/* Firefox 18- */
+			:-moz-placeholder {
+				color: #ccc; opacity: 1; }
+
+			/* Firefox 19+ */
+			::-moz-placeholder {
+				color: #ccc; opacity: 1; }
+
+			/* IE 10+ */
+			:-ms-input-placeholder {
+				color: #ccc; }
+		</style>
+	</div>
+	<body ng-controller='ClientSearchTopController as ctrl' class="logouttop-body" th:classappend="|${isLogin and (subDomain == null) ? 'logouttop-body--login60' : ''} ${(subDomain != null) ? 'logouttop-body--65' : ''}||">
+
+		<div layout:fragment="contents">
+			<th:block th:unless="${subDomain}">
+				<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+				<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+			</th:block>
+			<th:block th:if="${subDomain}">
+				<th:block th:if="${isAllianceLogin}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+				<th:block th:unless="${isAllianceLogin}" th:include="client/alliance/common/header-pre-login :: header-pre-login"></th:block>
+			</th:block>
+
+			<!-- Google Tag Manager (noscript) -->
+			<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+			<!-- End Google Tag Manager (noscript) -->
+			<th:block th:include="profile/parts/login_modal :: login_modal"></th:block>
+
+			<div id="fb-root"></div>
+			<div class="area-all">
+				<ul class="logout-breadcrumb">
+					<li class="logout-breadcrumb__item"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+					<li class="logout-breadcrumb__item">キャストを探す</li>
+				</ul><!-- .logout-breadcrumb -->
+				<ul class="logouttop-anchormenu">
+					<li class="logouttop-anchormenu__item"><a href="#tocast">キャストから探す</a></li>
+					<li class="logouttop-anchormenu__item"><a href="#topurpose">目的から探す</a></li>
+					<li class="logouttop-anchormenu__item"><a href="#togenre">ジャンルから探す</a></li>
+					<li class="logouttop-anchormenu__item"><a href="#tocastlist">キャストリストから探す</a></li>
+					<li class="logouttop-anchormenu__item"><a href="#toproduction">提携プロダクションから探す</a></li>
+					<li class="logouttop-anchormenu__item"><a href="#totag">タグから探す</a></li>
+				</ul><!-- .logouttop-anchormenu -->
+				<!-- ここからキャスト検索リニューアル20200617 -->
+				<div class="castsearch-all">
+					<div class="castsearch-inner">
+						<div class="castsearch-head">
+							<div class="castsearch-head__text">現在の登録キャスト数：<span class="castsearch-head__text__num" th:text="${#numbers.formatInteger(activeCastCount, 1, 'COMMA')}"></span>人</div>
+							<p class="castsearch-head__caption">クラウドキャスティングには、さまざまなスキルを持つタレント・キャストが登録しています。</p>
+						</div><!-- .castsearch-head -->
+						<div class="castsearch-keyword">
+							<form class="castsearch-keyword__textarea" ng-submit="ctrl.keywordSearch()">
+								<img src="/images/logouttop/search_green.png" alt="" width="38" height="38" class="castsearch-keyword__textarea__img" />
+								<input type="text" name="keyword" placeholder="キャスト名・資格・スキルなど" ng-model="ctrl.keyword" autocomplete="off" />
+								<a href="javascript:void(0)" ng-click="ctrl.keywordSearch()" class="castsearch-keyword__textarea__btn">キーワードで検索</a>
+							</form>
+						</div>
+						<div class="castsearch-name" id="tocast">
+							<div class="castsearch-name__h">キャストから探す</div>
+							<p class="castsearch-name__text">知名度や実績あるタレントや、セミプロ・フリーモデルへ出演依頼を行うことができます。</p>
+							<ul class="castsearch-name__btn">
+								<li class="castsearch-name__btn__item">
+									<a href="/client/home/search?tags=553">
+										<p class="castsearch-name__btn__item__h">プロキャストから探す</p>
+										<p class="castsearch-name__btn__item__text">芸能人・タレント・モデル・著名人・講師への出演依頼・講演依頼をする</p>
+									</a>
+								</li>
+								<li class="castsearch-name__btn__item">
+									<a href="/client/home/search?regectTag=553">
+										<p class="castsearch-name__btn__item__h">キャストから探す</p>
+										<p class="castsearch-name__btn__item__text">フリーモデル・インフルエンサー・ユーチューバーなどへの出演依頼をする</p>
+									</a>
+								</li>
+							</ul>
+						</div>
+
+						<div class="castsearch-purpose" id="topurpose">
+							<div class="castsearch-purpose__h">目的から探す</div>
+							<p class="castsearch-purpose__text">CM撮影・WEBコンテンツ制作やマーケティングなど、幅広くご活用いただけます。<br />
+							クラウドキャスティング事務局スタッフによるサポートも可能です。まずはお気軽にお問い合わせください。</p>
+							<ul class="castsearch-searchgenrelist">
+								<li class="castsearch-searchgenrelist__item">
+									<p class="castsearch-searchgenrelist__h">容姿や実績から探す</p>
+									<div class="castsearch-searchgenrelist__content">
+										<div class="castsearch-searchgenrelist__img"><img src="/images/logouttop/searchgenrelist01.png" width="66" height="66" alt="" /></div>
+										<ul class="castsearch-searchgenrelink">
+											<li class="castsearch-searchgenrelink__item"><a href="/client/advertisement">CM・広告</a></li>
+											<li class="castsearch-searchgenrelink__item"><a href="/client/media">テレビ・ラジオ番組</a></li>
+										</ul>
+									</div>
+								</li>
+								<li class="castsearch-searchgenrelist__item">
+									<p class="castsearch-searchgenrelist__h">専門的なスキルから探す</p>
+									<div class="castsearch-searchgenrelist__content">
+										<div class="castsearch-searchgenrelist__img"><img src="/images/logouttop/searchgenrelist02.png" width="66" height="66" alt="" /></div>
+										<ul class="castsearch-searchgenrelink">
+											<li class="castsearch-searchgenrelink__item"><a href="/client/lecture">講演会・特別講師</a></li>
+											<li class="castsearch-searchgenrelink__item"><a href="/client/event">イベント・催事</a></li>
+										</ul>
+									</div>
+								</li>
+								<li class="castsearch-searchgenrelist__item">
+									<p class="castsearch-searchgenrelist__h">発信力・影響力から探す</p>
+									<div class="castsearch-searchgenrelist__content">
+										<div class="castsearch-searchgenrelist__img"><img src="/images/logouttop/searchgenrelist03.png" width="66" height="66" alt="" /></div>
+										<ul class="castsearch-searchgenrelink">
+											<li class="castsearch-searchgenrelink__item"><a href="/client/sns-marketing">SNSマーケティング</a></li>
+											<li class="castsearch-searchgenrelink__item"><a href="/client/youtuber">ユーチューバータイアップ</a></li>
+										</ul>
+									</div>
+								</li>
+								<li class="castsearch-searchgenrelist__item">
+									<p class="castsearch-searchgenrelist__h">多くの人を集める</p>
+									<div class="castsearch-searchgenrelist__content">
+										<div class="castsearch-searchgenrelist__img"><img src="/images/logouttop/searchgenrelist04.png" width="66" height="66" alt="" /></div>
+										<ul class="castsearch-searchgenrelink">
+											<li class="castsearch-searchgenrelink__item"><a href="/client/audition">オーディション</a></li>
+											<li class="castsearch-searchgenrelink__item"><a href="/client/gather-people">集客・動員</a></li>
+										</ul>
+									</div>
+								</li>
+							</ul><!-- .castsearch-searchgenrelist -->
+							<p class="castsearch-purpose__note">
+								事務局スタッフによるキャスト探しをご希望の方はこちらからお問い合わせください。
+							</p>
+							<div class="castsearch-purpose__contact"><a href="/contact/"><span>お問い合わせ</span></a></div>
+						</div>
+
+						<div class="castsearch-genre" id="togenre">
+							<div class="castsearch-genre__h">ジャンルから探す</div>
+							<p class="castsearch-genre__text">ジャンルやスキルからキャストを探すことができます。</p>
+							<ul class="castsearch-tablelist" ng-repeat="(genreId, genre) in ctrl.searchCastGenre">
+								<li class="castsearch-tablelist__item">
+									<div class="castsearch-tablelist__th" ng-cloak="">{{genre.label}}</div>
+									<div class="castsearch-tablelist__td">
+										<div class="castsearch-tablelist__alllink" ng-class="{'checked' : ctrl.all[genreId]}"><a href="javascript:void(0)" ng-click="ctrl.clickAll(genreId)">ALL</a></div>
+										<ul class="castsearch-taglist">
+											<li class="castsearch-taglist__item" ng-class="{'checked' : ctrl.tagIds.indexOf(tag.id) >= 0}" ng-repeat="tag in genre.hasGenre"><a href="javascript:void(0)" ng-click="ctrl.clickTag(genreId, tag.id)" ng-cloak="">{{tag.label}}</a></li>
+										</ul>
+									</div>
+								</li>
+							</ul>
+							<div class="castsearch-taglistfooter">
+								<div class="castsearch-taglistfooter__hit">
+									条件にあったキャスト
+									<span class="castsearch-taglistfooter__hit__num" ng-cloak="">{{ctrl.total}}</span>
+									<span class="castsearch-taglistfooter__hit__unit">人</span>
+									が該当しました。
+								</div>
+								<ul class="castsearch-taglistfootercheck">
+									<li class="castsearch-taglistfootercheck__item">
+										<input type="radio" id="genresearch_or" name="search-option" ng-model="ctrl.searchType" ng-value="1" ng-change="ctrl.selectSearchType()" /><label for="genresearch_or">OR検索</label>
+										<input type="radio" id="genresearch_and" name="search-option" ng-model="ctrl.searchType" ng-value="2" ng-change="ctrl.selectSearchType()" /><label for="genresearch_and">AND検索</label>
+									</li>
+								</ul>
+								<div class="castsearch-taglistfooter__bnr"><a href="javascript:void(0)" ng-click="ctrl.searchByTags()">検索</a></div>
+							</div>
+						</div>
+
+						<div class="castsearch-list" id="tocastlist">
+							<div class="castsearch-list__h">キャストリストから探す</div>
+							<p class="castsearch-list__text">ジャンル別のリストからキャストを探すことができます。</p>
+							<ul class="castlist-listall">
+								<li class="castlist-listall__btn"><a href="/genre/model"><img src="/images/logouttop/model.png" width="29" height="25" alt="" />モデル</a></li>
+								<li class="castlist-listall__btn"><a href="/genre/influencer"><img src="/images/logouttop/influencer.png" width="29" height="29" alt="" />インフルエンサー</a></li>
+								<li class="castlist-listall__btn"><a href="/genre/actor"><img src="/images/logouttop/actor.png" width="15" height="29" alt="" />俳優・女優</a></li>
+								<li class="castlist-listall__btn"><a href="/genre/specialist"><img src="/images/logouttop/specialist.png" width="27" height="10" alt="" />スペシャリスト・講師</a></li>
+								<li class="castlist-listall__btn"><a href="/genre/comedian"><img src="/images/logouttop/entertainer.png" width="16" height="28" alt="" />芸人</a></li>
+								<li class="castlist-listall__btn"><a href="/genre/performer"><img src="/images/logouttop/performer.png" width="30" height="30" alt="" />パフォーマー</a></li>
+								<li class="castlist-listall__btn"><a href="/genre/creator"><img src="/images/logouttop/creator.png" width="29" height="29" alt="" />クリエイター</a></li>
+								<li class="castlist-listall__btn"><a href="/genre/athlete"><img src="/images/logouttop/athlete.png" width="30" height="30" alt="" />アスリート</a></li>
+							</ul>
+						</div>
+
+						<div class="castsearch-production" id="toproduction">
+							<div class="castsearch-production__h">提携プロダクションから探す</div>
+							<p class="castsearch-production__text">
+								クラウドキャスティングは、100社を超えるプロダクション企業と提携を行っています。<br />
+								プロダクションが抱える所属タレントの中から、目的に合うキャストを検索・オファーを行っていただくことができます。
+							</p>
+							<div class="castsearch-production__linkbox">
+								<div class="castsearch-production__linkbox__bnr"><a href="/collaboration/productionform/productionlist">提携プロダクション一覧</a></div>
+							</div>
+						</div>
+
+						<div class="castsearch-tag" id="totag">
+							<div class="castsearch-tag__h">タグから探す</div>
+							<p class="castsearch-tag__text">クラウドキャスティングのタグからキャストを探すことができます。</p>
+							<ul class="cast-taglist">
+								<li class="cast-taglist__list" th:each="tag : ${tags}" th:object="${tag}"><a th:href="|/castlist/*{urlCode}|" th:text="*{title}"></a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<div class="logouttop-bnrs">
+					<div class="logouttop-bnrs__box">
+						<h3 class="logouttop-bnrs__h">特別メニュー</h3>
+						<ul class="logouttop-bnrlist">
+							<li class="logouttop-bnrlist__item"><a href="/promotion/lecture/"><img src="/images/logouttop/bnrlist01.png" width="279" height="106" alt="プロフェッショナルに講演会を依頼するなら" class="logouttop-bnrlist__item__w279" /></a></li>
+							<li class="logouttop-bnrlist__item"><a href="/castlist/pickupcast"><img src="/images/logouttop/bnrlist02.png" width="279" height="106" alt="編集部注目のキャスト" class="logouttop-bnrlist__item__w279" /></a></li>
+							<li class="logouttop-bnrlist__item"><a href="/promotion/report-service"><img src="/images/logouttop/bnrlist03.png" width="279" height="106" alt="インスタグラマーキャスティングレポート作成サービス" class="logouttop-bnrlist__item__w279" /></a></li>
+							<li class="logouttop-bnrlist__item"><a href="https://guide.cloudcasting.jp/document/" target="_blank"><img src="/images/logouttop/bnrlist04.png" width="279" height="106" alt="おすすめパッケージプラン" class="logouttop-bnrlist__item__w279" /></a></li>
+						</ul><!-- .logouttop-bnrlist -->
+					</div>
+					<div class="logouttop-bnrs__box">
+						<h3 class="logouttop-bnrs__h">注目のコラボ</h3>
+						<ul class="logouttop-bnrlist">
+							<li class="logouttop-bnrlist__item"><a href="/collaboration/benesse"><img src="/images/logouttop/bnrlist05.png" width="240" height="80" alt="サンキュ！" class="logouttop-bnrlist__item__w240" /></a></li>
+							<li class="logouttop-bnrlist__item"><a href="/collaboration/with"><img src="/images/logouttop/bnrlist06.png" width="240" height="80" alt="with" class="logouttop-bnrlist__item__w240" /></a></li>
+							<li class="logouttop-bnrlist__item"><a href="/collaboration/vivigirl"><img src="/images/logouttop/bnrlist07.png" width="240" height="80" alt="vivi" class="logouttop-bnrlist__item__w240" /></a></li>
+							<li class="logouttop-bnrlist__item"><a href="/collaboration/album"><img src="/images/logouttop/bnrlist08.png" width="240" height="80" alt="ALBUM" class="logouttop-bnrlist__item__w240" /></a></li>
+						</ul><!-- .logouttop-bnrlist -->
+					</div>
+				</div><!-- .logouttop-bnrs -->
+				<!-- ここまでキャスト検索リニューアル20200617 -->
+			</div><!-- area-all -->
+
+			<th:block th:unless="${subDomain}">    
+				<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+			</th:block>
+			<th:block th:if="${subDomain}">
+				<th:block th:if="${isAllianceLogin}" th:include="client/alliance/common/footer-post-login :: footer-post-login"></th:block>
+				<th:block th:unless="${isAllianceLogin}" th:include="client/alliance/common/footer-pre-login :: footer-pre-login"></th:block>
+			</th:block>
+
+			<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+			<script type="text/javascript">
+				$(function(){
+		    //headerスクロールで変化
+		    $(window).on('load scroll', function(){
+		    	if ($(window).scrollTop() > 100 ) {
+		    		$('.login-header').removeClass('transparent', 1000, "easeOutBounce");
+		    		$('.area-footer-publish__gototop').removeClass("hidden2");
+		    	} else {
+		    		$('.login-header').addClass('transparent', 1000, "easeOutBounce");
+		    		$('.area-footer-publish__gototop').addClass("hidden2");
+		    	}
+		    });
+
+		    var headerHight = 44;
+		    // #で始まるアンカーをクリックした場合に処理
+		    jQuery('a[href^=#]').click(function() {
+		      // スクロールの速度
+		      var speed = 400; // ミリ秒
+		      // アンカーの値取得
+		      var href= jQuery(this).attr("href");
+		      // 移動先を取得
+		      var target = jQuery(href == "#" || href == "" ? 'html' : href);
+		      // 移動先を数値で取得
+		      var position = target.offset().top-headerHight; // ※　-headerHightでズレの処理
+		      // スムーズスクロール
+		      jQuery('body,html').animate({scrollTop:position}, speed, 'swing');
+		      return false;
+		  	  });
+		  	});
+			</script>
+			<script type="text/javascript">
+				// スマホハンバーガーメニューボタン
+				$(function(){
+					var s = $('.alliance-hbgmenu--60');
+					$(window).scroll(function () {
+						if ( $(this).scrollTop() > 1 ) {
+							s.addClass('alliance-hbgmenu--60--hidden');
+						} else {
+							s.removeClass('alliance-hbgmenu--60--hidden');
+						}
+					});
+				});
+				$(function () {
+					var hbgbtn = $('.alliance-hbgmenu__btn');
+					var hbgbg = $('.alliance-hbgmenu__bg');
+					var hbgmenu = $('.alliance-hbgmenulist');
+
+					hbgbtn.on('click', function () {
+						hbgbtn.toggleClass('alliance-hbgmenu__btn--pushed');
+						hbgbg.toggleClass('alliance-hbgmenu__bg--on');
+						hbgmenu.toggleClass('alliance-hbgmenulist--open');
+					});
+				});
+			</script>
+		</div>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

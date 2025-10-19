@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+			xmlns:th="http://www.thymeleaf.org"
+			xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+    <div th:fragment="error_list (errors)" th:if="${errors} != null" style="background-color:#fff;border: solid 2px #FDB7B7;padding:20px;margin-bottom:20px">
+        <p style="font-weight:bold;margin-bottom:20px;display:flex"><span style="background-color:#D30915;color:#fff;padding:5px 10px 5px;border-radius:5px;margin:auto 5px">ERROR</span><span style="color:#F5353A;margin-top:5px;">入力に誤りがあります。恐れ入りますが以下の入力項目をお確かめください</span></p>
+        <ul style="list-style-type: disc;color:#CE0000;padding:20px 30px 20px;background-color:#FDF0F1;font-weight:bold;">
+            <li th:each="error : ${#strings.arraySplit(errors[0], ',')}" th:text="${error}"></li>
+            <br/>
+            <a href="/cast/support" style="color:#428bca;font-size:16px;display:block;width:100%;text-align:center">登録できない方はコチラ</a>
+        </ul>
+    </div>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

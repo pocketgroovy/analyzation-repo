@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<th:block th:include="common/google_tagmanager_head"></th:block>
+
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+		<th:block th:include="client/_renewal_201908/parts/index_js :: header-js"></th:block>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" href="/css/alliance/common.css" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />
+
+		<!--/* alliance start */-->
+		<script th:src="@{/js/client/controller/alliance/common/alliance-client-header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/alliance/common/alliance-client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* alliance end */-->
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/alliance/common/alliance-pre-login-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210416 Add controller -->
+		<!-- resorce -->
+		<script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210416 Add resource -->
+
+	</head>
+	<body class="logouttop-body" th:classappend="|${isLogin and (subDomain == null) ? 'logouttop-body--login60' : ''} ${(subDomain != null) ? 'logouttop-body--65' : ''}||">
+		<th:block th:unless="${subDomain}">
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+		</th:block>
+		<th:block th:if="${subDomain}">
+			<th:block th:if="${isAllianceLogin}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+			<th:block th:unless="${isAllianceLogin}" th:include="client/alliance/common/header-pre-login :: header-pre-login"></th:block>
+		</th:block>
+
+		<ul class="logout-breadcrumb">
+			<li class="logout-breadcrumb__item"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+			<li class="logout-breadcrumb__item">クラウドキャスティングとは</li>
+		</ul><!-- .logout-breadcrumb -->
+
+		<div class="logoutabout-mv">
+			<div class="logoutabout-mv__inner">
+				<div class="logoutabout-mv__img">
+					<img src="/images/logoutabout/mv.png" srcset="/images/logoutabout/mv.png 1x,/images/logoutabout/mv_2x.png 2x" alt="" width="428" height="415" />
+				</div>
+				<div class="logoutabout-mv__content">
+					<p class="logoutabout-mv__catch">
+						キャスティングを、 <br />
+						圧倒的に、スマートに。
+					</p>
+					<p class="logoutabout-mv__text">
+						クラウドキャスティングは、タレント / モデル / インフルエンサー / 専門家など、<br />
+						才能あるキャストへカンタンに出演依頼・出演依頼ができるサービスです。<br />
+						広告や番組・イベントへの出演、SNSでのPRなど、様々なオファーが登録されています。
+					</p>
+				</div>
+			</div>
+		</div><!-- .logoutabout-mv -->
+
+		<div class="logoutabout-menu">
+			<ul class="logoutabout-menulist">
+				<li class="logoutabout-menulist__item">
+					<p class="logoutabout-menulist__h">撮影・収録の出演依頼</p>
+					<ul class="logoutabout-typelist">
+						<li class="logoutabout-typelist__item logoutabout-typelist__item--cm"><a href="/client/advertisement"><span>CM・広告</span></a></li>
+						<li class="logoutabout-typelist__item logoutabout-typelist__item--tv"><a href="/client/media"><span>テレビ・ラジオ</span></a></li>
+						<li class="logoutabout-typelist__item logoutabout-typelist__item--audition"><a href="/client/audition"><span>オーディション</span></a></li>
+					</ul><!-- .logoutabout-typelist -->
+				</li>
+				<li class="logoutabout-menulist__item">
+					<p class="logoutabout-menulist__h">イベントへの登壇依頼</p>
+					<ul class="logoutabout-typelist">
+						<li class="logoutabout-typelist__item logoutabout-typelist__item--lecture"><a href="/client/lecture"><span>講演会特別講師</span></a></li>
+						<li class="logoutabout-typelist__item logoutabout-typelist__item--event"><a href="/client/event"><span>イベント・催事</span></a></li>
+					</ul><!-- .logoutabout-typelist -->
+				</li>
+				<li class="logoutabout-menulist__item">
+					<p class="logoutabout-menulist__h">プロモーション協力依頼</p>
+					<ul class="logoutabout-typelist">
+						<li class="logoutabout-typelist__item logoutabout-typelist__item--sns"><a href="/client/sns-marketing"><span>SNSマーケティング</span></a></li>
+						<li class="logoutabout-typelist__item logoutabout-typelist__item--youtuber"><a href="/client/youtuber"><span>ユーチューバー<br />タイアップ</span></a></li>
+						<li class="logoutabout-typelist__item logoutabout-typelist__item--shukyaku"><a href="/client/gather-people"><span>集客・動員</span></a></li>
+					</ul><!-- .logoutabout-typelist -->
+				</li>
+			</ul><!-- .logoutabout-menulist -->
+		</div><!-- .logoutabout-menu -->
+
+		<div class="logoutabout-feature">
+			<div class="logoutabout-2col">
+				<p class="logoutabout-2col__spcatch sp">より多くの才能に、活躍の機会を。</p>
+				<div class="logoutabout-2col__content">
+					<p class="logoutabout-2col__catch pc">より多くの才能に、活躍の機会を。</p>
+					<p class="logoutabout-2col__text">
+						これまで、アナログで煩雑だったキャスティングをテクノロジーをかけあわせることで、<br />
+						人が持つコンテンツとしての価値を可視化し、効率的なマッチングを実現。<br />
+						より多く才能に、活躍の機会を届け、リスクから守ります。
+					</p>
+					<p class="logoutabout-2col__text">
+						<strong>［登録済特許 一部紹介］</strong><br />
+						・報酬試算システム（特許 第6487101号）<br />
+						・プログラム，グループ予測装置，及びグループ予測方法（特許 第6620304号）
+						<a href="https://guide.cloudcasting.jp/ip/" target="_blank">BIJIN&amp;Co.の商標・特許 一覧</a>
+					</p>
+				</div>
+				<div class="logoutabout-2col__img">
+					<img src="/images/logoutabout/2col01.png" srcset="/images/logoutabout/2col01.png 1x,/images/logoutabout/2col01_2x.png 2x" alt="キャスティング×テクノロジー" width="460" height="274" />
+				</div>
+			</div><!-- .logoutabout-2col -->
+			<div class="logoutabout-2col">
+				<p class="logoutabout-2col__spcatch sp">キャスティングの未来のスタンダード、<br />それが「クラウドキャスティング」です。</p>
+				<div class="logoutabout-2col__img">
+					<img src="/images/logoutabout/2col02.png" srcset="/images/logoutabout/2col02.png 1x,/images/logoutabout/2col02_2x.png 2x" width="460" height="247" alt="" />
+				</div>
+				<div class="logoutabout-2col__content">
+					<p class="logoutabout-2col__catch pc">キャスティングの未来のスタンダード、<br />それが「クラウドキャスティング」です。</p>
+					<p class="logoutabout-2col__text">これまで不透明だったキャスティングを、インターネットを通じてよりスムーズに、より気軽に、より安全なカタチで進化させる。</p>
+					<p class="logoutabout-2col__text">クライアントには、業務の大幅な効率化をはかれるツールとして。キャストには、活躍の舞台を広げるためのツールとして。</p>
+					<p class="logoutabout-2col__text">誰もが安心して、才能を発揮できる、才能を見つけ出せる。</p>
+					<p class="logoutabout-2col__text">キャスティングの未来のスタンダード、それが「クラウドキャスティング」です。</p>
+				</div>
+			</div><!-- .logoutabout-2col -->
+		</div><!-- .logoutabout-feature -->
+
+		<div class="logoutabout-tosign">
+			<div class="logoutabout-sign2col">
+				<div class="logoutabout-sign2col__col logoutabout-sign2col__col--client">
+					<p class="logoutabout-sign2col__h logoutabout-sign2col__h--client">クライアントとして<br />	出演を依頼したい方はこちら</p>
+					<p class="logoutabout-sign2col__text">キャストへ仕事依頼や出演依頼が無料で行えます。<br />さまざまな分野の才能を持つキャストが<br class="sp" />登録しています。</p>
+					<div class="logoutabout-sign2col__bnr logoutabout-sign2col__bnr--client"><a href="/client/public/register">クライアントとして会員登録する</a></div>
+				</div>
+				<div class="logoutabout-sign2col__col logoutabout-sign2col__col--cast">
+					<p class="logoutabout-sign2col__h logoutabout-sign2col__h--cast">キャストとして<br />出演を受けたい方はこちら</p>
+					<p class="logoutabout-sign2col__text">あなたと新たなステージをつなぎ、リスクから守る。<br />デジタルマネージャーとして、お役に立ちます。</p>
+					<div class="logoutabout-sign2col__bnr logoutabout-sign2col__bnr--cast"><a href="/cast" target="_blank">キャストとして会員登録する</a></div>
+				</div>
+			</div><!-- .logoutabout-sign2col -->
+		</div><!-- .logoutabout-tosign -->
+
+		<th:block th:unless="${subDomain}">    
+			<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+		</th:block>
+		<th:block th:if="${subDomain}">
+			<th:block th:if="${isAllianceLogin}" th:include="client/alliance/common/footer-post-login :: footer-post-login"></th:block>
+			<th:block th:unless="${isAllianceLogin}" th:include="client/alliance/common/footer-pre-login :: footer-pre-login"></th:block>
+		</th:block>
+
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<script type="text/javascript">
+		  // ページ内スムーススクロール
+		  $('a[href^="#"]').click(function() {
+		  	var speed = 400;
+		  	var href= $(this).attr("href");
+		  	var target = $(href == "#" || href == "" ? 'html' : href);
+		  	var position = target.offset().top - 60;
+		  	$('body,html').animate({scrollTop:position}, speed, 'swing');
+		  	return false;
+		  });
+		</script>
+		<script type="text/javascript">
+			// スマホハンバーガーメニューボタン
+			$(function(){
+				var s = $('.alliance-hbgmenu--60');
+				$(window).scroll(function () {
+					if ( $(this).scrollTop() > 1 ) {
+						s.addClass('alliance-hbgmenu--60--hidden');
+					} else {
+						s.removeClass('alliance-hbgmenu--60--hidden');
+					}
+				});
+			});
+			$(function () {
+				var hbgbtn = $('.alliance-hbgmenu__btn');
+				var hbgbg = $('.alliance-hbgmenu__bg');
+				var hbgmenu = $('.alliance-hbgmenulist');
+
+				hbgbtn.on('click', function () {
+					hbgbtn.toggleClass('alliance-hbgmenu__btn--pushed');
+					hbgbg.toggleClass('alliance-hbgmenu__bg--on');
+					hbgmenu.toggleClass('alliance-hbgmenulist--open');
+				});
+			});
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

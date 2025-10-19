@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{model/common/layout}" th:with="active='job'">
+  <body ng-controller='JobDetailController as ctrl' th:attr="ng-init='ctrl.jobDetail='+${job}+';ctrl.auth='+${auth}+';ctrl.subscriber='+${subscriber}+';ctrl.offer='+${offer}+';ctrl.client='+${client}+';ctrl.commissionFlag='+${commissionFlag}+';ctrl.negotiationFlag='+${negotiationFlag}">
+  <article layout:fragment="contents" class="main" id="layout">
+
+    <!--/* header */-->
+    <th:block th:include="model/common/header :: header" />
+
+  <div class="area-all">
+
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css"/>
+
+    <div class="area-wrap">
+
+      <h2 class="offer-entryhead">エントリーシート</h2>
+
+      <p class="offer-entryalert">
+        まだ応募は完了していません。<br />
+        この内容でオファーに応募します。よろしいですか？
+      </p>
+
+      <ul class="offer-entrylist">
+        <li class="offer-entrylist__item"><a href="#">
+          <div class="offer-entry__offer">
+            <div class="offer-entryoffer__row1">
+              <div class="offer-entryoffer__img usrimg_s" style="background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlC__Nkw7wRXSfrwEGV9TWKkhR7EdV4TVMbsEOIluPUhm7fnbrcA')"></div>
+              <p class="offer-entryoffer__title">エリアを全部選択した時のレイアウト見本です！横いっぱいエリアにします！</p>
+            </div>
+            <div class="offer-entryoffer__row2">
+              <span class="offer-entryoffer__offertype">SNS投稿</span>
+              <span class="offer-entryoffer__area">北海道、青森、岩手、宮城、秋田</span>
+              <div class="offer-entryoffer__deadend">応募締め切り<span class="offer-entryoffer__deadend__date">2018/3/12　10:00</span></div>
+            </div>
+          </div>
+        </a></li>
+      </ul>
+
+      <div class="offer-box">
+        <h2 class="offer-box__h">応募者プロフィール</h2>
+        <ul class="offer-entrytable">
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">プロフィール画像</div>
+            <div class="offer-entrytable__td">
+              <div class="offer-entrytable__img usrimg_s" style="background-image: url('https://scontent-nrt1-1.cdninstagram.com/vp/1cb2da9f3888a875aabd0bf0027de6fa/5B857F24/t51.2885-15/e35/15034669_1876666519268242_3353089042525716480_n.jpg')"></div>
+            </div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">キャスト名</div>
+            <div class="offer-entrytable__td">Tokiko</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">年齢</div>
+            <div class="offer-entrytable__td">20歳</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">身長</div>
+            <div class="offer-entrytable__td">168cm</div>
+          </li>
+
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">緊急連絡先</div>
+            <div class="offer-entrytable__td">09011112222</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">現在のお顔がわかる写真を送ってください（加工NG）</div>
+            <div class="offer-entrytable__td"><div class="offer-entrytable__td__img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlC__Nkw7wRXSfrwEGV9TWKkhR7EdV4TVMbsEOIluPUhm7fnbrcA" alt="" /></div></div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">現在のスタイルがわかる写真を送ってください（加工NG）</div>
+            <div class="offer-entrytable__td"><div class="offer-entrytable__td__img"><img src="https://scontent-nrt1-1.cdninstagram.com/vp/1cb2da9f3888a875aabd0bf0027de6fa/5B857F24/t51.2885-15/e35/15034669_1876666519268242_3353089042525716480_n.jpg" alt="" /></div></div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">直近での髪の色を教えてください</div>
+            <div class="offer-entrytable__td">茶色</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">ビフォアアフターの写真掲載は可能ですか？</div>
+            <div class="offer-entrytable__td">可能です</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">自己PR</div>
+            <div class="offer-entrytable__td">168cm</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">出演場所</div>
+            <div class="offer-entrytable__td">了解済み</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">応募資格年齢</div>
+            <div class="offer-entrytable__td">了解済み</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">その他注意事項</div>
+            <div class="offer-entrytable__td">了解済み</div>
+          </li>
+        </ul>
+      </div><!-- offer-box -->
+
+      <div class="offer-bnr"><a href="#" class="btn_orange">応募する</a></div>
+
+      <div class="offer-entryedit toleft"><a href="#" class="offer-entryedit__link">修正する</a></div>
+
+      <div class="offer-box">
+        <div class="offer-box__alert">
+          <p class="offer-box__alert__h"><span>注意事項</span></p>
+          <p class="offer-box__alert__text">
+            ※ 掲載されているオファー情報を断り無くSNSなどで紹介することは厳禁です。<br /><br />
+
+            ※ オファー内容の不履行や違反行為など、事務局が悪質と判断した場合、アカウントを削除させて頂きます。ご注意ください。
+          </p>
+        </div>
+      </div>
+
+    </div><!-- area-wrap -->
+
+    <footer class="area-footer">
+      <div class="area-footer__purple" style="display: none">
+      </div>
+
+      <div class="area-footer__transparent" style="display: none">
+        <!-- ここにログイン前のLPのフッターの内容を書く -->
+      </div>
+
+      <div class="area-footer__gray">© BIJIN&amp;Co.</div>
+    </footer>
+
+  </div><!-- area-all -->
+
+  
+
+  <script type="text/javascript" src="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>
+  <script type="text/javascript">
+    $(function(){
+      $('.slick').slick({
+        autoplay: true,
+        autoplaySpeed: 5000,
+        arrows: true,
+        dots: true,
+        infinite: true
+      });
+    });
+  </script>
+
+  </article>
+  <!-- タグマネージャータグ -->
+  <script id="tagjs" type="text/javascript">
+      (function () {
+          var tagjs = document.createElement("script");
+          var s = document.getElementsByTagName("script")[0];
+          tagjs.async = true;
+          tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+          s.parentNode.insertBefore(tagjs, s);
+      }());
+  </script>
+  <noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+  </noscript>
+  <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

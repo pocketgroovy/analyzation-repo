@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='increaseRemuneration'">
+	<body ng-controller='IncreaseRemunerationController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.agency='+${agency}+';ctrl.role='+${auth.adminRole}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="admin/job/job_detail_modal :: detail_modal" />
+			<th:block th:include="admin/job/job_subscriber_modal :: subscriber_modal" />
+			<th:block th:include="admin/job/job_edit_modal :: edit_modal" />
+			<th:block th:include="admin/message/message_details_modal :: details_modal" />
+			<th:block th:include="admin/subscriber/subscriber_decision_modal :: decision_modal" />
+			<th:block th:include="admin/subscriber/subscriber_detail_modal :: subscriber_detail_modal" />
+			<th:block th:include="admin/job/job_cancel_modal :: cancel_modal" />
+			<th:block th:include="admin/offer/offer_decision_modal :: offer_decision_modal"/>
+			<th:block th:include="admin/client/client_detail_modal :: detail_modal" />
+			<th:block th:include="admin/client/client_edit_modal :: edit_modal" />
+			<th:block th:include="admin/increase_remuneration/increase_remuneration_detail_modal :: increase_remuneration_detail_modal" />
+			<th:block th:include="admin/increase_remuneration/edit_add_fee_modal :: edit_add_fee_modal" />
+			<th:block th:include="admin/job/job_multiple_message_list_modal :: job_multiple_message_list_modal"/>
+			<th:block th:include="admin/job/job_multiple_message_edit_modal :: job_multiple_message_edit_modal"/>
+			<th:block th:include="admin/client/client_cast_favorite :: client_cast_favorite" />
+			<th:block th:include="admin/modal/user_memo_modal :: user_memo_modal" />
+			<th:block th:include="admin/message/add_fee_modal :: add_fee_modal" />
+			<!-- モーダル END -->
+
+			<header>
+				<span class="entypo-credit-card icon-ll"></span> 増額管理
+			</header>
+
+			<!-- 代理店画面メイン -->
+			<div class="block">
+				<form name="myForm">
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td class="narrow" style="width:10%;vertical-align:middle">
+										<div style="font-size:16px;font-weight:bold">案件を探す</div>
+									</td>
+									<td class="narrow" style="width:75%;">
+										<div style="display:flex; justify-content: flex-end; margin-top:10px;float:right; width: 100%">
+											<div style="display:table-cell; vertical-align:middle; padding:15px;">増額のタイミング</div><bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.paymentTiming" ng-init="ctrl.paymentTiming = 2" bootstrap-select-options="ctrl.paymentType" bootstrap-select-change="ctrl.searchType()"  />
+										</div>
+										<div style="display:flex; justify-content: flex-end; float:right; width: 100%">
+											<div style="display:table-cell; vertical-align:middle; padding:15px;">承認のステータスで絞り込み</div><bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.approvalStatus" ng-init="ctrl.approvalStatus = 7" bootstrap-select-options="ctrl.approvalStatusText" bootstrap-select-change="ctrl.searchType()"  />
+										</div>
+									</td>
+								</tr>
+							</table>
+							<div class="search-content-tag-wrap" style="margin-top:10px;" ng-if="ctrl.paymentTiming != 2">
+								<span style="font-weight:bold;" ng-cloak="">{{ctrl.paymentType[ctrl.paymentTiming]}}</span>
+								<a class="btn-inline" ng-click="ctrl.clear()"><span class="entypo-cancel-circled icon-l"></span></a>
+							</div>
+						</section>
+					</div>
+				</form>
+				
+				<div class="search-block-wrap"><!-- pagination上 -->
+					<table style="width:100%;">
+						<tr>
+							<td>
+								<div class="search-result-number">{{ctrl.page.totalElements}}人<span>が該当いたしました</span></div>
+							</td>
+							<td style="text-align:right">
+								<div class='tac' style="text-align: right !important;">
+									<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;" style="margin: 40px 0 0 0"></pagination>
+								</div>
+								<div style="margin-bottom:40px">
+									{{ctrl.page.totalElements}}件中
+									<span ng-if="ctrl.page.number == 0">{{((ctrl.page.number) * 20)+1}}</span>
+									<span ng-if="ctrl.page.number != 0">{{((ctrl.page.number-1) * 20)+1}}</span>〜
+									<span ng-if="ctrl.page.number != 0">{{((ctrl.page.number-1) * 20)+ctrl.page.numberOfElements}}</span>
+									<span ng-if="ctrl.page.number == 0">{{((ctrl.page.number) * 20)+ctrl.page.numberOfElements}}</span>
+									件表示
+								</div>
+							</td>
+						</tr>
+					</table>
+				</div><!-- /.search-block-wrap -->
+					
+				<div class="content-erea-all" >
+					<table class="table table-striped">
+						<tbody>
+							<tr>
+								<th class="text-left" style="font-weight:bold;">案件ID<a ng-click="ctrl.sort('jobId','desc')" class="caret" ng-show="!ctrl.sortJobIdCaretReverse"></a><a ng-click="ctrl.sort('jobId','asc')" class="caret caret-reversed" ng-show="ctrl.sortJobIdCaretReverse"></a></th>
+								<th class="text-left" style="font-weight:bold;">案件名<a ng-click="ctrl.sort('job','desc')" class="caret" ng-show="!ctrl.sortJobNameCaretReverse"></a><a ng-click="ctrl.sort('job','asc')" class="caret caret-reversed" ng-show="ctrl.sortJobNameCaretReverse"></a></th>
+								<th class="text-left" style="font-weight:bold;">社名</th>
+								<th class="text-left" style="font-weight:bold;">所属</th>
+								<th class="text-left" style="font-weight:bold;">キャスト<a ng-click="ctrl.sort('cast','desc')" class="caret" ng-show="!ctrl.sortCastNameCaretReverse"></a><a ng-click="ctrl.sort('cast','asc')" class="caret caret-reversed" ng-show="ctrl.sortCastNameCaretReverse"></a></th>
+								<th class="text-left" style="font-weight:bold;">増額タイミング</th>
+								<th class="text-left" style="font-weight:bold;">増額金額</th>
+								<th class="text-left" style="font-weight:bold;">申請日</th>
+								<th class="text-left" style="font-weight:bold;">承認</th>
+							</tr>
+							<tr ng-repeat="content in ctrl.page.content">
+								<td>
+									<span ng-if="content.subscriber.subscriberId != null &amp;&amp; content.client.typeId == 1">JB{{content.subscriber.job.id | zeropad:13}}</span>
+									<span ng-if="content.subscriber.subscriberId == null &amp;&amp; content.client.typeId == 1">OF{{content.subscriber.job.id | zeropad:13}}</span>
+									<span ng-if="content.subscriber.subscriberId != null &amp;&amp; content.client.typeId == 3">PJ{{content.subscriber.job.id | zeropad:13}}</span>
+									<span ng-if="content.subscriber.subscriberId == null &amp;&amp; content.client.typeId == 3">PO{{content.subscriber.job.id | zeropad:13}}</span>
+									<span ng-if="content.subscriber.subscriberId != null &amp;&amp; content.client.typeId == 8">AJ{{content.subscriber.job.id | zeropad:13}}</span>
+									<span ng-if="content.subscriber.subscriberId == null &amp;&amp; content.client.typeId == 8">AO{{content.subscriber.job.id | zeropad:13}}</span>
+								</td>
+								<td><a ng-click="ctrl.openJobDetailModal(content.subscriber.job)">{{content.subscriber.job.jobName}}</a></td>
+								<td><a ng-click="ctrl.openDetailModal(content.client, ctrl.role)" ng-bind="ctrl.checkClientName(content.client)"></a></td>
+								<td>{{content.client.agencyName}}</td>
+								<td>{{content.subscriber.profileCode}}<br/><a ng-click="ctrl.pageChange('/profile/',content.subscriber.profileCode)" target="_blank">{{content.subscriber.nickname}}</a></td>
+								<td><span ng-show="content.paymentTiming == 0">決済前</span><span ng-show="content.paymentTiming == 1">決済後</span></td>
+								<td><a ng-click="ctrl.openIncreaseDetailModal(content)">{{content.addFee | number}}円<br/>［詳細を見る］</a></td>
+								<td>{{content.created | date:'yyyy/MM/dd'}}</td>
+								<td>
+									<div>
+										<span ng-if="content.adminApprovalFlag == 0">
+											<a class="btn btn-pink btn-in-list mr10" href="javascript:void(0);" bootstrap-confirm="ctrl.updateRemuneration(1,content.subscriber,content.id)" confirm-header="承認する" confirm-message="ステータスを 【 承認 】 に設定します。よろしいですか？" >承認
+											</a>
+											<a class="btn btn-pink btn-in-list" href="javascript:void(0);" bootstrap-confirm="ctrl.updateRemuneration(2,content.subscriber,content.id)" confirm-header="否認する" confirm-message="ステータスを 【 否認 】 に設定します。よろしいですか？" >否認
+											</a>
+										</span>
+										<span ng-if="content.adminApprovalFlag == 1 &amp;&amp; content.castAcknowledgmentFlag == 0">承認済み</span>
+										<span ng-if="content.adminApprovalFlag == 2">否認</span>
+										<span ng-if="content.adminApprovalFlag == 3">取下げ済</span>
+										<span ng-if="content.adminApprovalFlag == 1 &amp;&amp; content.castAcknowledgmentFlag == 2">キャスト拒否済み</span>
+										<span ng-if="content.adminApprovalFlag == 1 &amp;&amp; content.castAcknowledgmentFlag == 1 &amp;&amp; content.completeSettlementFlag == 0">キャスト了承済み</span>
+										<span ng-if="content.adminApprovalFlag == 1 &amp;&amp; content.castAcknowledgmentFlag == 1 &amp;&amp; content.completeSettlementFlag == 1">決済済み</span>
+									</div>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<div class='tac'>
+						<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

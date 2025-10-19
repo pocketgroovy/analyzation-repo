@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="notice_edit_modal">
+<script type="text/ng-template" id="notice_edit_modal">
+<form class="block" name="forms.form" novalidate="">
+		<div class="modal-header">通知編集</div>
+		<section class="modal-body form">
+				<section>
+						<div>
+							タイトル(必須)
+							<p>全角100文字まで</p>
+						</div>
+						<div>
+							<input class="form-control" type="text" style="outline: none;"
+								name="" ng-model="ctrl.notice.title" required="" placeholder="タイトル"
+								   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Notice).TITLE_MAX_LENGTH}"/>
+						</div>
+				</section>
+				<section>
+						<div>
+							分類(必須)
+						</div>
+						<div>
+							<bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.genre" ng-init="" bootstrap-select-options="ctrl.noticeGenreValue" bootstrap-select-change=""  />
+						</div>
+				</section>
+				<section>
+					<div>画像(必須)</div>
+					<div>
+						<div id="jobMainImgErea"
+							 style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999"
+							 gcs-file-dropzone="[image/png, image/jpeg, image/gif]"
+							 ng-model="ctrl.notice.mainImg" data-max-file-size="5"
+							 data-max-file-length="1" name="mainImg"
+							 data-init-subdir="/uploaded/notice/{{ctrl.notice.id}}/">
+							<label for="mainImg" class="img-label" style="padding: 20px;">
+								<span>ドラッグ＆ドロップで画像を追加</span><br />
+								<br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+							</label>
+						</div>
+					</div>
+				</section>
+				<section>
+						<div>
+							メッセージ本文(必須)
+							<p>全角2000文字まで</p>
+						</div>
+						<div>
+							<textarea class="form-control textarea-large" style="outline: none;" type="text"
+									  name="" ng-model="ctrl.notice.detail" required="" placeholder="メッセージ本文"
+									  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Notice).DETAIL_MAX_LENGTH}">
+                			</textarea>
+						</div>
+				</section>
+				<section>
+						<div>
+							URL設定(任意)
+							<p>半角英数字255文字まで</p>
+						</div>
+						<div>
+								<input class="form-control" type="url" style="outline: none;"
+								name="" ng-model="ctrl.notice.relatedLinkUrl" placeholder="URL設定"
+									   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Notice).URL_MAX_LENGTH}"/>
+						</div>
+				</section>
+				<section>
+						<div>
+							対象ユーザー(必須)
+						</div>
+						<div>
+							<bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.targetUserType" ng-init="" bootstrap-select-options="ctrl.userTypeValue" bootstrap-select-change=""  />
+						</div>
+				</section>
+				<section>
+						<div>配信対象設定(必須)</div>
+						<div class="section-separate">
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture0" ng-model="ctrl.workPrefectureId0" ng-change="ctrl.prefectureSelectAll(ctrl.workPrefectureId0)" custom-checkbox="" />
+										<label for="prefecture0"> 全国</label>
+								</div>
+						</div>
+						<div class="section-separate">
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture1" ng-model="ctrl.workPrefectureId1" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture1"> 北海道</label>
+								</div>
+						</div>
+						<div class="section-separate">
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture2" ng-model="ctrl.workPrefectureId2" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture2"> 青森県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture3" ng-model="ctrl.workPrefectureId3" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture3"> 岩手県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture4" ng-model="ctrl.workPrefectureId4" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture4"> 宮城県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture5" ng-model="ctrl.workPrefectureId5" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture5"> 秋田県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture6" ng-model="ctrl.workPrefectureId6" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture6"> 山形県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture7" ng-model="ctrl.workPrefectureId7" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture7"> 福島県</label>
+								</div>
+						</div>
+						<div class="section-separate">
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture8" ng-model="ctrl.workPrefectureId8" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture8"> 茨城県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture9" ng-model="ctrl.workPrefectureId9" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture9"> 栃木県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture10" ng-model="ctrl.workPrefectureId10" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture10"> 群馬県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture11" ng-model="ctrl.workPrefectureId11" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture11"> 埼玉県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture12" ng-model="ctrl.workPrefectureId12" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture12"> 千葉県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture13" ng-model="ctrl.workPrefectureId13" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture13"> 東京都</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture14" ng-model="ctrl.workPrefectureId14" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture14"> 神奈川県</label>
+								</div>
+						</div>
+						<div class="section-separate">
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture15" ng-model="ctrl.workPrefectureId15" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture15"> 新潟県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture16" ng-model="ctrl.workPrefectureId16" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture16"> 富山県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture17" ng-model="ctrl.workPrefectureId17" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture17"> 石川県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture18" ng-model="ctrl.workPrefectureId18" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture18"> 福井県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture19" ng-model="ctrl.workPrefectureId19" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture19"> 山梨県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture20" ng-model="ctrl.workPrefectureId20" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture20"> 長野県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture21" ng-model="ctrl.workPrefectureId21" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture21"> 岐阜県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture22" ng-model="ctrl.workPrefectureId22" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture22"> 静岡県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture23" ng-model="ctrl.workPrefectureId23" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture23"> 愛知県</label>
+								</div>
+						</div>
+						<div class="section-separate">
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture24" ng-model="ctrl.workPrefectureId24" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture24"> 三重県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture25" ng-model="ctrl.workPrefectureId25" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture25"> 滋賀県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture26" ng-model="ctrl.workPrefectureId26" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture26"> 京都府</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture27" ng-model="ctrl.workPrefectureId27" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture27"> 大阪府</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture28" ng-model="ctrl.workPrefectureId28" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture28"> 兵庫県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture29" ng-model="ctrl.workPrefectureId29" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture29"> 奈良県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture30" ng-model="ctrl.workPrefectureId30" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture30"> 和歌山県</label>
+								</div>
+						</div>
+						<div class="section-separate">
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture31" ng-model="ctrl.workPrefectureId31" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture31"> 鳥取県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture32" ng-model="ctrl.workPrefectureId32" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture32"> 島根県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture33" ng-model="ctrl.workPrefectureId33" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture33"> 岡山県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture34" ng-model="ctrl.workPrefectureId34" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture34"> 広島県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture35" ng-model="ctrl.workPrefectureId35" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture35"> 山口県</label>
+								</div>
+						</div>
+						<div class="section-separate">
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture36" ng-model="ctrl.workPrefectureId36" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture36"> 徳島県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture37" ng-model="ctrl.workPrefectureId37" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture37"> 香川県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture38" ng-model="ctrl.workPrefectureId38" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture38"> 愛媛県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture39" ng-model="ctrl.workPrefectureId39" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture39"> 高知県</label>
+								</div>
+						</div>
+						<div class="section-separate">
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture40" ng-model="ctrl.workPrefectureId40" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture40"> 福岡県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture41" ng-model="ctrl.workPrefectureId41" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture41"> 佐賀県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture42" ng-model="ctrl.workPrefectureId42" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture42"> 長崎県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture43" ng-model="ctrl.workPrefectureId43" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture43"> 熊本県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture44" ng-model="ctrl.workPrefectureId44" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture44"> 大分県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture45" ng-model="ctrl.workPrefectureId45" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture45"> 宮崎県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture46" ng-model="ctrl.workPrefectureId46" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture46"> 鹿児島県</label>
+								</div>
+								<div class="custom-checkbox">
+										<input type="checkbox" id="prefecture47" ng-model="ctrl.workPrefectureId47" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+										<label for="prefecture47"> 沖縄県</label>
+								</div>
+						</div>
+				</section>
+		</section>
+		<div class="modal-footer">
+				<a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save(ctrl.notice)"
+				confirm-header="通知編集"
+				confirm-message="お知らせを保存します。よろしいですか？" >
+						<span class="add-on entypo-upload-cloud icon-l"></span>保存
+				</a>
+				<a class="btn btn-white" ng-click="ctrl.dismiss()">キャンセル</a>
+		</div>
+</form>
+</script>
+</div>
+</body>
+</html>

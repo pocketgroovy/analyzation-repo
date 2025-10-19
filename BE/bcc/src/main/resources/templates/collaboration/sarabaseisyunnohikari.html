@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+    <th:block th:include="collaboration/parts/link :: link"></th:block>
+
+    <th:block th:include="collaboration/parts/required_collaboration :: required_collaboration"></th:block>
+  
+  <script src="/js/alliance/lightgallery-all.min.js"></script>
+  <script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+<body ng-controller="CollaborationController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\''+${prefix}+'\',\''+${code}+'\')'" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+<div class="area-all">
+
+  <th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+  <th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+  <!-- パンくずリスト -->
+    <th:block th:include="collaboration/parts/breadcrumb :: breadcrumb"></th:block>
+
+  <div class="alliance__mv saraba" ng-show="!ctrl.confirm">
+    <div class="alliance__mv__inner pc" style="padding: 0; height: 364px">
+    <div class="alliance__mv-l" style="padding: 4rem 3rem; width: 50%; margin-right: 0">
+      <img src="/images/alliance/logo_w.png" srcset="/images/alliance/logo_w.png 1x" class="alliance__mv-l__pic" alt="さらば青春の光" width="473" height="61" />
+      <p class="alliance__mv-l__text alliance__mv-l__text--center saraba__text" style="color: #fff">さらば青春の光への<span style="color: #F9FF00; font-weight: bold ">YouTubeタイアップ</span>、<span style="color: #F9FF00; font-weight: bold">広告契約</span>、<br /><span style="color: #F9FF00; font-weight: bold">イベント出演</span>などのご相談は<br />以下フォームよりお気軽にお問い合わせください。</p>
+      <p class="alliance__mv__btn pc"><a style="background-color: #0A09F9" href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+    </div>
+    <div class="alliance__mv-r" style="width: 50%; margin-right: 0">
+    <div class="alliance__mv-r__slider">
+            <a href="#" data-lightbox="alliance-slider" rel="lightbox"><img style="height: 368px" src="/images/alliance/saraba.png" alt="さらば青春の光 公式YouTubeチャンネル" /></a>
+    </div>
+    </div>
+    </div>
+    <div class="alliance__mv__inner sp">
+      <div class="alliance__mv-l">
+        <img src="/images/alliance/logo_w.png" srcset="/images/alliance/logo_w.png 1x" class="alliance__mv-l__pic" alt="さらば青春の光" width="473" height="61" />
+        <p class="alliance__mv-l__text alliance__mv-l__text--center saraba__text" style="color: #fff">さらば青春の光への<span style="color: #F9FF00; font-weight: bold ">YouTubeタイアップ</span>、<span style="color: #F9FF00; font-weight: bold">広告契約</span>、<br /><span style="color: #F9FF00; font-weight: bold">イベント出演</span>などのご相談は<br />以下フォームよりお気軽にお問い合わせください。</p>
+      </div>
+      <div class="alliance__mv-r">
+        <div class="alliance__mv-r__slider">
+          <a href="#" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/saraba.png" alt="さらば青春の光 公式YouTubeチャンネル" /></a>
+        </div>
+        <p class="alliance__mv__btn sp"><a style="background-color: #0A09F9" href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+      </div>
+    </div>
+  </div>
+
+<div class="alliance__inner" ng-show="!ctrl.confirm">
+  <!-- このようなご要望のある企業さまへ -->
+  <div class="alliance__brand">
+    <h2 class="alliance__brand__h2">このようなご要望のある<br class="sp" />企業さまへ</h2>
+    <div class="alliance__brand__contents alliance__brand__contents--btm">
+      <div class="alliance__brand__contents-l">
+        <ul class="alliance__list">
+          <li class="alliance__list__item alliance__list__item--margin20"><span class="alliance__list__underline">YouTubeチャンネル</span>で<br />楽しく商品のPRをしてほしい！</li>
+          <li class="alliance__list__item alliance__list__item--margin20"><span class="alliance__list__underline">コントや漫才</span>で<br />イベントを盛り上げて欲しい！</li>
+          <li class="alliance__list__item alliance__list__item--margin20"><span class="alliance__list__underline">さらば青春の光を起用</span>して<br />企業のCMを作りたい！</li>
+          <li class="alliance__list__item alliance__list__item--margin20"><span class="alliance__list__underline">キングオブモルックのメンバー</span>と<br />一緒にモルックを楽しみたい！</li>
+        </ul>
+      </div>
+      <div class="alliance__brand__contents-r">
+        <img src="/images/alliance/cast-img-saraba-png.png" alt="多趣味でさまざまなジャンルで活動するさらば青春の光が面白おかしくPR" class="alliance__brand__pic" width="520" height="320">
+      </div>
+    </div>
+  </div>
+  <!-- 事例紹介 -->
+  <div class="alliance__brand2">
+    <h2 class="alliance__brand__h2 add_section">事例紹介</h2>
+    <ul class="saraba_video-list">
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/0iXIjsDOPmI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/bvp9nnypdVE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/cSlcqf_JhaQ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/GCl1NOURJ2c" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/rv27hZ2cnDE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/JhWZ2ozUIUI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></iframe></li>
+    </ul>
+  </div>
+
+  <th:block th:include="collaboration/parts/contact :: contact"></th:block>
+
+</div>
+<div class="alliance__inner2">
+    <th:block th:include="collaboration/parts/form :: form"></th:block>
+</div>
+
+  <!--/* confirm */-->
+  <th:block th:include="collaboration/parts/confirm :: confirm"></th:block>
+
+  <th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+
+</div><!-- .area-all -->
+
+<th:block th:include="contact/parts/analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

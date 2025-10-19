@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}" th:with="active='setting'">
+	<body ng-controller='ToDoListController as ctrl' th:attr="ng-init='ctrl.todoList='+${todoList}+';ctrl.auth='+${auth}">
+		<article layout:fragment="contents" class="main" id="layout">
+		<a href="#" class="mypage-gototop pc"></a>
+			<script type="text/javascript">
+				$(window).scroll(function(){
+					var scrollTop = $(window).scrollTop();
+					var gototop = $('.mypage-gototop');
+					if(scrollTop == 0) {
+						gototop.addClass('mypage-gototop--hidden');
+					} else {
+						gototop.removeClass('mypage-gototop--hidden');
+					}
+				});
+			</script>
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+
+			<div class="area-all">
+				<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.10.0/css/lightbox.min.css" />
+				<div class="area-pc" ng-cloak="">
+					<div class="mypage-container">
+						<div class="mypage-container__inner" ng-cloak="">
+							<div class="mypage-main">
+								<div class="mypage-main-todo">
+									<p class="mypage-main-todo__title">ToDo一覧</p>
+									<ul class="mypage-main-todo__list-beginner">
+										<li class="mypage-main-todo__list-beginner__item" ng-repeat="todo in ctrl.todoList" >
+											<a ng-click="ctrl.changePage(todo)">
+												<div class="mypage-main-todo__list-beginner__item__img">
+													<img ng-src="{{todo.imagePath}}" alt="" />
+												</div>
+												<div class="mypage-main-todo__list-beginner__item__list-right">
+													<p class="mypage-main-todo__list-beginner__item__title">{{todo.title}}</p>
+													<p class="mypage-main-todo__list-beginner__item__content">{{todo.detail}}</p>
+												</div>
+											</a>
+										</li>
+									</ul>
+								</div>
+							</div><!-- mypage-mainx -->
+						</div><!-- mypage-container__inner -->
+					</div><!-- mypage-container -->
+					<div class="mypage-footer">© BIJIN&amp;Co.</div>
+				</div><!-- area-pc -->
+			</div><!-- area-all -->
+		</article>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

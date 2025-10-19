@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinAppProduction">
+	<head>
+
+		<!-- Google Tag Manager -->
+		<script>
+			/*<![CDATA[*/
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-5VZL8HV');
+		/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" />
+		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css" />
+		<link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />
+
+		<link rel="stylesheet" href="/css/modal/bootstrap.css" />
+		<th:block th:include="client/_renewal_201908/parts/index_js :: header-js"></th:block>
+		<script type="text/javascript" th:src="@{/js/client/controller/production/production-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<!-- recaptcha -->
+		<script th:inline="javascript">
+			var recaptchaSiteKey = [[${@environment.getProperty('recaptcha.siteKey')}]];
+		</script>
+		<script th:src="@{/js/common/service/verify-recaptcha-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{https://www.google.com/recaptcha/api.js(render=${@environment.getProperty('recaptcha.siteKey')})}"></script>
+
+	</head>
+	<body ng-controller="ProductionController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\'' + ${prefix} + '\')'" class="logouttop-body" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+		height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+
+		<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+		<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+		<ul class="production-breadcrumb pc">
+			<li class="production-breadcrumb__list"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+			<li class="production-breadcrumb__list">芸能事務所の方はこちら（クラウドキャスティングでマネジメント業務を効率化）</li>
+		</ul>
+
+		<div class="production-mv" ng-show="!ctrl.confirm">
+			<div class="production-mv__l">
+				<p class="production-mv__big-text">マネージャーさんをサポートする、<br />エンタープライズ版をご活用ください。</p>
+				<p class="production-mv__text">クラウドキャスティングでは、多くのタレントをマネジメントし多忙なマネージャーさんのお仕事をサポートする機能を提供しています。<br />
+				タレント管理や、取引先チェック、支払業務の軽減にご活用いただけます。</p>
+				<p class="production-mv__btn"><a href="#production-contactform">お問い合せ</a></p>
+			</div>
+			<div class="production-mv__r"><img src="/images/logouttop/production_header-ttl.png" width="320" height="266" alt="クラウドキャスティング エンタープライズ" /></div>
+		</div>
+
+		<div class="production-bgbl" ng-show="!ctrl.confirm">
+			<p class="production-bgbl__price">月々の利用料<span class="production-bgbl__price--big">０</span>円<span class="production-bgbl__price--small">※</span> でご利用いただけます</p>
+			<p class="production-bgbl__text">※基本利用料0円、オファー成立時の手数料のみでご利用いただけます。詳細はお問い合わせください。</p>
+		</div>
+
+		<div class="production-trouble" ng-show="!ctrl.confirm">
+			<h2 class="production-trouble__h">こんなお悩みありませんか？</h2>
+			<ul class="production-trouble__check">
+				<li class="production-trouble__check__list">出演オファーに関する確認を減らしたい</li>
+				<li class="production-trouble__check__list">取引先チェックや請求を任せたい</li>
+				<li class="production-trouble__check__list">所属タレントをジャンル別でまとめて管理したい</li>
+				<li class="production-trouble__check__list">タレント自身に自分に合う仕事を選ばせたい</li>
+				<li class="production-trouble__check__list">契約や取引履歴を集約して残したい</li>
+				<li class="production-trouble__check__list">取引や活動状況をチーム内でシェアしたい</li>
+			</ul>
+		</div>
+
+		<div class="production-cando" ng-show="!ctrl.confirm">
+			<div class="production-cando__inner">  
+				<h2 class="production-cando__h">エンタープライズ版でできること</h2>
+				<div class="production-cando__box">
+					<div class="production-cando__l">
+						<h3 class="production-cando__h3">専用画面でタレントを一括管理。</h3>
+						<p class="production-cando__text">登録タレントをタグで管理しながら、指定のジャンルのタレントからのみ案件の参加者を募ったり、メッセージを送ったりすることが可能です。</p>
+						<p class="production-cando__text">所属タレントの活動内容をLINE通知で受け取るなど、チーム内で活動状況をシェアすることも簡単です。</p>
+					</div>
+					<div class="production-cando__r"><img src="/images/logouttop/cando.png" width="462" height="202" alt="" /></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="production-help" ng-show="!ctrl.confirm">
+			<div class="production-help__l"><img src="/images/logouttop/help.png" width="324" height="170" alt="" /></div>
+			<div class="production-help__r">
+				<h3 class="production-help__h3">契約や支払い業務をお手伝い。</h3>
+				<p class="production-help__p">クラウドキャスティングを利用いただくことで、取引先チェックや集金などをすべてクラウドキャスティングにお任せ。<br />月末に請求書を個別に作成するなどの作業も必要ありません。</p>
+				<p class="production-help__p">クラウドキャスティング上での活動はすべてデータ化され、活動履歴や契約期間を一覧で確認することもできます。</p>
+			</div>
+		</div>
+
+		<div class="production-entry" ng-show="!ctrl.confirm">
+			<div class="production-entry__inner">
+				<div class="production-entry__l">
+					<h3 class="production-entry__h3">所属タレントをエントリーする。</h3>
+					<p class="production-entry__p">専用管理画面から、マネージャーが登録したタレントに代わり、クラウドキャスティングに掲載されいるお仕事にエントリーすることや届いたオファーに代理で返答することも可能です。<br />
+					マネジメントするタレントにあったお仕事を選んで参加いただくことができます。</p>
+				</div>
+				<div class="production-entry__r"><img src="/images/logouttop/entry.png" width="319" height="170" alt="" /></div>
+			</div>
+		</div>
+
+		<div class="production-function" ng-show="!ctrl.confirm">
+			<div class="production-function__inner">
+				<h2 class="production-function__h">エンタープライズ機能紹介</h2>
+				<ul class="production-function__check">
+					<li class="production-function__check__list">ダッシュボード（登録キャスト総数 / エントリー数等</li>
+					<li class="production-function__check__list">登録タレントの仕事履歴 / 契約一覧</li>
+					<li class="production-function__check__list">登録タレントとのメッセージ（個別 / 一斉）</li>
+					<li class="production-function__check__list">タレント情報の登録 / 編集</li>
+					<li class="production-function__check__list">登録タレントのタグ付け＆グルーピング</li>
+					<li class="production-function__check__list">更新情報のLINE通知設定</li>
+					<li class="production-function__check__list">CSVによるタレント情報一括登録</li>
+					<li class="production-function__check__list">登録タレントのみ限定公開のオファー登録</li>
+					<li class="production-function__check__list">報酬額の表示変更設定</li>
+					<li class="production-function__check__list">専用のタレント登録URL発行（URL / QR）</li>
+					<li class="production-function__check__list">登録タレントへのオファー管理代行</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="production-search" ng-show="!ctrl.confirm">
+			<h2 class="production-search__h">連携プロダクションから探す</h2>
+			<p class="production-search__text">クラウドキャスティングは、100社を超えるプロダクション企業と提携を行っています。</p>
+			<p class="production-search__btn"><a href="/collaboration/productionform/productionlist">提携プロダクション一覧</a></p>
+		</div>
+
+		<div class="production-bgbl2" ng-show="!ctrl.confirm">
+			<p class="production-bgbl2__top">ご利用希望の場合は、フォームよりお問い合わせください。</p>
+			<p class="production-bgbl2__price">月々の利用料<span class="production-bgbl2__price--big">０</span>円<span class="production-bgbl2__price--small">※</span> でご利用いただけます</p>
+			<p class="production-bgbl2__text">※基本利用料ゼロ円、オファー成立時の手数料のみでご利用いただけます。詳細はお問い合わせください。</p>
+			<p class="production-bgbl2__text">※アカウント発行には審査がございます。詳細は担当者よりご連絡いたします。</p>
+		</div>
+
+		<form id="production-contactform" class="production-contact" name="form" novalidate="" ng-cloak="" ng-if="!ctrl.confirm">
+			<h2 class="production-contact__h">お問い合わせ</h2>
+			<p class="production-contact__text">運営事業者であるBIJIN&amp;Co.株式会社の担当者よりご連絡いたします。</p>
+			<p class="production-contact__text">※なお、多数のお問い合わせをいただいておりますため、ご返信までに１～２営業日いただくことがございます。予めご了承くださいませ。<br />
+				下記の注意事項をご確認いただき、必要な情報をご入力の上「入力内容の確認画面へ」ボタンをクリックしてください。（<span class="production-contact__text--red">※</span>印がついている項目は入力必須です）</p>
+
+			<div class="production-forminput">
+
+				<h3 class="production-contact__h3">基本情報</h3>
+				<ul class="production-form">
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">お名前</div>
+						<div class="production-form__td">
+							<input name="name" type="text" placeholder="山田太郎" ng-model="ctrl.contact.name" ng-required="true" />
+							<p class="production-form__td__error" ng-show="(form.name.$touched || ctrl.submitFlg) &amp;&amp; form.name.$error.required">※必須項目です</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">ふりがな</div>
+						<div class="production-form__td">
+							<input name="kana" type="text" placeholder="やまだたろう" ng-model="ctrl.contact.kana" ng-required="true" />
+							<p class="production-form__td__error" ng-show="(form.kana.$touched || ctrl.submitFlg) &amp;&amp; form.kana.$error.required">※必須項目です</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">メールアドレス</div>
+						<div class="production-form__td">
+							<input name="email" type="email" placeholder="emaii@email.com" ng-model="ctrl.contact.email" ng-required="true" />
+							<p class="production-form__td__text">半角英数字</p>
+							<p class="production-form__td__error" ng-show="(form.email.$touched || ctrl.submitFlg) &amp;&amp; form.email.$error.required">※必須項目です</p>
+							<p class="production-form__td__error" ng-show="(form.email.$touched || ctrl.submitFlg) &amp;&amp; form.email.$error.email">
+								※メールアドレスは半角英数字でご入力ください<br />
+								※メールアドレスを正しくご入力ください
+							</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">電話番号</div>
+						<div class="production-form__td">
+							<input name="tel1" type="tel" placeholder="03" ng-model="ctrl.label.tel1" class="production-form__td__tel" ng-pattern="/^-?\d+$/" ng-required="true" /><span class="production-form__td__line">-</span>
+							<input name="tel2" type="tel" placeholder="1234" ng-model="ctrl.label.tel2" class="production-form__td__tel" ng-pattern="/^-?\d+$/" ng-required="true" /><span class="production-form__td__line">-</span>
+							<input name="tel3" type="tel" placeholder="5678" ng-model="ctrl.label.tel3" class="production-form__td__tel" ng-pattern="/^-?\d+$/" ng-required="true" />
+							<p class="production-form__td__text">半角英数字</p>
+							<p class="production-form__td__error" ng-show="(form.tel1.$touched || form.tel2.$touched  || form.tel3.$touched || ctrl.submitFlg) &amp;&amp; (form.tel1.$error.required || form.tel2.$error.required || form.tel3.$error.required)">※必須項目です</p>
+							<p class="production-form__td__error" ng-show="(form.tel1.$touched || form.tel2.$touched  || form.tel3.$touched || ctrl.submitFlg) &amp;&amp; (form.tel1.$error.pattern || form.tel2.$error.pattern || form.tel3.$error.pattern)">※電話番号は半角数字でご入力ください</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">会社名・屋号名</div>
+						<div class="production-form__td">
+							<input name="businessName" type="text" placeholder="山田商事" ng-model="ctrl.contact.businessName" ng-required="true" />
+							<p class="production-form__td__error" ng-show="(form.businessName.$touched || ctrl.submitFlg) &amp;&amp; form.businessName.$error.required">※必須項目です</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th">ホームページ</div>
+						<div class="production-form__td">
+							<input name="homePage" type="url" placeholder="https://cloudcasting.jp/" ng-model="ctrl.contact.homePage" />
+							<p class="production-form__td__error" ng-show="(form.homePage.$touched || ctrl.submitFlg) &amp;&amp; form.homePage.$error.url">※ホームページを正しくご入力ください</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th">所属タレント例</div>
+						<div class="production-form__td">
+							<input name="talentExample" type="text" placeholder="" ng-model="ctrl.contact.talentExample" />
+						</div>
+					</li>
+				</ul>
+				<h3 class="production-contact__h3">お問い合わせ内容</h3>
+				<ul class="production-form">
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">内容詳細</div>
+						<div class="production-form__td">
+							<textarea name="detail" type="text" placeholder="" ng-model="ctrl.contact.detail" ng-required="true"></textarea>
+							<p class="production-form__td__error" ng-show="(form.detail.$touched || ctrl.submitFlg) &amp;&amp; form.detail.$error.required">※必須項目です</p>
+						</div>
+					</li>
+				</ul>
+			</div><!-- .production-forminput -->
+			<p class="production-contact__text-s">お問い合わせいただきました内容は、弊社の掲げる個人情報保護方針に沿って管理し、お客様の同意なく第三者に開示・提供することはございません。<br />
+				詳細につきましては、当サイトの「<a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank" class="production-contact__text-s--link">プライバシーポリシー</a>」をご参照ください。</p>
+			<p class="production-contact__btn"><a href="javascript:void(0)" ng-click="ctrl.submit(form)" >入力内容の確認画面へ</a></p>
+			<p class="production-contact__text-c">* 弊社からのメールは @bijin-co.jp、@cloudcasting.jpドメインのアドレスから送信されます。このドメインからのメールを受信可能に設定ください。</p>
+		</form>
+
+		<div class="production-contact" ng-if="ctrl.confirm">
+			<div class="production-formconfirm">
+				<h2 class="production-contact__h">お問い合わせ 確認画面	</h2>
+				<p class="production-contact__text">下記情報を送信いたします。</p>
+				<p class="production-contact__text">内容をご確認いただき、間違いがなければ【送信する】ボタンをクリックしてください。<br />
+				修正する場合は【修正する】ボタンをクリックして、前の画面で修正を行ってください。</p>
+
+				<h3 class="production-contact__h3">基本情報</h3>
+				<ul class="production-form">
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">お名前</div>
+						<div class="production-form__td production-form__td--aligncenter">
+							<p class="production-form__tdtext">{{ctrl.contact.name}}</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">ふりがな</div>
+						<div class="production-form__td production-form__td--aligncenter">
+							<p class="production-form__tdtext">{{ctrl.contact.kana}}</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">メールアドレス</div>
+						<div class="production-form__td production-form__td--aligncenter">
+							<p class="production-form__tdtext">{{ctrl.contact.email}}</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">電話番号</div>
+						<div class="production-form__td production-form__td--aligncenter">
+							<p class="production-form__tdtext">{{ctrl.label.tel1}}-{{ctrl.label.tel2}}-{{ctrl.label.tel3}}</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">会社名・屋号名</div>
+						<div class="production-form__td production-form__td--aligncenter">
+							<p class="production-form__tdtext">{{ctrl.contact.businessName}}</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th">ホームページ</div>
+						<div class="production-form__td production-form__td--aligncenter">
+							<p class="production-form__tdtext">{{ctrl.contact.homePage}}</p>
+						</div>
+					</li>
+					<li class="production-form__item">
+						<div class="production-form__th">所属タレント例</div>
+						<div class="production-form__td production-form__td--aligncenter">
+							<p class="production-form__tdtext">{{ctrl.contact.talentExample}}</p>
+						</div>
+					</li>
+				</ul>
+				<h3 class="production-contact__h3">お問い合わせ内容</h3>
+				<ul class="production-form">
+					<li class="production-form__item">
+						<div class="production-form__th production-form__th--required">内容詳細</div>
+						<div class="production-form__td production-form__td--aligncenter">
+							<p class="production-form__tdtext" ng-bind-html="ctrl.contact.detail | nl2br"></p>
+						</div>
+					</li>
+				</ul>
+			</div><!-- .production-formconfirm -->
+			<div class="production-contact__edit"><a href="javascript:void(0)" ng-click="ctrl.back()">修正する</a></div>
+			<div class="production-contact__btn"><a href="javascript:void(0)" ng-click="ctrl.recaptcha()" >送信する</a></div>
+		</div><!-- .production-contact -->
+
+		<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<script type="text/javascript">
+		  // ページ内スムーススクロール
+		  $('a[href^="#"]').click(function() {
+		  	var speed = 400;
+		  	var href= $(this).attr("href");
+		  	var target = $(href == "#" || href == "" ? 'html' : href);
+		  	var position = target.offset().top - 60;
+		  	$('body,html').animate({scrollTop:position}, speed, 'swing');
+		  	return false;
+		  });
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,197 @@
+<th:block th:fragment="form">
+    <form class="area-contactform" name="contactForm" ng-submit="ctrl.submit(contactForm)" novalidate="" ng-cloak="" ng-show="!ctrl.confirm">
+        <div class="contact-formbox">
+            <h3 class="contact-formbox__h">基本情報</h3>
+            <ul class="contact-formlist">
+
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">お名前</div>
+                    <div class="contact-formlist__td">
+                        <input
+                                name="name"
+                                class="w480"
+                                type="text"
+                                placeholder="山田太郎"
+                                ng-model="ctrl.contact.name"
+                                ng-class="{error : (contactForm.name.$touched || contactForm.$submitted) &amp;&amp; contactForm.name.$error.required}"
+                                ng-required="true"
+                        />
+                        <p class="contact-formlist__error" ng-show="(contactForm.name.$touched || contactForm.$submitted) &amp;&amp; contactForm.name.$error.required">※必須項目です</p>
+                    </div>
+                </li>
+
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">お名前（ふりがな）</div>
+                    <div class="contact-formlist__td">
+                        <input
+                                name="kana"
+                                class="w480"
+                                type="text"
+                                placeholder="やまだたろう"
+                                ng-model="ctrl.contact.kana"
+                                ng-class="{error : (contactForm.kana.$touched || contactForm.$submitted) &amp;&amp; contactForm.kana.$error.required}"
+                                ng-required="true"
+                        />
+                        <p class="contact-formlist__error" ng-show="(contactForm.kana.$touched || contactForm.$submitted) &amp;&amp; contactForm.kana.$error.required">※必須項目です</p>
+                    </div>
+                </li>
+
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">メールアドレス</div>
+                    <div class="contact-formlist__td">
+                        <input
+                                name="email"
+                                class="w480"
+                                type="email"
+                                placeholder="email@email.com"
+                                ng-model="ctrl.contact.email"
+                                ng-class="{error : (contactForm.email.$touched || contactForm.$submitted) &amp;&amp; (contactForm.email.$error.required || contactForm.email.$error.email)}"
+                                ng-required="true"
+                        />
+                        <span class="contact-formlist__caption">半角英数字</span>
+                        <p class="contact-formlist__error" ng-show="(contactForm.email.$touched || contactForm.$submitted) &amp;&amp; contactForm.email.$error.required">※必須項目です</p>
+                        <p class="contact-formlist__error" ng-show="(contactForm.email.$touched || contactForm.$submitted) &amp;&amp; contactForm.email.$error.email">
+                            ※メールアドレスは半角英数字でご入力ください<br />
+                            ※メールアドレスを正しくご入力ください
+                        </p>
+                    </div>
+                </li>
+
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">電話番号</div>
+                    <div class="contact-formlist__td">
+                        <div class="contact-formtel">
+                            <input
+                                    type="tel"
+                                    name="tel1"
+                                    ng-model="ctrl.label.tel1"
+                                    ng-class="{error : (contactForm.tel1.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.required || contactForm.tel1.$error.pattern)}"
+                                    ng-pattern="/^-?\d+$/"
+                                    ng-required="true"
+                                    placeholder="03"
+                            />
+                            <span class="contact-formtel__hyphen">-</span>
+                            <input
+                                    type="tel"
+                                    name="tel2"
+                                    ng-model="ctrl.label.tel2"
+                                    ng-class="{error : (contactForm.tel2.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel2.$error.required || contactForm.tel2.$error.pattern)}"
+                                    ng-pattern="/^-?\d+$/"
+                                    ng-required="true"
+                                    placeholder="1234"
+                            />
+                            <span class="contact-formtel__hyphen">-</span>
+                            <input
+                                    type="tel"
+                                    name="tel3"
+                                    ng-model="ctrl.label.tel3"
+                                    ng-class="{error : (contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel3.$error.required || contactForm.tel3.$error.pattern)}"
+                                    ng-pattern="/^-?\d+$/"
+                                    ng-required="true"
+                                    placeholder="5678"
+                            />
+                        </div>
+                        <span class="contact-formlist__caption">半角数字</span>
+                        <p class="contact-formlist__error" ng-show="(contactForm.tel1.$touched || contactForm.tel2.$touched  || contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.required || contactForm.tel2.$error.required || contactForm.tel3.$error.required)">※必須項目です</p>
+                        <p class="contact-formlist__error" ng-show="(contactForm.tel1.$touched || contactForm.tel2.$touched  || contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.pattern || contactForm.tel2.$error.pattern || contactForm.tel3.$error.pattern)">※電話番号は半角数字でご入力ください</p>
+                    </div>
+                </li>
+
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">会社名・屋号名</div>
+                    <div class="contact-formlist__td">
+                        <input
+                                name="businessName"
+                                class="w480"
+                                type="text"
+                                placeholder="山田商事"
+                                ng-model="ctrl.contact.businessName"
+                                ng-class="{error : (contactForm.businessName.$touched || contactForm.$submitted) &amp;&amp; contactForm.businessName.$error.required}"
+                                ng-required="true"
+                        />
+                        <p class="contact-formlist__error" ng-show="(contactForm.businessName.$touched || contactForm.$submitted) &amp;&amp; contactForm.businessName.$error.required">※必須項目です</p>
+                    </div>
+                </li>
+
+            </ul><!-- .contact-formlist -->
+        </div><!-- .contact-formbox -->
+
+        <div class="contact-formbox">
+            <h3 class="contact-formbox__h">お問い合わせ内容</h3>
+            <ul class="contact-formlist">
+
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">対象サービス・商品・番組</div>
+                    <div class="contact-formlist__td">
+                        <input
+                                name="serviceName"
+                                class="w750"
+                                type="text"
+                                placeholder="化粧品ブランド「BIJIN」"
+                                ng-model="ctrl.contact.serviceName"
+                        />
+                        <span class="contact-formlist__caption">CMキャラクタとなる商品、またはサービス。モデル着用する商品・サービス。出演番組名など</span>
+                    </div>
+                </li>
+
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">内容詳細</div>
+                    <div class="contact-formlist__td">
+                <textarea
+                        name="detail"
+                        class="w750"
+                        ng-model="ctrl.contact.detail"
+                        ng-reuired="true"
+                ></textarea>
+                        <span class="contact-formlist__caption">お問い合わせ内容を詳しくご記入いただけると、スムーズな応対が可能です。</span>
+                    </div>
+                </li>
+
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">ご予算（消費税・交通費除く）</div>
+                    <div class="contact-formlist__td">
+                        <div class="contact-formlist__tdrow">
+                            <input
+                                    name="budget"
+                                    type="text"
+                                    class="w280"
+                                    placeholder="50000"
+                                    ng-model="ctrl.contact.budget"
+                                    ng-pattern="/^-?\d+$/"
+                                    ng-required="true"
+                                    ng-class="{error : (contactForm.budget.$touched || contactForm.$submitted) &amp;&amp; (contactForm.budget.$error.required || contactForm.budget.$error.pattern)}"
+                            />
+                            <span class="contact-formlist__unit">円</span>
+                        </div>
+                        <p class="contact-formlist__error" ng-show="(contactForm.budget.$touched || contactForm.$submitted) &amp;&amp; contactForm.budget.$error.pattern">※ご予算は半角数字でご入力ください</p>
+                        <p class="contact-formlist__error" ng-show="(contactForm.budget.$touched || contactForm.$submitted) &amp;&amp; contactForm.budget.$error.required">※必須項目です</p>
+                    </div>
+                </li>
+
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">その他</div>
+                    <div class="contact-formlist__td">
+                <textarea
+                        name="etc"
+                        class="w750"
+                        ng-model="ctrl.contact.etc"
+                ></textarea>
+                    </div>
+                </li>
+
+            </ul><!-- .contact-formlist -->
+        </div><!-- .contact-formbox -->
+
+        <div class="alliance-contact-formsubmit">
+            <p class="alliance-contact-formsubmit__caption">
+                お問い合わせいただきました内容は、弊社の掲げる個人情報保護方針に沿って管理し、お客様の同意なく第三者に開示・提供することはございません。<br />
+                詳細につきましては、当サイトの「<a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank" class="link">プライバシーポリシー</a>」をご参照ください。
+            </p>
+            <div class="contact-formsubmit__submit margin4rem0">
+                <input type="submit" value="入力内容の確認画面へ" />
+            </div>
+            <p class="contact-formsubmit__caption">* 弊社からのメールは @bijin-co.jp、@cloudcasting.jpドメインのアドレスから送信されます。このドメインからのメールを受信可能にご設定ください。</p>
+        </div><!-- .contact-formsubmit -->
+
+    </form><!-- .area-contactform -->
+</th:block>

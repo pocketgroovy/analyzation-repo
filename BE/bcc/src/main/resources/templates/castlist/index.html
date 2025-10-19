@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja"
+xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" ng-app="BijinApp">
+	<head>
+		<!-- Google Tag Manager -->
+		<script>
+			/*<![CDATA[*/
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+			})(window,document,'script','dataLayer','GTM-5VZL8HV');
+			/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<title>特集一覧 | モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING</title>
+		<link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+		<meta property="fb:app_id" content="1730180843936498" />
+		<meta property="og:type" content="website"/>
+		<meta property="og:url" content="https://cloudcasting.jp/castlist/" />
+		<meta property="og:site_name" content="CLOUDCASTING" />
+		<meta property="og:locale" content="ja_JP" />
+		<meta property="og:image" content="https://cloudcasting.jp/images/ogp_cc.png" />
+		<meta property="og:description" content="モデル、タレント、芸能人、講演会講師のキャスティングならCLOUDCASTING　14,500人超のキャストへ仕事依頼や出演依頼が無料で行えます。講演会講師、フリーモデル、インフルエンサー、専門家など、さまざまな分野の才能を持つキャストが登録しています。" />
+		<meta name="Description" content="モデル、タレント、芸能人、講演会講師のキャスティングならCLOUDCASTING　14,500人超のキャストへ仕事依頼や出演依頼が無料で行えます。講演会講師、フリーモデル、インフルエンサー、専門家など、さまざまな分野の才能を持つキャストが登録しています。" />
+		<meta name="Keywords" content="モデル,タレント,芸能人,キャスティング,出演依頼,仕事依頼,講師,講演会" />
+
+		<!-- external css -->
+		<link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+		<link rel="stylesheet" th:href="@{/css/common/entypo.css(v=${@environment.getProperty('content.version')})}"/>
+		<link rel="stylesheet" href="/css/client/default.css" />
+		<link rel="stylesheet" href="/css/castlist/style.css" />
+
+		<script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+		<script th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"></script>
+		<script th:src="@{/webjars/angular-route/1.8.0/angular-route.js}"></script>
+		<script th:src="@{/webjars/angular-ui-bootstrap/0.13.3/ui-bootstrap-tpls.js}"></script>
+		<script th:src="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.js}"></script>
+		<script th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"></script>
+		<script th:src="@{/webjars/angular-animate/1.8.0/angular-animate.js}"></script>
+		<script th:src="@{/webjars/angular-sanitize/1.8.0/angular-sanitize.js}"></script>
+		<script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+		<!-- app  -->
+		<script th:src="@{/js/castlist/app.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<!-- controller  -->
+		<script th:src="@{/js/castlist/controller/castlist-index-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<!-- client footer controller  -->
+		<script th:src="@{/js/client/controller/common/client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<!-- client header controller  -->
+		<script th:src="@{/js/client/controller/common/client-header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/cast-category-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<!--/* for header */-->
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+
+		<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+	</head>
+	<body ng-controller='CastlistGenreIndexController as ctrl' th:attr="ng-init='ctrl.init('+${castgenreList}+');'" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+
+		<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+		<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+		<div class="headlabel">
+			<div class="headlabel__inner">
+				<p class="headlabel__title">特集一覧</p>
+				<p class="headlabel__caption">CLOUDCASTING(クラウドキャスティング)に登録されているキャストのご紹介です。モデル/インフルエンサー/専門家など、全国の才能あるキャストへWeb上で簡単に出演オファーを行うことができるキャスティングサービスです</p>
+			</div>
+		</div><!-- .headlabel -->
+		<div class="lb-breadcrumb">
+			<ul class="lb-breadcrumb__list mw1220">
+				<li class="lb-breadcrumb__list__item home"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+				<li class="lb-breadcrumb__list__item">特集一覧</li>
+			</ul>
+		</div>
+		<div class="area-thumblist">
+			<h2 class="area-thumblist__h">キャストジャンル</h2>
+			<ul class="thumblist">
+				<li class="thumblist__item" ng-repeat="tag in ctrl.castgenreList">
+					<a href="/castlist/{{tag.urlCode}}">
+						<div class="thumblist__thumb usrimg_s" style="background-image: url('/uploaded/castlist/{{tag.id}}/{{tag.castgenreImage}}')"></div>
+						<p class="thumblist__text" ng-cloak="">{{tag.caption}}</p>
+					</a>
+				</li>
+			</ul>
+		</div><!-- .area-thumblist -->
+
+		<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+		<script type="text/javascript" src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+		<script type="text/javascript" th:src="@{/js/client/plugins/slick/slick.min.js}"></script>
+		<script th:src="@{/js/common/client-header.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<!--    hblab add 16/04/2021-->
+		<script th:src="@{/js/jquery/jquery.lazy.js}"></script>
+		<script th:src="@{/js/jquery/jquery.lazy.min.js}"></script>
+		<script th:src="@{/js/jquery/lazy-load-background-image.js}"></script>
+
+		<script type="text/javascript">
+			// <![CDATA[
+			//画面読み込み時のローディング画像
+			$(window).load(function() {
+				$('#loading-block').fadeOut(200);
+			});
+
+			$(function(){
+			//headerスクロールで変化
+			$(window).on('load scroll', function(){
+				if ($(window).scrollTop() > 100 ) {
+					$('.area-footer-publish__gototop').removeClass("hidden2");
+				} else {
+					$('.area-footer-publish__gototop').addClass("hidden2");
+				}
+			});
+
+			var headerHight = 44;
+				// #で始まるアンカーをクリックした場合に処理
+				jQuery('a[href^=#]').click(function() {
+				// スクロールの速度
+				var speed = 400; // ミリ秒
+				// アンカーの値取得
+				var href= jQuery(this).attr("href");
+				// 移動先を取得
+				var target = jQuery(href == "#" || href == "" ? 'html' : href);
+				// 移動先を数値で取得
+				var position = target.offset().top-headerHight; // ※　-headerHightでズレの処理
+				// スムーズスクロール
+				jQuery('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+			});
+
+			});
+			// ]]>
+		</script>
+		<script type="text/javascript">
+			/*<![CDATA[*/
+			// スマホメニュースクロール時表示非表示切り替え
+			$(window).scroll(function(){
+			var scrollTop = $(window).scrollTop();
+			var spscrollhead = $('.logouttop-spscrollheader');
+
+			if(60 <= scrollTop) {
+				spscrollhead.removeClass('logouttop-spscrollheader--hidden');
+			} else {
+				spscrollhead.addClass('logouttop-spscrollheader--hidden');
+			}
+		});
+
+		$(window).scroll(function () {
+			var scrollTop = $(window).scrollTop();
+			var spscrollhead = $('.logouttop-whitebar--hidden');
+
+			if (60 <= scrollTop) {
+				spscrollhead.removeClass('logouttop-whitebar');
+			} else {
+				spscrollhead.addClass('logouttop-whitebar');
+			}
+		});
+
+		$(window).scroll(function () {
+			var scrollTop = $(window).scrollTop();
+			var spscrollhead = $('.logouttop-whitebarscroll');
+
+			if (60 <= scrollTop) {
+				spscrollhead.removeClass('logouttop-whitebarscroll--hidden');
+			} else {
+				spscrollhead.addClass('logouttop-whitebarscroll--hidden');
+			}
+		});
+
+		// スマホハンバーガーメニューボタン周り
+		$(function(){
+			var hbgbtn = $('.logouttop-hbgmenu__btn');
+			var hbgbg = $('.logouttop-hbgmenu__bg');
+			var hbgmenu = $('.logouttop-hbgmenulist');
+
+			hbgbtn.on('click', function(){
+				hbgbtn.toggleClass('logouttop-hbgmenu__btn--pushed');
+				hbgbg.toggleClass('logouttop-hbgmenu__bg--on');
+				hbgmenu.toggleClass('logouttop-hbgmenulist--open');
+			});
+		});
+		/*]]>*/
+
+		$(function(){
+			var s = $('.logouttop-hbgmenu--60');
+			$(window).scroll(function () {
+				if ( $(this).scrollTop() > 1 ) {
+					s.addClass('logouttop-hbgmenu--60--hidden');
+				} else {
+					s.removeClass('logouttop-hbgmenu--60--hidden');
+				}
+			});
+		});
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

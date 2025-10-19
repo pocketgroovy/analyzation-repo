@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{client/common/layout}" ng-app="BijinApp">
+<head>
+</head>
+<div layout:fragment="scripts">
+    <script th:src="@{/js/common/service/cost-util.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/client/controller/home/index.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/client/controller/common/client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/client/resource/home-search-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/offer-type.js(v=${@environment.getProperty('content.version')})}"></script>
+</div>
+<body ng-controller='HomeIndexController as ctrl' th:attr="ng-init='ctrl.init('+${newJobs}+')'">
+<div layout:fragment="contents">
+    <div id="fb-root"></div>
+    <div class="area-all bg_white">
+
+    <header class="login-header" ng-init="ctrl.openMenu = false">
+        <div class="login-header__logo sp"><a href="#"></a></div>
+        <div class="login-header__logo pc"><a href="/"></a></div>
+        <a href="javascript:void(0)" class="login-header__spbtn sp" ng-click="ctrl.openMenu = !ctrl.openMenu" ng-class="{'pushed' : ctrl.openMenu}"></a>
+        <ul class="login-header__list" ng-class="{'open' : ctrl.openMenu}">
+            <li class="login-header__list__item"><a href="/client/home/search/">キャスト検索</a></li>
+            <li class="login-header__list__item"><a href="/client/login-form">ログイン</a></li>
+            <li class="login-header__list__item frame"><a href="/client/public/register">新規アカウント登録</a></li>
+        </ul>
+    </header>
+    <!-- /#login-header -->
+
+    <div class="area-billboard">
+        <div class="area-billboard-show" id="billboard-show">
+            <img src="/images/client/lp_billboard.jpg" alt="" id="slide1" />
+            <img src="/images/client/lp_billboard_2.jpg" alt="" id="slide2" />
+            <img src="/images/client/lp_billboard_3.jpg" alt="" id="slide3" />
+        </div>
+        <div class="area-billboard__contents"> 
+            <div class="area-billboard__contents__inner">
+                <div class="area-billboard__logo"><img src="/images/client/logo_white_347x35_3x.png" alt="" /></div>
+                <p class="area-billboard__text">キャスティングを、圧倒的に、スマートに。<br />日本最大級のデジタル・キャスティングサービス</p>
+                <div class="area-billboard__sample sp"><img src="/images/client/lp_bg1_v2_3x.png" alt="" /></div>
+                <div class="area-billboard__bnr">
+                    <a href="/client/public/register" class="area-billboard__bnr__offer">無料でお仕事依頼</a>
+                    <a href="https://cloudcasting.jp/cast/" class="area-billboard__bnr__order">出演を受けたい方</a>
+                </div>
+            </div>
+        </div><!-- area-billboard__contents -->
+    </div><!-- area-billboard -->
+
+    <div class="area-slide">
+        <div class="area-slide__inner">
+            <ul class="lp-home-slider">
+                <li class="lp-home-slider__item">
+                    <a href="https://www.bijin-co.jp/caseexample/influencer100.pdf" target="_blank">
+                        <img src="/images/client/home/top_bnr/top_bnr01.png" alt="インフルエンサー大量キャスティングプラン『INFLUENCER 100+』" />
+                    </a>
+                    <p class="lp-home-slider__text">
+                        インフルエンサーを大量起用するプラン。フォロワー単価＠0.4円台の実績も！<br />
+                        『ハッシュタグ検索対策』としても有効！全てを当社に丸投げすることも可能です。
+                    </p>
+                    <div class="lp-home-slider__ft">
+                        <a href="https://www.bijin-co.jp/caseexample/influencer100.pdf" class="lp-home-slider__more" target="_blank">詳しくはこちら(PDF)</a>
+                        <span class="lp-home-slider__note">外部リンク</span>
+                    </div>
+                </li>
+
+                <li class="lp-home-slider__item">
+                    <a href="https://www.bijin-co.jp/caseexample/socialpress.pdf" target="_blank">
+                        <img src="/images/client/home/top_bnr/top_bnr02.png" alt="インフルエンサープレスリリース拡散プラン『SOCIAL PRESS』" />
+                    </a>
+                    <p class="lp-home-slider__text">
+                        企業のプレスリリースを拡散する新しい仕組み！<br />
+                        1配信7.5万円〜。最大50人／50,000フォロワーが可能！キャスティングからレポート作成まで当社に丸投げも可能！
+                    </p>
+                    <div class="lp-home-slider__ft">
+                        <a href="https://www.bijin-co.jp/caseexample/socialpress.pdf" class="lp-home-slider__more" target="_blank">詳しくはこちら(PDF)</a>
+                        <span class="lp-home-slider__note">外部リンク</span>
+                    </div>
+                </li>
+
+                <li class="lp-home-slider__item">
+                    <a href="/promotion/lecture/" target="_top">
+                        <img src="/images/client/home/top_bnr/top_bnr03.png" alt="講演会講師キャスティング" />
+                    </a>
+                    <p class="lp-home-slider__text">
+                        CLOUDCASTINGでは「企業の社員研修」や「市民への啓蒙行事」に講師として登壇・講演をすることができるプロフェッショナルへの出演依頼をすることができます。
+                    </p>
+                    <div class="lp-home-slider__ft">
+                        <a href="https://cloudcasting.jp/promotion/lecture" class="lp-home-slider__more">詳しくはこちら</a>
+                    </div>
+                </li>
+
+                <li class="lp-home-slider__item">
+                    <a href="https://www.bijin-co.jp/caseexample/fullsupport.pdf" target="_blank">
+                        <img src="/images/client/home/top_bnr/top_bnr04.png" alt="CC丸ごとサポート（法人向けサービス）" />
+                    </a>
+                    <p class="lp-home-slider__text">
+                        お忙しいお客様に代わって丸ごとサポートいたします。「いつ頃に」「いくらくらいで」「こんなことがやりたい」というくらいの段階でも構いませんので、まずはお気軽にご相談ください。
+                    </p>
+                    <div class="lp-home-slider__ft">
+                        <a href="https://www.bijin-co.jp/caseexample/fullsupport.pdf" class="lp-home-slider__more" target="_blank">詳しくはこちら(PDF)</a>
+                        <span class="lp-home-slider__note">外部リンク</span>
+                    </div>
+                </li>
+
+                <li class="lp-home-slider__item">
+                    <a href="/castlist/" target="_top">
+                        <img src="/images/client/home/top_bnr/top_bnr05.png" alt="キャストジャンル別特集一覧" />
+                    </a>
+                    <p class="lp-home-slider__text">
+                        CLOUDCASTINGに登録されているキャストのジャンル別特集です。編集部注目のキャストやインフルエンサー所属事務所別など、ジャンル別にキャストを検索することができます。
+                    </p>
+                    <div class="lp-home-slider__ft">
+                        <a href="/castlist/" class="lp-home-slider__more">詳しくはこちら</a>
+                    </div>
+                </li>
+
+                <li class="lp-home-slider__item">
+                    <a href="/promotion/MjY1NzU1945" target="_top">
+                        <img src="/images/client/home/top_bnr/top_bnr_henjin.png" alt="ものまね芸人が夢のコラボ！話題の「変人」" />
+                    </a>
+                    <p class="lp-home-slider__text">
+                        ものまね芸人が夢のコラボ！話題の『変人』を招致！<br/>テレビではみられない、ものまねコラボの数々。<br/>老若男女問わず楽しんでいただける、抱腹絶倒必須スペシャルライブを招致しませんか？
+                    </p>
+                    <div class="lp-home-slider__ft">
+                        <a href="/promotion/MjY1NzU1945" class="lp-home-slider__more">詳しくはこちら</a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </div><!-- .area-slide -->
+
+
+    <div class="area-catch">
+        <h2 class="area-catch__h pc">こんなお悩みありませんか？</h2>
+        <h2 class="area-catch__h sp">こんなお悩み<br />ありませんか？</h2>
+        <div class="area-catch__box">
+            <img src="/images/client/lp_catchimg.jpg" class="pc" alt="" />
+            <div class="area-catch__box__col1">
+                <h3 class="area-catch__box__h client">Client</h3>
+                <ul class="area-catch__box__list">
+                    <li class="area-catch__box__list__item">地元で条件に当てはまる人がなかなか見つからない</li>
+                    <li class="area-catch__box__list__item">地元でモデルを探しているが見つからない</li>
+                    <li class="area-catch__box__list__item">〇〇な条件に当てはまる人が探せない</li>
+                </ul>
+                <span href="javascript:void(0)" class="area-catch__box__downicon"></span>
+            </div><!-- area-catch__client -->
+            <div class="area-catch__box__col2">
+                <h3 class="area-catch__box__h cast">Cast</h3>
+                <ul class="area-catch__box__list">
+                    <li class="area-catch__box__list__item">エンタメ業界での仕事を探している</li>
+                    <li class="area-catch__box__list__item">安全なオファーだけ受付けたい</li>
+                    <li class="area-catch__box__list__item">活動履歴を一つにまとめて管理したい</li>
+                </ul>
+                <a href="https://cloudcasting.jp/cast/" class="area-catch__box__dtllink" target="_blank">詳しくはこちら</a>
+            </div><!-- area-catch__client -->
+        </div><!-- area-catch__box -->
+    </div><!-- area-catch -->
+
+    <div class="area-step">
+        <div class="area-step__inner">
+
+            <div class="area-step__step">
+                <div class="area-step__coltext">
+                    <h3 class="area-step__h step1 pc">14,500人超のさまざまな才能を持つキャスト</h3>
+                    <h3 class="area-step__h step1 sp">14,500人超の<br />さまざまな才能を持つキャスト</h3>
+                    <p class="area-step__text">
+                        フリーモデル、インフルエンサー、専門家など、さまざまな才能を持つキャストが登録しています。<br />年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。
+                    </p>
+                    <a href="/client/home/search/" class="area-step__bnr">キャスト検索へ</a>
+                </div>
+                <div class="area-step__colimg">
+                    <img src="/images/client/lp_step1.png" alt="" />
+                </div>
+            </div><!-- area-step__step -->
+
+            <div class="area-step__step">
+                <div class="area-step__colimg">
+                    <img src="/images/client/lp_step2.png" alt="" />
+                </div>
+                <div class="area-step__coltext">
+                    <h3 class="area-step__h step2 pc">業界最高水準のコストパフォーマンス</h3>
+                    <h3 class="area-step__h step2 sp">業界最高水準の<br />コストパフォーマンス</h3>
+                    <p class="area-step__text">
+                        オファー登録までは一切無料、起用数に応じたシンプルな料金設定です。<br />
+                        プロダクションなどを介さず直接タレントとやりとりができることにより実現しています。
+                    </p>
+                </div>
+            </div><!-- area-step__step -->
+
+            <div class="area-step__step">
+                <div class="area-step__coltext">
+                    <h3 class="area-step__h step3 pc">CLOUDCASTING上で支払や契約を完結</h3>
+                    <h3 class="area-step__h step3 sp">CLOUDCASTING上で<br />支払や契約を完結</h3>
+                    <p class="area-step__text">
+                        支払はCLOUDCASTINGにて一元管理、オファー内で契約を成立・更新することができます。<br />フリーランスを起用する際の多くの事務処理も必要ありません。
+                    </p>
+                </div>
+                <div class="area-step__colimg">
+                    <img src="/images/client/lp_step3.png" alt="" />
+                </div>
+            </div><!-- area-step__step -->
+
+        </div><!-- area-step__inner -->
+    </div><!-- area-step -->
+
+    <div class="area-flow">
+        <h2 class="area-flow__h pc">オファー作成から実施の流れについて</h2>
+        <h2 class="area-flow__h sp">オファー作成から<br />実施の流れについて</h2>
+        <p class="area-flow__caption">登録完了後、すぐにオファー作成が可能です。</p>
+
+        <div class="flow-boshu">
+            <h3 class="flow-boshu__h">募集オファー</h3>
+            <div class="flow-boshu__box">
+                <div class="flow-boshu__box__col1">
+                    <h4 class="flow-boshu__box__h">利用シーン</h4>
+                    <div class="flow-boshu__box__inner">
+                        <img src="/images/client/lp_boshu1.png" alt="" />
+                        <ul class="flow-boshu__box__list">
+                            <li class="flow-boshu__box__list__item">商品体験・ PRしてくれるインフルエンサーを募る</li>
+                            <li class="flow-boshu__box__list__item">撮影に参加するモデルを近隣県から募る</li>
+                            <li class="flow-boshu__box__list__item">企画に参加してくれる人を大量起用する</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flow-boshu__box__col2">
+                    <h4 class="flow-boshu__box__h">募集オファーの流れ</h4>
+                    <div class="flow-boshu__box__inner">
+                        <img src="/images/client/lp_boshu2.png" style="margin-top: 2rem" alt="" class="pc" />
+                        <img src="/images/client/lp_boshu2_sp.png" alt="" class="sp" />
+                    </div>
+                </div>
+            </div>
+        </div><!-- flow-boshu -->
+
+        <div class="flow-shimei">
+            <h3 class="flow-shimei__h">指名オファー</h3>
+            <div class="flow-shimei__box">
+                <div class="flow-shimei__box__col1">
+                    <h4 class="flow-shimei__box__h">利用シーン</h4>
+                    <div class="flow-shimei__box__inner">
+                        <img src="/images/client/lp_shimei1.png" alt="" />
+                        <ul class="flow-shimei__box__list">
+                            <li class="flow-shimei__box__list__item">写真からイメージに合う人をこだわって探す</li>
+                            <li class="flow-shimei__box__list__item">企画合致する「◯◯な才能を持った人」を探す</li>
+                            <li class="flow-shimei__box__list__item">知名度があるタレント・専門家に出演交渉する</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="flow-shimei__box__col2">
+                    <h4 class="flow-shimei__box__h">指名オファーの流れ</h4>
+                    <div class="flow-shimei__box__inner">
+                        <img src="/images/client/lp_shimei2.png" style="margin-top: 2rem" alt="" class="pc" />
+                        <img src="/images/client/lp_shimei2_sp.png" alt="" class="sp" />
+                    </div>
+                </div>
+            </div>
+        </div><!-- flow-shimei -->
+
+    </div><!-- area-flow -->
+
+    <div class="area-simu">
+        <h2 class="area-simu__h">料金シミュレーション</h2>
+        <p class="area-simu__caption">募集オファー・指名オファーも、システム利用料 ＋ 報酬額 とシンプルな料金形態です。</p>
+        <img src="/images/client/lp_simu01.png" alt="" class="pc" />
+        <div class="area-simu__input">
+            <div class="area-simu__input__row">
+                <img src="/images/client/lp_simu_sp01.png" alt="" class="area-simu__input__imgsp sp" />
+                <div class="area-simu__input__col1">
+                    <input type="text" ng-model="ctrl.appearanceFee"
+                        class="input1"
+                           placeholder="" name="appearanceFee"
+                           ng-pattern="/^[0-9]+$/"
+                           maxlength="7" required="required" />
+                    <!--<input type="text" class="input1" value="10000" />-->
+                    円
+                    <span class="area-simu__x"></span>
+                    <input type="text" style="width: 60px;" ng-model="ctrl.applicantCount"
+                           placeholder="" name="applicantCount"
+                           ng-pattern="/^[0-9]+$/"
+                           class="input2"
+                           maxlength="3" required="required" />
+                    <!--<input type="text" class="input2" value="3" />-->
+                    人
+                </div>
+                <img src="/images/client/lp_simu_sp02.png" alt="" class="area-simu__input__imgsp sp" />
+                <div class="area-simu__input__col2">
+                    <span class="area-simu__input__input1" ng-if="ctrl.appearanceFee">{{ctrl.matchingCommissionCost | number}}円</span>
+                    <span class="area-simu__input__input1" ng-if="!ctrl.appearanceFee">10,000円</span>
+                    <span class="area-simu__x"></span>
+                    <span class="area-simu__input__input2">{{ctrl.applicantCount}}</span>
+                </div>
+            </div>
+            <div class="area-simu__input__row">
+                <p class="area-simu__input__result">
+                    合計
+                    <span class="area-simu__input__result__num">{{ctrl.result | number}}円<span>（税別）</span></span>
+                </p>
+            </div>
+        </div>
+        <a href="/client/public/register" class="area-simu__bnr">登録してオファーを作成する（無料）</a>
+    </div><!-- area-simu -->
+
+    <div class="area-modelcase">
+        <h2 class="area-modelcase__h">モデルケース</h2>
+        <p class="area-modelcase__caption">8000件を超えるオファー成立実績</p>
+
+        <ul class="examples">
+            <li class="examples__item">
+                <a>
+                    <img src="/images/client/lp_case01.jpg" alt="" />
+                    <div class="examples__inner">
+                        <span class="examples__spbg usrimg_s" style="background-image: url('/images/client/lp_case01.jpg')"></span>
+                        <span class="examples__label">過去事例</span>
+                        <p class="examples__title">アパレルECショップのモデル</p>
+                        <p class="examples__kiyou"><span class="examples__kiyou__num">1</span>名起用</p>
+                        <p class="examples__oubo">応募<span class="examples__oubo__num">120</span>名</p>
+                    </div>
+                </a>
+            </li>
+            <li class="examples__item">
+                <a>
+                    <img src="/images/client/lp_case02.jpg" alt="" />
+                    <div class="examples__inner">
+                        <span class="examples__spbg usrimg_s" style="background-image: url('/images/client/lp_case02.jpg')"></span>
+                        <span class="examples__label">過去事例</span>
+                        <p class="examples__title">企業CMに出演する男女キャスト</p>
+                        <p class="examples__kiyou"><span class="examples__kiyou__num">7</span>名起用</p>
+                        <p class="examples__oubo">応募<span class="examples__oubo__num">50</span>名</p>
+                    </div>
+                </a>
+            </li>
+            <li class="examples__item">
+                <a>
+                    <img src="/images/client/lp_case03.jpg" alt="" />
+                    <div class="examples__inner">
+                        <span class="examples__spbg usrimg_s" style="background-image: url('/images/client/lp_case03.jpg')"></span>
+                        <span class="examples__label">過去事例</span>
+                        <p class="examples__title">MVを紹介してくれるインフルエンサー</p>
+                        <p class="examples__kiyou"><span class="examples__kiyou__num">40</span>名起用</p>
+                        <p class="examples__oubo">応募<span class="examples__oubo__num">70</span>名</p>
+                    </div>
+                </a>
+            </li>
+            <li class="examples__item">
+                <a>
+                    <img src="/images/client/lp_case04.jpg" alt="" />
+                    <div class="examples__inner">
+                        <span class="examples__spbg usrimg_s" style="background-image: url('/images/client/lp_case04.jpg')"></span>
+                        <span class="examples__label">過去事例</span>
+                        <p class="examples__title">新商品を紹介してくれるインフルエンサー</p>
+                        <p class="examples__kiyou"><span class="examples__kiyou__num">150</span>名起用</p>
+                        <p class="examples__oubo">応募<span class="examples__oubo__num">500</span>名</p>
+                    </div>
+                </a>
+            </li>
+
+
+            <li class="examples__item" ng-repeat="newJob in ctrl.newJob | limitTo:4" >
+                <a ng-if="newJob.openFlag == 1" href="">
+                    <span class="examples__spbg usrimg_s" style="background-image: url('/uploaded/job/{{newJob.jobToken}}/{{newJob.mainImg}}')"></span>
+                    <img ng-src="/uploaded/job/{{newJob.jobToken}}/{{newJob.mainImg}}" alt="" />
+                    <div class="examples__inner">
+                        <span class="examples__label nowopen">公開中</span>
+                        <p class="examples__title">{{newJob.jobName}}</p>
+                    </div>
+                </a>
+                <div class="examples__tooltip">
+                    <h3 class="examples__tooltip__h">案件情報</h3>
+                    <p class="examples__tooltip__cmname">
+                        募集企業名：
+                        <span class="name">{{newJob.clientName}}</span>
+                    </p>
+                    <p class="examples__tooltip__cat">
+                        ジャンル：
+                        <span class="cat">{{ctrl.getOfferTypeLabel(newJob.offerType)}}</span>
+                    </p>
+                    <p class="examples__tooltip__people">
+                        募集人数：
+                        <span class="people">{{newJob.applicantCount}}</span>
+                        名
+                    </p>
+                    <p class="examples__tooltip__price">
+                        キャスト報酬：
+                        <span class="price">{{newJob.appearanceFee}}</span>
+                        円
+                    </p>
+                </div>
+            </li>
+
+        </ul>
+
+        <div class="area-modelcase__note">※オファー登録時に非公開設定（キャストのみに公開）を選択することも可能です</div>
+
+
+    </div><!-- area-modelcase -->
+
+
+    <div class="area-company">
+        <h2 class="area-company__h">導入企業例</h2>
+        <p class="area-company__caption">これまで7500を超えるクライアントに登録いただいています。※18年4月時点</p>
+        <img src="/images/client/lp_company1.png" alt="" class="pc"/>
+        <img src="/images/client/lp_company_sp1.png" alt="" class="sp"/>
+        <h3 class="area-company__h2">提携プロダクション・タレント</h3>
+        <img src="/images/client/lp_company2_v2.png" alt="" class="pc"/>
+        <img src="/images/client/lp_company_sp2_2x.png" alt="" class="sp"/>
+    </div><!-- area-company -->
+
+    <div class="area-searchcast">
+        <h2 class="area-searchcast__h">CLOUDCASTINGからのおすすめキャスト</h2>
+        <ul class="area-searchcast__list">
+
+            <li class="area-searchcast__list__item" ng-repeat="feature in ctrl.features | limitTo: 12"><a href="{{feature.path}}">
+                <img src="/images/client/{{feature.image}}" alt="{{feature.label}}" />
+            </a></li>
+            <!--
+            <li class="area-searchcast__list__item"><a href="/feature/casts/">
+                <img src="/images/client/1_bnr_feature_casts.png" alt="" />
+            </a></li>
+            <li class="area-searchcast__list__item"><a href="/feature/instagramers/">
+                <img src="/images/client/2_bnr_feature_instagramers.png" alt="" />
+            </a></li>
+            <li class="area-searchcast__list__item"><a href="/feature/worlds/">
+                <img src="/images/client/3_bnr_feature_worlds.png" alt="" />
+            </a></li>
+            <li class="area-searchcast__list__item"><a href="#">
+                <img src="/images/client/4_bnr_feature_mamas.png" alt="" />
+            </a></li>
+            <li class="area-searchcast__list__item"><a href="#">
+                <img src="/images/client/5_bnr_feature_mens.png" alt="" />
+            </a></li>
+            <li class="area-searchcast__list__item"><a href="#">
+                <img src="/images/client/6_bnr_feature_writers.png" alt="" />
+            </a></li>
+            <li class="area-searchcast__list__item"><a href="#">
+                <img src="/images/client/7_bnr_feature_teen.png" alt="" />
+            </a></li>
+            <li class="area-searchcast__list__item"><a href="#">
+                <img src="/images/client/8_bnr_feature_mrs.png" alt="" />
+            </a></li>
+            <li class="area-searchcast__list__item"><a href="#">
+                <img src="/images/client/9_bnr_feature_mc.png" alt="" />
+            </a></li>
+            <li class="area-searchcast__list__item"><a href="#">
+                <img src="/images/client/10_bnr_feature_narrator.png" alt="" />
+            </a></li>
+            <li class="area-searchcast__list__item"><a href="#">
+                <img src="/images/client/11_bnr_feature_camgal.png" alt="" />
+            </a></li>
+            -->
+        </ul>
+        <a href="/client/home/search/" class="area-searchcast__bnr">キャスト検索へ</a>
+    </div><!-- area-searchcast -->
+
+        <!--/* talent research */-->
+        <div id="talentResearch-link" class="talent-research2">
+            <h2 class="talent-research2__h">タレントリサーチ機能</h2>
+            <p class="talent-research2__catch">ネット上で公開されている情報から、<br />タレントや有名人の活動調査結果をご活用いただけるようになりました</p>
+
+            <div class="talent-research2col">
+                <div class="talent-research2col__img"><img src="/images/client/talent/research-window_x2.png" alt="" /></div>
+                <ul class="talent-researchlist">
+                    <li class="talent-researchlist__item wiki">Wikipedia更新情報</li>
+                    <li class="talent-researchlist__item tv">番組出演情報</li>
+                    <li class="talent-researchlist__item sns">SNS分析情報</li>
+                </ul><!-- .talent-researchlist -->
+            </div><!-- .talent-research2col -->
+            <p class="talent-research__text">※タレントリサーチ機能のご利用はアカウント登録が必要です。</p>
+        </div><!-- .talent-research -->
+
+    <div class="area-faq">
+        <div class="area-faq__gototop"><a href="#"></a></div>
+        <h2 class="area-faq__h">よくある質問</h2>
+
+        <div class="area-faq__box" ng-init="ctrl.qa1 = false" ng-class="{active: ctrl.qa1}">
+            <div class="area-faq__q">
+                <span class="area-faq__prefix">Q.</span>
+                    出演オファーの書き方がわからないですが、どうすればよろしいでしょうか？
+                <a href="javascript:void(0)" class="area-faq__q__btn" ng-click="ctrl.qa1 = !ctrl.qa1"></a>
+            </div>
+            <div class="area-faq__a">
+                <span class="area-faq__prefix">A.</span>
+                事務局でのサポートさせて頂けます。まずは出演オファー情報を登録フォームに沿って、できるだけ詳しく記載し申請を行ってください。キャストに分かりづらい点や不足と思われる点があれば、事務局からご連絡の上、出演オファー掲載までのサポートを行わせていただきます。
+            </div>
+        </div><!-- area-faq__box -->
+        
+        <div class="area-faq__box" ng-init="ctrl.qa2 = false" ng-class="{active: ctrl.qa2}">
+            <div class="area-faq__q">
+                <span class="area-faq__prefix">Q.</span>
+                多人数の起用を検討しています。企画から相談することは出来ますか？
+                <a href="javascript:void(0)" class="area-faq__q__btn" ng-click="ctrl.qa2 = !ctrl.qa2"></a>
+            </div>
+            <div class="area-faq__a">
+                <span class="area-faq__prefix">A.</span>
+                起用予定人数が30名以上である場合、プランニングから運用代行までを承ることも可能です。なお、運用代行を行わせていただく場合、システム利用料に加えて、20％の代行手数料が発生いたします。詳しくは、お問い合わせフォームからご連絡ください。
+            </div>
+        </div><!-- area-faq__box -->
+        
+        <div class="area-faq__box" ng-init="ctrl.qa3 = false" ng-class="{active: ctrl.qa3}">
+            <div class="area-faq__q">
+                <span class="area-faq__prefix">Q.</span>
+                法人でなくても出演オファーを掲載することはできますか？
+                <a href="javascript:void(0)" class="area-faq__q__btn" ng-click="ctrl.qa3 = !ctrl.qa3"></a>
+            </div>
+            <div class="area-faq__a">
+                <span class="area-faq__prefix">A.</span>
+                映像制作などを受託しているカメラマンや映像クリエイターに限り、フリーランスの方でも出演オファーを掲載いただくことができます。個人利用目的の撮影は出演オファーをお受けすることができませんので、あらかじめご了承ください。フリーランスの方には、出演オファー承認の際、身分証明書の提示をお願いしておりますので、早めにオファー登録をいただけるようお願いいたします。
+            </div>
+        </div><!-- area-faq__box -->
+        
+    </div><!-- area-faq -->
+
+    <!--<div th:substituteby="client/home/common/signup :: lp_sighup"></div>-->
+    <!--<footer th:substituteby="client/home/common/footer :: lp_footer"></footer>-->
+    <!--<div th:substituteby="client/home/common/footer_bar :: lp_footer_bar"></div>-->
+        <footer th:substituteby="client/home/common/footer :: footer"></footer>
+
+
+
+    <!--<a href="#" class="lp-gototop" style="display:none;"></a>-->
+
+
+    </div><!-- area-all -->
+
+<script type="text/javascript" th:src="@{/js/client/plugins/bxslider/js/jquery.bxslider.js}"></script>
+<script type="text/javascript" th:src="@{/js/client/plugins/imgliquid/imgLiquid-min.js}"></script>
+
+<script type="text/javascript">
+// <![CDATA[
+    //画面読み込み時のローディング画像
+    $(window).load(function() {
+        $('#loading-block').fadeOut(200);
+    });
+
+    $(function(){
+
+        //plugin imgLiquid
+        $(".img-liquid").imgLiquid({
+            verticalAlign: 'top'
+        });
+
+        //plugin bxslider
+        $('.bxslider').bxSlider({
+            auto: true,
+            mode: 'fade',
+            speed: 1000,
+            randomStart: true
+        });
+
+        //headerスクロールで変化
+        $(window).on('load scroll', function(){
+            if ($(window).scrollTop() > 100 ) {
+                $('.login-header').removeClass('transparent', 1000, "easeOutBounce");
+                $('.area-footer-publish__gototop').removeClass("hidden2");
+            } else {
+                $('.login-header').addClass('transparent', 1000, "easeOutBounce");
+                $('.area-footer-publish__gototop').addClass("hidden2");
+            }
+        });
+
+        var headerHight = 44;
+        // #で始まるアンカーをクリックした場合に処理
+        jQuery('a[href^=#]').click(function() {
+          // スクロールの速度
+          var speed = 400; // ミリ秒
+          // アンカーの値取得
+          var href= jQuery(this).attr("href");
+          // 移動先を取得
+          var target = jQuery(href == "#" || href == "" ? 'html' : href);
+          // 移動先を数値で取得
+          var position = target.offset().top-headerHight; // ※　-headerHightでズレの処理
+          // スムーズスクロール
+          jQuery('body,html').animate({scrollTop:position}, speed, 'swing');
+          return false;
+        });
+
+
+        $(function(){
+
+            $('.lp-home-slider').slick({
+              slidesToShow: 3,
+              arrow: true,
+              autoplay: true,
+              dots: true,
+              prevArrow: '<a class="slick-prev" href="#"></a>',
+              nextArrow: '<a class="slick-next" href="#"></a>',
+              responsive: [
+                {
+                  breakpoint: 769,
+                  settings: {
+                    slidesToShow: 1
+                  }
+                }
+              ]                    
+            });
+
+        });
+
+    });
+// ]]>
+</script>
+
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

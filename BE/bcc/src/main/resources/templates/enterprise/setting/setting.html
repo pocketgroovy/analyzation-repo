@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='setting',pagenamejp='設定',pagenameen='SETTING'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>設定｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/setting.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+
+		<!--/* controller */-->
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/setting/setting-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/setting/template-create-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/setting/template-edit-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* service */-->
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/yubinbango-service.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* resource */-->
+		<script th:src="@{/js/enterprise/resource/template-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/enterprise-account-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* directive */-->
+		<script th:src="@{/js/common/directive/password-match.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* value */-->
+		<script th:src="@{/js/common/value/production-prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<style>
+		.area-entryfilter__th {
+			border: none!important;
+			color: #48485a;
+		}
+		.area-entryfilter__td {
+			padding: 0.5rem!important;
+			color: #323140;
+		}
+		.area-entryfilter__row {
+			border-top: none!important;
+			padding: 0;
+		}
+		.prt-formlist__inputtext textarea {
+			width: 100%;
+			height: 180px;
+			background-color: white;
+			border: none;
+			display: flex;
+			/*font-size: 1.4rem;*/
+			padding: 0 !important;
+		}
+
+		#remarks::-webkit-scrollbar {
+			width: 2px;
+		}
+
+		#remarks::-webkit-scrollbar-track {
+			-webkit-box-shadow: inset 0 0 2px rgba(0,0,0,0.3);
+		}
+
+		#remarks::-webkit-scrollbar-thumb {
+			background-color: darkgrey;
+			outline: 0px solid slategrey;
+		}
+
+	</style>
+	<body ng-controller='SettingController as ctrl' th:attr="ng-init='ctrl.init(\'' + ${message} + '\',' + ${enterpriseProduction} + ',' + ${enterpriseNotification} + ')'">
+		<!-- モーダル include -->
+		<th:block th:include="enterprise/setting/modal/modal_accountcreate_messagetemplate :: modal_accountcreate_messagetemplate" />
+		<th:block th:include="enterprise/setting/modal/modal_accountedit_messagetemplate :: modal_accountedit_messagetemplate" />
+
+		<div class="area-all">
+
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+
+			<div class="area-main">
+				<div class="area-accountinformation">
+					<p class="area-accountinformation__top-text">
+						ご登録の内容をご確認の上、変更がある場合は該当項目を変更してください。<br />
+						登録情報の変更は事務局承認が必要です。変更までに１～２営業日いただくことがございます。予めご了承くださいませ。<br />
+						お急ぎの場合は、弊社サポートデスク（<span class="area-accountinformation__tel">050-3816-4240</span>）までお電話いただけますようお願い申し上げます。
+					</p>
+
+					<ul class="area-accountinformation__page">
+						<li class="area-accountinformation__page__list"><span class="area-accountinformation__page__circle">1</span>登録情報の変更入力</li>
+						<li class="area-accountinformation__page__list"><span class="area-accountinformation__page__circle">2</span>入力内容の確認</li>
+						<li class="area-accountinformation__page__list"><span class="area-accountinformation__page__circle">3</span>変更の申請</li>
+						<li class="area-accountinformation__page__list"><span class="area-accountinformation__page__circle">4</span>事務局承認</li>
+						<li class="area-accountinformation__page__list"><span class="area-accountinformation__page__circle">5</span>変更完了</li>
+					</ul>
+
+					<h2 class="area-accountinformation__h">登録情報の確認・変更</h2>
+					<div class="area-accountinformation__box">
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">エージェントコード</p></div>
+								<div class="prt-formlist__td"><p th:text="${agencyCode}"></p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">エージェントタイプ</p></div>
+								<div class="prt-formlist__td">
+									<p th:if="${auth.isProduction()}">プロダクション</p>
+									<p th:if="${auth.isAgency()}">エージェント</p>
+								</div>
+							</li>
+						</ul>
+					</div>
+
+					<form class="area-accountinformation__box" name="form">
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">アカウント名<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="name" type="text" placeholder="アカウント名" ng-model="ctrl.production.name" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.User).ACCOUNT_NAME_MAX_LENGTH}" ng-required="true" />
+									</div>
+									<p class="prt-formlist__inputerror" ng-show="form.name.$error.required">* アカウント名を入力してください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">アカウント名（カナ）<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="kana" type="text" placeholder="アカウント名（カナ）" ng-model="ctrl.production.kana" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.User).ACCOUNT_NAME_MAX_LENGTH}" ng-required="true" />
+									</div>
+									<p class="prt-formlist__inputerror" ng-show="form.kana.$error.required">* アカウント名（カナ）を入力してください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">パスワード<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="password" type="password" placeholder="パスワード（半角英数8文字以上）" ng-model="ctrl.production.password" ng-required="true"
+												th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_ALPHANUMERIC+'/'},
+													ng-minlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MIN_LENGTH},
+													maxlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MAX_LENGTH}" />
+									</div>
+									<p class="prt-formlist__inputerror" ng-show="form.password.$error.required">* パスワードを入力してください</p>
+									<p class="prt-formlist__inputerror" ng-show="form.password.$error.pattern || form.password.$error.minlength">* パスワード(半角英数8文字以上)を入力してください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">パスワード（確認）<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="passwordConfirm" type="password" placeholder="パスワード（確認）" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MAX_LENGTH}" ng-model="ctrl.production.passwordConfirm" password-match="ctrl.production.password" ng-required="true" />
+									</div>
+									<p class="prt-formlist__inputerror" ng-show="form.passwordConfirm.$error.required">* パスワード（確認）を入力してください</p>
+									<p class="prt-formlist__inputerror" ng-show="form.passwordConfirm.$error.passwordMatch">* パスワードが一致しません</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">メールアドレス<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="email" type="email" placeholder="メールアドレス" ng-model="ctrl.production.email" ng-required="true" />
+									</div>
+									<p class="prt-formlist__inputerror" ng-show="form.email.$error.required">* メールアドレスを入力してください</p>
+									<p class="prt-formlist__inputerror" ng-show="form.email.$error.email">* メールアドレスを正しくご入力ください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">担当者名<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="staffName" type="text" placeholder="担当者名" ng-model="ctrl.production.staffName" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.User).NAME_MAX_LENGTH}" ng-required="true" />
+									</div>
+									<p class="prt-formlist__inputerror" ng-show="form.staffName.$error.required">* 担当者名を入力してください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">担当者名（カナ）<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="staffNameKana" type="text" placeholder="担当者名（カナ）" ng-model="ctrl.production.staffNameKana" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.User).NAME_MAX_LENGTH}" ng-required="true" />
+									</div>
+									<p class="prt-formlist__inputerror" ng-show="form.staffNameKana.$error.required">* 担当者名（カナ）を入力してください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">電話番号<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="tel" type="text" placeholder="電話番号" ng-model="ctrl.production.tel" ng-pattern="/^[0-9\-]+$/" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.User).TEL_FAX_MAX_LENGTH}" ng-required="true" />
+									</div>
+									<p class="prt-formlist__inputcaption">電話番号(半角数字とハイフンのみ)を入力してください 例）050-3816-4240</p>
+									<p class="prt-formlist__inputerror" ng-show="form.tel.$error.required">* 電話番号を入力してください</p>
+									<p class="prt-formlist__inputerror" ng-show="form.tel.$error.pattern">* 電話番号(半角数字とハイフンのみ)を入力してください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">FAX番号</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="fax" type="text" placeholder="FAX番号" ng-model="ctrl.production.fax" ng-pattern="/^[0-9\-]+$/" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.User).TEL_FAX_MAX_LENGTH}" />
+									</div>
+									<p class="prt-formlist__inputcaption">FAX番号(半角数字とハイフンのみ)を入力してください 例）050-3816-4240</p>
+									<p class="prt-formlist__inputerror" ng-show="form.fax.$error.pattern">* FAX番号(半角数字とハイフンのみ)を入力してください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">郵便番号<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext" style="max-width: 540px; display: flex">
+										<input name="zip" type="text" placeholder="153-0064" ng-model="ctrl.production.zip" pattern="\d{3}-\d{4}" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.User).ZIP_MAX_LENGTH}" ng-required="true" ng-blur="ctrl.getYubinbango()"/>
+										<p class="area-accountinformation__change-box__btn">
+											<a style="padding: 1rem 0; width: 137px; font-size: 14px" href="javascript:void(0)" ng-click="ctrl.getAddressFromzipcode()">住所自動入力</a>
+										</p>
+									</div>
+									<p class="prt-formlist__inputcaption">郵便番号(半角数字とハイフンのみ)を入力してください 例）153-0064</p>
+									<p class="prt-formlist__inputerror" ng-show="form.zip.$error.required">* 郵便番号を入力してください</p>
+									<p class="prt-formlist__inputerror" ng-show="form.zip.$error.pattern">* 郵便番号(半角数字とハイフンのみ)を入力してください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">都道府県<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<label name="prefectureName" class="prt-formselect">
+										<select name="prefectureName" ng-model="ctrl.production.prefectureName" ng-options="prefecture.value as prefecture.value for prefecture in ctrl.prefectureValue" ng-required="true">
+											<option value="">-- 選択してください --</option>
+										</select>
+									</label><!-- .prt-formselect -->
+									<p class="prt-formlist__inputerror" ng-show="form.prefectureName.$error.required">* 都道府県を入力してください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">住所１<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="address1" type="text" placeholder="港区芝公園" ng-model="ctrl.production.address1" ng-required="true" />
+									</div>
+									<p class="prt-formlist__inputcaption">住所（市区町村）</p>
+									<p class="prt-formlist__inputerror" ng-show="form.address1.$error.required">* 住所１を入力してください</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">住所２<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<input name="address2" type="text" placeholder="4-6-8 bijin-BLDG." ng-model="ctrl.production.address2" ng-required="true" />
+									</div>
+									<p class="prt-formlist__inputcaption"> 番地・建物名</p>
+									<p class="prt-formlist__inputerror" ng-show="form.address2.$error.required">* 住所２を入力してください</p>
+								</div>
+							</li>
+						</ul>
+					</form>
+
+					<div class="area-accountinformation__change-box">
+						<p class="area-accountinformation__change-box__annotation">
+							登録情報の変更は事務局承認が必要です。変更までに１～２営業日いただくことがございます。予めご了承くださいませ。<br />
+							お急ぎの場合は、弊社サポートデスク（<span class="area-accountinformation__tel">050-3816-4240</span>）までお電話いただけますようお願い申し上げます。
+						</p>
+						<p class="area-accountinformation__change-box__btn" ng-class="{'area-accountinformation__change-box__btn--disabled': !form.$valid}">
+							<a href="javascript:void(0)" ng-click="ctrl.mail()">変更を申請する</a>
+						</p>
+					</div>
+
+					<div ng-if="!ctrl.notification.isAgency">
+						<h2 class="area-accountinformation__h">振込口座・課税事業者登録番号</h2>
+
+						<div class="area-accountinformation__box">
+							<ul class="prt-formlist">
+								<li class="prt-formlist__item">
+									<div class="prt-formlist__th"><p class="prt-formlist__h">振込口座</p></div>
+									<div class="prt-formlist__td">
+										<div ng-if="ctrl.bankAccount">
+											<div ng-if="ctrl.bankAccount.accountNameType" class="area-entryfilter__row">
+												<b class="area-entryfilter__th">口座名義区分</b>
+												<p class="area-entryfilter__td" ng-bind="ctrl.bankAccount.accountNameType"></p>
+											</div>
+											<div ng-if="ctrl.bankAccount.businessCode" class="area-entryfilter__row">
+												<b class="area-entryfilter__th">法人名義</b>
+												<p class="area-entryfilter__td" ng-bind="ctrl.bankAccount.businessCode"></p>
+											</div>
+											<div ng-if="ctrl.bankAccount.bankName" class="area-entryfilter__row">
+												<b class="area-entryfilter__th">金融機関</b>
+												<p class="area-entryfilter__td" ng-bind="ctrl.bankAccount.bankName"></p>
+											</div>
+											<div ng-if="ctrl.bankAccount.branchName" class="area-entryfilter__row">
+												<b class="area-entryfilter__th">支店名</b>
+												<p class="area-entryfilter__td" ng-bind="ctrl.bankAccount.branchName"></p>
+											</div>
+											<div ng-if="ctrl.bankAccount.accountType" class="area-entryfilter__row">
+												<b class="area-entryfilter__th">口座の種類</b>
+												<p class="area-entryfilter__td" ng-bind="ctrl.bankAccount.accountType"></p>
+											</div>
+											<div ng-if="ctrl.bankAccount.accountNumber" class="area-entryfilter__row">
+												<b class="area-entryfilter__th">口座番号</b>
+												<p class="area-entryfilter__td" ng-bind="ctrl.bankAccount.accountNumber"></p>
+											</div>
+											<div ng-if="ctrl.bankAccount.accountHolderNameKana" class="area-entryfilter__row">
+												<b class="area-entryfilter__th">口座名義（カナ）</b>
+												<p class="area-entryfilter__td" ng-bind="ctrl.bankAccount.accountHolderNameKana"></p>
+											</div>
+											<div ng-if="ctrl.bankAccount.accountHolderName" class="area-entryfilter__row">
+												<b class="area-entryfilter__th">口座名義（全角）</b>
+												<p class="area-entryfilter__td" ng-bind="ctrl.bankAccount.accountHolderName"></p>
+											</div>
+<!--											<div class="area-entryfilter__row">-->
+<!--												<b style="align-items: flex-start" class="area-entryfilter__th">備考</b>-->
+<!--												<div class="prt-formlist__inputtext area-entryfilter__td ng-binding">-->
+<!--													<textarea-->
+<!--															id="remarks"-->
+<!--															class="area-entryfilter__td ng-pristine ng-touched"-->
+<!--															style="height: 100%; color: #323140!important; font-size: 14px!important;"-->
+<!--															ng-bind="ctrl.bankAccount.remarks"-->
+<!--															cols="30"-->
+<!--															rows="5"-->
+<!--															readonly>-->
+<!--													</textarea>-->
+<!--												</div>-->
+<!--											</div>-->
+										</div>
+										<div class="area-entryfilter__row" ng-if="ctrl.bankAccount == ''">
+											<p>登録されていません</p>
+										</div>
+									</div>
+								</li>
+								<li class="prt-formlist__item">
+									<div class="prt-formlist__th"><p class="prt-formlist__h">適格請求書発行課税事業者登録番号</p></div>
+									<div class="prt-formlist__td">
+										<div class="area-entryfilter__row" ng-if="ctrl.bankAccount == ''"><p>登録されていません</p></div>
+										<div class="area-entryfilter__row" style="display: flex; align-items: center" ng-if="ctrl.bankAccount">
+											<span style="color: #48485a;">T</span>
+											<p ng-bind="ctrl.bankAccount.taxCode"></p>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+						<div class="area-accountinformation__change-box">
+							<p class="area-accountinformation__change-box__annotation">
+								登録情報の変更は事務局承認が必要です。変更までに１～２営業日いただくことがございます。予めご了承くださいませ。<br />
+								お急ぎの場合は、弊社サポートデスク（<span class="area-accountinformation__tel">03-3433-6688</span>）までお電話いただけますようお願い申し上げます。
+							</p>
+							<p class="area-accountinformation__change-box__btn">
+								<a href="javascript:void(0)" ng-click="ctrl.contact()">お問い合わせ</a>
+							</p>
+						</div>
+					</div>
+
+
+
+
+
+					<h2 class="area-accountinformation__h" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">詳細設定</h2>
+					<form class="area-accountinformation__box" name="form2" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">お知らせをLINEで受け取る</p></div>
+								<div class="prt-formlist__td">
+									<p class="area-accountinformation__line">
+										<a href="javascript:void(0)" ng-click="ctrl.LineAuthentication()">LINE連携</a>
+									</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item" th:if="${auth.isProduction()}">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">キャストへの報酬表示</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input id="displayCastFeeFlgOn" name="price" type="radio" ng-checked="ctrl.production2.displayCastFeeFlg" ng-click="ctrl.clickDisplayCastFeeFlg()" />
+											<label for="displayCastFeeFlgOn">する</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input id="displayCastFeeFlgOff" name="price" type="radio" ng-checked="!ctrl.production2.displayCastFeeFlg" ng-click="ctrl.clickDisplayCastFeeFlg()" />
+											<label for="displayCastFeeFlgOff">しない</label>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item" th:if="${auth.isProduction()}">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">キャストへの報酬率</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formnum">
+										<input name="price" type="text" placeholder="100" ng-model="ctrl.production2.castFeeRatio" ng-pattern="/^[0-9]+$/" maxlength='3' th:attr="max=${T(jp.cloudcasting.bijin.portal.Constants.Client).RATIO_MAX_SIZE}" />
+										<span class="prt-formnum__unit">%</span>
+									</div>
+									<p class="prt-formlist__inputerror" ng-show="ctrl.castFeeRatioInvalid">* 0 ~ 100を入力してください</p>
+								</div>
+							</li>
+						</ul>
+					</form>
+					<div class="area-accountinformation__change-box" th:if="${auth.isProduction()}">
+						<p class="area-accountinformation__change-box__btn" ng-class="{'area-accountinformation__change-box__btn--disabled': !form2.$valid || ctrl.castFeeRatioInvalid}">
+							<a href="javascript:void(0)" ng-click="ctrl.save()">保存</a>
+						</p>
+					</div>
+
+					<h2 class="area-accountinformation__h" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">通知メール設定</h2>
+					<p class="area-accountinformation__form3__annotation" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+						お知らせ通知を受け取るタイミングを設定できます。<br />
+						お知らせ通知は登録されているメールアドレスに届きます。LINE登録がある場合、LINEでもお知らせを受け取ることができます。<br />
+						通知タイミングの設定に関わらず、サービスからの重要なお知らせが登録メールアドレスに届く場合がございます
+					</p>
+					<form class="area-accountinformation__box" id="form3" name="form3" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item" th:if="${auth.isProduction()}">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">所属するキャストの起用が確定した場合</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input id="castAppointmentNotificationFlgOn" name="castAppointmentNotificationFlg" type="radio" ng-model="ctrl.notification.castAppointmentNotificationFlg" ng-checked="ctrl.notification.castAppointmentNotificationFlg == 1" value="1"/>
+											<label for="castAppointmentNotificationFlgOn">受信する</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input id="castAppointmentNotificationFlgOff" name="castAppointmentNotificationFlg" type="radio" ng-model="ctrl.notification.castAppointmentNotificationFlg" ng-checked="ctrl.notification.castAppointmentNotificationFlg == 0" value="0"/>
+											<label for="castAppointmentNotificationFlgOff">受信しない</label>
+										</div>
+									</div>
+								</div>
+							</li>
+
+							<li class="prt-formlist__item" th:if="${auth.isProduction()}">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">所属するキャストへのメッセージが届いた場合</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input id="messageToCastNotificationFlgOn" name="messageToCastNotificationFlg" type="radio" ng-model="ctrl.notification.messageToCastNotificationFlg" ng-checked="ctrl.notification.messageToCastNotificationFlg == 1" value="1"/>
+											<label for="messageToCastNotificationFlgOn">受信する</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input id="messageToCastNotificationFlgOff" name="messageToCastNotificationFlg" type="radio" ng-model="ctrl.notification.messageToCastNotificationFlg" ng-checked="ctrl.notification.messageToCastNotificationFlg == 0" value="0"/>
+											<label for="messageToCastNotificationFlgOff">受信しない</label>
+										</div>
+									</div>
+								</div>
+							</li>
+
+							<li class="prt-formlist__item" th:if="${auth.isProduction()}">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">所属するキャストへのオファーが届いた場合</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input id="offerToCastNotificationFlgOn" name="offerToCastNotificationFlg" type="radio" ng-model="ctrl.notification.offerToCastNotificationFlg" ng-checked="ctrl.notification.offerToCastNotificationFlg == 1" value="1"/>
+											<label for="offerToCastNotificationFlgOn">受信する</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input id="offerToCastNotificationFlgOff" name="offerToCastNotificationFlg" type="radio" ng-model="ctrl.notification.offerToCastNotificationFlg" ng-checked="ctrl.notification.offerToCastNotificationFlg == 0" value="0"/>
+											<label for="offerToCastNotificationFlgOff">受信しない</label>
+										</div>
+									</div>
+								</div>
+							</li>
+
+							<li class="prt-formlist__item" ng-if="ctrl.isMessageToEnterpriseNotificationEnabled">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">キャストから運営者にメッセージが届いた場合</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input id="messageToEnterpriseNotificationFlgOn" name="messageToEnterpriseNotificationFlg" type="radio" ng-model="ctrl.notification.messageToEnterpriseNotificationFlg" ng-checked="ctrl.notification.messageToEnterpriseNotificationFlg == 1" ng-value="1"/>
+											<label for="messageToEnterpriseNotificationFlgOn">受信する</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input id="messageToEnterpriseNotificationFlgOff" name="messageToEnterpriseNotificationFlg" type="radio" ng-model="ctrl.notification.messageToEnterpriseNotificationFlg" ng-checked="ctrl.notification.messageToEnterpriseNotificationFlg == 0" ng-value="0"/>
+											<label for="messageToEnterpriseNotificationFlgOff">受信しない</label>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul>
+
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">受信対象</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input id="lineOnlyNotificationFlgOn" name="lineOnlyNotificationFlg" type="radio" ng-model="ctrl.notification.lineOnlyNotificationFlg" ng-checked="ctrl.notification.lineOnlyNotificationFlg == 0" value="0"/>
+											<label for="lineOnlyNotificationFlgOn">メールとLINEで受け取る</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input id="lineOnlyNotificationFlgOff" name="lineOnlyNotificationFlg" type="radio" ng-model="ctrl.notification.lineOnlyNotificationFlg" ng-checked="ctrl.notification.lineOnlyNotificationFlg == 1" value="1"/>
+											<label for="lineOnlyNotificationFlgOff">LINEのみ受信する</label>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul>
+					</form>
+					<div class="area-accountinformation__change-box" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+						<p class="area-accountinformation__change-box__btn" ng-class="">
+							<a href="javascript:void(0)" ng-click="ctrl.updateNotification()">通知設定を保存</a>
+						</p>
+					</div>
+
+					<div id="link-message" class="area-accountinformation__flex" th:if="${(user.isProduction() || (user.isAgency() &amp;&amp; user.agency.authorityLevel == 2))}">
+						<div class="area-accountinformation__flex__inner">
+							<h2 class="area-accountinformation__h">メッセージテンプレート</h2>
+							<p class="area-accountinformation__flex__kome">※メッセージテンプレは最大10件まで登録することができます</p>
+						</div>
+						<p class="area-accountinformation__flex__newbtn" th:if="${#lists.size(enterpriseTemplates) &lt; 10}">
+							<a href="javascript:void(0)" ng-click="ctrl.createTemplate()">新規作成</a>
+						</p>
+					</div>
+					<div class="area-accountinformation__box" th:if="${(user.isProduction() || (user.isAgency() &amp;&amp; user.agency.authorityLevel == 2))}">
+						<ul class="area-accountinformation__template">
+							<li class="area-accountinformation__template__item area-accountinformation__template__item--top">
+								<div class="area-accountinformation__template__th area-accountinformation__template__th--top">
+									<p class="area-accountinformation__template__h area-accountinformation__template__h--top">タイトル</p>
+								</div>
+								<div class="area-accountinformation__template__td area-accountinformation__template__td--top">
+									<p class="area-accountinformation__template__h--top">編集</p>
+								</div>
+								<div class="area-accountinformation__template__td area-accountinformation__template__td--top">
+									<p class="area-accountinformation__template__h--top">削除</p>
+								</div>
+							</li>
+							<li class="area-accountinformation__template__item" th:each="template : ${enterpriseTemplates}" th:object="${template}">
+								<div class="area-accountinformation__template__th">
+									<p class="area-accountinformation__template__h" th:text="*{title}"></p>
+								</div>
+								<div class="area-accountinformation__template__td">
+									<p class="area-accountinformation__template__btn area-accountinformation__template__btn--blue">
+										<a href="javascript:void(0)" th:attr="ng-click='ctrl.editTemplate(' + *{id} + ')'">編集</a>
+									</p>
+								</div>
+								<div class="area-accountinformation__template__td">
+									<p class="area-accountinformation__template__btn area-accountinformation__template__btn--gray">
+										<a href="javascript:void(0)" th:attr="ng-click='ctrl.deleteTemplate(' + *{id} + ')'">削除</a>
+									</p>
+								</div>
+							</li>
+						</ul>
+					</div>
+				</div><!-- .area-accountinformation -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+		</div><!-- .area-all -->
+
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

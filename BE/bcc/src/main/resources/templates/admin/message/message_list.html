@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='message'">
+	<body ng-controller='MessageController as ctrl' th:attr="ng-init='ctrl.page='+${page}" >
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="admin/message/message_details_modal :: details_modal" />
+			<th:block th:include="admin/job/job_edit_modal :: edit_modal" />
+			<th:block th:include="admin/job/job_cancel_modal :: cancel_modal" />
+			<th:block th:include="admin/job/job_detail_modal :: detail_modal" />
+			<th:block th:include="admin/job/job_subscriber_modal :: subscriber_modal" />
+			<th:block th:include="admin/subscriber/subscriber_decision_modal :: decision_modal" />
+			<th:block th:include="admin/subscriber/subscriber_detail_modal :: subscriber_detail_modal" />
+			<th:block th:include="admin/offer/offer_decision_modal :: offer_decision_modal"/>
+			<th:block th:include="admin/message/add_fee_modal :: add_fee_modal" />
+			<th:block th:include="admin/job/job_multiple_message_list_modal :: job_multiple_message_list_modal" />
+			<th:block th:include="admin/job/job_multiple_message_edit_modal :: job_multiple_message_edit_modal" />
+			<!-- モーダル END -->
+
+			<header>
+				<span class="entypo-mail icon-ll"></span> メッセージ管理
+			</header>
+
+			<!--案件画面メイン -->
+			<div class="block">
+				<form name="myForm" ng-submit="!ctrl.searchParam.pref || !myForm.$valid || ctrl.searchAgeHeightPref()">
+					<div class="message-block">
+						<section class="form search2"><!-- 検索 -->
+							<table>
+								<tbody>
+									<tr>
+										<td class="narrow">
+											<span style="display: block;margin-bottom: 5px; font-weight:bold; margin-top: 20px;">ステータスで絞り込む：</span>
+											<div>
+												<bootstrap-select class="btn-white client-jobsearch-bselect" ng-model="ctrl.subscriberSortValue" bootstrap-select-options="ctrl.subscriberStatus" bootstrap-select-change="ctrl.sortSearch()" ng-init="ctrl.subscriberSortValue = '0'" />
+											</div>
+										</td>
+
+										<td class="narrow">
+											<span style="display: block;margin-bottom: 5px; font-weight:bold;">オファー名：</span>
+											<div style="display: flex">
+												<input class="btn-white form-control" ng-model="ctrl.searchjob" type="text" name="" value="" placeholder="部分一致" style="width: 220px; display:inline; padding-top:2px; height: 42px;" />&nbsp;&nbsp;&nbsp;
+												<a class="btn btn-green control-label" type="submit" ng-click="ctrl.sortSearch()">検索</a>&nbsp;&nbsp;&nbsp;
+											</div>
+										</td>
+
+										<td class="narrow">
+											<span style="display: block;margin-bottom: 5px; font-weight:bold;">キャスト名：</span>
+											<div style="display: flex">
+												<input class="btn-white form-control" ng-model="ctrl.searchCast" type="text" name="" value="" placeholder="部分一致" style="width: 220px; display:inline; padding-top:2px; height: 42px;" />&nbsp;&nbsp;&nbsp;
+												<a class="btn btn-green control-label" type="submit" ng-click="ctrl.sortSearch()">検索</a>&nbsp;&nbsp;&nbsp;
+											</div>
+										</td>
+
+									</tr>
+									<tr>
+										<td style="border-right: solid 1px #ddd;"></td>
+										<td class="narrow">
+											<span style="display: block;margin-bottom: 5px; font-weight:bold;">オファーID：</span>
+											<div style="display: flex">
+												<input class="btn-white form-control" ng-model="ctrl.searchJobId" type="text" name="" value="" placeholder="完全一致" style="width: 220px; display:inline; padding-top:2px; height: 42px;" />&nbsp;&nbsp;&nbsp;
+												<a class="btn btn-green control-label" type="submit" ng-click="ctrl.sortSearch()">検索</a>&nbsp;&nbsp;&nbsp;
+											</div>
+										</td>
+										<td class="narrow">
+											<span style="display: block;margin-bottom: 5px; font-weight:bold;">プロフィールコード：</span>
+											<div style="display: flex">
+												<input class="btn-white form-control" ng-model="ctrl.searchProfileCode" type="text" name="" value="" placeholder="完全一致" style="width: 220px; display:inline; padding-top:2px; height: 42px;" />&nbsp;&nbsp;&nbsp;
+												<a class="btn btn-green control-label" type="submit" ng-click="ctrl.sortSearch()">検索</a>&nbsp;&nbsp;&nbsp;
+											</div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</section>
+
+						<div class="search-block-wrap"><!-- pagination上 -->
+							<table style="width:100%;">
+								<tr>
+									<td>
+										<div class="search-result-number">{{ctrl.page.totalElements}}人<span>が該当いたしました</span></div>
+									</td>
+									<td style="text-align:right">
+										<div class='tac' style="text-align: right !important;">
+											<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+										</div>
+										<div style="margin-top: -40px; margin-bottom: 40px;">
+											{{ctrl.page.totalElements}}件中
+											<span ng-if="ctrl.page.number == 0">{{((ctrl.page.number) * 20)+1}}</span>
+											<span ng-if="ctrl.page.number != 0">{{((ctrl.page.number-1) * 20)+1}}</span>〜
+											<span ng-if="ctrl.page.number != 0">{{((ctrl.page.number-1) * 20)+ctrl.page.numberOfElements}}</span>
+											<span ng-if="ctrl.page.number == 0">{{((ctrl.page.number) * 20)+ctrl.page.numberOfElements}}</span>
+											件表示
+										</div>
+									</td>
+								</tr>
+							</table>
+						</div><!-- /.search-block-wrap -->
+
+						<div class="search-block-wrap"><!-- 並び替え -->
+							<div class="sort-block-head">
+								<table>
+									<tr>
+										<td>並び替え：</td>
+										<td>
+											新着順&nbsp;
+											<a href="javascript:void(0);" class="icon-forward" ng-click="ctrl.sort('updateTime','desc')"></a>&nbsp;
+											<a href="javascript:void(0);" class="icon-reverse" ng-click="ctrl.sort('updateTime','asc')"></a>&nbsp;
+										</td>
+										<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+										<td>
+											ステータス&nbsp;
+											<a href="javascript:void(0);" class="icon-forward" ng-click="ctrl.sort('status','desc')"></a>&nbsp;
+											<a href="javascript:void(0);" class="icon-reverse" ng-click="ctrl.sort('status','asc')"></a>&nbsp;
+										</td>
+										<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+										<td>
+											メッセージ未読&nbsp;
+											<a href="javascript:void(0);" class="icon-forward" ng-click="ctrl.sort('readFlag','desc')"></a>&nbsp;
+											<a href="javascript:void(0);" class="icon-reverse" ng-click="ctrl.sort('readFlag','asc')"></a>&nbsp;
+										</td>
+									</tr>
+								</table>
+							</div><!-- /.sort-block-head -->
+						</div><!-- /.search-block-wrap -->
+
+						<table class="table table-striped"><!-- 表 -->
+							<tbody>
+								<tr ng-repeat="message in ctrl.page.content">
+									<td class="img-td">
+										<div class="img-wrap">
+											<img class="img-in-list" ng-if="message.imagePath" ng-src="{{ctrl.changeUrlImageToIcon(message.imagePath)}}" />
+											<img class="img-in-list" ng-if="!message.imagePath" src="/images/no-image.png" />
+										</div>
+									</td>
+
+									<td class="title-td">
+										<a ng-click="ctrl.openProfilePage('/profile/'+ message.profileCode)" class="name" style="cursor: pointer" ng-bind="message.subscriberNickname"></a>
+										<p ng-bind="message.profileCode"></p>
+										<p><a href="javascript:void(0);" ng-click="ctrl.openJobDetailModal(message)" class="title" ng-bind="message.jobName"></a></p>
+									</td>
+
+									<!-- 合否ステータスによる振り分け(募集) -->
+									<td class="c" ng-if="message.subscriberId != null">
+										<img ng-if="message.subscriberStatus == 3" src="/images/label/label_kentocyu.png" alt="検討中" />
+										<img ng-if="message.subscriberStatus == 2 &amp;&amp; message.settlementStatus == 0" src="/images/label/label_seiritsu_machi.png" alt="成立 決済待ち" style="cursor: pointer" ng-click="ctrl.openDecisionModal(message)"/>
+										<img ng-if="message.subscriberStatus == 2 &amp;&amp; message.settlementStatus > 0" src="/images/label/label_seiritsu_kanryo.png" alt="成立 決済完了" style="cursor: pointer" ng-click="ctrl.openDecisionModal(message)"/>
+									</td>
+
+									<!-- 合否ステータスによる振り分け(指名) -->
+									<td class="c" ng-if="message.subscriberId == null">
+										<img ng-if="message.subscriberStatus == 7" src="/images/label/label_kentocyu.png" alt="検討中" />
+										<img ng-if="message.subscriberStatus == 8 || message.subscriberStatus == 9" src="/images/label/label_seiritsu_machi.png" alt="成立 決済待ち" style="cursor: pointer" ng-click="ctrl.openOfferDecisionModal(message)"/>
+										<img ng-if="message.subscriberStatus == 10" src="/images/label/label_seiritsu_kanryo.png" alt="成立 決済完了" style="cursor: pointer" ng-click="ctrl.openOfferDecisionModal(message)"/>
+									</td>
+
+									<td class="btn-td">
+										<div class="date">{{message.latestUpdate | date:'yyyy/MM/dd HH:mm'}}</div>
+										<div>&nbsp;</div>
+										<a href="javascript:void(0);" ng-if="message.modelHasUnreadMessages" ng-click="ctrl.openDetailModal(message)" class="btn-message midoku"><span class="entypo-chat icon-l"> 未読あり</span></a>
+										<a href="javascript:void(0);" ng-if="!message.modelHasUnreadMessages" ng-click="ctrl.openDetailModal(message)" class="btn-message"><span class="entypo-chat icon-l"> メッセージ</span></a>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+
+						<table style="width:100%;"><!-- pagination下 -->
+							<tr>
+								<td style="text-align:right">
+									<div class='tac' style="text-align: center !important;">
+										<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+									</div>
+								</td>
+							</tr>
+						</table>
+					</div><!-- /.message-block -->
+				</form>
+			</div><!-- /.block -->
+		</article>
+	</body>
+</html>

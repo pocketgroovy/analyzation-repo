@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}" th:with="active='payment'">
+<head>
+    <link rel="stylesheet" th:href="@{/css/model/cast_offer_payment_detail.css(v=${@environment.getProperty('content.version')})}" />
+</head>
+<body ng-controller='PaymentDetailController as ctrl'
+      th:attr="ng-init='ctrl.job='+${job}+';ctrl.subscriber='+${subscriber}+';ctrl.offer='+${offer}+';ctrl.auth='+${auth}+';
+                        ctrl.client='+${client}+';ctrl.cntReporter='+${cntReporter}+';ctrl.updateOrder='+${updateOrder}">
+<article layout:fragment="contents" class="main" id="layout">
+
+    <!--/* header */-->
+    <th:block th:include="model/common/header :: header" />
+
+            <div class="area-all">
+
+                <div class="area-wrap">
+                    <div style="display: flex">
+                        <div class="text-head-container" style="width: 75%">
+                            <p class="history-head-text" ng-if="ctrl.cntReporter > 0" style="padding-left: 75px">支払い申請済　明細書</p>
+                        </div>
+                        <div class="print-container" style="width: 25%; padding: 20px 0 20px 20px; text-align: -webkit-center">
+                            <a class="print-btn" href="javascript:void(0)" onclick="window.print(); return false;" >印刷する</a>
+                        </div>
+                    </div>
+                    <p class="history-head-text" ng-if="ctrl.cntReporter == 0">【未払い】出演完了報告待ち未確定 明細書</p>
+                    <div class="history-box">
+                        <h2 class="history-box__h">オファー名</h2>
+                        <ul class="history-table">
+                            <li class="history-table__row">
+                                <div class="history-table__row__item">{{ctrl.job.jobName}}</div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">出演した日</div>
+                                <div class="history-table__td" ng-if="ctrl.cntReporter > 0">{{ctrl.job.operatedDatetime | date:'yyyy/MM/dd'}}</div>
+                                <div class="history-table__td" ng-if="ctrl.cntReporter == 0"><span class="history-box__important">出演完了待ち</span></div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__row__item">
+                                    <span ng-if="ctrl.cntReporter == 0">※完了報告が遅れた場合、お支払いが遅くなる可能性がございます。予めご了承ください。</span></div>
+                            </li>
+                            <!--【未払い】出演完了報告待ち未確定の場合 -->
+                        </ul>
+                    </div><!-- history-box -->
+
+                    <div class="history-box">
+                        <div class="history-box__f">
+                            <h2 class="history-box__h">支払い情報</h2>
+                        </div>
+                        <ul class="history-table" ng-init="ctrl.managementCost = (ctrl.job.appearanceFee * 0.1)">
+                            <li class="history-table__row">
+                                <div class="history-table__th">報酬（ギャラ）</div>
+                                <div class="history-table__td" ng-if="ctrl.auth.displayCastFeeFlg">{{ctrl.calcFee(ctrl.job.appearanceFee, ctrl.auth.castFeeRatio) | number}}円（税込）</div>
+                                <div class="history-table__td" ng-if="!ctrl.auth.displayCastFeeFlg"></div>
+                            </li>
+                            <div ng-repeat="increase in ctrl.updateOrder" ng-if="ctrl.auth.displayCastFeeFlg">
+                                <li class="history-table__row">
+                                    <div class="history-table__th">増額報酬{{$index+1}}</div>
+                                    <div class="history-table__td" ng-if="increase.addFee &amp;&amp; increase.increaseFlag">{{ctrl.calcFee(increase.addFee, ctrl.auth.castFeeRatio) | number}}円（税込）
+                                        <a href="javascript:void(0);" ng-click="ctrl.addFeePage($index)">詳細を確認する</a>
+                                    </div>
+                                </li>
+                                <li class="history-table__row history-table__togglearea" ng-if="ctrl.isDetailAddFee[$index]">
+                                    <div class="history-table__togglearea__inner">
+                                        <h2 class="history-box__h">増額報酬</h2>
+                                        <ul class="history-table">
+                                            <li class="history-table__row">
+                                                <div class="history-table__th">増額報酬</div>
+                                                <div class="history-table__td">{{ctrl.calcFee(increase.addFee, ctrl.auth.castFeeRatio) | number}}円（税込）</div>
+                                            </li>
+                                            <li class="history-table__row">
+                                                <div class="history-table__th">増額条件</div>
+                                                <div class="history-table__td" ng-if="increase.increaseCondition" ng-bind-html="increase.increaseCondition | nl2br"></div>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </li>
+                            </div>
+                            <li class="history-table__row">
+                                <div class="history-table__th">CCサービス利用料</div>
+                                <div class="history-table__td" ng-if="ctrl.subscriber &amp;&amp; ctrl.auth.displayCastFeeFlg">△{{ctrl.calcServiceCommission(ctrl.subscriber.castServiceCommission, ctrl.updateOrder) | number}}円（税込）</div>
+                                <div class="history-table__td" ng-if="ctrl.offer &amp;&amp; ctrl.auth.displayCastFeeFlg">△０円（税込）</div>
+                                <div class="history-table__td" ng-if="!ctrl.auth.displayCastFeeFlg"></div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">源泉徴収額</div>
+                                <div class="history-table__td" ng-if="ctrl.auth.displayCastFeeFlg">△{{ctrl.calcFee(ctrl.getTaxCost(ctrl.job.taxCost), ctrl.auth.castFeeRatio) | number}}円</div>
+                                <div class="history-table__td" ng-if="!ctrl.auth.displayCastFeeFlg"></div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">お支払い金額</div>
+                                <div class="history-table__td" ng-if="ctrl.subscriber &amp;&amp; ctrl.auth.displayCastFeeFlg">{{(ctrl.calcFee(ctrl.castCost(ctrl.updateOrder), ctrl.auth.castFeeRatio) - ctrl.calcServiceCommission(ctrl.subscriber.castServiceCommission, ctrl.updateOrder)) | number}}円</div>
+                                <div class="history-table__td" ng-if="ctrl.offer &amp;&amp; ctrl.auth.displayCastFeeFlg">{{(ctrl.calcFee(ctrl.castCost(ctrl.updateOrder), ctrl.auth.castFeeRatio) | number)}}円</div>
+                                <div class="history-table__td" ng-if="!ctrl.auth.displayCastFeeFlg"></div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">支払い予定日</div>
+                                <div class="history-table__td" ng-if="ctrl.cntReporter == 0">出演完了報告待ちにつき未確定</div>
+                                <div class="history-table__td" ng-if="ctrl.offer &amp;&amp; ctrl.cntReporter &gt; 0">{{ctrl.offer.workEndDatetime != null ? ctrl.getPaymentMonth(ctrl.offer.workEndDatetime) : ctrl.getPaymentMonth(ctrl.job.workEndDatetime) | date:'yyyy年M月末'}}</div>
+                                <div class="history-table__td" ng-if="ctrl.subscriber &amp;&amp; ctrl.cntReporter &gt; 0">{{ctrl.subscriber.workEndDatetime != null ? ctrl.getPaymentMonth(ctrl.subscriber.workEndDatetime) : ctrl.getPaymentMonth(ctrl.job.workEndDatetime) | date:'yyyy年M月末'}}</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="history-box">
+                        <div class="history-box__f">
+                            <h2 class="history-box__h">オファー詳細</h2>
+                            <div class="history-box__f__item"><a href="javascript:void(0);" ng-click="ctrl.getJobDetailPage()">オファー内容</a></div>
+                        </div>
+                        <ul class="history-table" ng-init="ctrl.managementCost = (ctrl.job.appearanceFee * 0.1)">
+                            <li class="history-table__row">
+                                <div class="history-table__th">オファーID</div>
+                                <div class="history-table__td">{{ctrl.job.jobToken}}</div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">企業名</div>
+                                <div class="history-table__td">{{ctrl.client.name}}</div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">企業URL</div>
+                                <div class="history-table__td"><a ng-href="{{ctrl.client.url}}">{{ctrl.client.url}}</a></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="history-box">
+                        <h2 class="history-box__h">契約に関する詳細</h2>
+                        <ul class="history-table">
+                            <li class="history-table__row">
+                                <div class="history-table__th">肖像利用期間</div>
+                                <div class="history-table__td" ng-if="!ctrl.job.imageUsageNoLimit && !ctrl.job.imageUsageStart"></div>
+                                <div class="history-table__td" ng-if="ctrl.job.imageUsageNoLimit == 1">無期限</div>
+                                <div class="history-table__td" ng-if="ctrl.job.imageUsageStart && ctrl.job.imageUsageNoLimit != 1">{{ctrl.job.imageUsageStart | date:'yyyy/MM/dd'}} - {{ctrl.job.imageUsageEnd | date:'yyyy/MM/dd'}}</div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">競合排他</div>
+                                <div class="history-table__td" ng-if="ctrl.job.acceptsSuggestions">あり</div>
+                                <div class="history-table__td" ng-if="!ctrl.job.acceptsSuggestions">なし</div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">競合範囲</div>
+                                <div class="history-table__td">{{ctrl.job.contentionScope}}</div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">競合排他期間</div>
+                                <div class="history-table__td">{{ctrl.job.contentionStart | date:'yyyy/MM/dd'}} - {{ctrl.job.contentionEnd | date:'yyyy/MM/dd'}}</div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">情報公開日</div>
+                                <div class="history-table__td">{{ctrl.job.informationRelease | date:'yyyy/MM/dd'}}</div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">掲載場所</div>
+                                <div class="history-table__td">{{ctrl.job.informationPlace}}</div>
+                            </li>
+                            <li class="history-table__row">
+                                <div class="history-table__th">SNSについて</div>
+                                <div class="history-table__td" ng-show="ctrl.job.snsUsage">投稿必須<br />{{ctrl.job.snsUrl}}</div>
+                                <div class="history-table__td" ng-show="!ctrl.job.snsUsage">任意<br />{{ctrl.job.snsUrl}}</div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="history-report-link"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/history')">あなたの出演履歴</a></div>
+                    <div class="history-fixbnr">
+                        <ul class="history-fixbnr__list" ng-if="ctrl.cntReporter == 0">
+                            <li class="history-fixbnr__list__item"><a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.reportCheck(ctrl.job)">
+                                <span class="btn__finish">完了報告をする</span></a></li>
+                        </ul>
+                    </div>
+                </div><!-- area-wrap -->
+
+                <footer class="area-footer">
+                    <div class="area-footer__purple" style="display: none">
+                    </div>
+
+                    <div class="area-footer__transparent" style="display: none">
+                        <!-- ここにログイン前のLPのフッターの内容を書く -->
+                    </div>
+
+                    <div class="area-footer__gray">© BIJIN&amp;Co.</div>
+                </footer>
+
+            </div><!-- area-all -->
+</article>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

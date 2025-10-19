@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  layout:decorate="~{common/layout}" th:with="usertype='client', active='top'">
+
+<!--/*<body ng-controller='ClientTopPageController as ctrl' th:attr="ng-init='ctrl.init('+${job}+','+${feature}+','+${instagramers}+','+${halfs}+','+${mrses}+','+${mens}+','+${ynn47}+','+${avex}+','+${teen}+','+${fas}+','+${watanabe}+','+${asobi}+','+${with}+','+${openWTFlag}+','+${openCampaignFlag}+','+${cast}+','+${page}+');'" class="top-body--paddingtop95px top-body--paddingtop125px">*/-->
+<head>
+	<link rel="stylesheet" th:href="@{/css/client/top.css(v=${@environment.getProperty('content.version')})}" />
+</head>
+<body ng-controller='AllianceTopPageController as ctrl' th:attr="ng-init='ctrl.init('+${job}+','+${cast}+','+${page}+','+${allianceCustomCommon}+','+${recommendModels}+','+${genretagNames}+',\''+${mvLink}+'\');'" class="rakuten-top-login-after">
+
+
+<article layout:fragment="contents" class="main" id="layout" ng-cloak="">
+
+	<th:block th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+    <!-- モーダル include -->
+    <th:block th:include="client/top/walkthrough :: walkthrough" />
+	<th:block th:include="client/top/top_modal :: campaign" />
+	<th:block th:include="client/top/top_modal-purpose :: purpose" />
+	<th:block th:include="client/top/top_modal-tag :: tag" />
+    <!-- END モーダル include -->
+
+<!-- rakutenここから -->
+	<div class="rakuten-mv" ng-style="{'background-image':'url(/uploaded/alliance/{{ctrl.allianceCustomCommon.id}}/{{ctrl.allianceCustomCommon.loginHeaderBackgroundImg}})'}">
+		<div class="rakuten-mv_inner">
+			<div class="rakuten-mv__l">
+				<p class="rakuten-mv__img">
+					<a ng-if="ctrl.mvLink !== ''" href="{{ctrl.mvLink}}" target="_blank">
+						<img ng-src="/uploaded/alliance/{{ctrl.allianceCustomCommon.id}}/{{ctrl.allianceCustomCommon.loginHeaderImg}}" alt="" />
+					</a>
+					<img ng-if="ctrl.mvLink === ''" ng-src="/uploaded/alliance/{{ctrl.allianceCustomCommon.id}}/{{ctrl.allianceCustomCommon.loginHeaderImg}}" alt="" />
+				</p>
+				<div class="rakuten-mv__btn">
+					<p class="rakuten-mv__white-btn rakuten-mv__white-btn--service" ng-if="ctrl.allianceCustomCommon.loginHeaderUrl1"><a ng-href="{{ctrl.allianceCustomCommon.loginHeaderUrl1}}"><span>サービス案内</span></a></p>
+					<p class="rakuten-mv__white-btn rakuten-mv__white-btn--use" ng-if="ctrl.allianceCustomCommon.loginHeaderUrl2"><a ng-href="{{ctrl.allianceCustomCommon.loginHeaderUrl2}}"><span>使い方</span></a></p>
+				</div>
+			</div>
+			<div class="rakuten-mv__r">
+				<div class="rakuten-mv__offer">
+					<p class="rakuten-mv__h">募集オファー</p>
+					<p class="rakuten-mv__offer-btn rakuten-mv__offer-btn--recruitment"><a href="/client/recruitment"><span>募集オファーを作成する</span></a></p>
+					<p class="rakuten-mv__text">出演依頼を作成し広く候補者を募ることができます</p>
+				</div>
+				<div class="rakuten-mv__offer">
+					<p class="rakuten-mv__h">指名オファー</p>
+					<p class="rakuten-mv__offer-btn rakuten-mv__offer-btn--name"><a href="/client/cast/search"><span>指名オファーを作成する</span></a></p>
+					<p class="rakuten-mv__offer-text">候補者を指定して出演依頼をすることができます</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!--　進行中のオファーとToDoリスト　ここから  -->
+	<div class="top-offer-todo">
+		<div class="client-logintop__inner client-logintop__inner--offer">
+			<div class="client-logintop__h">
+				<h2>進行中のオファ―</h2>
+				<a href="/client/job?tab=0" class="client-logintop__h--link">オファー管理へ</a>
+			</div>
+			<div class="top-offer-todo__offer-zero" ng-if="ctrl.job.length == 0">
+				<p class="top-offer-todo__offer-zero__title">オファーはまだありません</p>
+				<p class="top-offer-todo__offer-zero__text">オファーを作成されると進行中のオファーが表示されます</p>
+			</div>
+			<div class="top-offer__box" ng-if="ctrl.job.length > 0" ng-repeat="job in ctrl.job track by $index">
+				<a href="javascript:void(0)" ng-click="ctrl.openOfferDetailPage(0, job)">
+					<div class="top-offer__img usrimg_s" style="background-image: url('/uploaded/job/{{job.jobToken}}/{{job.mainImg}}')"></div>
+					<div class="top-offer__inner-top">
+						<div class="top-offer__inner-mark">					
+							<div class="top-offer__inner-left">
+								<p class="top-offer__type top-offer__type--recruitment" ng-if="job.jobType == 0">募集</p>
+								<p class="top-offer__type top-offer__type--nomination" ng-if="job.jobType == 1">指名</p>
+<!--								<p id="jobStatus_{{$index}}" class="top-offer__status top-offer__status&#45;&#45;recruitment">{{ctrl.addJobStatusText(job, $index)}}</p>-->
+							</div>
+							<div class="top-offer__inner-right">
+								<p class="top-offer__number top-offer__number--person">{{job.subscriberNumber}}</p>
+								<p class="top-offer__number top-offer__number--comment" ng-show="job.hasUnReadMessage">未読あり</p>
+							</div>
+						</div>
+						<p class="top-offer__title">{{job.jobName}}</p>
+					</div>
+					<div class="top-offer__bottom">
+						<p class="top-offer__bottom-text">掲載：<span class="top-offer__bottom-date top-offer__bottom-date--blue">{{job.recruitmentStartDatetime | date:'MM/dd'}}</span></p>
+						<p class="top-offer__bottom-text">締切：<span class="top-offer__bottom-date top-offer__bottom-date--blue">{{job.recruitmentEndDatetime | date:'MM/dd'}}</span></p>
+						<p class="top-offer__bottom-text">出演：<span class="top-offer__bottom-date top-offer__bottom-date--blue">{{job.workStartDatetime | date:'MM/dd'}}</span></p>
+					</div>
+					<div class="top-offer__right"></div>
+				</a>
+			</div>
+		</div>
+		<div class="client-logintop__inner client-logintop__inner--todo">
+			<div class="client-logintop__h">
+				<h2>ToDoリスト</h2>
+			</div>
+			<div class="top-offer-todo__offer-zero" th:if="${!todo.hasToDo()}">
+				<p class="top-offer-todo__offer-zero__title">ToDoはありません</p>
+				<!--/*<p class="top-offer-todo__offer-zero__text">オファーを作成されると次に行うリストが生成されます</p>*/-->
+			</div>
+			<div class="top-todo-listbox" th:if="${todo.hasToDo()}">
+				<div class="top-todo-listbox__list" th:if="${todo.hasApprovedOffers}">
+					<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">承認されたオファーがあります</a></p>
+					<p class="top-todo-listbox__list__message">キャストの反応を待って選考を進めてください</p>
+				</div>
+				<div class="top-todo-listbox__list" th:if="${todo.hasUnreadMessages}">
+					<p class="top-todo-listbox__list__link"><a href="/client/message">未読のメッセージがあります</a></p>
+					<p class="top-todo-listbox__list__message">内容を確認しましょう</p>
+				</div>
+				<div class="top-todo-listbox__list" th:if="${todo.hasUnselectOffers}">
+					<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">選考可能なオファーがあります</a></p>
+					<p class="top-todo-listbox__list__message">キャストの合否設定と決済を進めてください</p>
+				</div>
+				<div class="top-todo-listbox__list" th:if="${todo.hasUnsettleOffers}">
+					<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">未決済オファーがあります</a></p>
+					<p class="top-todo-listbox__list__message">決済作業を進めてください</p>
+				</div>
+				<div class="top-todo-listbox__list" th:if="${todo.hasStartNearlyOffers}">
+					<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">出演日が近いオファーがあります</a></p>
+					<p class="top-todo-listbox__list__message">メッセージで緊急連絡先や集合時間など確認しましょう</p>
+				</div>
+				<div class="top-todo-listbox__list" th:if="${todo.hasFinishOffers}">
+					<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">期限終了オファーがあります</a></p>
+					<p class="top-todo-listbox__list__message">出演が終わったらキャストへの評価入力し、すべての工程が完了します</p>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="top-linklist">
+		<div class="top-linklist__inner">
+			<p class="top-linklist__link top-linklist__link--offer"><a href="/client/create/offer">新規オファーを作成する</a></p>
+			<p class="top-linklist__link top-linklist__link--contact"><a href="/contact/">お問い合わせ</a></p>
+			<p class="top-linklist__link top-linklist__link--help"><a href="https://guide.cloudcasting.jp">ヘルプ・ご利用ガイド</a></p>
+			<p class="top-linklist__link top-linklist__link--use"><a href="javascript:void(0)" ng-click="ctrl.openWalkthrough()">ご利用の流れ</a></p>
+		</div>
+	</div>
+	<!--　進行中のオファーとToDoリスト　ここまで  -->
+
+	<!--　お知らせ　ここから  -->
+	<div class="client-logintop__inner">
+		<div class="client-logintop__h" >
+			<h2 style="">お知らせ</h2>
+			<a ng-href="/client/notification" class="client-logintop__h--link">お知らせ一覧へ</a>
+		</div>
+		<table class="notification-frame" >
+			<tbody>
+			<tr class="notification-block" th:each="notification : ${notifications}">
+				<th class="notification-days" th:text="${#dates.format(notification.startDisplayDatetime,'yyyy/M/d')}"></th>
+				<th class="notification-category" th:classappend="${notification.genre == 2 ? 'red' : ''}">
+					<span th:text="${T(jp.cloudcasting.bijin.portal.Constants.Notification).GENRE.get(notification.genre)}">お知らせ</span>
+				</th>
+				<th class="notification-title">
+					<a th:href="@{'client/notification/' + ${notification.id}}">
+						<p th:text="${notification.title}"></p>
+					</a>
+				</th>
+			</tr>
+			</tbody>
+		</table>
+	</div>
+	<!--　お知らせ　ここまで  -->
+
+  <!--　注目のキャスト　ここから  -->
+  <div class="client-logintop__inner">
+    <div class="client-logintop__h">
+      <h2>注目のキャスト</h2>
+    </div>
+	<div class="top-attention-cast">
+		<div class="top-attention-cast__list" ng-repeat="model in ctrl.recommendModel">
+		  <a ng-href="/profile/{{model.profileCode}}" target="_blank">
+			<div class="top-attention-cast__img" style="background-image: url('{{ctrl.changeUrlImageToIcon(model.bmsImageHash1)}}'); cursor: pointer;"></div>
+			<div class="top-attention-cast__list-right">
+			  <p class="top-attention-cast__name">{{model.name}}</p>
+			  <p class="top-attention-cast__content">{{model.catchCopy}}</p>
+			</div>
+		  </a>
+		</div>
+	</div>
+  </div>
+  <!--　注目のキャスト　ここまで  -->
+	<!--　タグで絞り込む　ここまで  -->
+	<div class="client-logintop__inner">
+		<div class="client-logintop__h" >
+		  <h2 style="">タグで絞り込む</h2>
+		</div>
+		<ul class="top-taglist">
+		  <li class="top-taglist__tag " ng-repeat="genretag in ctrl.genretagNames" ng-class="{'checked' : ctrl.tagIds.indexOf(genretag.id) >= 0}">
+			<a href="javascript:void(0)" ng-click="ctrl.clickOnlyTag(genretag.id)">{{genretag.name}}</a>
+		  </li>
+		</ul>
+		<div class="top-taglist__row">
+			<div class="top-taglist-resulttext">
+				<p class="top-taglist-resulttext__text">条件にあったキャスト</p>
+				<p class="top-taglist-resulttext__result"><span class="top-taglist-resulttext__num ng-binding">{{ctrl.total}}</span>人</p>
+				<p class="top-taglist-resulttext__text2">が該当しました</p>
+			</div><!-- .search-resulttext -->
+			<ul class="top-taglist-option">
+				<li class="top-taglist-option__item"><input type="radio" id="top-taglist-option01" name="search-option" ng-model="ctrl.searchType" ng-value="1" class="ng-pristine ng-untouched ng-valid" ng-change="ctrl.selectSearchType()"/><label for="top-taglist-option01">OR検索</label></li>
+				<li class="top-taglist-option__item"><input type="radio" id="top-taglist-option02" name="search-option" ng-model="ctrl.searchType" ng-value="2" class="ng-pristine ng-untouched ng-valid" ng-change="ctrl.selectSearchType()"/><label for="top-taglist-option02">AND検索</label></li>
+			</ul><!-- .search-option -->
+			<a href="javascript:void(0)" class="search-contentbox__btn" ng-click="ctrl.searchByTags()">検索する</a>
+		</div>
+	  </div>
+	<!--　タグで絞り込む　ここまで  -->
+
+<!-- rakutenここまで -->
+
+</article>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+	<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+</body>
+</html>

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:th="http://www.thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{common/layout}"
+        th:with="active='cast-detail'"
+>
+<body
+        ng-controller="CastDetailListController as ctrl"
+        th:attr="ng-init='ctrl.page='+${page}+';ctrl.role='+${auth.adminRole}"
+>
+<article layout:fragment="contents" class="main" id="layout">
+    <!-- モーダル START -->
+    <th:block
+            th:include="admin/settlement/settlement_detail_modal :: settlement_detail_modal"
+    />
+    <th:block
+            th:include="admin/settlement/settlement_subscriber_modal :: settlement_subscriber_modal"
+    />
+    <th:block th:include="admin/job/job_detail_modal :: detail_modal"/>
+    <th:block th:include="admin/job/job_decision_modal :: decision_modal"/>
+    <th:block th:include="admin/job/job_denial_modal :: denial_modal"/>
+    <th:block th:include="admin/job/job_edit_modal :: edit_modal"/>
+    <th:block th:include="admin/job/job_cancel_modal :: cancel_modal"/>
+    <th:block
+            th:include="admin/job/job_subscriber_modal :: subscriber_modal"
+    />
+    <th:block
+            th:include="admin/subscriber/subscriber_detail_modal :: subscriber_detail_modal"
+    />
+    <th:block th:include="admin/client/client_detail_modal :: detail_modal"/>
+    <th:block th:include="admin/client/client_edit_modal :: edit_modal"/>
+    <th:block
+            th:include="admin/message/message_details_modal :: details_modal"
+    />
+    <th:block
+            th:include="admin/subscriber/subscriber_decision_modal :: decision_modal"
+    />
+    <th:block
+            th:include="admin/offer/offer_decision_modal :: offer_decision_modal"
+    />
+    <th:block th:include="admin/message/add_fee_modal :: add_fee_modal"/>
+    <th:block
+            th:include="admin/job/job_multiple_message_list_modal :: job_multiple_message_list_modal"
+    />
+    <th:block
+            th:include="admin/job/job_multiple_message_edit_modal :: job_multiple_message_edit_modal"
+    />
+    <th:block
+            th:include="admin/client/client_cast_favorite :: client_cast_favorite"
+    />
+    <th:block
+            th:include="admin/job/working_time_detail_modal :: working_time_detail_modal"
+    />
+    <th:block
+            th:include="admin/job/working_time_edit_modal :: working_time_edit_modal"
+    />
+    <!-- モーダル END -->
+
+    <header> 出演明細書管理</header>
+
+    <!-- 代理店画面メイン -->
+    <div class="block">
+        <form name="myForm">
+            <div class="block">
+                <section class="form search" style="margin-right: 0">
+                    <table>
+                        <tr>
+                            <td class="narrow count-settlement" style="width: 19%">
+                                <div>件数</div>
+                                <div class="count">
+                                    {{ctrl.page.totalElements}}<span>&nbsp;件</span>
+                                </div>
+                            </td>
+                            <td class="narrow" style="width: 75%">
+                                <div style="margin-top: 25px; display: flex">
+                                    <p>検索</p>
+                                    <input
+                                            type="checkbox"
+                                            class="settlement-search-menu"
+                                            ng-model="ctrl.check.profileCodeSelected"
+                                    />
+                                    <label>プロフィールコード</label>
+                                    <input
+                                            type="checkbox"
+                                            class="settlement-search-menu"
+                                            ng-model="ctrl.check.modelNameSelected"
+                                    />
+                                    <label>キャスト名</label>
+                                    <input
+                                            type="checkbox"
+                                            class="settlement-search-menu"
+                                            ng-model="ctrl.check.orderIdSelected"
+                                    />
+                                    <label>決済ID</label>
+                                    <input
+                                            type="checkbox"
+                                            class="settlement-search-menu"
+                                            ng-model="ctrl.check.jobIdSelected"
+                                    />
+                                    <label>オファーID</label>
+                                    <input
+                                            type="checkbox"
+                                            class="settlement-search-menu"
+                                            ng-model="ctrl.check.jobNameSelected"
+                                    />
+                                    <label>オファー名</label>
+                                    <input
+                                            type="checkbox"
+                                            class="settlement-search-menu"
+                                            ng-model="ctrl.check.lastNameSelected"
+                                    />
+                                    <label>氏</label>
+                                    <input
+                                            type="checkbox"
+                                            class="settlement-search-menu"
+                                            ng-model="ctrl.check.firstNameSelected"
+                                    />
+                                    <label>名</label>
+                                </div>
+                                <input
+                                        class="btn-white form-control"
+                                        ng-model="ctrl.searchText"
+                                        type="text"
+                                        name=""
+                                        value=""
+                                        style="width: 420px; display: inline; padding-top: 2px; height: 42px; margin-left: 20px;"/>&nbsp;&nbsp;&nbsp;
+                                <div style="margin-left: 20px"></div>
+                                <div style="display: inline-flex; margin-top: 5px; margin-left: 20px">
+                                    <div>
+                                        <p class="admin-detail-label">期間指定対象</p>
+                                        <bootstrap-select
+                                                class="btn-white admin-select-custom select-cast-detail"
+                                                ng-model="ctrl.search.item"
+                                                ng-init="ctrl.search.item = ''"
+                                                bootstrap-select-options="ctrl.settlementDateType"
+                                                bootstrap-select-change="ctrl.searchType()"
+                                        ></bootstrap-select>
+                                    </div>
+                                    <div>
+                                        <p class="admin-detail-label" style="margin-left: 6px">検索対象開始日</p>
+                                        <p class="input-group" style="width: 25%">
+                                            <input
+                                                    type="text"
+                                                    class="search-condition-admin"
+                                                    datepicker-popup="yyyy/MM/dd"
+                                                    ng-model="ctrl.search.paymentPeriodStart"
+                                                    name="paymentPeriodStart"
+                                                    is-open="ctrl.paymentPeriodStartOpen"
+                                                    valid-date=""
+                                            />
+                                            <span class="input-group-btn">
+                            <button
+                                    type="button"
+                                    class="btn btn-default"
+                                    style="height: 42px; margin-bottom: 4px;"
+                                    ng-click="ctrl.datePicker($event, 'paymentPeriodStartOpen')"
+                            >
+                              <i class="glyphicon glyphicon-calendar"></i>
+                            </button>
+                          </span>
+                                        </p>
+                                    </div>
+                                    <div
+                                            style="
+                          display: table-cell;
+                          vertical-align: middle;
+                          padding: 0 0 15px 0;
+                        "
+                                    >
+                                        <div>
+                                            <p style="height: 10px"></p>
+                                            <p style="padding: 12px 4px 0 10px; margin: 0;">〜</p>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <p class="admin-detail-label" style="margin-left: 6px">検索対象終了日</p>
+                                        <p class="input-group" style="width: 25%">
+                                            <input
+                                                    type="text"
+                                                    class="search-condition-admin"
+                                                    datepicker-popup="yyyy/MM/dd"
+                                                    ng-model="ctrl.search.paymentPeriodEnd"
+                                                    name="paymentPeriodEnd"
+                                                    is-open="ctrl.paymentPeriodEndOpen"
+                                                    valid-date=""
+                                            />
+                                            <span class="input-group-btn">
+                            <button
+                                    type="button"
+                                    class="btn btn-default"
+                                    style="height: 42px; margin-bottom: 4px;"
+                                    ng-click="ctrl.datePicker($event, 'paymentPeriodEndOpen')"
+                            >
+                              <i class="glyphicon glyphicon-calendar"></i>
+                            </button>
+                          </span>
+                                        </p>
+                                    </div>
+                                </div>
+                                <div style="margin-left: 20px">報酬</div>
+                                <div style="display: flex; margin-top: 5px; margin-left: 20px;">
+                                    <input type="text" class="search-condition-admin input-number"
+                                           style="margin-left: 0" ng-model="ctrl.search.startAmount"
+                                           maxlength="10"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                                    <p style="padding: 24px 0 0 10px; margin: 0;">円</p>
+                                    <div
+                                            style="
+                          display: table-cell;
+                          vertical-align: middle;
+                          padding: 0 0 15px 0;
+                        "
+                                    >
+                                        <p style="padding: 12px 0 0 10px; margin: 0;">〜</p>
+                                    </div>
+                                    <input type="text" class="search-condition-admin input-number"
+                                           ng-model="ctrl.search.endAmount"
+                                           maxlength="10"
+                                           oninput="this.value = this.value.replace(/[^0-9]/g, '');">
+                                    <p style="padding: 24px 0 0 10px; margin: 0;">円</p>
+                                    <a
+                                            class="btn btn-pink control-label"
+                                            type="submit"
+                                            ng-click="ctrl.search()"
+                                            style="margin-left: 20px; height: 42px;"
+                                    >検索</a
+                                    >&nbsp;&nbsp;&nbsp;
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </section>
+            </div>
+        </form>
+        <br/>
+        <div class="content-erea-all">
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th style="font-weight: bold; text-align: center">キャスト名</th>
+                    <th
+                            class="text-left"
+                            style="font-weight: bold; text-align: center"
+                    >
+                        本名
+                    </th>
+                    <th
+                            class="text-left"
+                            style="font-weight: bold; text-align: center"
+                    >
+                        出演日（終了日）
+                    </th>
+                    <th
+                            class="text-left"
+                            style="font-weight: bold; text-align: center"
+                    >
+                        決済ID
+                    </th>
+                    <th
+                            class="text-left"
+                            style="font-weight: bold; text-align: center"
+                    >
+                        オファーID
+                    </th>
+                    <th
+                            class="text-left"
+                            style="font-weight: bold; text-align: center"
+                    >
+                        オファー名
+                    </th>
+                    <th
+                            class="text-left"
+                            style="font-weight: bold; text-align: center"
+                    >
+                        決済日時
+                    </th>
+                    <th
+                            class="text-left"
+                            style="font-weight: bold; text-align: center"
+                    >
+                        報酬（設定金額）
+                    </th>
+                    <th
+                            class="text-left"
+                            style="font-weight: bold; text-align: center"
+                    >
+                        出演明細書
+                    </th>
+                </tr>
+                <tr
+                        ng-repeat="settlements in ctrl.page.content"
+                        style="height: 100px"
+                >
+                    <td class="c" style="width: 140px"><p style="margin: 0">{{settlements.modelName}}</p><a
+                            href="/profile/{{settlements.profileCode}}" target="_blank"
+                            style="margin: 0">{{settlements.profileCode}}</a></td>
+                    <td style="text-align: center; width: 130px">
+                        {{settlements.lastName + " " + settlements.firstName}}
+                    </td>
+                    <td style="text-align: center; width: 125px">
+                        {{(settlements.operationEndDatetime ? settlements.operationEndDatetime : settlements.workEndDatetime) | date:'yyyy/MM/dd HH:mm'}}
+                    </td>
+                    <td style="text-align: center; width: 70px">
+                        {{ settlements.orderId }}
+                    </td>
+                    <td style="text-align: center; width: 150px">
+                  <span
+                          ng-if="settlements.jobType == 0 &amp;&amp; settlements.typeId == 1"
+                  >JB{{settlements.jobId | zeropad:13}}</span
+                  >
+                        <span
+                                ng-if="settlements.jobType == 1 &amp;&amp; settlements.typeId == 1"
+                        >OF{{settlements.jobId | zeropad:13}}</span
+                        >
+                        <span
+                                ng-if="settlements.jobType == 0 &amp;&amp; settlements.typeId == 3"
+                        >PJ{{settlements.jobId | zeropad:13}}</span
+                        >
+                        <span
+                                ng-if="settlements.jobType == 1 &amp;&amp; settlements.typeId == 3"
+                        >PO{{settlements.jobId | zeropad:13}}</span
+                        >
+                        <span
+                                ng-if="settlements.jobType == 0 &amp;&amp; settlements.typeId == 8"
+                        >AJ{{settlements.jobId | zeropad:13}}</span
+                        >
+                        <span
+                                ng-if="settlements.jobType == 1 &amp;&amp; settlements.typeId == 8"
+                        >AO{{settlements.jobId | zeropad:13}}</span
+                        >
+                    <td
+                            style="text-align: left; width: 200px"
+                    >
+                        <div style="display: flex">
+                  <span
+                          ng-if="settlements.addSettlementFlag"
+                          class="subscriber-status-type3"
+                          style="
+                      padding: 2px;
+                      font-size: 10px;
+                      margin-right: 2px;
+                      background: #d82c2a;
+                      width: 44px;
+                      display: block;
+                    "
+                  >増額報酬<br
+                  /></span>
+                            <span
+                                    ng-if="settlements.isCanceled"
+                                    class="subscriber-status-type3"
+                                    style="
+                      padding: 2px;
+                      font-size: 10px;
+                      background: #fdb650;
+                      width: 54px;
+                      display: block;
+                    "
+                            >キャンセル<br
+                            /></span>
+                        </div>
+                        <span><a
+                                href="javascript:void(0);"
+                                ng-click="ctrl.openJobDetailModal(settlements.jobId)"
+                        >{{settlements.jobName}}</a></span>
+                    </td>
+                    <td style="text-align: center; width: 150px">
+                        <p>{{settlements.transactionDatetime | date:'yyyy/MM/dd HH:mm'}}</p>
+                    </td>
+                    <td style="width: 130px; text-align: center">
+                        <p>{{settlements.remuneration | number}} 円</p>
+                    </td>
+                    <td style="text-align: center; width: 120px">
+                        <a
+                                ng-if="settlements.isStartCCInvoice"
+                                href="javascript:void(0);"
+                                ng-click="ctrl.openDetailPage(settlements.jobId, settlements.modelId)"
+                                style="
+                      width: 72%;
+                      padding-top: 9px;
+                      padding-bottom: 8px;
+                      border-radius: 3px;
+                      border: solid 1px #999;
+                      background-color: #fff;
+                      display: block;
+                      margin: 0 auto;
+                    "
+                        >明細</a
+                        >
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class="tac">
+                <pagination
+                        th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                        total-items="ctrl.page.totalElements"
+                        items-per-page="ctrl.page.size"
+                        boundary-links="true"
+                        class="pagination-sm"
+                        ng-model="ctrl.page.number"
+                        ng-change="ctrl.load()"
+                        ng-show="ctrl.page.totalPages > 1"
+                        previous-text="&lsaquo;"
+                        next-text="&rsaquo;"
+                        first-text="&laquo;"
+                        last-text="&raquo;"
+                ></pagination>
+            </div>
+        </div>
+    </div>
+</article>
+</body>
+</html>

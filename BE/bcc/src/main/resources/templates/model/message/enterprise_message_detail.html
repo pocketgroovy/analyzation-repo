@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}" th:with="active='message'">
+<body ng-controller='EnterpriseMessageDetailController as ctrl' th:attr="ng-init='ctrl.init(' + ${messages} + ',' + ${enterpriseUserId} + ',' + ${castUserId} + ');ctrl.auth=' + ${auth} + ';'">
+<article layout:fragment="contents" class="main" id="layout">
+<!--/* header */-->
+<th:block th:include="model/common/header :: header" />
+
+
+<div class="area-all padding-117">
+
+  <div class="message-header-wrap">
+
+    <header class="area-header-message">
+      <div class="message-header">
+          <a href="javascript:void(0);" class="area-header-message__back" ng-click="ctrl.changePage('/cast/message')"></a>
+          <p class="message-header__title"><a href="javascript:void(0);" th:text="${client.name}">所属団体名</a></p>
+      </div><!-- message-header -->
+    </header>
+
+  </div><!-- message-header-wrap -->
+
+  <div class="area-wrap">
+    <div id="messageArea" class="message-area">
+
+      <div class="message-area__inner">
+        <div ng-repeat="message in ctrl.messages" ng-init="ctrl.initMessage(message)">
+
+          <!--/* to enterprise */-->
+          <div class="message-talk fromme" ng-if="message.senderUserId == ctrl.castUserId">
+            <div class="message-talk__wrap">
+
+              <!--/* picture */-->
+              <p class="message-talk__balloon" ng-if="message.hasPicture">
+                <img th:attr="ng-src='' + ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.Messages).MESSAGE_UPLOAD_DIRECTORY} + '{{message.id}}/{{message.attached}}'" class="img-block" style="width: 300px;" alt="" />
+              </p>
+
+              <!--/* pdf */-->
+              <p class="message-talk__balloon" ng-if="message.hasPdf">
+                <a th:href="@{${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.Messages).MESSAGE_UPLOAD_DIRECTORY} + '{{message.id}}/{{message.attached}}'}" target="_blank">
+                  <img ng-src="/images/icon_pdf.png" class="img-block" alt="" style="width: 100px;" />
+                </a>
+              </p>
+
+              <!--/* body */-->
+              <p class="message-talk__balloon" ng-bind-html="message.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br" ng-if="message.message != null"></p>
+
+              <!--/* sent date */-->
+              <span class="message-talk__date">{{message.createdAt | date:'yyyy/MM/dd HH:mm'}}</span>
+            </div>
+            <div class="message-talk__thumb usrimg_c" style="background-image: url({{ctrl.auth.imagePath}})"></div>
+          </div><!-- message-talk -->
+
+          <!--/* to me */-->
+          <div class="message-talk tome" ng-if="message.senderUserId == ctrl.enterpriseUserId">
+            <div class="message-talk__wrap">
+
+              <!--/* picture */-->
+              <p class="message-talk__balloon" ng-if="message.hasPicture">
+                <img th:attr="ng-src='' + ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.Messages).MESSAGE_UPLOAD_DIRECTORY} + '{{message.id}}/{{message.attached}}'" class="img-block" style="width: 300px;" alt="" />
+              </p>
+
+              <!--/* pdf */-->
+              <p class="message-talk__balloon" ng-if="message.hasPdf">
+                <a th:href="@{${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.Messages).MESSAGE_UPLOAD_DIRECTORY} + '{{message.id}}/{{message.attached}}'}" target="_blank">
+                  <img ng-src="/images/icon_pdf.png" class="img-block" alt="" style="width: 100px;" />
+                </a>
+              </p>
+
+              <!--/* body */-->
+              <p class="message-talk__balloon" ng-bind-html="message.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br" ng-if="message.message != null"></p>
+
+              <!--/* sent date */-->
+              <span class="message-talk__date">{{message.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</span>
+            </div>
+            <div class="message-talk__thumb usrimg_c" style="background-image: url('/images/icon_production.png')"></div>
+          </div><!-- message-talk -->
+
+        </div>
+      </div><!-- message-area__inner -->
+
+    </div><!-- message-area -->
+
+    <div class="message-input pc">
+      <form action="">
+        <div class="message-input__col1">
+
+          <div class="message-filelink">
+            <bootstrap-file-field
+                    style="padding:0;font-size:100%"
+                    ng-model="ctrl.tmp.img"
+                    th:attr="max-size=5242880, content-types='jpeg,jpg,gif,png'"
+                    preview="preview"
+                    onclick=""
+            >
+              <label href="#" class="message-filelink__link message-filelink__link--pic" for="file01">画像を挿入</label>
+              <input type="file" style="display:none;" id="file01" onchange="$('#upload_img').text($(this).val())" />
+            </bootstrap-file-field>
+
+
+          </div><!-- message-filelink -->
+          <p ng-show="ctrl.tmp.img" id="upload_img" style="display: inline-block; margin: 0;"></p>
+          <a ng-if="ctrl.tmp.img" ng-click="ctrl.removeImage()" style="cursor: pointer; color: #32BBB7; margin-left: 5px;">[×]</a>
+
+          <!--/*
+          <div class="message-template" ng-show="!ctrl.isFreeMessageInput(ctrl.messageExchange, ctrl.job)">
+            <span>定型文を使用</span>
+            <label for="">
+              <select name="" id="" ng-model="ctrl.selectTemplate" ng-options="key as value for (key, value) in ctrl.messageTemplate" 
+                      ng-change="ctrl.setResponse(ctrl.messageTemplate[ctrl.selectTemplate])" ng-init="ctrl.templateType = ''">
+                <option value="">-</option>
+              </select>
+            </label>
+          </div>*/--><!-- message-template -->
+
+          <!--/* input message */-->
+          <div class="message-typearea">
+            <textarea
+                    name="mText"
+                    id="message__textarea"
+                    ng-model="ctrl.sendMessage"
+                    ng-readonly="ctrl.isFreeMessageFocus(ctrl.messageExchange, ctrl.job)"
+                    cols="30"
+                    rows="10"
+                    placeholder="※ステータスが検討中のキャストは定型文のみの返信になります。">
+            </textarea>
+          </div><!-- message-typearea -->
+
+        </div>
+
+        <div class="message-input__col2">
+          <a href="javascript:void(0);" class="message-send btn_orange" ng-class="{disabled : !ctrl.sendMessage &amp;&amp; !ctrl.tmp.img}" ng-click="ctrl.send()">
+            <span>メッセージを送信</span>
+          </a>
+        </div>
+      </form>
+    </div><!-- message-input -->
+
+    <div class="message-input sp" ng-init="ctrl.selectedImages = false">
+
+        <!--/*
+      <div class="message-template" ng-show="!ctrl.isFreeMessageInput(ctrl.messageExchange, ctrl.job)">
+        <label for="">
+          <select name="" id="" ng-model="ctrl.selectTemplate" ng-options="key as value for (key, value) in ctrl.messageTemplate"
+                  ng-change="ctrl.setResponse(ctrl.messageTemplate[ctrl.selectTemplate])" ng-init="ctrl.templateType = ''">
+            <option value="">-</option>
+          </select>
+        </label>
+        <input type="button" value="選択" ng-click="ctrl.setResponse(ctrl.messageTemplate[ctrl.selectTemplate])" />
+      </div>*/--><!-- message-template -->
+
+      <p ng-show="ctrl.tmp.img" id="upload_img2" style="display: inline-block; margin: 0;"></p>
+      <a ng-if="ctrl.tmp.img" ng-click="ctrl.removeImage()" style="cursor: pointer; color: #32BBB7; margin-left: 5px;">[×]</a>
+
+      <div class="message-typearea" ng-if="!ctrl.selectedImages">
+        <label href="#" class="message-typearea__file" for="selectImage"></label>
+        <button style="display:none;" id="selectImage" ng-click="ctrl.selectedImages = !ctrl.selectedImages" />
+
+        <textarea
+                name="mText"
+                id="message__textarea"
+                ng-model="ctrl.sendMessage"
+                cols="30"
+                rows="2"
+                placeholder="※ステータスが検討中のキャストは定型文のみの返信になります。"
+        ></textarea>
+
+        <div class="message-typearea__btns" ng-class="{disabled : !ctrl.sendMessage &amp;&amp; !ctrl.tmp.img}">
+          <a href="javascript:void(0);" class="message-typearea__send" ng-class="{disabled : !ctrl.sendMessage &amp;&amp; !ctrl.tmp.img}" ng-click="ctrl.send()"></a>
+          <!--<bootstrap-file-field style="padding:0;font-size:100%" ng-model="ctrl.model.img"-->
+              <!--th:attr="max-size=5000000, content-types='jpeg,jpg,gif,png'"-->
+              <!--preview="preview" onclick="">-->
+          <!--</bootstrap-file-field>-->
+        </div>
+      </div>
+
+      <!--/* ファイルが選択された場合の項目 */-->
+      <div class="message-typearea" ng-if="ctrl.selectedImages">
+
+        <label href="#" class="message-typearea__close" for="closeImage"></label>
+        <button style="display:none;" id="closeImage" ng-click="ctrl.selectedImages = !ctrl.selectedImages" />
+
+        <div class="message-typearea__files">
+          
+          <!--/* 画像ファイル */-->
+          <bootstrap-file-field
+                  style="padding:0;font-size:100%"
+                  ng-model="ctrl.tmp.img"
+                  th:attr="max-size=5242880, content-types='jpeg,jpg,gif,png'"
+                  preview="preview"
+                  onclick=""
+                  class="message-typearea__files__item--ep"
+          >
+            <label href="#" class="" for="file01">画像</label>
+            <input type="file" style="display:none;" id="file01" onchange="$('#upload_img2').text($(this).val())" />
+          </bootstrap-file-field>
+
+          <!--/* 楽曲リスト */-->
+          <!--/*
+          <label href="#" class="message-typearea__files__item music" for="track-sp">楽曲リスト</label>
+          <button style="display:none;" id="track-sp" ng-click="fm.getMusicList()" />
+          */-->
+
+          <!--/* zipリスト */-->
+          <!--/*
+            <label href="#" class="message-typearea__files__item zip" for="zip-sp">zipリスト</label>
+          <button style="display:none;" id="zip-sp" ng-click="fm.getMusicListZip()" />
+          */-->
+
+        </div>
+
+        <div class="message-typearea__btns" ng-class="{disabled : !ctrl.sendMessage &amp;&amp; !ctrl.tmp.img}">
+          <a href="javascript:void(0);" class="message-typearea__send" ng-class="{disabled : !ctrl.message &amp;&amp; !ctrl.tmp.img}" ng-click="ctrl.send()"></a>
+        </div>
+
+      </div>
+
+    </div><!-- message-input -->
+
+  </div><!-- area-wrap -->
+
+  <footer class="area-footer pc">
+    <div class="area-footer__purple" style="display: none">
+    </div>
+
+    <div class="area-footer__transparent" style="display: none">
+      <!-- ここにログイン前のLPのフッターの内容を書く -->
+    </div>
+
+    <div class="area-footer__gray">© BIJIN&amp;Co.</div>
+  </footer>
+
+</div><!-- area-all -->
+</article>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

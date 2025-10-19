@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1000" />
+    <title th:content="${titleValue}+'｜モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING'" th:text="${titleValue}+'｜モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING'"/>
+    <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/feature/style.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" th:href="@{https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css}" />
+    <meta property="fb:app_id" content="1730180843936498" />
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" th:content="${titleValue}+'｜モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING'" />
+    <meta property="og:url" content="" />
+    <meta property="og:site_name" content="CLOUDCASTING" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content="https://cloudcasting.jp/images/ogp_cc.png" />
+    <meta property="og:description" th:content="${discriptionValue} + ${discriptionCommonValue}" />
+    <meta name="Description" th:content="${discriptionValue} + ${discriptionCommonValue}" />
+    <meta name="Keywords" th:content="'モデル,タレント,芸能人,キャスティング,出演依頼,仕事依頼,講師,講演会,'+ ${titleValue}" />
+    <script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+
+    <!--vivi-->
+    <script th:src="@{http://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js}"></script>
+    <script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+    <script th:src="@{/js/jquery/min/jquery.magnific-popup.min.js}"></script>
+    <script th:src="@{/js/feature/app.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/feature/controller/index/feature-vivi-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <script th:src="@{/js/feature/controller/index/feature-index-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <th:block th:include="common/google-analytics :: google-analytics"></th:block>
+</head>
+</html>

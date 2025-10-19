@@ -1,0 +1,1376 @@
+@charset "UTF-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, font, img, ins, kbd, q, s, samp,
+small, strike, sub, sup, tt, var,
+dl, dt, dd, ol, ul, li,
+fieldset, form, legend, caption,
+tbody, tfoot, thead, table, label, tr, th, td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: normal;
+  outline: 0;
+  vertical-align: baseline;
+  list-style: none;
+  font-family: 'Noto Sans JP','ヒラギノ角ゴシック','Hiragino Sans','Hiragino Kaku Gothic ProN','ヒラギノ角ゴ ProN W3','メイリオ', Meiryo,'Meiryo UI',YuGothic,'Yu Gothic','Yu Gothic UI',sans-serif;
+  font-weight: 300; }
+
+* {
+  box-sizing: border-box; }
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; }
+
+html {
+  font-size: 62.5%; }
+
+img {
+  max-width: 100%;
+  height: auto; }
+
+a {
+  color: inherit;
+  text-decoration: none; }
+  a:hover,a:focus  {
+    color: inherit;
+    text-decoration: none; }
+
+input {
+  border: none;
+  /* Google Chrome, Safari, Opera 15+, Android, iOS */
+  /* Firefox 18- */
+  /* Firefox 19+ */
+  /* IE 10+ */ }
+  input:placeholder-shown {
+    color: #ccc; }
+  input::-webkit-input-placeholder {
+    color: #ccc; }
+  input:-moz-placeholder {
+    color: #ccc;
+    opacity: 1; }
+  input::-moz-placeholder {
+    color: #ccc;
+    opacity: 1; }
+  input:-ms-input-placeholder {
+    color: #ccc; }
+
+/* iOSでのデフォルトスタイルをリセット */
+input[type="submit"],
+input[type="button"] {
+  border-radius: 0;
+  -webkit-box-sizing: content-box;
+  -webkit-appearance: button;
+  appearance: button;
+  border: none;
+  box-sizing: border-box;
+  cursor: pointer; }
+input[type="submit"]::-webkit-search-decoration,
+input[type="button"]::-webkit-search-decoration {
+  display: none; }
+input[type="submit"]::focus,
+input[type="button"]::focus {
+  outline-offset: -2px; }
+
+textarea {
+  /* Google Chrome, Safari, Opera 15+, Android, iOS */
+  /* Firefox 18- */
+  /* Firefox 19+ */
+  /* IE 10+ */ }
+  textarea:placeholder-shown {
+    color: #ccc; }
+  textarea::-webkit-input-placeholder {
+    color: #ccc; }
+  textarea:-moz-placeholder {
+    color: #ccc;
+    opacity: 1; }
+  textarea::-moz-placeholder {
+    color: #ccc;
+    opacity: 1; }
+  textarea:-ms-input-placeholder {
+    color: #ccc; }
+
+.bitfan-mv {
+  background: #000 url("/images/promotion/bitfancreator/smartphone.png") no-repeat top right;
+  color: #fff; }
+.bitfan-mv__inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.8rem 0 78px;
+  background: url("/images/promotion/bitfancreator/gradation_mv.png") no-repeat center; }
+.bitfan-mv__cclogo {
+  margin: 0 0 4.5rem 2.5rem; }
+.bitfan-mv__hgroup {
+  text-align: center; }
+.bitfan-mv__logo {
+  margin: 103px auto 21px; }
+.bitfan-mv__ttl {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.69px;
+  }
+.bitfan-mv__btn {
+  width: 370px;
+  margin: 0 auto; }
+  .bitfan-mv__btn a {
+    display: block;
+    background: #b8d200 url("/images/promotion/bitfancasting/arrow-down6@2x.png") no-repeat center right 14px / 40px auto;
+    color: #111111;
+    font-size: 24px;
+    font-weight: bold;
+    padding: 17px 20px;
+    border-radius: 30px;
+    line-height: 1.1;
+    text-align: center; }
+    .bitfan-mv__btn a:hover {
+      opacity: .8; }
+
+.bitfan-mv__bottom {
+  background-color: #7d88e3;
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1.43;
+  padding: 1.4rem;
+  text-align: center; }
+
+.bitfan-intro {
+  background-color: #222222;
+  margin: 0 auto;
+  padding: 81px 2rem 7.9rem; }
+  .bitfan-intro__ttl {
+    font-size: 24px;
+    color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 7.5rem; }
+  .bitfan-intro__list__txt {
+    font-size: 1.6rem;
+    color: #333;
+    font-weight: bold;
+    border-bottom: 1px dashed #ccc;
+    padding: 1.7rem 1rem;
+    position: relative;
+    display: flex;
+    align-items: center; }
+    .bitfan-intro__list__txt:before {
+      content: '';
+      display: inline-block;
+      width: 26px;
+      height: 26px;
+      background: url(/images/promotion/bitfancreator/check@2x.png) no-repeat center left;
+      background-size: 100% 100%;
+      border-radius: 50%;
+      margin: 0 18px 0 0; }
+
+.bitfan-intro__inner {
+  color: #FFFFFF;
+  font-size: 14px;
+  text-align: center;
+}
+
+.bitfan-intro__list {
+  line-height: 34px;
+}
+
+.bitfan-about, .bitfan-feature {
+  background-color: #e6e8dc;
+  padding: 10rem 0;
+  position: relative; }
+  .bitfan-about__ttl, .bitfan-feature__ttl {
+    font-size: 24px;
+    text-align: center;
+    margin-bottom: 2.8rem;
+    font-weight: bold;
+    color: #000; }
+  .bitfan-about__txt {
+    font-size: 1.4rem;
+    text-align: center;
+    line-height: 1.71;
+    padding-bottom: 5.2rem; }
+
+.bitfan-about-top {
+  max-width: 1060px;
+  margin: 0 auto 10rem;
+  padding: 2rem 1rem;
+  background-color: #fff;
+  display: flex;
+  justify-content: space-between; }
+  .bitfan-about-top__contents {
+    width: calc((100% / 5) - 10px);
+    text-align: center; }
+
+  .bitfan-about-top__contents__title {
+    position: relative;
+    box-sizing: border-box; }
+  .bitfan-about-top__contents__title:before,
+  .bitfan-about-top__contents__title:after{
+    content: "";
+    position: absolute;
+    right: 0;
+    width: 0;
+    height: 0;
+    margin: auto; }
+  .bitfan-about-top__contents__title:before{
+    content: "";
+    position: absolute;
+    right: -24px;
+    border: 25px solid transparent;
+    border-left: 25px solid #fff;
+    z-index: 2; }
+  .bitfan-about-top__contents__title:after{
+    content: "";
+    position: absolute;
+    margin-top: -50px;
+    right: -25px;
+    border: 25px solid transparent;
+    border-left: 25px solid #20d5ec;
+    z-index: 1; }
+
+  .bitfan-about-top__contents__title2 {
+    height: 50px;
+    margin-right: 2.5rem;
+    font-size: 1.4rem;
+    font-weight: bold;
+    position: relative;
+    display: block;
+    padding: 1.3rem 0 1.3rem 2.5rem;
+    border-top: 1px solid #20d5ec;
+    border-bottom: 1px solid #20d5ec;
+    box-sizing: border-box; }
+  .bitfan-about-top__contents__title2:before,
+  .bitfan-about-top__contents__title2:after{
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 0;
+    height: 0;
+    margin: auto; }
+  .bitfan-about-top__contents__title2:before{
+    content: "";
+    position: absolute;
+    margin-top: -13px;
+    left: -1px;
+    border: 25px solid transparent;
+    border-left: 25px solid #fff;
+    z-index: 2; }
+  .bitfan-about-top__contents__title2:after{
+    content: "";
+    position: absolute;
+    margin-top: -13px;
+    border: 25px solid transparent;
+    border-left: 25px solid #20d5ec;
+    z-index: 1; }
+
+    .bitfan-about-top__contents__pic {
+      text-align: center;
+      margin: 0 auto;
+      height: 141px;
+      display: flex;
+      align-items: center; }
+      .bitfan-about-top__contents__pic--1 {
+        width: 70px; }
+      .bitfan-about-top__contents__pic--2 {
+        width: 90px; }
+      .bitfan-about-top__contents__pic--3 {
+        width: 127px; }
+      .bitfan-about-top__contents__pic--4 {
+        width: 60px; }
+      .bitfan-about-top__contents__pic--5 {
+        width: 60px; }
+    .bitfan-about-top__contents__text {
+      font-size: 1.4rem;
+      line-height: 1.29;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px; }
+
+.bitfan-feature {
+  background-color: #222222;
+  padding: 72px 0 90px;
+}
+.feature-head-text {
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 28px;
+  color: #FFFFFF;
+  text-align: center;
+}
+.example-head-text {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: #b8d200;
+  text-align: center;
+}
+.example-detail-text {
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  margin-top: 18px;
+  color: #FFFFFF;
+}
+.url-container {
+  text-align: center;
+  margin-top: 62px;
+}
+.url-container a {
+  color: #b8d200;
+  text-decoration: underline;
+  margin-left: 120px;
+  font-size: 24px;
+  font-weight: 400;
+  text-underline-offset: 5px;
+}
+.flow-content-text {
+  position: relative;
+}
+
+.flow-content-text::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 10px solid white;
+  border-right: 10px solid transparent;
+  border-top: 10px solid transparent;
+  border-bottom: 10px solid transparent;
+  border-right: 0 solid transparent;
+  display: block;
+  position: absolute;
+  top: -460px;
+  bottom: -20px;
+  left: 215px;
+  right: 0;
+  margin: auto;
+}
+.final-img::after {
+  display: none;
+}
+.creator-direct-url, .creator-direct-url:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.bitfan-gototop {
+  height: 80px;
+  width: 120px;
+  bottom: 2.2rem;
+  right: 0;
+  z-index: 100;
+  position: fixed;
+  transition-duration: 0.4s;
+  transition-property: opacity, pointer-events;
+  opacity: 1;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+}
+.btn-bitfan-gototop {
+  display: block;
+  width: 5.4rem;
+  height: 5.4rem;
+  border-radius: 50%;
+  background: #3b3b3b url(/images/promotion/bitfancasting/icon_pagetop@2x.png) no-repeat center / 2rem auto;
+  box-shadow: 0 0 10px rgb(229 229 229 / 12%);
+}
+.bitfan-customers {
+  background-color: #111111;
+  padding: 60px 0 110px;
+}
+.feature-image-container {
+  width: 204px;
+  margin-left: 42px;
+}
+.bitfan-feature__ttl {
+  color: #FFFFFF;
+  font-weight: 400;
+  font-size: 24px;
+}
+.bitfan-customers__image-container {
+  background-color: #FFFFFF;
+  padding: 68px 20px;
+  margin: 0 250px;
+  border: 1px solid #FFFFFF;
+  border-radius: 10px;
+  text-align: center;
+}
+.bitfan-customers__text_bold {
+  font-weight: 600;
+  color: #FFFFFF;
+  font-size: 14px;
+  text-align: center;
+}
+.bitfan-customers__text_explain {
+  line-height: 24px;
+  font-size: 14px;
+  color: #FFFFFF;
+  text-align: center;
+  margin-bottom: 27px;
+}
+.bitfan-feature-text-middle {
+  font-size: 14px;
+  line-height: 24px;
+  color: #FFFFFF;
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 66px;
+}
+
+.example-container {
+  display: flex;
+  justify-content: center;
+}
+.example-image-container {
+  padding: 29px 20px 20px;
+  background-color: #111111;
+  width: 463px;
+  margin-left: 14px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.bitfan-about-main {
+  max-width: 1060px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap; }
+  .bitfan-about-main__contents {
+    width: 100%;
+    background-color: #fff;
+    color: #000;
+    display: flex;
+    align-items: center; }
+    .bitfan-about-main__contents__pic {
+      width: 50%; }
+      .bitfan-about-main__contents__pic--right {
+        order: 2; }
+      .bitfan-about-main__contents__pic img {
+        vertical-align:top; }
+    .bitfan-about-main__contents__wrap {
+      width: 50%;
+      padding: 0 60px; }
+      .bitfan-about-main__contents__wrap--left {
+        order: 1; }
+    .bitfan-about-main__contents__title {
+      font-size: 1.6rem;
+      font-weight: bold;
+      line-height: 1.71;
+      margin-bottom: 2.4rem; }
+    .bitfan-about-main__contents__text {
+      font-size: 1.4rem;
+      line-height: 1.71; }
+.about-container, .feature-container {
+  display: flex;
+  justify-content: center;
+}
+.about-image-container {
+  width: 217px;
+  color: #222222;
+  margin-left: 23px;
+}
+
+.about-head-text {
+  font-size: 23px;
+  font-weight: bold;
+  margin: 21px 0;
+  text-align: center;
+}
+
+.about-content-text {
+  font-size: 14px;
+}
+
+.bitfan-right-arrow {
+  background: #b8d200 url("/images/promotion/bitfancasting/arrow-right6.png") no-repeat center right 14px / 40px auto !important;
+}
+
+.bitfan-qr {
+  display: flex;
+  margin-left: 127px;
+}
+
+.bitfan-qr img {
+  margin-right: 20px;
+}
+
+.bitfan-creator {
+  background-color: #111111;
+  padding: 100px 0 52px;
+  color: #ffffff; }
+  .bitfan-creator__ttl {
+    font-size: 24px;
+    text-align: center;
+    font-weight: bold;
+    margin: 0 0 2.8rem; }
+  .bitfan-creator__text {
+    font-size: 1.4rem;
+    text-align: center;
+    line-height: 1.71;
+    margin-bottom: 6.6rem; }
+  .bitfan-creator__box {
+    max-width: 940px;
+    margin: 0 auto;
+    background-color: #222222;
+    padding: 60px 70px 60px;
+  }
+  .bitfan-creator__box__text {
+    font-size: 14px;
+    line-height: 24px;
+    border: solid 3px #979797;
+    padding: 20px;
+  }
+
+  .button-and-qr {
+    display: flex;
+    margin-bottom: 41px;
+  }
+
+.button-and-qr p {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+  .bitfan-creator__box__text_detail {
+    display: flex;
+    margin-left: 4px;
+  }
+  .bitfan-creator__more {
+    text-align: center;
+    width: 100%;
+    margin-top: 6rem; }
+    .bitfan-creator__more a {
+      display: inline-block;
+      color: #20d5ec;
+      font-size: 1.8rem; }
+
+.bitfan-image {
+  background-color: #f4f8fa;
+  color: #000;
+  padding: 8.4rem 0 8rem; }
+  .bitfan-image__ttl {
+    font-size: 2.8rem;
+    text-align: center;
+    margin-bottom: 2.8rem; }
+
+.bitfan-slidelist {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding-bottom: .7rem;
+  position: relative; }
+  .bitfan-slidelist.slick-slider {
+    margin-bottom: 0; }
+  .bitfan-slidelist .bitfan-embed {
+    margin-bottom: 0; }
+  .bitfan-slidelist__prev,
+  .bitfan-slidelist__next {
+    width: 40px;
+    display: block;
+    position: absolute;
+    z-index: 10;
+    top: 0;
+    bottom: 0;
+    margin: auto; }
+  .bitfan-slidelist__prev {
+    left: 10px; }
+  .bitfan-slidelist__next {
+    right: 10px; }
+  .bitfan-slidelist__item {
+    max-height: 578px;
+    position: relative;
+    margin: 0 .5rem; }
+    .bitfan-slidelist__item:before {
+      content: "";
+      display: block;
+      position: absolute;
+      width: 33px;
+      height: 23px;
+      top: 10px;
+      right: 10px;
+      background: url("/images/promotion/bitfancreator/bitfan-camera.png") no-repeat center center/cover; }
+    .bitfan-slidelist__item:after {
+      content: "";
+      display: block;
+      position: absolute;
+      width: 24px;
+      height: 28px;
+      bottom: 10px;
+      left: 10px;
+      background: url("/images/promotion/bitfancreator/bitfan-logo@2x.png") no-repeat center center/cover; }
+
+.bitfan-flow {
+  background-color: #222222;
+  padding: 88px 0 80px; }
+.bitfan-flow__ttl {
+  color: #FFFFFF;
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 0;
+}
+.combined-shape {
+  width: 200px;
+  height: 29px;
+  margin: 0 0 10px 0px;
+  padding: 5px 0;
+  background-color: #e02020;
+  position: relative;
+  text-align: center;
+  font-size: 12px;
+  color: #ffffff;
+  border: 1px solid #e02020;
+  border-radius: 3px;
+}
+
+.combined-shape::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid #e02020;
+  display: block;
+  position: absolute;
+  bottom: -9px;
+  left: 0;
+  right: 0;
+  margin: auto;
+}
+  .flow-content-text {
+    color: #FFF;
+    font-size: 12px;
+    line-height: 16px;
+    margin-top: 12px;
+    width: 200px;
+  }
+
+  .bitfan-register {
+    background-color: #111111;
+    text-align: center;
+    padding: 90px 0;
+  }
+
+  .bitfan-situation {
+    background-color: #293025;
+    padding: 67px 0 55px;
+  }
+
+  .bitfan-situation-head {
+    color: #FFFFFF;
+    font-weight: 400;
+    text-align: center;
+    font-size: 24px;
+  }
+  .bitfan-situation-detail-container {
+    display: flex;
+    justify-content: center;
+  }
+
+  .bitfan-situation-box {
+    width: 172px;
+    margin-left: 20px;
+  }
+.bitfan-situation-box__head {
+  margin-top: 80px;
+  color: #FFFFFF;
+  font-size: 14px;
+  text-align: center;
+  font-weight: bold;
+}
+.bitfan-situation-box__image {
+  text-align: center;
+  padding: 28px 0 20px;
+}
+.bitfan-situation-box__detail {
+  color: #FFFFFF;
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.bitfan-contact {
+  position: relative; }
+  .bitfan-contact--top {
+    padding: 10rem 0 5rem; }
+  .bitfan-contact__ttl {
+    font-size: 2.8rem;
+    text-align: center;
+    margin: 0 0 4rem;
+    color: #333; }
+  .bitfan-contact__txt {
+    font-size: 1.4rem;
+    line-height: 1.71;
+    text-align: center;
+    color: #333;
+    margin-bottom: 3rem; }
+    .bitfan-contact__txt--bottom {
+      margin-bottom: 10rem; }
+    .bitfan-contact__txt span {
+      color: #d0021b; }
+
+.area-contactform {
+  max-width: 1060px;
+  margin: 0 auto; }
+
+.contact-formbox + .contact-formbox {
+    padding-top: 6rem; }
+  .contact-formbox__h {
+    margin-bottom: 1.8rem;
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: #48485a; }
+
+.contact-formlist {
+  position: relative; }
+  .contact-formlist__item {
+    border-top: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between; }
+    .contact-formlist__item:last-child {
+      border-bottom: 1px solid #ddd; }
+    .contact-formlist__item .w280 {
+      max-width: 280px; }
+    .contact-formlist__item .w480 {
+      max-width: 480px; }
+  .contact-formlist__item input {
+    width: 100%;
+    height: 24px;
+    padding: 0 1.2rem;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    display: inline-flex;
+    align-items: center; }
+  .contact-formlist__item textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 1.2rem;
+    border: 1px solid #ddd;
+    border-radius: 2px; }
+    .contact-formlist__item .w750 {
+      max-width: 750px; }
+  .contact-formlist__select {
+    display: block;
+    position: relative; }
+    .contact-formlist__select::before {
+      content: "▼";
+      position: absolute;
+      pointer-events: none;
+      top: 1px; bottom: 1px; right: 1px;
+      padding: 0 1rem 0 5rem;
+      background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,.9), rgba(255,255,255,1));
+      display: flex;
+      align-items: center;
+      font-size: 1rem; }
+    .contact-formlist__select select {
+      width: 100%;
+      height: 24px;
+      padding: 0 1.2rem;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      display: flex;
+      align-items: center; }
+  .contact-formlist__item .error {
+    background-color: #fdf0f1; }
+  .contact-formlist__th {
+    width: 240px;
+    padding: 1.6rem 1.6rem 1.6rem 2.8rem;
+    background-color: #eee;
+    font-weight: bold;
+    color: #333;
+    font-size: 1.4rem; }
+    .contact-formlist__th.required {
+      position: relative; }
+      .contact-formlist__th.required::before {
+        content: "※";
+        position: absolute;
+        top: 1.6rem; left: 1rem;
+        color: #d0021b; }
+  .contact-formlist__td {
+    width: calc(100% - 240px);
+    padding: 1.6rem 2.8rem; }
+    .contact-formlist__td--height {
+      padding-bottom: 16.8rem; }
+  .contact-formlist__inner-flex {
+    display: flex;
+    align-items: center; }
+    .contact-formlist__inner-flex .contact-formlist__error {
+      margin: 0 0 0 3.5rem; }
+    .pre-wrap {
+      white-space: pre-wrap; }
+    .contact-formlist__tdrow {
+      display: flex;
+      align-items: center; }
+  .contact-formlist__caption {
+    margin-top: .8rem;
+    display: block;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: #333; }
+  .contact-formlist__unit {
+    margin-left: 1.4rem;
+    font-size: 1.4rem;
+    color: #333;
+    display: inline-block; }
+  .contact-formlist__error {
+    margin-top: .8rem;
+    color: #d0021b;
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1; }
+  .contact-formtel input {
+    max-width: 98px; }
+
+.contact-formsubmit {
+  padding: 4.5rem 0; }
+  .contact-formsubmit--padding {
+    padding: 2.4rem 0 8.8rem; }
+  .contact-formsubmit__caption {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    text-align: center; }
+    .contact-formsubmit__caption--left {
+      text-align: left; }
+    .contact-formsubmit__caption .link {
+      color: #51b8b9;
+      text-decoration: underline; }
+      .contact-formsubmit__caption .link:hover {
+        text-decoration: none; }
+  .contact-formsubmit__submit {
+    position: relative; }
+    .contact-formsubmit__submit.margin4rem0 {
+      margin: 4rem 0; }
+    .contact-formsubmit__submit input {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      padding: 3rem;
+      background-color: #fe2c55;
+      border-radius: 50px;
+      color: #fff;
+      cursor: pointer;
+      display: block;
+      font-size: 2.4rem;
+      line-height: 1;
+      text-align: center; }
+      .contact-formsubmit__submit input:hover {
+        opacity: .8; }
+      .contact-formsubmit__submit--weight input {
+        font-weight: normal; }
+
+.contact-formedit {
+  margin-bottom: 4rem; }
+  .contact-formedit a {
+    width: 100%;
+    max-width: 100px;
+    padding: 1.6rem;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    color: #858b94;
+    display: block;
+    line-height: 1;
+    text-align: center; }
+
+.bitfan-footer {
+    background-color: #111111; }
+  .bitfan-footer__spotlight {
+    display: block;
+    padding: 1.6rem 0;
+    background-color: #7d88e3;
+    font-size: 1.4rem;
+    color: #fff;
+    font-weight: bold;
+    text-align: center; }
+  .bitfan-footer__inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 0 0 8rem; }
+  .bitfan-footer__tel {
+    display: block;
+    width: 100%;
+    padding: 3rem 0;
+    border-bottom: 1px solid #ccc; }
+  .bitfan-footer__tel ._num {
+    display: block;
+    font-size: 2.4rem;
+    font-weight: bold;
+    text-align: center;
+    color: #333; }
+  .bitfan-footer__tel ._info {
+    display: block;
+    padding: .8rem 0 0;
+    font-size: 1.1rem;
+    text-align: center;
+    color: #333; }
+  .bitfan-footer__ttl {
+    display: block;
+    padding: 5rem 0 4.4rem;
+    font-size: 2.4rem;
+    text-align: center; }
+  .bitfan-footer__btn {
+    width: 320px;
+    height: 46px;
+    margin: 0 auto; }
+  .bitfan-footer__btn ._link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    border: 1px solid #51b8b9;
+    font-size: 1.6rem;
+    color: #51b8b9;
+    font-weight: bold; }
+    .bitfan-footer__btn ._link:hover {
+      background-color: #51b8b9;
+      color: #fff; }
+  .bitfan-footer__info {
+    width: 100%;
+    padding: 0 0 15px;
+    background-color: #111111; }
+    .bitfan-footer__info__list {
+      display: flex;
+      justify-content: center; }
+    .bitfan-footer__info__txt {
+      font-size: 14px;
+      color: #AAAAAA; }
+    .bitfan-footer__info__txt:not(:last-of-type) {}
+.bitfan-footer__info__txt a {
+  margin: 0 5px;
+}
+.bitfan-footer__logo {
+  text-align: center;
+  padding: 54px 0 33px;
+}
+      .bitfan-footer__info__txt a:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    .bitfan-footer__copyright {
+      padding: 1.2rem 0 0;
+      font-size: 10px;
+      color: #AAAAAA;
+      text-align: center; }
+
+  .area-footer-publish__gototop {
+    width: 4.8rem;
+    height: 4.8rem;
+    background: url("/images/promotion/bitfancreator/totop@2x.png") no-repeat center/4.8rem auto;
+    opacity: 1;
+    position: fixed;
+    transition-property: opacity, pointer-events;
+    transition-duration: 0.4s;
+    bottom: 2rem;
+    right: 3rem;
+    z-index: 1000; }
+    .area-footer-publish__gototop.hidden2 {
+      opacity: 0;
+      pointer-events: none; }
+
+@media screen and (max-width: 900px) {
+  .bitfan-about-top {
+    flex-wrap: wrap;
+    justify-content: space-around;
+    margin-bottom: 1.4rem;
+    padding: 3rem 1.4rem 1rem; }
+    .bitfan-about-top__contents {
+      width: calc((100% / 3) - 10px); }
+}
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important;}
+}
+
+@media screen and (max-width: 768px) {
+  body {
+    padding-top: 0px; }
+
+  .pc {display: none !important;}
+  .bitfan-mv__logo img {
+    width: 90%;
+  }
+  .bitfan-mv__ttl {
+    font-size: 2rem;
+    line-height: 5.3vw;
+  }
+
+  .bitfan-mv__logo {
+    margin: 0 auto 4.25vh;
+  }
+
+  .bitfan-mv__btn {
+    width: 81vw;
+  }
+
+  .bitfan-mv__inner {
+    padding: 16vw 0 12.2vw;
+  }
+
+  .bitfan-mv__btn a {
+    display: block;
+    background: #b8d200 url(/images/promotion/bitfancasting/arrow-down6@2x.png) no-repeat center right 1.19vw / 8.25vw auto;
+    color: #111111;
+    font-size: 2rem;
+    font-weight: bold;
+    padding: 2.66vw 3.125vw;
+    border-radius: 4.69vw;
+    line-height: 1.1;
+    text-align: center;
+  }
+
+  .bitfan-intro__list li {
+    font-size: 12px;
+  }
+
+  .about-container {
+    margin-top: 40px;
+  }
+
+  .about-image-container-below {
+    display: flex;
+    justify-content: center;
+    margin: 45px auto 70px;
+  }
+  .about-image-container {
+    width: 48%;
+  }
+  .flow-content-text::after {
+    top: -588%;
+    left: 104%;
+  }
+  .combined-shape {
+    width: 100%;
+    font-size: 10px;
+  }
+  .flow-content-text {
+    width: 100%;
+    font-size: 11px;
+  }
+  .about-head-text {
+    font-size: 2rem;
+  }
+
+  .about-content-text {
+    font-size: 12px;
+  }
+
+  .button-and-qr {
+    display: block;
+
+  }
+
+  .bitfan-qr {
+    display: block;
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .bitfan-right-arrow {
+    background: #b8d200 url(/images/promotion/bitfancasting/arrow-right6.png) no-repeat center right 1.19vw / 8.25vw auto !important;
+  }
+  .button-and-qr p {
+    margin-top: 15px;
+  }
+
+  .bitfan-situation-detail-container {
+    display: block;
+    padding: 0 15px;
+  }
+  .bitfan-situation-box {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .bitfan-situation-box__head {
+    margin-top: 60px;
+  }
+
+  .bitfan-feature__ttl {
+    font-size: 2rem;
+  }
+  .bitfan-feature-text-middle {
+    font-size: 11px;
+    padding: 0 15px;
+  }
+  .feature-image-container {
+    margin-left: 10px;
+    margin-right: 10px;
+  }
+
+  .feature-head-text {
+    font-size: 12px;
+    margin-bottom: 60px;
+  }
+
+  .bitfan-feature {
+    padding: 72px 0 15px;
+  }
+
+  .bitfan-customers__image-container {
+    padding: 3rem;
+    margin: 1.5rem;
+  }
+  .bitfan-customers {
+    padding: 50px 0;
+  }
+  .bitfan-customers__text_bold, .bitfan-customers__text_explain {
+    font-size: 12px;
+  }
+
+  .bitfan-mv__cclogo {
+    margin: 0 0 2.2rem 1.5rem; }
+  .bitfan-mv__logo {
+    font-size: 2.4rem;
+    margin-bottom: 2.4rem; }
+  .bitfan-mv__ttl {
+    margin-bottom: 1.4rem; }
+  .bitfan-mv__subttl {
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem; }
+    .bitfan-mv__btn a {
+      border-radius: 30px;
+      padding: 1rem; }
+
+  .bitfan-mv__bottom {
+    padding: .7rem 1.5rem; }
+
+  .bitfan-intro {
+    padding: 4.5rem 1rem 4.3rem; }
+    .bitfan-intro__ttl {
+      font-size: 2rem;
+      margin-bottom: 3.3rem; }
+    .bitfan-intro__list__txt {
+      font-size: 1.4rem;
+      padding: .6rem 0 .6rem 4.5rem; }
+      .bitfan-intro__list__txt:before {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        left: 10px;
+        top: 7px; }
+      .example-container {
+        display: block;
+      }
+  .example-image-container {
+    margin: 20px;
+    width: auto;
+  }
+  .example-detail-text {
+    font-size: 12px;
+  }
+  .url-container a {
+    margin-left: 0;
+    font-size: 2rem;
+  }
+  .bitfan-feature {
+    padding-bottom: 80px;
+  }
+
+  .bitfan-about {
+    padding: 5rem 1.5rem 1.5rem; }
+    .bitfan-about:before {
+      border-width: 23px 65px 0 65px; }
+    .bitfan-about__ttl {
+      font-size: 2rem;
+      margin-bottom: 1.4rem; }
+    .bitfan-about__txt {
+      padding-bottom: 1.4rem; }
+    .bitfan-about-top__contents {
+      width: calc((100% / 2) - 10px); }
+      .bitfan-about-top__contents__pic {
+        height: 70px;
+        margin-top: 1.4rem; }
+      .bitfan-about-top__contents__text {
+        margin: 1.4rem 0 2rem; }
+
+  .bitfan-about-main {
+    max-width: 530px;}
+    .bitfan-about-main__contents {
+      display: block; }
+      .bitfan-about-main__contents__pic {
+        width: 100%; }
+      .bitfan-about-main__contents__wrap {
+        width: 100%;
+        padding: 2.7rem 3rem; }
+      .bitfan-about-main__contents__title {
+        margin-bottom: 1.5rem; }
+
+  .bitfan-ask {
+    background: url("/images/promotion/bitfancreator/gradation_bg_sp.png") no-repeat center center/cover;
+    padding: 5rem 1.5rem; }
+    .bitfan-ask__ttl {
+      font-size: 1.9rem;
+      margin-bottom: 2rem; }
+    .bitfan-ask__btn a {
+      font-size: 1.8rem; }
+
+    .bitfan-btn {
+      margin: 1.4rem 0 2.8rem;
+    }
+  .bitfan-creator__box__text {
+    padding: 20px 10px;
+    font-size: 12px;
+  }
+  .bitfan-qr img {
+    margin-right: 0;
+  }
+  .bitfan-footer__info__txt {
+    font-size: 12px;
+  }
+
+  .bitfan-creator {
+    padding: 3.2rem 1.5rem; }
+    .bitfan-creator__ttl {
+      font-size: 2rem;
+      margin-bottom: 2.8rem; }
+    .bitfan-creator__text {
+      margin-bottom: 1.4rem; }
+    .bitfan-creator__box {
+      padding: 2rem 1.2rem 3.4rem; }
+    .bitfan-creator__contents {
+      width: calc((100% / 2) - 12px); }
+      .bitfan-creator__contents__pic {
+        margin-bottom: 1rem; }
+      .bitfan-creator__contents__name {
+        margin-bottom: 1rem; }
+      .bitfan-creator__contents__id {
+        margin-bottom: .7rem; }
+      .bitfan-creator__contents__follower {
+        margin-bottom: .7rem; }
+      .bitfan-creator__contents__text {
+        margin-bottom: 2.3rem; }
+    .bitfan-creator__more {
+      margin: 4rem 0; }
+      .bitfan-creator__more a {
+        font-size: 1.5rem; }
+
+  .bitfan-image {
+    padding: 4.2rem 1.5rem 1.6rem; }
+    .bitfan-image__ttl {
+      font-size: 2rem;
+      margin-bottom: 1.4rem; }
+
+  .bitfan-slidelist__item {
+    max-height: 518px;
+    margin: 0; }
+
+  .bitfan-flow {
+    padding: 8.2rem 1.5rem 5.7rem; }
+    .bitfan-flow__ttl {
+      font-size: 2rem;
+      margin-bottom: 4.5rem; }
+    .bitfan-flow__inner {
+      padding-left: 2rem; }
+    .bitfan-flow__box {
+      padding: 1.5rem 0 1.5rem .5rem;
+      margin-bottom: 1.3rem; }
+      .bitfan-flow .box01:before,
+      .bitfan-flow .box02:before,
+      .bitfan-flow .box03:before,
+      .bitfan-flow .box04:before {
+        left: -16px;
+        bottom: -3px;
+        height: 80%; }
+      .bitfan-flow__box__num {
+        margin-bottom: .6rem;
+        left: -23px; }
+        .bitfan-flow__box__num:before {
+          margin: 0 .6rem 0 0; }
+      .bitfan-flow__box__ttl {
+        font-size: 1.8rem;
+        margin-bottom: .9rem; }
+
+  .bitfan-faq {
+    padding: 5rem 1.5rem 3.6rem; }
+    .bitfan-faq__ttl {
+      font-size: 2rem;
+      margin-bottom: 5rem; }
+    .bitfan-faq__body {
+      padding: 0 2rem 5.4rem;
+      justify-content: center; }
+    .bitfan-faq__box {
+      padding-top: 2.3rem; }
+    .bitfan-faq__box__question {
+      font-size: 1.8rem;
+      padding: 1rem 0 0 4.2rem;
+      height: auto; }
+    .bitfan-faq__box__answer {
+      padding: 1rem 0 0 4.2rem; }
+
+  .bitfan-contact--top {
+    padding: 5rem 1.5rem 2rem; }
+    .bitfan-contact__ttl {
+      font-size: 2rem;
+      margin-bottom: 1.4rem; }
+    .bitfan-contact__txt {
+      margin-bottom: 1.2rem; }
+      .bitfan-contact__txt--bottom {
+        margin-bottom: 7.5rem; }
+    .contact-formbox__h {
+      font-size: 2rem;
+      margin-bottom: 1.2rem; }
+    .contact-formlist__item {
+      flex-wrap: wrap;
+      border-top: none; }
+      .contact-formlist__th.required::before {
+        top: 8px;
+        left: 6px; }
+    .contact-formlist__th {
+      width: 100%;
+      padding: .8rem .8rem .8rem 2.4rem; }
+    .contact-formlist__td {
+      width: 100%;
+      padding: 1.4rem 0; }
+    .contact-formlist__item input {
+      height: 27px; }
+    .contact-formlist__item:last-child {
+      border-bottom: none; }
+    .contact-formlist__item .w280 {
+      max-width: 100%; }
+    .contact-formlist__tdrow {
+      align-items: flex-end; }
+
+  .contact-formsubmit {
+    padding-top: 1.5rem;
+    border-top: 1px solid #ccc; }
+    .contact-formsubmit__submit.margin4rem0 {
+      margin: 1.4rem auto 2rem; }
+
+  .bitfan-contact-check {
+    padding: 0 1.5rem; }
+
+  .bitfan-footer__spotlight {
+    padding: .7rem 1.5rem; }
+
+  .bitfan-footer__tel {
+    padding: 1.5rem; }
+  .bitfan-footer__inner {
+    padding-bottom: 2.7rem; }
+  .bitfan-footer__ttl {
+    padding: 2.5rem 1.5rem; }
+  .bitfan-footer__info {
+    padding: .6rem 1.5rem; }
+    .bitfan-footer__info__list {
+      flex-wrap: wrap; }
+  .bitfan-footer__copyright {
+    padding-top: 3.4rem; }
+  @media screen and (max-width: 412px) {
+    .drop-line {
+      display: block;
+    }
+  }
+  @media screen and (min-width: 413px) {
+    .drop-line {
+      display: none;
+    }
+  }
+
+}

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{model/common/layout}"
+>
+  <head>
+    <link
+      rel="stylesheet"
+      th:href="@{/css/model/cast_offer_payment_detail.css(v=${@environment.getProperty('content.version')})}"
+    />
+  </head>
+  <body
+    ng-controller="PaymentDetailController as ctrl"
+    th:attr="ng-init='ctrl.paymentDetail='+${paymentDetail}+';ctrl.job='+${job}+';ctrl.subscriber='+${subscriber}+';ctrl.offer='+${offer}+';ctrl.auth='+${auth}+';
+                        ctrl.client='+${client}+';ctrl.cntReporter='+${cntReporter}+';ctrl.updateOrder='+${updateOrder}"
+  >
+    <article layout:fragment="contents" class="main" id="layout">
+      <!--/* header */-->
+
+      <div class="area-container">
+        <div class="area-wrap">
+          <div style="display: flex">
+            <div class="text-head-container" style="width: 75%">
+              <p class="history-head-text v2">出演明細書</p>
+            </div>
+            <div class="print-container" style="width: 25%; padding: 20px 0 20px 20px; text-align: -webkit-center">
+              <button class="print-btn" onclick="window.print(); return false;" >印刷する</button>
+            </div>
+          </div>
+          <div class="history-box">
+            <h2 class="history-box__h v2">オファー情報</h2>
+            <ul class="history-table">
+              <li class="history-table__row">
+                <div class="history-table__th v2">オファー名</div>
+                <div class="history-table__td v2 info" ng-if="ctrl.paymentDetail.jobName">{{ctrl.paymentDetail.jobName}}</div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">オファーID</div>
+                <div class="history-table__td v2 info" ng-if="ctrl.paymentDetail.jobToken">{{ctrl.paymentDetail.jobToken}}</div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">クライアント名</div>
+                <div class="history-table__td v2 info" ng-if="ctrl.paymentDetail.clientName">{{ctrl.paymentDetail.clientName}}</div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">クライアントURL</div>
+                <div class="history-table__td v2 link">
+                  <a ng-href="{{ctrl.paymentDetail.clientUrl}}"  target="_blank">
+                  {{ctrl.paymentDetail.clientUrl}}
+                  </a>
+                </div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">個別契約成立日</div>
+                <div class="history-table__td v2 info" ng-if="ctrl.paymentDetail.transactionDatetime">
+                  {{ctrl.paymentDetail.transactionDatetime  | date:'yyyy年MM月dd日'}}
+                </div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">出演日（撮影・投稿・納品などの完了日）</div>
+                <div class="history-table__td v2 info" ng-if="ctrl.paymentDetail.operationEndDatetime">
+                  {{ctrl.paymentDetail.operationEndDatetime  | date:'yyyy年MM月dd日'}}
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="history-box">
+            <h2 class="history-box__h v2">基本情報</h2>
+            <ul class="history-table">
+              <li class="history-table__row">
+                <div class="history-table__th v2">お支払い予定日</div>
+                <div class="history-table__td v2 info" ng-init="ctrl.addMonth(ctrl.paymentDetail.operationEndDatetime,1)" ng-if="ctrl.paymentDetail.paymentDueDate">
+                  {{ctrl.monthConvert | date:'yyyy年MM月末日'}}</div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">振込先口座名義</div>
+                <div class="history-table__td v2 info" ng-if="ctrl.paymentDetail.accountHolderName">{{ctrl.paymentDetail.accountHolderName}}</div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">振込先口座名義（カナ）</div>
+                <div class="history-table__td v2 info" ng-if="ctrl.paymentDetail.accountHolderNameKana">{{ctrl.paymentDetail.accountHolderNameKana}}</div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">振込先口座名義の区分</div>
+                <div class="history-table__td v2 info">
+                  {{ctrl.paymentDetail.hasTaxCode ?  '適格請求書発行事業者（登録番号あり）' : '免税事業者（登録番号なし）'}}
+                </div>
+              </li>
+              <li class="history-table__row note">
+                <div class="history-table__note v2">
+                  <div class="history-table__title v2">※源泉徴収について</div>
+                  <div class="history-table__description v2">個人の方は、報酬金額から税法に基づき所得税を源泉徴収した金額をお支払いいたします。</div>
+                </div>
+                <div class="history-table__note v2">
+                  <div class="history-table__title v2">※支払明細書について</div>
+                  <div class="history-table__description v2">
+                    <p>お支払い後、3営業日以内に適格様式の支払明細書を掲載いたしますので、ご確認ください。</p>
+                    <p>[支払明細書] <span>
+                      <a ng-href="{{ctrl.locationOrigin}}/cast/history" target="_blank">
+                        {{ctrl.locationOrigin}}/cast/history
+                      </a></span>
+                      </br>（支払明細書には源泉徴収税額も掲載しています）</p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="history-box">
+            <h2 class="history-box__h v2">お支払い情報</h2>
+            <li class="history-table__row">
+              <div class="history-table__th v2">
+                報酬
+              </div>
+              <div class="history-table__td v2 info">
+                {{ctrl.getTaxCost(ctrl.paymentDetail.remuneration) | number}}円{{ctrl.paymentDetail.hasTaxCode ? "（税込）" : ""}}
+              </div>
+            </li>
+            <li class="history-table__row">
+              <div class="history-table__th v2">CCサービス利用料</div>
+              <div class="history-table__td v2 info">
+                {{ctrl.getTaxCost(ctrl.paymentDetail.serviceFee) | number}}円（税込）
+              </div>
+            </li>
+            <li class="history-table__row">
+              <div class="history-table__th v2">差引お支払い金額</div>
+              <div class="history-table__td v2 info">
+                {{ctrl.getTaxCost(ctrl.paymentDetail.balance) | number}}円
+              </div>
+            </li>
+          </div>
+          <div ng-repeat="increase in ctrl.paymentDetail.increaseRemunerations" ng-if="ctrl.paymentDetail.increaseRemunerations">
+            <div class="history-box">
+              <h2 class="history-box__h v2">お支払い情報 ({{$index+2}})</h2>
+              <li class="history-table__row">
+                <div class="history-table__th v2">
+                  報酬
+                </div>
+                <div class="history-table__td v2 info">
+                  {{ctrl.getTaxCost(increase.remuneration) | number}}円{{ctrl.paymentDetail.hasTaxCode ? "（税込）" : ""}}
+                </div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">CCサービス利用料</div>
+                <div class="history-table__td v2 info">
+                  {{ctrl.getTaxCost(increase.serviceFee) | number}}円{{(!ctrl.paymentDetail.hasTaxCode && increase.increaseType == 2) ? "" : "（税込）"}}
+                </div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">差引お支払い金額</div>
+                <div class="history-table__td v2 info">
+                  {{ctrl.getTaxCost(increase.balance) | number}}円
+                </div>
+              </li>
+            </div>
+          </div>
+          <div class="history-box">
+            <h2 class="history-box__h v2">契約条件</h2>
+            <ul class="history-table">
+              <li class="history-table__row">
+                <div class="history-table__th v2">キャスト名</div>
+                <div class="history-table__td v2 info" ng-if="ctrl.paymentDetail.modelName">
+                  {{ctrl.paymentDetail.modelName}}
+                </div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">プロフィールコード</div>
+                <div class="history-table__td v2 info">{{ctrl.paymentDetail.profileCode}}</div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">クラウドキャスティング利用規約</div>
+                <div class="history-table__td v2 link">
+                  <a ng-href="https://guide.cloudcasting.jp/terms/" target="_blank">
+                    https://guide.cloudcasting.jp/terms/
+                  </a>
+                </div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">オファー内容</div>
+                <div class="history-table__td v2 link">
+                  <a ng-href="{{ctrl.locationOrigin}}/cast/{{ctrl.paymentDetail.jobType == 1 ? 'offerDetail' : 'job'}}/{{ctrl.paymentDetail.jobToken}}" target="_blank" ng-if="ctrl.paymentDetail.jobToken">
+                    {{ctrl.locationOrigin}}/cast/{{ctrl.paymentDetail.jobType == 1 ? 'offerDetail' : 'job'}}/{{ctrl.paymentDetail.jobToken}}
+                  </a>
+                </div>
+              </li>
+              <li class="history-table__row">
+                <div class="history-table__th v2">メッセージ</div>
+                <div class="history-table__td v2 link">
+                  <a ng-href="{{ctrl.locationOrigin}}/cast/message/{{ctrl.paymentDetail.jobType == 1 ? 'offer' : 'job' }}/{{ctrl.paymentDetail.offerId || ctrl.paymentDetail.subscriberId}}"
+                     target="_blank"
+                     ng-if="ctrl.paymentDetail.offerId || ctrl.paymentDetail.subscriberId">
+                    {{ctrl.locationOrigin}}/cast/message/{{ctrl.paymentDetail.jobType == 1  ? 'offer' : 'job' }}/{{ctrl.paymentDetail.offerId || ctrl.paymentDetail.subscriberId}}
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- area-all -->
+    </article>
+  </body>
+</html>

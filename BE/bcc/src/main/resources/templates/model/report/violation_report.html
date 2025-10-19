@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}">
+<body ng-controller='violationReportController as ctrl' th:attr="ng-init='ctrl.report='+${report}">
+    <article layout:fragment="contents" class="main" id="layout">
+        <main>
+            <div class="header__spacer"></div>
+            <div class="wrapper__inner">
+
+                <h2 class="title__page">送信完了</h2>
+
+                <div class="p15">
+                    利用規約等に違反の可能性がある場合は報告をお願いします。<br />
+                    報告いただいた内容は、当サイトにて慎重に判断を行い、適切に処置いたします。<br />
+                    違反するかどうかの判断や結果、違反理由への回答や返信は行なっておりませんので御了承下さい。
+                </div>
+
+                <div class="title__yellow--back">
+                    <div class="img__wrap img__liquid">
+                        <img ng-if="ctrl.report.subscriber" ng-src="/uploaded/job/{{ctrl.report.subscriber.job.jobToken}}/{{ctrl.report.subscriber.job.mainImg}}" alt="" />
+                        <img ng-if="ctrl.report.offer" ng-src="/uploaded/job/{{ctrl.report.offer.job.jobToken}}/{{ctrl.report.offer.job.mainImg}}" alt="" />
+                    </div>
+                    <h2 ng-if="ctrl.report.subscriber" class="title">{{ctrl.report.subscriber.jobName}}</h2>
+                    <h2 ng-if="ctrl.report.offer" class="title">{{ctrl.report.offer.name}}</h2>
+                </div>
+                <p>&nbsp;</p>
+
+                <div class="block__pad" ng-init="ctrl.violation">
+
+                    <h3 class="title__normal">違反種別</h3>
+
+                    <select name="" class="select__common--grey w100per" ng-options="key as value for (key, value) in ctrl.violationReportValue" ng-model="ctrl.violation.violationType">
+                    </select>
+                    <p>&nbsp;</p>
+                    <p>&nbsp;</p>
+
+                    <h3 class="title__normal">詳細</h3>
+
+                    <p class="fs10 mb10">内容が不明瞭な場合は対応できない場合がありますので、なるべく具体的で詳細な内容をご記入お願いします。</p>
+
+                    <textarea name="" id="" rows="4" ng-model="ctrl.violation.violationDetail" class="textarea__common w100per textarea__review" placeholder="問題の詳細を入力してください。" required=""></textarea>
+                    <p>&nbsp;</p>
+                    <p>&nbsp;</p>
+
+                    <button class="btn__3d btn__send" ng-click="ctrl.save(ctrl.violation)">違反報告の送信</button>
+                    <p>&nbsp;</p>
+                    <p>&nbsp;</p>
+
+                </div><!-- /.block__pad -->
+
+                <section class="block__history--back">
+                    <a href="javascript:history.back();" class="btn__back">戻る</a>
+                </section>
+
+            </div><!-- /.wrapper__inner -->
+        </main>
+    </article>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

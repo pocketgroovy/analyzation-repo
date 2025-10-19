@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='subscriber'">
+	<body ng-controller='SubscriberController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.subscriberTotal='+${subscriberTotal}+';ctrl.role='+${auth.adminRole}" >
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="admin/subscriber/subscriber_decision_modal :: decision_modal" />
+			<th:block th:include="admin/subscriber/subscriber_detail_modal :: subscriber_detail_modal" />
+			<th:block th:include="admin/message/message_details_modal :: details_modal" />
+			<th:block th:include="admin/job/job_detail_modal :: detail_modal" />
+			<th:block th:include="admin/job/job_decision_modal :: decision_modal" />
+			<th:block th:include="admin/job/job_denial_modal :: denial_modal" />
+			<th:block th:include="admin/job/job_edit_modal :: edit_modal" />
+			<th:block th:include="admin/job/job_cancel_modal :: cancel_modal" />
+			<th:block th:include="admin/job/job_subscriber_modal :: subscriber_modal" />
+			<th:block th:include="admin/message/add_fee_modal :: add_fee_modal" />
+			<th:block th:include="admin/job/job_multiple_message_list_modal :: job_multiple_message_list_modal"/>
+			<th:block th:include="admin/job/job_multiple_message_edit_modal :: job_multiple_message_edit_modal"/>
+			<!-- モーダル END -->
+
+			<header>
+				<span class="entypo-users icon-ll"></span> 応募者管理
+			</header>
+
+			<!--応募者画面メイン -->
+			<div class="block" >
+				<form name="myForm">
+					<div class="block">
+						<section class="form search" style="padding-left:30px;">
+							<table>
+								<tr>
+									<td class="narrow" style="width:25%;">
+										<div>応募者数</div>
+										<div class="count">{{ctrl.subscriberTotal}} <span>人</span></div>
+										<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" ng-click="ctrl.outputCsv()">CSV出力</a>
+									</td>
+									<td class="narrow" style="width:75%;">
+										<div class="form-inline">検索
+											<input type="checkbox" ng-model="ctrl.check.jobnameSelected" />
+											<label>オファー名</label>
+											<input type="checkbox" ng-model="ctrl.check.castnameSelected" />
+											<label>キャスト名</label>
+											<div>
+												<input class="form-control" ng-model="ctrl.searchText" type="text" name="jobName" placeholder="{{ctrl.hintForId.place}}" value="" style="width: 300px; display:inline; padding-top:2px;" />&nbsp;&nbsp;&nbsp;
+												<a class="btn btn-pink control-label" type="submit" ng-click="ctrl.search()">SEARCH</a>&nbsp;
+											</div>
+										</div>
+										キャストステータス&nbsp;&nbsp;
+										<bootstrap-select class="btn-white admin-select-custom" default-text="--" ng-model="ctrl.search.subscriberStatus" bootstrap-select-options="ctrl.subscriberStatus" ng-init="ctrl.search.subscriberStatus = null" bootstrap-select-change="ctrl.searchType()" ></bootstrap-select>
+										メッセージ有無&nbsp;&nbsp;
+										<bootstrap-select class="btn-white admin-select-custom" default-text="--" ng-model="ctrl.search.messageFlg" bootstrap-select-options="ctrl.messageFlgValue" ng-init="ctrl.search.messageFlg = null" bootstrap-select-change="ctrl.searchType()" ></bootstrap-select>
+									</td>
+								</tr>
+							</table>
+						</section>
+					</div>
+				</form>
+				<br />
+
+				<div>
+					<div class="search-block-wrap">
+						<div class="sort-block-head">
+							<table>
+								<tr>
+									<td>キャスト&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);" ng-click="ctrl.sort('cast', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);" ng-click="ctrl.sort('cast', 'desc')"></a>&nbsp;
+									</td>
+									<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+									<td>オファー名&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);" ng-click="ctrl.sort('jobname', 'asc')"></a>&nbsp;
+											<a class="icon-forward" href="javascript:void(0);" ng-click="ctrl.sort('jobname', 'desc')"></a>&nbsp;
+									</td>
+									<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+									<td>応募日時&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);" ng-click="ctrl.sort('registdate', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);" ng-click="ctrl.sort('registdate', 'desc')"></a>&nbsp;
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+
+					<table class="table table-striped">
+						<tbody>
+							<tr>
+								<th>ID</th>
+								<th class="text-left">キャスト名</th>
+								<th>本名</th>
+								<th>評価</th>
+								<th class="text-left">オファー名</th>
+								<th class="text-left">応募日時</th>
+								<th class="text-left">応募詳細</th>
+								<th>キャスト<br />ステータス</th>
+								<th>メッセージ</th>
+							</tr>
+							<tr ng-repeat="subscriber in ctrl.page.content">
+								<td>{{subscriber.id}}</td>
+								<td>
+									<a ng-click="ctrl.pageChange('/profile/',subscriber.profileCode)" target="_blank">{{subscriber.nickname}}</a>
+									<br />
+									<span style="color:#036eb7;">{{subscriber.profileCode}}</span>
+								</td>
+								<td class="c">{{subscriber.lastName}}{{subscriber.firstName}}</td>
+								<td class="preLine" ng-if="subscriber.evaluation>0">
+									<ng-rate-it  step="1" ng-model="subscriber.evaluation" read-only="true" star-width="16" star-height="16" resetable="false" style="display:inline-block"></ng-rate-it>
+								</td>
+								<td class="preLine" ng-if="subscriber.evaluation==0">評価なし</td>
+								<td class="preLine"><a href="javascript:void(0);" ng-click="ctrl.openDetailModal(subscriber.jobId)">{{subscriber.jobName}}</a></td>
+								<td>{{subscriber.registerDatetime | date:'yyyy/MM/dd'}}</td>
+								<td>
+									<a href="javascript:void(0);" ng-click="ctrl.openSubscriberDetailModal(subscriber.id)"><img th:src="@{/images/client/btn_applicant.png}" alt="応募者詳細" /></a>
+								</td>
+								<!-- 合否ステータスによる振り分け -->
+								<td class="c" ng-if="subscriber.subscriberStatus == 0 || subscriber.subscriberStatus == 1 || subscriber.subscriberStatus == 2 || subscriber.subscriberStatus == 3 || subscriber.subscriberStatus == 4">
+									<span ng-if="subscriber.subscriberStatus == 0" class="subscriber-status-type0">応募中</span>
+									<button ng-if="subscriber.subscriberStatus == 2 &amp;&amp; subscriber.settlementStatus == 0" class="subscriber-status-button-type2" ng-click="ctrl.openDecisionModal(subscriber)">検討中 合格候補</button>
+									<button ng-if="subscriber.subscriberStatus == 2 &amp;&amp; subscriber.settlementStatus > 0" class="subscriber-status-button-type3" ng-click="ctrl.openDecisionModal(subscriber)">合格</button>
+									<span ng-if="subscriber.subscriberStatus == 3" class="subscriber-status-type3">検討中</span>
+									<button ng-if="subscriber.subscriberStatus == 4" class="subscriber-status-button-type4" ng-click="ctrl.openDecisionModal(subscriber)">不合格</button>
+								</td>
+								<!-- END 合否ステータスによる振り分け -->
+								<td class="c">
+									<span ng-if="subscriber.subscriberStatus == 2 || subscriber.subscriberStatus == 3">
+										<a href="javascript:void(0);" ng-if="subscriber.clientHasUnreadMessages" ng-click="ctrl.subscriberMessageHistory(subscriber.id)" class="btn btn-pink" style="padding:10px;"><span class="entypo-chat icon-l"> 未読あり</span></a>
+										<a href="javascript:void(0);" ng-if="!subscriber.clientHasUnreadMessages" ng-click="ctrl.subscriberMessageHistory(subscriber.id)" class="btn btn-white" style="border-color:#FC5F99;padding:10px;"><span class="entypo-chat icon-l" style="color:#FC5F99;"> メッセージ</span></a>
+									</span>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<div class='tac'>
+						<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

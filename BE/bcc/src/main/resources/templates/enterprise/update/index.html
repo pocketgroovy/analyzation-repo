@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="pagenamejp='お知らせ',pagenameen='INFORMATION'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>お知らせ｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/notification-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="NotificationController as ctrl">
+		<div class="area-all">
+
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+
+			<div class="area-main">
+				<div class="area-tabarea">
+					<ul class="prt-tablist">
+						<li class="prt-tablist__item current"><a>更新情報</a></li>
+						<li class="prt-tablist__item"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_INFO}">CCからのお知らせ</a></li>
+					</ul><!-- .prt-tablist -->
+
+					<!--/* 更新情報リスト */-->
+					<ul class="prt-notifylist" th:if="${updateInformation.totalElements > 0}">
+						<li class="prt-notifylist__item" th:each="information : ${updateInformation}">
+							<th:block th:if="${information.canMakeLink(auth)}">
+								<a th:href="${information.makeLink()}">
+									<p class="prt-notifylist__th" th:text="${#dates.format(information.createdAt, 'yyyy/MM/dd')}"></p>
+									<p class="prt-notifylist__td prt-notifylist__td--width" th:text="${information.makeLabel()}"></p>
+								</a>
+							</th:block>
+							<th:block th:if="${!information.canMakeLink(auth)}">
+								<a>
+									<p class="prt-notifylist__th" th:text="${#dates.format(information.createdAt, 'yyyy/MM/dd')}"></p>
+									<p class="prt-notifylist__td  prt-notifylist__td--width" th:text="${information.makeLabel()}"></p>
+								</a>
+							</th:block>
+						</li>
+					</ul><!-- .prt-notifylist -->
+				</div><!-- .area-tabarea -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

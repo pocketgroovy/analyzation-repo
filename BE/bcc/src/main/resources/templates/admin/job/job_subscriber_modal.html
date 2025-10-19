@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="subscriber_modal">
+			<script type="text/ng-template" id="job_subscriber_modal">
+				<div class="block">
+					<div class="modal-header">応募者一覧（{{ctrl.page.totalElements}}人）</div>
+					<section class="modal-body form">
+						<div style="margin-bottom: 5px;">ステータスで並び替え</div>
+						<div>
+							<bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.search.subscriberStatus" bootstrap-select-options="ctrl.sortStatus" ng-init="ctrl.search.subscriberStatus = null" bootstrap-select-change="ctrl.subscriberSortBtn()" ></bootstrap-select>
+						</div>
+						<div style="margin-bottom: 5px;">ステータスの一括変更</div>
+						<div style="display:flex;align-items:flex-start">
+							<bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.update.subscriberStatusBefore" bootstrap-select-options="ctrl.subscriberStatusBefore" ng-init="ctrl.update.subscriberStatusBefore = null" >&nbsp;</bootstrap-select>
+							<div style="margin-top:15px">を</div>&nbsp;
+							<bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.update.subscriberStatusAfter" bootstrap-select-options="ctrl.subscriberStatusAfter" ng-init="ctrl.update.subscriberStatusAfter = null" ></bootstrap-select>&nbsp;
+							<div style="margin-top:15px">に変更する</div>&nbsp;
+							<a class="btn btn-pink" confirm-header="一括判定" confirm-message="一括判定を適応します。よろしいですか？" bootstrap-confirm="ctrl.updateSubscribersBtn()" ng-disabled="!ctrl.update.subscriberStatusBefore || !ctrl.update.subscriberStatusAfter">一括変更</a>
+						</div>
+						<div style="margin-bottom: 5px;">
+							<a class="btn btn-pink" ng-click="ctrl.openMultipleMessageModal()">メッセージの一括送信</a>
+						</div>
+						<div style="margin-bottom: 5px;">キャスト名</div>
+						<div>
+							<input class="form-control" type="text" name="srcReceiveOrderId" value="" placeholder="完全一致" ng-model="ctrl.search.subscriberName" style="width:30%;float:left;margin-right:16px;" />
+							<a class="btn btn-pink" type="submit" ng-click="ctrl.subscriberSearchNameBtn()" ng-disabled="!ctrl.search.subscriberName">検索</a>&nbsp;
+							<a class="btn btn-white" ng-click="ctrl.clear()" >クリア</a>
+						</div>
+
+						<section ng-repeat="subscriber in ctrl.page.content">
+							<div class="subscriber-list-form" style="width:100%; display: flex;padding: 10px 20px;">
+								<div style="display: inline-block; width:15%;">
+									<a ng-href="https://cloudcasting.jp/profile/{{subscriber.profileCode}}" target="_blank">
+										<img class="detail-image-list" ng-if="subscriber.imagePath" ng-src="{{ctrl.changeUrlImageToIcon(subscriber.imagePath)}}" /><img class="detail-image" ng-if="!subscriber.imagePath" src="/images/no-image.png" />
+									</a>
+								</div>
+								<div style="display:inline-block;width:25%; padding-left:0; padding-right:0;">
+									<a ng-href="https://cloudcasting.jp/profile/{{subscriber.profileCode}}" target="_blank">{{subscriber.nickname}}<br />&lt; プロフィールを見る &gt;</a>
+								</div>
+
+								<div ng-if="subscriber.subscriberId != null" style="display: inline-block; flex-grow: 1; padding:5px;">
+									<div ng-if="subscriber.subscriberId != null" style="display: flex; flex-direction:column; gap: 10px; align-items: end;">
+										<div ng-if="subscriber.cancelType == 'CAST'" style="width:  fit-content; height: 43.88px; font-size: 14px; font-weight: 600;text-align: center; border-radius: 4px; padding: 12px 6px;border: 1px solid #4f4f4f;background-color: #efefef;">キャスト都合キャンセル</div>
+										<div ng-if="subscriber.cancelType == 'CLIENT'" style="width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600;text-align: center; border-radius: 4px; padding: 12px 6px;border: 1px solid #4f4f4f;background-color: #efefef;">クライアント都合キャンセル</div>
+
+										<div ng-if="subscriber.subscriberStatus == 0" style="cursor: pointer; width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600; background-color: #efefef; text-align: center; border-radius: 4px; padding: 12px 6px; border: 1px solid #4f4f4f;" onMouseOut="this.style.background='#efefef';" onMouseOver="this.style.background='#e5e5e5'" ng-click="ctrl.openDecisionModal(subscriber)">未判定</div>
+										<div ng-if="!subscriber.cancelType &amp;&amp; subscriber.subscriberStatus == 2 &amp;&amp; subscriber.settlementStatus == 0" style="cursor: pointer; width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600; background-color: #efefef; text-align: center; border-radius: 4px; padding: 12px 6px; border: 1px solid #4f4f4f;" onMouseOut="this.style.background='#efefef';" onMouseOver="this.style.background='#e5e5e5'" ng-click="ctrl.openDecisionModal(subscriber)">決済待ち</div>
+										<div ng-if="!subscriber.cancelType &amp;&amp; subscriber.subscriberStatus == 2 &amp;&amp; subscriber.settlementStatus > 0" style="cursor: pointer; width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600; background-color: #efefef; text-align: center; border-radius: 4px; padding: 12px 6px; border: 1px solid #4f4f4f;" onMouseOut="this.style.background='#efefef';" onMouseOver="this.style.background='#e5e5e5'" ng-click="ctrl.openDecisionModal(subscriber)">起用確定</div>
+										<div ng-if="subscriber.subscriberStatus == 3" style="cursor: pointer; width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600; background-color: #efefef; text-align: center; border-radius: 4px; padding: 12px 6px; border: 1px solid #4f4f4f;" onMouseOut="this.style.background='#efefef';" onMouseOver="this.style.background='#e5e5e5'" ng-click="ctrl.openDecisionModal(subscriber)">検討中</div>
+										<div ng-if="subscriber.subscriberStatus == 4" style="cursor: pointer; width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600; background-color: #efefef; text-align: center; border-radius: 4px; padding: 12px 6px; border: 1px solid #4f4f4f;" onMouseOut="this.style.background='#efefef';" onMouseOver="this.style.background='#e5e5e5'" ng-click="ctrl.openDecisionModal(subscriber)">不採用</div>
+									</div>
+								</div>
+
+								<div style="display:inline-block; padding:5px; flex-grow: 1;" ng-if="subscriber.subscriberId == null && subscriber.subscriberStatus != 0">
+									<div style="display: flex; flex-direction:column; gap: 10px; align-items: end;">
+										<div ng-if="subscriber.cancelType == 'CAST'" style="width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600; text-align: center; border-radius: 4px; padding: 12px 6px;border: 1px solid #4f4f4f;background-color: #efefef;" >キャスト都合キャンセル</div>
+										<div ng-if="subscriber.cancelType == 'CLIENT'" style="width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600; text-align: center; border-radius: 4px; padding: 12px 6px;border: 1px solid #4f4f4f;background-color: #efefef;" >クライアント都合キャンセル</div>
+
+										<div ng-if="(subscriber.subscriberStatus == -1 || subscriber.subscriberStatus == 0 || subscriber.subscriberStatus == 5) &amp;&amp; subscriber.subscriberId == null"></div>
+										<div ng-if="subscriber.subscriberStatus == 1" style="width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600; background-color: #e5e8ec; text-align: center; color: #fff; border-radius: 4px; padding: 14px 0;">取り下げ</div>
+										<div ng-if="subscriber.subscriberStatus == 5" style="width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600; background-color: #e5e8ec; text-align: center; color: #fff; border-radius: 4px; padding: 14px 0;">否認</div>
+										<div ng-if="!subscriber.cancelType &amp;&amp; subscriber.subscriberStatus != 1 && subscriber.subscriberStatus != 5">
+											<button ng-bind="ctrl.getSubscriberStatus(subscriber.subscriberId, subscriber.subscriberStatus, subscriber.recruitmentEndDatetime)" ng-click="ctrl.openOfferDecisionModal(subscriber)" style="width: fit-content; height: 43.88px; font-size: 14px; font-weight: 600"></button>
+										</div>
+									</div>
+								</div>
+
+								<div style="display:inline-block;width:15%; padding-left:0; padding:5px;">
+									<div>
+										<a href="javascript:void(0);" ng-click="ctrl.openStatusCommentModal(subscriber)"><img src="/images/admin/btn_applicant.png" alt="" /></a>
+									</div>
+									<div style="margin-top: 10px; cursor: pointer;" ng-click="ctrl.openWorkingTimeDetailModal(subscriber, 'job_subscriber_modal')">
+										
+										<div style="display: flex; padding: 12px 19px 12px 10px; border-radius: 3px; background-color: #fff; border: solid 1px #51b8b9; font-size: 12px; color: #51b8b9; font-weight: nomal;">
+											<div style=" display: inline-flex; margin-right: 6px;">
+												<img src="/images/admin/work_detail.png" alt="" width="14px" height="16px" style="width: 14px !important;"/>
+											</div>
+												<span>出演詳細</span>
+										</div>
+									</div>
+								</div>
+
+								<div style="display:inline-block; width:15%; padding:5px;">
+									<a href="javascript:void(0);" ng-click="ctrl.subscriberMessageHistory(subscriber)"><img ng-src="/images/admin/btn_message.png" alt="" /></a>
+								</div>
+
+								<div style="display:inline-block; width:15%; padding:5px;" ng-if="subscriber.offerReject != null">
+									<a href="javascript:void(0);" class="reject-detail-btn btn btn-pink ng-isolate-scope" ng-if="subscriber.offerReject != null" ng-click="ctrl.openOfferRejectModal(subscriber.offerReject, subscriber.nickname)">不成立詳細</a>
+								</div>
+							</div>
+
+							<div class="section-separate">
+								<p ng-bind-html="subscriber.subscriberStatusText | nl2br"></p>
+							</div>
+						</section>
+
+						<div class='tac'>
+							<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" ng-hide="1 >= ctrl.page.totalPages" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+							</pagination>
+						</div>
+					</section>
+
+					<div class="text-right" style="padding: 0 20px 10px;" ng-if="ctrl.job.jobType == 0">
+						<a class="btn btn-pink" ng-click="ctrl.outputCsv(ctrl.jobId)">CSV出力</a>
+					</div>
+					<div class="text-right" style="padding: 0 20px 10px;" ng-if="ctrl.job.jobType == 1">
+						<a class="btn btn-pink" ng-href="/admin/api/offerCsv/{{ctrl.jobId}}">CSV出力</a>
+					</div>
+					<div class="modal-footer">
+						<a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+					</div>
+				</div>
+			</script>
+		</div>
+	</body>
+</html>

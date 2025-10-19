@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" />
+		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css" />
+		<link rel="stylesheet" href="/css/alliance/lightbox.css" />
+		<link rel="stylesheet" href="/css/client/after201909/common.css" />
+		<link rel="stylesheet" href="/css/client/after201909/beforelogin.css" />
+
+		<th:block th:include="client/_renewal_201908/parts/js :: header-js"></th:block>
+		<script src="/js/alliance/lightbox.js" type="text/javascript"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="HomeIndexController as ctrl" ng-init="ctrl.init()" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+		<div class="area-all">
+
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+			<!-- パンくずリスト -->
+			<div class="area-breadcrumb pc">
+				<div class="area-breadcrumb__inner">
+					<ul class="breadcrumb">
+						<li class="breadcrumb__item"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+						<li class="breadcrumb__item">注目のコラボ</li>
+					</ul><!-- .breadcrumb -->
+				</div>
+			</div><!-- .area-breadcrumb -->
+
+			<div class="area-container">
+				<div class="area-container__inner">
+					<div class="area-main">
+						<h2 class="collabo__h2">注目のコラボ</h2>
+						<p class="collabo__text">CLOUDCASTINGとのコラボ情報を掲載しています。</p>
+						<table class="collabo__table">
+							<tr>
+								<th><a href="/collaboration/benesse"><img src="/images/alliance/logo_39.png" alt="サンキュ！" width="120" height="33" /></a></th>
+								<td>
+									<a href="/collaboration/benesse">30代主婦No1生活情報誌『サンキュ！』のカリスマ主婦インフルエンサーのお役立ち投稿を20万件以上掲載♪</a>
+									<a href="/collaboration/benesse">節約・貯蓄のコツなどお金がたまるアイデアがいっぱい</a>
+								</td>
+							</tr>
+							<tr>
+								<th><a href="/collaboration/with"><img src="/images/alliance/logo_with.png" alt="with" width="100" height="30" /></a></th>
+								<td>
+									<a href="/collaboration/with">「恋も仕事もわたしらしく」をコンセプトに婚活、ウエディング、恋愛、ファッション、</a>
+									<a href="/collaboration/with">ビューティ、占い、エンタメなど、 楽しく働くオシゴト女子向けに様々な情報をお届けします。</a>
+								</td>
+							</tr>
+							<tr>
+								<th><a href="/collaboration/vivigirl"><img src="/images/alliance/logo_vivi.png" alt="ViVi" width="72" height="40" /></a></th>
+								<td>
+									<a href="/collaboration/vivigirl">日本の女のコの流行は、いつもViViから始まる！ 自分のためのファッション＆ビューティ、</a>
+									<a href="/collaboration/vivigirl">イケメン・世界一かわいいViViモデル・占い・恋愛など、おしゃれな女のコのトレンドを発信中！</a>
+								</td>
+							</tr>
+					        <!--/* 
+					        <tr>
+					          <th><a href="/collaboration/voce"><img src="/images/alliance/logo_voce.png" alt="" /></a></th>
+					          <td>
+					            <a href="/collaboration/voce">キレイになるって、面白い！ ビューティマガジン「VOCE（ヴォーチェ」。</a>
+					            <a href="/collaboration/voce">コスメのクチコミ データベースや、美界プロ推薦のベストコスメなど、最旬コスメ情報が満載！</a></td>
+					        </tr>
+					        */-->
+					        <tr>
+					        	<th><a href="/collaboration/album"><img src="/images/alliance/logo_album.png" alt="ALBUM" width="120" height="20" /></a></th>
+					        	<td>
+					        		<a href="/collaboration/album">創業６年で都内の一等地に５店舗展開するF1層から人気の美容サロン。美容WEB予約サイトでの予約時売上全国２年連続全国１位</a>
+					        		<a href="/collaboration/album">SNSフォロワー数は国内サロン最大級の48万人！人気スタイリストを多数抱えています。</a>
+					        	</td>
+				        	</tr>
+					        <!--/* 
+					        <tr>
+					          <th><a href="/collaboration/elle"><img src="/images/alliance/logo_elle.png" alt="" /></a></th>
+					          <td class="last__td">
+					            <a href="/collaboration/elle">世界で刊行されている女性誌「エル（ELLE）」の日本版『エル・ジャポン』。</a>
+					            <a href="/collaboration/elle">世界各国から届く最新ファッションやコレクション速報、海外セレブ情報のほか、感度の高いスナップ写真などの情報をお届け。</a></td>
+					        </tr>
+					        */-->
+							<tr>
+								<th><a href="/collaboration/sarabaseisyunnohikari"><img src="/images/alliance/logo_saraba@2x.png" alt="saraba" width="125" height="32" /></a></th>
+								<td>
+									<a href="/collaboration/sarabaseisyunnohikari">さらば青春の光YouTubeチャンネルへのタイアップ・取材のご依頼はこちらからお問い合わせください。</a>
+								</td>
+							</tr>
+							<tr>
+								<th><a href="/collaboration/hyourox"><img src="/images/alliance/logo_hyourox@2x.png" alt="hyourox" width="125" height="32" /></a></th>
+								<td>
+									<a href="/collaboration/hyourox">【ひょうろく】への出演依頼はこちらよりお問合せくださいませ。</a>
+									<a href="/collaboration/hyourox">ドラマ、映画、バラエティ、ラジオ、WEB関連、イベント、広告など全てのお問い合わせをお待ちしております。</a>
+								</td>
+							</tr>
+							<tr>
+								<th><a href="/collaboration/unicode"><img src="/images/alliance/unicode@2x.png" alt="unicode" width="117" height="64" /></a></th>
+								<td>
+									<a href="/collaboration/unicode">K-POP初の日本人アイドルとして2024年4月に韓国デビュー。6月、K-POP新人アイドルランキング10位記録。<br/>7月23日に日本デビュー。</a>
+								</td>
+							</tr>
+				    	</table>
+				      	<!--/* プロダクション一覧 */-->
+				      	<th:block th:include="client/_renewal_201908/parts/productions :: productions"></th:block>
+				    </div><!-- .area-main -->
+				    <th:block th:include="client/_renewal_201908/parts/genre-list-min1025 :: genre-list-min1025"></th:block>
+				</div>
+			</div><!-- .area-container -->
+
+			<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+			<a href="#" class="area-footer-publish__gototop hidden2"></a>
+		</div><!-- .area-all -->
+
+		<th:block th:include="client/_renewal_201908/parts/analytics :: analytics"></th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

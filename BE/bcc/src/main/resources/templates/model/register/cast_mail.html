@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<th:block th:include="model/common/head :: head" />
+		<link rel="stylesheet" th:href="@{/css/model/cast_mail.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body>
+		<div class="area-wrap regi-wip">
+			<div class="regi-wip-agent">
+				<div th:if="${agencyPanelImgFlg}"><img th:src="@{'/uploaded/castlist/'+${agencyCode} +'/'+${agencyPanelImg}}" alt=""/></div>
+			</div>
+			<div class="regi-wip-frame">
+				<ul class="backimg-frame">
+					<li></li>
+					<li></li>
+					<li></li>
+				</ul>
+				<div class="regi-wip-box">
+					<div th:unless="${agencyCode} == 'wfrt' or ${agencyCode} == '5Gbh' or ${agencyCode} == 'x3oR' or ${agencyCode} == 'L4Uy'" class="regi-wip-head" >
+						<p>もっと大きなステージを目指すあなたに</p><img th:src="@{/images/model/cast_logo_white_24.png}" alt="クラウドキャスティング" />
+					</div>
+					<p class="regi-wip-text">仮登録メールを送信しました。</p>
+					<div class="regi-wip-main">
+						<img th:src="@{/images/model/cast_img_mail_200.png}" alt="" />
+						<p class="regi-wip-main__item1">ご入力いただいたメールアドレス宛に<br />「仮登録メール」を送信しました。</p>
+						<p class="regi-wip-main__item2">24時間以内にメールをご確認の上、<br />引き続き登録手続き（本登録）を続けてください。</p>
+						<a target="_self" th:href="@{/cast/public/re-register}">仮登録メールが届かない場合はこちら</a>
+					</div>
+				</div>
+				<!--/* footer */-->
+				<footer class="area-footer" th:include="model/common/footer :: footer('logout')"></footer>
+			</div>
+		</div><!-- area-wrap -->
+
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

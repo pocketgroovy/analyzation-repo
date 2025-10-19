@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='cancel'">
+<body ng-controller='JobCancelController as ctrl' th:attr="ng-init='ctrl.init('+${data}+','+${auth.adminRole}+');'">
+<article layout:fragment="contents" class="main" id="layout">
+  <th:block th:include="admin/job_cancel/job_cancel_detail :: detail_modal" />
+  <th:block th:include="admin/job_cancel/job_cancel_edit :: job_cancel_edit_modal" />
+  <th:block th:include="admin/job_cancel/job_cancel_create :: job_cancel_create_modal" />
+  <th:block th:include="admin/job_cancel/job_detail_modal :: job_detail" />
+  <style>
+    .divider {
+      width: 100%;
+      border-top: 1px dashed #ddd;
+      margin-bottom: 30px;
+    }
+    .red{
+      color: red;
+    }
+  </style>
+  <header>
+    <span class="entypo-credit-card icon-ll"></span> キャンセル管理
+  </header>
+
+  <!--クライアント画面メイン -->
+  <div class="block" >
+    <form name="myForm" ng-submit="ctrl.search()">
+      <div class="block">
+        <section class="form search">
+          <table>
+            <tr>
+              <td class="narrow" style="width:15%;">
+                <div style="display: inline">キャンセル申請数：</div>
+                <div class="count" style="padding: 0; display: inline; margin-left: 12px">{{ctrl.page.metadata.total ? ctrl.page.metadata.total : 0}} <span>件</span></div>
+                <div style="margin-top: 18px">
+                  <div  style="display: inline" >ステータスで絞り込む： </div>
+                  <label class="select-wrap entypo-down-open-mini" style="margin-top: 10px">
+                    <select class="select__common--grey w100per" style="width: 200px; font-size: 12px" ng-model="ctrl.selectedStatus" ng-change="ctrl.filterByStatus()">
+                      <option ng-value="3">--</option>
+                      <option ng-repeat="option in ctrl.statusOptions" value="{{option.value}}">
+                        {{option.label}}
+                      </option>
+                    </select>
+                  </label>
+                </div>
+              </td>
+              <td class="narrow" style="width:55%;padding-top:10px;">
+                <div style="margin-bottom: 5px;">検索</div>
+                <div class="form-inline" >
+                  <div class="checkbox" style="padding-left:40px;">
+                    <label><input ng-model="ctrl.chooseOrderId" type="checkbox" ng-change="ctrl.updateHint()"/>決済ID</label>
+                  </div>
+                  <div class="checkbox">
+                    <label><input ng-model="ctrl.chooseProfileCode" type="checkbox" ng-change="ctrl.updateHint()"/>プロフィールコード</label>
+                  </div>
+                  <div class="checkbox">
+                    <label><input ng-model="ctrl.chooseJobId" type="checkbox" ng-change="ctrl.updateHint()"/>オファーID</label>
+                  </div>
+                </div>
+                <div style="padding-left:40px;">
+                  <input ng-model="ctrl.keyword"
+                         maxlength="255"
+                         typeahead="item for item in ctrl.hintList | filter:$viewValue"
+                         typeahead-min-length="5"
+                         class="form-control"
+                         type="text" style="width:60%;float:left;margin-right:16px;"/>
+                  <a class="btn btn-pink" type="submit" ng-click="ctrl.search()">検索</a>&nbsp;
+                </div>
+              </td>
+            </tr>
+          </table><br />
+        </section>
+        <div ng-show="ctrl.adminRole != 0" style="margin: 16px 0"><a class="btn btn-pink" style="width: 116px" ng-click="ctrl.openCreateJobCancelModal()" type="submit">新規登録</a></div>
+      </div>
+    </form>
+    <div class="divider"></div>
+    <div class="content-erea-all">
+      <table class="table table-striped">
+        <tbody>
+        <tr>
+          <th style="font-weight:bold; text-align: center">ID</th>
+          <th style="font-weight:bold; text-align: center">キャスト名</th>
+          <th style="font-weight:bold; text-align: center">決済ID</th>
+          <th style="font-weight:bold; text-align: center">クライアントID</th>
+          <th style="font-weight:bold; text-align: center">クライアント名</th>
+          <th style="font-weight:bold; text-align: center">オファーID</th>
+          <th style="font-weight:bold; text-align: center">オファー名</th>
+          <th style="font-weight:bold; text-align: center">申請日時</th>
+          <th style="font-weight:bold; text-align: center">詳細</th>
+          <th style="font-weight:bold; text-align: center">ステータス</th>
+        </tr>
+        <tr ng-repeat="data in ctrl.filteredData">
+          <td class="c" ng-bind="data.jobCancelId"></td>
+          <td class="c">{{data.castName}} <br> {{data.profileCode}}</td>
+          <td class="c">{{data.orderId}}</td>
+          <td class="c" ng-bind="'CC' + (data.clientId | zeropad:6)"></td>
+          <td class="c">{{data.clientName}}</td>
+          <td class="c">{{ctrl.formatPrefixJobId(data.jobType, data.clientType)}}{{data.jobId | zeropad:13}}</td>
+          <td ng-class="{bgjob:count(data)}" class="c">
+            <a href="javascript:void(0);" ng-click="ctrl.openJobDetailModal(data.jobId)">{{data.jobName}}</a>
+          </td>
+          <td class="c">{{data.createdAt | date:'yyyy/MM/dd HH:mm:ss'}}</td>
+          <td class="c">
+            <button ng-click="ctrl.openJobCancelDetail(data.jobCancelId)" type="button" class="btn btn-white btn-in-list" style="padding: 4px 25px;">詳細</button>
+          </td>
+          <td class="c" ng-class="ctrl.formatJobCancelStatus(data.jobCancelStatus) === '未処理' ? 'red' : '' ">{{ctrl.formatJobCancelStatus(data.jobCancelStatus)}}</td>
+        </tr>
+        </tbody>
+      </table>
+
+      <div class='tac'>
+        <pagination
+                th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                total-items="ctrl.page.metadata.total"
+                items-per-page="ctrl.page.metadata.pageSize"
+                boundary-links="true" class="pagination-sm"
+                ng-model="ctrl.page.metadata.pageNumber"
+                ng-change="ctrl.load()"
+                ng-show="ctrl.page.data.length > 1"
+                previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+      </div>
+    </div>
+  </div>
+</article>
+</body>
+</html>

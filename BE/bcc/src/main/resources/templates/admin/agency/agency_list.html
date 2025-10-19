@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='agency'">
+	<body ng-controller='AgencyListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.role='+${auth.adminRole}" >
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="admin/agency/agency_create_modal :: create_modal" />
+			<th:block th:include="admin/agency/agency_edit_modal :: edit_modal" />
+			<th:block th:include="admin/modal/user_memo_modal :: user_memo_modal" />
+			<!-- モーダル END -->
+
+			<header>
+				<span class="entypo-users icon-ll"></span> 代理店管理
+			</header>
+
+			<!-- 代理店画面メイン -->
+			<div class="block">
+				<!-- <form name="myForm" ng-submit="!ctrl.client.keyword || !myForm.$valid || ctrl.search()">
+					<div class="block">
+						<section class="form search">F
+							<table>
+								<tr>
+									<td class="narrow">
+										<div>エージェント数</div>
+										<div class="count">{{ctrl.page.totalElements}} <span>件</span></div>
+										<br/>
+										<a class="btn btn-pink" href="/admin/api/agencyCsv">CSV出力</a>
+									</td>
+									<td class="narrow">
+										<div style="margin-bottom: 5px;font-weight:bold;">検索</div>
+										<div></div>
+										<div>
+											<a type="button" class="btn btn-pink" ng-click="ctrl.openCreateModal()" style="padding:5px 20px;"><span class="entypo-plus icon-ll"></span>新規　</a>
+										</div>
+									</td>
+									<td class="wide">
+										<br />
+										<a class="btn btn-pink" href="/admin/api/agencyCsv">CSV出力</a>
+									</td>
+								</tr>
+							</table>
+						</section><br />
+					</div>
+				</form> -->
+				<form name="myForm" ng-submit="ctrl.search()">
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td class="narrow">
+										<div>エージェント数</div>
+										<div class="count">{{ctrl.page.totalElements}} <span>件</span></div>
+										<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" href="/admin/api/agencyCsv">CSV出力</a>
+									</td>
+									<td class="narrow">
+										<div style="margin-bottom:5px; margin-top:25px;">検索
+											<input type="checkbox" ng-model="ctrl.check.agencyNameSelected" />
+											<label>エージェント名</label>
+											<input type="checkbox" ng-model="ctrl.check.agencyCodeSelected" />
+											<label>エージェントコード</label>
+										</div>
+										<div>
+											<input class="form-control" type="text" name="angecySearch" value="" ng-pattern="" placeholder="" ng-model="ctrl.searchText" style="width:60%;float:left;margin-right:16px;" />
+											<a class="btn btn-pink" type="submit" ng-click="ctrl.search()" ng-disabled="!ctrl.searchText">Search</a>&nbsp;
+										</div>
+										<div style="margin-bottom: 5px;"><a type="button" class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" ng-click="ctrl.openCreateModal()" style="padding:5px 20px;"><span class="entypo-plus icon-ll"></span>新規　</a></div>
+									</td>
+								</tr>
+							</table>
+							<br />
+							<div ng-show="ctrl.search.value" ng-init="ctrl.search.value = '0'" ></div><br />
+						</section>
+					</div>
+				</form>
+				<br />
+				<div class="search-block-wrap">
+					<div class="sort-block-head">
+						<table>
+							<tr>
+								<td>並び替え：</td>
+								<td>
+									エージェント名&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('agencyName','DESC')" class="icon-forward"></a>&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('agencyName','ASC')" class="icon-reverse"></a>
+								</td>
+								<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+								<td>
+									登録日時&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('registerDateTime','DESC')" class="icon-forward"></a>&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('registerDateTime','ASC')" class="icon-reverse"></a>&nbsp;
+								</td>
+								<!-- <td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+								<td>
+									クライアント登録&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('clientRegisterNum','DESC')" class="icon-forward">↑</a>&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('clientRegisterNum','ASC')" class="icon-reverse">↓</a>&nbsp;
+								</td>
+								<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+								<td>
+									キャスト登録&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('castRegisterNum','DESC')" class="icon-forward">↑</a>&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('castRegisterNum','ASC')" class="icon-reverse">↓</a>&nbsp;
+								</td> -->
+							</tr>
+						</table>
+					</div><!-- /.sort-block-head -->
+				</div><!-- /.search-block-wrap -->
+				
+				<div class="content-erea-all">
+					<table class="table table-striped">
+						<tbody>
+							<tr>
+								<th class="text-left" style="font-weight:bold;">エージェントコード</th>
+								<th class="text-left" style="font-weight:bold;">エージェント名</th>
+								<th class="text-left" style="font-weight:bold;">登録日時</th>
+								<th class="text-left" style="font-weight:bold;" colspan="2">クライアント登録数 | URL</th>
+								<th class="text-left" style="font-weight:bold;" colspan="2">キャスト登録数 | URL</th>
+							</tr>
+							<tr ng-repeat="agency in ctrl.page.content">
+								<td>{{agency.code}}</td>
+								<td class="preLine"><a href="javascript:void(0);" ng-click="ctrl.openEditModal(agency.id, agency.userId, ctrl.role)">{{agency.name}}</a></td>
+								<td>{{agency.created | date:'yyyy/MM/dd'}}</td>
+								<td>{{agency.clientCount}}社</td>
+								<td><input class="form-control" type="text" value="{{ctrl.clientIntroductionUrl+agency.agencyCode}}" /></td>
+								<td style="width:160px">有効なキャスト数:{{agency.activeCastCount}}人<br/>無効なキャスト数:{{agency.inActiveCastCount}}人</td>
+								<td><input class="form-control" type="text" value="{{ctrl.castIntroductionUrl+agency.agencyCode}}" /></td>
+							</tr>
+						</tbody>
+					</table>
+					<div class='tac'>
+						<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

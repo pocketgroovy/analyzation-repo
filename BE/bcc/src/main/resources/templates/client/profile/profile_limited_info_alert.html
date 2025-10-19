@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="profile_limited_info_alert">
+    <script type="text/ng-template" id="profile_limited_info_alert">
+        <div class="client-modal">
+            <p class="client-modal__h">限定情報</p>
+            <p class="client-modal__text center">
+                CCに登録いただいたクライアントさまのみ<br/>
+                限定情報を閲覧いただくことができます。<br/><br/>
+
+                アカウント登録後、ログインした上で改めてご確認ください。
+            </p>
+            <div class="client-modal__footer">
+                <a href="javascript:void(0);" class="client-modal__btn white" ng-click="ctrl.dismiss()">キャンセル</a>
+                <a href="/client/public/register" class="client-modal__btn green">新規アカウント登録</a>
+            </div>
+        </div>
+    </script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

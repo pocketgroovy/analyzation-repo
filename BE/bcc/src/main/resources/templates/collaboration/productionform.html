@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+		<th:block th:include="collaboration/parts/link :: link"></th:block>
+		<th:block th:include="collaboration/parts/required_collaboration :: required_collaboration"></th:block>
+
+		<script src="/js/alliance/lightgallery-all.min.js"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="CollaborationController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\''+${prefix}+'\',\''+${code}+'\')'" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<div class="area-all">
+
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+			<!-- パンくずリスト -->
+			<div class="area-breadcrumb pc">
+				<div class="area-breadcrumb__inner">
+					<ul class="breadcrumb">
+						<li class="breadcrumb__item"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+						<li class="breadcrumb__item">提携プロダクションに所属する「タレント起用」についてのお問い合わせ</li>
+					</ul><!-- .breadcrumb -->
+				</div>
+			</div><!-- .area-breadcrumb -->
+
+			<div class="alliance__mv" ng-show="!ctrl.confirm">
+				<div class="alliance__mv__inner">
+					<div class="alliance__mv-l">
+						<p class="alliance__mv-l__title">提携プロダクションに所属する <br/>
+							「タレント起用」についての <br/>
+							お問い合わせ</p>
+						<p class="alliance__mv-l__text">タレントの起用をお考えの方はこちらからお問い合わせください</p>
+						<p class="alliance__mv__btn pc"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+					</div>
+					<div class="alliance__mv-r">
+						<div class="alliance__mv-r__slider">
+							<div class="alliance__up">
+								<div class="alliance__slider">
+									<a href="/images/promotion/productionlist/slide01.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/promotion/productionlist/slide01.png" alt="あのタレントさんをキャスティングしてさらに、イメージアップや話題づくり" /></a>
+									<!-- 
+									<a href="/images/promotion/productionlist/slide02.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/promotion/productionlist/slide02.png" alt="" /></a>
+									<a href="/images/promotion/productionlist/slide03.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/promotion/productionlist/slide03.png" alt="" /></a>
+									<a href="/images/promotion/productionlist/slide04.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/promotion/productionlist/slide04.png" alt="" /></a>
+									-->
+								</div>
+								<p class="alliance__slider__big"><img src="/images/castlist/icon_search_white.png" alt="" /></p>
+							</div>
+							<ul class="alliance__thumb">
+								<li class="alliance__thumb__item">
+									<img src="/images/promotion/productionlist/slide01.png" alt="あのタレントさんをキャスティングしてさらに、イメージアップや話題づくり" />
+								</li>
+								<!-- 
+								<li class="alliance__thumb__item">
+								<img src="/images/promotion/productionlist/slide02.png" alt="" />
+								</li>
+								<li class="alliance__thumb__item">
+								<img src="/images/promotion/productionlist/slide03.png" alt="" />
+								</li>
+								<li class="alliance__thumb__item">
+								<img src="/images/promotion/productionlist/slide04.png" alt="" />
+								</li>
+								-->
+							</ul>
+						</div>
+						<p class="alliance__mv__btn sp"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+					</div>
+				</div>
+			</div>
+
+			<div class="alliance__inner" ng-show="!ctrl.confirm">
+				<div class="alliance__brand">
+					<h2 class="alliance__brand__h2">このようなご要望のある<br class="sp" />企業さまへ</h2>
+					<div class="alliance__brand__contents">
+						<ul class="alliance__list alliance__list--center">
+							<li class="alliance__list__item">プロダクション所属<span class="alliance__list__underline">タレントとCM契約</span>を行いたい</li>
+							<li class="alliance__list__item"><span class="alliance__list__underline">イベントに出演してもらうタレント</span>を探している</li>
+							<li class="alliance__list__item"><span class="alliance__list__underline">ネクストブレイク予定のタレント</span>を起用したい</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="production-list" ng-show="!ctrl.confirm">
+				<div class="production-list__inner">
+					<h2 class="production-list__h2" style="margin-bottom: 7rem">提携プロダクション</h2>
+					<p class="production-list__text" style="margin-bottom: 5.2rem">クラウドキャスティングは、400社を超えるプロダクション企業と提携を行っています。<br/>
+						各プロダクション所属タレントの中から、目的に合うキャストを検索・オファーを行っていただくことができます。</p>
+					<ul class="production-list__contents">
+						<p style="font-size: 12px; font-weight: 400; color: #555; margin-bottom: 8px">※一部抜粋</p>
+							<img class="pc" src="/images/promotion/logo-production-group@3x.png" alt="No Image" width="1090" height="480">
+							<img class="sp" src="/images/promotion/logo-production-group-sp@3x.png" alt="No Image" width="430" height="270">
+					</ul>
+					<p class="production-list__more"><a href="/collaboration/productionform/productionlist" target="_blank" class="production-list__link">提携プロダクション一覧</a></p>
+				</div>
+			</div>
+
+			<div class="production-list__inner productionform-contact" ng-show="!ctrl.confirm">
+				<th:block th:include="collaboration/parts/contact :: contact"></th:block>
+			</div>
+
+			<div class="production-list__inner2">
+				<th:block th:include="collaboration/parts/form :: form"></th:block>
+			</div>
+
+			<!--/* confirm */-->
+			<th:block th:include="collaboration/parts/confirm :: confirm"></th:block>
+
+			<!--/* footer */-->
+			<footer class="area-contactfooter" ng-cloak="">
+				<p class="area-contactfooter__catch">キャスティングに関しての疑問・不安・ご希望などをお伺いし、ご案内いたします。 お気軽にお問い合わせください。</p>
+				<div class="area-contactfooter__inner">
+					<!--/* 
+					<div class="area-contactfooter__head">
+						<p class="area-contactfooter__tel">
+							<span class="pc">03-3433-6688</span>
+							<a href="tel:0334336688" class="sp">03-3433-6688</a>
+						</p>
+						<p class="area-contactfooter__caption">受付時間：10:00～18:00<br class="sp" />（土・日・祝日・年末年始・夏季休暇を除く）</p>
+					</div>
+					*/-->
+					<p class="area-contactfooter__catch2">全国からさまざまな才能を持つ<br class="sp" />キャストが登録しています。</p>
+					<div class="area-contactfooter__bnr white"><a href="/category">キャストジャンル一覧</a></div>
+
+					<div class="footer-sns">
+						<div class="fb-like" data-href="https://cloudcasting.jp/collaboration/productionform" data-width="" data-layout="button" data-action="like" data-size="small" data-share="true"></div>
+						<div class="footer-sns__list footer-sns__list--twitter" style="height: 20px">
+							<a href="https://twitter.com/share?url=https://cloudcasting.jp/collaboration/productionform" target="_blank">ツイート</a>
+						</div><!-- twitter -->
+						<div class="line-it-button" data-lang="ja" data-type="share-a" data-ver="3" data-url="https://cloudcasting.jp/collaboration/productionform" data-color="default" data-size="small" data-count="false" style="display: none;"></div>
+						<script src="https://d.line-scdn.net/r/web/social-plugin/js/thirdparty/loader.min.js" async="async" defer="defer"></script>
+					</div>
+
+					<ul class="contact-footermenu pc">
+						<li class="contact-footermenu__item" ng-repeat="category in ctrl.castCategoryGenre">
+							<h3 class="contact-footermenu__h"><a href="/genre/{{category.code}}">{{category.label}}</a></h3>
+							<ul class="contact-footercat">
+								<li class="contact-footercat__item" ng-repeat="genre in category.hasGenre"><a href="/castlist/{{genre.code}}">{{genre.label}}</a></li>
+							</ul>
+						</li>
+					</ul>
+					<ul class="contact-footerspmenu sp">
+						<li class="contact-footerspmenu__item" ng-repeat="category in ctrl.castCategoryGenre"><a href="/genre/{{category.code}}">{{category.label}}</a></li>
+					</ul><!-- .contact-footerspmenu -->
+				</div>
+			</footer><!-- .area-contactfooter -->
+
+			<!--/* footer bar */-->
+			<th:block th:include="contact/parts/footer_bar :: footer_bar"></th:block>
+			<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		</div><!-- .area-all -->
+
+		<th:block th:include="contact/parts/analytics"></th:block>
+
+		<script type="text/javascript">
+			// ページ内スムーススクロール
+			$('a[href^="#"]').click(function() {
+				var speed = 400;
+				var href= $(this).attr("href");
+				var target = $(href == "#" || href == "" ? 'html' : href);
+				var position = target.offset().top - 60;
+				$('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+			});
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

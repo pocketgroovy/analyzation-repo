@@ -1,0 +1,78 @@
+<th:block th:fragment="confirm">
+    <div class="area-contacthead" ng-show="ctrl.confirm" id="confirm_position">
+        <h2 class="area-contacthead__h">お問い合わせ 確認画面</h2>
+        <p class="area-contacthead__text">
+            下記情報を送信いたします。<br />
+            内容をご確認いただき、間違いがなければ【送信する】ボタンをクリックしてください。<br />
+            修正する場合は【修正する】ボタンをクリックして、前の画面で修正を行ってください。
+        </p>
+    </div><!-- .area-contacthead -->
+
+    <form class="area-contactform" ng-show="ctrl.confirm">
+
+        <div class="contact-formbox">
+            <ul class="contact-formlist">
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">お名前</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.name}}</div>
+                    <input type="hidden" name="name" value="{{ctrl.contact.name}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">お名前（ふりがな）</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.kana}}</div>
+                    <input type="hidden" name="kana" value="{{ctrl.contact.kana}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">メールアドレス</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.email}}</div>
+                    <input type="hidden" name="email" value="{{ctrl.contact.email}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">電話番号</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.tel}}</div>
+                    <input type="hidden" name="tel" value="{{ctrl.contact.tel}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">会社名・屋号名</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.businessName}}</div>
+                    <input type="hidden" name="businessName" value="{{ctrl.contact.businessName}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">対象サービス・商品・番組</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.serviceName}}</div>
+                    <input type="hidden" name="serviceName" value="{{ctrl.contact.serviceName}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">内容詳細</div>
+                    <div class="contact-formlist__td" ng-bind-html="ctrl.contact.detail | nl2br"></div>
+                    <!--/*<div class="contact-formlist__td">{{ctrl.contact.detail}}</div>*/-->
+                    <input type="hidden" name="detail" value="{{ctrl.contact.detail}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">ご予算（消費税・交通費除く）</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.budget | number}}</div>
+                    <input type="hidden" name="budget" value="{{ctrl.contact.budget}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">その他</div>
+                    <div class="contact-formlist__td" ng-bind-html="ctrl.contact.etc | nl2br"></div>
+                    <!--/*<div class="contact-formlist__td">{{ctrl.contact.etc}}</div>*/-->
+                    <input type="hidden" name="etc" value="{{ctrl.contact.etc}}" />
+                </li>
+
+                <input type="hidden" name="prefix" value="{{ctrl.contact.prefix}}" />
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+            </ul><!-- .contact-formlist -->
+        </div><!-- .contact-formbox -->
+
+        <div class="contact-formedit"><a href="javascript:void(0)" ng-click="ctrl.back()">修正する</a></div>
+
+        <div class="contact-formsubmit">
+            <div class="contact-formsubmit__submit">
+                <input type="submit" value="送信する" ng-click="ctrl.recaptcha()" />
+            </div>
+        </div><!-- .contact-formsubmit -->
+
+    </form><!-- .area-contactform -->
+</th:block>

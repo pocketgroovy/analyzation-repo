@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="modal_alert_for_model">
+  <link rel="stylesheet" href="/css/enterprise/report_for_model.css" />
+  <script type="text/ng-template" id="modal_alert_for_model">
+    <div class="area-wrap">
+      <div class="modal-head border-head">
+        <p class="head-text">完了報告</p>
+      </div>
+      <div class="middle-content">
+        <div class="head-notice">送信完了</div>
+        <div class="body-notice">
+          <p>ご参加ありがとうございます。</p>
+          <p>報酬（ギャラ）のお手続きをします。</p>
+          <p>しばらくお待ちください。</p>
+        </div>
+      </div>
+      <div class="alert-modal-footer">
+        <div class="close-button" ng-click="ctrl.closeModal()">閉じる</div>
+      </div>
+    </div><!-- area-wrap -->
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>
+
+

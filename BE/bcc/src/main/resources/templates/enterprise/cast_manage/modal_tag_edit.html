@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>トップ｜プロダクション機能</title>
+		<link rel="stylesheet" href="/css/enterprise/style.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+	</head>
+	<body>
+		<th:block th:fragment="tag_edit">
+			<script type="text/ng-template" id="tag_edit">
+				<div class="area-modal area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+						<h2 class="area-modal__h">タグを登録・編集する</h2>
+					</div>
+					<div class="prt-tagedit">
+						<form class="area-modalform" name="tagForm" ng-submit="ctrl.save()">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">タグ名</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<input type="text" name="label" ng-model="ctrl.tag.label" ng-required="true" ng-maxlength="100" />
+										</div>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">タグの説明</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__textarea">
+											<textarea ng-model="ctrl.tag.memo" ng-maxlength="1000"></textarea>
+										</div>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">該当者数</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<p class="prt-modalformlist__text">{{ctrl.tag.modelTags.length}}人</p>
+										<div class="prt-modalformlist__link"><a th:attr="ng-href='' + ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_LIST} + '?tid={{ctrl.tag.id}}'">一覧を見る</a></div>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">該当者を追加する</p>
+										<p class="prt-modalformlist__hcaption">プロフィールコードをカンマ区切りで入力してください。</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__textarea">
+											<textarea name="profileCodes" ng-model="ctrl.tag.profileCodes" ng-required="false" placeholder="ABCDEFGHIJK,LMNOPQR,STUVWXYZ"></textarea>
+										</div>
+										<!--/*
+										<div class="prt-modalformlist__check"><input type="checkbox" id="csvupload" /><label for="csvupload">CSVファイルで一括登録</label></div>
+										*/-->
+										<div class="prt-csvupload">
+
+											<div class="prt-csvupload__col">
+												<div class="prt-csvupload__file">
+													<bootstrap-file-field ng-model="ctrl.csv" content-types="csv,text/csv" name="csv" preview="" for="uploadCsv">
+														<a href="javascript:void(0)">CSVファイルを選択</a>
+														<input type="file" id="uploadCsv" style="display:none;" />
+													</bootstrap-file-field>
+													<!--/*<a href="javascript:void(0)">CSVファイルを選択</a>*/-->
+												</div>
+												<div class="prt-csvupload__format"><a th:href="@{/file/enterprise/enterprise_tag.csv}">フォーマットをDLする</a></div>
+											</div>
+
+											<div class="prt-csvupload__col" ng-show="ctrl.successUpload">
+												<div class="prt-csvupload__result prt-csvupload__result--ok">
+													<p class="prt-csvupload__result__h">OK</p>
+													<p class="prt-csvupload__result__text">ファイルがアップロードされました<br />{{ctrl.countProfileCodes}}人</p>
+												</div>
+											</div>
+										</div><!-- .prt-csvupload -->
+									</div>
+								</li>
+							</ul><!-- .prt-modalformlist -->
+							<div class="prt-modalsubmit" ng-class="{'prt-modalsubmit--disabled': tagForm.$invalid}">
+								<input type="button" value="保存する" ng-click="ctrl.save()" />
+							</div>
+						</form><!-- .area-modalform -->
+					</div><!-- .prt-tagedit -->
+				</div><!-- .area-modal -->
+			</script>
+		</th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

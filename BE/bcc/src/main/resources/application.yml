@@ -1,0 +1,180 @@
+setting:
+  zipw: 20171027_bijinco
+  bucket: bijinco-production
+  sleepat: 20
+  endpoint: https://s3-ap-northeast-1.amazonaws.com
+error:
+  mailsubject: "【CLOUDCASTING】[Developer]参考価格処理に失敗しました。"
+  outputfailed: "処理が失敗しました。Httpレスポンス・ステータスコードをご確認ください。"
+  notexist: "プロフィールコードが存在しません。"
+  updatefailed: "DBの更新に失敗しました。"
+
+# mail addresses
+cast_analyzed:
+  notify_to:
+    -
+      code: admin
+      label: 管理者
+      address: unei@cloudcasting.jp
+    -
+      code: system
+      label: システム管理者
+      address: sys-manage@bijin-co.jp
+
+# Spring
+spring:
+  jpa:
+    properties:
+      hibernate.jdbc.batch_size: 100
+      hibernate.jdbc.fetch_size: 400
+      hibernate.order_inserts: true
+      hibernate.order_updates: true
+
+# Bankcode JP
+bankcode:
+  base-uri: https://apis.bankcode-jp.com/v2/
+
+# Invoice JP
+invoice:
+  base-uri: https://web-api.invoice-kohyo.nta.go.jp/1
+
+# Swagger
+springdoc:
+  # Apply to code v2
+  packagesToScan: jp.cloudcasting.bijin.v2
+  swagger-ui:
+    operations-sorter: alpha
+    show-common-extensions: true
+    # Disable, only enable on dev or local
+    enabled: false
+  api-docs:
+    path: /swagger/api-docs
+
+# Sitemap
+sitemap:
+
+  zip_password: 2019_sitemap
+
+  notify_to:
+    - unei@cloudcasting.jp
+    - sys-manage@bijin-co.jp
+    - bijin_hbl@cloudcasting.jp
+
+  urls:
+    -
+      loc: https://cloudcasting.jp/
+      priority: 1.0
+    -
+      loc: https://cloudcasting.jp/about
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/production
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/home/search/
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/home/search-top
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/advertisement
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/media
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/lecture
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/event
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/sns-marketing
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/youtuber
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/audition
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/gather-people
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/login-form
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/public/register
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/cast/
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/cast/public/register
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/cast/login-form
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/cast/public/password-reset
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/casts
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/instagramers/
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/worlds
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/mamas
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/mens
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/writers
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/teen
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/mrs
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/mc/
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/narrator
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/camgal
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/fa
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/ynn47
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/asobi
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/avex
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/feature/vivigirl
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/castlist/yX1L
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/castlist/lxrI
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/castlist/VT0U
+      priority: 0.8
+    -
+      loc: https://cloudcasting.jp/client/public/password-reset
+      priority: 0.8

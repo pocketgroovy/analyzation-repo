@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="create_modal">
+			<script type="text/ng-template" id="agency_create_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">代理店新規登録</div>
+					<section class="modal-body form">
+						<section>
+							<div>代理店名
+								<span class="inputRequired" ng-show="forms.form.agencyName.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="agencyName" ng-model="ctrl.agency.agencyName" required=""  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Agency).AGENCY_NAME_MAX_LENGTH}" />
+							</div>
+						</section>
+						<section>
+							<div>代理店カナ
+								<span class="inputRequired" ng-show="forms.form.agencyKana.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="agencyKana" ng-model="ctrl.agency.agencyKana" required=""  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Agency).AGENCY_KANA_MAX_LENGTH}" />
+							</div>
+						</section>
+
+						<section>
+							<div>メールアドレス
+								<span class="inputRequired" ng-show="forms.form.email.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="email" ng-model="ctrl.agency.email" ng-blur="ctrl.checkEmail(ctrl.agency.email)" required="" th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_EMAIL+'/'}, maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).EMAIL_MAX_LENGTH}" />
+								<span class="inputRequired" ng-show="ctrl.emailExists">同じアドレスが存在します。</span>
+							</div>
+						</section>
+
+						<section>
+							<div>パスワード（半角英数8文字以上）
+								<span class="inputRequired" ng-show="forms.form.password.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="password" style="outline: none;" name="password" ng-model="ctrl.agency.password" required="" th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_ALPHANUMERIC+'/'}, minlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MIN_LENGTH }" />
+							</div>
+						</section>
+
+						<section>
+							<div>パスワード確認
+								<span class="inputRequired" ng-show="forms.form.password2.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="password" style="outline: none;" name="password2" ng-model="ctrl.agency.password2" required="" th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_ALPHANUMERIC+'/'}, minlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MIN_LENGTH }" />
+							</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-pink" ng-disabled="forms.form.$invalid || !(ctrl.agency.password2 == ctrl.agency.password) || ctrl.emailExists" bootstrap-confirm="ctrl.register()" confirm-header="代理店新規登録" confirm-message="代理店を保存します。よろしいですか？" >
+							<span class="add-on entypo-upload-cloud icon-l"></span>登録
+						</a>
+						<a class="btn btn-white" ng-click="ctrl.dismiss()">キャンセル</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

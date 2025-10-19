@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/setting-profile.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='CastSettingProfileController as ctrl' th:attr="ng-init='ctrl.cast='+${modelOne}+';ctrl.auth='+${auth}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+			<th:block th:include="model/cast/cast_setting_alert_modal :: cast_setting_alert_modal" />
+			<th:block th:include="model/modal :: cast_modal" />
+			<div class="area-all cast-setting" ng-init="ctrl.init()">
+
+				<div class="config-header">
+					<div class="config-header__config" ng-controller="NavigationController as nav"><a href="javascript:void(0);" ng-click="nav.back()"></a><span>プロフィール編集</span></div>
+				</div>
+
+				<div class="area-wrap">
+					<form action="" name="forms.form1">
+						<div class="config-pro-bnrwrap">
+							<a href="javascript:void(0);" class="config-pro-bnr btn_orange" ng-click="ctrl.changePage('/cast/profile/image')">写真編集</a>
+							<a href="javascript:void(0);" class="config-pro-bnr btn_orange" ng-click="ctrl.changePage('/cast/skilllist/')">スキル設定</a>
+						</div>
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">活動実績</h2>
+							<div class="config-pro-inputs">
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">出演実績</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<textarea class="config-pro-inputs__textarea" name="performance" id="" cols="30" rows="10"
+									placeholder="過去に出演した実績を記載してください。&#13;&#10;&#13;&#10;例）&#13;&#10;▼雑誌・紙媒体&#13;&#10;・雑誌：BIJIN（ヘアモデル）&#13;&#10;・雑誌：美JIN（ブライダルモデル）&#13;&#10;・パンフレット：BIJIN学校表紙モデル&#13;&#10;&#13;&#10;▼Web&#13;&#10;・ECサイト：Bijinカタログモデル&#13;&#10;・ドリンクメーカー：メインモデル&#13;&#10;&#13;&#10;▼ライター・執筆&#13;&#10;・Bijin美容サイト 記事執筆&#13;&#10;・キュレーションサイトにて１年間ライター勤務&#13;&#10;&#13;&#10;▼MC・司会&#13;&#10;・結婚式司会&#13;&#10;・企業懇親会MC"
+									ng-model="ctrl.cast.performance" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).MYAPPEAL_MAX_LENGTH}">
+									</textarea>
+								</div><!-- regi-pro-inputs__row -->
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">活動実績</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<ul class="config-pro-achive">
+										<li class="regi-pro-achive__item" ng-class="{active : ctrl.experiences[{{$index}}] }" ng-repeat="experience in ctrl.activityValue track by $index">
+											<a href="javascript:void(0);" ng-click="ctrl.selectExperience($index)" ng-init="ctrl.isMatchExperience(ctrl.cast.experience, $index, experience)">{{experience}}</a>
+										</li>
+									</ul>
+								</div><!-- regi-pro-inputs__row -->
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">プロダクション所属</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-gender">
+										<input type="radio" name="productionAffiliation" id="radio01" ng-checked="ctrl.cast.productionAffiliation == false" />
+										<label for="radio01" class="config-pro-gender__radio" ng-click="ctrl.cast.productionAffiliation = false">なし</label>
+										<input type="radio" name="productionAffiliation" id="radio02" ng-checked="ctrl.cast.productionAffiliation == true" />
+										<label for="radio02" class="config-pro-gender__radio" ng-click="ctrl.cast.productionAffiliation = true">あり</label>
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+								<div class="config-pro-inputs__row" ng-show="ctrl.cast.productionAffiliation == true">
+									<span class="config-pro-inputs__h">ありの方は所属プロダクション名</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label">クライアントのみ公開</span>
+									<div class="config-pro-inputfull">
+										<input type="text" name="productionName" class="config-pro-inputfull__inputtext" placeholder="所属プロダクション名" ng-model="ctrl.cast.productionName"
+										th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).PRODUCTION_NAME_MAX_LENGTH}" />
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+							</div><!-- config-pro-inputs -->
+						</div><!-- config-pro-box -->
+
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">プロフィール詳細</h2>
+							<div class="config-pro-inputs">
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">キャッチコピー（１行説明）</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-inputfull">
+										<input type="text" name="catchCopy" class="config-pro-inputfull__inputtext" placeholder="スキルやどんな人物かをひとことで（30文字）" ng-model="ctrl.cast.catchCopy"
+										th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).CATCH_COPY_MAX_LENGTH}" />
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">プロフィール詳細（略歴）</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<span ng-show="!(ctrl.cast.myAppeal.length >= 30)">※30文字以上入力してください。</span>
+									<textarea class="config-pro-inputs__textarea" name="myAppeal" id="myAppeal" cols="30" rows="10"
+									placeholder="例）&#13;&#10;フリーモデルをしています。〇〇です。&#13;&#10;スチールや動画モデル以外には記事を書いたりライターのお仕事もしています。&#13;&#10;&#13;&#10;また、司会やMCの経験も豊富です。&#13;&#10;大学ではスペイン語・英語を勉強しておりますので、会話程度なら問題ありません。&#13;&#10;&#13;&#10;趣味は料理・ボルダリングです！&#13;&#10;趣味を生かした撮影にも興味があります。&#13;&#10;&#13;&#10;これからもどんどん様々な経験をしたいので、どうぞよろしくお願いいたします。"
+									ng-model="ctrl.cast.myAppeal"
+									ng-minlength="30"
+									ng-model-options="{ allowInvalid: true }"
+									th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).MYAPPEAL_MAX_LENGTH}" required="">
+									</textarea>
+									<span>現在の文字数：{{ctrl.cast.myAppeal.length}}</span>
+								</div><!-- regi-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">職業</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<label for="" class="config-pro-inputs__pulldown">
+										<select name="occupation" ng-model="ctrl.cast.occupation" ng-init="ctrl.initOccupation()" ng-options="occupation for occupation in ctrl.occupationValue" ng-change="ctrl.selectOccupation()">
+											<option value="-- 選択してください --">-- 選択してください --</option>
+										</select>
+									</label>
+								</div><!-- regi-pro-inputs__row -->
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">職業詳細</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-inputfull">
+										<input type="text" name="occupationDetail" class="config-pro-inputfull__inputtext" placeholder="" ng-model="ctrl.cast.occupationDetail"
+										th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).OCCUPATION_DETAIL_MAX_LENGTH}" />
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">身長</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-height">
+										<input type="text" name="height" class="config-pro-height__inputtext" placeholder="160" ng-model="ctrl.cast.height"
+											   oninput="this.value = this.value.replace(/[^0-9]/g, '');" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).HEIGHT_MAX_LENGTH}" required="" />
+										<span class="config-pro-height__text">cm</span>
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+							</div><!-- regi-pro-inputs -->
+						</div>
+						<div class="config-pro-box setting-sns" id="setting-sns">
+							<h2 class="config-pro-box__h">SNS連携</h2>
+							<div class="config-pro-inputs">
+								<div class="config-pro-inputs__instagram">
+									<span class="config-pro-inputs__h">instagramユーザーネーム</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-inputfull">
+										<input type="text" name="instagramAccount" class="config-pro-inputfull__inputtext" placeholder="" pattern="^[\w.]+$" ng-maxlength="30" ng-model="ctrl.cast.instagramAccount" />
+									</div>
+									<div class="config-pro-inputs__link"><a href="javascript:void(0);" ng-click="ctrl.instagramDescription()"><span>ユーザーネームとは？</span></a></div>
+									<span class="config-pro-inputs__h">instagramフォロワー数</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-inputfull">
+										<input type="text" name="instagramFollowerCount" class="config-pro-inputfull__inputtext" placeholder="" oninput="this.value = this.value.replace(/[^0-9]/g, '');" ng-model="ctrl.cast.instagramFollowerCount" />
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+
+								<div class="config-pro-inputs__twitter">
+									<div class="config-pro-inputs__twitter__row">
+										<span class="config-pro-inputs__h">Twitterユーザーネーム</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label publish">公開</span>
+										<div class="config-pro-inputfull">
+											<input type="text" name="twitterName" class="config-pro-inputfull__inputtext" placeholder="" pattern="^[\w]+$" ng-maxlength="15" ng-model="ctrl.cast.twitterName" />
+										</div>
+									</div>
+									<div class="config-pro-inputs__twitter__row">
+										<span class="config-pro-inputs__h">Twitterフォロワー数</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label publish">公開</span>
+										<div class="config-pro-inputfull">
+											<input type="text" name="twitterFollowerCount" class="config-pro-inputfull__inputtext" placeholder="" oninput="this.value = this.value.replace(/[^0-9]/g, '');" ng-model="ctrl.cast.twitterFollowerCount" />
+										</div>
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+								
+								<div class="config-pro-inputs__youtube">
+									<span class="config-pro-inputs__h">YouTubeチャンネルURL</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-inputfull">
+										<input type="text" name="youtubeChannelUrl" class="config-pro-inputfull__inputtext" placeholder="https://www.youtube.com/channel/xxxxxxxxxx"
+										ng-maxlength="255" ng-model="ctrl.cast.youtubeChannelUrl" />
+									</div>
+									<div class="config-pro-inputfull">
+										<span class="config-pro-inputs__h">YouTubeチャンネル登録数</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label publish">公開</span>
+									</div>
+									<div class="config-pro-inputfull">
+										<input type="text" name="youtubeChannelRegisteredCount" class="config-pro-inputfull__inputtext" placeholder="" oninput="this.value = this.value.replace(/[^0-9]/g, '');" ng-model="ctrl.cast.youtubeChannelRegisteredCount" />
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+								
+								<div class="config-pro-inputs__tiktok">
+									<span class="config-pro-inputs__h">TikTokユーザー名</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-inputfull">
+										<input type="text" name="tiktokUserId" class="config-pro-inputfull__inputtext" placeholder="" pattern="^[\w.]+$" ng-maxlength="24" ng-model="ctrl.cast.tiktokUserId" />
+									</div>
+									<div class="config-pro-inputfull">
+										<span class="config-pro-inputs__h">TikTokフォロワー数</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label publish">公開</span>                        
+									</div>
+									<div class="config-pro-inputfull">
+										<input type="text" name="tiktokFollowerCount" class="config-pro-inputfull__inputtext" placeholder="" oninput="this.value = this.value.replace(/[^0-9]/g, '');" ng-model="ctrl.cast.tiktokFollowerCount" />
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+								
+								<div class="config-pro-inputs__blog">
+									<span class="config-pro-inputs__h">Blog URL</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-inputfull">
+										<input type="text" class="config-pro-inputfull__inputtext" placeholder="http://blog.co.jp" ng-model="ctrl.cast.blogUrl" />
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+							</div><!-- regi-pro-inputs -->
+
+							<div class="add-sns-place">
+								<div class="input-extend-sns" ng-repeat="extend in ctrl.cast.extendWebsite">
+									<div class="add-sns-input">
+										<div class="add-sns-background-icon"></div>
+										<span class="config-pro-inputs__h">追加ウェブサイト</span>
+										<span class="config-pro-inputs__optional" style="height: 22px">任意</span>
+										<span class="config-pro-inputs__label publish" style="height: 22px">公開</span>
+										<div class="config-pro-inputfull" style="padding-left: 3.5rem">
+											<input type="text" maxlength="10" name="extendWebsiteName" class="config-pro-inputfull__inputtext" placeholder="追加するウェブサイトタイトル" ng-model="extend.websiteTitle"/>
+										</div>
+										<span class="sns-text-under" style="margin-left: 3.5rem">微博・ミルダムなど（10文字以内）</span>
+									</div>
+									<div class="add-sns-input-no-icon">
+										<span class="config-pro-inputs__h">URL</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label publish">公開</span>
+										<div class="config-pro-inputfull">
+											<input type="text" maxlength="255" name="extendWebsiteUrl" class="config-pro-inputfull__inputtext" placeholder="https://sns.co.jp" ng-model="extend.url"/>
+										</div>
+										<span class="sns-text-under">プロフィールページなど（255文字以内）</span>
+									</div>
+									<div class="add-sns-input-no-icon">
+										<span class="config-pro-inputs__h">フォロワー数</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label publish">公開</span>
+										<div class="config-pro-inputfull">
+											<input type="text" maxlength="10" name="extendWebsiteFollowerCount" class="config-pro-inputfull__inputtext" placeholder="500" ng-model="extend.followerCount"/>
+										</div>
+										<span class="sns-text-under">（半角数字/10文字以内/カンマ入力不要）</span>
+									</div>
+								</div>
+								<div class="add-sns-button" ng-click="ctrl.addExtendWebsite()" ng-if="ctrl.cast.extendWebsite == null || ctrl.cast.extendWebsite.length < 5">
+									<div class="plus-icon">+</div>
+									<span class="sns-add-button-text">ウェブサイト追加（最大５件）</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">あなたが出演する【YouTube】動画のURL</h2>
+							<div class="config-pro-inputs">
+								<div class="config-pro-inputs__youtube">
+									<span class="config-pro-inputs__h">動画のURL</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-inputfull">
+										<input type="text" name="youtubeUrl" class="config-pro-inputfull__inputtext" placeholder="https://youtu.be/＊＊＊＊＊＊" ng-model="ctrl.cast.youtubeUrl"
+										pattern="^(?:https?:\/\/)?(?:www\.)?youtu\.be\/[\w-]+(?:\?(?:\w+=\w+&)*\w+=\w+)?$">
+									</div>
+									<p class="config-pro-inputs__p">利用規約に反する動画は掲載できません。<br />（著作権・肖像権の侵害をしているなど） </p>
+									<div class="config-pro-inputs__link"><a href="https://cast-guide.cloudcasting.jp/how-to/youtube/" target="_blank"><span>詳しくはこちら</span></a></div>
+								</div><!-- regi-pro-inputs__row -->
+							</div><!-- regi-pro-inputs -->
+						</div>
+
+						<div class="config-pro-box config-pro-box--top">
+							<div id="setting-limited"> 
+								<h2 class="config-pro-box__h">限定情報</h2>
+								<div class="config-pro-inputs">
+									<div class="config-pro-inputs__row">
+										<span class="config-pro-inputs__h">既婚未婚</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label ">クライアントのみ公開</span>
+										<div class="config-pro-gender">
+											<input type="radio" name="hasMarriage" id="radio01" ng-checked="ctrl.cast.hasMarriage == false" />
+											<label for="radio01" class="config-pro-gender__radio" ng-click="ctrl.cast.hasMarriage = false">未婚</label>
+											<input type="radio" name="hasMarriage" id="radio02" ng-checked="ctrl.cast.hasMarriage == true" />
+											<label for="radio02" class="config-pro-gender__radio" ng-click="ctrl.cast.hasMarriage = true">既婚</label>
+										</div>
+									</div><!-- regi-pro-inputs__row -->
+									<div class="config-pro-inputs__row">
+										<span class="config-pro-inputs__h">子ども</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label ">クライアントのみ公開</span>
+										<div class="config-pro-gender">
+											<input type="radio" name="hasChild" id="radio01" ng-checked="ctrl.cast.hasChild == false" />
+											<label for="radio01" class="config-pro-gender__radio" ng-click="ctrl.cast.hasChild = false">なし</label>
+											<input type="radio" name="hasChild" id="radio02" ng-checked="ctrl.cast.hasChild == true" />
+											<label for="radio02" class="config-pro-gender__radio" ng-click="ctrl.cast.hasChild = true">あり</label>
+										</div>
+									</div><!-- regi-pro-inputs__row -->
+									<div class="config-pro-inputs__row">
+										<span class="config-pro-inputs__h">体重</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label ">クライアントのみ公開</span>
+										<div class="config-pro-height">
+											<input type="text" name="weight" class="config-pro-height__inputtext" placeholder="00" ng-model="ctrl.cast.weight"
+												   oninput="this.value = this.value.replace(/[^0-9]/g, '');" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).HEIGHT_MAX_LENGTH}" />
+											<span class="config-pro-height__text">kg</span>
+										</div>
+									</div><!-- regi-pro-inputs__row -->
+
+									<div class="config-pro-inputs__row">
+										<span class="config-pro-inputs__h">スリーサイズ</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label">クライアントのみ公開</span>
+										<div class="config-pro-size">
+											<div class="config-pro-size__box">
+												<input type="text" name="bust" class="config-pro-size__box__inputtext" placeholder="バスト" ng-model="ctrl.cast.bust"
+													   oninput="this.value = this.value.replace(/[^0-9]/g, '');" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).HEIGHT_MAX_LENGTH}" />
+												<span class="config-pro-size__box__text">cm</span>
+											</div>
+											<div class="config-pro-size__box">
+												<input type="text" name="waist" class="config-pro-size__box__inputtext" placeholder="ウエスト" ng-model="ctrl.cast.waist"
+													   oninput="this.value = this.value.replace(/[^0-9]/g, '');" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).HEIGHT_MAX_LENGTH}" />
+												<span class="config-pro-size__box__text">cm</span>
+											</div>
+											<div class="config-pro-size__box">
+												<input type="text" name="hip" class="config-pro-size__box__inputtext" placeholder="ヒップ" ng-model="ctrl.cast.hip"
+													   oninput="this.value = this.value.replace(/[^0-9]/g, '');" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).HEIGHT_MAX_LENGTH}" />
+												<span class="config-pro-size__box__text">cm</span>
+											</div>
+										</div>
+									</div><!-- regi-pro-inputs__row -->
+
+									<div class="config-pro-inputs__row">
+										<span class="config-pro-inputs__h">靴のサイズ</span>
+										<span class="config-pro-inputs__optional">任意</span>
+										<span class="config-pro-inputs__label">クライアントのみ公開</span>
+										<div class="config-pro-height">
+											<input type="text" name="shoeSize" class="config-pro-height__inputtext" placeholder="23.5" ng-model="ctrl.cast.shoeSize"
+												   oninput="this.value = this.value.replace(/[^0-9]/g, '');" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).SHOE_SIZE_MAX_LENGTH}" />
+											<span class="config-pro-height__text">cm</span>
+										</div>
+									</div><!-- regi-pro-inputs__row -->
+
+								</div><!-- regi-pro-inputs -->
+							</div>
+						</div>
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">プロフィール公開設定</h2>
+							<div class="config-pro-inputs">
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">自分のプロフィールを公開しますか？</span>
+									<div class="config-pro-inputs__text"><p>【重要】「公開しない」を選択すると、クライアント様からは見えなくなります。<br /> ＊指名オファーを受けたい場合「公開する」をお選びください。</p></div>
+									<div class="config-pro-gender">
+										<input type="radio" name="isOpenProfile" id="radio01" ng-checked="ctrl.cast.isOpenProfile == 1" />
+										<label for="radio01" class="config-pro-gender__radio" ng-click="ctrl.cast.isOpenProfile = 1">公開</label>
+										<input type="radio" name="isOpenProfile" id="radio02" ng-checked="ctrl.cast.isOpenProfile == 0" />
+										<label for="radio02" class="config-pro-gender__radio" ng-click="ctrl.cast.isOpenProfile = 0">非公開</label>
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+							</div><!-- regi-pro-inputs -->
+						</div>
+
+						<div class="config-fixbnr">
+							<ul class="config-fixbnr__list">
+								<li class="config-fixbnr__list__item"><a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.save(forms.form1.$invalid, forms.form1, ctrl.cast)">保存</a></li>
+							</ul>
+						</div>
+					</form>
+
+					<div class="config-footer">
+						<div class="config-footer__f">
+							<div class="config-footer__box1"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/profile/info')"><span>基本情報の設定</span></a></div>
+							<div class="config-footer__box1"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/profile/image')"><span>写真編集</span></a></div>
+							<div class="config-footer__box1"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/profile/jobconditions')"><span>お仕事希望条件</span></a></div>
+						</div>
+						<div class="config-footer__f">
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/top')"><span>トップ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')"><span>マイページ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/message')"><span>メッセージ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/history')"><span>出演履歴</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/notice')"><span>お知らせ一覧</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting')"><span>各種設定</span></a></div>
+						</div>
+					</div>
+
+					<footer class="area-footer">
+						<div class="area-footer__purple" style="display: none"></div>
+						<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+						<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+					</footer>
+				</div>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="input_modal">
+<script type="text/ng-template" id="settlement_input_modal">
+  <form class="block" name="forms.form" novalidate="">
+    <div class="block">
+      <div class="modal-header">カード情報入力</div>
+      <section class="modal-body form">
+        <section>
+          <div>クレジットカード会社</div>
+          <div>
+            <select ng-model="ctrl.credit.creditCompanyName" required="" class="form-control" name="creditCompanyName" ng-options="value for value in ctrl.creditCompanyName" ng-init="ctrl.credit.creditCompanyName = 'VISA'">
+            </select>
+          </div>
+        </section>
+        <section>
+          <div>カード番号
+            <span class="inputRequired" ng-show="forms.form.number.$error.required" >（必須）</span>
+          </div>
+          <div>
+            <input class="form-control" type="text" style="outline: none;"
+            name="number" ng-model="ctrl.credit.number" required="" placeholder="半角数字14から16文字まで" th:attr="ng-pattern='/^[0-9]+$/'" />
+          </div>
+        </section>
+        <section>
+          <div>有効期限</div>
+          <div>
+            <select ng-model="ctrl.credit.limitMonth" required="" class="form-control" name="limitMonth" ng-options="value for value in ctrl.limitMonth" >
+            </select>
+          </div>
+          <div>
+            <select ng-model="ctrl.credit.limitYear" required="" class="form-control" name="limitYear" ng-options="value for value in ctrl.limitYear" >
+            </select>
+          </div>
+        </section>
+        <section>
+          <div>セキュリティコード
+            <span class="inputRequired" ng-show="forms.form.securityCode.$error.required" >（必須）</span>
+          </div>
+          <div>
+            <input class="form-control" type="text" style="outline: none;"
+            name="securityCode" ng-model="ctrl.credit.securityCode" required="" placeholder="半角数字3から4文字まで" th:attr="ng-pattern='/^[0-9]+$/'" />
+          </div>
+        </section>
+      </section>
+      <div class="modal-footer">
+          <a class="btn btn-pink" ng-disabled="forms.form.$invalid" ng-click="ctrl.openOfferSettlementConfirmModal()">決済を確定する</a>
+          <a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+      </div>
+    </div>
+  </form>
+</script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

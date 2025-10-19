@@ -1,0 +1,31 @@
+<th:block th:fragment="side-menu">
+  <link rel="stylesheet" th:href="@{/css/model/header.css(v=${@environment.getProperty('content.version')})}" />
+  <div class="cast-sidebar pc" ng-controller="CastSideMenuController as sidemenu" ng-init="sidemenu.init(ctrl.auth)" ng-cloak="">
+    <div class="cast-sidebar-castindex">
+      <div class="cast-sidebar-castindex__pic">
+        <div class="cast-sidebar-castindex__thumb usrimg_c" style="background-image: url('{{sidemenu.auth.imagePath}}');"></div>
+        <div class="cast-sidebar-castindex__thumb-btn" ng-if="sidemenu.auth.productionId != null" style="background-image: url('{{sidemenu.productionIconUrl}}');"></div>
+        <div class="cast-sidebar-castindex__thumb-btn" ng-if="!sidemenu.auth.productionId == null"></div>
+      </div>
+      <div class="cast-sidebar-castindex__mydate">
+        <h4 class="cast-sidebar-castindex__name">{{sidemenu.auth.nickname}}</h4>
+        <p class="cast-sidebar-castindex__code">プロフィールコード：<br />{{sidemenu.auth.profileCode}}</p>
+      </div>
+    </div><!-- cast-sidebar-castindex -->
+    <div class="cast-sidebar-orangebtn"><a href="javascript:void(0);" ng-click="sidemenu.changePage('cast/mypage/profile')">プロフィールを見る</a></div>
+    <ul class="cast-sidebar-link">
+      <li class="cast-sidebar-link__list"><a href="javascript:void(0)" ng-click="sidemenu.changePage('cast/top')">トップ</a></li>
+      <li class="cast-sidebar-link__list"><a href="javascript:void(0)" ng-click="sidemenu.changePage('cast/mypage')">マイページ</a></li>
+      <li class="cast-sidebar-link__list"><a href="javascript:void(0)" ng-click="sidemenu.changePage('cast/todo')">ToDo</a></li>
+      <li class="cast-sidebar-link__list"><a href="javascript:void(0)" ng-click="sidemenu.changePage('cast/message')">メッセージ</a></li>
+      <li class="cast-sidebar-link__list"><a href="javascript:void(0)" ng-click="sidemenu.changePage('cast/history')">出演履歴</a></li>
+      <li class="cast-sidebar-link__list"><a href="javascript:void(0)" ng-click="sidemenu.changePage('cast/notice')">お知らせ一覧</a></li>
+      <li class="cast-sidebar-link__list"><a href="javascript:void(0)" ng-click="sidemenu.changePage('cast/setting')">各種設定</a></li>
+      <li class="cast-sidebar-link__list" ng-show="sidemenu.isDisplayPaymentRecord" ng-init="sidemenu.initDisplayPaymentRecord()"><a href="/cast/payment/receipt" target="_blank">支払通知書</a></li>
+      <li class="cast-sidebar-link__list"><a href="https://cast-guide.cloudcasting.jp/" target="_blank">ヘルプ・ご利用ガイド</a></li>
+      <li class="cast-sidebar-link__list"><a href="javascript:void(0)" ng-click="sidemenu.changePage('cast/cancel-policy')">キャンセルポリシー</a></li>
+    </ul>
+<!--    <div class="cast-sidebar-btn"><a href="javascript:void(0)" ng-click="sidemenu.openShareModal(sidemenu.auth.profileCode)">オファー受付URLの発行</a></div>-->
+    <div class="cast-sidebar-logout"><a href="javascript:void(0);" ng-click="sidemenu.changePage('cast/logout')">ログアウト</a></div>
+  </div>
+</th:block>

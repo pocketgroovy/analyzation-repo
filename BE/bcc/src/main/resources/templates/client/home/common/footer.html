@@ -1,0 +1,179 @@
+<div th:if="${agencyCode == null}" th:fragment="footer">
+<footer class="area-footer-publish">
+	<div class="area-footer-publish__inner" ng-controller="ClientFooterController as footer" ng-init="footer.getCastgenreList()">
+
+		<div class="area-footer-publish__content">
+			<h2 class="area-footer-publish__h">お探しのキャストは見つかりましたか？</h2>
+			<p class="area-footer-publish__caption">CLOUDCASTINGの登録キャストは多種多様！さまざまな才能を持つキャストが登録しております。</p>
+			<div class="footersearch">
+				<input type="text" ng-model="footer.searchParam.keyword" class="footersearch__input" placeholder="キャスト名・プロフィールコードなど" />
+				<button class="footersearch__btn" ng-click="footer.keywordSearch()"><span class="pc">キーワードで検索</span></button>
+			</div>
+			<h3 class="footerlv3h" ng-show="footer.castgenreList.length > 0">キャストジャンル</h3>
+			<ul class="footertags">
+				<li class="footertags__item" ng-repeat="castgenreList in footer.castgenreList">
+					<a target="_blank" href="/castlist/{{castgenreList.urlCode}}">{{castgenreList.title}}</a>
+				</li>
+			</ul><!-- footertags -->
+			<h3 class="footerlv3h">特別メニュー</h3>
+			<ul class="footertags">
+				<li class="footertags__item"><a target="_blank" href="/feature/fa">ふるさとアスリート</a></li>
+				<li class="footertags__item"><a target="_blank" href="/feature/ynn47">住みます芸人</a></li>
+				<li class="footertags__item"><a target="_blank" href="/feature/asobi">ASOBI SYSTEM</a></li>
+				<li class="footertags__item"><a target="_blank" href="/feature/vivigirl">ViVigirl</a></li>
+				<li class="footertags__item"><a target="_blank" href="/feature/pkgcampaign2018">インフルエンサーキャスティングプラン</a></li>
+			</ul><!-- footertags -->
+		</div><!-- area-footer-publish__content -->
+
+		<div class="area-footer-publish__content bg_f7f7f7">
+			<h2 class="area-footer-publish__h">CLOUDCASTINGご利用ガイド</h2>
+			<div class="footerguide">
+				<div class="footerguide__col">
+					<h3 class="footerguide__h">オファー作成から実施の流れについて</h3>
+					<img src="/images/client/footer/flow.png" alt="" class="footerguide__img" />
+					<div class="footerguide__link"><a href="https://guide.cloudcasting.jp/howtouse/" target="_blank">詳しい「ご利用の流れ」については、こちら</a></div>
+				</div>
+				<div class="footerguide__col">
+					<h3 class="footerguide__h">お支払い方法</h3>
+					<p class="footerguide__text">
+						法人の方は、お支払い手続きに「請求書発行（月末締め翌月払い）」と「カード決済」をご利用いただけます。ご希望者に応じて、アカウント情報編集から決済方法を選択してください。<br /><br />
+
+						カード決済は「VISA/MASTER/JCB/AMEX/Diners」、請求書発行はクライアント様が法人である場合のみ「マネーフォワードケッサイ（後払い）」をご利用いただけます。
+					</p>
+					<img src="/images/client/footerguide2.png" alt="" class="footerguide__img" />
+					<div class="footerguide__link"><a href="https://guide.cloudcasting.jp/howtouse/settlement/" target="_blank">お支払い方法</a></div>
+					<p class="footerguide__text">
+						カード決済の際、領収書発行が必要な場合は、「決済履歴」に「領収書」発行が可能です。<br /><br />
+
+						※ご不明点がある場合はお問い合わせ内容にオファー名、オファーIDを記載いただきお問い合わせください。
+					</p>
+					<div class="footerguide__link"><a href="/contact/" target="_blank">お問い合わせ</a></div>
+				</div>
+				<div class="footerguide__col">
+					<h3 class="footerguide__h">ご利用料金について</h3>
+					<p class="footerguide__text">
+						<strong>「キャストへの設定報酬額＋システム利用料」</strong>とシンプルな料金形態です。<br /><br />
+
+						キャストへの報酬はご自由に設定してください。<br />
+						キャストへの報酬支払いはBIJIN&amp;Co.が行うため、支払にかかる煩雑な処理は必要ありません。<br /><br />
+
+						システム利用料は募集・指名共に報酬額によって変わります。
+					</p>
+					<p class="footerguide__text frame">
+						<strong>＜システム利用料＞</strong><br />
+						・報酬額が10万円以下の場合は、<br />
+						<strong>1名起用あたり10,000円（税別）</strong><br />
+						・報酬額が10万円を超える場合は、<br />
+						<strong>1名起用あたり報酬額の10%（税別）</strong>
+					</p>
+					<p class="footerguide__text">オファーの前に料金シミュレーションもございますので是非ご利用ください。</p>
+					<div class="footerguide__link"><a href="https://guide.cloudcasting.jp/charge/" target="_blank">ご利用料金について</a></div>
+					<div class="footerguide__link"><a href="https://guide.cloudcasting.jp/faq/talent001/" target="_blank">タレント（著名人）・インフルエンサーの相場</a></div>
+				</div>
+			</div><!-- footerguide -->
+			<ul class="footerguide_sp">
+				<li class="footerguide_sp__item"><a href="https://guide.cloudcasting.jp/howtouse/" target="_blank">詳しい「ご利用の流れ」については、こちら</a></li>
+				<li class="footerguide_sp__item"><a href="https://guide.cloudcasting.jp/howtouse/settlement/" target="_blank">お支払い方法</a></li>
+				<li class="footerguide_sp__item"><a href="/contact/" target="_blank">お問い合わせ</a></li>
+				<li class="footerguide_sp__item"><a href="https://guide.cloudcasting.jp/charge/" target="_blank">ご利用料金について</a></li>
+				<li class="footerguide_sp__item"><a href="https://guide.cloudcasting.jp/faq/talent001/" target="_blank">タレント（著名人）・インフルエンサーの相場</a></li>
+			</ul><!-- footerguide__sp -->
+		</div><!-- area-footer-publish__content -->
+		<div class="area-footer-publish__content">
+			<p class="footertext">
+				モデル、タレント、芸能人のキャスティングならCLOUDCASTING（クラウドキャスティング）<br />
+				キャストへ仕事依頼や出演依頼が無料で行えます。フリーモデル、インフルエンサー、専門家など、さまざまな分野の才能を持つキャストが登録しています。<br />
+				誰もが安心して、才能を発揮できる、才能を見つけ出せる。キャスティングの未来のスタンダード、それが「CLOUDCASTING」です。
+			</p>
+			<ul class="footerregistry">
+				<li class="footerregistry__item client"><a href="/client/public/register">
+					クライアント登録（無料）
+					<span>クライアントとしてお仕事を依頼したい方はこちら</span>
+				</a></li>
+				<li class="footerregistry__item cast"><a href="/cast/public/register" target="_blank">
+					キャスト登録（無料）
+					<span>キャストとしてお仕事を受けたい方はこちら</span>
+				</a></li>
+			</ul><!-- footerregistry -->
+		</div><!-- area-footer-publish__content -->
+		<div class="area-footer-publish__content2">
+			<div class="footerdata">
+				<div class="footerdata__num">現在の登録キャスト数<span>17,649</span>人</div>
+				<div class="footerdata__brand">
+					<img src="/images/client/footer/logo.png" alt="" />
+					<p>クラウドキャスティングはBIJIN&amp;Co.株式会社の登録商標です。</p>
+				</div>
+			</div><!-- footerdata -->
+			<hr class="footerhr" />
+			<div class="footermenu">
+				<div class="footermenu__col">
+					<h3 class="footermenu__h">サービス</h3>
+					<ul class="footermenu__list">
+						<li class="footermenu__list__item"><a href="/">HOME</a></li>
+						<li class="footermenu__list__item"><a href="/client/public/register">クライアント新規登録（無料）</a></li>
+						<li class="footermenu__list__item"><a href="/client/login-form">ログイン</a></li>
+						<li class="footermenu__list__item"><a href="/client/public/password-reset">パスワード再設定</a></li>
+						<li class="footermenu__list__item"><a href="/client/home/search">キャスト検索</a></li>
+						<li class="footermenu__list__item"><a href="/castlist/">キャスト特集一覧</a></li>
+						<li class="footermenu__list__item"><a href="/sitemap">サイトマップ</a></li>
+						<li class="footermenu__list__item">-</li>
+						<li class="footermenu__list__item"><a href="/cast" target="_blank">CLOUDCASTING for CAST</a></li>
+						<li class="footermenu__list__item"><a href="/cast/public/register" target="_blank">キャスト新規登録（無料）</a></li>
+					</ul>
+				</div>
+				<div class="footermenu__col">
+					<h3 class="footermenu__h">規約・運営・その他</h3>
+					<ul class="footermenu__list">
+						<li class="footermenu__list__item"><a href="https://guide.cloudcasting.jp/terms/" target="_blank">利用規約</a></li>
+						<li class="footermenu__list__item"><a href="https://guide.cloudcasting.jp/ip/" target="_blank">商標・特許</a></li>
+						<li class="footermenu__list__item"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a></li>
+						<li class="footermenu__list__item"><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_blank">情報セキュリティポリシー</a></li>
+						<li class="footermenu__list__item"><a href="https://guide.cloudcasting.jp/transaction/" target="_blank">特定商取引法に基づく表示</a></li>
+						<li class="footermenu__list__item"><a href="https://www.bijin-co.jp/company/" target="_blank">企業情報</a></li>
+					</ul>
+				</div>
+				<div class="footermenu__col">
+					<a href="https://guide.cloudcasting.jp/" class="footermenu__bnr" target="_blank">ヘルプ・ご利用ガイド</a>
+					<ul class="footermenu__list">
+						<li class="footermenu__list__item"><a href="https://guide.cloudcasting.jp/requirements/" target="_blank">サービス推奨環境</a></li>
+						<li class="footermenu__list__item"><a href="/contact/" target="_blank">ご要望・お問い合わせメールフォーム</a></li>
+					</ul>
+					<ul class="footermenu__sns">
+						<li class="footermenu__sns__item twitter"><a href="https://twitter.com/cloudcasting_cc" target="_blank"></a></li>
+						<li class="footermenu__sns__item facebook"><a href="https://www.facebook.com/bijintokei.japan" target="_blank"></a></li>
+						<li class="footermenu__sns__item instagram"><a href="https://www.instagram.com/bijinandco/" target="_blank"></a></li>
+					</ul>
+				</div>
+			</div><!-- footermenu -->
+		</div><!-- area-footer-publish_content -->
+	</div>
+	<p class="area-footer-publish__cr">© BIJIN&amp;Co.</p>
+	<a href="#" class="area-footer-publish__gototop hidden2"></a>
+    <script type="text/javascript">
+        //headerスクロールで変化
+        $(window).on('load scroll', function(){
+            if ($(window).scrollTop() > 100 ) {
+                $('.area-footer-publish__gototop').removeClass("hidden2");
+            } else {
+                $('.area-footer-publish__gototop').addClass("hidden2");
+            }
+        });
+
+        var headerHight = 44;
+        // #で始まるアンカーをクリックした場合に処理
+        jQuery('a[href^=#]').click(function() {
+          // スクロールの速度
+          var speed = 400; // ミリ秒
+          // アンカーの値取得
+          var href= jQuery(this).attr("href");
+          // 移動先を取得
+          var target = jQuery(href == "#" || href == "" ? 'html' : href);
+          // 移動先を数値で取得
+          var position = target.offset().top-headerHight; // ※　-headerHightでズレの処理
+          // スムーズスクロール
+          jQuery('body,html').animate({scrollTop:position}, speed, 'swing');
+          return false;
+        });
+    </script>
+</footer><!-- area-footer-publish -->
+</div>

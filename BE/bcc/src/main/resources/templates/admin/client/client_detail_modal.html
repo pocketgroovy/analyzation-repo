@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body th:attr="ng-init='ctrl.role='+${auth.adminRole}">
+		<div th:fragment="detail_modal">
+			<script type="text/ng-template" id="client_detail_modal">
+				<div class="block">
+					<div class="modal-header" style="display: flex; justify-content: space-between; vertical-align: middle; line-height: 42px;">
+						<span>クライアント詳細</span>
+						<a class="btn btn-white btn-gray-hover" style="width: 180px;" ng-click="ctrl.editCastFavorite()">
+							<img src="/images/admin/cast_favorite.png" class="cast-favorite-icon" /> <span style="font-size: 13px; margin-left: 8px">お気に入りリスト</span>
+						</a>
+					</div>
+					<section class="modal-body form">
+						<section>
+							<div>クライアントID</div>
+							<div ng-bind="'CC' + (ctrl.client.id | zeropad:6)"></div>
+						</section>
+						<section>
+							<div>識別コード</div>
+							<div>{{ctrl.client.allianceIndificationCode}}</div>
+						</section>
+						<section>
+							<div>法人略語</div>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation == 0">なし</div>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation == 1">先頭につかう</div>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation == 2">末尾につかう</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation != null &amp;&amp; ctrl.client.usageCorporateAbbreviation != 0">
+							<div>法人略語</div>
+							<div>{{ctrl.client.corporateAbbreviation}}</div>
+						</section>
+						<section>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation != 0">法人・団体名</div>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation == 0">屋号名</div>
+							<div>{{ctrl.client.name}}</div>
+						</section>
+						<section>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation != 0">法人・団体名（カナ）</div>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation == 0">屋号名（カナ）</div>
+							<div>{{ctrl.client.kana}}</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation != 0 && ctrl.client.typeId != 3">
+							<div>業種（大分類）</div>
+							<div>{{ctrl.industryGroup}}</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation != 0 && ctrl.client.typeId != 3">
+							<div>業種（中分類）</div>
+							<div>{{ctrl.industryType}}</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation != 0 && ctrl.client.typeId != 3">
+							<div>主な取り扱い商材</div>
+							<div>{{ctrl.materialInIndustry}}</div>
+						</section>
+						<section>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation != 0">担当者名</div>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation == 0">代表者名</div>
+							<div>{{ctrl.client.staffName}}</div>
+						</section>
+						<section>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation != 0">担当者名（カナ）</div>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation == 0">代表者名（カナ）</div>
+							<div>{{ctrl.client.staffNameKana}}</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation == 0 && ctrl.client.typeId != 3">
+							<div>業種（大分類）</div>
+							<div>{{ctrl.industryGroup}}</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation == 0 && ctrl.client.typeId != 3">
+							<div>業種（中分類）</div>
+							<div>{{ctrl.industryType}}</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation == 0 && ctrl.client.typeId != 3">
+							<div>主な取り扱い商材</div>
+							<div>{{ctrl.materialInIndustry}}</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+							<div>部署</div>
+							<div>{{ctrl.client.staffDivision}}</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+							<div>役職</div>
+							<div>{{ctrl.client.staffPosition}}</div>
+						</section>
+						<section>
+							<div>決済方法</div>
+							<div>{{ctrl.paymentMethod}}</div>
+						</section>
+						<section>
+							<div>郵便番号</div>
+							<div>{{ctrl.client.zip}}</div>
+						</section>
+						<section>
+							<div>都道府県</div>
+							<div>{{ctrl.prefecture[ctrl.client.prefectureId]}}</div>
+						</section>
+						<section>
+							<div>住所（市区町村）</div>
+							<div>{{ctrl.client.address1}}</div>
+						</section>
+						<section>
+							<div>番地・建物名</div>
+							<div>{{ctrl.client.address2}}</div>
+						</section>
+						<section>
+							<div>電話番号</div>
+							<div>{{ctrl.client.tel}}</div>
+						</section>
+						<section>
+							<div>FAX番号</div>
+							<div>{{ctrl.client.fax}}</div>
+						</section>
+						<section>
+							<div>緊急時ご連絡先</div>
+							<div>{{ctrl.client.emergencyContact}}</div>
+						</section>
+						<section>
+							<div>メールアドレス</div>
+							<div class="wordBreak">{{ctrl.client.email}}</div>
+						</section>
+						<section>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation != 0">企業サイトURL</div>
+							<div ng-if="ctrl.client.usageCorporateAbbreviation == 0">作品実績URL</div>
+							<a class="wordBreak client-link" href="{{ctrl.client.url}}" target="_blank" ng-bind="ctrl.client.url"></a>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+							<div>作品実績URL</div>
+							<a class="wordBreak client-link" href="{{ctrl.client.url}}" target="_blank" ng-bind="ctrl.client.url"></a>
+						</section>
+						<section>
+							<div>テストフラグ</div>
+							<div>{{ ctrl.client.testFlg === 1 ? 'テストアカウント' : '通常アカウント' }}</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+							<div>本人確認書類</div>
+							<div class="wordBreak" ng-if="ctrl.client.identification1 == null &amp;&amp; ctrl.client.identification2 == null">今はしない</div>
+							<div class="wordBreak" ng-if="(ctrl.client.identification1 == null || ctrl.client.identification2 == null) &amp;&amp; (ctrl.client.identification1 != null || ctrl.client.identification2 != null)">顔写真がある画像</div>
+							<div class="wordBreak" ng-if="ctrl.client.identification1 != null &amp;&amp; ctrl.client.identification2 != null">顔写真がない画像</div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation == 0 &amp;&amp; ctrl.client.identification1 != null">
+							<div>書類1</div>
+							<div class="wordBreak"><img ng-src="/uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/{{ctrl.client.identification1}}" style="max-width:200px;max-height:200px;"/></div>
+					   </section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation == 0 &amp;&amp; ctrl.client.identification2 != null">
+							<div>書類2</div>
+							<div class="wordBreak"><img ng-src="/uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/{{ctrl.client.identification2}}" style="max-width:200px;max-height:200px;"/></div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation == 0 &amp;&amp; ctrl.client.identification3 != null">
+							<div>書類3</div>
+							<div class="wordBreak"><img ng-src="/uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/{{ctrl.client.identification3}}" style="max-width:200px;max-height:200px;"/></div>
+						</section>
+						<section ng-if="ctrl.client.usageCorporateAbbreviation == 0 &amp;&amp; ctrl.client.identification4 != null">
+							<div>書類4</div>
+							<div class="wordBreak"><img ng-src="/uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/{{ctrl.client.identification4}}" style="max-width:200px;max-height:200px;"/></div>
+						</section>
+						<section ng-show="ctrl.client.agencyId">
+							<div>代理店ID</div>
+							<div>{{ctrl.client.agencyId}}</div>
+						</section>
+						<section ng-show="ctrl.client.agencyName">
+							<div>代理店名</div>
+							<div>{{ctrl.client.agencyName}}</div>
+						</section>
+						<section ng-show="ctrl.client.agencyCode">
+							<div>代理店コード</div>
+							<div>{{ctrl.client.agencyCode}}</div>
+						</section>
+						<section>
+							<div>最終ログイン日時</div>
+							<div>{{ctrl.client.lastLogin | date:'yyyy/MM/dd HH:mm'}}</div>
+						</section>
+						<section ng-if="ctrl.userMemo !== null && ctrl.userMemo.memo !== null">
+							<div>メモ</div>
+							<div style="white-space:pre-wrap; word-break: break-word">{{ctrl.userMemo.memo}}</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a th:unless="${auth.agency}" class="btn btn-green-memo" ng-click="ctrl.openMemoModal()">
+							<span class="add-on entypo-upload-cloud icon-l"></span> メモ
+						</a>
+						<a th:unless="${auth.agency}" class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" bootstrap-confirm="ctrl.clientDelete(ctrl.client.id)" confirm-header="クライアント削除" confirm-message="クライアントを削除します。よろしいですか？" >
+							<span class="add-on entypo-trash icon-l"></span>削除
+						</a>
+						<a th:unless="${auth.agency}" class="btn btn-green" ng-if="(ctrl.role == 1 || ctrl.role == 2)" ng-click="ctrl.edit()" ng-disabled="ctrl.client.typeId == 3 || ctrl.client.typeId == 8">
+							<span class="add-on entypo-cog icon-l"></span> 編集
+						</a>
+						<a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+					</div>
+				</div>
+			</script>
+		</div>
+	</body>
+</html>

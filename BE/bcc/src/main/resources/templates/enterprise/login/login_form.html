@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>ログイン｜プロダクション機能</title>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/enterprise/login-form.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body onload="load()">
+		<div class="area-all area-all--loginform">
+			<div class="area-loginform">
+				<h1 class="area-loginform__logo"><img src="/images/enterprise/logo.png" alt="クラウドキャスティング エンタープライズ" /></h1>
+				<form action="" class="prt-loginform" method="post" th:action="@{/enterprise/login}">
+					<ul class="prt-loginformlist">
+						<li class="prt-loginformlist__item">
+							<div class="prt-loginformlist__icon prt-loginformlist__icon--mail"></div>
+							<input type="text" name="email" required="" autofocus="" />
+						</li>
+						<li class="prt-loginformlist__item">
+							<div class="prt-loginformlist__icon prt-loginformlist__icon--lock"></div>
+							<input type="password"  name="password" required="" />
+						</li>
+					</ul><!-- .prt-loginformlist -->
+					<div class="area-login__term">
+						<input name="terms" id="terms" type="checkbox" required="" value="save" onclick="save()"/>
+						<a href="https://guide.cloudcasting.jp/terms/" target="_blank">CLOUDCASTING利用規約</a>に同意する
+					</div>  
+					<div class="prt-loginform__submit"><input type="submit" value="利用規約に同意してログイン" /></div>
+				</form><!-- .prt-loginform -->
+			</div><!-- .area-loginform -->
+		</div><!-- .area-all -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<script language="javascript" type="text/javascript">
+			// 読込
+			function load() {
+				if(localStorage.getItem("ep_terms")=="true") {
+					document.getElementById("terms").checked="checked";
+				}
+			}
+			// 保存
+			function save() {
+				var ep_terms=document.getElementById("terms").checked;
+				localStorage.setItem("ep_terms", ep_terms);
+			}
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

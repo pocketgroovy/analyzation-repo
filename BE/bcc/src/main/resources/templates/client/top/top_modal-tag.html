@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+>
+ <head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+ <link rel="stylesheet" href="default.css" />
+ </head>
+<body>
+<th:block th:fragment="tag">
+    <script type="text/ng-template" id="tag">
+<div class="top-modal-tag">
+    <a href="javascript:void(0)" class="top-modal-tag__close" ng-click="ctrl.dismiss()"></a>
+    <h2 class="top-modal-tag__title">タグを追加する</h2>
+    <div class="top-modal-tag__inner">
+
+        <div ng-repeat="(genreId, genre) in ctrl.searchCastGenre">
+            <p class="top-modal-tag__list-title">{{genre.label}}</p>
+            <div class="top-modal-tag__list">
+                <div class="top-modal-tag__all" ng-class="{'checked' : ctrl.all[genreId]}">
+                    <a href="javascript:void(0)" ng-click="ctrl.clickAll(genreId)">ALL</a>
+                </div>
+                <ul class="top-modal-tag__content">
+                    <li class="top-modal-tag__content-list" ng-class="{'top-modal-tag__content-list--current' : ctrl.hasTag(tag.id)}" ng-repeat="tag in genre.hasGenre">
+                        <a href="javascript:void(0)" ng-click="ctrl.clickTag(genreId, tag.id, tag.label)">{{tag.label}}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+    </div>
+    <div class="top-modal-tag__footer">
+        <p class="top-modal-tag__footer-btn"><a href="javascript:void(0)" ng-click="ctrl.addTags()">追加</a></p>
+    </div>
+</div>
+    </script>
+</th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

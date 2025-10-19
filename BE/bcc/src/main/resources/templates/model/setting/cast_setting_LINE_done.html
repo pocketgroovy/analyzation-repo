@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}" th:with="active='setting'">
+<body ng-controller='LineCertificationController as ctrl'>
+<article layout:fragment="contents" class="main" id="layout">
+<!--/* header */-->
+<th:block th:include="model/common/header :: header" />
+
+    <div class="area-all cast-setting">
+
+        <div class="config-header">
+            <div class="config-header__config" ng-controller="NavigationController as nav"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting/line')"></a><span>LINE通知設定</span></div></div>
+
+        <div class="area-wrap">
+            <form action="">
+                <div class="config-pro-box">
+                    <h2 class="config-pro-box__h">LINE認証</h2>
+                    <div class="config-pro-inputs">
+
+                        <div class="config-pro-inputs__row ">
+                            <div class="config-pro-inputs__finish">
+                                <p>正常に完了いたしました。</p>
+                                <div class="config-pro-inputs__finish__bnr"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting/line')">戻る</a></div>
+                            </div>
+
+                        </div><!-- config-pro-inputs__row -->
+                    </div><!-- config-pro-inputs -->
+                </div><!-- config-pro-box -->
+            </form>
+            <div class="config-footer">
+                <div class="config-footer__f mb0">
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/top')"><span>トップ</span></a></div>
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')"><span>マイページ</span></a></div>
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/message')"><span>メッセージ</span></a></div>
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/history')"><span>出演履歴</span></a></div>
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/notice')"><span>お知らせ一覧</span></a></div>
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting')"><span>各種設定</span></a></div>
+                </div>
+            </div>
+
+            <footer class="area-footer">
+                <div class="area-footer__purple" style="display: none">
+                </div>
+
+                <div class="area-footer__transparent" style="display: none">
+                    <!-- ここにログイン前のLPのフッターの内容を書く -->
+                </div>
+
+                <div class="area-footer__gray">© BIJIN&amp;Co.</div>
+            </footer>
+        </div>
+    </div><!-- area-all -->
+</article>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

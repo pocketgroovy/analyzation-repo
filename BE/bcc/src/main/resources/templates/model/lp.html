@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{model/common/lp_layout}" th:with="active='job'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/lp.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='LpController as ctrl' th:attr="ng-init='ctrl.feature='+${feature}">
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<header class="lp-top-header pc">
+				<div class="lp-top-header__inner">
+					<div class="lp-top-header__logo"><img src="/images/model/lp/mv_logo@2x.png" alt="クラウドキャスティング" /></div>
+					<ul class="lp-top-header__menu">
+						<li class="lp-top-header__menu__btn"><a href="/cast/support" target="_self">サポート</a></li>
+						<li class="lp-top-header__menu__btn"><a href="https://cast-guide.cloudcasting.jp/" target="_blank">ご利用ガイド</a></li>
+						<li class="lp-top-header__menu__btn"><a href="javascript:void(0)" ng-click="ctrl.changePage('/cast/login-form')">ログイン</a></li>
+						<li class="lp-top-header__menu__btn lp-top-header__menu__btn--registration"><a href="javascript:void(0)" ng-click="ctrl.changePage('/cast/public/register')">新規登録</a></li>
+					</ul>
+				</div>
+			</header>
+
+			<header class="lp-top-header sp">
+				<div class="lp-top-header__inner">
+					<div class="lp-top-header__logo"><img src="/images/model/lp/mv_logo@2x.png" alt="クラウドキャスティング" /></div>
+					<a href="javascript:void(0)" class="lp-top-headerbar-sp__btn" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/model/lp/icon-menu@2x.png" alt="" /></a>
+					<div class="lp-top-headermenu-sp" ng-if="ctrl.openClientMenu">
+						<div class="lp-top-headermenu-sp__wrap">
+							<a href="javascript:void(0)" class="lp-top-headerbar-sp__close" ng-if="ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/model/lp/close.png" alt="" /></a>
+							<a href="javascript:void(0)" class="lp-top-headerbar-sp__close" style="display: none" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/model/close-glay-24_2x.png" alt="" /></a>
+							<ul class="lp-top-headermenu-sp__list">
+								<li class="lp-top-headermenu-sp__list__item lp-top-headermenu-sp__list__item--btn"><a href="javascript:void(0)" ng-click="ctrl.changePage('/cast/public/register')">新規登録</a></li>
+								<li class="lp-top-headermenu-sp__list__item"><a href="javascript:void(0)" ng-click="ctrl.changePage('/cast/login-form')">ログイン</a></li>
+								<li class="lp-top-headermenu-sp__list__item"><a href="/cast/support" target="_self">サポート</a></li>
+								<li class="lp-top-headermenu-sp__list__item"><a href="https://cast-guide.cloudcasting.jp/" target="_blank">ご利用ガイド</a></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</header>
+
+			<div class="area-all area-all--padding-left0 lp">
+				<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css"/>
+				<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css"/>
+				<link rel="stylesheet" th:href="@{/css/client/home-search.css(v=${@environment.getProperty('content.version')})}"/> <!--HBLab 20210128 Add css for banner-->
+
+	          <!-- 2020.06.01 コロナ時期に特別なキャンペーンをやっていて、そのLPへのリンク。
+	          <div class="prt-coronapop prt-coronapop__on">
+	            <a href="javascript:void(0)" class="prt-coronapop__close"></a>
+	            <p class="prt-coronapop__h">【重要なお知らせ】</p>
+	            <div class="prt-coronapop__img"><img src="images/client/logo_bijinco.png" alt="BIJIN&amp;Co." /></div>
+	            <p class="prt-coronapop__catch">新型コロナウイルス感染拡大防止に<br />伴う対応について</p>
+	            <p class="prt-coronapop__text">
+	              新型コロナウィルス感染症（COVID-19）の感染予防にむけ、当社では現在全社在宅勤務を実施中のため、お電話での応対ができません。
+	            </p>
+	            <p class="prt-coronapop__text">
+	              お手数おかけいたしますが、お問い合わせについては以下の問い合わせフォームよりご連絡ください。
+	            </p>
+	            <div class="prt-coronapop__bnr"><a href="/cast/support" target="_blank">お問い合わせ</a></div>
+	          </div> --><!-- .prt-coronapop -->
+
+        <div class="lp-billboard">
+        	<div class="lp-billboard__inner">
+        		<div class="lp-billboard__l-img pc"><img src="/images/model/lp/mv_01.png" srcset="/images/model/lp/mv_01.png 1x,/images/model/lp/mv_01@2x.png 2x" width="367" height="391" alt="" /></div>
+        		<div class="lp-billboard__content">
+        			<div class="lp-billboard__logo"><img src="/images/model/lp/mv_logo.png" srcset="/images/model/lp/mv_logo.png 1x,/images/model/lp/mv_logo@2x.png 2x" width="324" height="32" alt="" /></div>
+        			<p class="lp-billboard__text">＼リスクから守り、お仕事をマッチング／<br />あなたのエンタメ業界での活動をサポート</p>
+        			<div class="lp-billboard__sp-img sp"><img src="/images/model/lp/mv_sp.png" alt="" /></div>
+        			<div class="lp-billboard__bnr">
+        				<a href="javascript:void(0)" class="btn_orange" ng-click="ctrl.changePage('/cast/public/register')"><span>まずは無料でキャスト登録</span><br />キャスト登録</a>
+        			</div>
+        		</div>
+        		<div class="lp-billboard__r-img pc"><img src="/images/model/lp/mv_02.png" srcset="/images/model/lp/mv_02.png 1x,/images/model/lp/mv_02@2x.png 2x" width="349" height="352" alt="" /></div>
+        	</div>
+        </div><!-- lp-billboard -->
+
+        <div class="lp-step-content">
+        	<p class="lp-step-content__text">現在のプロフィール公開キャスト数： <span th:text="${#numbers.formatInteger(activeCastCount, 1, 'COMMA')}"></span>人</p>
+        	<h2 class="lp-step-content__h" id="merit">選ばれるには理由があります！</h2>
+        	<div class="lp-content__inner">
+        		<div class="lp-step step1">
+        			<div class="lp-step__content">
+        				<div class="lp-step__content__inner">
+        					<p class="lp-step__number">1</p>
+        					<h2 class="lp-step__h">さまざまなオファー参加できる</h2>
+        					<p class="lp-step__text">
+        						公開されているオファーへの応募や、<br />
+        						あなたへの指名オファーを受け取ることができます。<br />
+        						お仕事はCM撮影、SNS投稿、イベント出演などさまざま。<br />
+        						年間約9000件を超えるオファーが成立しています。
+        					</p>
+        				</div>
+        			</div>
+        			<div class="lp-step__img"><img src="/images/model/lp/step1.png" srcset="/images/model/lp/step1.png 1x,/images/model/lp/step1@2x.png 2x" width="414" height="228" alt="さまざまなオファー参加できる" /></div>
+        		</div><!-- lp-step -->
+
+        		<div class="lp-step step2">
+        			<div class="lp-step__content">
+        				<div class="lp-step__content__inner">
+        					<p class="lp-step__number">2</p>
+        					<h2 class="lp-step__h">安心・安全の個人情報保護</h2>
+        					<p class="lp-step__text">
+        						オファーは全て審査制です。<br />
+        						クライアントに不必要な個人情報を公開されることはなく、フリーの方も安心して<br />
+        						活躍することができます。
+        					</p>
+        				</div>
+        			</div>
+        			<div class="lp-step__img"><img src="/images/model/lp/step2@2x.png" srcset="/images/model/lp/step2.png 1x,/images/model/lp/step2@2x.png 2x" width="382" height="292" alt="安心・安全の個人情報保護" /></div>
+        		</div><!-- lp-step -->
+
+        		<div class="lp-step step3">
+        			<div class="lp-step__content">
+        				<div class="lp-step__content__inner">
+        					<p class="lp-step__number">3</p>
+        					<h2 class="lp-step__h">請求書など、面倒な手間なし</h2>
+        					<p class="lp-step__text">
+        						報酬のお支払いはクラウドキャスティングが一括して行います。<br />
+        						請求書などの作成は必要ありません。
+        					</p>
+        				</div>
+        			</div>
+        			<div class="lp-step__img"><img src="/images/model/lp/step3@2x.png" srcset="/images/model/lp/step3.png 1x,/images/model/lp/step3@2x.png 2x" width="362" height="207" alt="請求書など、面倒な手間なし" /></div>
+        		</div><!-- lp-step -->        
+        	</div>
+        </div>
+
+        <div class="lp-client-content">
+        	<div class="lp-client-content__inner">
+        		<h2 class="lp-client-content__h">ファッション・美容を中心に、様々な業界のクライアントさまとお取り組みがあります</h2>
+        		<p class="lp-client-content__text">キャスティング実績一例</p>
+        		<ul class="lp-caselist">
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__img" style="background-color: #ffffff"></div>
+							<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/tamahiyo.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">商品モニター＆インスタグラムへの投稿をしてくださる方、 妊娠中～3歳のお子さまのいらっしゃる20～40代の方を募集！</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__img" style="background: url('/images/model/lp/modelcase_media_logo_with.png') no-repeat center / 65px auto;"></div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-2.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">★雑誌with7月号★滋賀県・おごと温泉「雄山荘」および琵琶湖畔での撮影モデル募集</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__img usrimg_s" style="background: url('/images/model/lp/modelcase_media_logo_kantere.png') no-repeat center / 78px auto;"></div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-3.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">【再現VTR】関西テレビ『華丸大吉&amp;千鳥のテッパンいただきます！』演技が出来る方、女優さん役&amp;俳優さん役の募集</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__img usrimg_s" style="background: url('/images/model/lp/modelcase_media_logo_ux.png') no-repeat center / 110px auto;"></div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-4.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">＜テレビ朝日系列 新潟テレビ21＞新潟県内のインスタ映えスポットを紹介する旅番組出演者募集！</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__title">撮影 / 収録</div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-5.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">広告、プロモーション、PR施策などモデル出演オファー<br />
+        							・スチール/ムービー撮影<br />
+        							・インタビュー撮影<br />
+        						・番組収録</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__title">SNS投稿</div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-6.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">商品体験、観光地へ往訪、イベント招待など、YouTube、TikTok、Instagram、Twitter等で活躍するインフルエンサーSNS投稿オファー</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__title">CM契約</div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-7.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">企業のプロモーション動画、ミュージックビデオ、バラエティなど、TVやWeb番組の映像演技ができるタレントオファー</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__title">ライティング</div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-8.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">体験記事制作、取材依頼、連載コラム制作など、ライターとしての記事作成オファー</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__title">イベント出演 / 講師登壇</div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-9.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">イベントMC、講師 / 講演、ライブパフォーマンスなど、演奏者や講師としてのイベント出演オファー</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__title">楽曲制作</div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-10.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">楽曲制作、楽曲タイアップなど、クリエイターとしての楽曲制作納品オファー</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__title">オーディション</div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-11.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">さまざまなオーディションの参加者募集、オーディション参加のオファー</p>
+        					</div>
+        				</a>
+        			</li>
+        			<li class="lp-caselist__item">
+        				<a>
+        					<div class="lp-caselist__title">その他</div>
+        					<div class="lp-caselist__img2 usrimg_s" style="background-image: url('/images/model/lp/modelcase-12.png')"></div>
+        					<div class="lp-caselist__content">
+        						<p class="lp-caselist__text">Web配信、エキストラ出演など</p>
+        					</div>
+        				</a>
+        			</li>
+        		</ul>
+        		<div class="lp-client-content__btn">
+        			<a href="javascript:void(0)" class="btn_orange" ng-click="ctrl.changePage('/cast/public/register')">
+        				<span>まずは無料でキャスト登録</span><br />キャスト登録
+        			</a>
+        		</div>
+        	</div>
+        </div>
+
+        <div class="lp-company-content">
+        	<div class="lp-company-content__inner">
+        		<h2 class="lp-company-content__h">年間9,000件を超えるオファーが成立しています</h2>
+        		<p class="lp-company-content__text">ご利用企業</p>
+        		<img src="/images/client/lp_company1.png" alt="ANA、Abema、amana、OttoJapanなど" class="pc"/>
+        		<img src="/images/client/lp_company_sp1.png" alt="ANA、Abema、amana、OttoJapanなど" class="sp"/>
+        	</div>
+        </div>
+
+        <div class="lp-production-content">
+        	<div class="lp-production-content__inner">
+        		<h2 class="lp-production-content__h">150社を超えるプロダクション企業と<br class="sp" />提携を行っています</h2>
+        		<p class="lp-production-content__text">提携プロダクション・タレント</p>
+        		<img src="/images/model/lp/production@2x.png" alt="ASOBISYSTEM、avexmanagement、講談社など" class="pc"/>
+        		<img src="/images/model/lp/production_sp@2x.png" alt="ASOBISYSTEM、avexmanagement、講談社など" class="sp"/>
+        		<p class="lp-production-content__link" ><a href="/collaboration/productionform/productionlist" target="_blank">提携プロダクション一覧</a></p>
+        	</div>
+        </div>
+
+        <div class="lp-castpickup-content">
+        	<div class="lp-castpickup-content__inner">
+        		<h2 class="lp-castpickup-content__h">様々なキャストが登録しています</h2>
+        		<p class="lp-castpickup-content__text">CC登録キャスト 例</p>
+        		<!-- HBLAB 20210222 Remove code of feature casts and add special cast banner start-->
+        		<div id="cast" class="logouttop-cast">
+        			<div class="logouttop-cast__wrap">
+        				<div class="topbeforelogin-cast__list" th:each="specialCast : ${specialCasts}">
+        					<a href="#" th:onclick="|window.location.href='/profile/${specialCast.profileCode}'|">
+        						<div class="logouttop-cast__list__img" th:style="|background-image: url('${specialCast.bmsImageHash1}')|" style="cursor: pointer;"></div>
+        						<div class="logouttop-cast__list__right">
+        							<p class="logouttop-cast__list__name" th:text="${specialCast.name}"></p>
+        							<p class="logouttop-cast__list__content" th:text="${specialCast.catchCopy}"></p>
+        						</div>
+        					</a>
+        				</div>
+        			</div>
+        		</div>
+        		<!-- HBLAB 20210222 add special cast banner end-->
+        		<div class="lp-castpickup-content__btn">
+        			<a href="javascript:void(0)" class="btn_orange" ng-click="ctrl.changePage('/cast/public/register')">
+        				<span>まずは無料でキャスト登録</span><br />キャスト登録
+        			</a>
+        		</div>
+        	</div>
+        </div>
+
+        <div class="lp-support-content">
+        	<div class="lp-support-content__inner">
+        		<p class="lp-support-content__pic">
+        			<img src="/images/model/lp/customer.png" srcset="/images/model/lp/customer.png 1x,/images/model/lp/customer@2x.png 2x" width="332" height="220" alt="充実サポートで困った時も安心" class="pc"/>
+        		</p>
+        		<div class="lp-support-content__wrap">
+        			<h2 class="lp-support-content__h">充実サポートで困った時も安心</h2>
+        			<p class="lp-support-content__text">マニュアルやFAQに加えて、メールでのお問い合わせも可能です。<br />お困りの際は、いつでもサポートいたします。</p>
+        			<p class="lp-support-content__link"><a href="/cast/support" target="_self">お問い合わせはこちら</a></p>
+        		</div>
+        		<p class="lp-support-content__pic">
+        			<img src="/images/model/lp/customer@2x.png" alt="充実サポートで困った時も安心" class="sp"/>
+        		</p>
+        	</div>
+        </div>
+
+        <div class="lp-flow-content">
+        	<div class="lp-flow-content__inner">
+        		<h2 class="lp-flow-content__h">まずは始めてみよう</h2>
+        		<p class="lp-flow-content__text">プロ・アマ問わずエンタメ業界で活躍するあなたをサポートするサービスです。 <br />
+        			あなたのプロフィールを登録・公開いただくことで<br class="sp" />『企業からの出演オファー』を受け付けることができます。</p>
+      			<ul class="lp-flow-content__list">
+      				<li class="lp-flow-content__box">
+      					<p class="lp-flow-content__box__pic"><img src="/images/model/lp/flow_1.png" srcset="/images/model/lp/flow_1.png 1x,/images/model/lp/flow_1@2x.png 2x" width="247" height="312" alt="最短３分、無料でキャスト登録"/></p>
+      					<p class="lp-flow-content__box__title">最短３分、無料でキャスト登録</p>
+      					<p class="lp-flow-content__box__text">登録は簡単です。プロフィール情報や、お仕事のジャンルを選択すると、希望のオファーを見つけやすくなります。</p>
+      				</li>
+      				<li class="lp-flow-content__box">
+      					<p class="lp-flow-content__box__pic"><img src="/images/model/lp/flow_2.png" srcset="/images/model/lp/flow_2.png 1x,/images/model/lp/flow_2@2x.png 2x" width="247" height="312" alt="プロフィールページを公開"/></p>
+      					<p class="lp-flow-content__box__title">プロフィールページを公開</p>
+      					<p class="lp-flow-content__box__text">あなたのプロフィールページが作成されます。写真やSNSの連携などを行うと、合格率、指名オファー率なども高まります。</p>
+      				</li>
+      				<li class="lp-flow-content__box">
+      					<p class="lp-flow-content__box__pic"><img src="/images/model/lp/flow_3.png" srcset="/images/model/lp/flow_3.png 1x,/images/model/lp/flow_3@2x.png 2x" width="247" height="312" alt="オファーに応募/指名オファー"/></p>
+      					<p class="lp-flow-content__box__title">オファーに応募/指名オファー</p>
+      					<p class="lp-flow-content__box__text">あなた専用のオファー受付URLも発行することができ、CC上で安全なお仕事だけを受付・一元管理をする事ができます。</p>
+      				</li>
+      				<li class="lp-flow-content__box">
+      					<p class="lp-flow-content__box__pic"><img src="/images/model/lp/flow_4.png" srcset="/images/model/lp/flow_4.png 1x,/images/model/lp/flow_4@2x.png 2x" width="247" height="312" alt="メッセージ"/></p>
+      					<p class="lp-flow-content__box__title">メッセージ</p>
+      					<p class="lp-flow-content__box__text">個人情報を開示することなく、オファーに関するメッセージを確認することができ安心です。</p>
+      				</li>
+      			</ul>
+      			<div class="lp-flow-content__chance">
+      				<p class="lp-flow-content__chance__pic"><img src="/images/model/lp/chance.png" srcset="/images/model/lp/chance.png 1x,/images/model/lp/chance@2x.png 2x" width="183" height="161" alt="実績評価が加算されるとより良い指名オファーのチャンスも！"/></p>
+      				<div class="lp-flow-content__chance__right">
+      					<p class="lp-flow-content__chance__right__pic"><img src="/images/model/lp/star.png" srcset="/images/model/lp/star.png 1x,/images/model/lp/star@2x.png 2x" width="144" height="20" alt=""/></p>
+      					<p class="lp-flow-content__chance__right__title">実績評価が加算されると<br class="sp" />より良い指名オファーのチャンスも！</p>
+      					<p class="lp-flow-content__chance__right__text">オファー後にクライアントから評価を受け、評価に応じた「評価ポイント」が加算されます。<br />
+      					評価ポイントの合計で検索される例もありますので、沢山実績を重ねると評価が付いてきます</p>          
+      				</div>
+      			</div>
+        	</div>
+        </div>
+
+      	<a href="#" class="lp-gototop pc lp-gototop--hidden"></a>
+
+      	<div class="lp-footer">
+      		<div class="lp-footer__logo"><img src="/images/model/logo_white.png" alt="クラウドキャスティング" /></div>
+      		<p class="lp-footer__text sp">まずは無料でキャスト登録</p>
+      		<div class="lp-footer__btn">
+      			<a href="javascript:void(0)" class="btn_orange" ng-click="ctrl.changePage('/cast/public/register')">
+      				<span>まずは無料でキャスト登録</span><br />キャスト登録
+      			</a>
+      		</div>
+      		<p class="lp-footer__login">既にアカウントをお持ちの方はこちらから<a href="javascript:void(0)" ng-click="ctrl.changePage('/cast/login-form')">ログイン</a></p>
+      	</div><!-- lp-footer -->
+
+      	<div class="lp-footer-bnr">
+      		<p class="lp-footer-bnr__link"><a href="javascript:void(0)" ng-click="ctrl.changePage('/production')"><img src="/images/model/lp/footer_bnr01.png" srcset="/images/model/lp/footer_bnr01.png 1x,/images/model/lp/footer_bnr01_2x.png 2x" width="328" height="76" alt="芸能事務所の方はこちら" /></a></p>
+      		<p class="lp-footer-bnr__link"><a href="javascript:void(0)" ng-click="ctrl.changePage('/')"><img src="/images/model/lp/footer_bnr02.png" srcset="/images/model/lp/footer_bnr02.png 1x,/images/model/lp/footer_bnr02_2x.png 2x" width="328" height="76" alt="キャスティングをご希望のクライアントはこちら" /></a></p>
+      	</div>
+
+      	<footer class="area-footer" th:include="model/common/login_footer :: footer"></footer>
+
+      </div><!-- area-all -->
+
+      <script type="text/javascript" src="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>
+      <script type="text/javascript">
+      	/*↓↓↓【臨時】コロナ事由のお問い合わせポップアップ↓↓↓*/
+      	$('.prt-coronapop__close').on('click', function(){
+      		$('.prt-coronapop').removeClass('prt-coronapop__on');
+      	});
+      	/*↑↑↑終わり↑↑↑*/
+
+      	$(window).scroll(function(){
+      		var scrollTop = $(window).scrollTop();
+      		var gototop = $('.lp-gototop');
+      		if(scrollTop == 0) {
+      			gototop.addClass('lp-gototop--hidden');
+      		} else {
+      			gototop.removeClass('lp-gototop--hidden');
+      		}
+      	});
+      </script>
+      <!--    hblab add -->
+      <script th:src="@{/js/jquery/jquery.lazy.js}"></script>
+      <script th:src="@{/js/jquery/jquery.lazy.min.js}"></script>
+      <script th:src="@{/js/jquery/lazy-loading-image.js}"></script>
+
+    </article>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+    	(function () {
+    		var tagjs = document.createElement("script");
+    		var s = document.getElementsByTagName("script")[0];
+    		tagjs.async = true;
+    		tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+    		s.parentNode.insertBefore(tagjs, s);
+    	}());
+    </script>
+    <noscript>
+    	<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

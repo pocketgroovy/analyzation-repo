@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{common/layout}"
+    th:with="usertype='client', active='cast'">
+<body ng-controller='SkillNoneListController as ctrl' th:attr="ng-init='ctrl.init('+${selectedGenre}+','+${word}+');'" class="top-login-after">
+    <article layout:fragment="contents" class="main" id="layout">
+
+      <th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+      <th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+    
+
+      <th:block th:replace="client/cast/search/search_navi :: search_navi('skill')"></th:block>
+
+        <div class="search-block">
+
+          <div class="search-inputarea">
+            <form class="search-box" ng-submit="ctrl.searchByWord(ctrl.freeword)">
+              <div class="search-box_inner">
+              <div class="search-box__box">
+                <input type="text" ng-model="ctrl.freeword" class="search-box__box--input" placeholder="イベントの司会　MC　演技　など" />
+                <a href="javascript:void(0)" class="search-box__box--btn" ng-click="ctrl.searchByWord(ctrl.freeword)"></a>
+              </div>
+            </div>
+            </form><!-- search-box -->
+          </div><!-- .search-inputarea -->
+          
+          <div class="search-resultnone">
+            <div class="search-resultnone__content">
+              <p class="search-resultnone__text">該当するスキルは０件です</p>
+              <p class="search-resultnone__caption">検索条件を指定し直して、再度検索をしてください。</p>
+              <a href="/client/cast/skill_search_top" class="search-resultnone__link">スキル検索ページTOPへ</a>
+              <ul class="search-resultnonelist">
+                <li class="search-resultnonelist__item" th:each="skillGenre : ${skillGenres}">
+                  <a th:href="@{/client/cast/skill_list_by_genre_id(genreId=${skillGenre.id})}" th:text="${skillGenre.name}">スキルジャンル名</a>
+                </li>
+              </ul><!-- .search-resultnonelist -->
+              <a href="/contact/" class="search-resultnone__link" target="_blank">
+                お探しのキャストが見つからない場合も、<br />
+                お気軽にお問い合わせください。
+              </a>
+            </div>
+          </div><!-- .search-resultnone -->
+
+        </div><!-- search-block -->
+
+    </article>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

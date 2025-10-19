@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='sns-report'">
+<body ng-controller='SnsReportListController as ctrl' th:attr="ng-init='ctrl.init('+${page}+', '+${reportTotal}+ ', '+${agency}+ ','+${auth.adminRole}+')'">
+<article layout:fragment="contents" class="main" id="layout">
+    <!-- モーダル START -->
+
+    <th:block th:include="admin/job/job_detail_modal :: detail_modal" />
+    <th:block th:include="admin/client/client_detail_modal :: detail_modal" />
+    <th:block th:include="admin/client/client_edit_modal :: edit_modal" />
+    <th:block th:include="admin/client/client_cast_favorite :: client_cast_favorite" />
+    <th:block th:include="admin/modal/user_memo_modal :: user_memo_modal" />
+    <th:block th:include="admin/sns_report/report_detail_modal:: detail_modal" />
+    <th:block th:include="admin/job/job_decision_modal :: decision_modal" />
+    <th:block th:include="admin/job/job_denial_modal :: denial_modal" />
+    <th:block th:include="admin/job/job_edit_modal :: edit_modal" />
+    <th:block th:include="admin/job/job_edit_settlement_complete_auto_message_modal :: job_edit_settlement_complete_auto_message_modal" />
+    <th:block th:include="admin/job/job_cancel_modal :: cancel_modal" />
+    <th:block th:include="admin/job/job_subscriber_modal :: subscriber_modal" />
+
+    <!-- モーダル END -->
+
+    <header style="font-family: HiraginoSans-W3;">
+        <span class="entypo-mail icon-ll"></span> 投稿報告管理
+    </header>
+
+    <!-- ジャンルタグ画面メイン -->
+    <div class="block">
+        <form name="myForm" ng-submit="!ctrl.client.keyword || !myForm.$valid || ctrl.search()">
+            <div class="block">
+                <section class="form search draft-list">
+                    <table>
+                        <tr>
+                            <td class="narrow">
+                                <div class="number-draft">投稿報告数：</div>
+                                <div class="count-draft">{{ctrl.reportTotal}} <span class="text-person">人</span></div>
+                                <h4 class="admin-wrap2col__h" style="font-family: HiraginoSans-W3;">オファーIDでCSV出力</h4>
+                                <input type="text" class="form-control draft-list" style="width: 30%;" ng-model="ctrl.csvOfferId" placeholder="オファーIDを入力"></input>
+                                <a class="btn btn-pink export-csv" ng-click="ctrl.getCsv()">CSV出力</a>&nbsp;&nbsp;
+
+                            </td>
+                            <td class="narrow">
+                                <div class="search-type-condition">
+                                    <span class="search">検索</span>
+                                    <input class="input-area" type="checkbox" ng-model="ctrl.check.offerIdSelected" />
+                                    <label class="condition-type">オファーID</label>
+                                    <input class="input-area" type="checkbox" ng-model="ctrl.check.offerNameSelected" />
+                                    <label class="condition-type">オファー名</label>
+                                    <input class="input-area" type="checkbox" ng-model="ctrl.check.castNameSelected" />
+                                    <label class="condition-type">キャスト名</label>
+                                    <input class="input-area" type="checkbox" ng-model="ctrl.check.profileCodeSelected" />
+                                    <label class="condition-type">プロフィールコード</label>
+                                    <input class="input-area" type="checkbox" ng-model="ctrl.check.clientNameSelected" />
+                                    <label class="condition-type">社名</label>
+                                </div>
+                                <div>
+                                    <input class="form-control draft-list" type="text" name="searchText" value="" placeholder="オファーIDを入力" ng-model="ctrl.searchText" style="width:60%;float:left;margin-right:16px;" />
+                                    <a class="btn btn-pink" style="font-weight: bold;" type="submit" ng-click="ctrl.search()">SEARCH</a>&nbsp;
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </section>
+                <br />
+            </div>
+        </form>
+        <table class="table table-striped">
+            <tbody>
+            <tr>
+                <th class="text-left report-list">オファーID</th>
+                <th class="text-left report-list">オファー名</th>
+                <th class="text-left report-list">社名</th>
+                <th class="text-left report-list">キャスト名</th>
+                <th class="text-left report-list">報告日時</th>
+                <th class="text-left report-list">詳細</th>
+            </tr>
+            <tr ng-repeat="report in ctrl.page.content">
+                <td class="content-draft">{{ctrl.generateJobId(report.offerId, report.jobType, report.userType)}}</a></td>
+                <td class="content-draft"><a href="javascript:void(0);" ng-click="ctrl.openOfferDetailModal(report.offerId)">{{report.offerName}}</a></td>
+                <td class="content-draft"><a href="javascript:void(0);" ng-click="ctrl.openClientDetailModal(report.clientId)">{{report.clientName}}</a></td>
+                <td class="content-draft">{{report.castName}}<br>{{report.profileCode}}</td>
+                <td class="content-draft">{{report.submittedAt.split(' ')[0]}}</td>
+                <td class="content-draft"><a class="btn btn-green btn-detail-draft"  href="javascript:void(0);" ng-click="ctrl.openReportDetailModal(report)">詳細</a></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class='tac'>
+            <pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-init="ctrl.page.number=0" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+        </div>
+    </div>
+    </div>
+</article>
+</body>
+</html>

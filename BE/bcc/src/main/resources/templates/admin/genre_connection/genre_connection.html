@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{common/layout}"
+      th:with="active='connection-genre'">
+<body ng-controller='GenreConnectionController as ctrl'
+      th:attr="ng-init='ctrl.load()'">
+<article
+        layout:fragment="contents"
+        class="main"
+        id="layout">
+    <!-- モーダル START -->
+    <th:block
+            th:include="admin/genre_connection/edit_tag_id_modal :: edit_tag_id_modal"/>
+
+    <!-- モーダル END -->
+
+    <header>
+        <span class="entypo-folder icon-ll"></span>
+        業種と商材のタグ管理
+    </header>
+    <style>
+        .tag-id-input {
+            border-color: #ccc !important;
+        }
+        .tag-id-input:focus {
+            border-color: #73b7ca !important;
+        }
+    </style>
+    <!--案件画面メイン -->
+    <div class="block">
+        <form name="myForm"
+              ng-submit="ctrl.updateDefaultTagId()">
+            <div class="block">
+                <section
+                        class="form search">
+                    <table>
+                        <tr>
+                            <td class="narrow">
+                                <p style="font-weight: bold ; font-size: initial;">
+                                    デフォルト
+                                    <a style="padding-left:20px ; color: black; text-decoration: none;">{{ctrl.defaultTagId}}</a>
+                                </p>
+                                <br/>
+
+                            </td>
+                            <td class="narrow">
+                                <p style="font-weight: bold ; font-size: initial">
+                                    デフォルト更新</p>
+                                <div>
+                                    <input class="tag-id-input form-control"
+                                           type="text"
+                                           name="tagId"
+                                           ng-model="ctrl.tagId"
+                                           style="width: 300px; display: inline; padding-top: 2px; "
+                                           placeholder="タグIDを入力"
+                                           ng-pattern="/^[0-9]+$/" ng-required="true">&nbsp;&nbsp;&nbsp;
+                                    <button class="btn btn-pink control-label"
+                                            type="submit"
+                                            ng-disabled="myForm.$invalid">
+                                        登録
+                                    </button>&nbsp;
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                    <br/>
+
+                </section>
+            </div>
+        </form>
+        <br/>
+        <div class="content-erea-all">
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th style="font-weight:bold;">
+                        業種と商材
+                    </th>
+                    <th class="text-left"
+                        style="font-weight:bold;">
+                        タグID
+                    </th>
+                    <th class="text-left"
+                        style="font-weight:bold;">
+                        タグ名
+                    </th>
+                </tr>
+                <tr ng-repeat="i in ctrl.industryTypeAndMaterialList">
+                    <td>
+                        {{i.name}}
+                    </td>
+                    <td>
+                        <a style="cursor: pointer"
+                           ng-click="ctrl.edit(i.id , i.tagId)">{{i.tagId ? i.tagId : ctrl.defaultTagId}}</a>
+                    </td>
+                    <td>
+                        {{i.tagName}}
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</article>
+</body>
+</html>

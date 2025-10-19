@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='csv/result'">
+	<body ng-controller='CsvListController as ctrl' th:attr="ng-init='ctrl.page='+${page}" >
+		<article layout:fragment="contents" class="main" id="layout">
+		<!-- モーダル START -->
+		<!-- モーダル END -->
+
+			<header>
+				<span class="entypo-folder icon-ll"></span> CSV結果
+			</header>
+
+			<span style="padding:2em;">※作成から一定期間経過したファイルは削除されます。</span>
+			<!--案件画面メイン -->
+			<div class="block">
+				<table class="table table-striped">
+					<tbody>
+						<tr>
+							<th style="font-weight:bold;">作成日</th>
+							<th class="text-left" style="font-weight:bold;">種別</th>
+							<th class="text-left" style="font-weight:bold;">ファイル名</th>
+							<th class="text-left" style="font-weight:bold;">サイズ</th>
+							<th class="text-left" style="font-weight:bold;"></th>
+						</tr>
+						<tr ng-repeat="list in ctrl.page">
+							<td class="c">{{list[0]}}</td>
+							<td class="c"><span class="subscriber-status-type3" style="padding:2px;width:80px;display: block;">{{list[1]}}</span></td>
+							<td class="preLine" style="width: 58%;"><a href="/admin/api/csv/download?type={{list[2]}}&amp;filename={{list[3]}}">{{list[3]}}</a></td>
+							<td class="c">{{list[4]}}</td>
+							<td class="preLine"><a class="btn btn-pink btn-in-list" ng-click="ctrl.delete(list)">削除</a></td>
+						</tr>
+					</tbody>
+				</table>
+			</div><!-- /.block -->
+		</article>
+	</body>
+</html>

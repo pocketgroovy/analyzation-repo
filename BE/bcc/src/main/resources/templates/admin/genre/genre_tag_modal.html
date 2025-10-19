@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="tag_modal">
+			<script type="text/ng-template" id="genre_tag_modal">
+				<div class="modal-header">タグ画像設定</div>
+				<form action="">
+					<div class="modal-body">
+						<dl class="modal-body__dl">
+							<dt>タグ画像</dt>
+							<dd>
+								<div id="jobMainImgErea" class="modal-body__upload" style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" ng-model="ctrl.genre.mainImg" data-max-file-size="5" data-max-file-length="1" name="mainImg" data-init-subdir="/uploaded/genre/{{ctrl.genre.id}}/">
+									<p class="modal-body__upload__text">ドラッグ＆ドロップで画像を追加（W720px × H540px推奨）</p>
+									<label for="mainImg" class="modal-body__upload__btn"><span>ファイルを選択</span></label>
+									<!--
+									<label for="tagImg" class="modal-body__upload__btn" style="padding: 20px;"></label>
+									-->
+								</div>
+							</dd>
+							<dt>表示エリア</dt>
+							<dd>
+								<div>
+									<input type="checkbox" id="displayArea1" ng-model="ctrl.genre.displayAreaPublic" ng-init="ctrl.genre.displayAreaPublic=ctrl.displayAreaStatus[ctrl.genre.displayAreaPublic]" />
+									<label for="displayArea1" >公開プロフィール</label><br/>
+									<input type="checkbox" id="displayArea2" ng-model="ctrl.genre.displayAreaCastManagement" ng-init="ctrl.genre.displayAreaCastManagement=ctrl.displayAreaStatus[ctrl.genre.displayAreaCastManagement]" />
+									<label for="displayArea2">キャスト管理プロフィール</label><br/>
+									<input type="checkbox" id="displayArea3" ng-model="ctrl.genre.displayAreaCandidateList" ng-init="ctrl.genre.displayAreaCandidateList=ctrl.displayAreaStatus[ctrl.genre.displayAreaCandidateList]" />
+									<label for="displayArea3">候補者URL</label><br/>
+									<input type="checkbox" id="displayArea4" ng-model="ctrl.genre.displayAreaSearch" ng-init="ctrl.genre.displayAreaSearch=ctrl.displayAreaStatus[ctrl.genre.displayAreaSearch]" />
+									<label for="displayArea4">キャスト検索結果</label><br/>
+								</div>
+							</dd>
+							<dt>ネガ/ポジ
+								<dd>
+									<div>
+										<p>クライアントにとってマイナスとなるタグは「ネガティブ」をチェックして下さい</p>
+										<input type="radio" name="negaPosi" id="radio01" ng-click="ctrl.genre.negativeFlag = null" ng-checked="ctrl.genre.negativeFlag == null" />
+										<label for="radio01">どちらでもない</label><br/>
+										<input type="radio" name="negaPosi" id="radio02" ng-click="ctrl.genre.negativeFlag = 1" ng-checked="ctrl.genre.negativeFlag == 1" />
+										<label for="radio02">ネガティブ</label><br/>
+										<input type="radio" name="negaPosi" id="radio03" ng-click="ctrl.genre.negativeFlag = 0" ng-checked="ctrl.genre.negativeFlag == 0" />
+										<label for="radio03">ポジティブ</label><br/>
+									</div>
+								</dd>
+							</dt>
+							<dt>プロダクションとの関連付け
+								<dd>
+									<div>
+										<p>※すでに他のタグに設定されているプロダクションは選択から除外されています</p>
+										<select class="btn-white admin-select-custom" ng-model="ctrl.genre.userId" ng-options="production.id as production.name for production in ctrl.productionList">
+										</select>
+									</div>
+								</dd>
+							</dt>
+						</dl>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-primary" bootstrap-confirm="ctrl.setTag(ctrl.genre)" confirm-header="タグ詳細設定" confirm-message="タグの情報を設定をいたします。よろしいですか？">はい</button>
+						<button type="button" class="btn btn-warning" ng-click="ctrl.dismiss()">いいえ</button>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

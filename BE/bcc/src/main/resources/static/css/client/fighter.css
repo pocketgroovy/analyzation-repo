@@ -1,0 +1,1078 @@
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+html, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, font, img, ins, kbd, q, s, samp,
+small, strike, sub, sup, tt, var,
+dl, dt, dd, ol, ul, li,
+fieldset, form, legend, caption,
+tbody, tfoot, thead, table, label, tr, th, td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: normal;
+  outline: 0;
+  vertical-align: baseline;
+  list-style: none;
+  font-family: 'Noto Sans JP','ヒラギノ角ゴシック','Hiragino Sans','Hiragino Kaku Gothic ProN','ヒラギノ角ゴ ProN W3','メイリオ', Meiryo,'Meiryo UI',YuGothic,'Yu Gothic','Yu Gothic UI',sans-serif;
+  font-weight: 300; }
+
+* {
+  box-sizing: border-box; }
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; }
+/* iOSでのデフォルトスタイルをリセット */
+input[type="submit"],
+input[type="button"] {
+  border-radius: 0;
+  -webkit-box-sizing: content-box;
+  -webkit-appearance: button;
+  appearance: button;
+  border: none;
+  box-sizing: border-box;
+  cursor: pointer; }
+input[type="submit"]::-webkit-search-decoration,
+input[type="button"]::-webkit-search-decoration {
+  display: none; }
+input[type="submit"]::focus,
+input[type="button"]::focus {
+  outline-offset: -2px; }
+
+html {
+  font-size: 62.5%; }
+
+body {
+  margin: 0;
+  border: 0;
+  color: #333;
+  font-family: 'Noto Sans JP','ヒラギノ角ゴシック','Hiragino Sans','Hiragino Kaku Gothic ProN','ヒラギノ角ゴ ProN W3','メイリオ', Meiryo,'Meiryo UI',YuGothic,'Yu Gothic','Yu Gothic UI',sans-serif;
+  font-weight: 300;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  outline: 0;
+  overflow-x: hidden;
+  position: relative; }
+
+a {
+  color: inherit;
+  text-decoration: none; }
+  a:hover {
+    color: inherit;
+    text-decoration: none; }
+
+p:empty {display: none;}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: bottom; }
+
+.fighter-popup {
+  width: 100%;
+  max-width: 320px;
+  position: fixed;
+  right: 10px; bottom: -110%;
+  padding: 3.8rem 1rem 1rem;
+  background-color: #fff;
+  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.5);
+  color: #4a4a4a;
+  opacity: 0;
+  transition-property: opacity, bottom;
+  transition-duration: 1s;
+  text-align: center;
+  z-index: 567567;
+  border-radius: 2px; }
+  .fighter-popup.fighter-popup__on {
+    bottom: 10px;
+    opacity: 1; }
+  .fighter-popup__close {
+    position: absolute;
+    top: 5px; right: 5px;
+    width: 28px;
+    height: 28px;
+    background: url('/images/logouttop/fighter/icon_close_blue_black.png') no-repeat center/8px auto; }
+  .fighter-popup__h {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    font-weight: bold; }
+  .fighter-popup__tel {
+    margin-bottom: 1rem;
+    line-height: 1; }
+    .fighter-popup__tel a {
+      color: #b39145;
+      font-size: 2.4rem;
+      font-weight: bold; }
+      .fighter-popup__tel a:hover {
+        color: #b39145;
+        opacity: .8; }
+  .fighter-popup__catch {
+    font-size: 1.4rem; }
+  .fighter-popup__text {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    font-size: 1.4rem;
+    border-top: 1px solid #ddd; }
+  .fighter-popup__bnr {
+    margin-top: 1rem; }
+    .fighter-popup__bnr a {
+      padding: 1.6rem;
+      background: url('/images/logouttop/fighter/icon_arrow_ltr_white.png') no-repeat right 24px center/8px auto;
+      background-color: #333;
+      border-radius: 2px;
+      color: #fff;
+      display: block;
+      font-size: 1.8rem;
+      font-weight: bold;
+      line-height: 1; }
+      .fighter-popup__bnr a:hover { 
+        color: #fff;
+        opacity: .8; }
+
+.fighter-header {
+  width: 100%;
+  background-color: #fff;
+  position: fixed;
+  height: 64px;
+  z-index: 100;
+  top: 0; }
+  .fighter-header__inner {
+    max-width: 1440px;
+    height: 100%;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto; }
+  .fighter-header__logo {
+    width: 171px; }
+    .fighter-header__logo a {
+      display: block; }
+    .fighter-header__logo img {
+      vertical-align: top; }
+  .fighter-header__right {
+    display: flex;
+    align-items: center;
+    color: #333; }
+  .fighter-header__contact {
+    margin-right: 2.4rem;
+    position: relative;
+    line-height: 1;
+    padding-left: 2.4rem; }
+    .fighter-header__contact:hover {
+      opacity: .8; }
+    .fighter-header__contact:before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 14px;
+      left: 0;
+      background: url("/images/logouttop/fighter/mail@2x.png") no-repeat center left/18px auto; }
+  .fighter-header__login {
+    width: 180px; }
+    .fighter-header__login a {
+      display: block;
+      text-align: center;
+      padding: 1rem;
+      border: 1px solid #333; 
+      border-radius: 50px;}
+      .fighter-header__login a:hover {
+        opacity: .8; }
+    .fighter-header__login--slash {
+      margin: 0 .5rem; }
+
+.fighter-top {
+  margin-top: 6.4rem; }
+  .fighter-top a {
+    display: block;
+    background-color: #b39145; }
+  .fighter-top a:hover {
+    opacity: .8; }
+  .fighter-top__inner {
+    text-align: center; }
+    .fighter-top__inner img {
+      vertical-align: bottom; }
+
+.fighter-mv {
+  background: #333 url("/images/logouttop/fighter/bitmap@2x.png") no-repeat center/cover; }
+  .fighter-mv__inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: 1164px;
+    margin: 0 auto;
+    padding: 5.8rem 0; }
+  .fighter-mv__text {
+    font-size: 2.4rem;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.67;
+    margin-bottom: 1.7rem;
+    color: #fff; }
+  .fighter-mv__text2 {
+    font-size: 3.6rem;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.28;
+    margin-bottom: 5rem;
+    color: #fff; }
+  .fighter-mv__img {
+    max-width: 488px; }
+  .fighter-mv__r {
+    margin-left: 5.8rem; }
+  .fighter-mv__flex {
+    display: flex;
+    justify-content: center; }
+  .fighter-mv__box {
+    background-color: #b39145;
+    border-radius: 8px;
+    padding: 1.2rem;
+    width: 195px;
+    color: #fff;
+    text-align: center;
+    font-size: 1.6rem;
+    font-weight: bold;
+    line-height: 1.31; }
+    .fighter-mv__box + .fighter-mv__box {
+      margin-left: .8rem; }
+
+.fighter-menu {
+  max-width: 1120px;
+  margin: 0 auto; }
+  .fighter-menu__inner {
+    display: flex;
+    justify-content: center; }
+  .fighter-menu__list {
+    width: 373px; }
+    .fighter-menu__list a {
+      display: block;
+      text-align: center;
+      padding: 2.3rem;
+      font-size: 1.8rem;
+      color: #000; }
+    .fighter-menu__list a:hover {
+      background-color: #333;
+      color: #fff; }
+      .fighter-menu__list a:hover span {
+        background: url("/images/logouttop/fighter/arrow-down_w@2x.png") no-repeat center right / 20px auto; }
+    .fighter-menu__list span {
+      background: url("/images/logouttop/fighter/arrow-down_b@2x.png") no-repeat center right / 20px auto;
+      padding-right: 3.1rem;
+      font-weight: bold; }
+
+.fighter-pro {
+  max-width: 1120px;
+  margin: 6.2rem auto 6.5rem; }
+  .fighter-pro__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 8.8rem;
+    position: relative;
+    line-height: 1.25;
+    color: #000; }
+    .fighter-pro__h:before {
+      content: '';
+      position: absolute;
+      bottom: -37px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #b39145; }
+    .fighter-pro__h__small {
+      font-size: 2.4rem;
+      font-weight: bold; }
+    .fighter-pro__h__gold {
+      color: #b39145;
+      font-weight: bold; }
+  .fighter-pro__title {
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1.4rem; }
+  .fighter-pro__text {
+    font-size: 1.8rem;
+    text-align: center;
+    line-height: 1.33;
+    margin: 0 auto 7.6rem;
+    max-width: 1080px; }
+  .fighter-pro__inner {
+    display: flex;
+    justify-content: space-between;
+    max-width: 896px;
+    margin: 0 auto; }
+  .fighter-pro__list {
+    width: 224px;
+    text-align: center; }
+    .fighter-pro__list__pic {
+      display: inline-block;
+      height: 100px;
+      margin-bottom: 5.2rem; }
+      .fighter-pro__list__pic img {
+        height: 100%; }
+    .fighter-pro__list__text {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #000;
+      text-align: center; }
+
+.fighter-cast {
+  background: #333 url("/images/logouttop/fighter/cast_bg@2x.png") no-repeat center top/cover;
+  padding: 8rem 0 12rem; }
+  .fighter-cast__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10.3rem;
+    position: relative;
+    line-height: 1.25;
+    color: #fff; }
+    .fighter-cast__h:before {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #b39145; }
+    .fighter-cast__h__small {
+      font-size: 2.4rem;
+      font-weight: bold; }
+    .fighter-cast__h__ex {
+      font-size: 1.2rem; }
+
+.fighter-castlist {
+  max-width: 948px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; }
+  .fighter-castlist__box {
+    display: flex;
+    flex-direction: column;
+    width: 213px;
+    margin: 0 1.2rem 2.4rem;
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1); }
+    .fighter-castlist__box a {
+      display: block;
+      height: 100%; }
+      .fighter-castlist__box a:hover {
+        opacity: .8; }
+  .fighter-castlist__inner {
+    padding: 2rem 2rem 3.2rem;
+    font-size: 1.4rem;
+    color: #333; }
+  .fighter-castlist__name {
+    font-weight: bold;
+    margin-bottom: 1.2rem;
+    text-align: center; }
+  .fighter-castlist__text {
+    line-height: 1.43; }
+
+.fighter-contact-link {
+  background-color: #333; }
+  .fighter-contact-link__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff; }
+  .fighter-contact-link__title {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 2.4rem;
+    line-height: 1; }
+  .fighter-contact-link__text {
+    font-size: 2.2rem;
+    font-weight: bold; }
+  .fighter-contact-link__btn {
+    width: 373px; }
+    .fighter-contact-link__btn a {
+      display: block;
+      background-color: #fff;
+      border-radius: 8px;
+      width: 100%;
+      color: #b39145;
+      font-size: 2.2rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 3.3rem; }
+      .fighter-contact-link__btn a:hover {
+        color: #b39145;
+        opacity: .8; }
+
+.fighter-feature {
+  padding-top: 7.6rem; }
+  .fighter-feature__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 7.5rem;
+    position: relative; }
+    .fighter-feature__h:before {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #b39145; }
+  .fighter-feature__text {
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 8rem;
+    text-align: center; }
+  .fighter-feature__box {
+    display: flex;justify-content: space-between;
+    max-width: 1120px;
+    margin: 0 auto 7rem; }
+    .fighter-feature__box:last-child {
+      margin-bottom: 12rem; }
+  .fighter-feature__img {
+    max-width: 520px;
+    order: 1; }
+  .fighter-feature__explanation {
+    width: 540px;
+    order: 2; }
+   .fighter-feature__box:nth-child(odd) .fighter-feature__explanation {
+      order: 0; }
+    .fighter-feature__explanation__number {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 2.4rem;
+      background-color: #b39145;
+      color: #fff;
+      border-radius: 50% 50% 0 50%;
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1;
+      padding: 1.5rem 0; }
+      .fighter-feature__explanation__number__num {
+        font-size: 2.1rem;
+        font-weight: bold; }
+    .fighter-feature__explanation__title {
+      color: #b39145;
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-bottom: 2.4rem; }
+    .fighter-feature__explanation__text {
+      font-size: 1.8rem;
+      line-height: 1.67; }
+
+.fighter-price {
+  background-color: #f3f3f3;
+  padding: 9.5rem 0 5.6rem; }
+  .fighter-price__inner {
+    max-width: 1120px;
+    margin: 0 auto; }
+  .fighter-price__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 6.4rem;
+    position: relative;
+    color: #000; }
+    .fighter-price__h:before {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #b39145; }
+  .fighter-price__top-text {
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 2rem; }
+  .fighter-price__top-text2 {
+    font-size: 1.8rem;
+    margin-bottom: 7.7rem;
+    text-align: center;  }
+  .fighter-price__gold {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #b39145;
+    margin-bottom: 3.6rem; }
+  .fighter-price__pic {
+    max-width: 880px;
+    margin: 0 auto 4.5rem; }
+  .fighter-price__note {
+    background-color: #fff;
+    padding: 2.4rem 3.3rem;
+    font-size: 1.8rem; }
+    .fighter-price__note__title {
+      font-weight: bold;
+      margin-bottom: .5rem; }
+    .fighter-price__note__text {
+      position: relative;
+      margin: 0 0 .5rem 3rem;
+      line-height: 1.33; }
+      .fighter-price__note__text:before {
+        content: "・";
+        position: absolute;
+        left: -2.4rem; }
+  .fighter-price__text {
+    font-size: 1.2rem;
+    margin-bottom: 3.6rem; }
+
+.fighter-table {
+  width: 100%; }
+  .fighter-table + .fighter-table {
+    margin: 1rem 0 4rem; }
+  .fighter-table__title {
+    background-color: #d8d8d8;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 1rem; }
+  .fighter-table__wrap {
+    display: flex; }
+  .fighter-table__sub-title {
+    width: 43%;
+    background-color: #fef7ec;
+    border: 1px solid #ddd;
+    font-size: 1.8rem;
+    padding: 3rem 1rem 3rem 2rem; }
+  .fighter-table__price {
+    width: 57%;
+    border: 1px solid #ddd;
+    border-left: none;
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 3rem 1rem 3rem 4.5rem;
+    background-color: #fff; }
+
+.fighter-table2 {
+  max-width: 1120px;
+  margin: 0 auto 1rem;
+  border: 1px solid #ddd;
+  border-collapse: collapse; }
+  .fighter-table2__w300 {
+    width: 300px; }
+  .fighter-table2__w520 {
+    width: 520px; }
+  .fighter-table2__textcenter {
+    text-align: center;
+    font-size: 1.4rem; }
+    .fighter-table2__textcenter span {
+      font-size: 2.4rem;
+      font-weight: bold; }
+  .fighter-table2 tr + tr {
+    border-top: 1px solid #dbdbdb; }
+  .fighter-table2 th {
+    padding: 1.1rem;
+    background-color: #d8d8d8;
+    font-size: 1.8rem;
+    font-weight: bold;
+    vertical-align: middle; }
+  .fighter-table2 td {
+    padding: 1.4rem;
+    font-size: 1.8rem;
+    background-color: #fff;
+    vertical-align: middle; }
+  .fighter-table2 th + th,
+  .fighter-table2 th + td,
+  .fighter-table2 td + td {border-left: 1px solid #dbdbdb; }
+
+.fighter-guide {
+  padding: 12.6rem 0 13.1rem; }
+  .fighter-guide__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 7.5rem;
+    position: relative;
+    color: #000; }
+    .fighter-guide__h:before {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #b39145; }
+
+.fighter-guidelist {
+  background-color: #fff;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 4rem 2.7rem; }
+  .fighter-guidelist__item {
+    margin-bottom: 2rem; }
+  .fighter-guidelist__h {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #666;
+    border-left: 3px solid #b39145;
+    padding-left: 1.7rem;
+    margin-bottom: 2rem; }
+  .fighter-guidelist__img {
+    max-width: 902px;
+    margin: 0 auto 2.6rem; }
+  .fighter-guidelist__link {
+    text-align: right; }
+    .fighter-guidelist__link a {
+      padding-left: 1.4rem;
+      background: url('/images/logouttop/fighter/path@2x.png') no-repeat left top 5px/6px auto;
+      display: inline-block;
+      color: #b39145;
+      font-size: 1.2rem; }
+      .fighter-guidelist__link a:hover {
+        opacity: .7;
+        color: #b39145; }
+    .fighter-guidelist__catch {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin: 0 0 1.8rem 2rem; }
+    .fighter-guidelist__text {
+      font-size: 1.6rem;
+      line-height: 1.5;
+      margin-left: 2rem; }
+
+.fighter-settlemenu {
+  margin: 2rem 0;
+  display: flex; }
+  .fighter-settlemenu__item {
+    border: 1px solid #cad2d2;
+    padding: 1.7rem 2.8rem;
+    width: 50%; }
+    .fighter-settlemenu__item + .fighter-settlemenu__item {
+      border-left: none; }
+  .fighter-settlemenu__h {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 1.2rem; }
+  .fighter-settlemenu__text {
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem; }
+  .fighter-settlemenu__img--top {
+    margin-top: 2rem; }
+
+.fighter-guide__bnr a {
+  display: block;
+  width: 300px;
+  margin: 0 auto;
+  padding: 1.3rem;
+  background: #333 url("/images/logouttop/chevron right.png") no-repeat right 30px center/auto 10px;
+  color: #fff;
+  text-align: center;
+  border-radius: 25px; }
+  .fighter-guide__bnr a:hover {
+    color: #fff;
+    opacity: .8; }
+
+.fighter-cloudcasting {
+  background-color: #f6f4f4; }
+  .fighter-cloudcasting__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 4rem 0 3.2rem; }
+  .fighter-cloudcasting__title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 4rem; }
+  .fighter-cloudcasting__h {
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 1rem; }
+  .fighter-cloudcasting__top {
+    display: flex;
+    align-items: center;
+    padding: 3.5rem 0 4rem; }
+    .fighter-cloudcasting__top__pic {
+      width: 180px;
+      margin: 0 6rem 0 2rem; }
+    .fighter-cloudcasting__top__text {
+      font-size: 1.2rem;
+      line-height: 1.67; }
+  .fighter-cloudcasting__bottom {
+    margin: 1.8rem 2rem;
+    font-size: 1.2rem;
+    line-height: 1.67; }
+  .fighter-cloudcasting__box {
+    display: flex;
+    justify-content: space-between; }
+  .fighter-cloudcasting__list {
+    width: calc((100% / 3) - .8rem);
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 2rem; }
+    .fighter-cloudcasting__list__title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-bottom: 1rem; }
+    .fighter-cloudcasting__list__text {
+      font-size: 1.2rem;
+      line-height: 1.67; }
+
+.fighter-footer {
+  background-color: #333;
+  padding: 2.6rem 0 .9rem; }
+  .fighter-footer__link-wrap {
+    display: flex;
+    justify-content: center;
+    color: #fff;
+    margin-bottom: 2.1rem; }
+    .fighter-footer__link-wrap__link {
+      line-height: 1;
+      border-right: 1px solid #fff;
+      margin-right: 1rem;
+      padding-right: 1rem; }
+      .fighter-footer__link-wrap__link:last-child {
+        border-right: none;
+        margin-right: 0;
+        padding-right: 0; }
+  .fighter-footer__logo {
+    width: 180px;
+    margin: 0 auto .4rem; }
+  .fighter-footer small {
+    display: block;
+    font-size: 1rem;
+    text-align: center;
+    color: #fff; }
+
+.fighter-gototop {
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 50%;
+  background: #fff url("/images/logouttop/fighter/icon_pagetop@2x.png") no-repeat center/2rem auto;
+  opacity: 1;
+  position: fixed;
+  transition-property: opacity, pointer-events;
+  transition-duration: 0.4s;
+  bottom: 2.2rem;
+  right: 2.2rem;
+  z-index: 100;
+  box-shadow: 0 2px 7px rgb(0 0 0 / 10%); }
+  .fighter-gototop.hidden {
+    opacity: 0;
+    pointer-events: none; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .fighter-header__contact {
+    width: 34px;
+    padding-left: 0;
+    margin-right: 2rem; }
+    .fighter-header__contact:before {
+      background: none; }
+    .fighter-header__contact a {
+      display: block; }
+  .fighter-header__login {
+    width: 95px; }
+    .fighter-header__login a {
+      padding: .8rem .5rem;
+      border-radius: 15px;
+      line-height: 1.1; }
+
+  .fighter-mv {
+    background: #333 url("/images/logouttop/fighter/spbg@2x.png") no-repeat center/cover; }
+    .fighter-mv__inner {
+      display: block;
+      padding: 5rem 1rem 3rem;
+      background: none; }
+    .fighter-mv__text {
+      font-size: 1.4rem;
+      margin-bottom: 1.4rem; }
+    .fighter-mv__text2 {
+      font-size: 2.2rem; }
+    .fighter-mv__img {
+      max-width: 488px;
+      margin: 0 auto 5rem; }
+    .fighter-mv__box {
+      padding: 1rem .5rem;
+      font-size: 1.1rem; }
+
+  .fighter-menu__list a {
+    font-size: 1.3rem;
+    padding: 2rem .5rem; }
+  .fighter-menu__list span {
+    background-size: 14px auto;
+    padding-right: 2rem; }
+
+  .fighter-pro {
+    padding: 0 1.2rem;
+    margin: 3.2rem 0 5rem; }
+    .fighter-pro__h {
+      font-size: 2.2rem;
+      margin-bottom: 6.4rem; }
+      .fighter-pro__h:before {
+        width: 66px;
+        bottom: -32px;
+        height: 2px;
+        left: calc(50% - 33px); }
+      .fighter-pro__h__small {
+        font-size: 1.8rem; }
+    .fighter-pro__title {
+      font-size: 1.8rem;
+      margin-bottom: 1rem; }
+    .fighter-pro__text {
+      font-size: 1.4rem;
+      margin-bottom: 4.4rem; }
+    .fighter-pro__inner {
+      max-width: 448px;
+      margin: 0 auto;
+      align-items: flex-start;
+      flex-wrap: wrap; }
+      .fighter-pro__list {
+        width: 50%;
+        margin-bottom: 3rem; }
+        .fighter-pro__list__pic {
+          margin-bottom: 4rem; }
+
+  .fighter-cast {
+    padding: 5rem 0 4rem;
+    background: #333 url("/images/logouttop/fighter/cast_bg__sp@2x.png") no-repeat center/cover; }
+    .fighter-cast__h {
+      font-size: 2.2rem;
+      margin-bottom: 6.4rem; }
+      .fighter-cast__h:before {
+        width: 66px;
+        bottom: -32px;
+        height: 2px;
+        left: calc(50% - 33px); }
+      .fighter-cast__h__small {
+        font-size: 1.8rem; }
+  
+  .fighter-castlist__box {
+    width: calc(50% - 3rem);
+    margin: 1; }
+  .fighter-castlist__inner {
+    padding: 1.2rem 1.2rem 2.4rem; }
+  .fighter-castlist__img img {
+    width: 100%; }
+
+  .fighter-contact-link__inner {
+    padding: 2.5rem 1.2rem 4.2rem;
+    flex-wrap: wrap;
+    justify-content: center; }
+  .fighter-contact-link__title {
+    font-size: 2.1rem;
+    text-align: center;
+    line-height: 1.5; }
+  .fighter-contact-link__text {
+    font-size: 1.6rem;
+    text-align: center;
+    margin-bottom: 2.5rem; }
+  .fighter-contact-link__btn {
+    width: 250px;
+    margin: 1rem auto 0; }
+  .fighter-contact-link__btn a {
+    font-size: 1.8rem;
+    padding: 1.8rem; }
+    .fighter-contact-link__btn__top {
+      font-size: 1.8rem; }
+
+  .fighter-feature  {
+    padding-top: 4.7rem; }
+    .fighter-feature__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem; }
+      .fighter-feature__h:before {
+        width: 66px;
+        bottom: -15px;
+        height: 2px;
+        left: calc(50% - 33px); }
+    .fighter-feature__text {
+      font-size: 2.2rem;
+      margin-bottom: 4.7rem;
+      padding: 0 1.2rem; }
+    .fighter-feature__box {
+      max-width: 520px;
+      flex-wrap: wrap;
+      padding: 0 1.2rem;
+      margin: 0 auto 4.2rem; }
+      .fighter-feature__box:last-child {
+        margin-bottom: 4.2rem; }
+    .fighter-feature__img {
+      order: 0;
+      margin-bottom: 2.4rem; }
+    .fighter-feature__explanation__number {
+      width: 50px;
+      height: 50px;
+      padding: 1.4rem 0;
+      margin-bottom: 1.6rem;
+      font-size: 1.3rem; }
+      .fighter-feature__explanation__number__num {
+        font-size: 1.5rem; }
+    .fighter-feature__explanation__title {
+      font-size: 1.8rem;
+      margin-bottom: 1.6rem; }
+    .fighter-feature__explanation__text {
+      font-size: 1.4rem;
+      margin-bottom: 1.3rem; }
+
+  .fighter-price {
+    padding: 5rem 0 4rem; }
+    .fighter-price__inner {
+      padding: 0 1.2rem; }
+    .fighter-price__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem; }
+      .fighter-price__h:before {
+        width: 66px;
+        bottom: -15px;
+        height: 2px;
+        left: calc(50% - 33px); }
+    .fighter-price__top-text {
+      font-size: 1.8rem;
+      margin-bottom: 3rem; }
+    .fighter-price__top-text2 {
+      font-size: 1.4rem;
+      margin-bottom: 6rem; }
+    .fighter-price__gold {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 2rem; }
+    .fighter-price__pic {
+      max-width: 500px;
+      margin-bottom: 3rem; }
+    .fighter-price__note {
+      padding: 1.5rem;
+      font-size: 1.4rem; }
+
+  .fighter-table__title {
+    font-size: 1.2rem;
+    padding: .5rem; }
+  .fighter-table__wrap {
+    display: block; }
+    .fighter-table__sub-title {
+      width: 100%;
+      font-size: 1.2rem;
+      padding: 2rem 1rem;
+      text-align: center; }
+    .fighter-table__price {
+      width: 100%;
+      font-size: 1.2rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      background-color: #fff;
+      border-left: 1px solid #ddd;
+      border-top: none; }
+    .fighter-table__text {
+      background-color: #fff;
+      padding: 1rem;
+      font-size: 1.2rem;
+      text-align: center;
+      border: 1px solid #ddd; }
+      .fighter-table__text span {
+        font-size: 2rem;
+        font-weight: bold; }
+      .fighter-table + .fighter-table {
+        margin: 2.4rem 0 3rem; }
+
+  .fighter-guide {
+    padding: 4.2rem 0 6rem; }
+    .fighter-guide__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem; }
+      .fighter-guide__h:before {
+        width: 66px;
+        bottom: -15px;
+        height: 2px;
+        left: calc(50% - 33px); }
+
+  .fighter-guidelist {
+    padding: 1.9rem 1.3rem 2.1rem; }
+    .fighter-guidelist__h {
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem; }
+    .fighter-guidelist__item {
+      margin-bottom: 3.2rem; }
+    .fighter-guidelist__link {
+      line-height: 1; }
+      .fighter-guidelist__link + .fighter-guidelist__link {
+        margin-top: 1rem; }
+      .fighter-guidelist__link a {
+        font-size: 1.2rem;
+        background-position: left top 2px; }
+    .fighter-guidelist__img {
+      max-width: 288px;
+      margin: 3rem auto; }
+    .fighter-guidelist__catch {
+      font-size: 1.2rem;
+      margin: 0 0 1rem 0; }
+    .fighter-guidelist__text {
+      font-size: 1.2rem;
+      margin: 0 0 1.6rem 0; }
+  .fighter-settlemenu {
+    flex-wrap: wrap;
+    margin: 1rem 0; }
+    .fighter-settlemenu__item {
+      width: 100%;
+      padding: 1.3rem 1.8rem; }
+      .fighter-settlemenu__item + .fighter-settlemenu__item {
+        border-top: none;
+        border-left: 1px solid #cad2d2; }
+    .fighter-settlemenu__h {
+      font-size: 1.4rem;
+      margin-bottom: .8rem; }
+    .fighter-settlemenu__text {
+      font-size: 1.2rem; }
+  .fighter-guide__bnr {
+    font-size: 1.4rem; }
+    .fighter-guide__bnr a {
+      width: 320px; }
+
+  .fighter-flow {
+    padding: 6rem 1.2rem 5.2rem; }
+    .fighter-flow__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem; }
+      .fighter-flow__h:before {
+        width: 66px;
+        bottom: -15px;
+        height: 2px;
+        left: calc(50% - 33px); }
+
+  .fighter-cloudcasting__inner {
+    padding: 5.2rem 1.2rem 3rem; }
+  .fighter-cloudcasting__title {
+    margin-bottom: 3.1rem; }
+  .fighter-cloudcasting__h {
+    padding-bottom: .7rem; }
+  .fighter-cloudcasting__top {
+    padding: 2.4rem 0 4.1rem;
+    display: block; }
+    .fighter-cloudcasting__top__pic {
+      margin: 0 auto 2.4rem; }
+  .fighter-cloudcasting__bottom {
+    margin: 2rem 0; }
+  .fighter-cloudcasting__box {
+    flex-wrap: wrap; }
+  .fighter-cloudcasting__list {
+    width: 100%;
+    padding: 1.2rem; }
+    .fighter-cloudcasting__list + .fighter-cloudcasting__list {
+      border-top: none; }
+    .fighter-cloudcasting__list__title {
+      margin-bottom: .5rem; }
+
+  .fighter-footer {
+    padding: 1.7rem 0 .8rem; }
+    .fighter-footer__link-wrap {
+      flex-wrap: wrap;
+      margin-bottom: 1rem; }
+      .fighter-footer__link-wrap__link {
+        margin-bottom: 1rem;
+        font-size: 1.2rem; }
+
+}

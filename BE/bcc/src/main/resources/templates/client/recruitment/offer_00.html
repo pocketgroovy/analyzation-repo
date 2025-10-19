@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}"
+th:with="usertype='client', active='recruitment'">
+	<head>
+		<script type="text/javascript" src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js"></script>
+		<link rel="stylesheet" th:href="@{/css/client/offer-00.css(v=${@environment.getProperty('content.version')})}" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/job/job-register-step0-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller='JobRegisterStep0Controller as ctrl' th:attr="ng-init='ctrl.client='+${client}" class="body-padding60">
+		<!-- Google Code for &#12458;&#12501;&#12449;&#12540;&#24773;&#22577;&#20837;&#21147;&#23436;&#20102; Conversion Page
+		In your html page, add the snippet and call
+		goog_report_conversion when someone clicks on the
+		chosen link or button. -->
+		<script type="text/javascript">
+			/* <![CDATA[ */
+			goog_snippet_vars = function() {
+				var w = window;
+				w.google_conversion_id = 857868329;
+				w.google_conversion_label = "wSEcCP7UmW8QqZCImQM";
+				w.google_remarketing_only = false;
+			}
+			// DO NOT CHANGE THE CODE BELOW.
+			goog_report_conversion = function(url) {
+				goog_snippet_vars();
+				window.google_conversion_format = "3";
+				var opt = new Object();
+				opt.onload_callback = function() {
+					if (typeof(url) != 'undefined') {
+						window.location = url;
+					}
+				}
+				var conv_handler = window['google_trackConversion'];
+				if (typeof(conv_handler) == 'function') {
+					conv_handler(opt);
+				}
+			}
+			/* ]]> */
+		</script>
+		<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion_async.js"></script>
+
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<div class="top-simu-point">
+				<h3 class="top-simu-point__title"><img src="/icons/calculator02.svg" alt="" class="top-simu-point__title-icon" width="22" height="23" />キャスティングが成立するまで完全無料！</h3>
+				<div class="top-simu-point__text offer-simu">
+					<div>
+						<p class="top-simu-point__l">
+							CLOUDCASTINGでは、オファーの「成立＆決済」ではじめて、成立人数に応じた費用が発生します。<br/>
+							オファー公開後、プロジェクト見直しなどにより起用を見送る場合も、決済前であれば<span
+								class="top-simu-point__text-line">費用は一切かかりません。</span><br/>
+							まずはオファーを登録してみましょう、きっとお探しのキャストが見つかります。 <br />
+						</p>
+						<div class="guild-link-btn">
+							<a href="https://guide.cloudcasting.jp/howtouse/" target="_blank">
+								<img src="/images/client/question.png" style="position: relative; top: 2px" />
+								<span class="text-guild-link">ご利用について詳しくはこちら</span>
+							</a>
+						</div>
+					</div>
+					<p class="top-simu-point__movie">
+						<iframe src="https://www.youtube.com/embed/Ns9v59QwthY" frameborder="0" allowfullscreen="true" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+					</p>
+				</div>
+				<div class="area-simu2">
+					<div class="area-simu__input__btn">
+						<a href="javascript:void(0)" class="area-simu2__bnr--create" ng-click="ctrl.removeJob(true)">募集オファーを作成する</a>
+						<a href="javascript:void(0)" class="area-simu2__bnr--search" ng-click="ctrl.removeOffer(true)">指名するキャストを探す</a>
+					</div>
+				</div><!-- area-simu -->
+			</div>
+			<form class="create-offer-top">
+				<div class="area-flow2">
+					<div class="flow2-boshu">
+						<div class="flow2-boshu__box1">
+							<h2 class="flow2-h2-top">募集オファーとは</h2>
+							<div class="flow-boshu__box__contents">
+								<h3 class="flow2-boshu__h3">多数の応募者から選定できるオファーです</h3>
+								<p class="flow2-boshu__text">募集オファーとは、<br />参加意向のある登録キャストを広く募ることができるオファーです。</p>
+								<p class="flow2-boshu__text">多くの候補者の中から選びたい場合などにご活用ください。</p>
+							</div>
+							<ul class="flow2-boshu__box__list">
+								<li class="flow2-boshu__box__list__item">商品体験・ PRしてくれるインフルエンサーを募る</li>
+								<li class="flow2-boshu__box__list__item">撮影に参加するモデルを近隣県から募る</li>
+								<li class="flow2-boshu__box__list__item">企画に参加してくれる人を大量起用する</li>
+							</ul>
+						</div>
+						<div class="flow2-boshu__box2">
+							<h2 class="flow2-h2-bottom">募集オファーの流れ</h2>
+							<div class="flow-boshu__box__contents2">
+								<div class="flow-boshu__box__contents-step step1">
+									<p class="flow-boshu__box__contents-step-gray">STEP.1</p>
+									<p class="flow-boshu__box__contents-step-title">オファー登録・申請する</p>
+									<p class="flow-boshu__box__contents-step-text">ご希望の日程・金額・参加条件等を記載し、申請してください。オファー内容を事務局が確認し承認するとキャストに公開されます。ご相談も承ります。</p>
+									<p class="flow-boshu__box__contents-step-link"><a href="https://guide.cloudcasting.jp/howtouse/regist-offer/#i-4" target="_blank">詳しくはこちら≫</a></p>
+								</div>
+								<div class="flow-boshu__box__contents-step step2">
+									<p class="flow-boshu__box__contents-step-gray">STEP.2</p>
+									<p class="flow-boshu__box__contents-step-title">候補者を選ぶ</p>
+									<p class="flow-boshu__box__contents-step-text">オファーへの参加を希望するキャストの中から起用者を選定して決済に進んでください。</p>
+									<p class="flow-boshu__box__contents-step-link"><a href="https://guide.cloudcasting.jp/howtouse/select" target="_blank">詳しくはこちら≫</a></p>
+								</div>
+								<div class="flow-boshu__box__contents-step step3">
+									<p class="flow-boshu__box__contents-step-gray">STEP.3</p>
+									<p class="flow-boshu__box__contents-step-title">決済してキャスティング成立！<br />メッセージで詳細確認する</p>
+									<p class="flow-boshu__box__contents-step-text">決済するとキャストと直接メッセージでやりとりを行う事ができます。<br />当日の確認など打ち合わせを行ってください。</p>
+									<p class="flow-boshu__box__contents-step-link"><a href="https://guide.cloudcasting.jp/howtouse/message" target="_blank">メッセージについて≫</a></p>
+									<p class="flow-boshu__box__contents-step-link"><a href="https://guide.cloudcasting.jp/howtouse/settlement" target="_blank">決済について≫</a></p>
+								</div>
+								<div class="flow-boshu__box__contents-step step4">
+									<p class="flow-boshu__box__contents-step-gray">STEP.4</p>
+									<p class="flow-boshu__box__contents-step-title">キャスト評価を付ける</p>
+									<p class="flow-boshu__box__contents-step-text">出演終了後、キャストへの評価を入力するとすべての工程が完了します</p>
+								</div>
+							</div>
+						</div>
+					</div><!-- flow-boshu -->
+
+					<div class="flow2-shimei">
+						<div class="flow2-shimei__box1">
+							<h2 class="flow2-h2-top">指名オファーとは</h2>
+							<div class="flow-shimei__box__contents">
+								<h3 class="flow2-shimei__h3">条件に合うキャストに指名できるオファーです</h3>
+								<p class="flow2-shimei__text">指名オファーとは、<br />登録キャストの中からピンポイントで指定のキャストにオファーを送ることができるオファーです。</p>
+								<p class="flow2-shimei__text">イメージに合致するキャストを厳選したい場合などにご活用ください。</p>
+							</div>
+							<ul class="flow2-shimei__box__list">
+								<li class="flow2-shimei__box__list__item">写真からイメージに合う人をこだわって探す</li>
+								<li class="flow2-shimei__box__list__item">企画合致する「◯◯な才能を持った人」を探す</li>
+								<li class="flow2-shimei__box__list__item">知名度があるタレント・専門家に出演交渉する</li>
+							</ul>
+						</div>
+						<div class="flow2-shimei__box2">
+							<h2 class="flow2-h2-bottom">指名オファーの流れ</h2>
+							<div class="flow-shimei__box__contents2">
+								<div class="flow-shimei__box__contents-step step1">
+									<p class="flow-shimei__box__contents-step-gray">STEP.1</p>
+									<p class="flow-shimei__box__contents-step-title">条件に合うキャストを探す</p>
+									<p class="flow-shimei__box__contents-step-text">キャスト検索からイメージに合うキャストを探してください。条件を追加して並び替えや絞り込みをすることもできます。<br />
+									キャストへ「仕事を依頼する」ボタンをクリックすると、オファー登録に進みます。</p>
+									<p class="flow-shimei__box__contents-step-link"><a href="https://guide.cloudcasting.jp/howtouse/search" target="_blank">詳しくはこちら≫</a></p>
+								</div>
+								<div class="flow-shimei__box__contents-step step2">
+									<p class="flow-shimei__box__contents-step-gray">STEP.2</p>
+									<p class="flow-shimei__box__contents-step-title">オファー登録・申請する</p>
+									<p class="flow-shimei__box__contents-step-text">ご希望の日程・金額・参加条件等を記載し、申請してください。<br />
+									オファー内容を事務局が確認し承認するとキャストに通知が届きます。</p>
+									<p class="flow-shimei__box__contents-step-link"><a href="https://guide.cloudcasting.jp/howtouse/regist-offer/#i-4" target="_blank">詳しくはこちら≫</a></p>
+								</div>
+								<div class="flow-shimei__box__contents-step step3">
+									<p class="flow-shimei__box__contents-step-gray">STEP.3</p>
+									<p class="flow-shimei__box__contents-step-title">決済してキャスティング成立！<br />メッセージで詳細確認する</p>
+									<p class="flow-shimei__box__contents-step-text">オファーを了承したキャストに対して合否判定を行った上で、決済を行ってください。<br/>決済後、当日に向けて細かなやりとりなどメッセージで打ち合せを行ってください。</p>
+									<p class="flow-shimei__box__contents-step-link"><a href="https://guide.cloudcasting.jp/howtouse/message" target="_blank">メッセージについて≫</a></p>
+									<p class="flow-shimei__box__contents-step-link"><a href="https://guide.cloudcasting.jp/howtouse/settlement" target="_blank">決済について≫</a></p>
+								</div>
+								<div class="flow-shimei__box__contents-step step4">
+									<p class="flow-shimei__box__contents-step-gray">STEP.4</p>
+									<p class="flow-shimei__box__contents-step-title">キャスト評価を付ける</p>
+									<p class="flow-shimei__box__contents-step-text">出演終了後、キャストへの評価を入力するとすべての工程が完了します</p>
+								</div>
+							</div>
+						</div>
+					</div><!-- flow-shimei -->
+				</div><!-- area-flow -->
+			</form>
+
+			<div class="offer-sample">
+				<h2 class="offer-h2">オファーサンプル</h2>
+				<p class="offer-sample__text">オファーの原稿の具体的なサンプル例を掲載しております。オファー作成時の参考までにご利用ください。<br />
+					作成後の校正などのサポートを事務局で行うことも可能です。オファー情報を入力し、下書きに保存した後に<a href="/contact/">事務局までお問い合わせ</a>ください。</p>
+				<div class="offer-sample__box-all">
+					<div class="offer-sample__box">
+						<p class="offer-sample__box-text">SNS投稿｜募集オファー原稿サンプル</p>
+						<div class="offer-sample__contents">
+							<a href="https://guide.cloudcasting.jp/howtouse/regist-offer/offersample002" target="_blank">
+								<img src="/images/client/offersample002.png" width="368" height="170" alt="" />
+								<div class="mask"><div class="caption">詳細を見る</div></div>
+							</a>
+							<div class="offer-sample__contents-inner">
+								<div class="offer-sample__contents-inner-top">
+									<p class="offer-sample__contents-category">SNS投稿</p>
+									<p class="offer-sample__contents-title">【30歳以上の男女募集】話題の新商品の美容液PR！<br />提供する商品を撮影しSNSへの投稿</p>
+									<p class="offer-sample__contents-text">SNSでのPRを依頼する際は「投稿回数」「#タグ（ハッシュタグ）」「撮影対象」等明示するようにしましょう。</p>
+								</div>
+								<div class="offer-sample__contents-inner-bottom">
+									<p class="offer-sample__contents-link"><a href="https://guide.cloudcasting.jp/howtouse/regist-offer/offersample002" target="_blank">詳細を見る≫</a></p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="offer-sample__box">
+						<p class="offer-sample__box-text">撮影 / 収録｜募集オファー原稿サンプル</p>
+						<div class="offer-sample__contents">
+							<a href="https://guide.cloudcasting.jp/howtouse/regist-offer/offersample001" target="_blank">
+								<img src="/images/client/offersample001.png" width="368" height="170" alt="" />
+								<div class="mask"><div class="caption">詳細を見る</div></div>
+							</a>
+							<div class="offer-sample__contents-inner">
+								<div class="offer-sample__contents-inner-top">
+									<p class="offer-sample__contents-category">撮影／収録</p>
+									<p class="offer-sample__contents-title">★◯◯県 / 夏のアウトドア★広告スチールモデル募集！夏のスキー場のオフィシャルPR画像、タイアップ記事モデル</p>
+									<p class="offer-sample__contents-text">撮影、収録の実施に向けて、実施内容や撮影場所、準備物有無などの項目をご入力ください。</p>
+								</div>
+								<div class="offer-sample__contents-inner-bottom">
+									<p class="offer-sample__contents-link"><a href="https://guide.cloudcasting.jp/howtouse/regist-offer/offersample001" target="_blank">詳細を見る≫</a></p>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="offer-sample__box">
+						<p class="offer-sample__box-text">イベント出演 / 講師登壇｜指名オファー原稿サンプル</p>
+						<div class="offer-sample__contents">
+							<a href="https://guide.cloudcasting.jp/howtouse/regist-offer/offersample003" target="_blank">
+								<img src="/images/client/offersample003.png" width="368" height="170" alt="" />
+								<div class="mask"><div class="caption">詳細を見る</div></div>
+							</a>
+							<div class="offer-sample__contents-inner">
+								<div class="offer-sample__contents-inner-top">
+									<p class="offer-sample__contents-category">イベント出演 / 講師登壇</p>
+									<p class="offer-sample__contents-title">指名オファー【子育てシンポジウム】 ◯◯◯◯様 講演登壇のご依頼</p>
+									<p class="offer-sample__contents-text">場所や依頼主からの提供物、準備物など詳細をご入力ください。</p>
+								</div>
+								<div class="offer-sample__contents-inner-bottom">
+									<p class="offer-sample__contents-link"><a href="https://guide.cloudcasting.jp/howtouse/regist-offer/offersample003" target="_blank">詳細を見る≫</a></p>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+					<h2 class="offer-h2">例えばこんなキャストが登録しています。</h2>
+					<div class="offer-example">
+						<p class="offer-example__btn"><a href="/client/cast/search?sortColumn=instagram&amp;order=desc&amp;tags=207,266,321,363,364,365,366,367&amp;search=1">インフルエンサーとしておすすめのキャスト</a></p>
+						<p class="offer-example__btn"><a href="/client/cast/search?search=1&amp;tags=246&amp;tags=247&amp;tags=251&amp;tags=294&amp;tags=295&amp;tags=299&amp;tags=305&amp;tags=316&amp;tags=368&amp;tags=369&amp;tags=370&amp;tags=371&amp;tags=372&amp;tags=374&amp;tags=376&amp;tags=379&amp;tags=431">モデルとしておすすめのキャスト</a></p>
+						<p class="offer-example__btn"><a href="/client/cast/search?search=1&amp;tags=427&amp;tags=426&amp;tags=425&amp;tags=424&amp;tags=421&amp;tags=420&amp;tags=355&amp;tags=346&amp;tags=422&amp;tags=432">イベント登壇者としておすすめのキャスト</a></p>
+					</div>
+			</div>
+			<div class="area-simu2">
+				<h2 class="offer-h2">オファーを作成する</h2>
+				<div class="area-simu__input__btn">
+					<a href="javascript:void(0)" class="area-simu2__bnr--create" ng-click="ctrl.removeJob(true)">募集オファーを作成する</a>
+					<a href="javascript:void(0)" class="area-simu2__bnr--search" ng-click="ctrl.removeOffer(true)">指名するキャストを探す</a>
+				</div>
+			</div><!-- area-simu -->
+			<div class="footer-contact">
+				<div class="footer-contact__inner">
+					<div class="footer-contact__btn">
+						<a href="/contact/">
+							<span class="footer-contact__btn__item">お問い合わせフォーム</span>
+						</a>
+					</div>
+					<p class="footer-contact__text">
+						事務局にて、オファーの金額設定や書き方などについてのアドバイス・サポートをさせていただくことも可能です。<br />
+						公開申請いただいたオファーの承認時に、原稿確認・修正アドバイスを行いますので、<br />
+						お問い合わせの際には、オファーの条件・原稿を入力いただきた上で、お問い合わせください。<br />
+						050-3816-4240（受付時間：月〜金　10:00〜17:00）
+					</p>
+				</div>
+			</div><!-- footer-contact -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+	</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}" th:with="usertype='client', active='top'">
+
+	<head>
+		<link rel="stylesheet" th:href="@{/css/client/cast-confirm.css(v=${@environment.getProperty('content.version')})}" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/cast/cast-confirm-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- service -->
+		<script th:src="@{/js/common/service/url-small-service.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resouce -->
+		<script th:src="@{/js/client/resource/model-like-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/breakpoint-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/cast-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/search-cast-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/country-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller='castConfirmController as ctrl' th:attr="ng-init='ctrl.init('+${page}+','+${1}+');'" class="top-login-after">
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<div class="search-block" ng-if="ctrl.page.totalElements > 0">
+				<div class="search-result_search">
+					<div class="search-result_search__block">
+						<div class="search-result__block-left">
+							<div class="search-result_search__num">
+								<span class="search-result__num--num">{{ctrl.page.totalElements}}</span>
+								<span class="search-result__num--unit">人</span>
+								が該当しました
+							</div>
+							<a class="search-result__viewgrid" ng-class="ctrl.listForm == 1 ? 'current' : ''" ng-click="ctrl.changeCastListForm(1)"></a>
+							<a class="search-result__viewlist" ng-class="ctrl.listForm == 0 ? 'current' : ''" ng-click="ctrl.changeCastListForm(0)"></a>
+						</div>
+						<div class="search-result__block-right">
+							<p class="search-result__list">
+								<img src="/images/client/icon_sort_arrow.png" srcset="/images/client/icon_sort_arrow.png 1x,/images/client/icon_sort_arrow@2x.png 2x" width="12" height="10" alt="" class="lp-search-purpose-r-list_icon" />
+							リストの並び替え</p>
+							<div class="search-result__icon pc">
+								<ul class="search-sortlist">
+									<li class="search-sortlist__item registration" ng-class="ctrl.sortColumn == 'newest' ? 'active' : ''"><a href="javascript:void(0)" ng-click="ctrl.sortColumn = 'newest'; ctrl.sort(ctrl.sortColumn, 'desc')">登録日順</a></li>
+									<li class="search-sortlist__item abc" ng-class="ctrl.sortColumn == 'name' ? 'active' : ''"><a href="javascript:void(0)" ng-click="ctrl.sortColumn = 'name'; ctrl.sort(ctrl.sortColumn, 'desc')">あいうえお順</a></li>
+								</ul>
+							</div>
+							<div class="search-result__regidate sp">
+								<select name="regidate" ng-model="ctrl.sortColumn" ng-change="ctrl.sort(ctrl.sortColumn, 'desc')">
+									<option value="newest">登録日順</option>
+									<option value="name">あいうえお順</option>
+								</select>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="search-result pc">
+					<div class="search-result__pn pc">
+						<pagination
+						th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+						total-items="ctrl.page.totalElements"
+						items-per-page="ctrl.page.size" boundary-links="true"
+						class="pagination-sm" ng-model="ctrl.page.number"
+						ng-change="ctrl.changePagination()" previous-text="&lsaquo;"
+						next-text="&rsaquo;" first-text="&laquo;"
+						last-text="&raquo;">
+						</pagination>
+						<p class="search-result__caption">{{ctrl.page.totalElements}}件中 {{ctrl.page.numberOfElements}}件表示</p>
+					</div>
+				</div>
+
+				<div class="search-castconfirm" ng-if="ctrl.listForm == 0">
+					<ul class="search-castconfirm__list">
+						<li id="cast_{{cast.userId}}" class="search-castconfirm__list__item" ng-repeat="cast in ctrl.page.content" ng-class="{'selected' : ctrl.checkBoxModelId.includes(cast.userId)}">
+							<div class="search-castconfirm__list--inner">
+								<div class="search-castconfirm__list--col1">
+									<div class="search-castconfirm__index">
+										<div class="search-castconfirm__checkbox">
+											<input type="checkbox" class="" ng-click="ctrl.checkBoxCheckedCount(cast.userId, cast.bmsImageHash1, cast.profileCode)" id="castcheck_{{cast.userId}}" ng-checked="ctrl.checkBoxModelId.includes(cast.userId)"/>
+											<label for="castcheck_{{cast.userId}}"></label>
+										</div>
+										<div>
+											<div class="search-castconfirm__thumb usrimg_c" style="background-image: url('{{ctrl.changeUrlImageToIcon(cast.bmsImageHash1)}}'); cursor: pointer;" ng-click="ctrl.pageChange('/profile/', cast.profileCode)">
+												<div class="search-castconfirm__thumb__production_logo" ng-if="cast.logo != null &amp;&amp; cast.logo.castGenreImage == null" style="background-image: url('/images/enterprise/prod-noimage.png')"></div>
+												<div class="search-castconfirm__thumb__production_logo" ng-if="cast.logo != null &amp;&amp; cast.logo.castGenreImage != null" ng-style="{'background-image': 'url(/uploaded/castlist/{{cast.logo.tagCastListId}}/{{cast.logo.castGenreImage}})'}"></div>
+											</div>
+											<span class="search-castlist__rate--star {{ctrl.getEvaluationClass(cast.averageEvaluation)}}"></span>
+										</div>
+										<div class="search-castconfirm__name">
+											<a ng-href="/profile/{{cast.profileCode}}" class="search-castconfirm__name--name" target="_brank">{{cast.name}}</a>
+											<div class="search-castlist__info">
+												<p>{{ctrl.countryValue[cast.country]}}</p>
+												<p ng-if="cast.country == 'JP'">{{cast.currentPrefecturesId ? ctrl.prefectureValue[cast.currentPrefecturesId] : '---'}}</p>
+												<p>{{cast.birthdate ? ctrl.calculateAge(cast.birthdate) : '--- 歳'}}</p>
+											</div>
+											<p class="search-castlist__catch">{{cast.catchCopy}}</p>
+										</div>
+									</div>
+								</div>
+
+								<div class="search-castconfirm__list--col2">
+									<div class="search-castconfirm__sns">
+										<div class="search-castconfirm__sns__twitter">
+											<span class="search-castconfirm__sns__twitter__item on" ng-if="cast.twitterFollowerCount != null &amp;&amp; cast.twitterName != null &amp;&amp; cast.twitterName != ''"><a ng-href="https://twitter.com/{{cast.twitterName}}" target="_blank">{{cast.twitterFollowerCount | number}}</a></span>
+											<span class="search-castconfirm__sns__twitter__item on" ng-if="cast.twitterFollowerCount == null &amp;&amp; cast.twitterName != null &amp;&amp; cast.twitterName != ''"><a ng-href="https://twitter.com/{{cast.twitterName}}" target="_blank">0</a></span>
+											<span class="search-castconfirm__sns__twitter__item" ng-if="cast.twitterName == null || cast.twitterName == ''" ng-bind="'なし'"></span>
+										</div>
+										<div class="search-castconfirm__sns__instagram">
+											<span class="search-castconfirm__sns__instagram__item on" ng-if="cast.instagramFollowerCount != null &amp;&amp; cast.instagramAccount != null &amp;&amp; cast.instagramAccount != ''"><a ng-href="https://www.instagram.com/{{cast.instagramAccount}}" target="_blank">{{cast.instagramFollowerCount | number}}</a></span>
+											<span class="search-castconfirm__sns__instagram__item on" ng-if="cast.instagramFollowerCount == null &amp;&amp; cast.instagramAccount != null &amp;&amp; cast.instagramAccount != ''"><a ng-href="https://www.instagram.com/{{cast.instagramAccount}}" target="_blank">0</a></span>
+											<span class="search-castconfirm__sns__instagram__item" ng-if="cast.instagramAccount == null ||  cast.instagramAccount == ''" ng-bind="'なし'"></span>
+										</div>
+									</div>
+									<div class="search-castconfirm__sns">
+										<div class="search-castconfirm__sns__youtube">
+											<span class="search-castconfirm__sns__youtube__item on" ng-if="cast.youtubeChannelUrl != null &amp;&amp; cast.youtubeChannelUrl != '' &amp;&amp; cast.youtubeChannelRegisteredCount != null"><a ng-href="{{cast.youtubeChannelUrl}}" target="_blank">{{cast.youtubeChannelRegisteredCount | number}}</a></span>
+											<span class="search-castconfirm__sns__youtube__item on" ng-if="cast.youtubeChannelUrl != null &amp;&amp; cast.youtubeChannelUrl != '' &amp;&amp; cast.youtubeChannelRegisteredCount == null"><a ng-href="{{cast.youtubeChannelUrl}}" target="_blank">0</a></span>
+											<span class="search-castconfirm__sns__youtube__item" ng-if="cast.youtubeChannelUrl == null || cast.youtubeChannelUrl == ''" ng-bind="'なし'"></span>
+										</div>
+										<div class="search-castconfirm__sns__tiktok">
+											<span class="search-castconfirm__sns__tiktok__item on" ng-if="cast.tiktokUserId != null &amp;&amp; cast.tiktokUserId != '' &amp;&amp; cast.tiktokFollowerCount  != null"><a ng-href="https://www.tiktok.com/@{{cast.tiktokUserId}}" target="_blank">{{cast.tiktokFollowerCount | number}}</a></span>
+											<span class="search-castconfirm__sns__tiktok__item on" ng-if="cast.tiktokUserId != null &amp;&amp; cast.tiktokUserId != '' &amp;&amp; cast.tiktokFollowerCount  == null"><a ng-href="https://www.tiktok.com/@{{cast.tiktokUserId}}" target="_blank">0</a></span>
+											<span class="search-castconfirm__sns__tiktok__item" ng-if=" cast.tiktokUserId == null || cast.tiktokUserId == ''" ng-bind="'なし'"></span>
+										</div>
+									</div>
+									<div class="search-castconfirm__sns" ng-if="cast.extendWebsites.length > 0">
+										<div class="search-castconfirm__extend" ng-style="{'background-image': 'url(https://www.google.com/s2/favicons?domain=' + extendWebsite.url + ')', 'margin-left' : $index > 0 ? '18px' : '0px'}" ng-repeat="extendWebsite in cast.extendWebsites track by $index" ng-if="$index < 3">
+											<span class="search-castconfirm_extend__item"><a ng-href="{{extendWebsite.url}}" target="_blank">{{extendWebsite.followerCount | number}}</a></span>
+										</div>
+									</div>
+									<div class="search-castconfirm__sns" ng-if="cast.extendWebsites.length > 3">
+										<div class="search-castconfirm__extend" ng-style="{'background-image': 'url(https://www.google.com/s2/favicons?domain=' + extendWebsite.url + ')', 'margin-left' : $index > 3 ? '18px' : '0px'}" ng-repeat="extendWebsite in cast.extendWebsites track by $index" ng-if="$index >= 3">
+											<span class="search-castconfirm_extend__item"><a ng-href="{{extendWebsite.url}}" target="_blank">{{extendWebsite.followerCount | number}}</a></span>
+										</div>
+									</div>
+									<div class="search-castconfirm__detail">
+										<p class="search-castconfirm__detail--attention" ng-if="ctrl.hasNegativeTag(cast)">注意</p>
+										<p class="search-castconfirm__detail--caption" ng-repeat="status in ctrl.editCastStatus(cast)">{{status}}</p>
+									</div>
+								</div>
+
+<!--								<div class="search-castconfirm__list&#45;&#45;col3">-->
+<!--									<div class="search-castconfirm__rate">-->
+<!--										<div class="search-castconfirm__rate__item">AI算出による参考報酬</div>-->
+<!--										<dl ng-if="ctrl.modelGenre(cast.typeId)">-->
+<!--											<dt>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;genre">インフルエンサー</span>-->
+<!--											</dt>-->
+<!--											<dd>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;price" ng-if="cast.organizerId != null" ng-cloak="">ASK</span>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;price" ng-if="cast.influencerPrice != null &amp;&amp; cast.organizerId == null" ng-cloak="">¥{{ctrl.priceRoundDown(cast.influencerPrice) | number:0}}</span>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;price" ng-if="cast.influencerPrice == null &amp;&amp; cast.organizerId == null" ng-cloak="">-</span>-->
+<!--											</dd>-->
+<!--										</dl>-->
+<!--										<dl ng-if="ctrl.modelGenre(cast.typeId)">-->
+<!--											<dt>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;genre">モデル</span>-->
+<!--											</dt>-->
+<!--											<dd>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;price" ng-if="cast.organizerId != null" ng-cloak="">ASK</span>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;price" ng-if="cast.modelPrice != null &amp;&amp; cast.organizerId == null" ng-cloak="">¥{{ctrl.priceRoundDown(cast.modelPrice) | number:0}}</span>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;price" ng-if="cast.modelPrice == null &amp;&amp; cast.organizerId == null" ng-cloak="">-</span>-->
+<!--											</dd>-->
+<!--										</dl>-->
+<!--										<dl ng-if="!ctrl.modelGenre(cast.typeId)">>-->
+<!--											<dt>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;genre">スペシャリスト</span>-->
+<!--											</dt>-->
+<!--											<dd>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;price" ng-if="cast.talentPrice == null || cast.organizerId != null" ng-cloak="">ASK</span>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;price" ng-if="cast.talentPrice != null &amp;&amp; (cast.talentPrice | uppercase ) =='ASK' &amp;&amp; cast.organizerId == null" ng-cloak="">{{cast.talentPrice | uppercase}}</span>-->
+<!--												<span class="search-castconfirm__rate&#45;&#45;price" ng-if="cast.talentPrice != null &amp;&amp; (cast.talentPrice | uppercase ) !='ASK' &amp;&amp; cast.organizerId == null" ng-cloak="">¥{{ctrl.priceRoundDown(cast.talentPrice) | number:0}}</span>-->
+<!--											</dd>-->
+<!--										</dl>-->
+<!--									</div>-->
+<!--								</div>-->
+
+								<div class="search-castconfirm__list--col4">
+									<a href="javascript:void(0)" class="search-castconfirm__btn" ng-click="ctrl.offerClick(cast.profileCode)">仕事を依頼する</a>
+									<a href="javascript:void(0)" class="search-castconfirm__delete" ng-click="ctrl.modelLikeDeleteClick(cast.userId)">お気に入りから削除</a>
+								</div>
+
+							</div><!-- search-castconfirm__list  inner -->
+						</li>
+					</ul>
+				</div>
+
+				<div class="search-castgrid" ng-if="ctrl.listForm == 1">
+					<ul class="search-castgrid__list">
+						<li id="cast_{{cast.userId}}" class="search-castgrid__list__item" ng-repeat="cast in ctrl.page.content" ng-class="{'select' : ctrl.checkBoxModelId.includes(cast.userId)}">
+							<div class="search-castgrid__img usrimg_s" style="background-image: url('{{ctrl.changeUrlImageToIcon(cast.bmsImageHash1)}}'); cursor: pointer;" ng-click="ctrl.pageChange('/profile/', cast.profileCode)">
+								<div class="search-castgrid__img__production_logo" ng-if="cast.logo != null &amp;&amp; cast.logo.castGenreImage == null" style="background-image: url('/images/enterprise/prod-noimage.png');"></div>
+								<div class="search-castgrid__img__production_logo" ng-if="cast.logo != null &amp;&amp; cast.logo.castGenreImage != null" ng-style="{'background-image': 'url(/uploaded/castlist/{{cast.logo.tagCastListId}}/{{cast.logo.castGenreImage}})'}"></div>
+							</div>
+							<div class="search-castgrid__text">
+								<div class="search-castgrid__head">
+									<div class="search-castgrid__name">
+										<a ng-href="/profile/{{cast.profileCode}}" class="search-castgrid__name__name" target="_blank">{{cast.name}}</a>
+									</div>
+									<div class="search-castgrid__checkbox">
+										<input type="checkbox" class="" ng-click="ctrl.checkBoxCheckedCount(cast.userId, cast.bmsImageHash1, cast.profileCode)" id="castcheck_{{cast.userId}}" ng-checked="ctrl.checkBoxModelId.includes(cast.userId)"/>
+										<label for="castcheck_{{cast.userId}}"></label>
+									</div>
+								</div>
+								<p class="search-castgrid__catch">{{cast.catchCopy}}</p>
+								<p class="search-castgrid__confirmcap">{{ctrl.getprefecture(cast.currentPrefecturesId)}} / {{ctrl.displayCastGenre(cast)}}</p>
+
+								<div class="search-castgrid__btn confirm">
+									<a href="javascript:void(0)" class="search-castgrid__btn__offer" ng-click="ctrl.offerClick(cast.profileCode)">出演依頼</a>
+									<a href="javascript:void(0)" class="search-castconfirm__delete" ng-click="ctrl.modelLikeDeleteClick(cast.userId)">削除</a>
+								</div>
+							</div>
+						</li>
+					</ul>
+				</div>
+
+				<div class="search-result">
+					<div class="search-result__pn">
+						<pagination
+						th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+						total-items="ctrl.page.totalElements"
+						items-per-page="ctrl.page.size" boundary-links="true"
+						class="pagination-sm" ng-model="ctrl.page.number"
+						ng-change="ctrl.changePagination()" previous-text="&lsaquo;"
+						next-text="&rsaquo;" first-text="&laquo;"
+						last-text="&raquo;">
+						</pagination>
+						<p class="search-result__caption">{{ctrl.page.totalElements}}件中 {{ctrl.page.numberOfElements}}件表示</p>
+					</div>
+				</div>
+
+			</div><!-- search-block -->
+
+			<div class="search-block" ng-if="ctrl.page.totalElements == 0">
+				<div class="search-castconfirm">
+					<div class="search-favnone">
+						<div class="search-favnone__content">
+							<p class="search-favnone__text">該当するキャストは０人です</p>
+							<p class="search-favnone__caption">キャストを検索してお気に入り登録してください。</p>
+							<a href="/client/cast/search" class="search-resultnone__link">キャスト検索ページTOPへ</a>
+							<ul class="search-resultnonelist">
+								<li class="search-resultnonelist__item" ng-repeat="(id, category) in ctrl.searchCastGenre">
+									<a href="javascript:void(0)" ng-click="ctrl.searchByTags(id)">{{category.label}}</a>
+								</li>
+							</ul><!-- .search-resultnonelist -->
+							<a href="/contact/" class="search-resultnone__link" target="_blank">
+								お探しのキャストが見つからない場合も、<br />お気軽にお問い合わせください。
+							</a>
+						</div>
+					</div><!-- .search-favnone -->
+				</div>
+			</div><!-- search-block -->
+
+			<div class="search-favlist" ng-if="ctrl.castChecked">
+				<div class="search-favlist__inner">
+					<ul class="search-favlist__list">
+						<li class="search-favlist__list__item" style="background-image: url('{{ctrl.checkBoxModelImage[selected]}}')" ng-repeat="selected in ctrl.checkBoxModelId track by $index">
+							<a href="javascript:void(0);" class="search-favlist__close" ng-click="ctrl.checkBoxCheckedCount(selected, ctrl.checkBoxModelImage[selected], ctrl.checkedProfileCode[$index])"></a>
+						</li>
+					</ul>
+					<div class="search-favlist__rightbox">
+						<a href="javascript:void(0);" class="search-favlist__rightbox__bnr" ng-click="ctrl.changeOfferCreatePage()">一括依頼する</a>
+						<p class="search-favlist__rightbox__text">※指名オファーを一度に送れる人数は最大10名までです。</p>
+					</div>
+				</div>
+			</div><!-- search-favlist -->
+		</article>
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+	</body>
+</html>

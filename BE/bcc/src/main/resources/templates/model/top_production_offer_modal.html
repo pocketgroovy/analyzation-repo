@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div th:fragment="top_production_offer_modal">
+<script type="text/ng-template" id="top_production_offer_modal">
+    <div class="date-alert">
+      <div class="date-alert__top">
+        <p class="date-alert__top-title">あなたへの特別なオファーが<br/>公開されました。</p>
+        <p class="date-alert__top-text">内容の確認・スケジュールの確認<br/>体調管理などの準備をしてください。</p>
+      </div>
+      <div class="date-alert-index">
+        <a href="javascript:void(0)" ng-click="ctrl.offerDeatil()">
+          <div class="date-alert-index__img usrimg_s" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}')"></div>
+          <p class="date-alert-index__text">{{ctrl.job.jobName}}</p>
+        </a>
+      </div>
+      <div class="date-alert__middle-box2">
+          <div class="date-alert__middle-box2-top">
+          <p class="date-alert__middle-box2-list sns">{{ctrl.offerTypeValue[ctrl.job.offerType]}}</p>
+          <p class="date-alert__middle-box2-list place">{{ctrl.getWorkPrefectures(ctrl.job.workPrefectureId)}}</p>
+          </div>
+        <div class="date-alert__middle-box2-bottom">
+          <p class="date-alert__middle-box2-list date">出演開始日</p>
+          <p class="date-alert__middle-box2-date red">{{ctrl.job.workStartDatetime | date:'yyyy/MM/dd HH:mm'}}</p>
+        </div>
+      </div>
+      <div class="date-alert__bottom">
+        <p class="date-alert__bottom-btn"><a href="javascript:void(0)" ng-click="ctrl.dismiss()">あとで見る</a></p>
+        <p class="date-alert__bottom-btn orange"><a href="javascript:void(0)" ng-click="ctrl.offerDeatil()">確認する</a></p>
+      </div>
+    </div>
+</script>
+
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

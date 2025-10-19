@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}"
+	th:with="active='setting'">
+
+<head>
+	<link rel="stylesheet"
+		th:href="@{/css/model/cast_mypage_setting.css(v=${@environment.getProperty('content.version')})}" />
+</head>
+
+<body ng-controller='SettingController as ctrl'
+	th:attr="ng-init='ctrl.auth='+${auth}+';ctrl.hasWithlabAgencyCode='+${hasWithlabAgencyCode}+';ctrl.hasCocrecoAgencyCode='+${hasCocrecoAgencyCode}+';'">
+	<article layout:fragment="contents" class="main" id="layout">
+		<!--/* header */-->
+		<th:block th:include="model/common/header :: header" />
+
+		<div class="area-all cast-setting">
+			<div class="config-header">
+				<div class="config-header__config" ng-controller="NavigationController as nav"><a
+						href="javascript:void(0)" ng-click="nav.back()"></a><span>各種設定</span></div>
+			</div>
+
+			<div class="area-wrap">
+				<form action="">
+					<div class="config-menu">
+						<div class="config-menu__f">
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/profile/info')"><span>基本情報の設定</span></a></div>
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/profile/profile')"><span>プロフィール情報編集</span></a>
+							</div>
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/profile/image')"><span>写真編集</span></a></div>
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/skilllist')"><span>スキル設定</span></a></div>
+						</div>
+						<div class="config-menu__f">
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/profile/jobconditions')"><span>出演希望条件</span></a>
+							</div>
+						</div>
+						<div class="config-menu__f">
+							<div class="config-menu__item"><a href="javascript:void(0)"
+						  			ng-click="ctrl.changePage('/cast/setting/magazine')"><span>メールマガジン設定</span></a></div>
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/setting/line')"><span>LINE通知設定</span></a></div>
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/setting/mail')"><span>メールアドレス変更</span></a></div>
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/setting/password')"><span>パスワード変更</span></a></div>
+							<div class="config-menu__item">
+								<a href="javascript:void(0)" ng-click="ctrl.changePage('/cast/bank-invoice')">
+									<span ng-if="ctrl.auth.inProduction">振込口座・課税事業者登録番号の確認</span>
+									<span ng-if="!ctrl.auth.inProduction">振込口座・課税事業者登録番号の設定</span>
+								</a>
+							</div>
+						</div>
+						<div class="config-menu__f" ng-if="ctrl.hasWithlabAgencyCode">
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/id-connect/171')"><span>with Lab ID連携</span></a>
+							</div>
+						</div>
+						<div class="config-menu__f" ng-if="ctrl.hasCocrecoAgencyCode">
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/id-connect/384')"><span>Aneひめ読者モデル ID連携</span></a>
+							</div>
+						</div>
+						<div class="config-menu__f">
+							<div class="config-menu__item"><a href="javascript:void(0)"
+									ng-click="ctrl.changePage('/cast/setting/invalid')"><span>退会申請</span></a></div>
+						</div>
+					</div>
+				</form>
+
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+			</div>
+		</div><!-- area-all -->
+	</article>
+	<!-- タグマネージャータグ -->
+	<script id="tagjs" type="text/javascript">
+		(function () {
+			var tagjs = document.createElement("script");
+			var s = document.getElementsByTagName("script")[0];
+			tagjs.async = true;
+			tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+			s.parentNode.insertBefore(tagjs, s);
+		}());
+	</script>
+	<noscript>
+		<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0"
+			marginwidth="0"></iframe>
+	</noscript>
+	<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

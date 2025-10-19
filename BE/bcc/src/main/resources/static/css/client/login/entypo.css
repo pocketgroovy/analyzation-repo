@@ -1,0 +1,339 @@
+@charset "UTF-8";
+
+@font-face {
+  font-family: 'entypo';
+  src: url('../../fonts/client/entypo-25008877.eot');
+  src: url('../../fonts/client/entypo-25008877.eot#iefix') format('embedded-opentype'),
+       url('../../fonts/client/entypo-25008877.woff') format('woff'),
+       url('../../fonts/client/entypo-25008877.ttf') format('truetype'),
+       url('../../fonts/client/entypo-25008877.svg#entypo') format('svg');
+  font-weight: normal;
+  font-style: normal;
+}
+/* Chrome hack: SVG is rendered more smooth in Windozze. 100% magic, uncomment if you need it. */
+/* Note, that will break hinting! In other OS-es font will be not as sharp as it could be */
+/*
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  @font-face {
+    font-family: 'entypo';
+    src: url('../font/entypo.svg-25008877.html') format('svg');
+  }
+}
+*/
+
+ [class^="entypo-"]:before, [class*=" entypo-"]:before {
+  font-family: "entypo";
+  font-style: normal;
+  font-weight: normal;
+  font-size: 1em;
+  speak: none;
+
+  display: inline-block;
+  text-decoration: inherit;
+  width: 1em;
+  margin-right: .2em;
+  text-align: center;
+  /* opacity: .8; */
+
+  /* For safety - reset parent styles, that can break glyph codes*/
+  font-variant: normal;
+  text-transform: none;
+
+  /* fix buttons height, for twitter bootstrap */
+  line-height: 1em;
+
+  /* Animation center compensation - margins should be symmetric */
+  /* remove if not needed */
+  margin-left: .2em;
+
+  /* you can be more comfortable with increased icons size */
+  /* font-size: 120%; */
+
+  /* Uncomment for 3D effect */
+  /* text-shadow: 1px 1px 1px rgba(127, 127, 127, 0.3); */
+}
+
+.entypo-note:before { content: '\e800'; } /* '���' */
+.entypo-logo-db:before { content: '\e91b'; } /* '�､�' */
+.entypo-music:before { content: '\e802'; } /* '���' */
+.entypo-search:before { content: '\e803'; } /* '���' */
+.entypo-flashlight:before { content: '\e804'; } /* '���' */
+.entypo-mail:before { content: '\e805'; } /* '���' */
+.entypo-heart:before { content: '\e806'; } /* '���' */
+.entypo-heart-empty:before { content: '\e807'; } /* '���' */
+.entypo-star:before { content: '\e808'; } /* '���' */
+.entypo-star-empty:before { content: '\e809'; } /* '���' */
+.entypo-user:before { content: '\e80b'; } /* '���' */
+.entypo-users:before { content: '\e80a'; } /* '���' */
+.entypo-user-add:before { content: '\e80c'; } /* '���' */
+.entypo-video:before { content: '\e80d'; } /* '���' */
+.entypo-picture:before { content: '\e80e'; } /* '���' */
+.entypo-camera:before { content: '\e80f'; } /* '���' */
+.entypo-layout:before { content: '\e810'; } /* '���' */
+.entypo-menu:before { content: '\e811'; } /* '���' */
+.entypo-check:before { content: '\e812'; } /* '���' */
+.entypo-cancel:before { content: '\e813'; } /* '���' */
+.entypo-cancel-circled:before { content: '\e829'; } /* '��ｩ' */
+.entypo-cancel-squared:before { content: '\e82a'; } /* '��ｪ' */
+.entypo-plus:before { content: '\e82b'; } /* '��ｫ' */
+.entypo-plus-circled:before { content: '\e823'; } /* '��｣' */
+.entypo-plus-squared:before { content: '\e822'; } /* '��｢' */
+.entypo-minus:before { content: '\e821'; } /* '��｡' */
+.entypo-minus-circled:before { content: '\e820'; } /* '���' */
+.entypo-minus-squared:before { content: '\e890'; } /* '�｢�' */
+.entypo-help:before { content: '\e81f'; } /* '���' */
+.entypo-help-circled:before { content: '\e81e'; } /* '���' */
+.entypo-info:before { content: '\e81c'; } /* '���' */
+.entypo-info-circled:before { content: '\e81b'; } /* '���' */
+.entypo-back:before { content: '\e81d'; } /* '���' */
+.entypo-home:before { content: '\e81a'; } /* '���' */
+.entypo-link:before { content: '\e819'; } /* '���' */
+.entypo-attach:before { content: '\e818'; } /* '���' */
+.entypo-lock:before { content: '\e817'; } /* '���' */
+.entypo-lock-open:before { content: '\e815'; } /* '���' */
+.entypo-eye:before { content: '\e816'; } /* '���' */
+.entypo-tag:before { content: '\e814'; } /* '���' */
+.entypo-bookmark:before { content: '\e82c'; } /* '��ｬ' */
+.entypo-bookmarks:before { content: '\e82d'; } /* '��ｭ' */
+.entypo-flag:before { content: '\e82e'; } /* '��ｮ' */
+.entypo-thumbs-up:before { content: '\e82f'; } /* '��ｯ' */
+.entypo-thumbs-down:before { content: '\e830'; } /* '��ｰ' */
+.entypo-download:before { content: '\e831'; } /* '��ｱ' */
+.entypo-upload:before { content: '\e832'; } /* '��ｲ' */
+.entypo-upload-cloud:before { content: '\e833'; } /* '��ｳ' */
+.entypo-reply:before { content: '\e834'; } /* '��ｴ' */
+.entypo-reply-all:before { content: '\e835'; } /* '��ｵ' */
+.entypo-forward:before { content: '\e836'; } /* '��ｶ' */
+.entypo-quote:before { content: '\e837'; } /* '��ｷ' */
+.entypo-code:before { content: '\e838'; } /* '��ｸ' */
+.entypo-export:before { content: '\e839'; } /* '��ｹ' */
+.entypo-pencil:before { content: '\e83a'; } /* '��ｺ' */
+.entypo-feather:before { content: '\e83b'; } /* '��ｻ' */
+.entypo-print:before { content: '\e83c'; } /* '��ｼ' */
+.entypo-retweet:before { content: '\e83d'; } /* '��ｽ' */
+.entypo-keyboard:before { content: '\e83f'; } /* '��ｿ' */
+.entypo-comment:before { content: '\e83e'; } /* '��ｾ' */
+.entypo-chat:before { content: '\e853'; } /* '�｡�' */
+.entypo-bell:before { content: '\e852'; } /* '�｡�' */
+.entypo-attention:before { content: '\e851'; } /* '�｡�' */
+.entypo-alert:before { content: '\e850'; } /* '�｡�' */
+.entypo-vcard:before { content: '\e84f'; } /* '�｡�' */
+.entypo-address:before { content: '\e84e'; } /* '�｡�' */
+.entypo-location:before { content: '\e84d'; } /* '�｡�' */
+.entypo-map:before { content: '\e84c'; } /* '�｡�' */
+.entypo-direction:before { content: '\e84b'; } /* '�｡�' */
+.entypo-compass:before { content: '\e84a'; } /* '�｡�' */
+.entypo-cup:before { content: '\e849'; } /* '�｡�' */
+.entypo-trash:before { content: '\e848'; } /* '�｡�' */
+.entypo-doc:before { content: '\e847'; } /* '�｡�' */
+.entypo-docs:before { content: '\e846'; } /* '�｡�' */
+.entypo-doc-landscape:before { content: '\e845'; } /* '�｡�' */
+.entypo-doc-text:before { content: '\e844'; } /* '�｡�' */
+.entypo-doc-text-inv:before { content: '\e843'; } /* '�｡�' */
+.entypo-newspaper:before { content: '\e842'; } /* '�｡�' */
+.entypo-book-open:before { content: '\e841'; } /* '�｡�' */
+.entypo-book:before { content: '\e840'; } /* '�｡�' */
+.entypo-folder:before { content: '\e854'; } /* '�｡�' */
+.entypo-archive:before { content: '\e855'; } /* '�｡�' */
+.entypo-box:before { content: '\e856'; } /* '�｡�' */
+.entypo-rss:before { content: '\e857'; } /* '�｡�' */
+.entypo-phone:before { content: '\e858'; } /* '�｡�' */
+.entypo-cog:before { content: '\e859'; } /* '�｡�' */
+.entypo-tools:before { content: '\e85a'; } /* '�｡�' */
+.entypo-share:before { content: '\e85b'; } /* '�｡�' */
+.entypo-shareable:before { content: '\e85c'; } /* '�｡�' */
+.entypo-basket:before { content: '\e85d'; } /* '�｡�' */
+.entypo-bag:before { content: '\e85e'; } /* '�｡�' */
+.entypo-calendar:before { content: '\e85f'; } /* '�｡�' */
+.entypo-login:before { content: '\e860'; } /* '�｡�' */
+.entypo-logout:before { content: '\e861'; } /* '�｡｡' */
+.entypo-mic:before { content: '\e862'; } /* '�｡｢' */
+.entypo-mute:before { content: '\e863'; } /* '�｡｣' */
+.entypo-sound:before { content: '\e864'; } /* '�｡､' */
+.entypo-volume:before { content: '\e866'; } /* '�｡ｦ' */
+.entypo-clock:before { content: '\e865'; } /* '�｡･' */
+.entypo-hourglass:before { content: '\e867'; } /* '�｡ｧ' */
+.entypo-lamp:before { content: '\e87b'; } /* '�｡ｻ' */
+.entypo-light-down:before { content: '\e87a'; } /* '�｡ｺ' */
+.entypo-light-up:before { content: '\e879'; } /* '�｡ｹ' */
+.entypo-adjust:before { content: '\e878'; } /* '�｡ｸ' */
+.entypo-block:before { content: '\e877'; } /* '�｡ｷ' */
+.entypo-resize-full:before { content: '\e876'; } /* '�｡ｶ' */
+.entypo-resize-small:before { content: '\e875'; } /* '�｡ｵ' */
+.entypo-popup:before { content: '\e874'; } /* '�｡ｴ' */
+.entypo-publish:before { content: '\e873'; } /* '�｡ｳ' */
+.entypo-window:before { content: '\e872'; } /* '�｡ｲ' */
+.entypo-arrow-combo:before { content: '\e871'; } /* '�｡ｱ' */
+.entypo-down-circled:before { content: '\e870'; } /* '�｡ｰ' */
+.entypo-left-circled:before { content: '\e86f'; } /* '�｡ｯ' */
+.entypo-right-circled:before { content: '\e86e'; } /* '�｡ｮ' */
+.entypo-up-circled:before { content: '\e86d'; } /* '�｡ｭ' */
+.entypo-down-open:before { content: '\e86c'; } /* '�｡ｬ' */
+.entypo-left-open:before { content: '\e86b'; } /* '�｡ｫ' */
+.entypo-right-open:before { content: '\e86a'; } /* '�｡ｪ' */
+.entypo-up-open:before { content: '\e869'; } /* '�｡ｩ' */
+.entypo-down-open-mini:before { content: '\e868'; } /* '�｡ｨ' */
+.entypo-left-open-mini:before { content: '\e87c'; } /* '�｡ｼ' */
+.entypo-right-open-mini:before { content: '\e87d'; } /* '�｡ｽ' */
+.entypo-up-open-mini:before { content: '\e87e'; } /* '�｡ｾ' */
+.entypo-down-open-big:before { content: '\e87f'; } /* '�｡ｿ' */
+.entypo-left-open-big:before { content: '\e880'; } /* '�｢�' */
+.entypo-right-open-big:before { content: '\e881'; } /* '�｢�' */
+.entypo-up-open-big:before { content: '\e882'; } /* '�｢�' */
+.entypo-down:before { content: '\e883'; } /* '�｢�' */
+.entypo-left:before { content: '\e884'; } /* '�｢�' */
+.entypo-right:before { content: '\e885'; } /* '�｢�' */
+.entypo-up:before { content: '\e886'; } /* '�｢�' */
+.entypo-down-dir:before { content: '\e887'; } /* '�｢�' */
+.entypo-left-dir:before { content: '\e888'; } /* '�｢�' */
+.entypo-right-dir:before { content: '\e889'; } /* '�｢�' */
+.entypo-up-dir:before { content: '\e88a'; } /* '�｢�' */
+.entypo-down-bold:before { content: '\e88b'; } /* '�｢�' */
+.entypo-left-bold:before { content: '\e88c'; } /* '�｢�' */
+.entypo-right-bold:before { content: '\e88d'; } /* '�｢�' */
+.entypo-up-bold:before { content: '\e88e'; } /* '�｢�' */
+.entypo-down-thin:before { content: '\e88f'; } /* '�｢�' */
+.entypo-left-thin:before { content: '\e825'; } /* '��･' */
+.entypo-right-thin:before { content: '\e8a3'; } /* '�｢｣' */
+.entypo-note-beamed:before { content: '\e801'; } /* '���' */
+.entypo-ccw:before { content: '\e8a1'; } /* '�｢｡' */
+.entypo-cw:before { content: '\e8a0'; } /* '�｢�' */
+.entypo-arrows-ccw:before { content: '\e89f'; } /* '�｢�' */
+.entypo-level-down:before { content: '\e89e'; } /* '�｢�' */
+.entypo-level-up:before { content: '\e89d'; } /* '�｢�' */
+.entypo-shuffle:before { content: '\e89c'; } /* '�｢�' */
+.entypo-loop:before { content: '\e89b'; } /* '�｢�' */
+.entypo-switch:before { content: '\e899'; } /* '�｢�' */
+.entypo-play:before { content: '\e89a'; } /* '�｢�' */
+.entypo-stop:before { content: '\e898'; } /* '�｢�' */
+.entypo-pause:before { content: '\e897'; } /* '�｢�' */
+.entypo-record:before { content: '\e896'; } /* '�｢�' */
+.entypo-to-end:before { content: '\e895'; } /* '�｢�' */
+.entypo-to-start:before { content: '\e894'; } /* '�｢�' */
+.entypo-fast-forward:before { content: '\e893'; } /* '�｢�' */
+.entypo-fast-backward:before { content: '\e892'; } /* '�｢�' */
+.entypo-progress-0:before { content: '\e891'; } /* '�｢�' */
+.entypo-progress-1:before { content: '\e8a5'; } /* '�｢･' */
+.entypo-progress-2:before { content: '\e8a4'; } /* '�｢､' */
+.entypo-progress-3:before { content: '\e8a6'; } /* '�｢ｦ' */
+.entypo-target:before { content: '\e8a7'; } /* '�｢ｧ' */
+.entypo-palette:before { content: '\e8a8'; } /* '�｢ｨ' */
+.entypo-list:before { content: '\e8a9'; } /* '�｢ｩ' */
+.entypo-list-add:before { content: '\e8aa'; } /* '�｢ｪ' */
+.entypo-signal:before { content: '\e8ab'; } /* '�｢ｫ' */
+.entypo-trophy:before { content: '\e8ac'; } /* '�｢ｬ' */
+.entypo-battery:before { content: '\e8ad'; } /* '�｢ｭ' */
+.entypo-back-in-time:before { content: '\e8ae'; } /* '�｢ｮ' */
+.entypo-monitor:before { content: '\e8af'; } /* '�｢ｯ' */
+.entypo-mobile:before { content: '\e8b0'; } /* '�｢ｰ' */
+.entypo-network:before { content: '\e8b1'; } /* '�｢ｱ' */
+.entypo-cd:before { content: '\e8b2'; } /* '�｢ｲ' */
+.entypo-inbox:before { content: '\e8b3'; } /* '�｢ｳ' */
+.entypo-install:before { content: '\e8b4'; } /* '�｢ｴ' */
+.entypo-globe:before { content: '\e8b5'; } /* '�｢ｵ' */
+.entypo-cloud:before { content: '\e8b6'; } /* '�｢ｶ' */
+.entypo-cloud-thunder:before { content: '\e8b7'; } /* '�｢ｷ' */
+.entypo-flash:before { content: '\e8c9'; } /* '�｣�' */
+.entypo-moon:before { content: '\e8c8'; } /* '�｣�' */
+.entypo-flight:before { content: '\e8c7'; } /* '�｣�' */
+.entypo-paper-plane:before { content: '\e828'; } /* '��ｨ' */
+.entypo-leaf:before { content: '\e8c6'; } /* '�｣�' */
+.entypo-lifebuoy:before { content: '\e827'; } /* '��ｧ' */
+.entypo-mouse:before { content: '\e8c5'; } /* '�｣�' */
+.entypo-briefcase:before { content: '\e8c4'; } /* '�｣�' */
+.entypo-suitcase:before { content: '\e8c3'; } /* '�｣�' */
+.entypo-dot:before { content: '\e8c2'; } /* '�｣�' */
+.entypo-dot-2:before { content: '\e8c1'; } /* '�｣�' */
+.entypo-dot-3:before { content: '\e8c0'; } /* '�｣�' */
+.entypo-brush:before { content: '\e8bf'; } /* '�｢ｿ' */
+.entypo-magnet:before { content: '\e8be'; } /* '�｢ｾ' */
+.entypo-infinity:before { content: '\e8bd'; } /* '�｢ｽ' */
+.entypo-erase:before { content: '\e8bc'; } /* '�｢ｼ' */
+.entypo-chart-pie:before { content: '\e8bb'; } /* '�｢ｻ' */
+.entypo-chart-line:before { content: '\e8ba'; } /* '�｢ｺ' */
+.entypo-chart-bar:before { content: '\e8b9'; } /* '�｢ｹ' */
+.entypo-chart-area:before { content: '\e8b8'; } /* '�｢ｸ' */
+.entypo-tape:before { content: '\e8ca'; } /* '�｣�' */
+.entypo-graduation-cap:before { content: '\e8cb'; } /* '�｣�' */
+.entypo-language:before { content: '\e8cc'; } /* '�｣�' */
+.entypo-ticket:before { content: '\e8cd'; } /* '�｣�' */
+.entypo-water:before { content: '\e826'; } /* '��ｦ' */
+.entypo-droplet:before { content: '\e8ce'; } /* '�｣�' */
+.entypo-air:before { content: '\e8cf'; } /* '�｣�' */
+.entypo-credit-card:before { content: '\e8d0'; } /* '�｣�' */
+.entypo-floppy:before { content: '\e8d1'; } /* '�｣�' */
+.entypo-clipboard:before { content: '\e8d2'; } /* '�｣�' */
+.entypo-megaphone:before { content: '\e8d3'; } /* '�｣�' */
+.entypo-database:before { content: '\e8d4'; } /* '�｣�' */
+.entypo-drive:before { content: '\e8d5'; } /* '�｣�' */
+.entypo-bucket:before { content: '\e8d6'; } /* '�｣�' */
+.entypo-thermometer:before { content: '\e8d7'; } /* '�｣�' */
+.entypo-key:before { content: '\e8d8'; } /* '�｣�' */
+.entypo-flow-cascade:before { content: '\e8d9'; } /* '�｣�' */
+.entypo-flow-branch:before { content: '\e8da'; } /* '�｣�' */
+.entypo-flow-tree:before { content: '\e8db'; } /* '�｣�' */
+.entypo-flow-line:before { content: '\e8dc'; } /* '�｣�' */
+.entypo-flow-parallel:before { content: '\e8f0'; } /* '�｣ｰ' */
+.entypo-rocket:before { content: '\e8ef'; } /* '�｣ｯ' */
+.entypo-gauge:before { content: '\e8ee'; } /* '�｣ｮ' */
+.entypo-traffic-cone:before { content: '\e8ed'; } /* '�｣ｭ' */
+.entypo-cc:before { content: '\e8ec'; } /* '�｣ｬ' */
+.entypo-cc-by:before { content: '\e8eb'; } /* '�｣ｫ' */
+.entypo-cc-nc:before { content: '\e8ea'; } /* '�｣ｪ' */
+.entypo-cc-nc-eu:before { content: '\e8e9'; } /* '�｣ｩ' */
+.entypo-cc-nc-jp:before { content: '\e8e8'; } /* '�｣ｨ' */
+.entypo-cc-sa:before { content: '\e8e7'; } /* '�｣ｧ' */
+.entypo-cc-nd:before { content: '\e8e6'; } /* '�｣ｦ' */
+.entypo-cc-pd:before { content: '\e8e5'; } /* '�｣･' */
+.entypo-cc-zero:before { content: '\e8e4'; } /* '�｣､' */
+.entypo-cc-share:before { content: '\e8e3'; } /* '�｣｣' */
+.entypo-cc-remix:before { content: '\e8e2'; } /* '�｣｢' */
+.entypo-github:before { content: '\e8e1'; } /* '�｣｡' */
+.entypo-github-circled:before { content: '\e8e0'; } /* '�｣�' */
+.entypo-flickr:before { content: '\e8df'; } /* '�｣�' */
+.entypo-flickr-circled:before { content: '\e8de'; } /* '�｣�' */
+.entypo-vimeo:before { content: '\e8dd'; } /* '�｣�' */
+.entypo-vimeo-circled:before { content: '\e8f1'; } /* '�｣ｱ' */
+.entypo-twitter:before { content: '\e8f2'; } /* '�｣ｲ' */
+.entypo-twitter-circled:before { content: '\e8f3'; } /* '�｣ｳ' */
+.entypo-facebook:before { content: '\e8f4'; } /* '�｣ｴ' */
+.entypo-facebook-circled:before { content: '\e8f5'; } /* '�｣ｵ' */
+.entypo-facebook-squared:before { content: '\e8f6'; } /* '�｣ｶ' */
+.entypo-gplus:before { content: '\e8f7'; } /* '�｣ｷ' */
+.entypo-gplus-circled:before { content: '\e8f8'; } /* '�｣ｸ' */
+.entypo-pinterest:before { content: '\e8f9'; } /* '�｣ｹ' */
+.entypo-pinterest-circled:before { content: '\e8fa'; } /* '�｣ｺ' */
+.entypo-tumblr:before { content: '\e8fb'; } /* '�｣ｻ' */
+.entypo-tumblr-circled:before { content: '\e8fe'; } /* '�｣ｾ' */
+.entypo-linkedin:before { content: '\e8fc'; } /* '�｣ｼ' */
+.entypo-linkedin-circled:before { content: '\e8fd'; } /* '�｣ｽ' */
+.entypo-dribbble:before { content: '\e8ff'; } /* '�｣ｿ' */
+.entypo-dribbble-circled:before { content: '\e900'; } /* '�､�' */
+.entypo-stumbleupon:before { content: '\e901'; } /* '�､�' */
+.entypo-stumbleupon-circled:before { content: '\e902'; } /* '�､�' */
+.entypo-lastfm:before { content: '\e903'; } /* '�､�' */
+.entypo-lastfm-circled:before { content: '\e824'; } /* '��､' */
+.entypo-rdio:before { content: '\e917'; } /* '�､�' */
+.entypo-rdio-circled:before { content: '\e916'; } /* '�､�' */
+.entypo-spotify:before { content: '\e915'; } /* '�､�' */
+.entypo-spotify-circled:before { content: '\e914'; } /* '�､�' */
+.entypo-qq:before { content: '\e913'; } /* '�､�' */
+.entypo-instagram:before { content: '\e912'; } /* '�､�' */
+.entypo-dropbox:before { content: '\e911'; } /* '�､�' */
+.entypo-evernote:before { content: '\e910'; } /* '�､�' */
+.entypo-flattr:before { content: '\e90f'; } /* '�､�' */
+.entypo-skype:before { content: '\e90e'; } /* '�､�' */
+.entypo-skype-circled:before { content: '\e90d'; } /* '�､�' */
+.entypo-renren:before { content: '\e90c'; } /* '�､�' */
+.entypo-sina-weibo:before { content: '\e90b'; } /* '�､�' */
+.entypo-paypal:before { content: '\e90a'; } /* '�､�' */
+.entypo-picasa:before { content: '\e909'; } /* '�､�' */
+.entypo-soundcloud:before { content: '\e908'; } /* '�､�' */
+.entypo-mixi:before { content: '\e907'; } /* '�､�' */
+.entypo-behance:before { content: '\e906'; } /* '�､�' */
+.entypo-google-circles:before { content: '\e905'; } /* '�､�' */
+.entypo-vkontakte:before { content: '\e904'; } /* '�､�' */
+.entypo-smashing:before { content: '\e918'; } /* '�､�' */
+.entypo-sweden:before { content: '\e919'; } /* '�､�' */
+.entypo-db-shape:before { content: '\e91a'; } /* '�､�' */
+.entypo-up-thin:before { content: '\e8a2'; } /* '�｢｢' */

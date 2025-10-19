@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<link rel="stylesheet" th:href="@{/css/model/default.css(v=${@environment.getProperty('content.version')})}" />
+		<div th:fragment="cast_skill_reject_modal">
+			<link rel="stylesheet" th:href="@{/css/model/skill_reject_modal.css(v=${@environment.getProperty('content.version')})}" />
+			<script type="text/ng-template" id="cast_skill_reject_modal">
+				<div class="modal-bg" ng-init="ctrl.init()">
+					<div class="modal-box top-modal-bg">
+						<a href="javascript:void(0);" class="modal-box__close" ng-click="ctrl.dismiss()"></a>
+						<p class="modal-box__catch" style="font-weight: normal;font-size: 16px;">スキルの削除</p>
+						<p class="modal-box__text" style="font-weight: normal;font-size: 14px; color: #39374f; margin-bottom: unset">
+							このスキルを削除しますか？<br />削除した情報はもとに戻せません
+						</p>
+						<br/>
+						<div style="border-bottom:  solid 1px #ddd"></div>
+						<div class="modal-newoption-skills__btns" style="display: flex">
+							<p class="containner-button-center"  ng-click="ctrl.dismiss()">
+								<a href="javascript:void(0)" class="button-center" style="color: #858b94;">閉じる</a>
+							</p>
+							<div style="border-left:  solid 1px #ddd"></div>
+							<p class="containner-button-center"  ng-click="ctrl.reject()">
+								<a href="javascript:void(0)" class="button-center" style="color: #fdb650">削除する</a>
+							</p>
+						</div>
+					</div>
+				</div>
+			</script>
+		</div>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+				(function () {
+					var tagjs = document.createElement("script");
+					var s = document.getElementsByTagName("script")[0];
+					tagjs.async = true;
+					tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+					s.parentNode.insertBefore(tagjs, s);
+				}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='cast/model-list'">
+	<body ng-controller='CastListController as ctrl' th:attr="ng-init='ctrl.init('+${page}+','+${genretags}+');ctrl.castTotal='+${castTotal}+';ctrl.role='+${auth.adminRole}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル include -->
+			<th:block th:include="admin/cast/cast_detail_modal :: cast_detail_modal" />
+			<th:block th:include="admin/cast/model_edit_modal :: model_edit_modal" />
+			<th:block th:include="admin/cast/model_edit_modal :: model_edit_modal" />
+			<th:block th:include="admin/modal/user_memo_modal :: user_memo_modal" />
+			<th:block th:include="admin/modal/setting_bank_account_modal :: setting_bank_account_modal" />
+			<!-- END モーダル include -->
+			<header>
+				<span class="entypo-search icon-l"></span> キャスト管理
+			</header>
+			<!--案件画面メイン -->
+			<div class="block" style="margin-bottom:15px;">
+				<form name="myForm">
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td style="width:15%;">
+										<div>キャストを一括登録
+											<a style="cursor: pointer" ng-click="ctrl.openHelpModal()"><img src="/images/client/icon_quest_green.png" alt=""/></a>
+										</div>
+										<div>対象ファイル:zip、csv</div>
+									</td>
+									<td>
+										<form name="myForm" enctype="multipart/form-data">
+											<div>
+												<input type="text" class="btn-white form-control" style="width:40%;display:inline-block" readonly="" ng-model="ctrl.zipName"/>
+												<bootstrap-file-field ng-model="ctrl.zip" style="padding:0px !important;color:#000;" th:attr="content-types='zip'" name="zip" preview="" for="registerZip" onclick="">
+													<a class="btn btn-white">zipを選択</a>
+													<input type="file" id="registerZip" style="display:none;"/>
+												 </bootstrap-file-field>
+											 </div>
+											 <p class="inputRequired" ng-show="ctrl.zipFileType">※ファイル形式が不正です。アップロードができるのは.zipのみです。</p>
+											 <div>
+												 <input type="text" class="btn-white form-control" style="width:40%;display:inline-block" readonly="" ng-model="ctrl.csvName"/>
+												 <bootstrap-file-field ng-model="ctrl.registerCsv" style="padding:0px !important;color:#000;" th:attr="content-types='csv'" name="registerCsv" preview="" for="registerCsv" onclick="">
+													<a class="btn btn-white">csvを選択</a>
+													<input type="file" id="registerCsv" style="display:none;"/>
+												 </bootstrap-file-field>
+												 <a class="btn btn-pink" ng-click="ctrl.uploadZip()" ng-disabled="ctrl.zip == null || ctrl.registerCsv == null || ctrl.csvValidateResult != 0 || ctrl.zipFileType || ctrl.csvFileType">キャストを一括登録</a>
+											 </div>
+											 <p class="inputRequired" ng-show="ctrl.csvFileType">※ファイル形式が不正です。アップロードができるのは.csvのみです。</p>
+											 <p class="inputRequired" ng-repeat="validate in ctrl.csvValidateResult">{{validate}}</p>
+										</form>
+									</td>
+								</tr>
+								<tr style="border-top: solid 1px #ddd;">
+									<td style="width:15%; padding-bottom: 0">
+										<div>キャストランク（S〜C）</div>
+										<div>csv一括設定</div>
+									</td>
+									<td style="padding-bottom: 0">
+										<form name="myForm" enctype="multipart/form-data" style="border-width: 0">
+											<div>
+												<input type="text" class="btn-white form-control" style="width:40%;display:inline-block" readonly="" ng-model="ctrl.csvCastRankName"/>
+												<bootstrap-file-field ng-model="ctrl.registerCsvCastRank" style="padding:0px !important;color:#000;" th:attr="content-types='csv'" name="registerCsvCastRank" preview="" for="registerCsvCastRank" onclick="">
+													<a class="btn btn-white">csvを選択</a>
+													<input type="file" id="registerCsvCastRank" style="display:none;"/>
+												</bootstrap-file-field>
+												<a class="btn btn-pink" style="width: 166px;" ng-click="ctrl.uploadCsvCastRank()" ng-disabled="ctrl.registerCsvCastRank == null || ctrl.validateResult != 0 || ctrl.fileType">ランクを一括設定</a>
+											</div>
+											<p class="inputRequired" ng-show="ctrl.fileType">※ファイル形式が不正です。アップロードができるのは.csvのみです。</p>
+											<p class="inputRequired" ng-repeat="validate in ctrl.validateResult">{{validate}}</p>
+										</form>
+									</td>
+								</tr>
+							</table>
+						</section>
+					</div>
+				</form>
+			</div>
+
+			<div class="block">
+				<form name="myForm" ng-submit="!ctrl.searchParam.pref || !myForm.$valid || ctrl.searchAgeHeightPref()">
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td class="narrow">
+										<div>キャスト登録数</div>
+										<div class="count">{{ctrl.castTotal}} <span>人</span></div>
+										<div>
+											<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" ng-click="ctrl.outputCsv()">CSV出力</a>
+										</div>
+										<div style="margin-top: 10px;">
+											<bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.selectUserStatus" bootstrap-select-options="ctrl.userStatusList" ng-init="ctrl.selectUserStatus = 1" />
+										</div>
+									</td>
+									<td class="wide" style="vertical-align:top;padding-top:10px;">
+										<div style="height:100%;width:50px;float:left">検索</div>
+										<div style="margin-bottom: 5px;">
+											<input type="checkbox" ng-model="ctrl.check.profileCodeSelected" ng-init="ctrl.check.profileCodeSelected = false" />
+											<label>プロフィールコード</label>
+											<input type="checkbox" ng-model="ctrl.check.addressSelected" ng-init="ctrl.check.addressSelected = false" />
+											<label>アドレス</label>
+											<input type="checkbox" ng-model="ctrl.check.nicknameSelected" ng-init="ctrl.check.nicknameSelected = false" />
+											<label>キャスト名</label>
+											<input type="checkbox" ng-model="ctrl.check.lastNameSelected" ng-init="ctrl.check.lastNameSelected = false" />
+											<label>氏</label>
+											<input type="checkbox" ng-model="ctrl.check.firstNameSelected" ng-init="ctrl.check.firstNameSelected = false" />
+											<label>名</label>
+											<input type="checkbox" ng-model="ctrl.check.snsUsername" ng-init="ctrl.check.snsUsername = false" />
+											<label>SNSユーザー名</label>
+											<input type="checkbox" ng-model="ctrl.check.affiliationSelected" ng-init="ctrl.check.affiliationSelected = false" />
+											<label>所属</label>
+											<input type="checkbox" ng-model="ctrl.check.telSelected" ng-init="ctrl.check.telSelected = false" />
+											<label>電話番号</label>
+										</div>
+										<div style="float:left;width:400px;">
+											<input type="text" class="form-control minHeight" ng-model="ctrl.search.value" ng-init="ctrl.search.value = ''" style="width:400px;" />
+										</div>
+										<a class="btn btn-pink" style="margin-left:10px;" type="submit" ng-click="ctrl.search()">検索</a>
+										<br/>
+										<br/>
+										<div style="float:left;margin: 10px;">身長</div>
+										<div style="float:left;width:60px;">
+											<input type="text" class="form-control minHeight" ng-model="ctrl.searchParam.minHeight" ng-pattern="ctrl.hintForId.num" maxlength="3" ng-init="ctrl.searchParam.minHeight = null" style="width:60px;" />
+										</div>
+										<div style="float:left;margin-top:25px;margin-left:5px;">cm</div>
+										<div style="float:left;width:34px;padding-top:10px;">&nbsp;&nbsp;&nbsp;～&nbsp;&nbsp;&nbsp;</div>
+										<div style="float:left;width:60px;">
+											<input type="text" class="form-control maxHeight" ng-model="ctrl.searchParam.maxHeight" ng-pattern="ctrl.hintForId.num" ng-init="ctrl.searchParam.maxHeight = null" maxlength="3" style="width:60px;" />
+										</div>
+										<div style="float:left;margin-top:25px;margin-left:5px;">cm</div>
+										&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+										<a class="btn btn-pink" type="submit" ng-click="ctrl.search()">検索</a>&nbsp;&nbsp;&nbsp;
+										<!-- <a class="btn btn-white" ng-click="ctrl.customLoad()" >クリア</a> -->
+										<!-- <br/>
+										<br/>
+										<div style="float:left;margin: 10px;">評価</div>
+										<div style="float:left;"><bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.search.evaluation" bootstrap-select-options="ctrl.offerStatus" ng-init="ctrl.search.requestNum = 99"  bootstrap-select-change="ctrl.search()"/></div>
+										<div style="float:left;margin: 10px;">ラベル</div>
+										<div style="float:left;"><bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.search.label" bootstrap-select-options="ctrl.offerStatus" ng-init="ctrl.search.requestNum = 99"  bootstrap-select-change="ctrl.search()"/></div> -->
+										<div style="margin-bottom: 5px;float:left;">
+											<div style="margin-bottom: 5px;float:left;margin: 10px">性別</div>
+											<bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.genderSearchValue" bootstrap-select-options="ctrl.searchGender" ng-init="ctrl.genderSearchValue = 0" />
+										</div>
+									</td>
+								</tr>
+							</table>
+						</section>
+					</div>
+				</form>
+				<br/>
+				<div class="search-block-wrap">
+					<div class="sort-block-head">
+						<table>
+							<tr>
+								<td>並び替え：</td>
+								<td>
+									登録日&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('u.created','DESC')" class="icon-forward"></a>&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('u.created','ASC')" class="icon-reverse"></a>
+								</td>
+								<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+								<td>
+									評価&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('m.average_evaluation','DESC')" class="icon-forward"></a>&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('m.average_evaluation','ASC')" class="icon-reverse"></a>&nbsp;
+								</td>
+								<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+								<td>
+									キャスト名&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('u.name','DESC')" class="icon-forward"></a>&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('u.name','ASC')" class="icon-reverse"></a>&nbsp;
+								</td>
+								<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+								<td>
+									最終ログイン&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('u.last_login','DESC')" class="icon-forward"></a>&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('u.last_login','ASC')" class="icon-reverse"></a>&nbsp;
+								</td>
+								<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+								<td>
+									フォロワー&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('follower','DESC')" class="icon-forward"></a>&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('follower','ASC')" class="icon-reverse"></a>&nbsp;
+								</td>
+								<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+								<td>
+									所属&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('a.code','DESC')" class="icon-forward"></a>&nbsp;
+									<a href="javascript:void(0);" ng-click="ctrl.sort('a.code','ASC')" class="icon-reverse"></a>&nbsp;
+								</td>
+							</tr>
+						</table>
+					</div><!-- /.sort-block-head -->
+				</div><!-- /.search-block-wrap -->
+				<br />
+				<div class="content-erea-all">
+					<table class="table table-striped">
+						<tbody>
+							<tr>
+								<th class="text-left" style="font-weight:bold;">所属</th>
+								<th class="text-left" style="font-weight:bold;">キャスト名</th>
+								<th class="text-left" style="font-weight:bold;">本名</th>
+								<th class="text-left" style="font-weight:bold;">誕生日</th>
+								<th class="text-left" style="font-weight:bold;">フォロワー</th>
+								<th class="text-left" style="font-weight:bold;">エリア</th>
+								<th class="text-left" style="font-weight:bold;">登録日時</th>
+								<th class="text-left" style="font-weight:bold;">評価</th>
+								<th class="text-left" style="font-weight:bold;">詳細表示</th>
+							</tr>
+							<tr ng-repeat="models in ctrl.page.content">
+								<td>
+									<span ng-if="models.organizerAgencyName">［P］&nbsp;{{models.organizerAgencyName}}</span>
+									<span ng-if="models.agencyName">［A］&nbsp;{{models.agencyName}}</span>
+									<span ng-if="!models.organizerAgencyName &amp;&amp; !models.agencyName"> なし</span>
+								</td>
+								<td style = "word-break: break-all;">
+									<a ng-click="ctrl.pageChange('/profile/',models.profileCode)" target="_blank" style="cursor: pointer">{{models.name}}</a><br>
+									<span style="color:#036eb7;">{{models.profileCode}}</span>
+								</td>
+								<td>
+									<span ng-if="models.lastName || models.firstName">{{models.lastName + ' ' + models.firstName}}</span>
+									<span ng-if="!(models.lastName || models.firstName)">---</span>
+								</td>
+								<td>
+									<span ng-if="models.birthdate">{{models.birthdate | date:'yyyy/MM/dd'}}</span>
+									<span ng-if="!models.birthdate">---</span>
+								</td>
+								<td>
+									<span ng-if="models.twitterFollowerCount">TW:{{models.twitterFollowerCount}}</span><span ng-if="!models.twitterFollowerCount">TW: ---</span><br/>
+									<span ng-if="models.instagramFollowerCount">IG:{{models.instagramFollowerCount}}</span><span ng-if="!models.instagramFollowerCount">IG: ---</span><br/>
+									<span ng-if="models.youtubeChannelRegisteredCount">YT:{{models.youtubeChannelRegisteredCount}}</span><span ng-if="!models.youtubeChannelRegisteredCount">YT: ---</span><br/>
+									<span ng-if="models.tiktokFollowerCount">TT:{{models.tiktokFollowerCount}}</span><span ng-if="!models.tiktokFollowerCount">TT: ---</span>
+								</td>
+								<td style="line-height: 20px;">
+									<span>{{ctrl.countryValue[models.country]}}</span><br/>
+									<span ng-if="models.currentPrefecturesId != 0 && models.country == 'JP'">在住県:{{ctrl.prefectureValue[models.currentPrefecturesId]}}</span>
+									<span ng-if="models.currentPrefecturesId == 0 || models.country != 'JP'">---</span>
+								</td>
+								<td>{{models.created | date:'yyyy/MM/dd'}}</td>
+								<td>{{models.averageEvaluation}}</td>
+								<td><a class="btn btn-green" type="submit" ng-click="ctrl.openDetailModal(models, ctrl.role)">詳細</a></td>
+								<td ng-if="ctrl.userStatusOfDisplayedData == 0">
+									<a class="btn btn-pink" type="submit" ng-click="ctrl.deleteModel(models.userId ,models.name)" id="delete_btn_enable_{{models.userId}}">削除</a>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<div class='tac'>
+						<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+						</pagination>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

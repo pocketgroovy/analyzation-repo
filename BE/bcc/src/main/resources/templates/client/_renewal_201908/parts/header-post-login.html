@@ -1,0 +1,101 @@
+<th:block th:fragment="header-post-login">
+  <div ng-controller="ClientHeaderController as header" ng-init="header.getClient()">
+
+    <!-- ↓↓↓PC用ヘッダー↓↓↓ -->
+    <header class="logouttop-header pc">
+      <!-- ロゴエリア -->
+      <div class="top-header-fixed__wrap">
+        <h1 class="top-header-fixed__wrap__logo">
+          <a href="/client/top">
+            <img src="/images/client/after201909/beforelogin/logo.png" alt="クラウドキャスティング" class="logo_normal" />
+          </a>
+        </h1>
+        <ul class="header-menu">
+
+      <th:block th:unless="${isLogin}">
+        <li class="header-menu__item person"><a href="/client/login-form">ログイン</a></li>
+        <li class="header-menu__item greenbtn">
+          <a href="/client/public/register">無料で新規登録</a>
+          <div class="header-signup">
+            <ul class="header-signup__list">
+              <li class="header-signup__client"><a href="/client/public/register">企業の方はこちら</a></li>
+              <li class="header-signup__cast"><a href="/cast/" target="_blank">キャストの方はこちら</a></li>
+            </ul>
+          </div><!-- .header-signup -->
+        </li>
+      </th:block>
+
+          <th:block>
+        <!-- キャスト検索Boxエリア -->
+        <th:block th:unless="${noSearch}">
+          <!--/*<form class="header-searchbox" ng-submit="ctrl.search()">*/-->
+          <form class="header-searchbox" th:attr="ng-submit='header.searchCastByWord('+${isLogin}+')'">
+            <input type="text" class="header-searchbox__input" placeholder="キャスト検索" ng-model="header.keyword" />
+            <a href="javascript:void(0)" class="header-searchbox__btn" th:attr="ng-click='header.searchCastByWord('+${isLogin}+')'" ></a>
+          </form><!-- .header-searchbox -->
+        </th:block>
+        <!-- リンクボタン&アイコンエリア -->
+        <ul class="header-menu">
+          <th:block>
+            <li class="header-menu__item fav"><a href="/client/cast-confirm"><span>お気に入りリスト</span></a></li>
+            <li class="header-menu__item makeoffer"><a href="/client/create/offer"><span>新規オファー作成</span></a></li>
+            <li class="header-menu__item account">
+              <label class="header-menu__account-name" for="dropmenu" ng-cloak="">
+                <span class="header-menu__account-icon" style="background-image: url('/uploaded/client/{{header.client.id}}/{{header.client.token}}/{{header.client.icon}}')" ng-if="header.client.icon != null"></span>
+                <span class="header-menu__account-icon" style="background-image: url('/images/client/icon_noImage_register.png')" ng-if="header.client.icon == null"></span>
+                {{header.client.companyName}}
+              </label>
+              <input type="checkbox" id="dropmenu" />
+              <ul class="header-menu__drop">
+                <li><a href="/client/edit">アカウント設定</a></li>
+                <li><a href="https://guide.cloudcasting.jp" target="_blank">ヘルプ・ご利用ガイド</a></li>
+                <li><a href="/contact/">お問い合わせ</a></li>
+                <li><a href="/client/notification">お知らせ</a></li>
+                <li><a href="/client/logout">ログアウト</a></li>
+              </ul>
+            </li>
+
+
+          </th:block>
+        </ul><!-- .header-menu -->
+      </div>
+    </header><!-- .logouttop-header.pc -->
+
+
+    <!-- ↓↓↓SP用ヘッダー↓↓↓ -->
+    <div class="logouttop-header-margin sp"></div>
+    <header class="logouttop-header sp fixed">
+      <div class="top-headerbar-sp__wrap">
+        <div class="top-headerbar-sp__logo">
+            <a href="/client/top"><img src="/images/client/logo_gray_284x28.png" alt="" /></a></div>
+        <ul class="top-headerbar-sp__list">
+          <li class="top-headerbar-sp__list__item">
+              <a href="/client/message"><img src="/images/client/navi_message.png" alt="" /></a></li>
+          <li class="top-headerbar-sp__list__item">
+              <a href="/client/job?tab=0"><img src="/images/client/navi_offer.png" alt="" /></a></li>
+          <li class="top-headerbar-sp__list__item">
+              <a href="javascript:void(0)" class="top-headerbar-sp__btn" ng-if="!header.openClientMenu" ng-click="header.openClientMenu = !header.openClientMenu"><img src="/images/client/navi_menu.png" alt="" /></a>
+              <a href="javascript:void(0)" class="top-headerbar-sp__btn" style="display: none" ng-if="header.openClientMenu" ng-click="header.openClientMenu = !header.openClientMenu"><img src="/images/client/navi_menu.png" alt="" /></a>
+              <a href="javascript:void(0)" class="top-headerbar-sp__close" ng-if="header.openClientMenu" ng-click="header.openClientMenu = !header.openClientMenu"><img src="/images/client/navi_close.png" alt="" /></a>
+              <a href="javascript:void(0)" class="top-headerbar-sp__close" style="display: none" ng-if="!header.openClientMenu" ng-click="header.openClientMenu = !header.openClientMenu"><img src="/images/client/navi_close.png" alt="" /></a>
+              <div class="top-headermenu-sp" ng-if="header.openClientMenu">
+                  <ul class="top-headermenu-sp__list">
+                      <li class="top-headermenu-sp__list__item home"><a href="/client/top">ホーム</a></li>
+                      <li class="top-headermenu-sp__list__item offer"><a href="/client/job?tab=0">オファー管理</a></li>
+                      <li class="top-headermenu-sp__list__item message"><a href="/client/message">メッセージ管理</a></li>
+                      <li class="top-headermenu-sp__list__item cast"><a href="/client/cast/search">キャスト検索</a></li>
+                      <li class="top-headermenu-sp__list__item settlement"><a href="/client/settlement">決済履歴</a></li>
+                      <li class="top-headermenu-sp__list__item edit"><a href="/client/edit">アカウント設定</a></li>
+                  </ul>
+                  <a href="/client/cast-confirm" class="top-headermenu-sp__fav"><span>お気に入りリスト</span></a>
+                  <a href="/client/create/offer" class="top-headermenu-sp__makeoffer"><span>新規オファー作成</span></a>
+                  <a href="/client/logout" class="top-headermenu-sp__logout"><span>ログアウト</span></a>
+              </div>
+          </li>
+        </ul>
+      </div>
+    </header><!-- .logouttop-header.sp -->
+
+
+  </div>
+</th:block>

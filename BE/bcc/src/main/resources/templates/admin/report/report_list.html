@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='report'">
+	<body ng-controller='reportListController as ctrl' 
+		  th:attr="ng-init='ctrl.init('+${page}+','+${defaultFlag}+');'+'ctrl.role='+${auth.adminRole}" >
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="admin/report/cast_report_detail_modal :: cast_report_detail_modal" />
+			<th:block th:include="admin/report/client_report_list_detail_modal :: client_report_list_detail_modal" />
+			<th:block th:include="admin/report/client_report_detail_modal :: client_report_detail_modal" />
+			<th:block th:include="admin/job/job_detail_modal :: detail_modal" />
+			<th:block th:include="admin/job/job_decision_modal :: decision_modal" />
+			<th:block th:include="admin/job/job_denial_modal :: denial_modal" />
+			<th:block th:include="admin/job/job_edit_modal :: edit_modal" />
+			<th:block th:include="admin/job/job_cancel_modal :: cancel_modal" />
+			<th:block th:include="admin/job/job_subscriber_modal :: subscriber_modal" />
+			<th:block th:include="admin/message/message_details_modal :: details_modal" />
+			<th:block th:include="admin/subscriber/subscriber_detail_modal :: subscriber_detail_modal" />
+			<th:block th:include="admin/subscriber/subscriber_decision_modal :: decision_modal" />
+			<th:block th:include="admin/offer/offer_decision_modal :: offer_decision_modal"/>
+			<!-- モーダル END -->
+		
+			<header>
+				<span class="entypo-folder icon-ll"></span> 完了報告
+			</header>
+			<span>
+				<div class="tab__head--wrap">
+					<ul class="tab__head--ul search-tab">
+						<li class="tab" ng-class="{active: ctrl.castDefaultFlag}"><a href="#tabCast" data-toggle="tab" ng-click="ctrl.castTabClick()" style="outline:none;">キャスト</a></li>
+						<li class="tab" ng-class="{active: ctrl.clientDefaultFlag}"><a href="#tabClient" data-toggle="tab" ng-click="ctrl.clientTabClick()" style="outline:none;">クライアント</a></li>
+					</ul>
+				</div>
+				<div class="tab-content">
+					<div class="tab-pane" ng-class="{active: ctrl.castDefaultFlag}" id="tabCast">
+						<div th:include="admin/report/cast_report_list :: castreportlist"></div>
+					</div>
+					<div class="tab-pane" ng-class="{active: ctrl.clientDefaultFlag}" id="tabClient">
+						<div th:include="admin/report/client_report_list :: clientlist"></div>
+					</div>
+				</div>
+				<p>&nbsp;</p>
+			</span>
+		</article>
+	</body>
+</html>

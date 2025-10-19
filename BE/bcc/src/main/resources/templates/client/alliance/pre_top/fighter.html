@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+		<th:block th:include="common/google_tagmanager_head"></th:block>
+
+		 <link rel="stylesheet" type="text/css" href="/css/client/fighter.css" />
+
+		<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+	</head>
+	<body>
+		<header class="fighter-header">
+			<div class="fighter-header__inner">
+				<div class="fighter-header__logo">
+					<a href="#">
+						<img src="/images/logouttop/fighter/logo-fighter.png" srcset="/images/logouttop/fighter/logo-fighter.png 1x,/images/logouttop/fighter/logo-fighter@2x.png 2x" width="171" height="40" alt="ファイターキャスティング" />
+					</a>
+				</div>
+				<div class="fighter-header__right">
+					<p class="fighter-header__contact pc"><a href="/contact/">お問い合わせ</a></p>
+					<p class="fighter-header__contact sp"><a href="/contact/"><img src="/images/logouttop/fighter/mail@2x.png" alt="お問い合わせ" /></a></p>
+					<p class="fighter-header__login"><a href="/client/login-form">ログイン<span class="fighter-header__login--slash pc">/</span><br class="sp" />新規登録</a></p>
+				</div>
+			</div>
+		</header>
+
+		<!-- ポップアップ -->
+		<div class="fighter-popup fighter-popup__on">
+			<a href="javascript:void(0)" class="fighter-popup__close"></a>
+			<p class="fighter-popup__h">お電話でのキャスティングオファーも承ります</p>
+			<p class="fighter-popup__tel"><a href="tel:05038164240">050-3816-4240</a></p>
+			<p class="fighter-popup__catch">受付時間：10:00-18:00（土日祝休み）</p>
+			<p class="fighter-popup__text">ご利用方法や取材に関するお問い合わせは<br />フォームからご連絡ください。</p>
+			<div class="fighter-popup__bnr"><a href="/contact/">お問い合わせ</a></div>
+		</div>
+
+		<div class="fighter-top">
+			<a href="https://cloudcasting.jp/cast/public/register?agencyCode=uBNP" target="_blank">
+				<div class="fighter-top__inner">
+					<img src="/images/logouttop/fighter/bnr-fighter-728.png" srcset="/images/logouttop/fighter/bnr-fighter-728.png 1x,/images/logouttop/fighter/bnr-fighter-728@2x.png 2x" width="728" height="40" alt="格闘家として登録希望の方はこちら" class="pc" />
+					<img src="/images/logouttop/fighter/bnr-fighter.png" srcset="/images/logouttop/fighter/bnr-fighter.png 1x,/images/logouttop/fighter/bnr-fighter@2x.png 2x" alt="格闘家として登録希望の方はこちら" class="sp" />
+				</div>
+			</a>
+		</div>
+
+		<div class="fighter-mv pc">
+			<div class="fighter-mv__inner">
+				<p class="fighter-mv__img">
+					<img src="/images/logouttop/fighter/mv.png" srcset="/images/logouttop/fighter/mv.png 1x,/images/logouttop/fighter/mv@2x.png 2x" width="488" height="171" alt="ファイターキャスティング" />
+				</p>
+				<div class="fighter-mv__r">
+					<p class="fighter-mv__text">＼ あのファイターにキャスティングオファーできる ／</p>
+					<p class="fighter-mv__text2">国内初のプロファイター特化<br />デジタル・キャスティングサービス</p>
+					<div class="fighter-mv__flex">
+						<p class="fighter-mv__box">イベント出演ゲスト<br />特別講師に！</p>
+						<p class="fighter-mv__box">CM契約<br />スポンサー契約</p>
+						<p class="fighter-mv__box">YouTubeタイアップ<br />SNSでのPR</p>
+					</div>
+				</div>
+			</div>  
+		</div>
+
+		<div class="fighter-mv sp">
+			<div class="fighter-mv__inner">
+				<p class="fighter-mv__text">＼ あのファイターにキャスティングオファーできる ／</p>
+				<p class="fighter-mv__text2">国内初のプロファイター特化<br />デジタル・キャスティングサービス</p>
+				<p class="fighter-mv__img">
+					<img src="/images/logouttop/fighter/mv.png" srcset="/images/logouttop/fighter/mv.png 1x,/images/logouttop/fighter/mv@2x.png 2x" width="488" height="171" alt="ファイターキャスティング" />
+				</p>
+				<div class="fighter-mv__flex">
+					<p class="fighter-mv__box">イベント出演ゲスト<br />特別講師に！</p>
+					<p class="fighter-mv__box">CM契約<br />スポンサー契約</p>
+					<p class="fighter-mv__box">YouTubeタイアップ<br />SNSでのPR</p>
+				</div>
+			</div>  
+		</div>
+
+		<div class="fighter-menu pc">
+			<ul class="fighter-menu__inner">
+				<li class="fighter-menu__list"><a href="#fighter-cast"><span>出演依頼できるプロファイター 例</span></a></li>
+				<li class="fighter-menu__list"><a href="#fighter-price"><span>ご利用料金</span></a></li>
+				<li class="fighter-menu__list"><a href="#fighter-guide"><span>ご利用開始までの流れ</span></a></li>
+			</ul>
+		</div>
+		<div class="fighter-menu sp">
+			<ul class="fighter-menu__inner">
+				<li class="fighter-menu__list"><a href="#fighter-cast"><span>プロファイター</span></a></li>
+				<li class="fighter-menu__list"><a href="#fighter-price"><span>ご利用料金</span></a></li>
+				<li class="fighter-menu__list"><a href="#fighter-guide"><span>ご利用の流れ</span></a></li>
+			</ul>
+		</div>
+
+		<div class="fighter-pro">
+			<h2 class="fighter-pro__h"><span class="fighter-pro__h__small">国内外で活躍する</span><br /><span class="fighter-pro__h__gold">プロファイター</span>に<br />キャスティングオファーができる！</h2>
+			<p class="fighter-pro__title">“FIGHTER CASTING”は格闘家に特化したキャスティングサービスです。</p>
+			<p class="fighter-pro__text">“FIGHTER CASTING”は、総合格闘技選手・元K1ファイター・プロレスラーなどの国内外で活躍するプロファイターや、格闘技に精通したタレント・専門家にさまざまなオファーを行っていただける “格闘家に特化したキャスティングサービス”です。<br />イベント登壇や特別講師はもちろん、ウェアへのスポンサーやYouTubeタイアップなど、プロファイターやタレントを起用したPRにご活用ください。</p>
+			<ul class="fighter-pro__inner">
+				<li class="fighter-pro__list">
+					<p class="fighter-pro__list__pic">
+						<img src="/images/logouttop/fighter/pro_1.png" srcset="/images/logouttop/fighter/pro_1.png 1x,/images/logouttop/fighter/pro_1@2x.png 2x" width="100" height="100" alt="" />
+					</p>
+					<p class="fighter-pro__list__text">CM契約 / パンツスポンサー</p>      
+				</li>
+				<li class="fighter-pro__list">
+					<p class="fighter-pro__list__pic">
+						<img src="/images/logouttop/fighter/pro_2.png" srcset="/images/logouttop/fighter/pro_2.png 1x,/images/logouttop/fighter/pro_2@2x.png 2x" width="100" height="100" alt="" />
+					</p>
+					<p class="fighter-pro__list__text">イベント出演</p>      
+				</li>
+				<li class="fighter-pro__list">
+					<p class="fighter-pro__list__pic">
+						<img src="/images/logouttop/fighter/pro_3.png" srcset="/images/logouttop/fighter/pro_3.png 1x,/images/logouttop/fighter/pro_3@2x.png 2x" width="100" height="100" alt="" />
+					</p>
+					<p class="fighter-pro__list__text">特別講師</p>      
+				</li>
+				<li class="fighter-pro__list">
+					<p class="fighter-pro__list__pic">
+						<img src="/images/logouttop/fighter/pro_4.png" srcset="/images/logouttop/fighter/pro_4.png 1x,/images/logouttop/fighter/pro_4@2x.png 2x" width="100" height="100" alt="" />
+					</p>
+					<p class="fighter-pro__list__text">YouTubeタイアップ</p>      
+				</li>
+			</ul>
+		</div>
+
+		<div class="fighter-cast" id="fighter-cast">
+			<h2 class="fighter-cast__h"><span class="fighter-cast__h__small">プロファイターが会場を盛上げる！</span><br />出演依頼できる登録プロファイター<br /><span class="fighter-cast__h__ex">（一部例）</span></h2>
+			<ul class="fighter-castlist">
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTE0MjY8eed">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_01.png" srcset="/images/logouttop/fighter/fighter-pic_01.png 1x,/images/logouttop/fighter/fighter-pic_01@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">朝倉未来</p>
+							<p class="fighter-castlist__text">路上の伝説。YouTuberとしても人気を集める格闘技のカリスマ。元THE OUTSIDER二階級王者。</p>
+						</div>
+					</a>
+				</li>
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTMyMTQ9f5f">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_02.png" srcset="/images/logouttop/fighter/fighter-pic_02.png 1x,/images/logouttop/fighter/fighter-pic_02@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">朝倉海</p>
+							<p class="fighter-castlist__text">革命のアウトサイダー。第三代RIZINバンタム級王者。メディア出演も多くYoutuberとしても絶大な人気を誇る。</p>
+						</div>
+					</a>
+				</li>
+		<!-- 
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTMxNTg8ef3">
+						<p class="fighter-castlist__img"><img src="/images/logouttop/fighter/fighter-pic_03@2x.png" alt="" /></p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">卜部弘嵩</p>
+							<p class="fighter-castlist__text">「魂の破壊王」の異名を持つK-1ファイター。第2代K-1 WORLD GP スーパー・フェザー級王者。</p>
+						</div>
+					</a>
+				</li>
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTMxNTA28c1">
+						<p class="fighter-castlist__img"><img src="/images/logouttop/fighter/fighter-pic_04@2x.png" alt="" /></p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">小澤海斗</p>
+							<p class="fighter-castlist__text">「ダイナマイトキッド」の異名を持つK-1ファイター。第2代Krushフェザー級王者</p>
+						</div>
+					</a>
+				</li>
+		 -->
+				<li class="fighter-castlist__box">
+					<a href="/profile/MzYwMDM136f">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_05.png" srcset="/images/logouttop/fighter/fighter-pic_05.png 1x,/images/logouttop/fighter/fighter-pic_05@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">角田信朗</p>
+							<p class="fighter-castlist__text">正道会館最高師範、K-1競技統括プロデューサー。レフェリー、タレント、俳優、講師としての活動も多数。</p>
+						</div>
+					</a>
+				</li>
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTMxNTIca7e">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_06.png" srcset="/images/logouttop/fighter/fighter-pic_06.png 1x,/images/logouttop/fighter/fighter-pic_06@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">城戸康裕</p>
+							<p class="fighter-castlist__text">「キング・オブ・エンターテイナー」。K-1 WORLD MAX 2008 日本トーナメント王者。</p>
+						</div>
+					</a>
+				</li>
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTI1Njcc599">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_07.png" srcset="/images/logouttop/fighter/fighter-pic_07.png 1x,/images/logouttop/fighter/fighter-pic_07@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">木村”フィリップ”ミノル</p>
+							<p class="fighter-castlist__text">”戦慄のブラジリアンフック”の異名をもつ、第3代K-1 WORLD GPスーパーウェルター級王者。</p>
+						</div>
+					</a>
+				</li>
+				<li class="fighter-castlist__box">
+					<a href="/castlist/gen">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_08.png" srcset="/images/logouttop/fighter/fighter-pic_08.png 1x,/images/logouttop/fighter/fighter-pic_08@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">K-1</p>
+							<p class="fighter-castlist__text">人気実力ともに備えるK-1ファイターが多数参加。</p>
+						</div>
+					</a>
+				</li>
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTM2NTM5a1f">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_09.png" srcset="/images/logouttop/fighter/fighter-pic_09.png 1x,/images/logouttop/fighter/fighter-pic_09@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">白鳥大珠</p>
+							<p class="fighter-castlist__text">「キックの王子様」、格闘家以外にモデルとしての活動も。第5代RISEライト級王座。</p>
+						</div>
+					</a>
+				</li>
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTMxNTMb9dd">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_10.png" srcset="/images/logouttop/fighter/fighter-pic_10.png 1x,/images/logouttop/fighter/fighter-pic_10@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">菅原美優</p>
+							<p class="fighter-castlist__text">「ビューティー&amp;クラッシュ」の異名を持つK-1ファイター。第3代Krush女子アトム級王者。</p>
+						</div>
+					</a>
+				</li>
+		<!-- 
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTI4NDY7908">
+						<p class="fighter-castlist__img"><img src="/images/logouttop/fighter/fighter-pic_11@2x.png" alt="" /></p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">武尊</p>
+							<p class="fighter-castlist__text">人気実力ともにトップクラス。攻撃的なファイトスタイルが持ち味のK-1 WORLD GP 三階級世界王者。</p>
+						</div>
+					</a>
+				</li>
+		 -->
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTA5NDAe57d">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_12.png" srcset="/images/logouttop/fighter/fighter-pic_12.png 1x,/images/logouttop/fighter/fighter-pic_12@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">所英男</p>
+							<p class="fighter-castlist__text">“闘うフリーター”として人気を誇った総合格闘家。現在はジム・フィットネス・ストレッチ専門店などを経営。</p>
+						</div>
+					</a>
+				</li>
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTI3NjI4817">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_13.png" srcset="/images/logouttop/fighter/fighter-pic_13.png 1x,/images/logouttop/fighter/fighter-pic_13@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">直樹</p>
+							<p class="fighter-castlist__text">"倒し屋ジョーカー"の異名を持つプロキックボクサー、第7代RISEライト級チャンピオン</p>
+						</div>
+					</a>
+				</li>
+		<!-- 
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTMxNTE4be4">
+						<p class="fighter-castlist__img"><img src="/images/logouttop/fighter/fighter-pic_14@2x.png" alt="" /></p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">松本日向</p>
+							<p class="fighter-castlist__text">「全力疾走のライジングサン」の異名を持つK-1ファイター。K-1カレッジ2018 -55kg王者。</p>
+						</div>
+					</a>
+				</li>
+		 -->
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTMxNDk6387">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_15.png" srcset="/images/logouttop/fighter/fighter-pic_15.png 1x,/images/logouttop/fighter/fighter-pic_15@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">山崎秀晃</p>
+							<p class="fighter-castlist__text">「GOLDEN FIST」の異名を持つK-1ファイター。第5代K-1 WORLD GPスーパー・ライト級王者。</p>
+						</div>
+					</a>
+				</li>
+				<li class="fighter-castlist__box">
+					<a href="/profile/NTExNzI1209">
+						<p class="fighter-castlist__img">
+							<img src="/images/logouttop/fighter/fighter-pic_16.png" srcset="/images/logouttop/fighter/fighter-pic_16.png 1x,/images/logouttop/fighter/fighter-pic_16@2x.png 2x" width="213" height="142" alt="" />
+						</p>
+						<div class="fighter-castlist__inner">
+							<p class="fighter-castlist__name">吉田実代</p>
+							<p class="fighter-castlist__text">闘うシングルマザー。第6代WBO世界スーパーフライ級チャンピオン。</p>
+						</div>
+					</a>
+				</li>
+			</ul>
+		</div>
+
+		<div class="fighter-feature" id="fighter-feature">
+			<p class="fighter-feature__text">FIGHTER CASTINGだから！</p>
+			<div class="fighter-feature__box">
+				<div class="fighter-feature__img">
+					<img src="/images/logouttop/fighter/features-1.png" srcset="/images/logouttop/fighter/features-1.png 1x,/images/logouttop/fighter/features-1@2x.png 2x" width="520" height="260" alt="" />
+				</div>
+				<div class="fighter-feature__explanation">
+					<p class="fighter-feature__explanation__number">特徴<br /><span class="fighter-feature__explanation__number__num">01</span></p>
+					<p class="fighter-feature__explanation__title">⽬的にピッタリの⼈を探せる</p>
+					<p class="fighter-feature__explanation__text">多数の登録者の中から、年齢や性別はもちろん、フォロワー数などの要素から検索でき、プロフィールから実績などを確認し、イメージにピッタリのプロファイターをさがすことができます。</p>
+				</div>
+			</div>
+			<div class="fighter-feature__box">
+				<div class="fighter-feature__img">
+					<img src="/images/logouttop/fighter/features-2.png" srcset="/images/logouttop/fighter/features-2.png 1x,/images/logouttop/fighter/features-2@2x.png 2x" width="520" height="260" alt="" />
+				</div>
+				<div class="fighter-feature__explanation">
+					<p class="fighter-feature__explanation__number">特徴<br /><span class="fighter-feature__explanation__number__num">02</span></p>
+					<p class="fighter-feature__explanation__title">シンプルな料⾦設定</p>
+					<p class="fighter-feature__explanation__text">登録は⼀切無料で、料⾦はオファー成⽴時の⼿数料のみ。シンプルな料⾦設定で、プロファイター本⼈、またはマネジメント団体に直接オファーをおくることができます。</p>
+				</div>
+			</div>
+			<div class="fighter-feature__box">
+				<div class="fighter-feature__img">
+					<img src="/images/logouttop/fighter/features-3.png" srcset="/images/logouttop/fighter/features-3.png 1x,/images/logouttop/fighter/features-3@2x.png 2x" width="520" height="260" alt="" />
+				</div>
+				<div class="fighter-feature__explanation">
+					<p class="fighter-feature__explanation__number">特徴<br /><span class="fighter-feature__explanation__number__num">03</span></p>
+					<p class="fighter-feature__explanation__title">取引による庶務も必要なし</p>
+					<p class="fighter-feature__explanation__text">オファーする⽅が個⼈事業主として活動していた場合でも、クラウドキャスティングに⽀払や契約における発⽣する庶務をすべてお任せいただけるので、カンタンにご利⽤いただくことができます。</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="fighter-contact-link">
+			<div class="fighter-contact-link__inner">
+				<div class="fighter-contact-link__box">
+					<p class="fighter-contact-link__title">かんたん登録で<br class="sp" />プロファイターにオファーしよう</p>
+					<p class="fighter-contact-link__text">サービスの使い方、オファー作成などもサポート可能です。<br />企業イベントや学園祭にぜひご活用ください。</p>
+				</div>
+				<div class="fighter-contact-link__btn">
+					<a href="/client/public/register">新規登録はこちら</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="fighter-price" id="fighter-price">
+			<div class="fighter-price__inner">
+				<h2 class="fighter-price__h">ご利用料金</h2>
+				<p class="fighter-price__top-text">アカウント登録・オファー登録は無料、料金はオファー成立時のみ発生。<br />まずは、ご予算に合わせたオファーを作成ください。</p>
+				<p class="fighter-price__top-text2">金額は「出演報酬」「システム利用料」「消費税」を合せた金額です。<br />出演報酬は、出演依頼をするプロファイターによって変わります。</p>
+				<p class="fighter-price__gold">ファイター キャスティングの料金設定</p>
+				<p class="fighter-price__pic pc">
+					<img src="/images/logouttop/fighter/price.png" srcset="/images/logouttop/fighter/price.png 1x,/images/logouttop/fighter/price@2x.png 2x" width="880" height="180" alt="システム利用料は報酬が10万円以下なら一律1万円、報酬が10万円以上なら報酬の10%でキャスト報酬は自由指定" />
+				</p>
+				<p class="fighter-price__pic sp">
+					<img src="/images/logouttop/fighter/price_sp.png" srcset="/images/logouttop/fighter/price_sp.png 1x,/images/logouttop/fighter/price_sp@2x.png 2x" width="580" height="378" alt="システム利用料は報酬が10万円以下なら一律1万円、報酬が10万円以上なら報酬の10%でキャスト報酬は自由指定" />
+				</p>
+
+				<div class="fighter-table">
+					<p class="fighter-table__title">利用例：報酬が10万円以下の場合</p>
+					<div class="fighter-table__wrap">
+						<p class="fighter-table__sub-title">5万円の報酬で1名のプロファイターを起用した場合</p>
+						<p class="fighter-table__price">（システム利用料1万円 ＋ 5万円）✕ 1名 = 6万円（税別）</p>
+					</div>
+				</div>
+				<div class="fighter-table">
+					<p class="fighter-table__title">利用例：報酬が10万円以上の場合</p>
+					<div class="fighter-table__wrap">
+						<p class="fighter-table__sub-title">30万円の報酬で1名のプロファイターを起用した場合</p>
+						<p class="fighter-table__price">（システム利用料3万円 ＋ 30万円）✕ 1名 = 33万円（税別）</p>
+					</div>
+				</div>
+		<!-- 
+				<p class="fighter-price__gold">出演料の相場</p>
+
+				<table class="fighter-table2 pc">
+					<tr>
+						<th class="fighter-table2__w300">プロファイター</th>
+						<th class="fighter-table2__w300">出演料の相場</th>
+						<th class="fighter-table2__w520">ポイント</th>
+					</tr>
+					<tr>
+						<td>
+							<p class="fighter-table2__text">イベント出演</p>
+						</td>
+						<td>
+							<p class="fighter-table2__textcenter"><span>？？万〜 / ？？分</span><br />※税別表記、交通費別途</p>
+						</td>
+						<td>
+							<p class="fighter-table2__text">この文章はダミーです。文字の大きさ、量、字間、行間等を確認するために入れています。テキストテキスト。</p>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<p class="fighter-table2__text">パンツスポンサー</p>
+						</td>
+						<td>
+							<p class="fighter-table2__textcenter"><span>？？万〜 / ？？分</span><br />※遠方の場合、交通費別途</p>
+						</td>
+						<td>
+							<p class="fighter-table2__text">この文章はダミーです。文字の大きさ、量、字間、行間等を確認するために入れています。テキストテキスト。</p>
+						</td>
+					</tr>
+				</table>
+
+				<p class="fighter-price__text pc">＊上記はあくまで相場観です。出演依頼する方の活動状況により依頼をお受けできないこともございますので、予めご了承ください。</p>
+
+				<div class="fighter-table sp">
+					<p class="fighter-table__title">プロファイター</p>
+					<p class="fighter-table__text">イベント出演</p>
+					<p class="fighter-table__title">出演料の相場</p>
+					<p class="fighter-table__text"><span>？？万〜 / ？？分</span><br />※税別表記、交通費別途</p>
+					<p class="fighter-table__title">ポイント</p>
+					<p class="fighter-table__text">この文章はダミーです。文字の大きさ、量、字間、行間等を確認するために入れています。テキストテキスト。</p>
+				</div>
+				<div class="fighter-table sp">
+					<p class="fighter-table__title">プロファイター</p>
+					<p class="fighter-table__text">パンツスポンサー</p>
+					<p class="fighter-table__title">出演料の相場</p>
+					<p class="fighter-table__text"><span>？？万〜 / ？？分</span><br />※税別表記、交通費別途</p>
+					<p class="fighter-table__title">ポイント</p>
+					<p class="fighter-table__text">この文章はダミーです。文字の大きさ、量、字間、行間等を確認するために入れています。テキストテキスト。</p>
+				</div>
+		 -->
+				<div class="fighter-price__note">
+					<p class="fighter-price__note__title">＜ご留意事項＞</p>
+					<p class="fighter-price__note__text">オファーは全て事務局による審査承認制です。実施内容が不明瞭な場合、承認・公開されない場合がございますのでご注意ください。</p>
+					<p class="fighter-price__note__text">オファーは必ず成立するとは限りません。依頼した本人の活動状況や実施内容の趣旨によって、出演をお受けできないこともございますのでご注意ください。</p>
+					<p class="fighter-price__note__text">本サービスでは、決済前の原則本サービス外でのやりとりを禁止とさせて頂いております。利用規約をご精読の上、ご利用ください。</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="fighter-guide" id="fighter-guide">
+			<h2 class="fighter-guide__h">ご利用開始までの流れ</h2>
+			<ul class="fighter-guidelist">
+				<li class="fighter-guidelist__item">
+					<h3 class="fighter-guidelist__h">出演依頼（オファー作成）から実施の流れ</h3>
+					<div class="fighter-guidelist__img pc">
+						<img src="/images/logouttop/fighter/pc-offer.png" srcset="/images/logouttop/fighter/pc-offer.png 1x,/images/logouttop/fighter/pc-offer@2x.png 2x" width="902" height="59" alt="１ 会員登録 ログイン、2 出演依頼、3 事務局審査、4 キャストを選考、5 キャスティング成立" />
+					</div>
+					<div class="fighter-guidelist__img sp">
+						<img src="/images/logouttop/fighter/sp-offer.png" srcset="/images/logouttop/fighter/sp-offer.png 1x,/images/logouttop/fighter/sp-offer@2x.png 2x" width="288" height="512" alt="１ 会員登録 ログイン、2 出演依頼、3 事務局審査、4 キャストを選考、5 キャスティング成立" />
+					</div>
+					<div class="fighter-guidelist__link"><a href="https://guide.cloudcasting.jp/howtouse/" target="_blank">詳しい「ご利用の流れ」について</a></div>
+				</li>
+				<li class="fighter-guidelist__item">
+					<h3 class="fighter-guidelist__h">ご利用料金</h3>
+					<p class="fighter-guidelist__catch">アカウント登録やオファー掲載には費用は発生いたしません。</p>
+					<p class="fighter-guidelist__text">オファー登録までは一切無料、起用数に応じたシンプルな料金設定です。<br />すべての支払はクラウドキャスティングにて一元管理、オファー内で契約を成立・更新することができます。</p>
+					<div class="fighter-guidelist__link"><a href="https://guide.cloudcasting.jp/charge/" target="_blank">詳しい「ご利用料金」について</a></div>
+					<div class="fighter-guidelist__link"><a href="https://guide.cloudcasting.jp/faq/talent001/" target="_blank">タレントやインフルエンサーの「報酬の相場」について</a></div>
+				</li>
+				<li class="fighter-guidelist__item">
+					<h3 class="fighter-guidelist__h">お支払い方法</h3>
+					<p class="fighter-guidelist__text">法人の方は、お支払い手続きに「請求書発行(月末締め翌月払い)」と「カード決済」をご利用いただけます。</p>
+					<ul class="fighter-settlemenu">
+						<li class="fighter-settlemenu__item">
+							<p class="fighter-settlemenu__h">カード決済</p>
+							<p class="fighter-settlemenu__text">カード決済は「VISA/MASTER/JCB/AMEX/Diners」をご利用いただけます。</p>
+							<div class="fighter-settlemenu__img"><img src="/images/logouttop/fighter/settlemenu01.png" alt="" /></div>
+						</li>
+						<li class="fighter-settlemenu__item">
+							<p class="fighter-settlemenu__h">請求書発行 マネーフォワード ケッサイ</p>
+							<p class="fighter-settlemenu__text">マネーフォワード ケッサイ（後払い）は法人のクライアントさまのみご利用可能です。</p>
+							<div class="fighter-settlemenu__img fighter-settlemenu__img--top">
+								<img src="/images/logouttop/fighter/settlemenu02.png" srcset="/images/logouttop/fighter/settlemenu02.png 1x,/images/logouttop/fighter/settlemenu02@2x.png 2x" width="299" height="32" alt="" />
+							</div>
+						</li>
+					</ul>
+					<div class="fighter-guidelist__link"><a href="https://guide.cloudcasting.jp/howtouse/settlement/" target="_blank">詳しい「お支払い方法」について</a></div>
+				</li>
+			</ul>
+			<div class="fighter-guide__bnr"><a href="https://guide.cloudcasting.jp/" target="_blank"><span>その他・ヘルプご利用ガイド</span></a></div>
+		</div>
+
+		<div class="fighter-contact-link">
+			<div class="fighter-contact-link__inner">
+				<div class="fighter-contact-link__box">
+					<p class="fighter-contact-link__title">かんたん登録で<br class="sp" />プロファイターにオファーしよう</p>
+					<p class="fighter-contact-link__text">サービスの使い方、オファー作成などもサポート可能です。<br />企業イベントや学園祭にぜひご活用ください。</p>
+				</div>
+				<div class="fighter-contact-link__btn">
+					<a href="/client/public/register">新規登録はこちら</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="fighter-cloudcasting">
+			<div class="fighter-cloudcasting__inner">
+				<p class="fighter-cloudcasting__title">「ファイターキャスティング」はクラウドキャスティングが提供いたします</p>
+				<p class="fighter-cloudcasting__h">クラウドキャスティングとは？</p>
+				<div class="fighter-cloudcasting__top">
+					<p class="fighter-cloudcasting__top__pic"><img src="/images/logouttop/fighter/screen.png" srcset="/images/logouttop/fighter/screen.png 1x,/images/logouttop/fighter/screen@2x.png 2x" width="180" height="96" alt="" /></p>
+					<p class="fighter-cloudcasting__top__text">キャストへ仕事依頼や出演依頼・講演依頼ができる日本最大級のタレント・キャスティングのプラットフォームです。<br />誰もが安心して、才能を発揮できる、才能を見つけ出せるタレント・キャスティングの未来のスタンダード、それがクラウドキャスティングです。</p>
+				</div>
+				<p class="fighter-cloudcasting__h">クラウドキャスティングの３つの特徴</p>
+				<p class="fighter-cloudcasting__bottom">これまでアナログで煩雑だったタレント・キャスティング業務をデジタルでスマートにすることで、タレント・キャスティングを必要とするさまざまなプロジェクトを圧倒的に加速させることができます。</p>
+				<ul class="fighter-cloudcasting__box">
+					<li class="fighter-cloudcasting__list">
+						<p class="fighter-cloudcasting__list__title">さまざまな才能を持つキャストが多数登録</p>
+						<p class="fighter-cloudcasting__list__text">フリーモデル、インフルエンサー、専門家など、さまざまな才能を持つキャストが登録しています。年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。</p>
+					</li>
+					<li class="fighter-cloudcasting__list">
+						<p class="fighter-cloudcasting__list__title">業界最高水準のコストパフォーマンス</p>
+						<p class="fighter-cloudcasting__list__text">出演依頼（オファー登録）は一切無料、起用人数に応じたシンプルな料金設定です。これまで属人的だったキャスティング業務をシステム化することにより実現</p>
+					</li>
+					<li class="fighter-cloudcasting__list">
+						<p class="fighter-cloudcasting__list__title">サイト上で支払や契約を完結</p>
+						<p class="fighter-cloudcasting__list__text">報酬の支払いは弊社が行いますので、所得税の源泉徴収・納税・支払調書の発行などフリーランスを起用する際に発生する面倒な事務処理も一切必要ありません。</p>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<a href="#" class="fighter-gototop hidden"></a>
+
+		<footer class="fighter-footer">
+			<ul class="fighter-footer__link-wrap">
+				<li class="fighter-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/terms/" target="_brank">利用規約</a></li>
+				<li class="fighter-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/ip/" target="_brank">商標・特許</a></li>
+				<li class="fighter-footer__link-wrap__link"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_brank">プライバシーポリシー</a></li>
+				<li class="fighter-footer__link-wrap__link"><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_brank">情報セキュリティ</a></li>
+				<li class="fighter-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/external_service/" target="_brank">外部送信規律に関する公表事項</a></li>
+				<li class="fighter-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/transaction/" target="_brank">特定商取引法に基づく表記</a></li>
+				<li class="fighter-footer__link-wrap__link"><a href="https://www.bijin-co.jp/company/" target="_brank">企業情報</a></li>
+			</ul>
+			<p class="fighter-footer__logo">
+				<img src="/images/logouttop/fighter/footer_logo.png" srcset="/images/logouttop/fighter/footer_logo.png 1x,/images/logouttop/fighter/footer_logo@2x.png 2x" width="180" height="18" alt="クラウドキャスティング" />
+			</p>
+			<small>Copyright ©  BIJIN&amp;Co.  All rights reserved.</small>
+		</footer>
+
+		<script type="text/javascript">
+			$('.fighter-popup__close').on('click', function(){
+				$('.fighter-popup').removeClass('fighter-popup__on');
+			});
+		</script>
+
+		<script type="text/javascript">
+			// ページ内スムーススクロール
+			$('a[href^="#"]').click(function() {
+				var speed = 400;
+				var href= $(this).attr("href");
+				var target = $(href == "#" || href == "" ? 'html' : href);
+				var position = target.offset().top - 60;
+				$('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+			 });
+			$(window).on('load scroll', function(){
+				if ($(window).scrollTop() > 100 ) {
+					//$('.header-bl').removeClass('green', 1000, "easeOutBounce");
+					$('.fighter-gototop').removeClass("hidden");
+				} else {
+					//$('.header-bl').addClass('green', 1000, "easeOutBounce");
+					$('.fighter-gototop').addClass("hidden");
+				}
+			});
+		</script>
+
+		<th:block th:include="common/google_tagmanager_body"></th:block>
+	</body>
+</html>

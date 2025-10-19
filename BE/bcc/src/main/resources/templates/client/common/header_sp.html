@@ -1,0 +1,30 @@
+<!-- スマホ用ヘッダー　ログイン後 -->
+<div class="headerbar-sp sp" th:fragment="login-header-sp" ng-init="ctrl.openClientMenu = false" ng-cloak="">
+    <div class="headerbar-sp__logo">
+        <a href="/client/top"><img src="/images/client/logo_gray_284x28.png" alt="" /></a></div>
+    <ul class="headerbar-sp__list">
+        <li class="headerbar-sp__list__item">
+            <a href="/client/message"><img src="/images/client/navi_message.png" alt="" /></a></li>
+        <li class="headerbar-sp__list__item">
+            <a href="/client/job?tab=0"><img src="/images/client/navi_offer.png" alt="" /></a></li>
+        <li class="headerbar-sp__list__item">
+            <a href="javascript:void(0)" class="headerbar-sp__btn" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_menu.png" alt="" /></a>
+            <a href="javascript:void(0)" class="headerbar-sp__btn" style="display: none" ng-if="ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_menu.png" alt="" /></a>
+            <a href="javascript:void(0)" class="headerbar-sp__close" ng-if="ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_close.png" alt="" /></a>
+            <a href="javascript:void(0)" class="headerbar-sp__close" style="display: none" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_close.png" alt="" /></a>
+            <div class="headermenu-sp" ng-if="ctrl.openClientMenu">
+                <ul class="headermenu-sp__list">
+                    <li class="headermenu-sp__list__item home"><a href="/client/top">ホーム</a></li>
+                    <li class="headermenu-sp__list__item offer"><a href="/client/job?tab=0">オファー管理</a></li>
+                    <li class="headermenu-sp__list__item message"><a href="/client/message">メッセージ管理</a></li>
+                    <li class="headermenu-sp__list__item cast"><a href="/client/cast/search">キャスト検索</a></li>
+                    <li class="headermenu-sp__list__item settlement"><a href="/client/settlement">決済履歴</a></li>
+                    <li class="headermenu-sp__list__item edit"><a href="/client/edit">アカウント設定</a></li>
+                </ul>
+                <a href="/client/cast-confirm" class="headermenu-sp__fav"><span>お気に入りリスト</span></a>
+                <a href="/client/create/offer" class="headermenu-sp__makeoffer"><span>新規オファー作成</span></a>
+                <a href="/client/logout" class="headermenu-sp__logout"><span>ログアウト</span></a>
+            </div>
+        </li>
+    </ul>
+</div>

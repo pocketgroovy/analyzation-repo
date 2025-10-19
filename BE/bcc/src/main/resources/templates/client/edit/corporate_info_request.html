@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{common/new_layout}"
+	th:with="usertype='client', active='corporate-info-request'">
+<head>
+    <link rel="stylesheet" th:href="@{/css/client/edit_form.css(v=${@environment.getProperty('content.version')})}" />
+    <style>
+        .dropzoneImageThumb {
+            width: 187px !important;
+            height: 125px !important;
+            margin: 0 !important;
+        }
+
+        .icon-xl {
+            top: -10px !important;
+            left: -4px !important;
+            color: #858b94 !important;
+            font-size: 16px !important;
+        }
+
+        .dropzoneImageThumbDeleteButton {
+            top: -8px !important;
+            right: -8px !important;
+            border: 1px solid #858b94;
+            width: 17px !important;
+            height: 17px !important;
+        }
+    </style>
+    <!-- controller -->
+    <script th:src="@{/js/client/controller/client/client-corporation-request-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <!-- value -->
+    <script th:src="@{/js/common/value/prefecture-value-for-select.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/corporate-abbreviation-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/usage-corporate-abbreviation-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/client-select-paymentmethod.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/client-upload-identification.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/material-in-industry-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/industry-group-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <!-- service -->
+    <script th:src="@{/js/common/service/phone-number-service.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/input-validator.js(v=${@environment.getProperty('content.version')})}"></script>
+    <!-- directive -->
+    <script th:src="@{/js/common/directive/gcs-datefield.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/gcs-file-dropzone.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/bootstrap-file-field.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/yubinbango-service.js(v=${@environment.getProperty('content.version')})}"></script>
+</head>
+<body ng-controller='ClientCorporationRequestController as ctrl' th:attr="ng-init='ctrl.client='+${client}" class="top-login-after">
+    <article layout:fragment="contents" class="main" id="layout">
+
+        <div class="area-all">
+
+            <th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+            <th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>        
+
+            <div class="account-edit" ng-init="ctrl.initClientData(ctrl.client)">
+                <div class="block">
+                    <form class="account-edit__box" name="forms.form" style="padding-top: 35px; margin-bottom: 0">
+                        <div class="header-container">
+                            <h2 class="account-edit__box__h">企業情報変更申請</h2>
+                            <p style="padding-top: 10px; padding-left: 55px; font-size: 13px">下記の情報は変更に申請が必要です</p>
+                        </div>
+
+                        <ul class="account-edit__list">
+
+                            <!--/* 法人略語 */-->
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th">法人略語</div>
+                                <div class="account-edit__td">
+                                    <div class="account-edit__td__row">
+
+                                        <span class="lp-register-hojin__radio" ng-repeat="item in ctrl.radioItem" style="margin-left: 0">
+                                            <input id="{{'hojin_' + item.key}}" name="usageCorporateAbbreviation" type="radio" ng-value="{{item.key}}" ng-model="ctrl.request.usageCorporateAbbreviation" /><label for="{{'hojin_' + item.key}}" class="lp-register-hojin__radio__label">{{item.value}}</label>
+                                        </span>
+
+                                    </div>
+                                </div>
+                            </li>
+                            <!--/* 法人略語 */-->
+
+                            <li class="account-edit__list__item" ng-if="ctrl.request.usageCorporateAbbreviation != 0">
+                                <div class="account-edit__th auto-margin">法人略語（種類）</div>
+                                <div class="account-edit__td">
+                                    <label for="" class="account-edit__pulldown">
+                                        <select style="font-size: 13px !important;" name="corporateAbbreviation" required="" ng-if="ctrl.request.usageCorporateAbbreviation != 0" ng-model="ctrl.select.corporateAbbreviation" ng-options="item.value for item in ctrl.selectItem" ng-init="ctrl.selectInit()">
+                                        </select>
+                                    </label>
+
+                                    <p class="varidatedmsg" ng-show="(ctrl.request.usageCorporateAbbreviation != 0 &amp;&amp; ctrl.select.corporateAbbreviation == null)">※この項目は必須です</p>
+                                    <p class="varidatedmsg" ng-show="ctrl.invalidSettlement">※法人の事業者さまで「請求書発行」をご希望の方はフリーアドレスでは登録できません。（<a style="text-decoration: underline" href="https://guide.cloudcasting.jp/howtouse/signup/#i-3" target="_blank">詳しくはこちら</a>）</p>
+                                </div>
+                            </li>
+
+                            <!--/* 屋号名 */-->
+                            <li class="account-edit__list__item" ng-if="ctrl.request.usageCorporateAbbreviation == 0">
+                                <div class="account-edit__th">屋号名</div>
+                                <div class="account-edit__td">
+                                    <input name="name" type="text" style="font-size: 13px !important;" class="w85" ng-model="ctrl.request.name" required="" autofocus="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).CLIENT_NAME_MAX_LENGTH}" />
+                                    <span class="varidatedmsg" ng-show="forms.form.name.$error.required">※この項目は必須です</span>
+                                </div>
+                            </li>
+                            <!--/* 屋号名 */-->
+
+                            <!--/* 屋号名（カナ） */-->
+                            <li class="account-edit__list__item" ng-if="ctrl.request.usageCorporateAbbreviation == 0">
+                                <div class="account-edit__th">屋号名（カナ）</div>
+                                <div class="account-edit__td">
+                                    <input name="kana" type="text" class="w85" style="font-size: 13px !important;" ng-model="ctrl.request.kana" required="" autofocus="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).CLIENT_NAME_MAX_LENGTH}" />
+                                    <span class="varidatedmsg" ng-show="forms.form.kana.$error.required">※この項目は必須です</span>
+                                </div>
+                            </li>
+                            <!--/* 屋号名（カナ） */-->
+
+
+                            <!--/* 法人・団体名 */-->
+                            <li class="account-edit__list__item" ng-if="ctrl.request.usageCorporateAbbreviation != 0">
+                                <div class="account-edit__th">法人・団体名</div>
+                                <div class="account-edit__td">
+                                    <input name="name" type="text" class="w85" style="font-size: 13px !important;" ng-model="ctrl.request.name" required="" autofocus="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).CLIENT_NAME_MAX_LENGTH}" />
+                                    <span class="varidatedmsg" ng-show="forms.form.name.$error.required">※この項目は必須です</span>
+                                </div>
+                            </li>
+                            <!--/* 法人・団体名 */-->
+
+
+                            <!--/* 法人・団体名（カナ） */-->
+                            <li class="account-edit__list__item" ng-if="ctrl.request.usageCorporateAbbreviation != 0">
+                                <div class="account-edit__th">法人・団体名（カナ）</div>
+                                <div class="account-edit__td">
+                                    <input name="kana" type="text" class="w85" style="font-size: 13px !important;" ng-model="ctrl.request.kana" required="" autofocus="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).CLIENT_NAME_MAX_LENGTH}" />
+                                    <span class="varidatedmsg" ng-show="forms.form.kana.$error.required">※この項目は必須です</span>
+                                </div>
+                            </li>
+                            <!--/* 法人・団体名（カナ） */-->
+
+                            <div ng-if="ctrl.request.usageCorporateAbbreviation != 0">
+                                <li class="account-edit__list__item">
+                                    <div class="account-edit__th">
+                                        <span>業種（大分類）</span>
+                                    </div>
+                                    <div class="account-edit__td">
+                                        <div class="client-regis-select-prefecture">
+                                            <label>
+                                                <select name="industryGroup" ng-model="ctrl.industryGroup" class="form-control form-common"
+                                                        ng-options="item.value for item in ctrl.industryGroupNameArray"
+                                                        ng-change="ctrl.changeIndustryTypeList(ctrl.industryGroup)"
+                                                        style="width: 251px; height: 36px; font-size: 13px!important;">
+                                                    <option value="" selected>&#45;&#45; 選択してください &#45;&#45;</option>
+                                                </select>
+                                            </label>
+                                        </div>
+                                        <span class="varidatedmsg" ng-show="!ctrl.industryGroup">※業種（大分類）の値が不正です</span>
+                                    </div>
+                                </li>
+
+                                <li class="account-edit__list__item">
+                                    <div class="account-edit__th">
+                                        <span>業種（中分類）</span>
+                                    </div>
+                                    <div class="account-edit__td">
+                                        <div ng-if="ctrl.industryTypeNameArray.length != 0">
+                                            <div  class="client-regis-select-prefecture">
+                                                <label>
+                                                    <select name="industryType" ng-model="ctrl.industryType" class="form-control form-common"
+                                                            ng-options="item.name for item in ctrl.industryTypeNameArray" required
+                                                            style="width: 251px; height: 36px; font-size: 13px!important;">
+                                                        <option value="" selected>&#45;&#45; 選択してください &#45;&#45;</option>
+                                                    </select>
+                                                </label>
+                                            </div>
+                                            <span class="varidatedmsg" ng-show="!ctrl.industryType">※業種（中分類）の値が不正です</span>
+                                        </div>
+                                        <div ng-if="ctrl.industryTypeNameArray.length == 0">
+                                            <div  class="client-regis-select-prefecture">
+                                                <label>
+                                                    <select name="industryType" class="form-control form-common"
+                                                            style="width: 251px; height: 36px; font-size: 13px!important; background-color: #f2f5f8; pointer-events: none; color: #b3b6b9">
+                                                        <option value="" selected>&#45;&#45; 選択してください &#45;&#45;</option>
+                                                    </select>
+                                                </label>
+                                            </div>
+                                            <span class="varidatedmsg">※業種（中分類）の値が不正です</span>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="account-edit__list__item">
+                                    <div class="account-edit__th">
+                                        <span>主な取り扱い商材</span>
+                                    </div>
+                                    <div class="account-edit__td">
+                                        <div class="client-regis-select-prefecture">
+                                            <label>
+                                                <select name="materialInIndustry" ng-model="ctrl.materialInIndustry"
+                                                        ng-options="material.value for material in ctrl.materialInIndustryValue"
+                                                        class="form-control form-common"
+                                                        style="width: 251px; height: 36px; font-size: 13px!important;">
+                                                    <option value="" selected>&#45;&#45; 選択してください &#45;&#45;</option>
+                                                </select>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </li>
+                            </div>
+
+                            <!--/* 部署 */-->
+                            <li class="account-edit__list__item" ng-if="ctrl.request.usageCorporateAbbreviation != 0">
+                                <div class="account-edit__th">部署</div>
+                                <div class="account-edit__td">
+                                    <input name="department" type="text" class="w85" style="font-size: 13px !important;" ng-model="ctrl.request.staffDivision" autofocus="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).DIVISION_MAX_LENGTH}" />
+                                </div>
+                            </li>
+                            <!--/* 部署 */-->
+
+
+                            <!--/* 役職 */-->
+                            <li class="account-edit__list__item" ng-if="ctrl.request.usageCorporateAbbreviation != 0">
+                                <div class="account-edit__th">役職</div>
+                                <div class="account-edit__td">
+                                    <input name="position" type="text" class="w85" style="font-size: 13px !important;" ng-model="ctrl.request.staffPosition" autofocus="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).POSITION_MAX_LENGTH}" />
+                                </div>
+                            </li>
+                            <!--/* 役職 */-->
+
+
+                            <!--/* 担当者名 */-->
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th" ng-if="ctrl.request.usageCorporateAbbreviation != 0">担当者名</div>
+                                <div class="account-edit__th" ng-if="ctrl.request.usageCorporateAbbreviation == 0">代表者名</div>
+                                <div class="account-edit__td">
+                                    <input name="staffName" type="text" class="w85" style="font-size: 13px !important;" ng-model="ctrl.request.staffName" required="" autofocus="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).NAME_MAX_LENGTH}" />
+                                    <span class="varidatedmsg" ng-show="forms.form.staffName.$error.required">※この項目は必須です</span>
+                                </div>
+                            </li>
+                            <!--/* 担当者名 */-->
+
+
+                            <!--/* 担当者名（全角カナ） */-->
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th" ng-if="ctrl.request.usageCorporateAbbreviation != 0">担当者名（全角カナ）</div>
+                                <div class="account-edit__th" ng-if="ctrl.request.usageCorporateAbbreviation == 0">代表者名（全角カナ）</div>
+                                <div class="account-edit__td">
+                                    <input name="staffNameKana" type="text" class="w85" style="font-size: 13px !important;" ng-model="ctrl.request.staffNameKana" required="" autofocus="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).NAME_MAX_LENGTH}" />
+                                    <span class="varidatedmsg" ng-show="forms.form.staffNameKana.$error.required">※この項目は必須です</span>
+                                </div>
+                            </li>
+                            <!--/* 担当者名（全角カナ） */-->
+
+                            <div ng-if="ctrl.request.usageCorporateAbbreviation == 0">
+                                <li class="account-edit__list__item">
+                                    <div class="account-edit__th">
+                                        <span>業種（大分類）</span>
+                                    </div>
+                                    <div class="account-edit__td">
+                                        <div class="client-regis-select-prefecture">
+                                            <label>
+                                                <select name="industryGroup" ng-model="ctrl.industryGroup" class="form-control form-common"
+                                                        ng-options="item.value for item in ctrl.industryGroupNameArray"
+                                                        ng-change="ctrl.changeIndustryTypeList(ctrl.industryGroup)"
+                                                        style="width: 251px; height: 36px; font-size: 13px!important;">
+                                                    <option value="" selected>&#45;&#45; 選択してください &#45;&#45;</option>
+                                                </select>
+                                            </label>
+                                        </div>
+                                        <span class="varidatedmsg" ng-show="!ctrl.industryGroup">※業種（大分類）の値が不正です</span>
+                                    </div>
+                                </li>
+
+                                <li class="account-edit__list__item">
+                                    <div class="account-edit__th">
+                                        <span>業種（中分類）</span>
+                                    </div>
+                                    <div class="account-edit__td">
+                                        <div ng-if="ctrl.industryTypeNameArray.length != 0">
+                                            <div  class="client-regis-select-prefecture">
+                                                <label>
+                                                    <select name="industryType" ng-model="ctrl.industryType" class="form-control form-common"
+                                                            ng-options="item.name for item in ctrl.industryTypeNameArray" required
+                                                            style="width: 251px; height: 36px; font-size: 13px!important;">
+                                                        <option value="" selected>&#45;&#45; 選択してください &#45;&#45;</option>
+                                                    </select>
+                                                </label>
+                                            </div>
+                                            <span class="varidatedmsg" ng-show="!ctrl.industryType">※業種（中分類）の値が不正です</span>
+                                        </div>
+                                        <div ng-if="ctrl.industryTypeNameArray.length == 0">
+                                            <div  class="client-regis-select-prefecture">
+                                                <label>
+                                                    <select name="industryType" class="form-control form-common"
+                                                            style="width: 251px; height: 36px; font-size: 13px!important; background-color: #f2f5f8; pointer-events: none; color: #b3b6b9">
+                                                        <option value="" selected>&#45;&#45; 選択してください &#45;&#45;</option>
+                                                    </select>
+                                                </label>
+                                            </div>
+                                            <span class="varidatedmsg">※業種（中分類）の値が不正です</span>
+                                        </div>
+                                    </div>
+                                </li>
+
+                                <li class="account-edit__list__item">
+                                    <div class="account-edit__th">
+                                        <span>主な取り扱い商材</span>
+                                    </div>
+                                    <div class="account-edit__td">
+                                        <div class="client-regis-select-prefecture">
+                                            <label>
+                                                <select name="materialInIndustry" ng-model="ctrl.materialInIndustry"
+                                                        ng-options="material.value for material in ctrl.materialInIndustryValue"
+                                                        class="form-control form-common"
+                                                        style="width: 251px; height: 36px; font-size: 13px!important;">
+                                                    <option value="" selected>&#45;&#45; 選択してください &#45;&#45;</option>
+                                                </select>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </li>
+                            </div>
+
+                            <!--/* 郵便番号（半角数字） */-->
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th">郵便番号（半角数字）</div>
+                                <div class="account-edit__td">
+                                    <div class="account-edit-inputs">
+                                        <input name="zip1" type="text" placeholder="105" style="font-size: 13px !important;" ng-model="ctrl.request.zip1" required="" autofocus="" ng-pattern="/\d{3}/" maxlength="3" ng-blur="ctrl.getYubinbango()"/>
+                                        <span class="account-edit-inputs__hyphen">-</span>
+                                        <input name="zip2" type="text" placeholder="0011" style="font-size: 13px !important;" ng-model="ctrl.request.zip2" required="" autofocus="" ng-pattern="/\d{4}/" maxlength="4"/>
+                                        <a class="prefecture-btn" style="background-color: #56b8b8; border-radius: 2px; color: #fff;font-size: 14px;text-align: center; width: 108px;padding: 0.55rem; margin-left: 27px;" href="javascript:void(0)" ng-click="ctrl.getAddressFromzipcode()">住所自動入力</a>
+                                        <span class="varidatedmsg" ng-show="forms.form.zip1.$error.required || forms.form.zip2.$error.required">※この項目は必須です</span>
+                                        <span class="varidatedmsg" ng-show="forms.form.zip1.$error.pattern || forms.form.zip2.$error.pattern">※有効な形式ではありません</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <!--/* 郵便番号（半角数字） */-->
+
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th">
+                                    <span>都道府県</span>
+                                </div>
+                                <div class="account-edit__td">
+                                    <div class="client-regis-select-prefecture">
+                                        <label>
+                                            <select name="prefectureId" ng-model="ctrl.prefectureId" class="form-control form-common"
+                                                    ng-options="value for (key, value) in ctrl.prefectureIds"
+                                                    ng-init="ctrl.initPrefectureValue()"
+                                                    ng-change="ctrl.checkPrefecture()"
+                                                    style="width: 251px; height: 36px; font-size: 13px!important;">
+                                                <!--<option value="">&#45;&#45; 選択してください &#45;&#45;</option>-->
+                                            </select>
+                                        </label>
+                                    </div>
+                                    <span class="varidatedmsg" ng-show="!ctrl.prefectureIsValid">※この項目は必須です</span>
+                                </div>
+                            </li>
+
+                            <!--/* 住所 */-->
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th">住所</div>
+                                <div class="account-edit__td">
+                                    <input name="address1" type="text" placeholder="港区芝公園4-6-8" class="w85" style="font-size: 13px !important;" ng-model="ctrl.request.address1" required="" autofocus="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).ADDRESS_MAX_LENGTH}" ng-change="ctrl.validateAddress1()"/>
+                                    <span class="varidatedmsg" ng-show="forms.form.address1.$error.required">※この項目は必須です</span>
+                                    <span class="varidatedmsg" ng-show="ctrl.invalidCharacter1">住所に利用できない文字が含まれています。</span>
+                                </div>
+                            </li>
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th">建物名</div>
+                                <div class="account-edit__td">
+                                    <input name="address2" type="text" placeholder="Bijin-BLDG." class="w85" style="font-size: 13px !important;" ng-model="ctrl.request.address2" autofocus="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).ADDRESS_MAX_LENGTH}" ng-change="ctrl.validateAddress2()"/>
+                                    <span class="varidatedmsg" ng-show="ctrl.invalidCharacter2">住所に利用できない文字が含まれています。</span>
+                                </div>
+                            </li>
+                            <!--/* 住所 */-->
+
+
+                            <!--/* 企業サイトURL（半角） 作品実績URL（半角） */-->
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th" ng-if="ctrl.request.usageCorporateAbbreviation != 0">企業サイトURL（半角）</div>
+                                <div class="account-edit__th" ng-if="ctrl.request.usageCorporateAbbreviation == 0">作品実績URL（半角）</div>
+                                <div class="account-edit__td">
+                                    <input name="url" type="url" class="w85" style="font-size: 13px !important;" ng-model="ctrl.request.url" ng-pattern="/^(https?|ftp)(:\/\/[-_.!~*\&apos;()a-zA-Z0-9;\/?:\@&amp;=+\$,%#]+)$/" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).ADDRESS_MAX_LENGTH}" required="" autofocus="" />
+                                    <span class="varidatedmsg" ng-show="forms.form.url.$error.required">※この項目は必須です</span>
+                                    <span class="varidatedmsg" ng-show="forms.form.url.$error.pattern">※有効な形式ではありません</span>
+                                </div>
+                            </li>
+                            <!--/* 企業サイトURL（半角） 作品実績URL（半角） */-->
+
+
+                            <!--/* 電話番号（半角数字） */-->
+                            <li class="account-edit__list__item" style="border-bottom: 1px dotted #ddd;">
+                                <div class="account-edit__th">電話番号（半角数字）</div>
+                                <div class="account-edit__td">
+                                    <div class="account-edit-inputs">
+                                        <input name="tel1" type="tel" style="font-size: 13px !important;" ng-model="ctrl.request.tel1" ng-pattern="/^[0-9]+$/" required="" autofocus="" maxlength="5" />
+                                        <span class="account-edit-inputs__hyphen">-</span>
+                                        <input name="tel2" type="tel" style="font-size: 13px !important;" ng-model="ctrl.request.tel2" ng-pattern="/^[0-9]+$/" required="" autofocus="" maxlength="4" />
+                                        <span class="account-edit-inputs__hyphen">-</span>
+                                        <input name="tel3" type="tel" style="font-size: 13px !important;" ng-model="ctrl.request.tel3" ng-pattern="/^[0-9]+$/" required="" autofocus="" maxlength="4" />
+                                        <span class="varidatedmsg" ng-show="forms.form.tel1.$error.required || forms.form.tel2.$error.required || forms.form.tel3.$error.required">※この項目は必須です</span>
+                                        <span class="varidatedmsg" ng-show="forms.form.tel1.$error.pattern || forms.form.tel2.$error.pattern || forms.form.tel3.$error.pattern">※有効な形式ではありません</span>
+                                    </div>
+                                </div>
+                            </li>
+                            <!--/* 電話番号（半角数字） */-->
+
+                            <!--/* 緊急時ご連絡先（半角数字） */-->
+                            <li class="account-edit__list__item" style="border-bottom: 1px dotted #ddd;">
+                                <div class="account-edit__th" style="padding-top: 27px;">緊急時ご連絡先（半角数字）</div>
+                                <div class="account-edit__td">
+                                    <div class="account-edit-inputs" style="margin-bottom: 12px">
+                                        <input name="emergencyContact1" type="text" style="font-size: 13px !important;" ng-model="ctrl.request.emergencyContact1" autofocus="" maxlength="5" ng-change="ctrl.validateEmergencyContact()"/>
+                                        <span class="account-edit-inputs__hyphen">-</span>
+                                        <input name="emergencyContact2" type="text" style="font-size: 13px !important;" ng-model="ctrl.request.emergencyContact2" autofocus="" maxlength="4" ng-change="ctrl.validateEmergencyContact()"/>
+                                        <span class="account-edit-inputs__hyphen">-</span>
+                                        <input name="emergencyContact3" type="text" style="font-size: 13px !important;" ng-model="ctrl.request.emergencyContact3" autofocus="" maxlength="4" ng-change="ctrl.validateEmergencyContact()"/>
+                                        <span class="varidatedmsg" ng-show="!ctrl.emergencyContactIsValid">※この項目は必須です</span>
+                                        <span class="varidatedmsg" ng-show="!ctrl.emergencyContactIsValidPattern">※有効な形式ではありません</span>
+                                    </div>
+                                    <span style="font-size: 12px; color: #48485a;">※緊急時には、電話にてご連絡を差し上げる場合があります。日中ご連絡のとれやすい電話番号をご入力ください。</span>
+                                </div>
+                            </li>
+                            <!--/* 緊急時ご連絡先（半角数字） */-->
+
+                            <!--/* 決済方法 */-->
+                            <li class="account-edit__list__item" ng-if="ctrl.request.usageCorporateAbbreviation != 0" style="border-bottom: 1px dotted #ddd;">
+                                <div class="account-edit__th">決済方法</div>
+                                <div class="account-edit__td" ng-if="!(ctrl.client.accountType == 0 &amp;&amp; ctrl.client.paymentType == 0)">
+                                    <div class="account-edit__td__row" ng-init="ctrl.requestInitSettlement()">
+
+                                        <span class="lp-register-howpay__radio" ng-repeat="(key, value) in ctrl.radioItem2">
+                                            <input id="settlement_{{$index}}" type="radio" ng-checked="ctrl.isMatch(ctrl.request.settlementMethod, value)" ng-click="ctrl.inputSettlement(value)" /><label for="settlement_{{$index}}" class="lp-register-howpay__radio__label">{{key}}</label>
+                                        </span>
+
+                                    </div>
+                                    <div class="account-edit__td__row" style="margin-top: 0;">
+                                        <p class="account-edit-caption">
+                                            カード決済は「VISA/MASTER/JCB/AMEX/Diners」、請求書発行はクライアント様が法人である場合のみ「マネーフォワードケッサイ（後払い）」をご利用いただけます。<br />
+                                            <a href="https://guide.cloudcasting.jp/howtouse/settlement/" target="_blank">お支払い方法の詳細はこちらを参照ください。</a>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <!--/* 請求対象外 */-->
+                                <div class="account-edit__td" ng-if="ctrl.client.accountType == 0 &amp;&amp; ctrl.client.paymentType == 0">
+                                    <div style="color: #ff0000;">請求対象外</div>
+                                </div>
+
+                            </li>
+                            <!--/* 決済方法 */-->
+
+
+                        </ul><!-- account-edit__list -->
+
+                                            <!--/* 本人確認書類 */-->
+                    <section class="account-edit-regist" ng-if="ctrl.request.usageCorporateAbbreviation == 0" style="padding-top: 97px">
+                        <h2 class="account-edit-regist__h">ご契約者　本人確認書類(画像アップロード)</h2>
+                        <p class="account-edit-regist__text">本人確認書類をデジタルカメラやスマートフォンで撮影いただき、パソコン(スマートフォン)に保存します。<br />
+                            その際、記載内容がはっきりと読み取れる画像をお選びください。本人確認書類については、全体が入るように撮影してください。<br />
+                            「顔写真付きの本人確認書類(1種類)」、または「顔写真なしの本人確認書類(2種類)」どちらかを選択してください。<br /><br />
+                            <span style="color: #888;font-size: 12px;">✳︎画像ファイルの形式：JPG/JPEG/GIF/PNG</span><br />
+                            <span style="color: #888;font-size: 12px;">✳︎画像ファイルのサイズ：1枚につき4.0MB以内</span>
+                        </p>
+                        <p class="account-edit-regist__text2">送信する本人確認書類のいずれかをお選びください</p>
+                        <div class="account-edit-regist__box" ng-repeat="(key, value) in ctrl.checkItem" ng-init="ctrl.checkChenge(1)">
+                            <div style="display: flex; padding-left: 1.5rem;">
+                                <input type="checkbox" name="identification" id="{{key}}"
+                                       ng-model="ctrl.request.userIdentification[key]"
+                                       ng-click="ctrl.checkChenge(key)" style="display: none"/>
+                                <label for="{{key}}"><span style="font-size:16px; font-weight: bold; padding-left: 1.5rem;">{{value}}</span><span
+                                        ng-if="key==0">(登録後に設定可能です)</span><span ng-if="key==1">(いずれか1種類)</span><span
+                                        ng-if="key==2">(aから1種類 + bから1種類 ＝ 合計2種類) ※氏名・住所が同一のものに限ります。</span></label>
+                            </div>
+                            <div ng-if="key==0 &amp;&amp; ctrl.request.userIdentification[key]"></div>
+                            <div class="account-edit-regist__frame" ng-if="key==1">
+                                <ul>
+                                    <li>・　運転免許証</li>
+                                    <li>・　個人番号カード（マイナンバー）</li>
+                                    <li>・　旅券（パスポート）</li>
+                                </ul>
+                                <ul>
+                                    <li>・　住民基本台帳カード（写真付き）</li>
+                                    <li>・　運転履歴証明書 </li>
+                                    <li>・　在留カード（裏面必須）</li>
+                                </ul>
+                                <ul style="padding-bottom: 1rem">
+                                    <li>・　特別永住証明書（裏面必須）</li>
+                                </ul>
+                            </div>
+                            <div ng-if="key==1 &amp;&amp; ctrl.request.userIdentification[key]" style="display: flex; padding-top: 20px;" >
+                                <section>
+                                    <div class="register-image">
+                                        <div class="account-edit-img__col1">
+                                            <div class="identification-edit-no-image" ng-show="(!ctrl.request.identification1 || ctrl.request.identification1.length == 0)">表面</div>
+                                            <span id="clientImgArea1" name="identification1" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" style="margin-left: 0;" ng-model="ctrl.request.identification1" data-max-file-size="5" data-max-file-length="1" data-init-subdir="uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/">
+                                            </span>
+                                            <!--<a href="#" class="account-edit-img__bnr">-->
+                                            <span class="account-edit-upbox" style="padding-top: 17px;">
+                                                <label for="identification1" class="account-edit-up" style="font-size: 13px"><span>画像をアップロード</span></label>
+                                            </span>
+
+                                            <!--</a>-->
+                                        </div>
+                                        <div class="account-edit-img__col2" style="display: none">
+                                            <img src="uploaded/client/{{ctrl.request.id}}/{{ctrl.request.token}}/{{ctrl.request.identification1}}" ng-if="ctrl.request.identification1 != null" alt="" />
+                                            <img src="/images/client/icon_noImage_register.png" alt="" ng-if="ctrl.request.identification1 == null" />
+                                        </div>
+                                    </div>
+                                    <span class="varidatedmsg varidatedmsg--left13" style="margin-top: 12px; font-size: 13px" ng-show="(!ctrl.request.identification1 || ctrl.request.identification1.length == 0)">※必須項目です</span>
+                                </section>
+                                <section>
+                                    <div class="register-image">
+                                        <div class="account-edit-img__col1" style="padding-left: .25rem">
+                                            <div class="identification-edit-no-image" ng-show="(!ctrl.request.identification2 || ctrl.request.identification2.length == 0)">表面</div>
+                                            <span id="clientImgArea2" name="identification2" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" style="margin-left: 0;" ng-model="ctrl.request.identification2" data-max-file-size="5" data-max-file-length="1" data-init-subdir="uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/">
+                                            </span>
+                                            <!--<a href="#" class="account-edit-img__bnr">-->
+                                            <span class="account-edit-upbox" style="padding-top: 17px;">
+                                                <label for="identification2" class="account-edit-up" style="font-size: 13px"><span>画像をアップロード</span></label>
+                                            </span>
+
+                                            <!--</a>-->
+                                        </div>
+                                        <div class="account-edit-img__col2" style="display: none">
+                                            <img src="uploaded/client/{{ctrl.request.id}}/{{ctrl.request.token}}/{{ctrl.request.identification2}}" ng-if="ctrl.request.identification2 != null" alt="" />
+                                            <img src="/images/client/icon_noImage_register.png" alt="" ng-if="ctrl.request.identification2 == null" />
+                                        </div>
+                                    </div>
+                                    <span class="varidatedmsg varidatedmsg--left13" style="margin-top: 12px; margin-left: 4px; font-size: 13px" ng-show="(!ctrl.request.identification2 || ctrl.request.identification2.length == 0)">※必須項目です</span>
+                                </section>
+                            </div>
+                            <div class="account-edit-regist__frame2" ng-if="key==2" style="margin: 10px 20px 10px 1.5rem; font-size: 14px">
+                                <div class="account-edit-regist__frame2__col1">
+                                    <p style="text-align:center;background:#E6E6E6;border-bottom: 1px solid #969696; font-weight: 600;">a</p>
+                                    <ul style="background:#fff; list-style:none; padding: 15px 0 15px 30px; line-height: 1.71;">
+                                        <li>・　健康保険証</li>
+                                        <li>・　各種年金手帳</li>
+                                        <li>・　各種福祉手帳</li>
+                                        <li></li>
+                                        <li></li>
+                                        <li></li>
+                                    </ul>
+                                </div>
+                                <p class="account-edit-regist__frame2__plus">+</p>
+                                <div class="account-edit-regist__frame2__col2">
+                                    <p style="text-align:center;background:#E6E6E6;border-bottom: 1px solid #969696; font-weight: 600;">b</p>
+                                    <ul style="background:#fff; padding:15px 0 15px 30px; list-style:none; line-height: 1.71;">
+                                        <li style="">・　個人番号通知カード（マイナンバー通知カード）</li>
+                                        <li style="">・　住民基本台帳カード（写真無し）</li>
+                                        <li style="">・　住民票の写し</li>
+                                        <li style="">・　住民票の記載事項証明書</li>
+                                        <li style="">・　公共料金領収書（電気・ガス・水道）</li>
+                                        <li style="">・　社会保険料領収証書</li>
+                                        <li style="">・　国税、地方税領収証書</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div ng-if="key==2 &amp;&amp; ctrl.request.userIdentification[key]" style="display: flex;">
+                                <section>
+                                    <div class="register-image">
+                                        <div class="account-edit-img__col1">
+                                            <div class="identification-edit-no-image" ng-show="(!ctrl.request.identification1 || ctrl.request.identification1.length == 0)">表面</div>
+                                            <span id="clientImgArea1" name="identification1" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" style="margin-left: 0;" ng-model="ctrl.request.identification1" data-max-file-size="5" data-max-file-length="1" data-init-subdir="uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/">
+                                            </span>
+                                            <!--<a href="#" class="account-edit-img__bnr">-->
+                                            <span class="account-edit-upbox" style="padding-top: 17px;">
+                                                <label for="identification1" class="account-edit-up" style="font-size: 13px"><span>画像をアップロード</span></label>
+                                            </span>
+
+                                            <!--</a>-->
+                                        </div>
+                                        <div class="account-edit-img__col2" style="display: none">
+                                            <img src="uploaded/client/{{ctrl.request.id}}/{{ctrl.request.token}}/{{ctrl.request.identification1}}" ng-if="ctrl.request.identification1 != null" alt="" />
+                                            <img src="/images/client/icon_noImage_register.png" alt="" ng-if="ctrl.request.identification1 == null" />
+                                        </div>
+                                    </div>
+                                    <span class="varidatedmsg varidatedmsg--left13" style="margin-top: 12px; font-size: 13px" ng-show="(!ctrl.request.identification1 || ctrl.request.identification1.length == 0)">※必須項目です</span>
+                                </section>
+                                <section>
+                                    <div class="register-image">
+                                        <div class="account-edit-img__col1" style="padding-left: 4px">
+                                            <div class="identification-edit-no-image" ng-show="(!ctrl.request.identification2 || ctrl.request.identification2.length == 0)">表面</div>
+                                            <span id="clientImgArea2" name="identification2" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" style="margin-left: 0;" ng-model="ctrl.request.identification2" data-max-file-size="5" data-max-file-length="1" data-init-subdir="uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/">
+                                            </span>
+                                            <!--<a href="#" class="account-edit-img__bnr">-->
+                                            <span class="account-edit-upbox" style="padding-top: 17px;">
+                                                <label for="identification2" class="account-edit-up" style="font-size: 13px"><span>画像をアップロード</span></label>
+                                            </span>
+
+                                            <!--</a>-->
+                                        </div>
+                                        <div class="account-edit-img__col2" style="display: none">
+                                            <img src="uploaded/client/{{ctrl.request.id}}/{{ctrl.request.token}}/{{ctrl.request.identification2}}" ng-if="ctrl.request.identification2 != null" alt="" />
+                                            <img src="/images/client/icon_noImage_register.png" alt="" ng-if="ctrl.request.identification2 == null" />
+                                        </div>
+                                    </div>
+                                    <span class="varidatedmsg varidatedmsg--left13" style="margin-top: 12px; margin-left: 4px; font-size: 13px" ng-show="(!ctrl.request.identification2 || ctrl.request.identification2.length == 0)">※必須項目です</span>
+                                </section>
+                                <section>
+                                    <div class="register-image">
+                                        <div class="account-edit-img__col1" style="padding-left: 42px">
+                                            <div class="identification-edit-no-image" ng-show="(!ctrl.request.identification3 || ctrl.request.identification3.length == 0)">表面</div>
+                                            <span id="clientImgArea3" name="identification3" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" style="margin-left: 0;" ng-model="ctrl.request.identification3" data-max-file-size="5" data-max-file-length="1" data-init-subdir="uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/">
+                                            </span>
+                                            <!--<a href="#" class="account-edit-img__bnr">-->
+                                            <span class="account-edit-upbox" style="padding-top: 17px;">
+                                                <label for="identification3" class="account-edit-up" style="font-size: 13px"><span>画像をアップロード</span></label>
+                                            </span>
+
+                                            <!--</a>-->
+                                        </div>
+                                        <div class="account-edit-img__col2" style="display: none">
+                                            <img src="uploaded/client/{{ctrl.request.id}}/{{ctrl.request.token}}/{{ctrl.request.identification3}}" ng-if="ctrl.request.identification3 != null" alt="" />
+                                            <img src="/images/client/icon_noImage_register.png" alt="" ng-if="ctrl.request.identification3 == null" />
+                                        </div>
+                                    </div>
+                                    <span class="varidatedmsg varidatedmsg--left13" style="margin-top: 12px; margin-left: 42px; font-size: 13px" ng-show="(!ctrl.request.identification3 || ctrl.request.identification3.length == 0)">※必須項目です</span>
+                                </section>
+                                <section>
+                                    <div class="register-image">
+                                        <div class="account-edit-img__col1" style="padding-left: 4px">
+                                            <div class="identification-edit-no-image" ng-show="(!ctrl.request.identification4 || ctrl.request.identification4.length == 0)">表面</div>
+                                            <span id="clientImgArea4" name="identification4" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" style="margin-left: 0;" ng-model="ctrl.request.identification4" data-max-file-size="5" data-max-file-length="1" data-init-subdir="uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/">
+                                            </span>
+                                            <!--<a href="#" class="account-edit-img__bnr">-->
+                                            <span class="account-edit-upbox" style="padding-top: 17px;">
+                                                <label for="identification4" class="account-edit-up" style="font-size: 13px"><span>画像をアップロード</span></label>
+                                            </span>
+
+                                            <!--</a>-->
+                                        </div>
+                                        <div class="account-edit-img__col2" style="display: none">
+                                            <img src="uploaded/client/{{ctrl.request.id}}/{{ctrl.request.token}}/{{ctrl.request.identification4}}" ng-if="ctrl.request.identification4 != null" alt="" />
+                                            <img src="/images/client/icon_noImage_register.png" alt="" ng-if="ctrl.request.identification4 == null" />
+                                        </div>
+                                    </div>
+                                    <span class="varidatedmsg varidatedmsg--left13" style="margin-top: 12px; margin-left: 4px; font-size: 13px" ng-show="(!ctrl.request.identification4 || ctrl.request.identification4.length == 0)">※必須項目です</span>
+                                </section>
+                            </div>
+                        </div>
+                        <span ng-init="ctrl.initImageCheck()"></span>
+                    </section>
+
+                    </form><!-- account-edit__box -->
+
+
+
+                    <div class="account-edit-submit" style="background: #ffff;"><a href="javascript:void(0)" class="account-edit-submit__btn" style=" margin-top: 35px; margin-bottom: 40px" ng-click="ctrl.accountInfoRequest(forms.form.$invalid, ctrl.request)">変更申請を送る</a></div>
+                    <div class="account-edit-back"><a href="/client/edit" class="account-edit-back__btn">戻る</a></div>
+
+                </div>
+            </div>
+
+        </div><!-- area-all -->
+
+    </article>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+        (function () {
+            var tagjs = document.createElement("script");
+            var s = document.getElementsByTagName("script")[0];
+            tagjs.async = true;
+            tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+            s.parentNode.insertBefore(tagjs, s);
+        }());
+    </script>
+    <noscript>
+        <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

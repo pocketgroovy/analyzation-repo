@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja" 
+	  xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" ng-app="BijinApp">
+<head>
+  <th:block th:include="feature/head :: head" />
+</head>
+<body ng-controller='FeatureIndexController as ctrl' th:attr="ng-init='ctrl.init('+${agency}+', '+${featureType}+', '+${role}+', '+${tags}+');'">
+
+<div id="fb-root"></div>
+<script>
+(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = "//connect.facebook.net/ja_JP/sdk.js#xfbml=1&amp;version=v2.7&amp;appId=1730180843936498";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));
+</script>
+
+  <div id="loading-block"><span></span></div>
+
+  <div id="wrapper">
+
+    <header class="header" id="header">
+      <div class="inner">
+        <h1 class="logo"><a href="/">CLOUDCASTING</a></h1>
+        <p class="description"><th:block th:text="${discriptionCommonValue}" /></p>
+      </div>
+      <!-- /.inner -->
+    </header>
+    <!-- /.header -->
+
+    <section class="login-alert-block" ng-if="!ctrl.role">
+      <div class="inner">
+        <p><span class="text-pink"><i class="fa fa-exclamation-circle" aria-hidden="true"></i>&nbsp;ログインしていません:</span>　キャストにオファーをするには<a th:href="@{/client/login-form}">［ログイン］</a>する必要があります。</p>
+      </div>
+      <!-- /.inner -->
+    </section>
+    <!-- /.login-alert-block -->
+    <div class="lb-breadcrumb">
+      <ul class="lb-breadcrumb__list">
+        <li class="lb-breadcrumb__list__item home"><a href="/"><img class="img-in-list" src="/images/before/home.png" />HOME</a></li>
+        <li class="lb-breadcrumb__list__item" th:text="${titleValue}"></li>
+      </ul>
+    </div>
+
+    <section class="head-image-block">
+      <div class="inner">
+        <img ng-if="ctrl.featureType == 'avex'" th:src="@{/images/feature/headertitle_avex.jpg}" alt="エイベックス・マネジメント所属のキャストに出演オファー頂けます！" />
+      </div>
+      <!-- /.inner -->
+    </section>
+    <!-- /.head-image-block -->
+
+    
+    <section class="main-content"  ng-if="ctrl.featureType != 'fa' &amp;&amp; ctrl.featureType != 'ynn47'">
+    
+    <div class="inner">
+      
+      	<ul class="ul-model-list">
+          <li ng-repeat="cast in ctrl.casts">
+            <a style="cursor: pointer" ng-click="ctrl.openPage('/profile/'+ cast.profileCode)">
+              <div style="background-image: url({{cast.bmsImageHash1}});
+              	   background-size: cover;
+ 				   background-position: center top;
+ 				   background-repeat: no-repeat;
+   				   height: 223px;">
+                <img src="{{cast.bmsImageHash1}}" alt="" style="display: none" />
+              </div>
+              <div class="area-wrap">
+                <div class="area">{{cast.currentPrefecture}}</div>
+              </div>
+              <h3 class="name">{{ctrl.words(cast.name,10)}}</h3>
+              <div class="btn-bottom"><span></span>プロフィールを見る</div>
+            </a>
+          </li>
+        </ul>
+        
+      </div>
+      
+      </section>
+    
+    <!-- /.main-content -->
+
+    <section class="feature-block">
+      <div class="inner">
+        <h2 class="heading">特集一覧</h2>
+        <ul class="ul-feature-list">
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/casts/')">
+              <div class="box">
+                注目の新規モデル
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/instagramers/')">
+              <div class="box">
+                インスタグラマー
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/worlds/')">
+              <div class="box">
+                外国人モデル<br />ハーフモデル
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/mamas/')">
+              <div class="box">
+                ママモデル
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/mens/')">
+              <div class="box">
+                男性モデル<br />イケメンモデル
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/writers/')">
+              <div class="box">
+                ライター<br />エディター
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/teen/')">
+              <div class="box">
+                ティーン・キッズモデル
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/mrs/')">
+              <div class="box">
+                ミセスモデル
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/mc/')">
+              <div class="box">
+                MC<br/>司会
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/narrator/')">
+              <div class="box">
+                声優<br/>ナレーター
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/camgal/')">
+              <div class="box">
+                キャンペーンガール<br/>レースクイーン
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/fa/')">
+              <div class="box">
+               ふるさとアスリート
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a ng-click="ctrl.pageChange('/feature/ynn47/')">
+              <div class="box">
+               住みます芸人
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="https://cloudcasting.jp/castlist/yX1L">
+              <div class="box">
+                Watanabe Entertainment
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="https://cloudcasting.jp/castlist/lxrI">
+              <div class="box">
+                吉田正樹事務所
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="https://cloudcasting.jp/castlist/VT0U">
+              <div class="box">
+                Muse party
+                <span class="arrow"></span>
+              </div>
+            </a>
+          </li>
+          <li style="width:308px">
+          </li>
+        </ul>
+      </div>
+      <!-- /.inner -->
+    </section>
+    <!-- /.feature-block -->
+
+
+    <section class="about-block">
+      <div class="inner">
+        <h3 class="heading">CLOUDCASTINGとは？</h3>
+        <div class="content">
+          <div class="left">
+            <img th:src="@{/images/feature/about_01.png}" alt="" />
+            <p>全国の女性モデルを中心にインフルエンサー、タレント、専門家など、さまざまな才能持つキャストへWeb上で簡単に出演オファーを行うことができるキャスティングサービスです。</p>
+            <p>&nbsp;</p>
+            <p>「スチールや動画のモデル」はもちろん、「モニター募集」や「イベント招待」など、様々なシーンにご活用いただけます。</p>
+            <p>&nbsp;</p>
+            <p>これまで“属人的で不透明だったキャスティング業務”をシステム化することで、より早く、よりシンプルな価格でサービスを提供しています。</p>
+            <p>&nbsp;</p>
+            <p>起用したいキャストのイメージや目的に合わせて、【募集】と【指名】から最適なキャストを募ることができます。</p>
+          </div>
+          <div class="right">
+            <ul class="ul-about-list">
+              <li>
+                <div class="img-wrap">
+                  <img th:src="@{/images/feature/about_right_01.png}" height="80" width="80" alt="" />
+                </div>
+                <div class="container">
+                  <h4>キャストプロフィールから出演オファー</h4>
+                  <p>条件やイメージに合ったキャストのプロフィールから指名してオファーをする事ができます。</p>
+                </div>
+              </li>
+              <li>
+                <div class="img-wrap">
+                  <img th:src="@{/images/feature/about_right_02.png}" height="80" width="80" alt="" />
+                </div>
+                <div class="container">
+                  <h4>クライアント限定公開情報が観覧可能</h4>
+                  <p>キャストのサイズデータや所属プロダクションの有無などが確認できます。</p>
+                </div>
+              </li>
+              <li>
+                <div class="img-wrap">
+                  <img th:src="@{/images/feature/about_right_03.png}" height="80" width="80" alt="" />
+                </div>
+                <div class="container">
+                  <h4>条件に合わせてキャスト検索</h4>
+                  <p>「身長160cm以上」、「独身」など、<br />幅広いジャンルのキャストが多彩、かつ全国規模。</p>
+                </div>
+              </li>
+            </ul>
+            <div class="btn-wrap">
+              <a th:href="@{/client/public/register}" target="_blank">
+                <img th:src="@{/images/feature/btn_shinki.png}" alt="" />
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- /.content -->
+      </div>
+      <!-- /.inner -->
+    </section>
+    <!-- /.about-block -->
+
+
+    <div class="footer-social">
+      <div class="inner">
+        <ul>
+          <li class="twitter"><a id="btn-tw-share" href="https://twitter.com/share" data-url="" target="_blank"></a></li>
+          <li class="fb-share"><a style="cursor: pointer;" ng-click="ctrl.sharefacebook()" ></a></li>
+          <li class="facebook"><div class="fb-like" data-href="http://www.bijin-co.jp/feature/" data-layout="box_count" data-action="like" data-show-faces="false" data-share="false"></div></li>
+        </ul>
+      </div>
+      <!-- /.inner -->
+    </div>
+    <!-- /#footer-social -->
+
+    
+    <div class="bottom-block">
+      <div class="inner">
+        <div class="left">
+          <div class="btn-wrap">
+            <a th:href="@{/client/login-form}" class="btn-link" target="_blank"><img th:src="@{/images/feature/btn_login.png}" alt="" /></a>
+            <a th:href="@{/client/public/register}" class="btn-link" target="_blank"><img th:src="@{/images/feature/btn_register.png}" alt="" /></a>
+          </div>
+        </div>
+        <div class="right">
+          <ul>
+            <li><a href="http://guide.cloudcasting.jp/startguide/" target="_blank">詳しい「キャスティングまでの流れ」について</a></li>
+            <li><a href="http://guide.cloudcasting.jp/category/faq/" target="_blank">FAQ（よくあるご質問）</a></li>
+            <li><a href="/contact/" target="_blank">お問い合わせ</a></li>
+          </ul>
+        </div>
+      </div>
+      <!-- /.inner -->
+    </div>
+    <!-- /.bottom-block -->
+
+
+    <footer class="footer">
+      <div class="inner">
+        <ul>
+          <li class="footer-link"><a class="footer-link" href="https://guide.cloudcasting.jp/" target="_blank">ご利用ガイド</a></li>
+          <li class="footer-link"><a class="footer-link" href="http://www.bijin-co.jp/" target="_blank">企業情報</a></li>
+          <li class="footer-link"><a class="footer-link" href="https://guide.cloudcasting.jp/terms_client/" target="_blank">利用規約</a></li>
+          <li class="footer-link"><a class="footer-link" href="https://guide.cloudcasting.jp/transaction/" target="_blank">特定商取引法に基づく表示</a></li>
+        </ul>
+        <div class="logo"><a href="/" target="_blank">CLOUDCASTING</a></div>
+        <div class="copy">Copyright &copy; BIJIN&amp;Co. Inc. All Rights Reserved.</div>
+      </div>
+      <!-- /.inner -->
+    </footer>
+    <!-- /.footer -->
+
+
+    <a href="#header" class="btn-top"><img th:src="@{/images/feature/btn_top.png}" alt="" /></a>
+
+    
+  </div>
+  <!-- /#wrapper -->
+
+<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/jquery/min/imgLiquid-min.js}"></script>
+<script type="text/javascript" th:src="@{/js/jquery/min/jquery.magnific-popup.min.js}"></script>
+<script type="text/javascript" th:src="@{/js/jquery/jquery.rateyo.js}"></script>
+<script type="text/javascript" th:src="@{/js/jquery/common.js}"></script>
+<script th:src="@{/webjars/github-com-aFarkas-lazysizes/2.0.7/lazysizes.min.js}"></script>
+<script th:src="@{/webjars/github-com-aFarkas-lazysizes/2.0.7/plugins/unveilhooks/ls.unveilhooks.min.js}"></script>
+
+<!-- Facebook Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '161159797820406');
+  fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=161159797820406&amp;ev=PageView&amp;noscript=1"
+/></noscript>
+<!-- End Facebook Pixel Code -->
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="detail_modal">
+    <style>
+        .title-cancel {
+            font-weight: bold;
+        }
+
+        .modal-footer::after {
+            content: none;
+        }
+
+        .modal-footer::before {
+            content: none;
+        }
+
+        input[type="radio"] {
+            height: 22px;
+            width: 22px;
+            margin: 0;
+        }
+    </style>
+    <script type="text/ng-template" id="job_cancel_detail_modal">
+        <div class="block">
+            <div class="modal-header"
+                 style="display: flex; justify-content: space-between; vertical-align: middle; line-height: 42px; font-weight: bold">
+                <span>キャンセル詳細</span>
+            </div>
+            <section class="modal-body form" style="padding-top: 0; padding-bottom: 0; margin-bottom: 0">
+                <section>
+                    <div class="title-cancel">クライアントID</div>
+                    <div ng-bind="'CC' + (ctrl.jobCancelDetail.clientId | zeropad:6)"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">申請社名</div>
+                    <div ng-bind="ctrl.jobCancelDetail.clientName"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">対象のオファーID</div>
+                    <div ng-bind="ctrl.formatPrefixJobId(ctrl.jobCancelDetail.jobType, ctrl.jobCancelDetail.clientType) + (ctrl.jobCancelDetail.jobId | zeropad:13)"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">対象のオファー名</div>
+                    <div ng-bind="ctrl.jobCancelDetail.jobName"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">キャンセル区分</div>
+                    <div ng-bind="ctrl.cancelTypes[ctrl.jobCancelDetail.type]"></div>
+                </section>
+                <section ng-show="ctrl.jobCancelDetail.type == 1">
+                    <div class="title-cancel">キャンセル料率</div>
+                    <div ng-if="ctrl.jobCancelDetail.rate != null" ng-bind="ctrl.jobCancelDetail.rate + '%'"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">取消金額</div>
+                    <div ng-if="ctrl.jobCancelDetail.amount || ctrl.jobCancelDetail.amount === 0"
+                         ng-bind="ctrl.jobCancelDetail.amount.toLocaleString('en', {useGrouping:true}) + '円'"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">対象キャスト名</div>
+                    <div ng-bind="ctrl.jobCancelDetail.modelName"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">対象キャストのプロフィールコード</div>
+                    <div ng-bind="ctrl.jobCancelDetail.profileCode"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">キャンセル理由</div>
+                    <div ng-bind="ctrl.jobCancelDetail.reason" style="word-break: break-word; white-space:pre-wrap;"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">対象の決済ID</div>
+                    <div ng-bind="ctrl.jobCancelDetail.orderId"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">決済方法</div>
+                    <div ng-bind="ctrl.paymentTypes[ctrl.jobCancelDetail.paymentType]"></div>
+                </section>
+                <section>
+                    <div class="title-cancel">補足</div>
+                    <div ng-bind="ctrl.jobCancelDetail.remarks" style="word-break: break-word; white-space:pre-wrap;"></div>
+                </section>
+            </section>
+            <div class="modal-footer"
+                 style="display: flex; align-items: center; justify-content: space-between; padding: 19px 40px 20px 40px;">
+                <div>
+                    <a ng-show="ctrl.adminRole === 2 && ctrl.jobCancelDetail.status === 0"
+                       ng-disabled="ctrl.isApproveButtonDisabled()"
+                       ng-click="ctrl.approve()" class="btn btn-pink"
+                       style="margin: 0 20px 0 0">承認</a>
+                    <a ng-show="ctrl.adminRole === 2 && ctrl.jobCancelDetail.status === 0"
+                       ng-click="ctrl.reject()"
+                       class="btn btn-pink" style="margin: 0">否認</a>
+                </div>
+                <div>
+                    <a ng-show="(ctrl.adminRole == 1 || ctrl.adminRole == 2) && ctrl.jobCancelDetail.status == 0"
+                       ng-click="ctrl.openJobCancelEditModal()"
+                       class="btn btn-pink" style="margin: 0">
+                        編集
+                    </a>
+                    <a class="btn btn-white" style="margin: 0 0 0 20px" ng-click="ctrl.dismiss()">戻る</a>
+                </div>
+            </div>
+        </div>
+    </script>
+</div>
+</body>
+</html>

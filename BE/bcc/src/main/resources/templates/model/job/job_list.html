@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{model/common/layout}" th:with="active='job'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/job.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='JobListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.auth='+${auth}+';ctrl.init('+${castGenreList}+','+${regionList}+', '+${defaultSearchType}+');'" >
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+
+			<div class="area-all">
+				<div class="area-wrap">
+					<div class="search-head">
+						<div class="search-resultcount">
+							検索結果
+							<span class="search-resultcount__num">{{ctrl.page.totalElements}}</span>
+							件
+						</div>
+						<label for="" class="job-search-pulldown">
+							<div class="custom-select decorated">
+								<div class="selected" ng-click="ctrl.toggleOptions()">
+									<span class="left-arrow" style="font-weight: bold; padding-left: 20px">{{ ctrl.selectedOption.key }}</span>
+								</div>
+								<img ng-show="ctrl.showOptions" class="top-arrow" src="/images/model/arrow-up.png" alt="">
+								<div class="options" ng-show="ctrl.showOptions">
+									<div ng-repeat="option in ctrl.options track by $index" class="option" ng-class="$index == 0 ? 'top-border' : ($index == 2 ? 'bottom-border' : '')"  ng-click="ctrl.selectOption(option)">
+										<div class="oval" ng-class="ctrl.selectedOption.key == option.key ? 'orange' : 'gray'"></div>
+										<span style="margin-left: 10px; font-size: 12px; font-size: 12px; font-weight: normal; font-stretch: normal; font-style: normal;">{{ option.key }}</span>
+									</div>
+								</div>
+							</div>
+<!--							<select class="decorated" name="" id="" ng-model="ctrl.sortColumn" ng-change="ctrl.sort(ctrl.sortColumn)">-->
+<!--								<option value="" selected="selected">新着順</option>-->
+<!--								<option value="recruitment_end_datetime">締切日順</option>-->
+<!--								<option value="reward_amount">報酬金額順</option>-->
+<!--							</select>-->
+						</label>
+					</div><!-- search-head -->
+
+					<div class="search-resultnone" ng-if="ctrl.page.totalElements == 0">
+						<img src="/images/model/icon_search_gray.png" alt="" />
+						<p class="search-resultnone__catch">該当するオファーは0件です</p>
+						<p class="search-resultnone__text">検索条件を変更してオファーを探してみましょう。</p>
+						<div class="search-resultnone__bnr"><a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.openJobRefine()"><span>検索条件を変更</span></a></div>
+					</div><!-- search-resultnone -->
+
+					<ul class="search-resultlist" ng-if="ctrl.page.totalElements != 0" ng-init="ctrl.getAdditionCss(ctrl.page.content)">
+						<li class="search-resultlist__item" ng-repeat="job in ctrl.page.content track by $index">
+							<a href="javascript:void(0);" ng-click="ctrl.openDetailModal(job, ctrl.auth)">
+							<div class="search-resultoffer">
+								<div class="wrapper">
+									<div class="blur-container" id="container{{$index}}">
+										<div class="image-div">
+											<img style="object-fit: contain" src="/uploaded/job/{{job.jobId}}/{{job.mainImg}}?d=690" alt="Job image">
+										</div>
+									</div>
+								</div>
+								<div class="offer-content">
+									<div class="job-catch-copy" ng-class="{'medal': job.jobCatchCopy}">
+										{{ job.jobCatchCopy }}
+									</div>
+									<div class="offer-info-item">
+										<span class="job-offer-type">{{ctrl.offerTypeValue[job.offerType]}}</span>
+										<span class="offer-type-prefecture" style="background: url('/images/model/blue_dot.png') no-repeat left center/10px auto; ">{{ctrl.getWorkPrefectures(job.workPrefectureId)}}</span>
+									</div>
+									<div class="offer-title">{{job.jobName}}</div>
+									<div class="offer-date-time">{{ctrl.formatDate(job.recruitmentEndDatetime)}}</div>
+									<div class="offer-info-list">
+										<div class="offer-more-detail" style="margin-top: 0.5rem">
+											<span ng-if="job.appearanceFee > 0"
+												class="offer-money"
+												style="margin-right: .75rem"> {{ctrl.formatMoney(job.appearanceFee) + '円'}}
+											<span class="offer-tax">
+                      							{{job.hasTaxCode ? '（税込）' : ''}}
+                    						</span>
+											</span>
+											<span ng-if="!job.appearanceFee || job.appearanceFee == 0"> </span>
+											<span ng-if="ctrl.countTime(job.recruitmentEndDatetime)" class="offer-date">{{ctrl.countTime(job.recruitmentEndDatetime)}}</span>
+									</div>
+								</div>
+								</div>
+							</div>
+						</a>
+						</li>
+					</ul>
+
+					<div class='cast-pagenation tac'>
+						<pagination
+						th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+						total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size"
+						boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number"
+						ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1"
+						previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+						</pagination>
+					</div>
+				</div>
+
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+			</div>
+
+			<!--      hblab add 16/4/2021-->
+			<script th:src="@{/js/jquery/jquery.lazy.js}"></script>
+			<script th:src="@{/js/jquery/jquery.lazy.min.js}"></script>
+			<script th:src="@{/js/jquery/lazy-load-background-image.js}"></script>
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

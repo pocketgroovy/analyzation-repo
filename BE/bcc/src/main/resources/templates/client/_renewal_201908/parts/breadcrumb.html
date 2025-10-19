@@ -1,0 +1,12 @@
+<th:block th:fragment="breadcrumb">
+    <div class="area-breadcrumb" ng-cloak="">
+        <div class="area-breadcrumb__inner">
+            <ul class="breadcrumb">
+                <li class="breadcrumb__item" ng-repeat="nav in ctrl.navigation">
+                    <a ng-if="nav.link != null" href="{{nav.link}}">{{nav.label}}</a>
+                    <span ng-if="nav.link == null">{{nav.label}}</span>
+                </li>
+            </ul><!-- .breadcrumb -->
+        </div>
+    </div><!-- .area-breadcrumb -->
+</th:block>

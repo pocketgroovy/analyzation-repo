@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>モーダル　メッセージ送受信｜プロダクション機能</title>
+		<link rel="stylesheet" href="/css/enterprise/style.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+	</head>
+	<body>
+		<th:block th:fragment="modal_message_client">
+			<link rel="stylesheet" href="/css/enterprise/modal_message_client.css" />
+			<script type="text/ng-template" id="modal_message_client" >
+				<div class="area-modal area-modal--nopadding">
+					<div class="area-modalmessage">
+						<div class="area-modal__head">      
+							<p class="area-modalmessage__label area-modalmessage__label--boshu" ng-if="ctrl.jobType == 0">募集</p>
+							<p class="area-modalmessage__label area-modalmessage__label--shimei" ng-if="ctrl.jobType == 1">指名</p>
+							<h2 class="area-messagearea__h">{{ctrl.jobName}}</h2>
+							<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+						</div>
+
+						<div class="prt-messagearea">
+							<div class="prt-messagepost" ng-class="{'prt-messagepost--rtl': ctrl.isSender(message), 'prt-messagepost--ltr': (!(ctrl.isSender(message)) &amp;&amp; !(message.senderType == -1))}" ng-repeat="message in ctrl.messageDetail | orderBy: 'id'">
+								<div class="prt-messagepost__wrap" ng-class="{'prt-messagepost--read' : message.readFlg}" ng-if="ctrl.isSender(message)">
+									<div class="prt-messagepost__thumb" th:if="${session.img}" ng-if="message.senderType == 3" th:style="|background-image: url(${session.img})|"></div>
+									<div class="prt-messagepost__thumb" th:if="!${session.img}" ng-if="message.senderType == 3" style="background-image: url('/images/client/icon_noImage_register.png')"></div>
+									<div class="prt-messagepost__thumb" ng-if="message.senderType == 2" ng-style="{'background-image': 'url(\'' + ctrl.changeUrlImageToIcon(ctrl.castImg) + '\')'}"></div>
+									<div class="prt-messagepost__content">
+										<p class="prt-messagepost__message" ng-if="message.hasPicture">
+											<a href="/uploaded/message/{{message.id}}/{{message.img}}" target="_blank">
+												<img ng-src="/uploaded/message/{{message.id}}/{{message.img}}" class="" alt=""/>
+											</a>
+										</p>
+										<p class="prt-messagepost__message" ng-if="message.hasPdf">
+											<a ng-click="ctrl.dowloadFile(message)"><img ng-src="/images/file_icon.png" class="img-block icon-file" width="16" height="16" alt="" /><span ng-if="message.fileName" class="title-file" >{{message.fileName}}</span></a>
+										</p>
+										<p class="prt-messagepost__message" ng-if="message.message" ng-bind-html="message.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></p>
+										<p class="prt-messagepost__date">{{message.senderDatetime | date:'yyyy/M/d HH:mm'}}</p>
+									</div>
+								</div>
+
+								<div class="prt-messagepost__wrap" ng-if="!(ctrl.isSender(message)) &amp;&amp; message.messageDesignCode == null &amp;&amp; !(message.senderType == -1)">
+									<div class="prt-messagepost__thumb" ng-if="message.senderType == 0" style="background-image: url('/images/icon_admin.png')"></div>
+									<div class="prt-messagepost__thumb" ng-if="message.senderType == 1" style="background-image: url('/images/client/user_client.png')"></div>
+									<div class="prt-messagepost__content">
+										<p class="prt-messagepost__message" ng-if="message.hasPicture">
+											<a href="/uploaded/message/{{message.id}}/{{message.img}}" target="_blank">
+												<img ng-src="/uploaded/message/{{message.id}}/{{message.img}}" class="" alt=""/>
+											</a>
+										</p>
+										<p class="prt-messagepost__message" ng-if="message.hasPdf">
+											<a ng-click="ctrl.dowloadFile(message)"><img ng-src="/images/file_icon.png" class="img-block icon-file" width="16" height="16" alt="" /><span ng-if="message.fileName" class="title-file" >{{message.fileName}}</span></a>
+										</p>
+										<p class="prt-messagepost__message" ng-if="message.message" ng-bind-html="message.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></p>
+										<p class="prt-messagepost__date">{{message.senderDatetime | date:'yyyy/M/d H:mm'}}</p>
+									</div>
+								</div>
+
+								<div class="prt-messagepost__wrap" ng-if="!(ctrl.isSender(message)) &amp;&amp; message.messageDesignCode == 'remuneration' &amp;&amp; !(message.senderType == -1)">
+									<div class="prt-messagepost__thumb" style="background-image: url('/images/client/user_client.png')"></div>
+									<div class="prt-messagepost__content">
+										<div class="message-increase">
+											<p class="message-increase__price"><span class="message-increase__price__label">報酬増額</span>+ {{ctrl.getAddFee(message) | number}}円 <span ng-if="ctrl.showTaxText">（税込）</span><span ng-if="!ctrl.showTaxText && ctrl.hasTaxCode">（消費税込み）</span></p>
+											<p class="message-increase__condition" ng-if="message.increaseType != 2">
+												<span class="message-increase__condition__label">報酬条件</span>
+												<span class="message-increase__condition__conditions" ng-bind-html="message.increaseCondition | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></span>
+											</p>
+											<div style="padding: 1rem; border-bottom: 1px solid #d0dadb;" ng-show="message.increaseType == 2">
+												<div style="padding-bottom: 10px;">
+														<span class="message-increase__condition__label">報酬条件</span>
+														<span class="message-increase__condition__conditions" ng-bind-html="message.increaseCondition | nohtml | stringReplace:ctrl.messageReplaceValueEnterprise | nl2br"></span>
+												</div>
+												<div style="padding-top: 10px; border-top: 1px solid #d0dadb;">
+														<p>この増額は実費分の増額です。</p>
+														<p>なお、CCサービス利用料のご負担は発生いたしません。</p>
+												</div>
+										</div>
+											<div class="message-increase__btns" ng-if="message.castAcknowledgmentFlag != 0">
+												<a href="javascript:void(0);" class="message-increase__btns__n">否認する</a>
+												<a href="javascript:void(0);" class="message-increase__btns__y">承諾する</a>
+											</div>
+											<div class="message-increase__btns" ng-if="message.castAcknowledgmentFlag == 0">
+												<a href="javascript:void(0);" class="message-increase__btns__n message-increase__btns__n--on" ng-click="ctrl.updateCastAcknowledgmentFlag(message.id, 2)">否認する</a>
+												<a href="javascript:void(0);" class="message-increase__btns__y message-increase__btns__y--on" ng-click="ctrl.updateCastAcknowledgmentFlag(message.id, 1)">承諾する</a>
+											</div>
+										</div><!-- message-increase -->
+										<p class="prt-messagepost__date">{{message.senderDatetime | date:'yyyy/M/d H:mm'}}</p>
+									</div>
+									<div class="prt-messagepost__thumb" ng-if="message.attached != null" style="background-image: url('/uploaded/common-message/{{message.id}}/{{message.attached}}')"></div>
+								</div>
+
+								<div class="prt-messagepost__wrap" ng-if="message.senderType == -1">
+									<div class="prt-newpostline">
+										<div class="prt-newpostline__message">
+											<span ng-bind-html="message.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></span>
+										</div>
+										<p class="prt-newpostline__date">{{message.senderDatetime | date:'yyyy/M/d H:mm'}}</p>
+									</div>
+								</div>
+							</div><!-- .prt-messagepost -->
+						</div><!-- .prt-messagearea -->
+
+						<form action="" class="area-messageinput modal_message_client area-messageinput--message" name="forms.form"> <!-- HBLAB 20210331 Add form -->
+							<div class="prt-messageinputbnrs prt-messageinputbnrs__flex prt-messageinputbnrs--client">
+								<ul class="prt-messageinputbnrs prt-messageinputbnrs--message">
+									<li class="prt-messageinputbnrs__item prt-messageinputbnrs__item--file">
+										<bootstrap-file-field ng-model="ctrl.tmp.img" style="padding:0px !important;" th:attr="max-size=10485760, content-types='png, PNG, jpg, jpeg, JPG, JPEG, gif, GIF, doc, docx, xls, xlsx, ppt, pptx, pdf, txt, zip'" name="picture" preview="preview" for="picture" onclick=""
+															  ng-style="{'pointerEvents': (ctrl.sendMessage) ? 'none' : 'auto'}"
+										>
+											<a class="prt-messageinputbnrs__bnr upload_file_button" href="javascript:void(0);"
+											   ng-style="{ 'background-color': (ctrl.sendMessage) ? '#ccc' : '#1faede'}"
+											   ng-class="{disabled: ctrl.disableSendMessage}"
+											>
+												<div class="upload_menutips">
+													<span class="menutips_content">送信できるファイル形式は、10MB以下の</span> <br/>
+													<span class="menutips_content">jpg、gif、png、pdf、txt、doc、xls、ppt、zipです。</span><br/>
+													<span class="menutips_content">ファイルとメッセージは別々に送信してください。</span>
+												</div>
+												<span class="prt-messageinputbnrs__btn">ファイルを送る</span>
+											</a>
+											<input type="file" id="picture" style="display:none;" onchange="$('#upload_img').text($(this).val())" accept=".png, .jpg, .jpeg, .gif, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .zip"
+												   ng-disabled="ctrl.sendMessage || ctrl.disableSendMessage"
+											/>
+										</bootstrap-file-field>
+										<div class="prt-messageinputbnrs__uppedimg--message" ng-class="{'prt-messageinputbnrs__uppedimg' : ctrl.tmp.img != null}">
+											<p ng-show="ctrl.tmp.img" id="upload_img" style="display: inline-block; margin: 0;"></p>
+											<a ng-if="ctrl.tmp.img" ng-click="ctrl.removeImage()" class="prt-messageinputbnrs__uppedimg__close"></a>
+										</div>
+									</li>
+								</ul><!-- .prt-messageinputbnrs -->
+
+								<div class="area-messageinput__template area-messageinput__template--message">
+									<div class="area-messageinput__template__link">
+										<a href="/enterprise/setting#link-message" class="area-messageinput__template__link__setting">テンプレートの編集はこちら</a>
+									</div>
+									<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w340 pc">
+										<select id="" name="" ng-model="ctrl.tmp.template" ng-options="template.template as template.title for template in ctrl.templates" ng-change="ctrl.selectTemplate()" ng-init="ctrl.template = null" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" tabindex="1"
+												ng-disabled="ctrl.tmp.img || ctrl.disableSendMessage"
+												ng-style="{ 'background-color' : (ctrl.tmp.img) ? '#efefef' : '' }"
+										>
+											<option value="">メッセージテンプレートを選択してください</option>
+										</select>
+									</label><!-- .prt-searchresultpulldown -->
+									<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w100 sp">
+										<select id="" name="" ng-model="ctrl.tmp.template" ng-options="template.template as template.title for template in ctrl.templates" ng-change="ctrl.selectTemplate()" ng-init="ctrl.template = null" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" tabindex="1"
+												ng-disabled="ctrl.tmp.img || ctrl.disableSendMessage"
+												ng-style="{ 'background-color' : (ctrl.tmp.img) ? '#efefef' : '' }"
+										>
+											<option value="">メッセージテンプレートを選択</option>
+										</select>
+									</label><!-- .prt-searchresultpulldown -->
+								</div>
+							</div>
+
+							<div class="area-messageinput__textarea">
+								<textarea ng-model="ctrl.sendMessage" required="required" eb-caret="ctrl.messageCaret" placeholder="メッセージを入力してください"
+										  ng-disabled="ctrl.tmp.img || ctrl.disableSendMessage"
+										  ng-readonly="ctrl.tmp.img"
+										  ng-style="{ 'background-color' : (ctrl.tmp.img) ? '#efefef' : '' }"
+								></textarea>
+							</div>
+
+							<div class="area-messageinput__submit" ng-class="{'area-messageinput__submit--disabled' : !ctrl.sendMessage &amp;&amp; !ctrl.tmp.img}"><input type="button" value="送信する" ng-click="ctrl.send(forms.form.picture.$error)" ng-disabled="ctrl.disableSendMessage"/></div> <!-- HBLAB 20210331 Add params -->
+						</form><!-- .area-messageinput -->
+					</div><!-- .area-modalmessage -->
+				</div><!-- .area-modal -->
+			</script>
+		</th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

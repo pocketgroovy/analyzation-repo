@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}" th:with="active='payment'">
+<head>
+    <script th:src="@{/js/model/payment/payment-statement-month-detail-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+</head>
+<body ng-controller='PaymentStatementMonthDetailController as ctrl'
+      th:attr="ng-init='ctrl.paymentMonth='+${paymentMonth}+';ctrl.paymentDetail='+${paymentDetail}+';ctrl.auth='+${auth}">
+<article layout:fragment="contents" class="main" id="layout">
+            <div class="area-all" style="padding: 0px">
+                <div style="width: 900px; margin: auto">
+                    <p class="history-head-text"
+                       style="font-size: 24px; font-weight: bold; background-color: white; color: #000000;">
+                        支払明細書</p>
+                    <div id="content" style="padding-left: 70px;  background-color: #fff;">
+                        <div class="history-box grid">
+                            <div class="col-span-3">
+                                <div class="info-cc">
+                                    <h2 class="payment-histoty-font v2">〒{{ctrl.paymentMonth.zip}}</h2>
+                                    <h2 class="payment-histoty-font v2">{{ctrl.paymentMonth.address || ''}}</h2>
+                                    <h2 class="payment-histoty-font normal-font v2 name-label" style="font-size:14px">{{ctrl.paymentMonth.fullName}}</h2>
+                                    <div class="Path" style="width: 100%;margin-left: 9px;"></div>
+                                    <h2 class="payment-histoty-font v2" style="padding-top: 0px">（{{ctrl.paymentMonth.profileCode}}）</h2>
+                                </div>
+                                <div style="background-color: #fff; padding-left: 0rem; margin-top: 0.625rem; margin-bottom: 0.5rem">
+                                    <table class="table-payment" style="width: 322px; height: 30px; margin-top: 1rem; margin-bottom: 1rem;" ng-if="ctrl.paymentMonth.taxRegistrationNumber || ctrl.paymentMonth.transactionDate">
+                                        <tr ng-if="ctrl.paymentMonth.taxRegistrationNumber">
+                                            <th class="grey-background gray-text new-ui v2" style="width: 150px ; text-align: center">課税事業者登録番号</th>
+                                            <th class="gray-text new-ui v2" style="width: 150px ; text-align: center">T{{ctrl.paymentMonth.taxRegistrationNumber}}
+                                            </th>
+                                        </tr>
+                                        <tr ng-if="ctrl.paymentMonth.transactionDate">
+                                            <th class="grey-background gray-text new-ui v2" style="width: 150px ; text-align: center">取引日</th>
+                                            <th class="gray-text new-ui v2" style="width: 150px ; text-align: center">{{ctrl.paymentMonth.transactionDate |
+                                                date:'yyyy年MM月dd日'}}
+                                            </th>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-span-3">
+                                <div style="background-color: #fff; padding-left: 0rem;">
+                                    <table class="table-payment" style="width: 100%; height: 30px; padding: auto">
+                                        <tr>
+                                            <td class="grey-background gray-text new-ui v2" style="width: 150px ; text-align: center">振込日</td>
+                                            <td class="gray-text new-ui v2 left-align">{{ctrl.paymentMonth.paymentDate |
+                                                date:'yyyy年MM月dd日'}}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="grey-background gray-text new-ui v2" style="width: 150px ; text-align: center">振込先銀行</td>
+                                            <td class="gray-text new-ui v2 left-align">{{ctrl.paymentMonth.bankName}}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="grey-background gray-text new-ui v2" style="width: 150px ; text-align: center">振込先支店</td>
+                                            <td class="left-align gray-text new-ui v2">
+                                                {{ctrl.paymentMonth.branchName}}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="grey-background gray-text new-ui v2" style="width: 150px ; text-align: center">預金種目</td>
+                                            <td class="left-align gray-text new-ui v2">
+                                                {{ctrl.paymentMonth.depositItem}}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="grey-background gray-text new-ui v2" style="width: 150px ; text-align: center">口座番号</td>
+                                            <td class="left-align gray-text new-ui v2">
+                                                {{ctrl.paymentMonth.accountNumber}}
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td class="grey-background gray-text new-ui v2" style="width: 150px ; text-align: center">口座名義（カナ）</td>
+                                            <td class="left-align gray-text new-ui v2">
+                                                {{ctrl.paymentMonth.accountHolderNameKana}}
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="col-span-2 info-cc">
+                                <div class="">
+                                    <h2 class="payment-histoty-font v2">〒153-0064</h2>
+                                </div>
+                                <div class="">
+                                    <h2 class="payment-histoty-font v2">東京都目黒区下目黒1-2-18<br>横河ビルヂング2F</h2>
+                                </div>
+                                <div class="">
+                                    <h2 class="payment-histoty-font v2">TEL: 070-3816-4240</h2>
+                                </div>
+                                <div class="">
+                                    <h2 class="payment-histoty-font normal-font v2"
+                                        style="padding-top: 0px;">
+                                        ＢＩＪＩＮ＆Ｃｏ．株式会社
+                                    </h2>
+                                </div>
+                                <div class="">
+                                    <h2 class="payment-histoty-font v2" style="font-weight: bold;">振込名義：　ビジンアンドカンパニー（カ</h2>
+                                </div>
+                                <div class="">
+                                    <h2 class="payment-histoty-font v2">
+                                        課税事業者登録番号：T4010401098653
+                                    </h2>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="padding: 1rem; background-color: #fff;">
+                            <div class="grey-background black-text" style="width: 95%; padding: 2rem; font-size: 12px">
+                                <p>いつもクラウドキャスティングをご利用いただき、誠にありがとうございます。</p>
+                                <p>この支払明細書のとおり、クラウドキャスティング登録口座へお振込みいたしましたので、ご案内申し上げます。</p>
+                                <p>（登録口座を直前に変更された場合、変更手続きが間に合わず、従来の口座へのお振込みとなっている場合がございます）</p>
+                                <p>※この支払明細書を発行後14日以内にご連絡のない場合には、確認済みといたします。</p>
+                                <p>お問い合わせは、下記の問い合わせフォームからご連絡くださいます様、お願いいたします。</p>
+                                <p>【お問い合わせ】　<a href="/cast/support" style="color: orange" target="_self">https://cloudcasting.jp/cast/support</a>
+                                </p>
+                            </div>
+                        </div>
+                        <div style="padding-top:1.5rem; padding-left: 1rem; padding-right:1rem">
+                            <p class="normal-font" style="padding-left: 8px; margin-bottom: 12px">
+                                [振込内訳]
+                            </p>
+                            <table class="table-payment" style="width: 95%; padding: auto">
+                                <tr>
+                                    <td class="grey-background gray-text new-ui v2" style="width: 200px ; text-align: left">①報酬 {{ctrl.paymentMonth.taxRegistrationNumber ?'（税込）': ''}}</td>
+                                    <td class="gray-text new-ui v2" style="width: 130px ; text-align: right">{{ctrl.paymentMonth.sumPaymentAmount | number}}円</td>
+                                    <td class="gray-text new-ui v2" style="text-align: left">今回お支払い報酬</td>
+                                </tr>
+                                <tr>
+                                    <td class="grey-background gray-text new-ui v2" style="width: 200px ; text-align: left">②源泉徴収税額</td>
+                                    <td class="gray-text new-ui v2" style="width: 130px ; text-align: right">{{ctrl.paymentMonth.sumWithholdingTaxAmount | number}}円</td>
+                                    <td class="gray-text new-ui v2" style="text-align: left">所得税の源泉徴収分</td>
+                                </tr>
+                                <tr>
+                                    <td class="grey-background gray-text new-ui v2" style="width: 200px ; text-align: left">③CCサービス利用料（税込）</td>
+                                    <td class="gray-text new-ui v2" style="width: 130px ; text-align: right">{{ctrl.paymentMonth.sumCCServiceUsageFee | number}}円</td>
+                                    <td class="gray-text new-ui v2" style="text-align: left">クラウドキャスティング利用規約に基づく支払時相殺分</td>
+                                </tr>
+                                <tr>
+                                    <td class="grey-background gray-text new-ui v2" style="width: 200px ; text-align: left">④振込手数料（税込）</td>
+                                    <td class="gray-text new-ui v2" style="width: 130px ; text-align: right">{{ctrl.paymentMonth.transferFee | number}}円</td>
+                                    <td class="gray-text new-ui v2" style="text-align: left">クラウドキャスティング利用規約に基づき発生した場合のみ支払時相殺分</td>
+                                </tr>
+                                <tr>
+                                    <td class="grey-background gray-text new-ui v2" style="width: 200px ; text-align: left">⑤差引支払金額</td>
+                                    <td class="gray-text new-ui v2" style="width: 130px ; text-align: right">
+                                        {{(ctrl.paymentMonth.sumPaymentAmount || 0) - (ctrl.paymentMonth.sumWithholdingTaxAmount || 0) - (ctrl.paymentMonth.sumCCServiceUsageFee || 0) - (ctrl.paymentMonth.transferFee || 0) | number}}円
+                                    </td>
+                                    <td class="gray-text new-ui v2" style="text-align: left">今回お振込み金額（①-②-③-④）</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="padding-top:1.5rem; padding-left: 1rem; padding-right:1rem">
+                            <p class="normal-font" style="padding-left: 8px; margin-bottom: 12px">
+                                [税率別内訳]
+                            </p>
+                            <table class="table-payment" style="width: 95%; padding: auto">
+                                <tr>
+                                    <th class="grey-background gray-text new-ui v2" style="width: 200px ; text-align: left">消費税区分</th>
+                                    <th class="gray-text new-ui v2" style="text-align: center">対象</th>
+                                    <th class="gray-text new-ui v2" style="width: 130px ; text-align: center">税込金額</th>
+                                    <th class="gray-text new-ui v2" style="width: 130px ; text-align: center">うち消費税額</th>
+                                </tr>
+                                <tr ng-if="ctrl.paymentMonth.taxRegistrationNumber">
+                                    <td class="grey-background gray-text new-ui v2" style="width: 200px ; text-align: left">10％対象</td>
+                                    <td class="gray-text new-ui v2" style="text-align: left">報酬</td>
+                                    <td class="gray-text new-ui v2" style="width: 130px ; text-align: right">{{ctrl.paymentMonth.sumPaymentAmount | number}}円</td>
+                                    <td class="gray-text new-ui v2" style="width: 130px ; text-align: right">{{ctrl.paymentMonth.paymentConsumptionTax | number}}円</td>
+                                </tr>
+                                <tr>
+                                    <td class="grey-background gray-text new-ui v2" style="width: 200px ; text-align: left">10％対象</td>
+                                    <td class="gray-text new-ui v2" style="text-align: left">CCサービス利用料・振込手数料</td>
+                                    <td class="gray-text new-ui v2" style="width: 130px ; text-align: right">{{ctrl.paymentMonth.sumCCServiceUsageFee + ctrl.paymentMonth.transferFee | number}}円</td>
+                                    <td class="gray-text new-ui v2" style="width: 130px ; text-align: right">{{ctrl.paymentMonth.offsetConsumptionTax | number}}円</td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div style="padding:1.5rem 1rem;">
+                            <p class="normal-font" style="padding-left: 8px; margin-bottom: 12px">
+                                [案件別明細]
+                            </p>
+                            <div style="width: 95%; fontSize: 14px;" ng-repeat="paymentDetail in ctrl.getpaymentDetails()" >
+                                <table ng-if="paymentDetail.jobName" class="table-payment table-payment-detail" style="padding: auto; width:100%">
+                                    <tr>
+                                        <td class="grey-background gray-text new-ui v2"
+                                            style="width: 90px; text-align:center; font-size:12px"
+                                            ng-style="{'border-top': $first ? '1px solid #dddddd' : 'none'}"
+                                        >
+                                            オファー名
+                                        </td>
+                                        <td class="gray-text new-ui v2" style="text-align: left;border-top:none;"
+                                            ng-style="{'border-top': $first ? '1px solid #dddddd' : 'none'}"
+                                        >
+                                            {{paymentDetail.jobName}}
+                                        </td>
+                                    </tr>
+                                </table>
+                                <table ng-if="paymentDetail.jobName" class="table-payment table-payment-detail" style="padding: auto; width:100%">
+                                    <tr>
+                                        <td class="grey-background gray-text new-ui v2" style="width: 20% ; text-align: center; border-top:none;">
+                                            報酬 {{ctrl.paymentMonth.taxRegistrationNumber ?'（税込）': ''}}
+                                        </td>
+                                        <td class="grey-background gray-text new-ui v2" style="width: 20% ; text-align: center; border-top:none;">
+                                            源泉徴収税額
+                                        </td>
+                                        <td class="grey-background gray-text new-ui v2" style="width: 30%; text-align: center ; border-top:none;">
+                                            CCサービス利用料（税込）
+                                        </td>
+                                        <td class="grey-background gray-text new-ui v2" style="width: 30%; text-align: center; border-top:none;">
+                                            オファーID
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="gray-text new-ui v2" style="width: 150px ; text-align: right; font-size:12px; height:35px">
+                                            {{paymentDetail.paymentAmount | number}}<span>{{ paymentDetail.jobId ? '円' : ''}}</span>
+                                        </td>
+                                        <td class="gray-text new-ui v2" style="width: 150px ; text-align: right; font-size:12px;height:35px">
+                                            {{paymentDetail.withholdingTaxAmount | number}}<span>{{ paymentDetail.jobId ? '円' : ''}}</span>
+                                        </td>
+                                        <td class="gray-text new-ui v2" style="width: 190px ; text-align: right; font-size:12px;height:35px">
+                                            {{paymentDetail.ccServiceUsageFee | number}}<span>{{ paymentDetail.jobId ? '円' : ''}}</span>
+                                        </td>
+                                        <td class="gray-text new-ui v2" style="text-align: center; font-size:12px">
+                                            {{paymentDetail.jobId}}
+                                        </td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div><!-- offer-box -->
+                    </div><!-- area-wrap -->
+                </div>
+            </div><!-- area-all -->
+</article>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0"
+            marginwidth="0"></iframe>
+</noscript>
+</body>
+</html>

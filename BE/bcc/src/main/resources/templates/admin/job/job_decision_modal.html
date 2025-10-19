@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="decision_modal">
+			<script type="text/ng-template" id="job_decision_modal">
+				<div class="block" ng-init="ctrl.init()">
+					<form  name="forms.form" novalidate="">
+						<div class="modal-header">承認します</div>
+						<section class="modal-body form">
+							<section ng-show="true">
+								<div><p style="width:240px;">サービス利用料 <br>キャスト手数料</p></div>
+								<div>
+									<label ng-repeat="(key, value) in ctrl.serviceCastFeeFlag">
+										<input type="radio" ng-model="ctrl.serviceCastFeeValue" ng-value="{{key}}"/>&nbsp;
+										<span style="padding-right:15px; font-weight: normal; margin-right:100px">{{value}}</span>&nbsp;&nbsp;
+									</label>
+								</div>
+							</section>
+							<section>
+								<div><p style="width:240px;">案件を承認します<br />システム利用料無料人数（半角数字）<br />を設定してください</p></div>
+								<div>
+									<input class="form-control" type="text" ng-model="ctrl.job.passLevel" required="" ng-pattern="/^[0-9-]+$/" style="width:30%;float:left;margin-right:16px;" maxlength='4' />人分なし
+									<p ng-if="ctrl.job.passLevelInvalid" class="validateErr">※ 1000までしか入力できません</p>
+								</div>            
+							</section>
+					
+							<section>
+								<p style="margin: 20px;">オファーのジャンルを設定してください</p>
+								<ul style="margin: 0px;padding: 0px;" class="model-tag-ul">
+									<li ng-repeat="genre in ctrl.genre" class="custom-checkbox" style="padding: 0 10px;">
+										<input type="checkbox" id="genre_{{genre.id}}" ng-model="genre.checked" custom-checkbox="" ng-click="ctrl.clickCheckBox(genre.id)" />
+										<label for="genre_{{genre.id}}">{{genre.label}}</label>
+									</li>
+								</ul>
+							</section>
+
+							<!--HBLAB 20210301 Get data for audition and audition external link flag-->
+							<section ng-show="true">
+								<div><p style="width:240px;">オーディション</p></div>
+								<div>
+									<label ng-repeat="(key, value) in ctrl.auditionFlag">
+										<input type="radio" ng-model="ctrl.auditionFlagValue" ng-value="{{value}}"/>&nbsp;
+										<span style="padding-right:15px; font-weight: normal;">{{key}}</span>&nbsp;&nbsp;
+									</label>
+								</div>
+							</section>
+
+							<section ng-show="true" ng-if="ctrl.auditionFlagValue == 1">
+								<div><p style="width:240px;">オーディション(外部リンク)</p></div>
+								<div>
+									<div>
+										<label ng-repeat="(key, value) in ctrl.auditionExternalLink">
+											<input type="radio" ng-model="ctrl.auditionExternalLinkValue" ng-value="{{value}}" ng-click="ctrl.checkURLReference(ctrl.auditionExternalLinkValue)"/>&nbsp;
+											<span style="padding-right:15px; font-weight: normal;">{{key}}</span>&nbsp;&nbsp;
+										</label>
+									</div>
+									<div style="position: absolute;" ng-if="!ctrl.isValidauditionExternalLink"><p class="text-error">参考URLを設定してください</p></div>
+								</div>
+							</section>
+							<!--HBLAB 20210301 End-->
+
+							<section ng-if="ctrl.job.jobType == 0">
+								<div><p style="width:240px;">オファーの公開範囲を設定してください</p></div>
+								<div>
+									<label ng-repeat="(key, value) in ctrl.displayRange">
+										<input type="radio" ng-model="ctrl.rangeValue" ng-value="{{value}}"/>&nbsp;
+										<span style="padding-right:15px; font-weight: normal;">{{key}}</span>&nbsp;&nbsp;
+									</label>
+								</div>
+							</section>
+
+							<section ng-if="ctrl.job.jobType == 0">
+								<div><p style="width:240px;">公開除外ユーザータグ <br>（カンマ区切りテキスト) </p></div>
+								<div>
+									<div style="width: 528px">
+										<input ng-change="ctrl.checkTagInput()" class="form-control" type="text" style="width: 528px; height: 50px; margin-left: -9px" placeholder="223,224,225" ng-model="ctrl.tagNotPublic"/>
+									</div>
+									<div style="margin-top: 10px; color: red" ng-if="ctrl.isValidGenreTagInput == false">タグはカンマ区切りで半角数字を入力してください。</div>
+								</div>
+							</section>
+					
+							<section ng-show="ctrl.rangeValue == 2" ng-if="ctrl.job.jobType == 0">
+								<p style="margin: 20px;">エージェント</p>
+								<ul style="margin: 0px;padding: 0px;" class="model-tag-ul">
+									<li class="custom-checkbox" style="padding: 0 10px;">
+										<input type="checkbox" id="agency_all" ng-model="ctrl.agencyall.checked" custom-checkbox="" ng-change="ctrl.toggleAllAgent()" />
+										<label for="agency_all">全てにチェック</label>
+									</li>
+								</ul>
+					
+								<ul style="margin: 0px;padding: 0px;" class="model-tag-ul">
+									<li ng-repeat="agency in ctrl.agencyList" class="custom-checkbox" style="padding: 0 10px;">
+										<input type="checkbox" id="agency_{{agency.code}}" ng-model="agency.checked" custom-checkbox="" ng-change="ctrl.checkToSubmit(agency, 'agency')" />
+										<label for="agency_{{agency.code}}">[{{agency.code}}] {{agency.name}}</label>
+									</li>
+								</ul>
+							</section>
+					
+							<section ng-show="ctrl.rangeValue == 2" ng-if="ctrl.job.jobType == 0">
+								<p style="margin: 20px;">プロダクション</p>
+								<ul style="margin: 0px;padding: 0px;" class="model-tag-ul">
+									<li class="custom-checkbox" style="padding: 0 10px;">
+										<input type="checkbox" id="production_all" ng-model="ctrl.productionall.checked" custom-checkbox="" ng-change="ctrl.toggleAllProduction()" />
+										<label for="production_all">全てにチェック</label>
+									</li>
+								</ul>
+					
+								<ul style="margin: 0px;padding: 0px;" class="model-tag-ul">
+									<li ng-repeat="production in ctrl.productionList" class="custom-checkbox" style="padding: 0 10px;">
+										<input type="checkbox" id="production_{{production.code}}" ng-model="production.checked" custom-checkbox="" ng-change="ctrl.checkToSubmit(production, 'production')" />
+										<label for="production_{{production.code}}">[{{production.code}}] {{production.name}}</label>
+									</li>
+								</ul>
+							</section>
+						</section>
+					
+						<div class="modal-footer">
+							<a class="btn btn-pink" ng-disabled="!ctrl.canSubmit || ctrl.job.passLevelInvalid || forms.form.$error.pattern || !ctrl.isValidauditionExternalLink" bootstrap-confirm="ctrl.save()" confirm-header="承認します" confirm-message="システム利用料無料人数を{{ctrl.job.passLevel}}人に設定します。よろしいですか？" >
+								<span class="add-on entypo-upload-cloud icon-l" ng-disabled="!ctrl.canSubmit || !ctrl.isValidauditionExternalLink"></span> 保存
+							</a>
+							<a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()" confirm-header="承認します" confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル</a>
+						</div>
+					</form>
+				</div>
+			</script>
+		</div>
+	</body>
+</html>

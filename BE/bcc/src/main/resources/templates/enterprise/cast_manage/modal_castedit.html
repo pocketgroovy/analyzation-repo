@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>トップ｜プロダクション機能</title>
+		<link rel="stylesheet" href="/css/enterprise/style.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+	</head>
+	<body>
+		<th:block th:fragment="cast_edit">
+			<link rel="stylesheet" href="/css/enterprise/modal_castedit.css" />
+			<script type="text/ng-template" id="cast_edit">
+				<div class="area-modal area-modal--sp-nopadding" ng-init="ctrl.init()">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+						<h2 class="area-modal__h">キャスト情報の編集</h2>
+					</div>
+
+					<div class="prt-castedit">
+						<!-- <p class="prt-castedit_red">※は必須項目です</p> -->
+						<form class="area-modalform" name="castForm">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">メールアドレス<br />（ログインID）</p>
+										<p class="prt-modalformlist__hcaption">半角英数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<input name="email" type="email" placeholder="test@bijin-co.jp" ng-required="true" ng-model="ctrl.cast.email" />
+										</div>
+										<p class="prt-formlist__inputcaption">同一のメールアドレスで複数のアカウント登録はできません。</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">ログインパスワード</p>
+										<p class="prt-modalformlist__hcaption">半角英数字8文字以上</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<input name="password" type="password" placeholder="password" maxlength="20" minlength="8" ng-model="ctrl.cast.password" autocomplete="new-password" />
+										</div>
+										<p class="prt-formlist__inputcaption">パスワードは表示されません。パスワードを忘れた場合は再登録が必要です。</p>
+									</div>
+								</li>
+							</ul>
+						</form>
+
+						<h3 class="prt-castedit__h3">公開プロフィール情報</h3>
+						<form action="" class="area-modalform" name="aform">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">キャスト名<span class="prt-modalformlist__required">必須</span></p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<input name="name" type="text" placeholder="キャスト名" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" ng-required="true" ng-model="ctrl.cast.name" />
+										</div>
+										<p class="prt-modalformlist__hcaption">芸名・グループ名・ニックネーム</p>
+										<p class="prt-formlist__inputerror" ng-show="ctrl.cast.name == null">* キャスト名を入力してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">プロフィール画像<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">JPG/GIF/PNG 10MB以下</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<ul class="prt-imgselect" style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px">
+											<li class="prt-imgselect__item">
+												<div id="bustShot" name="bmsImageHash1" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="20" data-max-file-length="1" data-init-subdir="" ng-required="true" ng-model="ctrl.cast.bmsImageHash1" >
+													<label for="bmsImageHash1" class="img-label prt-imgselect__label">
+														<p class="prt-imgselect__text">ドラッグ＆ドロップで画像を追加</p>
+														<p class="prt-imgselect__btn">ファイルを選択</p>
+													</label>
+												</div>
+												<p class="prt-formlist__inputerror" ng-show="aform.bmsImageHash1.$error.required ">* 画像を選択してください</p>
+											</li>
+
+											<li class="prt-imgselect__item">
+												<div id="fullBodyShot" name="image2" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="20" data-max-file-length="1" data-init-subdir="" ng-required="false" ng-model="ctrl.cast.image2" >
+													<label for="image2" class="img-label prt-imgselect__label">
+														<p class="prt-imgselect__text">ドラッグ＆ドロップで画像を追加</p>
+														<p class="prt-imgselect__btn">ファイルを選択</p>
+													</label>
+												</div>
+											</li>
+											<li class="prt-imgselect__item" style="margin-left: 0">
+												<div id="addImage1" name="image3" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="20" data-max-file-length="1" data-init-subdir="" ng-required="false"ng-model="ctrl.cast.image3" >
+													<label for="image3" class="img-label prt-imgselect__label">
+														<p class="prt-imgselect__text">ドラッグ＆ドロップで画像を追加</p>
+														<p class="prt-imgselect__btn">ファイルを選択</p>
+													</label>
+												</div>
+											</li>
+
+											<li class="prt-imgselect__item">
+												<div id="addImage2" name="image4" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="20" data-max-file-length="1" data-init-subdir="" ng-required="false" ng-model="ctrl.cast.image4" >
+													<label for="image4" class="img-label prt-imgselect__label">
+														<p class="prt-imgselect__text">ドラッグ＆ドロップで画像を追加</p>
+														<p class="prt-imgselect__btn">ファイルを選択</p>
+													</label>
+												</div>
+											</li>
+										</ul>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">生年月日</p>
+									</div>
+									<div class="prt-modalformlist__td" ng-init="ctrl.initBirthday()">
+										<div class="prt-forminput3col">
+
+											<!--/* year */-->
+											<label class="prt-formselect" for="todofuken-living-year">
+												<select id="todofuken-living-year" name="birthYear" ng-options="year for year in ctrl.year" ng-required="false" ng-model="ctrl.tmp.birthYear"></select>
+											</label><!-- .prt-formselect -->
+											<span class="prt-forminput3col__unit">年</span>
+
+											<!--/* month */-->
+											<label class="prt-formselect" for="todofuken-living-month">
+												<select id="todofuken-living-month" name="birthMonth" ng-init="ctrl.birthCheck(ctrl.cast.birthdate,'month')" ng-options="month for month in ctrl.month" ng-required="false" ng-model="ctrl.tmp.birthMonth"></select>
+											</label><!-- .prt-formselect -->
+											<span class="prt-forminput3col__unit">月</span>
+
+											<!--/* day */-->
+											<label class="prt-formselect" for="todofuken-living-day">
+												<select id="todofuken-living-day" name="birthDay" ng-init="ctrl.birthCheck(ctrl.cast.birthdate,'day')" ng-options="day for day in ctrl.day" ng-required="false" ng-model="ctrl.tmp.birthDay"></select>
+											</label><!-- .prt-formselect -->
+											<span class="prt-forminput3col__unit">日</span>
+
+											<!--/* clear_button */-->
+											<input type="button" value="クリア" ng-click="ctrl.birthReset()"/>
+										</div>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">性別</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__radio">
+											<div class="prt-modalformlist__radio-release">
+												<th:block th:each="gender : ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.Cast).GENDERS}">
+													<input th:id="|gender_${gender.key}|" name="gender" type="radio" class="radio-input" th:attr="ng-value='\'' + ${gender.key} + '\'',ng-click='ctrl.input(\''+ ${gender.key} + '\')'" ng-required="false" ng-model="ctrl.gender" />
+													<label th:for="|gender_${gender.key}|" th:text="${gender.value}"></label>
+												</th:block>
+											</div>
+										</div>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">居住地国</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<label class="prt-formselect" for="todofuken-living">
+											<select id="todofuken-living"name="country" ng-required="false" ng-model="ctrl.cast.country">
+												<option ng-repeat="(key, value) in ctrl.countryValue" ng-value="key" ng-selected="key == ctrl.cast.country">{{value}}</option>
+											</select>
+										</label>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">出身都道府県	</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<label class="prt-formselect" for="todofuken-birth">
+											<select id="todofuken-birth" name="prefectureId" ng-options="prefecture.key as prefecture.value for prefecture in ctrl.birthplaceValue" ng-required="false" ng-model="ctrl.cast.prefectureId"></select>
+										</label><!-- .prt-formselect -->
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">職業</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<label class="prt-formselect" for="select-job">
+											<select id="select-job" name="occupation" ng-options="occupation for occupation in ctrl.occupationValue" ng-required="false" ng-model="ctrl.cast.occupation"></select>
+										</label><!-- .prt-formselect -->
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">職業詳細</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<input name="occupationDetail" type="text" placeholder="広告代理店" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).OCCUPATION_DETAIL_MAX_LENGTH}" ng-model="ctrl.cast.occupationDetail" />
+										</div>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">身長</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input short flex-end">
+											<input name="height" type="text" required="false" placeholder="165" pattern="^[0-9]+$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).HEIGHT_MAX_LENGTH}" ng-model="ctrl.cast.height" />
+											<p class="prt-modalformlist__input-unit">cm</p>
+										</div>
+										<p class="prt-formlist__inputerror" ng-show="castForm.height.$error.pattern">* 有効な形式ではありません</p>
+									</div>
+								</li>
+							</ul>
+						</form>
+
+						<h3 class="prt-castedit__h3">プロフィール詳細（略歴）</h3>
+						<form action="" class="area-modalform">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">キャッチコピー<br />（1行説明）</p>
+										<p class="prt-modalformlist__hcaption">30文字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<input type="text" ng-model="ctrl.cast.catchCopy" placeholder="スキルやどんな人物かをひとことで（30文字）" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).CATCH_COPY_MAX_LENGTH}" />
+										</div>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">自己PR<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">30文字以上</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__textarea">
+											<textarea name="myAppeal" rows="4" placeholder="自己PR文を記入してください。できる限り多くのクライアントの目に留まるように特技や資格など自身をもってアピール出来るものは全て入力すると検索キーワードにヒットしやすいです。" ng-minlength="30" ng-model-options="{ allowInvalid: true }" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).MYAPPEAL_MAX_LENGTH}" ng-required="true" ng-model="ctrl.cast.myAppeal"></textarea>
+										</div>
+										<p class="prt-formlist__inputcaption-right">現在の文字数：{{ctrl.cast.myAppeal.length}}</p>
+										<p class="prt-formlist__inputcaption">
+											※30文字以上入力してください。<br />
+											※できる限り多くのクライアントの目に留まるように、
+											特技や資格など自身をもってアピール出来るものは全て入力すると検索キーワードにヒットしやすいです。<br />
+										</p>
+										<p class="prt-formlist__inputerror" ng-show="form.myAppeal.$error.required">* 自己PRを入力してください</p>
+										<p class="prt-formlist__inputerror" ng-show="ctrl.cast.myAppeal.length < 30">* 30文字以上入力してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">希望ジャンル<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">一つ以上を選択してください<br />複数選択可</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<ul class="prt-formcheckboxs prt-formcheckboxs--2col" th:attr="ng-init='ctrl.castGenre='+${castGenre}">
+											<li class="prt-formcheckboxs__item" ng-repeat="genre in ctrl.castGenre">
+												<input id="genre_{{genre.id}}" type="checkbox" ng-init="ctrl.tmp.castGenreIds[genre.id] = ctrl.containsGenreId(genre, ctrl.cast.castGenreIdList)" ng-model="ctrl.tmp.castGenreIds[genre.id]" />
+												<label for="genre_{{genre.id}}">{{genre.name}}</label>
+											</li>
+										</ul>
+										<p class="prt-formlist__inputerror" ng-show="!ctrl.checkBoxValidate(ctrl.tmp.castGenreIds)">* 希望ジャンルを選択してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">活動希望都道府県<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">一つ以上を選択してください<br />複数選択可</p>
+									</div>
+									<div class="prt-modalformlist__td">
+
+										<!--/* 全国 */-->
+										<ul class="prt-formcheckboxs prt-formcheckboxs--4col">
+											<li class="prt-formcheckboxs__item">
+												<input id="pref_all" name="wishWorkAll" type="checkbox" ng-change="ctrl.prefectureAll()" ng-model="ctrl.wishWorkAll" />
+												<label for="pref_all">全国</label>
+											</li>
+										</ul>
+
+										<ul class="prt-formcheckboxs prt-formcheckboxs--4col">
+											<li class="prt-formcheckboxs__item" ng-repeat="prefecture in ctrl.prefectureGroupValue">
+												<input id="pref_{{prefecture.key}}" name="wishWorkPrefectureId" type="checkbox" value="{{prefecture.key}}" ng-change="ctrl.selectWishPrefecture()" ng-model="ctrl.tmp.wishWorkPrefectureIds[prefecture.key]" />
+												<label for="pref_{{prefecture.key}}">{{prefecture.value}}</label>
+											</li>
+										</ul>
+										<p class="prt-formlist__inputerror" ng-show="!ctrl.checkBoxValidate(ctrl.tmp.wishWorkPrefectureIds)">* 活動希望都道府県を選択してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">活動経験<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">一つ以上を選択してください<br />複数選択可</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<ul class="prt-formcheckboxs prt-formcheckboxs--3col">
+											<li class="prt-formcheckboxs__item" th:each="experience, stat : ${T(jp.cloudcasting.bijin.portal.Constants.Model).CHECK_ITEMS}">
+												<input th:id="|experience_${stat.index}|" name="experience" type="checkbox" th:attr="ng-model='ctrl.tmp.experiences[\'' + ${experience.key} + '\']', ng-init='ctrl.tmp.experiences[\'' + ${experience.key} + '\'] = ctrl.containsExperience(ctrl.cast.experience, \'' + ${experience.key} + '\')'" />
+												<label th:for="|experience_${stat.index}|" th:text="${experience.key}">{{value}}</label>
+											</li>
+										</ul>
+										<p class="prt-formlist__inputerror" ng-show="!ctrl.checkBoxValidate(ctrl.tmp.experiences)">* 活動経験を選択してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">出演実績<span class="prt-modalformlist__required">必須</span></p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__textarea">
+											<textarea name="performance" placeholder="過去に出演した実績など" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).MYAPPEAL_MAX_LENGTH}" ng-required="true" ng-model="ctrl.cast.performance"></textarea>
+											<p class="prt-formlist__inputerror" ng-show="form.performance.$error.required">* 出演実績を入力してください</p>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</form>
+
+						<h3 class="prt-castedit__h3">限定公開情報<span class="prt-castedit__h3-small">※ログインしたクライアントのみ表示される情報です</span></h3>
+						<form action="" class="area-modalform">
+							<ul class="prt-modalformlist">
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th"><p class="prt-modalformlist__h">結婚</p></div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__radio">
+											<div class="prt-modalformlist__radio-release">
+												<div class="prt-formradios">
+													<th:block th:each="marriageType : ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.Cast).MARRIAGE_TYPES}">
+														<div class="prt-formradios__item">
+															<input th:id="|marriage_${marriageType.value}|" name="marriage" type="radio" class="radio-input" ng-model="ctrl.hasMarriage" th:attr="ng-value='\''+ ${marriageType.value} + '\'',ng-click='ctrl.inputHasMarriage(\'' + ${marriageType.value} + '\')'" />
+															<label th:for="|marriage_${marriageType.value}|" th:text="${marriageType.key}"></label>
+														</div>
+													</th:block>
+												</div>
+											</div>
+										</div>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th"><p class="prt-modalformlist__h">こども</p></div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__radio">
+											<div class="prt-modalformlist__radio-release">
+												<div class="prt-formradios">
+													<th:block th:each="hasChildren : ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.Cast).HAS_CHILDREN}">
+														<div class="prt-formradios__item">
+															<input th:id="|has_child_${hasChildren.value}|" name="child" type="radio" class="radio-input" ng-model="ctrl.hasChild" th:attr="ng-value='\'' + ${hasChildren.value} + '\'',ng-click='ctrl.inputHasChild(\'' + ${hasChildren.value} + '\')'" />
+															<label th:for="|has_child_${hasChildren.value}|" th:text="${hasChildren.key}"></label>
+														</div>
+													</th:block>
+												</div><!-- .prt-formradios -->
+											</div>
+										</div>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">体重</p>
+										<p class="prt-modalformlist__hcaption">半角数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input short flex-end">
+											<input name="weight" type="text" placeholder="00" pattern="^[0-9]+$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).HEIGHT_MAX_LENGTH}" ng-model="ctrl.cast.weight" />
+											<p class="prt-modalformlist__input-unit">kg</p>
+										</div>
+										<p class="prt-formlist__inputerror" ng-show="form.weight.$error.pattern">* 有効な形式ではありません</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">スリーサイズ</p>
+										<p class="prt-modalformlist__hcaption">半角数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<div class="prt-forminput3col">
+												<span class="prt-forminput3col__label">B</span>
+												<input name="bust" type="text" placeholder="バスト" ng-pattern="/^[0-9]+$/" ng-model="ctrl.cast.bust" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).HEIGHT_MAX_LENGTH}" />
+												<p class="prt-modalformlist__input-unit">cm</p>
+												<span class="prt-forminput3col__label">W</span>
+												<input name="waist" type="text" placeholder="ウエスト" ng-pattern="/^[0-9]+$/" ng-model="ctrl.cast.waist" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).HEIGHT_MAX_LENGTH}" />
+												<p class="prt-modalformlist__input-unit">cm</p>
+												<span class="prt-forminput3col__label">H</span>
+												<input name="hip" type="text" placeholder="ヒップ" ng-pattern="/^[0-9]+$/" ng-model="ctrl.cast.hip" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).HEIGHT_MAX_LENGTH}" />
+												<p class="prt-modalformlist__input-unit">cm</p>
+											</div><!-- .prt-forminput3col -->
+											<p class="prt-formlist__inputerror" ng-show="form.bust.$error.pattern">* バストが有効な形式ではありません</p>
+											<p class="prt-formlist__inputerror" ng-show="form.waist.$error.pattern">* ウエストが有効な形式ではありません</p>
+											<p class="prt-formlist__inputerror" ng-show="form.hip.$error.pattern">* ヒップが有効な形式ではありません</p>
+										</div>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">靴のサイズ</p>
+										<p class="prt-modalformlist__hcaption">半角数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input short flex-end">
+											<input name="shoeSize" type="text" placeholder="24.5" pattern="^[0-9\.]+$" ng-model="ctrl.cast.shoeSize" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).SHOE_SIZE_MAX_LENGTH}" />
+											<p class="prt-modalformlist__input-unit">cm</p>
+										</div>
+										<p class="prt-formlist__inputerror" ng-show="form.shoeSize.$error.pattern">* 有効な形式ではありません</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th"><p class="prt-modalformlist__h">所属プロダクション</p></div>
+									<div class="prt-modalformlist__td" th:text="${user.user.name}">xxxxxxxxxxxx</div>
+								</li>
+							</ul>
+						</form>
+
+						<h3 class="prt-castedit__h3">ご本人確認情報<span class="prt-castedit__h3-small">※緊急時に連絡が取れるご本人または、マネージャーなど管理者の情報を入力ください。</span></h3>
+						<form action="" class="area-modalform">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">本名<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">漢字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<span class="prt-formname__label">姓</span>
+											<input name="lastName" type="text" placeholder="姓" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" ng-required="true" ng-model="ctrl.cast.lastName" />
+											<span class="prt-formname__label">名</span>
+											<input name="firstName" type="text" placeholder="名" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" ng-required="true" ng-model="ctrl.cast.firstName" />
+										</div>
+										<p class="prt-formlist__inputerror" ng-show="form.lastName.$error.required || form.firstName.$error.required">* 本名を入力してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">本名フリガナ<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">カタカナ</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<span class="prt-formname__label">セイ</span>
+											<input name="lastNameKana" type="text" placeholder="セイ" ng-model="ctrl.cast.lastNameKana" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" required="true" />
+											<span class="prt-formname__label">メイ</span>
+											<input name="firstNameKana" type="text" placeholder="メイ" ng-model="ctrl.cast.firstNameKana" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" required="true" />
+										</div>
+										<p class="prt-formlist__inputerror" ng-show="form.lastNameKana.$error.required || form.firstNameKana.$error.required">* 本名フリガナ（カタカナ）を入力してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">電話番号<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">半角数字（ハイフンなし）</p>
+									</div>
+									<div class="prt-modalformlist__td">
+
+										<div class="prt-modalformlist__input">
+											<input name="tel" type="tel" placeholder="09012345678" pattern="^[0-9]+$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).TEL_FAX_MAX_LENGTH}" ng-required="true" ng-model="ctrl.cast.tel" />
+										</div>
+										<p class="prt-formlist__inputerror" ng-show="form.tel.$error.required">* 電話番号を入力してください</p>
+										<p class="prt-formlist__inputerror" ng-show="form.tel.$error.pattern">* 有効な形式ではありません</p>
+										<p class="prt-formlist__inputerror" ng-show="form.tel.$error.maxlength">* 入力可能数を超えています</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">住所</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<ul class="prt-formtdtable">
+												<li class="prt-formtdtable__item">
+													<div class="prt-formtdtable__th">〒</div>
+													<div class="prt-formtdtable__td">
+														<div class="prt-forminput3col">
+															<input name="zipFront" type="text" placeholder="105" pattern="^[0-9]{3}$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ZIP1_MAX_LENGTH}" ng-required="false" ng-model="ctrl.cast.zipFront" ng-blur="ctrl.getYubinbango()" />
+															<span class="prt-forminput3col__unit">ー</span>
+															<input name="zipRear" type="text" placeholder="0011" pattern="^[0-9]{4}$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ZIP2_MAX_LENGTH}" ng-required="false" ng-model="ctrl.cast.zipRear" ng-blur="ctrl.getYubinbango()" />
+															<input style="width: unset; font-size: 14px" type="button" value="住所自動入力" ng-click="ctrl.getAddressFromzipcode()"/>
+														</div>
+														<p class="prt-formlist__inputerror" ng-if="!form.zipFront.$error.required &amp;&amp; !form.zipRear.$error.required" ng-show="form.zipFront.$error.pattern || form.zipRear.$error.pattern">* 有効な形式ではありません</p>
+													</div>
+												</li>
+
+												<li class="prt-formtdtable__item">
+													<div class="prt-formtdtable__th">都道府県</div>
+													<div class="prt-formtdtable__td">
+														<label class="prt-formselect" for="address-todofuken">
+															<select id="address-todofuken" name="currentPrefecturesId" ng-options="prefecture.key as prefecture.value for prefecture in ctrl.prefectureGroupValueForEnterprise" ng-required="false" ng-model="ctrl.cast.currentPrefecturesId"></select>
+														</label><!-- .prt-formselect -->
+													</div>
+												</li>
+
+												<li class="prt-formtdtable__item">
+													<div class="prt-formtdtable__th">市区町村</div>
+													<div class="prt-formtdtable__td">
+														<div class="prt-formlist__inputtext">
+															<input name="address1" type="text" placeholder="港区芝公園4-6-8" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ADDRESS_MAX_LENGTH}" ng-model="ctrl.cast.address1" />
+														</div>
+													</div>
+												</li>
+
+												<li class="prt-formtdtable__item">
+													<div class="prt-formtdtable__th"> 建物名</div>
+													<div class="prt-formtdtable__td">
+														<div class="prt-formlist__inputtext">
+															<input name="address2" type="text" placeholder="bijin-BLDG." th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ADDRESS_MAX_LENGTH}" ng-model="ctrl.cast.address2" />
+														</div>
+													</div>
+												</li>
+											</ul><!-- .prt-formtdtable -->
+										</div>
+									<!-- <div class="prt-modalformlist__input">-->
+									<!-- 	<input type="text" />-->
+									<!-- </div>-->
+									</div>
+								</li>
+							</ul>
+						</form>
+
+						<!--/*
+						<h3 class="prt-castedit__h3">親権者情報（非公開）</h3>
+						<form action="" class="area-modalform">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th"><p class="prt-modalformlist__h">親権者氏名</p></div>
+									<div class="prt-modalformlist__td">{{ctrl.cast.protectorName}}</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th"><p class="prt-modalformlist__h">親権者住所</p></div>
+									<div class="prt-modalformlist__td">{{ctrl.cast.protectorAddress}}</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th"><p class="prt-modalformlist__h">親権者電話番号</p></div>
+									<div class="prt-modalformlist__td">{{ctrl.cast.protectorTel}}</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th"><p class="prt-modalformlist__h">親権者メールアドレス</p></div>
+									<div class="prt-modalformlist__td">{{ctrl.cast.protectorEmail}}</div>
+								</li>
+							</ul>
+						</form>
+						*/-->
+
+						<h3 class="prt-castedit__h3">SNS情報</h3>
+						<form class="area-modalform" name="form" style="margin-bottom: 0">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">Instagram</p>
+										<p class="prt-modalformlist__hcaption">半角英数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+
+										<div class="prt-modalformlist__input">
+											<p class="prt-modalformlist__input-text">ユーザーネーム</p>
+											<input name="instagramAccount" type="text" placeholder="bijinandco" pattern="^[.\w]+$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).INSTAGRAM_USERNAME_MAX_LENGTH}" ng-model="ctrl.cast.instagramAccount" />
+										</div>
+
+										<div class="prt-modalformlist__input">
+											<p class="prt-modalformlist__input-text">フォロワー数</p>
+											<input name="instagramFollowerCount" type="text" placeholder="500" pattern="^[0-9]+$" ng-model="ctrl.cast.instagramFollowerCount" />
+										</div>
+
+										<p class="prt-modalformlist__hcaption">※フォロワー数は定期的にCLOUDCASTINGによって最新数値に更新されます。</p>
+										<p class="prt-formlist__inputerror" ng-show="form.instagramAccount.$error.pattern || form.instagramAccount.$error.pattern">* ユーザーネームが有効な形式ではありません</p>
+										<p class="prt-formlist__inputerror" ng-show="form.instagramFollowerCount.$error.pattern || form.instagramFollowerCount.$error.pattern">* フォロワー数が有効な形式ではありません</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">Twitter</p>
+										<p class="prt-modalformlist__hcaption">半角英数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+
+										<div class="prt-modalformlist__input">
+											<p class="prt-modalformlist__input-text">ユーザーネーム</p>
+											<input name="twitterName" type="text" placeholder="cloudcasting_cc" pattern="^[\w]+$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).TWITTER_USERNAME_MAX_LENGTH}" ng-model="ctrl.cast.twitterName" />
+										</div>
+
+										<div class="prt-modalformlist__input">
+											<p class="prt-modalformlist__input-text">フォロワー数</p>
+											<input name="twitterFollowerCount" type="text" placeholder="500" pattern="^[0-9]+$" ng-model="ctrl.cast.twitterFollowerCount" />
+										</div>
+										<p class="prt-modalformlist__hcaption">※フォロワー数は定期的にCLOUDCASTINGによって最新数値に更新されます。</p>
+										<p class="prt-formlist__inputerror" ng-show="form.twitterName.$error.pattern || form.twitterName.$error.pattern">* ユーザーネームが有効な形式ではありません</p>
+										<p class="prt-formlist__inputerror" ng-show="form.twitterFollowerCount.$error.pattern || form.twitterFollowerCount.$error.pattern">* フォロワー数が有効な形式ではありません</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">YouTube</p>
+										<p class="prt-modalformlist__hcaption">半角英数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+
+										<div class="prt-modalformlist__input">
+											<p class="prt-modalformlist__input-text">チャンネルURL</p>
+											<input name="youtubeChannelUrl" type="text" placeholder="https://www.youtube.com/channel/xxxxxxxxxx" pattern="^(http|https)://(www.youtube.com|youtube.com)\/.*$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).YOUTUBE_CHANNEL_URL_MAX_LENGTH}" ng-model="ctrl.cast.youtubeChannelUrl" />
+										</div>
+
+										<div class="prt-modalformlist__input">
+											<p class="prt-modalformlist__input-text">チャンネル登録数</p>
+											<input name="youtubeChannelRegisteredCount" type="text" placeholder="500" pattern="^[0-9]+$" ng-model="ctrl.cast.youtubeChannelRegisteredCount" />
+										</div>
+
+										<p class="prt-formlist__inputerror" ng-show="form.youtubeChannelUrl.$error.pattern || form.youtubeChannelUrl.$error.pattern">* チャンネルURLが有効な形式ではありません</p>
+										<p class="prt-formlist__inputerror" ng-show="form.youtubeChannelRegisteredCount.$error.pattern || form.youtubeChannelRegisteredCount.$error.pattern">* チャンネル登録数が有効な形式ではありません</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">TikTok</p>
+										<p class="prt-modalformlist__hcaption">半角英数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+
+										<div class="prt-modalformlist__input">
+											<p class="prt-modalformlist__input-text">ユーザー名</p>
+											<input name="tiktokUserId" type="text" placeholder="" pattern="^[.\w]+$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).TIKTOK_USER_ID_MAX_LENGTH}" ng-model="ctrl.cast.tiktokUserId" />
+										</div>
+
+										<div class="prt-modalformlist__input">
+											<p class="prt-modalformlist__input-text">フォロワー数</p>
+											<input name="tiktokFollowerCount" type="text" placeholder="500" pattern="^[0-9]+$" ng-model="ctrl.cast.tiktokFollowerCount" />
+										</div>
+
+										<p class="prt-formlist__inputerror" ng-show="form.tiktokUserId.$error.pattern || form.tiktokUserId.$error.pattern">* ユーザー名が有効な形式ではありません</p>
+										<p class="prt-formlist__inputerror" ng-show="form.tiktokFollowerCount.$error.pattern || form.tiktokFollowerCountt.$error.pattern">* フォロワー数が有効な形式ではありません</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">出演動画</p>
+										<p class="prt-modalformlist__hcaption">YouTube URL</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<input name="youtubeUrl" type="text" placeholder="https://youtu.be/xxxxxxxxxx" ng-model="ctrl.cast.youtubeUrl" />
+										</div>
+										<p class="prt-modalformlist__hcaption">※出演する【YouTube】再生ページURLを入力ください。<br />
+										※YouTubeチャンネルのURLはご利用いただけませんのでご了承ください。<br />
+										※利用規約に反する動画は掲載できません。（著作権・肖像権の侵害をしているなど）</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">BLOG</p>
+										<p class="prt-modalformlist__hcaption">半角英数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<input name="blogUrl" type="text" placeholder="https://cloudcasting.jp/" ng-model="ctrl.cast.blogUrl" />
+										</div>
+										<p class="prt-modalformlist__hcaption">※httpもしくはhttpsから始まる個人サイト・ブログのURLを入力してください。</p>
+									</div>
+								</li>
+							</ul>
+						</form>
+						<form class="area-modalform" style="margin-bottom: 0" name="form" ng-if="ctrl.extendWebsites.length > 0">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item" ng-repeat="extendWebsite in ctrl.extendWebsites track by $index">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">ウェブサイト</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="extend-website-formtdtable__th">
+											<p style="margin-right: 20px; font-weight: bold">追加ウェブサイト</p>
+											<p class="prt-formlist__inputcaption" style="margin-top: 0">微博・ミルダムなど</p>
+										</div>
+										<div class="prt-modalformlist__input">
+											<input ng-change="ctrl.validateExtendWebsite()" ng-required="true" maxlength="10" type="text" placeholder="追加するウェブサイト" ng-model="extendWebsite.websiteTitle" />
+										</div>
+										<p class="prt-modalformlist__hcaption">※10文字以内で入力してください。</p>
+										<p class="extend-website-formlist__inputerror" ng-if="!extendWebsite.websiteTitle && (extendWebsite.url || extendWebsite.followerCount)">*入力してください</p>
+
+										<div class="extend-website-formtdtable__th" style="margin-top: 1.8rem">
+											<p style="margin-right: 20px; font-weight: bold">URL</p>
+											<p class="prt-formlist__inputcaption" style="margin-top: 0">プロフィールページなど</p>
+										</div>
+										<div class="prt-modalformlist__input">
+											<input ng-change="ctrl.validateExtendWebsite()" ng-required="true" maxlength="255" type="text" placeholder="https://www.sns.com/channel/xxxxxxxxxx" ng-model="extendWebsite.url" />
+										</div>
+										<p class="prt-modalformlist__hcaption">※255文字以内で入力してください。※httpもしくはhttpsから始まるURLを入力してください。</p>
+										<p class="extend-website-formlist__inputerror" ng-if="!extendWebsite.url && (extendWebsite.websiteTitle || extendWebsite.followerCount)">*入力してください</p>
+										<p class="extend-website-formlist__inputerror" ng-if="extendWebsite.url && !ctrl.isCorrectUrlFormat(extendWebsite.url)">* httpもしくはhttpsから始まるURLを入力してください</p>
+
+										<div class="extend-website-formtdtable__th" style="margin-top: 1.8rem">
+											<p style="margin-right: 20px; font-weight: bold">フォロワー数</p>
+										</div>
+										<div class="prt-modalformlist__input">
+											<input ng-change="ctrl.validateExtendWebsite()" type="text" ng-required="true" maxlength="10" placeholder="500" ng-model="extendWebsite.followerCount" />
+										</div>
+										<p class="prt-modalformlist__hcaption">※半角数字/10文字以内で入力してください/カンマ（,）入力不要。</p>
+										<p class="extend-website-formlist__inputerror" ng-if="!extendWebsite.followerCount && (extendWebsite.websiteTitle || extendWebsite.url)">*入力してください</p>
+										<p class="extend-website-formlist__inputerror" ng-if="extendWebsite.followerCount && !ctrl.isCorrectFollowNumberFormat(extendWebsite.followerCount)">* 有効な形式ではありません</p>
+									</div>
+								</li>
+							</ul>
+						</form>
+
+						<div class="prt-addskill" ng-if="ctrl.extendWebsites.length < 5" style="margin-bottom: 5rem; margin-top: 0">
+							<a href="javascript:void(0)" ng-click="ctrl.addExtendWebsite()"><span>ウェブサイト追加（最大５件）</span></a>
+						</div>
+
+						<h3 class="prt-castedit__h3" ng-if="ctrl.skill.length > 0">スキル情報</h3>
+						<form class="area-modalform" name="form" th:attr="ng-if='ctrl.showSkill[' + ${index} + ']'" th:each="index : ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.Skill).SKILL_INDEXES}">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">ジャンル<span class="prt-modalformlist__required">必須</span></p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<label class="prt-formselect" th:for="|select-skill-genre-${index}|">
+											<select th:id="|select-skill-genre-${index}|" th:name="|skillgenre_${index}|" ng-required="true" ng-options="genre.id as genre.name for genre in ctrl.skillGenre" ng-change="ctrl.selectChange(ctrl.skill.skillGenreId)" th:attr="ng-model='ctrl.skill[' + ${index} + '].skillGenreId'">
+												<option value="">選択してください</option>
+											</select>
+										</label>
+										<p class="prt-formlist__inputerror" th:attr="ng-show='form.skillgenre_' + ${index} + '.$error.required'">* ジャンルを選択してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">スキルタイトル<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">40字まで</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__textarea">
+											<textarea id="" th:name="|title_${index}|" placeholder="イベントの司会・MCを承ります" ng-required="true" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Skill).TITLE_MAX_LENGTH},ng-model='ctrl.skill[' + ${index} + '].title'"></textarea>
+										</div>
+										<p class="prt-modalformlist__hcaption">スキルに合ったタイトルを付けてください。</p>
+										<p class="prt-formlist__inputerror" th:attr="ng-show='form.title_' + ${index} + '.$error.required'">* スキルタイトルを入力してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">参考報酬<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">半角数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input short flex-end">
+											<input th:name="|referencePrice_${index}|" type="text" placeholder="30000" ng-required="true" th:attr="ng-pattern='/^[0-9]+$/',ng-model='ctrl.skill[' + ${index} + '].referencePrice'" />
+										</div>
+										<p class="prt-modalformlist__hcaption">報酬（ギャラ）の参考価格</p>
+										<p class="prt-formlist__inputerror" th:attr="ng-show='form.referencePrice_' + ${index} + '.$error.required'">* 参考報酬を入力してください</p>
+										<p class="prt-formlist__inputerror" th:attr="ng-show='form.referencePrice_' + ${index} + '.$error.pattern'">* 有効な形式ではありません</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">期間または回数<span class="prt-modalformlist__required">必須</span></p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<input th:name="|period_${index}|" type="text" placeholder="2018年10月10日から2019年10月10日まで" ng-required="true" th:attr="ng-model='ctrl.skill[' + ${index} + '].period'" />
+										</div>
+										<p class="prt-modalformlist__hcaption">例）CM契約の場合：３ヶ月、<br />SNS投稿の場合：１回投稿あたり</p>
+										<p class="prt-formlist__inputerror" th:attr="ng-show='form.period_' + ${index} + '.$error.required'">* 期間または回数を入力してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h required">スキルの詳細<span class="prt-modalformlist__required">必須</span></p>
+										<p class="prt-modalformlist__hcaption">100文字まで</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__textarea">
+											<textarea th:name="|detail_${index}|" placeholder="フリーアナウンサーとして活動をしており、記者会見などのイベントからブライダルまで司会・MCを承ることができます。遠方に伺うことも可能。お気軽にオファーください。" ng-required="true" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Skill).DETAIL_MAX_LENGTH},ng-model='ctrl.skill[' + ${index} + '].detail'"></textarea>
+										</div>
+										<p class="prt-modalformlist__hcaption">実際にオファーを受けられる内容を入力してください。<br />わかりやすい言葉で簡潔に具体的な詳細を入力してください。</p>
+										<p class="prt-formlist__inputerror" th:attr="ng-show='form.detail_' + ${index} + '.$error.required'">* スキルの詳細を入力してください</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">実績URL</p>
+										<p class="prt-modalformlist__hcaption">半角英数字</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__input">
+											<input type="text" th:name="|achivementUrl_${index}|" placeholder="https://cloudcasting.jp/" th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_URL+'/'},ng-model='ctrl.skill[' + ${index} + '].achivementUrl'" />
+										</div>
+										<p class="prt-modalformlist__hcaption">実績の実績が確認できるURLを入力してください。<br />Instagram、TwitterなどのSNSも可。</p>
+										<p class="prt-formlist__inputerror" th:attr="ng-show='form.achivementUrl_' + ${index} + '.$error.required'">* 有効な形式ではありません</p>
+									</div>
+								</li>
+
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">注意事項</p>
+										<p class="prt-modalformlist__hcaption">100文字まで</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__textarea">
+											<textarea name="caution" placeholder="例）&#13;&#10;・衣装持参の場合、事前にイメージをご提示ください。&#13;&#10;・過度な露出がある衣装での撮影はお受けいたしかねます。" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Skill).CAUTION_MAX_LENGTH},ng-model='ctrl.skill[' + ${index} + '].caution'"></textarea>
+										</div>
+										<p class="prt-modalformlist__hcaption">オファー内容によって条件を入力してください</p>  
+									</div>
+								</li>
+							</ul>
+						</form>
+
+						<div class="prt-addskill" ng-if="!ctrl.isSkillMax">
+							<a href="javascript:void(0)" ng-click="ctrl.addSkill()"><span>スキルを追加する（最大8件）</span></a>
+						</div>
+
+						<h3 class="prt-castedit__h3">プロフィール公開設定</h3>
+						<form action="" class="area-modalform">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">プロフィール公開設定</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__radio">
+											<div class="prt-modalformlist__radio-release">
+												<input id="release-radio-01" name="release" type="radio" value="公開" class="radio-input" ng-checked="ctrl.cast.isOpenProfile == 1" />
+												<label for="release-radio-01" ng-click="ctrl.cast.isOpenProfile = 1">公開</label>
+											</div>
+											<div class="prt-modalformlist__radio-release">
+												<input id="release-radio-02" name="release" type="radio" value="非公開" class="radio-input" ng-checked="ctrl.cast.isOpenProfile == 0" checked="checked" />
+												<label for="release-radio-02" ng-click="ctrl.cast.isOpenProfile = 0">非公開</label>
+											</div>
+										</div>
+										<div class="prt-modalformlist__attention">【重要】「非公開」を選択すると、クライアントからは見えなくなります。<br />＊指名オファーを受けたい場合「公開」をお選びください。</div>
+									</div>
+								</li>
+							</ul><!-- .prt-modalformlist -->
+							<div class="prt-modalsubmit prt-modalsubmit--disabled" ng-if="!ctrl.validated">
+								<input type="button" value="登録する"/>
+							</div>
+							<div class="prt-modalsubmit" ng-if="ctrl.validated">
+								<input type="button" value="登録する" ng-click="ctrl.save()"/>
+							</div>
+						</form><!-- .area-modalform -->
+					</div><!-- .prt-castedit -->
+				</div><!-- .area-modal -->
+			</script>
+		</th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

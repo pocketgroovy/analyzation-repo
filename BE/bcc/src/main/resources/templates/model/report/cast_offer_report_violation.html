@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/cast_offer_report_violation.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='ViolationReportController as ctrl' th:attr="ng-init='ctrl.report='+${report}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<div class="area-all">
+				<!--/* header */-->
+				<th:block th:include="model/common/header :: header" />
+
+				<div class="area-wrap">
+					<p class="history-head-text">依頼者の違反行為に関する通報</p>
+					<div class="history-report-frame">
+						<div class="history-frame-box">
+							<h2 class="history-frame-box__h">報告内容</h2>
+							<ul class="history-frame-box__b">
+								<li>
+									<p>利用規約等に違反の可能性がある場合は報告をお願いします。</p>
+									<p>報告いただいた内容は、当サイトにて慎重に判断を行い適切に処置いたします。</p>
+									<p>違反するかどうかの判断や結果、違反理由への回答や返信は行なっておりませんので御了承下さい。</p>
+								</li>
+								<li>
+									<label for="" class="history-report-pulldown">
+										<select name="" ng-options="key as value for (key, value) in ctrl.violationReportValue" ng-model="ctrl.violation.violationType" ng-init="ctrl.violation.violationType='0'">
+										</select>
+									</label>
+									<div class="history-frame-box__textarea" >
+										<p class="history-frame-box__text">問題の詳細を入力してください</p>
+										<textarea placeholder="内容が不明瞭な場合は対応できない場合がありますので、なるべく具体的で詳細な内容をご記入お願いします。" ng-model="ctrl.violation.violationDetail" required=""></textarea>
+									</div>
+								</li>
+							</ul>
+							<div class="history-report-bnr">
+								<button class="history-report-bnr__btn btn_orange" ng-click="ctrl.save(ctrl.violation)">違反報告の送信</button>
+							</div>
+						</div>
+					</div>
+				</div><!-- area-wrap -->
+
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

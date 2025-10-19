@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='job'">
+	<body ng-controller='JobListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.agency='+${agency}+';ctrl.role='+${auth.adminRole}+';ctrl.genre='+${genre}+';ctrl.agencyWithCode='+${agencyWithCode}+';ctrl.production='+${production}+';ctrl.paidJobId='+${paidJobId}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="admin/job/job_detail_modal :: detail_modal" />
+			<th:block th:include="admin/job/job_decision_modal :: decision_modal" />
+			<th:block th:include="admin/job/service_fee_modal :: service_fee_modal" />
+			<th:block th:include="admin/job/job_denial_modal :: denial_modal" />
+			<th:block th:include="admin/job/job_edit_modal :: edit_modal" />
+			<th:block th:include="admin/job/job_edit_settlement_complete_auto_message_modal :: job_edit_settlement_complete_auto_message_modal" />
+			<th:block th:include="admin/job/job_cancel_modal :: cancel_modal" />
+			<th:block th:include="admin/job/job_subscriber_modal :: subscriber_modal" />
+			<th:block th:include="admin/job/job_multiple_message_list_modal :: job_multiple_message_list_modal"/>
+			<th:block th:include="admin/job/working_time_edit_modal :: working_time_edit_modal" />
+			<th:block th:include="admin/job/working_time_detail_modal :: working_time_detail_modal" />
+			<th:block th:include="admin/job/job_multiple_message_edit_modal :: job_multiple_message_edit_modal"/>
+			<th:block th:include="admin/subscriber/subscriber_detail_modal :: subscriber_detail_modal" />
+			<th:block th:include="admin/client/client_detail_modal :: detail_modal" />
+			<th:block th:include="admin/client/client_edit_modal :: edit_modal" />
+			<th:block th:include="admin/message/message_details_modal :: details_modal" />
+			<th:block th:include="admin/message/add_fee_modal :: add_fee_modal" />
+			<th:block th:include="admin/subscriber/subscriber_decision_modal :: decision_modal" />
+			<th:block th:include="admin/modal/change_discount_number_modal :: change_discount_number_modal" />
+			<th:block th:include="admin/client/client_cast_favorite :: client_cast_favorite" />
+			<th:block th:include="admin/modal/user_memo_modal :: user_memo_modal" />
+
+			<!-- モーダル END -->
+
+			<header ng-init="ctrl.setGenre(ctrl.genre)">
+				<span class="entypo-folder icon-ll"></span> 案件管理
+			</header>
+
+			<!--案件画面メイン -->
+			<div class="block" >
+				<form name="myForm" ng-submit="ctrl.search()">
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td class="narrow">
+										<div>募集登録数</div>
+										<div class="count">{{ctrl.page.totalElements}} <span>件</span></div>
+										<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" style="margin-top:20px;" ng-click="ctrl.outputCsv()">応募者CSV出力</a>&nbsp;&nbsp;
+										<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" href="/admin/api/jobCsv" style="margin-top:20px;">案件CSV出力</a>
+									</td>
+									<td class="narrow">
+										<div style="margin-bottom:5px; margin-top:25px;">検索
+											<input type="checkbox" ng-model="ctrl.check.nameSelected" />
+											<label>社名</label>
+											<input type="checkbox" ng-model="ctrl.check.kanaSelected" />
+											<label>社名(カナ)</label>
+											<input type="checkbox" ng-model="ctrl.check.agentSelected" />
+											<label>所属</label>
+											<input type="checkbox" ng-model="ctrl.check.jobNameSelected" />
+											<label>オファー名</label>
+											<input type="checkbox" ng-model="ctrl.check.jobIdSelected" />
+											<label>オファーID</label>
+										</div>
+										<div>
+											<input class="form-control" type="text" name="srcReceiveOrderId" value="" ng-pattern="ctrl.client.item == 'id' ? ctrl.hintForId.num : false" placeholder="{{ctrl.hintForId.place}}" ng-model="ctrl.searchText" style="width:60%;float:left;margin-right:16px;" />
+											<a class="btn btn-pink" type="submit" ng-click="ctrl.searchClientName()" ng-disabled="!ctrl.searchText">Search</a>&nbsp;
+											<!--　<a class="btn btn-white" ng-click="ctrl.clear()" >クリア</a>　-->
+										</div>
+										<div style="margin-bottom: 5px;">公開状況</div>
+										<div>
+											<bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.search.requestNum" bootstrap-select-options="ctrl.sarchPublication" ng-init="ctrl.search.requestNum = 0" bootstrap-select-change="ctrl.search()" />
+										</div>
+									</td>
+								</tr>
+							</table>
+							<br />
+							<div ng-show="ctrl.search.value" ng-init="ctrl.search.value = '0'" ></div>
+							<br />
+						</section>
+					</div>
+				</form>
+				<br />
+				<div class="content-erea-all">
+					<div class="search-block-wrap">
+						<div class="sort-block-head">
+							<table>
+								<tr>
+									<th></th>
+									<td>クライアント&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);" ng-click="ctrl.sort('name', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);" ng-click="ctrl.sort('name', 'desc')"></a>&nbsp;
+									</td>
+									<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+									<td>オファー開始&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);" ng-click="ctrl.sort('startdate', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);" ng-click="ctrl.sort('startdate', 'desc')"></a>&nbsp;
+									</td>
+									<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+									<td>オファー締切&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);" ng-click="ctrl.sort('enddate', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);" ng-click="ctrl.sort('enddate', 'desc')"></a>&nbsp;
+									</td>
+									<td>出演開始&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);" ng-click="ctrl.sort('wstartdate', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);" ng-click="ctrl.sort('wstartdate', 'desc')"></a>&nbsp;
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<table class="table table-striped">
+						<tbody>
+							<tr>
+								<th style="font-weight:bold;">オファーID</th>
+								<th class="text-left" style="font-weight:bold;">オファー名</th>
+								<th class="text-left" style="font-weight:bold;">アライアンス</th>
+								<th class="text-left" style="font-weight:bold;">社名</th>
+								<th class="text-left" style="font-weight:bold;">所属</th>
+								<th class="text-left" style="font-weight:bold;">オファー開始</th>
+								<th class="text-left" style="font-weight:bold;">オファー締切</th>
+								<th class="text-left" style="font-weight:bold;">出演開始</th>
+								<th class="text-left" style="font-weight:bold;">ディスカウント人数</th>
+								<th class="text-left" style="font-weight:bold;">サービス利用料</th>
+								<th>案件ステータス</th>
+							</tr>
+							<tr ng-repeat="cjob in ctrl.page.content">
+								<td class="c" ng-class="{bgjob:count(cjob)}" ng-if="cjob.client.typeId == 1">JB{{cjob.job.id | zeropad:13}}</td>
+								<td class="c" ng-class="{bgjob:count(cjob)}" ng-if="cjob.client.typeId == 3">PJ{{cjob.job.id | zeropad:13}}</td>
+								<td class="c" ng-class="{bgjob:count(cjob)}" ng-if="cjob.client.typeId == 8">AJ{{cjob.job.id | zeropad:13}}</td>
+								<td ng-class="{bgjob:count(cjob)}">
+									<span ng-if="cjob.job.recommendLevel == 1" class="subscriber-status-type3" style="padding:2px;font-size:10px">おすすめ<br/></span>
+									<span ng-if="cjob.job.recommendLevel == 2" class="subscriber-status-type3" style="padding:2px;font-size:10px;background:#D82C2A">一押し<br/></span>
+									<div style="display: flex">
+										<a href="javascript:void(0);" ng-click="ctrl.openDetailModal(cjob.job)">{{cjob.job.jobName}}</a>
+									</div>
+								</td>
+								<td class="c">{{cjob.client.allianceName}}</td>
+								<td ng-class="{bgjob:count(cjob)}">
+									<a href="javascript:void(0);" ng-click="ctrl.openClientDetailModal(cjob.client)" ng-bind="ctrl.checkClientName(cjob.client)"></a>
+								</td>
+								<td ng-class="{bgjob:count(cjob)}">
+									<a href="javascript:void(0);" ng-click="ctrl.openClientDetailModal(cjob.client)">{{cjob.client.agencyName}}</a>
+								</td>
+								<td ng-class="{bgjob:count(cjob)}">{{cjob.job.recruitmentStartDatetime | date:'yyyy/MM/dd HH:mm'}}</td>
+								<td ng-class="{bgjob:count(cjob)}">{{cjob.job.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</td>
+								<td ng-class="{bgjob:count(cjob)}">{{cjob.job.workStartDatetime | date:'yyyy/MM/dd HH:mm'}}</td>
+								<td>
+									<a href="javascript:void(0);" ng-if="(ctrl.role == 1 || ctrl.role == 2) &amp;&amp; !cjob.job.adminJobSettlementStatus" ng-click="ctrl.changeDiscountNumber(cjob)">{{cjob.job.passLevel ? cjob.job.passLevel : 0}}人</a>
+									<span  ng-if="(ctrl.role != 1 &amp;&amp; ctrl.role != 2) || cjob.job.adminJobSettlementStatus">{{cjob.job.passLevel ? cjob.job.passLevel : 0}}人</span>
+								</td>
+								<td ng-class="{bgjob:count(cjob)}">
+									<span ng-if="cjob.job.serviceCastFee != null && cjob.job.isPaidJob">{{cjob.job.serviceCastFee * 100}}%</span>
+									<a href="javascript:void(0);" ng-if="cjob.job.serviceCastFee != null && !cjob.job.isPaidJob" ng-click="ctrl.openServiceFeeModal(cjob.job, cjob.client)">{{cjob.job.serviceCastFee * 100}}%</a>
+								</td>
+								<td ng-class="{bgjob:count(cjob)}" class="c" ng-if="cjob.job.approvalStatus == '1'">
+									<a class="btn btn-pink btn-in-list mr10" ng-if="(ctrl.role == 1 || ctrl.role == 2)" href="javascript:void(0);" ng-click="ctrl.passLevel(cjob.job, ctrl.genre, ctrl.agencyWithCode, ctrl.production)">承認</a>
+									<a class="btn btn-pink btn-in-list mr10" ng-if="!(ctrl.role == 1 || ctrl.role == 2)" href="javascript:void(0);" bootstrap-confirm="ctrl.decision(cjob.job)" confirm-header="承認する" confirm-message="ステータスを 【 承認 】 に設定します。よろしいですか？" >承認</a>
+								  <a class="btn btn-pink btn-in-list" href="javascript:void(0);" ng-click="ctrl.denial(cjob.job)">否認</a>
+								</td>
+								<td ng-class="{bgjob:count(cjob)}" class="c" ng-if="cjob.job.approvalStatus == '2'">
+									<span class="ml20 mr20">{{ctrl.approvalStatus[cjob.job.approvalStatus]}}</span>
+									<a class="btn btn-pink btn-in-list" href="javascript:void(0);" ng-click="ctrl.cancel(cjob.job)">取下げ</a>
+								</td>
+								<td ng-class="{bgjob:count(cjob)}" class="c" ng-if="!(cjob.job.approvalStatus == '1' || cjob.job.approvalStatus == '2')">{{ctrl.approvalStatus[cjob.job.approvalStatus]}}</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<div class='tac'>
+						<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+						</pagination>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

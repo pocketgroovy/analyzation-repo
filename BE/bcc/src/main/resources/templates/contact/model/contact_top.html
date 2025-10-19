@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      ng-app="BijinApp">
+
+<head>
+  
+  <!-- Google Tag Manager -->
+    <script>
+      /*<![CDATA[*/
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-5VZL8HV');
+      /*]]>*/
+    </script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"/>
+
+  <title th:content="${titleValue}" th:text="${titleValue}" />
+
+  <meta name="Description" th:if="${discriptionCommonValue}" th:content="${discriptionCommonValue}" />
+  <meta name="Description" th:unless="${discriptionCommonValue}" content="キャストのお問い合わせフォームです。モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTINGキャスト登録・お仕事を受けたい方はこちらから。14,500人超のキャストへ仕事依頼や出演依頼が無料で行えます。講演会講師、フリーモデル、インフルエンサー、専門家など、さまざまな分野の才能を持つキャストが登録しています。" />
+  <link rel="stylesheet" href="/css/model/contact.css" />
+  <link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+  <th:block th:include="contact/parts/js :: js"></th:block>
+
+  <script th:src="@{/js/contact/controller/model-index-controller.js(v=${@environment.getProperty('content.version')})}" />
+
+  <script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+<style> * {
+  box-sizing: revert;
+}</style>
+</head>
+<body ng-controller="modelIndexController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\')'" id="confirm_position">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="area-all">
+  <!--/* パンくずリスト */-->
+
+  <div class="inner-content">
+    <div class="area-contacthead">
+      <img src="/images/model/logo_model_job.png" alt="日本最大級のタレント・モデルの【仕事依頼・講師依頼サイト】クラウドキャスティング｜CLOUDCASTING"/>
+    </div><!-- .area-contacthead -->
+    <div class="inquiry" ng-if="!ctrl.confirm">
+      お問い合わせ
+    </div>
+
+    <!--/* confirm */-->
+    <th:block th:include="contact/model/confirm :: confirm"></th:block>
+
+    <div class="precautions-header" ng-if="!ctrl.confirm">
+      <span>お問い合わせの注意事項</span>
+    </div>
+
+    <div class="faq-container" ng-if="!ctrl.confirm">
+      <div class="faq-text">
+        <div class="text-inside">
+          <div class="dot">•</div>
+          <span>お問い合わせの前に、<a href="https://cast-guide.cloudcasting.jp/qa/" target="_blank" class="faq-link">よくある質問</a>をご確認ください。お問い合わせより早く問題が解決できる場合がございます。</span>
+        </div>
+        <div class="text-inside">
+          <div class="dot">•</div>
+          <span>お問い合わせ内容によっては、お返事を差し上げるまでにお時間をいただく場合もございます。</span>
+        </div>
+        <div class="text-inside">
+          <div class="dot">•</div>
+          <span>土日祝日は基本的には定休日とさせていただいておりますので、翌営業日となる場合もございます。あらかじめご了承ください。</span>
+        </div>
+      </div>
+      <div class="faq-button">
+        <button class="button-inside" onclick="window.open('https://cast-guide.cloudcasting.jp/', '_blank')">
+          よくある質問
+        </button>
+      </div>
+      <p class="contact-compliance"><a href="https://www.bijin-co.jp/company/compliance.html" target="_blank">コンプライアンスに関するお問い合わせ≫</a></p>
+    </div>
+
+    <form class="area-contactform" name="contactForm" ng-submit="ctrl.confirmDetail()" novalidate="" ng-cloak="" ng-if="!ctrl.confirm">
+      <div class="contact-formbox" style="padding-bottom: 26px;">
+        <div class="contact-form-header">
+          <span>お問合せフォーム</span>
+        </div>
+        <div class="contact-formlist">
+
+          <div class="contact-formlist__item">
+            <div class="contact-input-container">
+              <div class="contact-formlist__th">
+                <span>プロフィールコード</span>
+                <div class="notice-detail warning-text">
+                  <span class="notice-detail-text">任意</span>
+                </div>
+              </div>
+              <div class="contact-formlist__td">
+                <input
+                        name="profileCode"
+                        class="w480"
+                        type="text"
+                        ng-model="ctrl.contact.profileCode"
+                        ng-required="false"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-formlist__item">
+            <div class="contact-input-container">
+                <div ng-click="ctrl.hideError('errorShowingRealName')" ng-show="(contactForm.realName.$touched || contactForm.$submitted) &amp;&amp; (contactForm.realName.$error.required || ctrl.realNameError) &amp;&amp; ctrl.errorShowingRealName" class="form-validation-field-5formError parentFormundefined formError" style="position: absolute; right: initial; margin-top: -10px; "><div class="formErrorContent"><span ng-if="contactForm.realName.$error.required">* 必須項目です</span><span ng-if="ctrl.realNameError">※絵文字など特殊文字は使えません</span></div><div class="formErrorArrow"><div class="line10"><!-- --></div><div class="line9"><!-- --></div><div class="line8"><!-- --></div><div class="line7"><!-- --></div><div class="line6"><!-- --></div><div class="line5"><!-- --></div><div class="line4"><!-- --></div><div class="line3"><!-- --></div><div class="line2"><!-- --></div><div class="line1"><!-- --></div></div></div>
+              <div class="contact-formlist__th required">
+                <span>本名</span>
+                <div class="notice-detail alert-text">
+                  <span class="notice-detail-text">必須</span>
+                </div>
+              </div>
+              <div class="contact-formlist__td">
+                <input
+                        name="realName"
+                        class="w480"
+                        type="text"
+                        ng-model="ctrl.contact.realName"
+                        ng-change="ctrl.changeRealName()"
+                        ng-mouseleave="ctrl.showError('errorShowingRealName')"
+                        ng-class="{error : (contactForm.realName.$touched || contactForm.$submitted) &amp;&amp; contactForm.realName.$error.required}"
+                        ng-required="true"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-formlist__item">
+            <div class="contact-input-container">
+              <div ng-click="ctrl.hideError('errorShowingNickName')" ng-if="(contactForm.nickName.$touched || contactForm.$submitted) &amp;&amp; (contactForm.nickName.$error.required || ctrl.nickNameError) &amp;&amp; ctrl.errorShowingNickName" class="form-validation-field-5formError parentFormundefined formError" style="position: absolute; right: initial; margin-top: -10px; "><div class="formErrorContent"><span ng-if="contactForm.nickName.$error.required">* 必須項目です</span><span ng-if="ctrl.nickNameError">※絵文字など特殊文字は使えません</span></div><div class="formErrorArrow"><div class="line10"><!-- --></div><div class="line9"><!-- --></div><div class="line8"><!-- --></div><div class="line7"><!-- --></div><div class="line6"><!-- --></div><div class="line5"><!-- --></div><div class="line4"><!-- --></div><div class="line3"><!-- --></div><div class="line2"><!-- --></div><div class="line1"><!-- --></div></div></div>
+              <div class="contact-formlist__th required">
+                <span>登録ニックネーム</span>
+                <div class="notice-detail alert-text">
+                  <span class="notice-detail-text">必須</span>
+                </div>
+              </div>
+              <div class="contact-formlist__td">
+                <input
+                        name="nickName"
+                        class="w480"
+                        type="text"
+                        ng-model="ctrl.contact.nickName"
+                        ng-change="ctrl.changeNickName()"
+                        ng-mouseleave="ctrl.showError('errorShowingNickName')"
+                        ng-class="{error : (contactForm.nickName.$touched || contactForm.$submitted) &amp;&amp; contactForm.nickName.$error.required}"
+                        ng-required="true"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-formlist__item">
+            <div class="contact-input-container">
+              <div class="contact-formlist__th required">
+                <span>生年月日</span>
+                <div class="notice-detail alert-text">
+                  <span class="notice-detail-text">必須</span>
+                </div>
+              </div>
+              <div class="contact-formlist__td">
+                <table class="w100per">
+                  <tbody><tr>
+                    <td>
+                      <div ng-click="ctrl.hideError('errorShowingYear')" ng-show="(contactForm.birthYear.$touched || contactForm.$submitted) &amp;&amp; contactForm.birthYear.$error.required &amp;&amp; ctrl.errorShowingYear" class="form-validation-field-5formError parentFormundefined formError" style="position: absolute; right: initial; margin-top: -40px; margin-left: -3px;"><div class="formErrorContent">* 必須項目です</div><div class="formErrorArrow"><div class="line10"><!-- --></div><div class="line9"><!-- --></div><div class="line8"><!-- --></div><div class="line7"><!-- --></div><div class="line6"><!-- --></div><div class="line5"><!-- --></div><div class="line4"><!-- --></div><div class="line3"><!-- --></div><div class="line2"><!-- --></div><div class="line1"><!-- --></div></div></div>
+                      <select name="birthYear" ng-model="ctrl.contact.birthYear" ng-required="true" id="form-validation-field-0" class="select__common--grey w100per" data-prompt-position="topLeft" ng-mouseleave="ctrl.showError('errorShowingYear')">
+                        <option value="">年</option>
+                        <option ng-repeat="(key, value) in ctrl.years" value="{{value}}">{{value}}年</option>
+                      </select>
+                    </td>
+                    <td class="pl10 pr10">
+                      <div ng-click="ctrl.hideError('errorShowingMonth')" ng-show="(contactForm.birthMonth.$touched || contactForm.$submitted) &amp;&amp; contactForm.birthMonth.$error.required &amp;&amp; ctrl.errorShowingMonth" class="form-validation-field-5formError parentFormundefined formError" style="position: absolute; right: initial; margin-top: -40px; "><div class="formErrorContent">* 必須項目です</div><div class="formErrorArrow"><div class="line10"><!-- --></div><div class="line9"><!-- --></div><div class="line8"><!-- --></div><div class="line7"><!-- --></div><div class="line6"><!-- --></div><div class="line5"><!-- --></div><div class="line4"><!-- --></div><div class="line3"><!-- --></div><div class="line2"><!-- --></div><div class="line1"><!-- --></div></div></div>
+                      <select name="birthMonth" ng-model="ctrl.contact.birthMonth" ng-required="true" class="select__common--grey w100per validate[required]" data-prompt-position="topLeft" ng-mouseleave="ctrl.showError('errorShowingMonth')">
+                        <option value="">月</option>
+                        <option ng-repeat="(key, value) in ctrl.months" value="{{value}}">{{value}}月</option>
+                      </select>
+                    </td>
+                    <td>
+                      <div ng-click="ctrl.hideError('errorShowingDate')" ng-show="(contactForm.birthDate.$touched || contactForm.$submitted) &amp;&amp; contactForm.birthDate.$error.required &amp;&amp; ctrl.errorShowingDate" class="form-validation-field-5formError parentFormundefined formError" style="position: absolute; right: initial; margin-top: -40px; "><div class="formErrorContent">* 必須項目です</div><div class="formErrorArrow"><div class="line10"><!-- --></div><div class="line9"><!-- --></div><div class="line8"><!-- --></div><div class="line7"><!-- --></div><div class="line6"><!-- --></div><div class="line5"><!-- --></div><div class="line4"><!-- --></div><div class="line3"><!-- --></div><div class="line2"><!-- --></div><div class="line1"><!-- --></div></div></div>
+                      <select name="birthDate" ng-model="ctrl.contact.birthDate" ng-required="true" class="select__common--grey w100per validate[required]" data-prompt-position="topLeft" ng-mouseleave="ctrl.showError('errorShowingDate')">
+                        <option value="">日</option>
+                        <option ng-repeat="(key, value) in ctrl.days" value="{{value}}">{{value}}日</option>
+                      </select>
+                    </td>
+                  </tr>
+                  </tbody></table>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-formlist__item">
+            <div class="contact-input-container">
+                <div ng-click="ctrl.hideError('errorShowingEmail')" ng-show="(contactForm.email.$touched || contactForm.$submitted) &amp;&amp; (contactForm.email.$error.required || ctrl.emailTextError || ctrl.emailTextError2) &amp;&amp; ctrl.errorShowingEmail" class="form-validation-field-5formError parentFormundefined formError" style="position: absolute; right: initial; margin-top: -10px; "><div class="formErrorContent"><span ng-if="contactForm.email.$error.required">* 必須項目です<br/></span><span ng-if="ctrl.emailTextError">※メールアドレスは半角英数字でご入力ください<br/></span><span ng-if="ctrl.emailTextError2">※メールアドレスに「@」を挿入してください</span></div><div class="formErrorArrow"><div class="line10"><!-- --></div><div class="line9"><!-- --></div><div class="line8"><!-- --></div><div class="line7"><!-- --></div><div class="line6"><!-- --></div><div class="line5"><!-- --></div><div class="line4"><!-- --></div><div class="line3"><!-- --></div><div class="line2"><!-- --></div><div class="line1"><!-- --></div></div></div>
+              <div class="contact-formlist__th required">
+                <span>メールアドレス</span>
+                <div class="notice-detail alert-text">
+                  <span class="notice-detail-text">必須</span>
+                </div>
+              </div>
+              <div class="contact-formlist__td">
+                <input
+                        name="email"
+                        class="w480"
+                        type="text"
+                        ng-model="ctrl.contact.email"
+                        ng-change="ctrl.changeMail()"
+                        ng-mouseleave="ctrl.showError('errorShowingEmail')"
+                        ng-class="{error : (contactForm.email.$touched || contactForm.$submitted) &amp;&amp; contactForm.email.$error.required} &amp;&amp; ctrl.errorShowingContactTypes"
+                        ng-required="true"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- .contact-formbox -->
+
+        <div class="space-between"></div>
+
+        <div class="contact-formbox" style="padding-bottom: 20px">
+          <div class="contact-formlist">
+            <div class="contact-formlist__item">
+              <div class="contact-input-container">
+                <div ng-click="ctrl.hideError('errorShowingContactTypes')" ng-show="(contactForm.contactOption.$touched || contactForm.$submitted) &amp;&amp; contactForm.contactOption.$error.required &amp;&amp; ctrl.errorShowingContactTypes" class="form-validation-field-5formError parentFormundefined formError" style="position: absolute; right: initial; margin-top: -10px; "><div class="formErrorContent">* 必須項目です</div><div class="formErrorArrow"><div class="line10"><!-- --></div><div class="line9"><!-- --></div><div class="line8"><!-- --></div><div class="line7"><!-- --></div><div class="line6"><!-- --></div><div class="line5"><!-- --></div><div class="line4"><!-- --></div><div class="line3"><!-- --></div><div class="line2"><!-- --></div><div class="line1"><!-- --></div></div></div>
+                <div class="contact-formlist__th required">
+                  <span>お問い合わせ種別</span>
+                  <div class="notice-detail alert-text">
+                    <span class="notice-detail-text">必須</span>
+                  </div>
+                </div>
+                <div>
+                <select name="contactOption" class="contact-option-selector" ng-required="true" ng-model="ctrl.contact.contactOption" ng-mouseleave="ctrl.showError('errorShowingContactTypes')">
+                  <option value="">選択してください</option>
+                  <option value="1">ログインIDを忘れてしまいました</option>
+                  <option value="2">プロフィール画像が登録出来ません</option>
+                  <option value="3">掲載中の【募集】オファーについて</option>
+                  <option value="4">【応募中】のオファーについて</option>
+                  <option value="5">メッセージの送信ができません</option>
+                  <option value="6">クライアントからの連絡が来ません</option>
+                  <option value="7">SNSのDMに直接オファーがきました</option>
+                  <option value="8">その他</option>
+                </select>
+                </div>
+                <th:block th:include="contact/model/contact_type :: contact_type"></th:block>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-between"></div>
+
+        <div class="contact-formbox" style="padding-bottom: 11px">
+          <div class="contact-formlist">
+          <div class="contact-formlist__item">
+            <div class="contact-input-container">
+              <div class="contact-formlist__th">
+                <span>内容</span>
+                <div class="notice-detail warning-text">
+                  <span class="notice-detail-text">任意</span>
+                </div>
+              </div>
+              <div class="contact-message-tutorial">できるだけ詳しくお書きください。</div>
+              <div class="contact-formlist__td">
+                <textarea class="input-message" name="message" type="text" ng-model="ctrl.contact.message" ng-required="false" >
+                </textarea>
+              </div>
+            </div>
+          </div>
+          </div>
+        </div><!-- .contact-formlist -->
+
+      <div class="space-between"></div>
+
+      <!--<input class="form-submit" type="submit" value="入力内容を確認する"/>-->
+
+      <button class="form-submit" ng-click="ctrl.confirmDetail()">入力内容を確認する</button>
+
+        <div class="space-between"></div>
+
+    </form><!-- .area-contactform -->
+  </div>
+  <div class="more-info">
+    <div class="info-container">
+      <div class="normal-text" style="padding-bottom: 25px;">お問い合わせを送信すると、ご入力いただいたメールアドレスに自動返信メールが送信されます。</div>
+      <div class="alert-text-all">受信されていない場合は迷惑メールフォルダや削除済みフォルダ内をご確認ください。</div>
+      <div class="alert-text-all">ドメイン指定受信を設定の方は以下の受信設定を許可してください</div>
+      <div class="alert-text-all">@cloudcasting.jp</div>
+      <div class="alert-text-all">@bijint.com</div>
+    </div>
+  </div>
+
+  <th:block th:include="contact/model/footer :: footer"></th:block>
+
+</div><!-- .area-all -->
+
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

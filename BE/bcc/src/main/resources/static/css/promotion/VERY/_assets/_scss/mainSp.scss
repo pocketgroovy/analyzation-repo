@@ -1,0 +1,897 @@
+@charset "utf-8";
+@import "setting/index";
+@import "mixin/index";
+
+/* =======================================
+
+SP用設定
+
+======================================= */
+
+.pc {
+  display: none !important;
+}
+
+input {
+  &[type="button"], &[type="submit"] {
+    -webkit-appearance: none;
+  }
+}
+
+
+/* フォントサイズが大きくなってしまう不具合対策
+------------------------------- */
+
+h1,h2,h3,h4,h5,h6,p{
+ max-height: 100%;
+}
+
+
+
+
+/* header
+------------------------------- */
+
+.header_wrap{
+    width: 100%;
+    background-color: $bgcol;
+    padding: 0 4%;
+}
+
+.header{
+    @include fxb_s_c;
+    flex-direction: column-reverse;
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 9.3rem 0 0;
+    padding: calc((9.3 / 64 ) *100vw ) 0 0;
+    
+    &--item{
+        width: 100%;
+        
+        &--img{
+            display: block;
+            max-width: 41.3rem;
+            width: 100%;
+            margin: 6.2rem auto 5.2rem;
+        }
+        
+        &--logo{
+            max-width: 48rem;
+            margin: 0 auto 4.0rem;
+
+            img{
+                display: block;
+                width: 100%;
+            }
+        }
+    }
+}
+
+.btn_wrap{
+    display: block;
+    max-width: 48rem;
+    margin: 0 auto 0 0 ;
+    padding: 0;
+    &--caption{
+        //font-size: 1rem;
+        font-size: 1.6rem;
+        line-height: 1.5;
+        text-align: right;
+        margin-top: 0.5rem;
+    }
+}
+
+.btn_more{
+    @include fxb;
+    max-width: 48rem;
+    min-height: 6.8rem;
+    //font-size: 1.8rem;
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff!important;
+    -webkit-border-radius: 5px;
+    border-radius: .4rem;
+    background-color: $keycol;
+    background-image: url( "../img/path-2@2x.png.webp");
+    background-size: 1.5rem auto;
+    background-position: right 2.9rem center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    padding: 1rem 4.2rem;
+
+    .no-webp{
+        background-image: url("path-2@2x.png");
+    }
+    
+    &::after{
+        content: '';
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        z-index: 1;
+        background-color: rgba(255, 255, 255, 0.0);
+        pointer-events: none;
+        -webkit-transition:background-color 0.4s ;
+        transition:background-color 0.4s ;
+    }
+    
+    &:hover{
+        opacity: 1!important;
+        &::after{
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+    }
+}
+
+
+/* footer
+------------------------------- */
+
+.footer{
+    //padding: 2.9rem 0 1.5rem;
+    padding: 2.9rem 0 2.5rem;
+    background-color: #333333;
+    color: #fff;
+    
+    &--nav{
+        @include fxb;
+        gap:1rem 0;
+        //margin-bottom: 2.2rem;
+        margin-bottom: 3.2rem;
+        
+        &--item{
+            padding: 0 1.8em;
+            position: relative;
+            //font-size: 1.2rem;
+            font-size: 2rem;
+            font-weight: 400;
+            
+            +li{
+                &::before{
+                    content: '／';
+                    display: block;
+                    position: absolute;
+                    top: 50%;
+                    left: 0;
+                    -webkit-transform: translateY(-50%) translateX(-50%);
+                    transform: translateY(-50%) translateX(-50%);                    
+                }
+            }
+            
+            a{
+                display: block;
+                font-weight: 400;
+                line-height: 1.5;
+                color: #fff!important;
+            }
+        }
+    }
+}
+
+.copy{
+    //font-size: 1rem;
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+}
+
+
+/* intro
+------------------------------- */
+
+.ttl_h2{
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: calc(34 / 24);
+    text-align: center;
+    color: $keycol;
+    margin-bottom: 2.8rem;
+}
+
+.link_wrap{
+    text-align: right;
+}
+
+.intro{
+    padding: 10.0rem 2rem 9.4rem;
+    padding: calc((10 / 64 ) *100vw ) calc((2 / 64 ) *100vw ) calc((9.4 / 64 ) *100vw );
+    
+    &--in{
+        &--desc{
+            //font-size: 1.6rem;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: calc(24 / 16);
+            margin-bottom: 3.3rem;
+        }
+        
+        .link_wrap{
+            //font-size: 1.6rem;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .btn_wrap{
+            margin: 9.6rem auto 0;
+            margin: calc((9.6 / 64 ) *100vw )auto 0;
+        }
+    }
+}
+
+
+/* do
+------------------------------- */
+
+.do{
+    background-color: $bgcol;
+    padding: 9.7rem 0 9rem;
+    padding: calc((9.4 / 64 ) *100vw ) 0 calc((9 / 64 ) *100vw );
+    
+    .ttl_h2{
+        margin-bottom: 2.2rem;
+    }
+    
+    &--fx{
+        @include fxb_s_c;
+        gap:3rem;
+        
+        &--item{
+            @include fxb;
+            //width: 30.4rem;
+            width: 50.4rem;
+            max-width: 100%;
+            //height: 12rem;
+            height: 14rem;
+            //font-size: 1.6rem;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.6;
+            text-align: center;
+            background-color: #fff;
+            box-shadow: inset 0 0 0 .2rem #fff, inset 0 0 0 .3rem #fc85c1, 0 0 0 .2rem $keycol;
+            position: relative;
+        }
+    }
+}
+
+
+/* cta
+------------------------------- */
+
+.ttl_h3{
+    //font-size: 1.8rem;
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 3.7rem;
+}
+
+.ttl_h4{
+    //font-size: 1.6rem;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+    margin-top: 2.4rem;
+    margin-bottom: .5rem;
+}
+
+.cta{
+    padding: 9.8rem 0 5rem;
+    padding: calc((9.8 / 64 ) *100vw ) 0 calc((5 / 64 ) *100vw );
+    
+    .ttl_h2{
+        margin-bottom: 2.3rem;
+    }
+    .btn_wrap{
+        margin: 0 auto 9.9rem;
+        margin: 0 auto calc((9.9 / 64 ) *100vw );
+    }
+    
+    &--desc{
+        //font-size: 1.4rem;
+        font-size: 1.9rem;
+        font-weight: 400;
+        line-height: 1.6;
+        margin-top: 1rem;
+    }
+    
+    &--in{
+    }
+    
+    &--action{
+        width: 100%;
+        border: solid 1px $bdrcol;
+        margin: 0 auto 0;
+        
+        &--item{
+            padding-left: 3.5rem;
+            padding-right: 3.5rem;
+            padding-left: calc((3.5 / 64 ) *100vw );
+            padding-right: calc((3.5 / 64 ) *100vw );
+            
+            &--ttl{
+                //font-size: 1.8rem;
+                font-size: 2.2rem;
+                font-weight: 700;
+                color: $keycol;
+                line-height: 1.4;
+            }
+            
+            &--copy{
+                @include fxb;
+                margin-top: .6rem;
+                //height: 3.6rem;
+                height: 4.6rem;
+                
+                &--block{
+                    @include fxb_c_s;
+                    width: calc(100% - 15.8rem);
+                    height: 100%;
+                    border: 1px solid $bdrcol;
+                    border-right: 0;
+                    border-top-left-radius:.2rem;
+                    border-bottom-left-radius:.2rem;
+                    padding-left: 1.3rem;
+                    //font-size: 1.2rem;
+                    font-size: 2rem;
+                    font-weight: 400;
+                    line-height: 1.2;
+                    text-align: left;
+                    color: $keycol;
+                    white-space: nowrap;
+                    overflow: hidden;
+                }
+                
+                &--btn{
+                    @include fxb;
+                    width: 15.8rem;
+                    height: 100%;
+                    //font-size: 1.2rem;
+                    font-size: 2rem;
+                    font-weight: 700;
+                    line-height: 1.2; 
+                    color: #fff;
+                    border-top-right-radius:.2rem;
+                    border-bottom-right-radius:.2rem;
+                    background-color: $keycol;
+                    background-image: url( "../img/copy@2x.png.webp");
+                    background-size: 1.6rem auto;
+                    background-position: 1.2rem center;
+                    background-repeat: no-repeat;
+                    padding-left: 1.9rem;
+                }
+                
+                &--desc{
+                    //font-size: 1.2rem;
+                    font-size: 1.6rem;
+                    font-weight: 400;
+                    line-height: 1.2;
+                    color: #464646;
+                    margin-top: .8rem;
+                    //margin-right: -2em;
+                    font-feature-settings: "palt";
+                    letter-spacing: .05em;
+                }
+            }
+            
+            &--rq{
+                @include fxb_s_s;
+                margin-top: 1.4rem;
+                
+                &--desc{
+                    width: calc(100% - 7.8rem);
+                    //font-size: 1.2rem;
+                    font-size: 1.6rem;
+                    line-height: 1.42;
+                    color: #464646;
+                }
+                
+                &--img{
+                    display: block;
+                    width: 7.8rem;
+                    img{
+                        display: block;
+                        width: 100%;
+                        margin-top: -3.6rem;
+                    }
+                }
+            }
+            
+            &._blockA{
+                padding-top: 4.9rem;
+                padding-top: calc((4.9 / 64 ) *100vw );
+                padding-bottom: 8.2rem;
+                border-bottom: 1px solid $bdrcol;
+            }
+            
+            &._blockB{
+                padding-top: 4.8rem;
+                padding-bottom: 4.9rem;
+                padding-top: calc((4.8 / 64 ) *100vw );
+                padding-bottom: calc((4.9 / 64 ) *100vw );
+            }
+        }
+    } 
+}
+
+.list_num{
+    //font-size: 1.4rem;
+    font-size: 1.9rem;
+    font-weight: 400;
+    line-height: 1.4;
+    padding-left: 1.2em;
+    
+    +.ttl_h4{
+        margin-top: 5.9rem;
+    }
+    
+    li{
+        text-indent: -1.2em;
+        
+        +li{
+            margin-top: 1.1rem;
+        }
+        
+        strong{
+            font-weight: 700;
+        }
+        
+        .link_wrap{
+            text-align: right;
+            //margin-top: .4rem;
+            margin-top: 1.4rem;
+            //padding-bottom: 0.9rem;
+            padding-bottom: 1.9rem;
+        }
+    }
+}
+
+
+/* about
+------------------------------- */
+
+.hr_arrow{
+    display: block;
+    width: 60rem;
+    margin: 0 auto 3.8rem;
+}
+.about{
+    background-color: $bgcol;
+    padding: 8.6rem 0 3rem;
+    padding: calc((8.6 / 64 ) *100vw ) 0 calc((3 / 64 ) *100vw );
+    
+    .ttl_h2{
+        margin-bottom: 3rem;
+    }
+    
+    &--in{
+        
+        &--desc{
+            font-size: 2.4rem;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: center;
+            color: $keycol;
+            margin: 0 0 2rem;
+        }        
+        
+        &--caption{
+            //font-size: 1.6rem;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.9;
+            margin-top: 2.2rem;
+        }
+    }
+    
+    &--fx{
+        @include fxb_s_c;
+        gap:3rem;
+
+        &--item{
+            //width: 33rem;
+            width: 45rem;
+            max-width: 100%;
+            aspect-ratio: 33 / 30;
+            background-color: #fff;
+            padding-top: 3.2rem;
+
+            img{
+                display: block;
+                //width: 25.5rem;
+                width: 42.5rem;
+                margin: 0 auto 2.2rem;
+            }
+
+            &--desc{
+                //font-size: 1.4rem;
+                font-size: 2.2rem;
+                font-weight: 700;
+                line-height: 1.75;
+                text-align: center;
+
+                &::after{
+                    content: '';
+                    display: block;
+                    //width: 16rem;
+                    width: 26rem;
+                    height: .4rem;
+                    background-color: $keycol;
+                    margin: .6rem auto 0;
+                }
+            }
+            
+            &:nth-child(3){
+                img{
+                    position: relative;
+                    left: -1rem;
+                }
+            }
+        }
+    }
+}
+
+
+/* additionally
+------------------------------- */
+
+.additionally{
+    padding: 8.6rem 0 8.6rem;
+    padding: calc((8.6 / 64 ) *100vw ) 0 calc((8.6 / 64 ) *100vw );
+    
+    .ttl_h2{
+        margin-bottom: 3.2rem;
+    }
+    
+    &--in{
+        
+        &--desc{
+            font-size: 2.4rem;
+            font-weight: 400;
+            color: $keycol;
+            line-height: calc(34 / 24);
+            text-align: center;
+            margin-bottom: 2.2rem;
+        }
+    }
+    
+    &--table{
+        table-layout: fixed;
+        width: 100%;
+        border: solid 1px #979797;
+        margin: 0 auto 2.4rem;
+        
+        th,td{
+            height: 7.5rem;
+            //font-size: 1.4rem;
+            font-size: 1.8rem;
+            line-height: 1.7;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid #d3d8dc;
+            border-left: 1px solid #d3d8dc;
+            padding: .7rem 0.7rem;
+        }
+        
+        th{
+            font-weight: 700;
+            
+            &:first-child{
+                width: 35rem;
+                width: calc((35 / 64 ) *100vw );
+                border-left: 0;
+            }
+        }
+        
+        td{
+
+        }
+        
+        >tbody >tr{
+            &:last-child{
+                th,td{
+                    border-bottom: 0;
+                }
+            }
+            
+            &.additionally--table--ttl{
+                th{
+                    //font-size: 1.8rem;
+                    font-size: 2.2rem;
+                    
+                    &:nth-child(1){
+                        color: $keycol;
+                        line-height: 1.4;
+                    }
+                    
+                    &:nth-child(2){
+                        background-color: #e8e8e8;
+                        border-left-color: #e8e8e8;
+                        border-bottom-color: #e8e8e8;
+                    }
+                    
+                    &:nth-child(3){
+                        background-color: $keycol;
+                        border-left-color: $keycol;
+                        border-bottom-color: $keycol;
+                        color: #fff;
+                    }
+                }
+            }
+        }
+    }
+    
+    &--caption{
+        //font-size: 1.4rem;
+        font-size: 2rem;
+        font-weight: 400;
+        line-height: 1.6;
+        margin-top: 3.9rem;
+    }
+}
+
+.oval{
+    display: block;
+    width: 2.4rem;
+    aspect-ratio: 1 / 1;
+    border: solid .4rem $keycol;
+    -webkit-border-radius: 100%;
+    border-radius: 100%;
+    margin: 0 auto;
+}
+
+.ico_batu{
+    width: 2rem;
+    aspect-ratio: 1 / 1;
+}
+
+
+/* method
+------------------------------- */
+
+.method{
+    background-color: $bgcol;
+    padding: 9.6rem 0 5.9rem;
+    padding: calc((9.6 / 64 ) *100vw ) 0 calc((5.9 / 64 ) *100vw );
+    
+    .ttl_h2{
+        margin-bottom: 1.7rem;
+    }
+    
+    &--desc{
+        //font-size: 1.8rem;
+        font-size: 2.2rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: center;
+        margin-bottom: 5.1rem;
+    }
+    
+    &--img{
+        display: block;
+        width: 45.4rem;
+        max-width: 100%;
+        margin: 0 auto 2.9rem;
+    }
+    
+    .btn_wrap{
+        margin: 0 auto;
+    }
+}
+
+
+/* function
+------------------------------- */
+
+.function{
+    padding: 8.9rem 0 8.7rem;
+    padding: calc((8.9 / 64 ) *100vw ) 0 calc((8.9 / 64 ) *100vw );
+    
+    .ttl_h2{
+        margin-bottom: 2.5rem;
+    }
+    
+    &--desc{
+        //font-size: 1.6rem;
+        font-size: 2.2rem;
+        font-weight: 700;
+        line-height: 1.55;
+        //margin-bottom: 2.3rem;
+        margin-bottom: 3.3rem;
+    }
+    
+    &--fx{
+        @include fxb_s_c;
+        gap:2.6rem 4.2rem;
+        
+        &--item{
+            width: 20.4rem;
+            max-width: 100%;
+            
+            &--img{
+                display: block;
+                width: 100%;
+            }
+            
+            &--desc{
+                //font-size: 1.4rem;
+                font-size: 2rem;
+                font-weight: 700;
+                line-height: 1.4;
+                text-align: center;
+                margin-top: 2.6rem;
+            }
+        }
+    }
+}
+
+
+/* trick
+------------------------------- */
+
+.trick{
+    padding: 9.7rem 0 9rem;
+    padding: calc((9.7 / 64 ) *100vw ) 0 calc((9 / 64 ) *100vw );
+    background-color: $bgcol;
+    
+    .ttl_h2{
+        margin-bottom: 2.7rem;
+    }
+    
+    &--desc{
+        //font-size: 1.6rem;
+        font-size: 2.2rem;
+        font-weight: 700;
+        line-height: 1.6;
+        //margin-bottom: 2.1rem;
+        margin-bottom: 3.1rem;
+    }
+    
+    &--fx{
+        @include fxb_s_c;
+        gap:3rem;
+        
+        &--item{
+            width: 46.3rem;
+            max-width: 100%;
+            min-height: 34rem;
+            background-color: #fff;
+            //padding: 3.2rem 2rem 1.2rem;
+            padding: 4.2rem 2rem 2.2rem;
+            border: 1px solid #979797;
+            
+            &--ttl{
+                //font-size: 1.8rem;
+                font-size: 2.6rem;
+                font-weight: 700;
+                line-height: calc(22 / 18);
+                color: $keycol;
+                text-align: center;
+                //margin-bottom: 2.0rem;
+                margin-bottom: 3.0rem;
+            }
+            
+            &--img{
+                display: block;
+                //width: 14.6rem;
+                width: 24.6rem;
+                max-width: 100%;
+                //margin: 0 auto 2.3rem;
+                margin: 0 auto 3.3rem;
+            }
+            
+            &--desc{
+                //font-size: 1.4rem;
+                font-size: 2rem;
+                font-weight: 400;
+                line-height: calc( 20 / 14);
+                font-feature-settings: "palt";
+                letter-spacing: .05em;
+            }
+        }
+    }
+}
+
+
+/* corporate_use
+------------------------------- */
+
+.corporate_use{
+    padding: 9.6rem 0 7.5rem;
+    padding: calc((9.6 / 64 ) *100vw ) 0 calc((7.5 / 64 ) *100vw );
+    
+    .ttl_h2{
+        margin-bottom: 2.8rem;
+    }
+    
+    &--desc{
+        //font-size: 1.8rem;
+        font-size: 2.2rem;
+        font-weight: 700;
+        line-height: calc(24 / 17);
+        text-align: center;
+        margin-bottom: 3.1rem;
+        
+        small{
+            display: block;
+            //font-size: 1.2rem;
+            font-size: 1.6rem;
+            font-weight: 400;
+            line-height: calc(24 / 12);            
+        }
+    }
+    
+    &--ttl{
+        //font-size: 2.4rem;
+        font-size: 2.8rem;
+        font-weight: 400;
+        line-height: 1.5;
+        text-align: center;
+        color: $keycol;
+        //margin-bottom: 2.0rem;
+        margin-bottom: 3.0rem;
+    }
+    
+    &--img_01{
+        display: block;
+        width: 55.5rem;
+        margin: 0 auto 12.4rem;
+        margin: 0 auto calc((12.4 / 64 ) *100vw );
+    }
+    
+    &--img_02{
+        display: block;
+        width: 51.7rem;
+        margin: 2.2rem auto 0;
+    }
+}
+
+
+.info{
+    padding: 13.4rem 0 13.9rem;
+    padding: calc((13.4 / 64 ) *100vw ) 0 calc((13.9 / 64 ) *100vw );
+    background-color: $bgcol;
+    
+    .btn_wrap{
+        margin: 0 auto 7.8rem;
+        margin: 0 auto calc((7.8 / 64 ) *100vw );
+    }
+    
+    &--fx{
+        @include fxb_s_b;
+        width: 48rem;
+        max-width: 100%;
+        //font-size: 1.8rem;
+        font-size: 2.2rem;
+        font-weight: 700;
+        margin: 0 auto 5.5rem;
+        margin: 0 auto calc((5.5 / 64 ) *100vw );
+    }
+    
+    &--logo{
+        display: block;
+        width: 15rem;
+        margin: 0 auto;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+

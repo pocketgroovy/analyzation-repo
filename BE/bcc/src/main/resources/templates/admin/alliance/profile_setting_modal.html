@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <div th:fragment="profile_setting_modal">
+        <script type="text/ng-template" id="profile_setting_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header" style="display: flex">
+        <div style="width: 33%; font-weight: 600">プロフィール非表示設定</div>
+        <div style="padding-left: 25px; font-size: 10px">公開プロフィールから【非表示】にしたい項目にチェックを入れてください。</div>
+    </div>
+
+<section class="modal-body form" style="margin-bottom: 0" ng-init="ctrl.initAllianceProfileSetting()">
+    <section>
+        <div>
+            <span style="font-weight: 600">基本情報</span><br>
+        </div>
+        <div class="section-separate">
+            <div class="custom-checkbox" style="width: auto;">
+                <input type="checkbox" id="allBasicInfo" ng-model="ctrl.ccAllBasicInfo" ng-change="ctrl.changeBasicInfoAll()" custom-checkbox="" />
+                <label for="allBasicInfo"> 全て</label>
+            </div>
+            <br>
+            <div class="custom-checkbox" ng-repeat="place in ctrl.basicInfo track by $index" ng-style="{'width': $index == 7 ? '150px' : '120px'}">
+                <input type="checkbox" ng-model="ctrl.basicInfoList[$index]" id="changeBasicInfo{{$index}}" custom-checkbox="" ng-change="ctrl.changeBasicInfo()" />
+                <label for="changeBasicInfo{{$index}}"> {{place}}</label>
+                </br>
+            </div>
+        </div>
+    </section>
+    <section style="border-bottom: none">
+        <div>
+            <span style="font-weight: 600">限定プロフィール</span><br>
+        </div>
+        <div class="section-separate">
+            <div class="custom-checkbox" style="width: auto;">
+                <input type="checkbox" id="allExclusiveProfile" ng-model="ctrl.ccAllExclusiveInfo" ng-change="ctrl.changeExclusiveProfileAll()" custom-checkbox="" />
+                <label for="allExclusiveProfile"> 全て</label>
+            </div>
+            <br>
+            <div class="custom-checkbox" ng-repeat="place in ctrl.exclusiveProfile track by $index" style="width: 120px">
+                <input type="checkbox" ng-model="ctrl.exclusiveProfileList[$index]" id="changeExclusiveProfile{{$index}}" custom-checkbox="" ng-change="ctrl.changeExclusiveProfile()"/>
+                <label for="changeExclusiveProfile{{$index}}"> {{place}}</label>
+            </div>
+        </div>
+    </section>
+
+</section>
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save(ctrl.allianceCustom.id)" style="font-weight: 500"
+                confirm-header="プロフィール非表示設定 保存"
+                confirm-message="非表示設定を保存します。よろしいですか？" >
+            <span class="add-on entypo-upload-cloud icon-l"></span>　登録
+        </a>
+        <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()" style="font-weight: 500"
+                confirm-header="プロフィール非表示設定 キャンセル"
+                confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+        </a>
+    </div>
+</form>
+</script>
+    </div>
+    <th:block th:include="common/google-analytics :: google-analytics"></th:block>
+</body>
+
+</html>

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/alliance/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/alliance/login-form.css(v=${@environment.getProperty('content.version')})}" />
+		<th:block th:include="client/common/head_new :: head_new" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/login/alliance-login-form-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/alliance/controller/login_form/miha/terms-modal-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/alliance/common/alliance-pre-login-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210415 Add controller -->
+		<!-- resorce -->
+		<script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+
+	<body ng-controller='AllianceLoginFormController as ctrl' class="alliance-body" onload="load()" th:attr="ng-init='ctrl.init('+ '\'' +${subdomain}+ '\'' + ');'">
+
+		<div id="fb-root"></div>
+
+		<script type="text/javascript">
+			// <![CDATA[
+			(function(d, s, id) {
+			var js, fjs = d.getElementsByTagName(s)[0];
+			if (d.getElementById(id)) return;
+			js = d.createElement(s); js.id = id;
+			js.src = "//connect.facebook.net/ja_JP/sdk.js#xfbml=1&version=v2.5&appId=837141063062497";
+			fjs.parentNode.insertBefore(js, fjs);
+			}(document, 'script', 'facebook-jssdk'));
+			// ]]>
+		</script>
+
+		<div class="alliance-login">
+			<th:block th:if="${isLogin}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+			<th:block th:unless="${isLogin}" th:include="client/alliance/common/header-pre-login :: header-pre-login"></th:block>
+
+			<th:block th:include="client/alliance/miha/terms_modal :: terms_modal" />
+			<th:block th:include="client/alliance/miha-travel/miha_travel_terms_modal :: miha_travel_terms_modal" />
+
+			<h2 class="alliance-login__2" ng-click="ctrl.clickLogin()">ログイン</h2>
+			<div class="alliance-login-wrap">
+				<div class="alliance-login-box alliance-login-box--l">
+					<h3 class="alliance-login-box__h">アカウントをお持ちの方はこちら</h3>
+					<form id="login-form" class="alliance-login-form" name="myForm" method="post" th:action="@{/client/login}">
+						<ul class="alliance-login-form__list">
+							<li class="alliance-login-form__list__item">
+								<div class="alliance-login-form__th">メールアドレス</div>
+								<div class="alliance-login-form__td"><input name="email" type="text" placeholder="メールアドレス" required="" autofocus="" /></div>
+							 </li>
+							<li class="alliance-login-form__list__item">
+								<div class="alliance-login-form__th">パスワード</div>
+								<div class="alliance-login-form__td"><input name="password" type="password" placeholder="パスワード" required="" /></div>
+							</li>
+						</ul>
+						<input name="subdomain" type="text" th:value="${subdomain}" hidden="true"/>
+						<div class="alliance-login-form__check">
+							<label>
+								<input name="terms" id="terms" type="checkbox" required="" value="save" onclick="save()" />
+								<!--HBLAB 20210414 Add term of service links-->
+								<span class="alliance-login-form__check__icon"><a ng-href="{{ctrl.agreementLinkUrl}}" target="_blank">{{ctrl.agreementLinkText}}</a>に同意する</span>
+							</label>
+						</div>
+						<div class="alliance-login-error" th:if="${param.error}">
+							<p class="alliance-login-error__text">メールアドレスまたはパスワードが正しくありません</p>
+						</div>
+						<div class="alliance-login__submit">
+						<input type="submit" id ="btn__alliance-login" value="ログイン" ng-click="ctrl.click()" />
+					  </div>
+					</form><!-- alliance-login-form -->
+
+					<a href="/client/public/password-reset" class="alliance-login-links__forgotpw">パスワードを忘れた方はこちら</a>
+				</div><!-- alliance-login-box -->
+
+				<div class="alliance-login-box" th:unless="${subdomain eq 'miha' || subdomain eq 'miha-travel' || subdomain eq 'gcast'}">
+					<h3 class="alliance-login-box__h">初めての方はこちら</h3>
+					<p class="alliance-login-box__text">初めての方はこちらから登録（無料）ができます。</p>
+					<div class="alliance-login__submit">
+						<input type="button" id ="btn__alliance-new" value="新規登録" onclick="location.href='/client/public/register'" />
+					</div>
+				</div><!-- alliance-login-box -->
+			</div><!-- alliance-login-wrap -->
+
+			<th:block th:if="${isLogin}" th:include="client/alliance/common/footer-post-login :: footer-post-login"></th:block>
+			<th:block th:unless="${isLogin}" th:include="client/alliance/common/footer-pre-login :: footer-pre-login"></th:block>
+		</div><!-- alliance-login -->
+
+		<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+		<script type="text/javascript" src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+
+		<script type="text/javascript">
+		// <![CDATA[
+			//画面読み込み時のローディング画像
+			$(window).load(function() {
+				$('#loading-block').fadeOut(200);
+			});
+
+			$(function(){
+
+				//headerスクロールで変化
+				$(window).on('load scroll', function(){
+					if ($(window).scrollTop() > 100 ) {
+						$('.area-footer-publish__gototop').removeClass("hidden2");
+					} else {
+						$('.area-footer-publish__gototop').addClass("hidden2");
+					}
+				});
+
+				var headerHight = 44;
+				// #で始まるアンカーをクリックした場合に処理
+				jQuery('a[href^=#]').click(function() {
+					// スクロールの速度
+					var speed = 400; // ミリ秒
+					// アンカーの値取得
+					var href= jQuery(this).attr("href");
+					// 移動先を取得
+					var target = jQuery(href == "#" || href == "" ? 'html' : href);
+					// 移動先を数値で取得
+					var position = target.offset().top-headerHight; // ※　-headerHightでズレの処理
+					// スムーズスクロール
+					jQuery('body,html').animate({scrollTop:position}, speed, 'swing');
+					return false;
+				});
+
+				// ブラウザ判定
+				var userAgent = window.navigator.userAgent.toLowerCase();
+				isIE = (userAgent.indexOf('msie') >= 0 || userAgent.indexOf('trident') >= 0);
+				if(isIE) {
+					$('#ie-caution').show();
+				} else {
+					$('#ie-caution').hide();
+					$('#ie-caution').attr('style', 'display: none');
+				}
+			});
+		// ]]>
+		</script>
+
+		<script type="text/javascript">
+		// スマホハンバーガーメニューボタン
+			$(function(){
+				var s = $('.alliance-hbgmenu--60');
+				$(window).scroll(function () {
+				if ( $(this).scrollTop() > 1 ) {
+					s.addClass('alliance-hbgmenu--60--hidden');
+				} else {
+					s.removeClass('alliance-hbgmenu--60--hidden');
+					}
+				});
+			});
+			$(function () {
+				var hbgbtn = $('.alliance-hbgmenu__btn');
+				var hbgbg = $('.alliance-hbgmenu__bg');
+				var hbgmenu = $('.alliance-hbgmenulist');
+
+				hbgbtn.on('click', function () {
+					hbgbtn.toggleClass('alliance-hbgmenu__btn--pushed');
+					hbgbg.toggleClass('alliance-hbgmenu__bg--on');
+					hbgmenu.toggleClass('alliance-hbgmenulist--open');
+				});
+			});
+
+			// 読込
+		 	function load() {
+				if(localStorage.getItem("alliance_client_terms")=="true") {
+					document.getElementById("terms").checked="checked";
+				}
+			}
+			// 保存
+			function save() {
+				var terms=document.getElementById("terms").checked;
+				localStorage.setItem("alliance_client_terms", terms);
+			}
+		</script>
+
+		<!-- Facebook Pixel Code -->
+		<script>
+			!function(f,b,e,v,n,t,s)
+			{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+			n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+			if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+			n.queue=[];t=b.createElement(e);t.async=!0;
+			t.src=v;s=b.getElementsByTagName(e)[0];
+			s.parentNode.insertBefore(t,s)}(window, document,'script',
+			'https://connect.facebook.net/en_US/fbevents.js');
+			fbq('init', '161159797820406');
+			fbq('track', 'PageView');
+		</script>
+
+		<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=161159797820406&amp;ev=PageView&amp;noscript=1" /></noscript>
+		<!-- End Facebook Pixel Code -->
+
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+
+		<script type="text/javascript">
+		/*<![CDATA[*/
+		$(function() {
+			$('#agreement').bind('scroll', function() {
+				scrollHeight = $('#agreement').get(0).scrollHeight;
+				scrollPosition = $('#agreement').height() + $('#agreement').scrollTop();
+				if ((scrollHeight - scrollPosition) / scrollHeight <= 0.05) {
+					$('#miha-agreement__btn').removeClass('miha-agreement__btn__agree--nonactive');
+				}
+			});
+		});
+		/*]]>*/
+		</script>
+
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

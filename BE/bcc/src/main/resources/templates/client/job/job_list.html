@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/layout}" th:with="usertype='client', active='job'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/client/job-list.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+		<body ng-controller='JobListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.counts='+${counts}" class="top-login-after">
+			<article layout:fragment="contents" class="main" id="layout">
+				<!-- モーダル include -->
+				<th:block th:include="client/job_settlement/settlement_detail_modal :: settlement_detail_modal" />
+				<th:block th:include="client/job_settlement/settlement_input_modal :: settlement_input_modal" />
+				<th:block th:include="client/job_settlement/settlement_confirm_modal :: settlement_confirm_modal" />
+				<th:block th:include="client/job_settlement/settlement_finish_modal :: settlement_finish_modal" />
+				<!-- END モーダル include -->
+
+				<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+				<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+				<div class="head-menu pc">
+					<div class="menu">
+						<a ng-href="/client/job?tab=0" class="menu_item" ng-class="{current: ctrl.tabCode == 0}">すべて（<span class="menu_num">{{ctrl.counts.allCount}}</span>）</a>
+						<a ng-href="/client/job?tab=1" class="menu_item" ng-class="{current: ctrl.tabCode == 1}"> 審査（<span class="menu_num">{{ctrl.counts.examinationCount}}</span>）</a>
+						<a ng-href="/client/job?tab=2" class="menu_item" ng-class="{current: ctrl.tabCode == 2}">掲載中（<span class="menu_num">{{ctrl.counts.wantedCount}}</span>）</a>
+						<a ng-href="/client/job?tab=3" class="menu_item" ng-class="{current: ctrl.tabCode == 3}">掲載終了（<span class="menu_num">{{ctrl.counts.postExitCount}}</span>）</a>
+						<a ng-href="/client/job?tab=4" class="menu_item" ng-class="{current: ctrl.tabCode == 4}">終了（<span class="menu_num">{{ctrl.counts.endCount}}</span>）</a>
+					</div>
+				</div>
+				<!--/*
+				<div class="messege-top">
+					<p class="messege-top_draft">下書きを保存しました<a class="messege-top_draft--item1" ><span class="entypo-cancel messege-top_draft--cancel"></span></a></p>
+				</div>
+				*/-->
+
+				<div class="offer-block">
+					<div>
+						<div class="offer_buttonNew">
+							<a ng-href="/client/create/job" class="offer_buttonNew--item">新規オファーを作成する </a>
+						</div>
+						<div class="search-result">
+							<div class="search-result__block">
+								<div class="search-result__num">
+									<span class="search-result__num--num">{{ctrl.page.totalElements}}</span>
+									<span class="search-result__num--unit">件</span>
+								</div>
+								<div class="search-result__regidate">
+									<select name="regidate" ng-model="ctrl.sortColumn" ng-change="ctrl.sort(ctrl.sortColumn, 'desc')">
+										<option value="registerDatetime">登録日</option>
+										<option value="recruitmentEndDatetime">締切日</option>
+										<option value="workStartDatetime">出演日</option>
+										<option value="selectionAnnouncement">選考結果発表</option>
+									</select>
+								</div>
+							</div>
+							<div class="search-result__condition" >
+								<div class="search-condition__box">
+									<div>
+										<input type="radio" id="condition1" name="condition" value="1" ng-model="ctrl.search.type" ng-init="ctrl.search.type = 1" ng-checked="ctrl.search.type == 1" /> <label for="condition1" name="condition"> オファー名</label>
+									</div>
+									<div>
+										<input type="radio" id="condition2" name="condition" value="2" ng-model="ctrl.search.type" ng-checked="ctrl.search.type == 2" /> <label for="condition2" name="condition"> オファーID</label>
+									</div>
+									<div>
+										<input type="radio" id="condition3" name="condition" value="3" ng-model="ctrl.search.type" ng-checked="ctrl.search.type == 3" /> <label for="condition3" name="condition"> キャスト名</label>
+									</div>
+								</div>
+								<form class="search-box__box" ng-submit="ctrl.search()">
+									<input type="text" placeholder="部分一致" ng-model="ctrl.search.value" class="search-box__box--input" />
+									<a href="javascript:void(0);" ng-click="ctrl.search()" class="search-box__box--btn"></a>
+								</form>
+							</div>
+							<div class="search-result__pn">
+								<div class='tac'>
+									<pagination
+									th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+									total-items="ctrl.page.totalElements"
+									items-per-page="ctrl.page.size" boundary-links="true"
+									class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()"
+									previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+									</pagination>
+								</div>
+								<p class="search-result__caption">{{ctrl.page.totalElements}}件中{{ctrl.page.numberOfElements}}件表示</p>
+							</div>
+						</div>
+					</div>
+					<div class="offer-list-frame">
+						<div class="offer-list" ng-if="ctrl.page.totalElements != 0">
+							<ul class="offer-list_list">
+								<li class="offer-list_list--item" ng-repeat="job in ctrl.page.content track by job.id">
+									<div class="offer-list_list--inner">
+										<div class="offer-list_list--cal1">
+											<div class="offer-list_index">
+												<span ng-if="!job.mainImg || job.mainImg == 'delete' || job.mainImg.trim() == ''" style="width: 84px;cursor: pointer; min-width:84px" ng-click="ctrl.openDetailPage(0, job)"></span>
+												<img class="offer-list_thumb usrimg_s lazyload" ng-if="job.mainImg &amp;&amp; job.mainImg != 'delete' &amp;&amp; job.mainImg.trim() != ''" data-sizes="84" data-src="/uploaded/job/{{job.jobToken}}/{{job.mainImg}}" style="cursor: pointer;object-fit: cover;" ng-click="ctrl.openDetailPage(0, job)" alt="" />
+												<div class="offer-list_projectName">
+													<a href="javascript:void(0);" class="offer-list_projectName--name" ng-click="ctrl.openDetailPage(0, job)">{{job.jobName}}</a>
+													<div class="offer-list_projectType">
+														<span class="offer-list_projectType--recruitment" ng-if="job.jobType == 0">募集</span>
+														<span class="offer-list_projectType--nomination" ng-if="job.jobType == 1">指名</span>
+														<span class="offer-list_projectType--genru">{{ctrl.projectType(job.offerType, job.workPrefectureId)}}</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="offer-list_breakBorder pc"></div>
+										<div class="offer-list_list--cal2">
+											<div class="offer-list_status">
+												<div class="offer-list_status--projectType">
+<!--													<p id="jobStatus_{{$index}}" class="">{{ctrl.addJobStatusText(job, $index)}}</p>-->
+<!--													<div class="offer-list_status&#45;&#45;balloon" ng-if="job.jobType == 0">{{ctrl.jobStatusGuideTextValue[job.jobStatusCode]}}</div>-->
+<!--													<div class="offer-list_status&#45;&#45;nomination" ng-if="job.jobType == 1">{{ctrl.jobStatusGuideTextValue[job.jobStatusCode]}}</div>-->
+													<div class="offer-list_status--status" ng-if="job.jobType == 0">
+														<img src="../images/client/status/{{ctrl.setStatusBarImg(job)}}" alt="" />
+														<table class="offer-list_period" ng-if="job.approvalStatus != 0">
+															<tr class="offer-list_period--period">
+																<td class="offer-list_period--item1" >掲載</td>
+																<td class="offer-list_period--item2" >締切</td>
+																<td class="offer-list_period--item3" >出演</td>
+															</tr>
+															<tr class="offer-list_periodDay bosyu">
+																<td class="offer-list_periodDay--item4">{{job.recruitmentStartDatetime | date:'MM/dd'}}</td>
+																<td class="offer-list_periodDay--item5">{{job.recruitmentEndDatetime | date:'MM/dd'}}</td>
+																<td class="offer-list_periodDay--item6">{{job.workStartDatetime | date:'MM/dd'}}</td>
+															</tr>
+														</table>
+													</div>
+													<div class="offer-list_status--status" ng-if="job.jobType == 1">
+														<img src="../images/client/status/{{ctrl.setStatusBarImg(job)}}" alt="" />
+														<table class="offer-list_period" ng-if="job.approvalStatus != 0">
+															<tr class="offer-list_period--period">
+																<td class="offer-list_period--item1" >オファー開始</td>
+																<td class="offer-list_period--item2" >オファー終了</td>
+																<td class="offer-list_period--item3" >出演</td>
+															</tr>
+															<tr class="offer-list_periodDay simei">
+																<td class="offer-list_periodDay--item4">{{job.recruitmentStartDatetime | date:'MM/dd'}}</td>
+																<td class="offer-list_periodDay--item5">{{job.recruitmentEndDatetime | date:'MM/dd'}}</td>
+																<td class="offer-list_periodDay--item6">{{job.workStartDatetime | date:'MM/dd'}}</td>
+															</tr>
+														</table>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="offer-list_list--col3 pc">
+											<div class="offer-list_breakBorder offer-list_breakBorder--p2"></div>
+											<div class="offer-list_message ">
+												<a href="javascript:void(0);" class="offer-list_message--message" ng-click="job.jobStatusCode >= 5 &amp;&amp; job.subscriberNumber > 0 &amp;&amp; ctrl.openDetailPage(1, job)">
+													<span class="jl-newbadge__icon" ng-if="job.hasUnReadMessage">!</span>
+													<p class="offer-list_message--item1">メッセージ</p>
+													<span class="offer-list_message--item2"></span>
+												</a>
+											</div>
+
+
+
+											<div class="offer-list_breakBorder offer-list_breakBorder--p2"></div>
+											<div class="offer-list_candidate">
+												<a href="javascript:void(0);" class="offer-list_candidate--candidate" ng-click="job.jobStatusCode >= 5 &amp;&amp; job.subscriberNumber > 0 &amp;&amp; ctrl.openDetailPage(1, job)">
+													<span class="jl-newbadge__icon" ng-if="job.subscriberNumber != 0">{{job.subscriberNumber}}</span>
+													<p class="offer-list_candidate--item1">候補者</p>
+													<span class="offer-list_candidate--item2"></span>
+													<!--HBLAB 20210527 Add cast recommend number-->
+													<p class="offer-list_candidate--item1" ng-if="job.countCastRecommend != 0 && ctrl.checkAnnounced(job)">（<a class="offer-detail-link" href="javascript:void(0);" ng-click="job.jobStatusCode >= 5 &amp;&amp; job.countCastRecommend > 0 &amp;&amp; ctrl.openDetailPage(2, job)">提案：{{job.countCastRecommend}}件 </a>）</p>
+												</a>
+											</div>
+											<div class="offer-list_breakBorder offer-list_breakBorder--p2-28"></div>
+										</div>
+										<div class="offer-list_list--col3 sp">
+											<div class="offer-list_breakBorder"></div>
+											<div class="offer-list_candidate">
+												<a href="javascript:void(0);" class="offer-list_candidate--candidate" ng-click="job.jobStatusCode >= 5 &amp;&amp; job.subscriberNumber > 0 &amp;&amp; ctrl.openDetailPage(1, job)">
+													<span class="jl-newbadge__icon" ng-if="job.subscriberNumber != 0">{{job.subscriberNumber}}</span>
+													<p class="offer-list_candidate--item1">候補者</p>
+													<span class="offer-list_candidate--item2"></span>
+													<!--HBLAB 20210527 Add cast recommend number-->
+													<p class="offer-list_candidate--item1" ng-if="job.countCastRecommend != 0 && ctrl.checkAnnounced(job)">（<a class="offer-detail-link" href="javascript:void(0);" ng-click="job.jobStatusCode >= 5 &amp;&amp; job.countCastRecommend > 0 &amp;&amp; ctrl.openDetailPage(2, job)">提案：{{job.countCastRecommend}}件 </a>）</p>
+												</a>
+											</div>
+											<div class="offer-list_breakBorder offer-list_breakBorder--p2"></div>
+
+											<div class="offer-list_edit recruitment" ng-if="job.jobType == 0">
+												<div class="offer-list_edit--edit">
+												<!--HBLAB 20210402 Change function onclick -->
+													<a href="javascript:void(0);" class="offer-list_edit--grayOn" ng-if="job.jobStatusCode == 1" ng-click="ctrl.openDetailPage(0, job)"><span class="edit"></span>編集</a>
+													<a class="offer-list_edit--grayOff" ng-if="job.jobStatusCode != 1"><span class="edit"></span>編集</a>
+												</div>
+												<div class="offer-list_edit--copy">
+													<a href="javascript:void(0);" class="offer-list_edit--grayOn" ng-click="ctrl.edit(job, true)"><span class="copy"></span>コピー</a>
+												</div>
+											</div>
+											<div class="offer-list_edit nominate" ng-if="job.jobType == 1">
+												<div class="offer-list_edit--edit">
+													<!--HBLAB 20210402 Change function onclick -->
+													<a href="javascript:void(0);" class="offer-list_edit--grayOn" ng-if="job.jobStatusCode == 1" ng-click="ctrl.openDetailPage(0, job)"><span class="edit"></span>編集</a>
+													<a class="offer-list_edit--grayOff" ng-if="job.jobStatusCode != 1"><span class="edit"></span>編集</a>
+												</div>
+											</div>
+										</div>
+										<div class="offer-list_list--col4 pc">
+											<div class="offer-list_settlement" ng-if="!(job.jobStatusCode != 1 &amp;&amp; job.jobStatusCode != 3)">
+												<a href="javascript:void(0);" class="bnr_gray" ng-class="" bootstrap-confirm="ctrl.deleteJob(job)" confirm-header="案件削除" confirm-message="案件を削除します。よろしいですか？" ng-click="">削除する</a>
+											</div>
+											<div class="offer-list_settlement" ng-if="!(job.jobStatusCode == 1 || job.jobStatusCode == 2 || job.jobStatusCode == 3 || job.jobStatusCode == 10 || job.jobStatusCode == 11 || job.jobStatusCode == 13 || job.jobStatusCode == 14)">
+												<a href="javascript:void(0);" class="bnr" ng-class="!(job.subscriberUnsettlementFlag || job.offerUnsettlementFlag) ? 'disabled' : ''" ng-click="(job.subscriberUnsettlementFlag || job.offerUnsettlementFlag) &amp;&amp; ctrl.openJobSettlementDetailModal(job)">決済へ進む</a>
+											</div>
+											<div class="offer-list_settlement" ng-if="job.jobStatusCode == 10">
+												<a href="javascript:void(0);" class="bnr" ng-class="!(job.jobStatusCode == 10) ? 'disabled' : ''" ng-click="job.jobStatusCode == 10 &amp;&amp; ctrl.openJobReportPage(job.jobToken)">評価を入力</a>
+											</div>
+											<div class="offer-list_settlement" ng-if="job.jobStatusCode == 2 || job.jobStatusCode == 11 || job.jobStatusCode == 13 || job.jobStatusCode == 14">
+												<label href="javascript:void(0);" class="bnr disabled" style="text-align: center;">完了</label>
+											</div>
+											<div class="offer-list_edit recruitment" ng-if="job.jobType == 0">
+												<div class="offer-list_edit--edit">
+													<!--HBLAB 20210402 Change function onclick -->
+													<a href="javascript:void(0);" class="offer-list_edit--grayOn" ng-if="job.jobStatusCode == 1" ng-click="ctrl.openDetailPage(0, job)"><span class="edit"></span>編集</a>
+													<a class="offer-list_edit--grayOff" ng-if="job.jobStatusCode != 1"><span class="edit"></span>編集</a>
+												</div>
+												<div class="offer-list_edit--copy">
+													<a href="javascript:void(0);" class="offer-list_edit--grayOn" ng-click="ctrl.edit(job, true)"><span class="copy"></span>コピー</a>
+												</div>
+											</div>
+											<div class="offer-list_edit nominate" ng-if="job.jobType == 1">
+												<div class="offer-list_edit--edit">
+													<!--HBLAB 20210402 Change function onclick -->
+													<a href="javascript:void(0);" class="offer-list_edit--grayOn" ng-if="job.jobStatusCode == 1" ng-click="ctrl.openDetailPage(0, job)"><span class="edit"></span>編集</a>
+													<a class="offer-list_edit--grayOff" ng-if="job.jobStatusCode != 1"><span class="edit"></span>編集</a>
+												</div>
+											</div>
+										</div>
+										<div class="offer-list_list--col4 sp">
+											<div class="offer-list_settlement" ng-if="!(job.jobStatusCode != 1 &amp;&amp; job.jobStatusCode != 3)">
+												<a href="javascript:void(0);" class="bnr_gray" ng-class="" bootstrap-confirm="ctrl.deleteJob(job)" confirm-header="案件削除" confirm-message="案件を削除します。よろしいですか？" ng-click="">削除する</a>
+											</div>
+											<div class="offer-list_settlement" ng-if="!(job.jobStatusCode == 1 || job.jobStatusCode == 2 || job.jobStatusCode == 3 || job.jobStatusCode == 10 || job.jobStatusCode == 11 || job.jobStatusCode == 13 || job.jobStatusCode == 14)">
+												<a href="javascript:void(0);" class="bnr" ng-class="!(job.subscriberUnsettlementFlag || job.offerUnsettlementFlag) ? 'disabled' : ''" ng-click="(job.subscriberUnsettlementFlag || job.offerUnsettlementFlag) &amp;&amp; ctrl.openJobSettlementDetailModal(job)">決済へ進む</a>
+											</div>
+											<div class="offer-list_settlement" ng-if="job.jobStatusCode == 10">
+												<a href="javascript:void(0);" class="bnr" ng-class="!(job.jobStatusCode == 10) ? 'disabled' : ''" ng-click="job.jobStatusCode == 10 &amp;&amp; ctrl.openJobReportPage(job.jobToken)">評価を入力</a>
+											</div>
+											<div class="offer-list_settlement" ng-if="job.jobStatusCode == 2 || job.jobStatusCode == 11 || job.jobStatusCode == 13 || job.jobStatusCode == 14">
+												<label href="javascript:void(0);" class="bnr disabled" style="text-align: center;">完了</label>
+											</div>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<!-- オファーが0件の際のHTML　ここから -->
+					<div class="offer-zero" ng-if="ctrl.page.totalElements == 0">
+						<p class="offer-zero__catch">オファーはまだありません</p>
+						<p class="offer-zero__text">
+							「新規オファーを作成する」ボタンからオファーを作成してください。<br />
+							オファー入力内容にご不明点がある場合は、<br />
+							オファーを下書き保存の上、事務局までお問い合わせください。
+						</p>
+						<a ng-href="/client/create/job" class="offer-zero__link">新規オファーを作成する</a>
+					</div>
+					<!-- オファーが0件の際のHTML　ここまで -->
+
+					<div class="search-result spmt20">
+						<div class="search-result__pn">
+							<div class='tac'>
+								<pagination
+									th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+									total-items="ctrl.page.totalElements"
+									items-per-page="ctrl.page.size" boundary-links="true"
+									class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()"
+									previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+								</pagination>
+							</div>
+							<p class="search-result__caption">{{ctrl.page.totalElements}}件中{{ctrl.page.numberOfElements}}件表示</p>
+						</div>
+					</div>
+				</div>
+			<script th:src="@{/js/jquery/lazysizes.min.js}" />
+
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+	</body>
+</html>

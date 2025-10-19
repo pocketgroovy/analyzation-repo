@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  layout:decorate="~{common/layout}" th:with="active='offerType'">
+<body ng-controller='OfferTypeListController as ctrl' th:attr="ng-init='ctrl.page='+${page}">
+<article layout:fragment="contents" class="main" id="layout">
+	<!-- CREATE OFFER TYPE MODAL -->
+	<th:block th:include="admin/offer_type_list/create_offer_type_modal :: create_offer_type_modal" />
+	<th:block th:include="admin/offer_type_list/edit_offer_type_modal :: edit_offer_type_modal" />
+	<!-- EDIT OFFER TYPE MODAL -->
+
+	<header ng-init="ctrl.setGenre(ctrl.genre)">
+		<span class="entypo-folder icon-ll"></span> 依頼したいこと一覧
+	</header>
+
+	<div class="block" >
+		<form name="myForm" ng-submit="ctrl.search()">
+			<div class="block">
+				<section class="form search">
+					<table>
+	                    <tr>
+	                        <td class="narrow">
+	                            <div>依頼したいこと一覧</div>
+								<div>登録数</div>
+	                            <div class="count">{{ctrl.page.totalElements}} <span>件</span></div>
+								<a class="btn btn-pink" style="margin-top:20px;" ng-click="ctrl.create()">新規登録</a>&nbsp;&nbsp;
+	                        </td>
+	                    </tr>
+	                </table>
+	                <br />
+				</section>
+			</div>
+		</form>
+		<br />
+		<div class="content-erea-all">
+			<table class="table table-striped">
+				<tbody>
+					<tr>
+						<th class="text-left" style="font-weight:bold;">ラベル</th>
+						<th class="text-left" style="font-weight:bold;">値</th>
+						<th class="text-left" style="font-weight:bold;">タグ名</th>
+						<th class="text-left" style="font-weight:bold;">順序</th>
+						<th class="text-left" style="font-weight:bold;">有効/無効</th>
+						<th class="text-left" style="font-weight:bold;">編集</th>
+					</tr>
+					<tr ng-repeat="offerType in ctrl.page.content">
+						<td ng-class="{bgjob:count(offerType)}" class="preLine">{{offerType.label}}</td>
+						<td ng-class="{bgjob:count(offerType)}" class="preLine">{{offerType.value}}</td>
+						<td ng-class="{bgjob:count(offerType)}" class="preLine">{{offerType.tagName}}</td>
+						<td ng-class="{bgjob:count(offerType)}" class="preLine">{{offerType.orderNum}}</td>
+						<td ng-class="{bgjob:count(offerType)}" class="preLine">{{ctrl.statuslLabel(offerType.status)}}</td>
+						<td ng-class="{bgjob:count(offerType)}" class="preLine"><a class="btn btn-pink btn-in-list" href="javascript:void(0);" ng-click="ctrl.edit(offerType.id)">編集</a></td>
+					</tr>
+				</tbody>
+			</table>
+
+			<div class='tac'>
+				<pagination
+						th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+						total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size"
+						boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number"
+						ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1"
+						previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+				</pagination>
+			</div>
+		</div>
+	</div>
+</article>
+</body>
+</html>

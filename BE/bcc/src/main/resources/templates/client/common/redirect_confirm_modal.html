@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <div th:fragment="redirect_confirm_modal">
+    <style>
+      .modal-dialog {
+        height: 100vh;
+        position: relative;
+        margin: 0 auto; }
+      /* .modal-content{
+        position: absolute;
+        max-width: 640px;
+        height: 200px;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        margin: auto; } */
+      .offer-confirmation__text-redirect {
+        font-size: 14px;
+        color: #000;
+        font-family: HiraginoSans-W3;
+        padding: 2.5rem 1.875rem;
+        line-height: 1.71; }
+      .offer-confirmation__botom-redirect {
+        display: flex;
+        justify-content: end;
+        padding: .75rem 1.25rem;
+        background-color: #f6f6f9;
+        border-radius: 0 0 6px 6px; }
+      .offer-confirmation__cancel-redirect a {
+        display: block;
+        border-radius: 3px;
+        background-color: #fff;
+        border: 1px solid #e1e1e9;
+        text-align: center;
+        color: #48485a;
+        margin-right: 28px;
+        font-family: HiraginoSans-W3;
+        font-size: 14px;
+        padding: 13px 20px; }
+        .offer-confirmation__cancel-redirect a:hover {
+          opacity: .8; }
+      .offer-confirmation__apply-redirect a {
+        display: block;
+        border-radius: 3px;
+        background-color: #56b8b8;
+        border: 1px solid #56b8b8;
+        text-align: center;
+        color: #fff;
+        font-family: HiraginoSans-W3;
+        font-size: 14px;
+        font-weight: bold;
+        padding: 14px 25px; }
+        .offer-confirmation__apply-redirect a:hover {
+          color: #fff;
+          opacity: .8; }
+    </style>
+    <script type="text/ng-template" id="redirect_confirm_modal">
+    <div class="offer-confirmation">
+      <p class="offer-confirmation__text-redirect">入力が途中のようですが、このページを移動しますか？<br />入力した情報は保存されません。</p>
+      <div class="offer-confirmation__botom-redirect">
+        <p class="offer-confirmation__cancel-redirect"><a href="javascript:void(0)" ng-click="ok()">このページを離れる</a></p>
+        <p class="offer-confirmation__apply-redirect"><a href="javascript:void(0)" ng-click="close()">入力を続ける</a></p>
+      </div>
+    </div>
+    </script>
+  </div>
+  <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

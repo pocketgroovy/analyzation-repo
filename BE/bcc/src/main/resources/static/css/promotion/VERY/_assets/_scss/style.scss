@@ -1,0 +1,70 @@
+@charset "utf-8";
+@import "base/index";
+@import "module/index";
+@import "setting/index";
+@import "mixin/index";
+
+/* pagetop
+------------------------------- */
+
+.scroller{
+    position: fixed;
+    bottom: 3rem;
+    right: 3rem;
+    z-index: 100;
+    display: none;
+    @include mdSP {
+        bottom: calc((3 / 64 ) *100vw );
+        right: calc((2 / 64 ) *100vw );
+    }
+}
+#scroller{
+    display: block;
+    width: 5.4rem;
+    aspect-ratio: 1 / 1;
+    -webkit-border-radius: 100%;
+    border-radius: 100%;
+    background-color: rgba(70, 70, 70, 0.8);
+    background-image: url( "../img/lv-1-icon-select@2x.png.webp");
+    background-size: 2.3rem auto;
+    background-position: center 2rem;
+    background-repeat: no-repeat;
+    -webkit-transition: 0.4s ;
+    transition: 0.4s ;
+    .no-webp{
+        background-image: url("lv-1-icon-select@2x.png");
+    }
+    &:hover{
+        opacity: .7;
+    }
+}
+
+/* 中 middle
+------------------------------- */
+
+#js-copy{
+    position: relative;
+}
+
+#copy_message{
+    font-size: 1em;
+    font-weight: 400;
+    line-height: 1.2;
+    white-space: nowrap;
+    color: $texcol;
+    padding: .5em 1em;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    -webkit-border-radius: .5rem;
+    border-radius: .5rem;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 1;
+    -webkit-transform: translateY(-120%) translateX(-50%);
+    transform: translateY(-120%) translateX(-50%);
+    pointer-events: none;
+    display: none;
+}
+
+

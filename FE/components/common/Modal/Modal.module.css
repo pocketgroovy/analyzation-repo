@@ -1,0 +1,56 @@
+/* .modal {
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  visibility: hidden;
+  transition: all 0.8s ease-in;
+  transition-delay: 1s;
+}
+
+.modal.show {
+  top: 0;
+  visibility: visible;
+} */
+
+/* .overlay.show {
+  top: 0;
+  visibility: visible;
+  opacity: 1;
+} */
+
+.content {
+  width: 100%;
+  margin: 0 auto;
+  position: relative;
+}
+
+.modal {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 100%;
+  transform: translateX(-50%);
+}
+
+.modal.center {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.modal.hide {
+  animation-name: out;
+  animation-duration: 0.8s;
+}
+
+@keyframes out {
+  from {
+    top: -5%;
+    opacity: 1;
+  }
+  to {
+    top: 0;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+  <div th:fragment="login_modal">
+    <script type="text/ng-template" id="login_modal">
+    <div class="zoom-modal-bg">
+      <div class="zoom-modal-box">
+      	<a href="javascript:void(0)" ng-click="ctrl.dismiss()" class="zoom-modal-box__close"></a>
+        <div class="zoom-modal-box__head">
+          <a><img src="/images/client/degital/logo_2x.png" class="zoom-modal-box__head__logo" /></a>
+        </div>
+        <div class="zoom-modal-box__main">
+          <p class="zoom-modal-box__main__text">オファーの登録にはログインが必要です</p>
+          <div class="zoom-modal-box__main__bnr">
+          	<a href="/client/public/register"><span>新規アカウント登録</span></a>
+        	</div>
+      		<p class="zoom-modal-box__main__text">すでにアカウントをお持ちの方はこちら<a href="/client/login-form">【ログイン】</a></p>
+        </div>
+      </div>
+    </div>
+
+    </script>
+  </div>
+  <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

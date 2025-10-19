@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="job_report_modal">
+    <style>
+        .modal-content {
+            max-width: 640px;
+            border-radius: 2px;
+            margin: 160px auto 0;
+        }
+        .increase-head {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e7ebeb;
+            color: #48485a;
+            font-size: 1rem; }
+        .modal-evaluation{
+            padding: 1.5rem;
+            max-width: 640px;
+            margin: 0 auto;}
+        .modal-evaluation__header--category {
+            width: 4rem;
+            margin-right: 0.75rem;
+            padding: 0.56rem;
+            border-radius: 3px;
+            display: inline-block;
+            font-size: 0.75rem;
+            line-height: 1;
+            text-align: center; }
+        .modal-evaluation__header.recruitment,.modal-evaluation__header.nomination{
+            display: flex;
+            align-items: center;
+        }
+        .modal-evaluation__header.recruitment .modal-evaluation__header--category {
+            border: 1px solid #56b8b8;
+            color: #56b8b8;  }
+        .modal-evaluation__header.nomination .modal-evaluation__header--category {
+            border: 1px solid #fdb650;
+            color: #fdb650; }
+        .modal-evaluation__header.nomination .modal-evaluation__header--title {
+            color: #fdb650;
+            font-size: 0.8rem; }
+        .modal-evaluation__header--title {
+            font-size: 0.8rem;
+            color: #56b8b8;}
+        .modal-evaluation__header .modal-evaluation__header--category {
+            border: 1px solid #56b8b8;
+            color: #56b8b8; }
+        .modal-evaluation__cast-list{
+            display: flex;
+            align-items: center;
+        margin: 1.5rem 0; }
+        .modal-evaluation__thumb {
+            width: 64px;
+            margin-right: 1rem; }
+        .modal-evaluation__thumb img{
+            width: 64px;
+            border-radius: 50%;
+        }
+        .modal-evaluation__name {
+            margin-right: 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #48485a;}
+            /*btn*/
+        .modal_bottom_offer {
+            background: #f6f6f6;
+            padding: 1rem 1.5rem ;
+            text-align: right; }
+        .modal_bottom_offer .increase-btn {
+            padding: 1.5rem 0;
+            text-align: right;
+            align-items: center; }
+        .increase-btn__cancel {
+            margin-right: 1.5rem;
+            padding: 1rem 1.5rem;
+            border: solid 1px #e1e1e9;
+            border-radius: 2px;
+            color: #858b94;
+            font-size: 0.8rem;
+            background: #fff;
+            line-height: 1; }
+        .increase-btn__input {
+            max-width: 159px;
+            padding: 1rem 2.2rem;
+            background-color: #56b8b8;
+            border: 1px solid #56b8b8;
+            border-radius: 2px;
+            color: #fff;
+            font-size: 0.8rem;
+            line-height: 1;
+            text-align: center; }
+        /*checkボックス*/
+        .modal-evaluation__checkbox--frame{
+            padding: 1rem 1rem 1rem 0;
+            color: #48485a;}
+        .modal-evaluation__checkbox {
+            margin: 0 1rem 1rem 0;
+            display: inline-flex;
+            align-items: center;}
+        .modal-evaluation__checkbox label {
+            width: 20px;
+            height: 20px;
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            display: inline-block;
+            position: relative;
+            margin-right: 1rem;}
+        .modal-evaluation__checkbox input {
+            display: none; }
+        .modal-evaluation__checkbox input:checked + label {
+            background-color: #56b8b8;
+            border: 1px solid #56b8b8;
+            position: relative; }
+        .modal-evaluation__checkbox input:checked + label:before {
+            content: "";
+            position: absolute;
+            pointer-events: none;
+            top: 1px;
+            left: 0;
+            left: 6px;
+            transform: translate(-50%, -50%);
+            width: 7px;
+            height: 12px;
+            border-bottom: 2px solid #fff;
+            border-right: 2px solid #fff;
+            transform: rotate(45deg); }
+        .modal-evaluation__input--comment textarea{
+            min-width: 592px;
+            height: 229px;
+            border: solid 1px #e1e1e9;
+            padding: 1rem;
+            font-size: 13px;  }
+        .modal-evaluation__input--comment textarea::placeholder{
+            color: #a8a8a8;  }
+            /*総合評価★*/
+        .search-castlist__rate {
+            font-size: 0.75rem;
+            line-height: 1;
+            color: #48485a;}
+        .search-castlist__rate dl {
+            display: flex;
+            align-items: center; }
+        .search-castlist__rate dt {
+            padding: 0.5rem 1rem 0.5rem 0;
+            display: inline-block; }
+        .search-castlist__rate dd {
+            padding: 0.5rem;
+            display: inline-block; }
+        .search-castlist__rate dd:nth-of-type(2) {
+            width: 30%; }
+        .search-castlist__rate--star {
+            width: 77px;
+            height: 13px;
+            font-size: 13px;
+            display: inline-block;
+            letter-spacing: 3px;
+            overflow: hidden;
+            position: relative; }
+        .search-castlist__rate--star:before {
+            content: "★★★★★";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            color: #ddd;
+            height: 13px;
+            line-height: 13px; }
+        .search-castlist__rate--star:after {
+            content: "★★★★★";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            height: 13px;
+            color: #fdb650;
+            line-height: 13px;
+            overflow: hidden;
+            white-space: nowrap; }
+        .search-castlist__rate--star.rate00:after {
+            width: 0; }
+        .search-castlist__rate--star.rate05:after {
+            width: 10%; }
+        .search-castlist__rate--star.rate10:after {
+            width: 20%; }
+        .search-castlist__rate--star.rate15:after {
+            width: 30%; }
+        .search-castlist__rate--star.rate20:after {
+            width: 40%; }
+        .search-castlist__rate--star.rate25:after {
+            width: 50%; }
+        .search-castlist__rate--star.rate30:after {
+            width: 60%; }
+        .search-castlist__rate--star.rate35:after {
+            width: 70%; }
+        .search-castlist__rate--star.rate40:after {
+            width: 80%; }
+        .search-castlist__rate--star.rate45:after {
+            width: 90%; }
+        .search-castlist__rate--star.rate50:after {
+            width: 100%; }
+        @media screen and (max-width: 768px){
+            .modal-content{
+                width: 100% !important;
+                margin: 0 !important;  }
+            .modal-evaluation__input--comment textarea{
+                width: 100%;
+                min-width: unset;  }
+            .modal_bottom_offer{
+                padding: 0 !important;  }
+            .modal_bottom_offer .increase-btn{
+                display: flex;
+                justify-content: center; }
+            .modal_bottom_offer .increase-btn .increase-btn__cancel{
+                width: 30%;
+                padding: 1rem .25rem;
+                text-align: center;  }
+            .modal_bottom_offer .increase-btn .increase-btn__input-next{
+                width: 50%;
+                padding: 1rem .25rem;
+                max-width: unset; }
+        }
+    </style>
+<script type="text/ng-template" id="job_report_modal">
+    <div class="block">
+        <div class="increase-head">キャストへの評価</div>
+        <div class="modal-evaluation">
+            <div class="modal-evaluation__header recruitment" ng-if="ctrl.job.jobType == 0">
+                <span class="modal-evaluation__header--category">募集</span>
+                <span class="modal-evaluation__header--title">
+                    {{ctrl.job.jobName}}
+                </span>
+            </div>
+            <div class="modal-evaluation__header nomination" ng-if="ctrl.job.jobType == 1">
+                <span class="modal-evaluation__header--category">指名</span>
+                <span class="modal-evaluation__header--title">
+                    {{ctrl.job.jobName}}
+                </span>
+            </div>
+            <div class="modal-evaluation__cast-list">
+                <div class="modal-evaluation__thumb"><img ng-src="{{ctrl.changeUrlImageToIcon(ctrl.report.model.bmsImageHash1)}}" alt="" /></div>
+                <div class="modal-evaluation__name">{{ctrl.report.model.name}}</div>
+            </div>
+            <div class="search-castlist__rate" ng-if="ctrl.report.evaluation">
+                <dl>
+                    <dt>総合評価</dt>
+                    <dd>
+                        <ng-rate-it step="1" ng-model="ctrl.report.evaluation" star-width="18" star-height="18" read-only="true" resetable="false" class="custom"></ng-rate-it>
+                    </dd>
+                </dl>
+            </div>
+            <form name="plus">
+            <div class="modal-evaluation__checkbox--frame">
+                <ul class="modal-evaluation__checkbox--box">
+                    <li class="modal-evaluation__checkbox" ng-repeat="checkBoxNumber in ctrl.checkBox">
+                        <input type="checkbox" id="{{checkBoxNumber}}" ng-click="ctrl.clickCheckBox(checkBoxNumber)" ng-disabled="ctrl.report.review.length > 0" />
+                        <label for="{{checkBoxNumber}}"></label>
+                        <p>{{checkBoxNumber}}</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="modal-evaluation__input">
+                <div class="modal-evaluation__input--comment" >
+                    <textarea name="othertext" ng-disabled="ctrl.report.review.length > 0" placeholder="コメントを入力"></textarea>
+                </div>
+            </div>
+            </form>
+        </div>
+        <div class="modal_bottom_offer">
+            <div class="increase-btn">
+                <a href="javascript:void(0);" class="increase-btn__cancel" ng-click="ctrl.dismiss()">キャンセル</a>
+                <a href="javascript:void(0);" class="increase-btn__input" ng-click="ctrl.sendToButton();" ng-disabled="ctrl.report.review.length > 0">保存する</a>
+            </div>
+        </div>
+    </div>
+</script>
+</div>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

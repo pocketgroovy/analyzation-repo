@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="pagenamejp='お知らせ',pagenameen='INFORMATION'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>お知らせ｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/notification-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="NotificationController as ctrl" th:attr="ng-init='ctrl.init(' + ${page} + ')'">
+		<div class="area-all">
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+			<div class="area-main">
+				<div class="area-tabarea">
+					<ul class="prt-tablist">
+						<li class="prt-tablist__item"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_UPDATE}">更新情報</a></li>
+						<li class="prt-tablist__item current"><a>CCからのお知らせ</a></li>
+					</ul><!-- .prt-tablist -->
+					<!--/* お知らせリスト */-->
+					<ul class="prt-notifylist" ng-if="ctrl.page.totalElements > 0">
+						<li class="prt-notifylist__item" ng-repeat="notice in ctrl.page.content">
+							<a ng-href="/enterprise/info/{{notice.id}}">
+								<p class="prt-notifylist__th">{{notice.startDisplayDatetime | date:'yyyy/MM/dd'}}</p>
+								<div class="notification-genre genre-blue" ng-if="notice.genre == 1">お知らせ</div>
+								<div class="notification-genre genre-red" ng-if="notice.genre == 2">重要</div>
+								<div class="notification-genre genre-blue" ng-if="notice.genre == 0">ニュース</div>
+								<p class="prt-notifylist__td">{{notice.title}}</p>
+							</a>
+						</li>
+					</ul><!-- .prt-notifylist -->
+					<div class="area-searchresult__foot" style="max-width: 1100px; margin: 2rem auto 0; justify-content: flex-end;">
+						<div class="area-searchresult__foot__col"></div>
+						<div class="area-searchresult__foot__col">
+							<th:block th:include="enterprise/parts/pagination :: pagination" />
+						</div>
+					</div>
+				</div><!-- .area-tabarea -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

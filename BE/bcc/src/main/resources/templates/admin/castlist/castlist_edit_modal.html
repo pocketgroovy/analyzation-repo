@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="castlist_edit_modal">
+			<script type="text/ng-template" id="castlist_edit_modal">
+				<div class="block" ng-init="ctrl.init()">
+					<form name="forms.form">
+						<div class="modal-header">{{ctrl.editHeader}}</div>
+						<section class="modal-body form">
+							<section>
+								<div>選択タグ</div>
+								<div ng-cloak="">{{ctrl.tcl.genreTagName}}</div>
+							</section>
+							<section>
+								<div>urlコード
+									<span class="inputRequired" ng-show="forms.form.urlCode.$error.required" >（必須）</span>
+									<span class="inputRequired" ng-show="forms.form.urlCode.$error.pattern" >（半角英数-_のみ）</span>
+									<span class="inputRequired" ng-if="forms.form.urlCode.$invalid" >（3-25文字）</span><br/>
+									<p style="font-size:11px; color: #888;">https://cloudcasting.jp/castlist/[url_code]<br/>で使用します</p>
+								</div>
+								<div>
+									<input type="text" class="form-control minHeight ng-pristine ng-valid ng-touched" required="" name="urlCode" placeholder="(半角英数-_)3文字以上25文字以下" ng-model="ctrl.tcl.urlCode" ng-blur="ctrl.urlCodeCheck()" th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_ALPHANUMERIC+'/'}, ng-minlength=${T(jp.cloudcasting.bijin.portal.Constants.Castlist).URLCODE_MIN_LENGTH}, maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Castlist).URLCODE_MAX_LENGTH}" />
+									<p ng-if="ctrl.urlCodeError" class="validateErr">入力されたurlCodeは、すでに使用されています。</p>
+								</div>
+							</section>
+							<section>
+								<div>Castlist名</div>
+								<div>
+									<input type="text" class="form-control minHeight ng-pristine ng-valid ng-touched" name="name" placeholder="255文字まで" ng-model="ctrl.tcl.name" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Castlist).NAME_MAX_LENGTH}" />
+								</div>
+							</section>
+							<section>
+								<div>キャストジャンル画像</div>
+								<div>
+									<div id="castgenreImg" style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" ng-model="ctrl.tcl.castgenreImage" data-max-file-size="5" data-max-file-length="1" name="castgenreImage" data-init-subdir="/uploaded/castlist/{{ctrl.tcl.id}}/">
+										<label for="castgenreImage" class="img-label" style="padding: 20px;">
+											<span>ドラッグ＆ドロップで画像を追加</span><br /><br />
+											<span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+										</label>
+									</div>
+								</div>
+							</section>
+							<section>
+								<div>キャストジャンルの説明文
+									<span class="inputRequired" ng-show="forms.form.caption.$error.required" >（必須）</span>
+								</div>
+								<div>
+									<input type="text" class="form-control minHeight ng-pristine ng-valid ng-touched" required="" name="caption" placeholder="50文字まで" ng-model="ctrl.tcl.caption" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Castlist).CAPTION_MAX_LENGTH}" />
+								</div>
+							</section>
+							<section>
+								<div>ヘッダー画像</div>
+								<div>
+									<div id="headerImg" style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" ng-model="ctrl.tcl.headerImage" data-max-file-size="5" data-max-file-length="1" name="headerImage" data-init-subdir="/uploaded/castlist/{{ctrl.tcl.id}}/">
+										<label for="headerImage" class="img-label" style="padding: 20px;">
+											<span>ドラッグ＆ドロップで画像を追加</span><br /><br />
+											<span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+										</label>
+									</div>
+								</div>
+							</section>
+							<section>
+								<div>og画像</div>
+								<div>
+									<div id="ogImg" style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" ng-model="ctrl.tcl.ogImage" data-max-file-size="5" data-max-file-length="1" name="ogImage" data-init-subdir="/uploaded/castlist/{{ctrl.tcl.id}}/">
+										<label for="ogImage" class="img-label" style="padding: 20px;">
+											<span>ドラッグ＆ドロップで画像を追加</span><br /><br />
+											<span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+										</label>
+									</div>
+								</div>
+							</section>
+							<section>
+								<div>title
+									<span class="inputRequired" ng-show="forms.form.title.$error.required" >（必須）</span><br/>
+									<p style="font-size:11px; color: #888;">(titleタグ、og:titleに表示)</p>
+								</div>
+								<div>
+									<input type="text" class="form-control minHeight ng-pristine ng-valid ng-touched" required="" name="title" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Castlist).TITLE_MAX_LENGTH}" placeholder="50文字まで" ng-model="ctrl.tcl.title" />
+								</div>
+							</section>
+							<section>
+								<div>
+									description<span class="inputRequired" ng-show="forms.form.description.$error.required" >（必須）</span><br/>
+									<p style="font-size:11px; color: #888;">(metaタグ、og:descriptionに表示)</p>
+								</div>
+								<div>
+									<textarea class="form-control textarea-large" ng-model="ctrl.tcl.description" required="required" name="description" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Castlist).DESCRIPTION_MAX_LENGTH}" placeholder="300文字まで"></textarea>
+								</div>
+							</section>
+							<section>
+								<div>優先順位
+									<a style="cursor: pointer" ng-click="ctrl.openHelpModal()"><img src="/images/client/icon_quest_green.png" alt=""/></a>
+								</div>
+								<div>
+									<input type="text" class="form-control minHeight ng-pristine ng-valid ng-touched" name="rank" style="width:150px;" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Castlist).RANK_MAX_LENGTH}" placeholder="6桁までの数値" ng-model="ctrl.tcl.rank" />
+								</div>
+							</section>
+							<section>
+								<div>掲載開始日時
+									<span class="inputRequired" ng-show="forms.form.postingStartDate.$error.oldDate" >（過去の日付エラー）</span>
+								</div>
+								<div style="width: 210px;">
+									<p class="input-group">
+										<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.postingStartDate" is-open="ctrl.postingStartDateOpen" ng-change="ctrl.postingDateAutoInput()" name="postingStartDate" min-date="ctrl.nowDate" valid-date="" />
+										<span class="input-group-btn">
+											<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'postingStartDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+										</span>
+									</p>
+								</div>
+								<div class="timeHour">
+									<select ng-model="ctrl.postingStartTimeHour" class="form-control" name="postingStartTimeHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+								</div>
+								<div class="smallCell">:</div>
+								<div class="timeMin">
+									<select ng-model="ctrl.postingStartTimeMin" class="form-control" name="postingStartTimeMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+								</div>
+							</section>
+							<section>
+								<div>掲載終了日時
+									<span class="inputRequired" ng-show="forms.form.postingEndDate.$error.oldDate" >（過去の日付エラー）</span>
+								</div>
+								<div style="width: 210px;">
+									<p class="input-group">
+										<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.postingEndDate" is-open="ctrl.postingEndDateOpen" ng-change="ctrl.postingDateAutoInput()" name="postingEndDate" min-date="ctrl.nowDate" valid-date="" />
+										<span class="input-group-btn">
+											<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'postingEndDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+										</span>
+									</p>
+								</div>
+								<div class="timeHour">
+									<select ng-model="ctrl.postingEndTimeHour" class="form-control" name="postingEndTimeHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+								</div>
+								<div class="smallCell">:</div>
+								<div class="timeMin">
+									<select ng-model="ctrl.postingEndTimeMin" class="form-control" name="postingEndTimeMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+								</div>
+							</section>
+							<section>
+								<div>有効/無効<span class="inputRequired" ng-show="forms.form.available.$error.required" >（必須）</span></div>
+								<div>
+									<input type="radio" name="available" id="availableOn" value="1" ng-model="ctrl.tcl.available" ng-checked="ctrl.tcl.available == '1'" />
+									<label for="availableOn" style="margin-right: 15px;">有効</label>
+									<input type="radio" name="available" id="availableOff" value="0" ng-model="ctrl.tcl.available" ng-checked="ctrl.tcl.available == '0'" />
+									<label for="availableOff">無効</label>
+								</div>
+							</section>
+						</section>
+
+						<div class="modal-footer">
+							<a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()" confirm-header="{{ctrl.editHeader}}" confirm-message="Castlistを{{ctrl.editButton}}します。よろしいですか？" >
+								<span class="add-on entypo-upload-cloud icon-l"></span>{{ctrl.editButton}}
+							</a>
+							<a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()" confirm-header="{{ctrl.editHeader}}" confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル</a>
+						</div>
+					</form>
+				</div>
+			</script>
+		</div>
+	</body>
+</html>

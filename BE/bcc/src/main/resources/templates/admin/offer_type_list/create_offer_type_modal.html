@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <div th:fragment="create_offer_type_modal">
+        <script type="text/ng-template" id="create_offer_type_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header">新規登録</div>
+
+    <section class="modal-body form">
+
+    <section>
+        <div>ラベル
+            <span class="inputRequired"  >（必須）</span>
+        </div>
+        <div>
+            <input class="form-control" type="text" style="outline: none;"
+                   name="label" ng-model="ctrl.offerType.label" required="" placeholder="全角50文字まで"
+                   ng-required="true"
+                   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.OfferType).LABEL}" />
+        </div>
+    </section>
+
+    <section>
+        <div>値
+            <span class="inputRequired"  >（必須）</span>
+        </div>
+        <div>
+            <input class="form-control" type="text" style="outline: none;width: 100px;float: right"
+                   name="value" ng-model="ctrl.offerType.value" required=""
+                   ng-required="true" th:attr="ng-pattern='/^[0-9]+$/' , maxlength=3"
+                    />
+        </div>
+    </section>
+    <section>
+        <div>説明
+            <span class="inputRequired"  >（必須）</span>
+        </div>
+        <div>
+        <textarea class="form-control"
+                  name="description"
+                  cols="30"
+                  rows="10"
+                  placeholder="全角500文字まで"
+                  ng-model="ctrl.offerType.description"
+                  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.OfferType).DESCRIPTION}" ng-required="true"
+        >
+        </textarea>
+        </div>
+    </section>
+    <section>
+        <div>タグ名
+            <span class="inputRequired"  >（必須）</span>
+        </div>
+        <div>
+            <input class="form-control" type="text" style="outline: none;"
+                   name="tagName" ng-model="ctrl.offerType.tagName" required="" placeholder="全角50文字まで"
+                   ng-required="true"
+                   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.OfferType).LABEL}" />
+        </div>
+    </section>
+    <section>
+        <div>順序
+            <span class="inputRequired"  >（必須）</span>
+        </div>
+        <div>
+            <input class="form-control num" type="text" style="outline: none;width: 100px;float: right"
+                   name="orderNum" ng-model="ctrl.offerType.orderNum" required=""
+                   ng-required="true" th:attr="ng-pattern='/^[0-9]+$/'"
+            />
+        </div>
+    </section>
+    <section>
+        <div>有効/無効</div>
+        <div>
+            <input type="radio" name="status" id="offerTypeOn" value="1" ng-model="ctrl.offerType.status" ng-checked = "ctrl.offerType.status == 1" />
+            <label for="offerTypeOn" style="margin-right: 50px;">有効</label>
+            <input type="radio" name="status" id="offerTypeOff" value="0" ng-model="ctrl.offerType.status" ng-checked="ctrl.offerType.status == 0" />
+            <label for="offerTypeOff">無効</label>
+        </div>
+    </section>
+
+
+
+</section>
+
+
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()"
+                confirm-header="オファーテンプレート登録"
+                confirm-message="オファーテンプレートを保存します。よろしいですか？" >
+            <span class="add-on entypo-upload-cloud icon-l"></span>　登録
+        </a>
+        <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+                confirm-header="オファーテンプレート登録"
+                confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+        </a>
+    </div>
+</form>
+</script>
+    </div>
+    <th:block th:include="common/google-analytics :: google-analytics"></th:block>
+
+</body>
+
+</html>

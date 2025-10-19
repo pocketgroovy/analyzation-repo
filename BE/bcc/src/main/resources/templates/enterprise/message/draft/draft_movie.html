@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp"
+    th:with="active='report',pagenamejp='レポート管理',pagenameen='MESSAGE',message='message',clientMess='クライアントとのメッセージ'">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>投稿原稿動画｜プロダクション機能</title>
+    <th:block th:include="enterprise/parts/css :: common"></th:block>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" href="/css/enterprise/draft_detail.css" />
+    <link rel="stylesheet" href="/css/enterprise/add.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick-theme.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick.css" />
+    <th:block th:include="enterprise/parts/js :: base"></th:block>
+    <script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/controller/message/draft/draft-movie-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/controller/message/client/modal-setting-video-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* resource */-->
+    <script th:src="@{/js/enterprise/resource/enterprise-sns-draft-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/template-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* service */-->
+	<script th:src="@{/js/common/service/input-validator.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/modal-resolver.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* directive */-->
+    <script th:src="@{/js/common/directive/bootstrap-file-field.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+
+<body ng-controller="DraftMovieController as ctrl" th:attr="ng-init='ctrl.init(' + ${jobId} + ',' + ${modelId} + ',' + ${snsPostDraftId} + ')'">
+    <th:block th:include="enterprise/message/modal_setting_video :: modal_setting_video" />
+    <div th:fragment="draft_movie">
+        <div class="draft-detail" th:attr="ng-init='ctrl.tax='+${T(jp.cloudcasting.bijin.portal.Constants.Common).TAX}">
+            <th:block th:include="enterprise/parts/header :: header"></th:block>
+            <div class="header-message_job pc">
+                <div class="header-message_job--content">
+                    <a href="/enterprise/message-client" class="btnBack"></a>
+                    <p class="header-message_job--boshu" ng-if="ctrl.jobType == 0">募集</p>
+                    <p class="header-message_job--shimei" ng-if="ctrl.jobType == 1">指名</p>
+                    <p class="header-message_job__title">{{ctrl.adjustMessageText(ctrl.jobName)}}</a>
+                </div>
+            </div><!-- .prt-messageoffer -->
+            <div class="content-detail">
+                <th:block th:include="enterprise/parts/sidebar :: sidebar"></th:block>
+                <div class="draft-detail_area">
+                    <div class='header-draftdetail'>
+                        <div class='header-content'>
+                            <div class='btn-header'>
+                                <img ng-click="goBack()" src="/images/model/icon_back_toleft_black.png"
+                                    class='btn-image' />
+                                <span ng-click="goBack()" class='btn-back'>
+                                    戻る
+                                </span>
+                            </div>
+                            <div class='btn-text'>動画</div>
+                        </div>
+                        <div style="width: 50%;" class='pc'></div>
+                    </div>
+                    <div class='container-draftdetail'>
+                        <div class='body'>
+                            <div class='title-movie'>
+                                <p>投稿動画を設定する</p>
+                            </div>
+                            <div class='video-text'>
+                                動画を掲載するには下記のいずれかの方法でアップロードしてください。
+                            </div>
+                            <div class='image-area'>
+                                <div style="margin-top: 10px;" class='video__radio'>
+                                    <div>
+                                        <input 
+                                            id="urlNo" 
+                                            name="settingVideoDraft" 
+                                            value="1" 
+                                            type="radio"
+                                            ng-model="ctrl.settingVideoDraft"
+                                            ng-click="ctrl.movieUrl = ''"
+                                            ng-checked="ctrl.settingVideoDraft == 1" />
+                                        <label style="color: #000;" for="urlNo" class='video__radio__label'>
+                                            アルバムから選択<span style="color: #e02020">（50MB以下）</span>
+                                        </label>
+                                        <div ng-if="ctrl.settingVideoDraft == 1" style="margin-left: 16px; margin-top: 10px;" class="ml-sp">
+                                            <bootstrap-file-field ng-if="(!ctrl.movie && ctrl.draftDetail.videoType == null) || (!ctrl.movie && ctrl.draftDetail.videoType == false)" class="offer-answertable__upload-label" ng-model="ctrl.movie" th:attr="max-size=52428800, content-types='video/quicktime,video/mp4'" name="movie" preview="preview" for="movie_input" onclick="">
+                                                <a href="javascript:void(0);" class="upload-movie">
+                                                    <label for="movie_input" class="icon-select_fileMovie">
+                                                        <input name="movie" type="file" id="movie_input" style="display: none;"/>
+                                                        <img src="/images/client/video.png" />
+                                                    </label>
+                                                </a>
+                                            </bootstrap-file-field>
+                                            <bootstrap-file-field ng-if="(ctrl.movie && !ctrl.draftDetail.videoType) || (ctrl.movie && ctrl.draftDetail.videoType == true)" class="offer-answertable__upload-label" ng-model="ctrl.movie" th:attr="max-size=52428800, content-types='video/quicktime,video/mp4'" name="movie" preview="preview" for="movie_input" onclick="">
+                                                <a href="javascript:void(0);">
+                                                    <label for="movie_input">
+                                                        <input name="movie" type="file" id="movie_input" style="display: none;"/>
+                                                        <div ng-if="(ctrl.movie && !ctrl.draftDetail.videoType) || (ctrl.movie && ctrl.draftDetail.videoType == true)" style="padding-top: 12px" class="video-name">{{ctrl.movie.name}}</div>
+                                                    </label>
+                                                </a>
+                                            </bootstrap-file-field>
+
+                                            <bootstrap-file-field ng-if="!ctrl.movie && ctrl.draftDetail.videoType == true" class="offer-answertable__upload-label" ng-model="ctrl.movie" th:attr="max-size=52428800, content-types='video/quicktime,video/mp4'" name="movie" preview="preview" for="movie_input" onclick="">
+                                                <a href="javascript:void(0);">
+                                                    <label for="movie_input">
+                                                        <input name="movie" type="file" id="movie_input" style="display: none;"/>
+                                                        <div ng-if="!ctrl.movie && ctrl.draftDetail.videoType == true" style="padding-top: 12px" class="video-name">{{ctrl.movieName}}</div>
+                                                    </label>
+                                                </a>
+                                            </bootstrap-file-field>
+                    
+                                            <p class='alert' ng-if="ctrl.movie && ctrl.movie.size > 50*1024*1024">※最大アップロードファイルサイズ：50MB</p>
+                                            <p class='alert' ng-if="ctrl.settingVideoDraft == 1 && ctrl.movie && !ctrl.movie.type.match('video.*')">選択したファイルは動画ファイルではありません。</p>
+                                        </div>
+                                    </div>
+                                    <div style="margin-top: 32px;">
+                                        <input 
+                                            id="urlYes" 
+                                            name="settingVideoDraft" 
+                                            value="2" 
+                                            type="radio"
+                                            ng-model="ctrl.settingVideoDraft"
+                                            ng-click="ctrl.movie = null"
+                                            ng-checked="ctrl.settingVideoDraft == 2" />
+                                        <label for="urlYes" style="color: #000" class='video__radio__label'>
+                                            ファイル転送サービスURL
+                                        </label>
+                                        <div class='url-note'>
+                                            ※容量が大きいまたは、複数の動画を添付するにはこちらをご利用ください
+                                        </div>
+                                        <input 
+                                        ng-if="ctrl.settingVideoDraft == 2" 
+                                        class='input-link'
+                                        ng-model="ctrl.movieUrl" 
+                                        value="ctrl.movieUrl"
+                                        type="text"
+                                        placeholder="https://" 
+                                        />
+                                        <p ng-if="ctrl.settingVideoDraft == 2 && ctrl.checkShowErrorUrl()" class='error-url'>※有効なURLを入力してください。</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class='guide-video'>
+                                <a ng-click="ctrl.openModalVideoSetting()">ファイル転送サービスご利用方法</a>
+                            </div>
+                        </div>
+                        <div class='btn-buttom' style="background-color: #f7f7fb;">
+                            <div ng-class="ctrl.draftDetail.status != 0 || ctrl.checkDisabled() ? 'disabled' : ''" class='btn-add' ng-click="ctrl.saveDraftMovie()">
+                                保存
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/* sidemenu */-->
+            <th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+        </div><!-- .area-modal -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    </div>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

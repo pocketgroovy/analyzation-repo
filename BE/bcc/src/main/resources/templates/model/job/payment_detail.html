@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}">
+<body ng-controller='paymentDetailController as ctrl'
+      th:attr="ng-init='ctrl.job='+${job}+';ctrl.auth='+${auth}+';ctrl.bankAccount='+${bankAccount}+';ctrl.subscriber='+${subscriber}+';ctrl.offer='+${offer}+';ctrl.commissionFlag='+${commissionFlag}">
+<article layout:fragment="contents" class="main" id="layout">
+
+    <!--/* header */-->
+    <th:block th:include="model/common/header :: header" />
+
+<div id="wrapper">
+
+    <div class="header__spacer"></div>
+
+    <div class="wrapper__inner">
+
+        <h2 class="title__page">報酬振込口座情報</h2>
+
+        <div class="block__pad">
+            <p>&nbsp;</p>
+
+            <h3 class="title__circle underline">案件名</h3>
+
+            <div style="background: #F4F3F2;border: solid 1px #F4F3F2;padding: 12px;font-weight: bold;" class="w100per">案件名</div>
+            <div style="background: #fff;border: solid 1px #F4F3F2;padding: 12px;" class="w100per">
+                <div class="fleft">{{ctrl.job.jobName}}</div>
+                <div style="text-align: right;"><a href="javascript:void(0);" ng-click="ctrl.getJobDetailPage()">案件詳細へリンク</a></div>
+            </div>
+
+            <div style="background: #F4F3F2;border: solid 1px #F4F3F2;padding: 12px;font-weight: bold;" class="w100per">出演日</div>
+            <div style="background: #fff;border: solid 1px #F4F3F2;padding: 12px;" class="w100per">
+                <div>{{ctrl.job.workEndDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+            </div>
+
+            <div style="background: #F4F3F2;border: solid 1px #F4F3F2;padding: 12px;font-weight: bold;" class="w100per">報酬（ギャラ）</div>
+            <div style="background: #fff;border: solid 1px #F4F3F2;padding: 12px;" class="w100per">
+                <div>{{ctrl.job.appearanceFee | number}}円（税込）</div>
+                <span class="fs10 txt__red">＜表記されている金額について＞</span><br />
+                <span class="fs10 txt__red">・報酬は交通費を含めた金額です</span>
+                <span class="fs10 txt__red" ng-if="ctrl.commissionFlag == true"><br />・募集オファーは報酬の10%のCCサービス利用料が発生します</span>
+            </div>
+            <div ng-if="ctrl.offer.addFee != null || ctrl.subscriber.addFee != null">
+                <div style="background: #F4F3F2;border: solid 1px #F4F3F2;padding: 12px;font-weight: bold;" class="w100per">増額報酬</div>
+                <div style="background: #fff;border: solid 1px #F4F3F2;padding: 12px;" class="w100per">
+                    <div ng-if="ctrl.offer.addFee &amp;&amp; ctrl.offer.increaseFlag == true">{{ctrl.offer.addFee | number}}円（税込）</div>
+                    <div ng-if="ctrl.offer.addFee &amp;&amp; ctrl.offer.increaseFlag != true">△{{ctrl.offer.addFee | number}}円（税込）</div>
+                    <div ng-if="ctrl.subscriber.addFee &amp;&amp; ctrl.subscriber.increaseFlag == true">{{ctrl.subscriber.addFee | number}}円（税込）</div>
+                    <div ng-if="ctrl.subscriber.addFee &amp;&amp; ctrl.subscriber.increaseFlag != true">△{{ctrl.subscriber.addFee | number}}円（税込）</div>
+                </div>
+            </div>
+            <div ng-if="ctrl.offer.increaseCondition != null || ctrl.subscriber.increaseCondition != null">
+                <div style="background: #F4F3F2;border: solid 1px #F4F3F2;padding: 12px;font-weight: bold;" class="w100per">増額条件</div>
+                <div style="background: #fff;border: solid 1px #F4F3F2;padding: 12px;" class="w100per">
+                    <div ng-if="ctrl.offer.increaseCondition">{{ctrl.offer.increaseCondition}}</div>
+                    <div ng-if="ctrl.subscriber.increaseCondition">{{ctrl.subscriber.increaseCondition}}</div>
+                </div>
+            </div>
+
+            <div style="background: #F4F3F2;border: solid 1px #F4F3F2;padding: 12px;font-weight: bold;" class="w100per">振込先</div>
+            <div style="background: #fff;border: solid 1px #F4F3F2;padding: 12px;" class="w100per">
+                <div>{{ctrl.bankAccount.bankName ? ctrl.bankAccount.bankName : ""}} {{ctrl.bankAccount.branchName ? ctrl.bankAccount.branchName : ""}}</div>
+            </div>
+
+            <p>&nbsp;</p>
+
+        </div><!-- /.block__pad -->
+
+    </div><!-- /.wrapper__inner -->
+</div><!-- /#wrapper -->
+</article>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="client_cast_favorite">
+    <script type="text/ng-template" id="client_cast_favorite">
+        <form class="block" name="forms.form" novalidate="">
+            <div class="modal-header" style="display: flex; justify-content: space-between; height: 69px">
+                <span class="cast-favorite-header" style="font-size: 16px">クライアントお気に入りリスト編集</span>
+                <span class="cast-favorite-header" style="font-size: 14px">{{ctrl.client.name}}</span>
+            </div>
+            <section class="modal-body form" style="display: flex; padding-top: 24px; margin-bottom: 0">
+                <section style="display: flex">
+                    <div style="padding: 10px 0 0;width: 84px; margin-right: 30px">
+                        <span class="input-cast-profilecode">キャスト追加</span><br/>
+                        <span>（300文字）</span>
+                        <span class="inputRequired" ng-show="forms.form.staffNameKana.$error.required" >（必須）</span>
+                    </div>
+                    <div style="width: 724px; padding: 0">
+                        <textarea style="min-height: 100px; padding: 15px 20px 21px 20px; font-size: 14px"
+                                  placeholder="xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx,xxxxxxxxxxx"
+                                  class="form-control"
+                                  type="text"
+                                  name="profileCodes"
+                                  ng-model="ctrl.profileCodes"
+                                  maxlength="300"
+                                  required="">
+                        </textarea>
+                        <div style="height: 8px; border: none"></div>
+                        <span style="text-align: left; font-size: 12px; color: #333333;">プロフィールコードをカンマ（,）で区切って出力してください</span>
+                        <div class="error-container" ng-if="ctrl.listErrorProfileCode.length > 0">
+                            <span style="text-align: left; font-size: 12px; color: red;">下記は存在しないプロフィールコードの為、登録できません。</span>
+                            <div style="color: red" ng-repeat="errorProfileCode in ctrl.listErrorProfileCode">{{errorProfileCode}}</div>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end;">
+                            <button class="btn btn-green btn-save-cast-favorite" href="javascript:void(0)" style="margin-top: 8px; width: 94px; height: 42px" ng-click="ctrl.registerCast()">追加</button>
+                        </div>
+                    </div>
+                </section>
+            </section>
+            <div style="height: 62px; border-top: 1px solid #e5e5e5; display: flex; justify-content: center; vertical-align: middle; line-height: 72px" ng-init="ctrl.init()">
+                <span style="font-size: 14px; font-weight: 600; color: #333333">登録済みお気に入りリスト</span>
+            </div>
+            <div class="data-container" ng-if="ctrl.page.content.length > 0" style="margin-top: 10px;">
+                <div class="cast-detail-container" ng-repeat="castDetail in ctrl.page.content track by $index" ng-style="{'background-color' : $index % 2 == 1 ? '#fcfcfc' : '#ffffff'}">
+                    <img ng-src="{{castDetail.bmsImageHash1}}" class="cast-icon">
+                    <span class="cast-detail-line" style="margin-left: 30px; width: 89px">{{castDetail.profileCode}}</span>
+                    <a class="cast-detail-line" target="_blank" style="margin-left: 30px; width: 613px" ng-href="/profile/{{castDetail.profileCode}}">{{castDetail.name}}</a>
+                    <a class="cast-detail-line" href="javascript:void(0);" ng-click="ctrl.castDelete(castDetail.id)">削除</a>
+                </div>
+                <div style="height: 100px; border-top: 1px solid #e5e5e5; text-align: center" ng-show="ctrl.page.content.length > 0">
+                    <pagination style="margin-top: 24px;"
+                            th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                            total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size"
+                            boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number"
+                            ng-change="ctrl.init()"
+                            previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+                    </pagination>
+                </div>
+            </div>
+            <div class="modal-footer" style="height: 108px; margin-top: 0">
+                <div ng-if="ctrl.page.content.length == 0" style="text-align: center; font-size: 12px; margin-top: 24px;">
+                    <span>まだ登録はありません。</span>
+                </div>
+                <a ng-if="ctrl.page.content.length != 0" class="btn btn-white" style="margin-top: 12px;" ng-click="ctrl.dismiss()">戻る</a>
+            </div>
+        </form>
+    </script>
+</div>
+</body>
+</html>

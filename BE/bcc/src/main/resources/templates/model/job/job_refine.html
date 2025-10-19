@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{model/common/layout}" th:with="active='job'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/job_refine.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='JobRefineController as ctrl' th:attr="ng-init='ctrl.auth='+${auth}+';ctrl.regions='+${regions}+';ctrl.type='+${type}" >
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+
+			<div class="area-all">
+				<div class="area-wrap">
+					<div class="search-refinebox" ng-if="!ctrl.type || ctrl.type == 'genre'">
+						<h2 class="search-refinebox__h">種類を選択</h2>
+						<ul class="search-refinebox__list">
+							<li class="search-refinebox__list__item" ng-class="{active : ctrl.searchGenre[{{$index}} + 1]}" ng-repeat="castGenre in ctrl.castGenreValue track by $index">
+								<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre($index + 1)">{{castGenre}}</a>
+							</li>
+						</ul>
+					</div><!-- search-refinebox -->
+					<div class="search-refinebox" ng-if="!ctrl.type || ctrl.type == 'region'">
+						<h2 class="search-refinebox__h">地域を選択</h2>
+						<ul class="search-refinebox__list">
+							<li class="search-refinebox__list__item" ng-class="{active : ctrl.searchRegion[{{$index}}]}" ng-repeat="region in ctrl.regionValue track by $index">
+								<a href="javascript:void(0);" ng-click="ctrl.selectRegion($index)">{{region}}（<span class="search-refinebox__list__num">{{ctrl.regions[$index].count}}</span>）</a>
+							</li>
+						</ul>
+					</div><!-- search-refinebox -->
+					<div class="search-refinebnr"><a href="javascript:void(0);" class="search-refinebnr__btn btn_orange" ng-click="ctrl.search()">OK</a></div>
+				</div><!-- area-wrap -->
+
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

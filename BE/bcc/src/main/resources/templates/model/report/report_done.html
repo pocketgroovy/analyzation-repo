@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}">
+<body ng-controller='reportDoneController as ctrl' th:attr="ng-init='ctrl.report='+${report}">
+    <article layout:fragment="contents" class="main" id="layout">
+
+        <main th:fragment="report_input">
+            <div class="header__spacer"></div>
+            <div class="wrapper__inner">
+
+                <h2 class="title__page">送信完了</h2>
+
+                <div class="title__yellow--back">
+                    <div class="img__wrap img__liquid">
+                        <img ng-src="/uploaded/job/{{ctrl.job.jobId}}/{{ctrl.job.mainImg}}" alt="" />
+                    </div>
+                    <h2 class="title">{{ctrl.job.jobName}}</h2>
+                </div>
+                <p>&nbsp;</p>
+
+                <div class="block__pad">
+
+                    <form action="">
+
+                        <div class="complete__head pt30">出演が終了しました</div>
+
+                        <p class="txt-center b">ご参加ありがとうございました。<br />ギャラ（報酬）のお手続きを致します<br />しばらくお待ちください</p>
+                        <p>&nbsp;</p>
+
+                        <div class="txt-right mb10"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/history/')">あなたの出演履歴 ></a></div>
+
+                        <div class="txt-right mb10"><a href="javascript:void(0);" ng-click="ctrl.getViolationPage()">依頼者の違反行為に関する通報 ></a></div>
+                        <p>&nbsp;</p>
+                        <p>&nbsp;</p>
+
+                    </form>
+
+
+                </div><!-- /.block__pad -->
+
+                <section class="block__history--back">
+                    <a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/payment/list/')" class="btn__back">戻る</a>
+                </section>
+
+            </div><!-- /.wrapper__inner -->
+        </main>
+    </article>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

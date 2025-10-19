@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+            xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+
+<head th:replace="profile/parts/header"></head>
+
+<body class="pro-pro" ng-controller='ProfileSnsController as ctrl' th:attr="ng-init='ctrl.init(' + ${model.userId} + ',' + ${role} + ',' + ${isLikeModel} + ',' + ${isEnableForLikeAlert} + ');ctrl.setModel({name:\'' + ${model.name} + '\', profileCode:\'' + ${model.profileCode} + '\'});ctrl.initGraph(' + ${talentSummary.talent_id} + '\', country:\'' + ${model.country} + '\', currentPrefecturesId:\'' + ${model.currentPrefecturesId} + '\'});'">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<th:block th:include="client/profile/profile_profile_share_modal :: profile_profile_share_modal" />
+<th:block th:include="client/profile/profile_profile_qrcode_modal :: profile_profile_qrcode_modal" />
+<th:block th:include="client/common/blacklist :: blacklist" />
+<th:block th:include="client/profile/profile_limited_info_alert :: profile_limited_info_alert" />
+
+<!--/* body直後のコンテンツ */-->
+<th:block th:replace="profile/parts/content_body_start"></th:block>
+
+<div class="area-pubprof">
+    
+    <div class="area-pubprof-pc pc">
+        <div class="area-pubprof-main">
+
+          <th:block th:include="client/common/login-header"></th:block>
+
+          <!--/* header links */-->
+          <div th:replace="profile/parts/header_links :: active('sns')"></div>
+
+
+            <div class="area-pubprof-skill">
+
+                <!--/* topic path */-->
+                <div th:replace="profile/parts/topic_path"></div>
+
+                <p class="pubprof-topcaption" th:text="|${model.name}さんのSNS分析情報です。|">castnameさんのSNS分析情報です。</p>
+
+                <div class="pubprof-wrap">
+                    <div class="pubprof-box">
+                        <h2 class="pubprof-box__h">SNS分析</h2>
+
+                      <!--/* instagram */-->
+                      <div class="pubprof-snsnote" th:if="${isClient and !hasInstagram}">
+                        <p class="pubprof-snsnote__text instagram">
+                          Instagramアカウントの登録がありません
+                        </p>
+                      </div><!-- .pubprof-snsnote -->
+
+                        <div class="pubprof-snsnote" th:if="${isClient and hasInstagram and (hasError or talentSummary == null or talentSummary.instagram_follower == null)}">
+                          <p class="pubprof-snsnote__text instagram">
+                            Instagram現在分析中です
+                          </p>
+                          <p class="pubprof-snsnote__caption">分析結果はリアルタイムではありません。分析結果表示までに数日かかることがあります。</p>
+                        </div><!-- .pubprof-snsnote -->
+
+                        <div id="instagram_analysis_pc" class="analysisbox" th:if="${isClient and hasInstagram and !hasError and talentSummary != null and talentSummary.instagram_follower != null}">
+                          <!-- <p class="analysisbox__caption logout">タレントのエンゲージメント率とフォロワー数の先月比などマーケティング分析結果を掲載しております。この情報にはログインが必要です。</p> -->
+                          <!-- <div class="analysisbox__tologin">
+                            <img src="/images/client/talent/tologin_pc.png" alt="" class="analysisbox__tologin__imgpc" />
+                            <img src="/images/client/talent/tologin_sp.png" alt="" class="analysisbox__tologin__imgsp" />
+                            <p class="analysisbox__tologin__link">
+                              この情報はログインが必要です<br />
+                              <a href="#">ログイン／新規登録はこちら</a>
+                            </p>
+                          </div> -->
+
+                          <div class="analysisbox__h instagram">
+                            <a th:href="|https://www.instagram.com/${talentSummary.instagram_id}|" th:text="${talentSummary.instagram_id}" target="_blank">instagram account</a>
+                          </div>
+
+                          <div class="analysisbox__head">
+                            <table class="analysistable">
+                              <tr>
+                                <th class="analysistable__label">フォロワー</th>
+                                <td class="analysistable__num" th:inline="text">
+                                  [[${#numbers.formatInteger(talentSummary.instagram_follower, 3, 'COMMA')}]]<span>人</span>
+                                </td>
+                                <td class="analysistable__per"
+                                    ng-class="{up: ctrl.instagramGraph.followerRatio >= 100, down: ctrl.instagramGraph.followerRatio &lt; 100}" ng-cloak="">
+                                  {{ctrl.instagramGraph.followerRatio}}%
+                                </td>
+                              </tr>
+
+                              <tr>
+                                <th class="analysistable__label">平均エンゲージメント率</th>
+                                <td class="analysistable__num" ng-cloak="">{{ctrl.instagramGraph.currentEngagement | number:2}}<span>%</span></td>
+                              </tr>
+
+                            </table>
+
+                            <!-- <table class="analysisguide">
+                              <tr>
+                                <th class="analysisguide__label">エンゲージメント率</th>
+                                <td class="analysisguide__line"><img src="/images/client/talent/graphline01.png" alt="" /></td>
+                              </tr>
+                              <tr>
+                                <th class="analysisguide__label">フォロワー数</th>
+                                <td class="analysisguide__line"><img src="/images/client/talent/graphline02.png" alt="" /></td>
+                              </tr>
+                            </table> -->
+
+                          </div>
+
+                          <div class="barchart" ng-init="ctrl.instagram.graphTime = 3">
+                            <div class="barchart__head">
+                              <p class="barchart__date" th:text="${#dates.format(#dates.createNow(), 'yyyy/M/dd')}">2018/10~7</p>
+                              <ul class="barchart__menu">
+                                <li class="barchart__menu__item" ng-class="{current: ctrl.instagram.graphTime == 3}">
+                                  <a href="javascript:void(0)" ng-click="ctrl.loadInstagramGraph(3)">日</a>
+                                </li>
+                                <li class="barchart__menu__item" ng-class="{current: ctrl.instagram.graphTime == 2}">
+                                  <a href="javascript:void(0)" ng-click="ctrl.loadInstagramGraph(2)">週</a>
+                                </li>
+                                <li class="barchart__menu__item" ng-class="{current: ctrl.instagram.graphTime == 1}">
+                                  <a href="javascript:void(0)" ng-click="ctrl.loadInstagramGraph(1)">月</a>
+                                </li>
+                              </ul>
+                            </div>
+
+                            <!-- ここにインスタグラムのグラフを埋め込む -->
+                            <div class="chartwrap" ng-if="ctrl.device == 'pc'">
+                                <canvas id="barchart-instagram-month" class="chart" ng-show="ctrl.instagram.graphTime == 1"></canvas>
+                                <canvas id="barchart-instagram-week" class="chart" ng-show="ctrl.instagram.graphTime == 2"></canvas>
+                                <canvas id="barchart-instagram-day" class="chart" ng-show="ctrl.instagram.graphTime == 3"></canvas>
+
+                                <img src="/images/loading.gif" ng-show="ctrl.instagram.graphTime == 1 &amp;&amp; !ctrl.instagramMonthlyLoaded" class="chartwrap__loading" />
+                                <img src="/images/loading.gif" ng-show="ctrl.instagram.graphTime == 2 &amp;&amp; !ctrl.instagramWeeklyLoaded" class="chartwrap__loading" />
+                                <img src="/images/loading.gif" ng-show="ctrl.instagram.graphTime == 3 &amp;&amp; !ctrl.instagramDailyLoaded" class="chartwrap__loading" />
+                            </div>
+
+                          </div><!-- .barchart -->
+
+                          <table class="bandchart">
+
+                            <tr th:if="${hasInstagramNegaposi}">
+                              <th>ポジティブワード出現率</th>
+                              <td><div class="bandchart__graph bandchart__posiwords"><span class="bandchart__posiwords__active" style="width: 53%">53%</span></div></td>
+                            </tr>
+
+                            <tr th:if="${hasInstagramGenderRatio}">
+                              <th>想定男女比<span class="bandchart__caption">女性/男性</span></th>
+                              <td><div class="bandchart__graph bandchart__gender">
+                                <span class="bandchart__gender__women" style="width: 65%">65%</span>
+                                <span class="bandchart__gender__men" style="width: 35%">35%</span>
+                              </div></td>
+                            </tr>
+
+                          </table><!-- .bandchrat -->
+                        </div><!-- .analysisbox -->
+
+
+                      <!--/* twitter */-->
+                      <div class="pubprof-snsnote" th:if="${isClient and !hasTwitter}">
+                        <p class="pubprof-snsnote__text twitter">
+                          Twitterアカウントの登録がありません
+                        </p>
+                      </div><!-- .pubprof-snsnote -->
+
+                      <div class="pubprof-snsnote" th:if="${isClient and hasTwitter and (hasError or talentSummary == null or talentSummary.twitter_follower == null)}">
+                        <p class="pubprof-snsnote__text twitter">
+                          Twitter現在分析中です
+                        </p>
+                        <p class="pubprof-snsnote__caption">分析結果はリアルタイムではありません。分析結果表示までに数日かかることがあります。</p>
+                      </div><!-- .pubprof-snsnote -->
+
+                        <div id="twitter_analysis_pc" class="analysisbox" th:if="${isClient and hasTwitter and !hasError and talentSummary != null and talentSummary.twitter_follower != null}">
+
+                          <div class="analysisbox__h twitter">
+                            <a href="" th:href="'https://twitter.com/' + ${talentSummary.twitter_id}" th:text="'@' + ${talentSummary.twitter_id}" target="_blank">@Suzu_Mg</a>
+                          </div>
+
+                          <div class="analysisbox__head">
+                            <table class="analysistable">
+
+                              <tr>
+                                <th class="analysistable__label">フォロワー</th>
+                                <td class="analysistable__num" th:inline="text">
+                                  [[${#numbers.formatInteger(talentSummary.twitter_follower, 3, 'COMMA')}]]<span>人</span>
+                                </td>
+                                <td class="analysistable__per"
+                                    ng-class="{up: ctrl.twitterGraph.followerRatio >= 100, down: ctrl.twitterGraph.followerRatio &lt; 100}" ng-cloak="">
+                                  {{ctrl.twitterGraph.followerRatio}}%
+                                </td>
+                              </tr>
+
+                              <tr>
+                                <th class="analysistable__label">平均エンゲージメント率</th>
+                                <td class="analysistable__num" ng-cloak="">{{ctrl.twitterGraph.currentEngagement | number:2}}<span>%</span></td>
+                              </tr>
+                            </table>
+                            <!-- <table class="analysisguide">
+                              <tr>
+                                <th class="analysisguide__label">エンゲージメント率</th>
+                                <td class="analysisguide__line"><img src="/images/client/talent/graphline01.png" alt="" /></td>
+                              </tr>
+                              <tr>
+                                <th class="analysisguide__label">フォロワー数</th>
+                                <td class="analysisguide__line"><img src="/images/client/talent/graphline02.png" alt="" /></td>
+                              </tr>
+                            </table> -->
+                          </div>
+
+                          <div class="barchart" ng-init="ctrl.twitter.graphTime = 3">
+
+                            <div class="barchart__head">
+                              <p class="barchart__date" th:text="${#dates.format(#dates.createNow(), 'yyyy/M/dd')}">2018/10</p>
+                              <ul class="barchart__menu">
+                                <li class="barchart__menu__item" ng-class="{current: ctrl.twitter.graphTime  == 3}">
+                                  <a href="javascript:void(0)" ng-click="ctrl.loadTwitterGraph(3)">日</a>
+                                </li>
+                                <li class="barchart__menu__item" ng-class="{current: ctrl.twitter.graphTime  == 2}">
+                                  <a href="javascript:void(0)" ng-click="ctrl.loadTwitterGraph(2)">週</a>
+                                </li>
+                                <li class="barchart__menu__item" ng-class="{current: ctrl.twitter.graphTime  == 1}">
+                                  <a href="javascript:void(0)" ng-click="ctrl.loadTwitterGraph(1)">月</a>
+                                </li>
+                              </ul>
+                            </div>
+
+                            <div class="chartwrap" ng-if="ctrl.device == 'pc'">
+                                <canvas id="barchart-twitter-month" class="chart" ng-show="ctrl.twitter.graphTime  == 1"></canvas>
+                                <canvas id="barchart-twitter-week" class="chart" ng-show="ctrl.twitter.graphTime  == 2"></canvas>
+                                <canvas id="barchart-twitter-day" class="chart" ng-show="ctrl.twitter.graphTime  == 3"></canvas>
+
+                              <img src="/images/loading.gif" ng-show="ctrl.twitter.graphTime == 1 &amp;&amp; !ctrl.twitterMonthlyLoaded" class="chartwrap__loading" />
+                              <img src="/images/loading.gif" ng-show="ctrl.twitter.graphTime == 2 &amp;&amp; !ctrl.twitterWeeklyLoaded" class="chartwrap__loading" />
+                              <img src="/images/loading.gif" ng-show="ctrl.twitter.graphTime == 3 &amp;&amp; !ctrl.twitterDailyLoaded" class="chartwrap__loading" />
+                            </div><!-- .chartwrap -->
+
+                          </div><!-- .barchart -->
+
+                          <table class="bandchart" >
+
+                            <tr th:if="${hasTwitterNegaposi}">
+                              <th>ポジティブワード出現率</th>
+                              <td><div class="bandchart__graph bandchart__posiwords"><span class="bandchart__posiwords__active" style="width: 47%">47%</span></div></td>
+                            </tr>
+
+                            <tr th:if="${hasTwitterGenderRatio}">
+                              <th>想定男女比<span class="bandchart__caption">女性/男性</span></th>
+                              <td><div class="bandchart__graph bandchart__gender">
+                                <span class="bandchart__gender__women" style="width: 80%">80%</span>
+                                <span class="bandchart__gender__men" style="width: 20%">20%</span>
+                              </div></td>
+                            </tr>
+
+                          </table><!-- .bandchrat -->
+
+                        </div><!-- .analysisbox -->
+
+                    </div><!-- .pubprof-box -->
+
+                  <!--/* task request */-->
+                  <div th:replace="profile/parts/task_request"></div>
+
+                </div><!-- .pubprof-wrap -->
+
+            </div><!-- .area-pubprof-skill -->
+
+        </div><!-- .area-pubprof-main -->
+
+        <!--/* side profile */-->
+        <div th:replace="profile/parts/pc/profile_pc"></div>
+
+    </div><!-- .area-pubprof-pc -->
+
+    <div class="area-pubprof-sp sp">
+
+      <th:block th:include="client/common/login-header"></th:block>
+
+      <!--/* header links */-->
+      <div th:replace="profile/parts/header_links :: active('sns')"></div>
+
+        <div class="area-pubprof-sns">
+
+          <p class="pubprof-topcaption" th:text="|${model.name}さんのSNS分析情報です。|">castnameさんのSNS分析情報です。</p>
+
+          <div class="pubprof-wrap">
+            <div class="pubprof-box">
+              <h2 class="pubprof-box__h">SNS分析</h2>
+
+              <!--/* instagram */-->
+              <div class="pubprof-snsnote" th:if="${isClient and !hasInstagram}">
+                <p class="pubprof-snsnote__text instagram">
+                  Instagramアカウントの登録がありません
+                </p>
+              </div><!-- .pubprof-snsnote -->
+
+              <div class="pubprof-snsnote" th:if="${isClient and hasInstagram and (hasError or talentSummary == null or talentSummary.instagram_follower == null)}">
+                <p class="pubprof-snsnote__text instagram">
+                  Instagram現在分析中です
+                </p>
+                <p class="pubprof-snsnote__caption">分析結果はリアルタイムではありません。分析結果表示までに数日かかることがあります。</p>
+              </div><!-- .pubprof-snsnote -->
+
+              <div id="instagram_analysis_sp" class="analysisbox" th:if="${isClient and hasInstagram and !hasError and talentSummary != null and talentSummary.instagram_follower != null}">
+
+                <!-- <p class="analysisbox__caption logout">タレントのエンゲージメント率とフォロワー数の先月比などマーケティング分析結果を掲載しております。この情報にはログインが必要です。</p> -->
+                <!-- <div class="analysisbox__tologin">
+                  <img src="/images/client/talent/tologin_pc.png" alt="" class="analysisbox__tologin__imgpc" />
+                  <img src="/images/client/talent/tologin_sp.png" alt="" class="analysisbox__tologin__imgsp" />
+                  <p class="analysisbox__tologin__link">
+                    この情報はログインが必要です<br />
+                    <a href="#">ログイン／新規登録はこちら</a>
+                  </p>
+                </div> -->
+
+                <div class="analysisbox__h instagram">
+                  <a th:href="|https://www.instagram.com/${talentSummary.instagram_id}|" th:text="${talentSummary.instagram_id}" target="_blank">instagram account</a>
+                </div>
+
+                <div class="analysisbox__head">
+                  <table class="analysistable">
+
+                    <tr>
+                      <th class="analysistable__label">フォロワー</th>
+                      <td class="analysistable__num" th:inline="text">
+                        [[${#numbers.formatInteger(talentSummary.instagram_follower, 3, 'COMMA')}]]<span>人</span>
+                      </td>
+                      <td class="analysistable__per"
+                          ng-class="{up: ctrl.instagramGraph.followerRatio >= 100, down: ctrl.instagramGraph.followerRatio &lt; 100}" ng-cloak="">
+                        {{ctrl.instagramGraph.followerRatio}}%
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <th class="analysistable__label">平均エンゲージメント率</th>
+                      <td class="analysistable__num" ng-cloak="">{{ctrl.instagramGraph.currentEngagement | number:2}}<span>%</span></td>
+                    </tr>
+
+                  </table>
+
+                  <!-- <table class="analysisguide">
+                    <tr>
+                      <th class="analysisguide__label">エンゲージメント率</th>
+                      <td class="analysisguide__line"><img src="/images/client/talent/graphline01.png" alt="" /></td>
+                    </tr>
+                    <tr>
+                      <th class="analysisguide__label">フォロワー数</th>
+                      <td class="analysisguide__line"><img src="/images/client/talent/graphline02.png" alt="" /></td>
+                    </tr>
+                  </table> -->
+
+                </div>
+
+                <div class="barchart" ng-init="ctrl.instagram.graphTime = 3">
+                  <div class="barchart__head">
+                    <p class="barchart__date" th:text="${#dates.format(#dates.createNow(), 'yyyy/M/dd')}">2018/10~7</p>
+                    <ul class="barchart__menu">
+                      <li class="barchart__menu__item" ng-class="{current: ctrl.instagram.graphTime == 3}">
+                        <a href="javascript:void(0)" ng-click="ctrl.loadInstagramGraph(3)">日</a>
+                      </li>
+                      <li class="barchart__menu__item" ng-class="{current: ctrl.instagram.graphTime == 2}">
+                        <a href="javascript:void(0)" ng-click="ctrl.loadInstagramGraph(2)">週</a>
+                      </li>
+                      <li class="barchart__menu__item" ng-class="{current: ctrl.instagram.graphTime == 1}">
+                        <a href="javascript:void(0)" ng-click="ctrl.loadInstagramGraph(1)">月</a>
+                      </li>
+
+                    </ul>
+                  </div>
+
+                  <!-- ここにインスタグラムのグラフを埋め込む -->
+                  <div class="chartwrap" ng-if="ctrl.device == 'sp'">
+                      <canvas id="barchart-instagram-month" class="chart" ng-show="ctrl.instagram.graphTime == 1"></canvas>
+                      <canvas id="barchart-instagram-week" class="chart" ng-show="ctrl.instagram.graphTime == 2"></canvas>
+                      <canvas id="barchart-instagram-day" class="chart" ng-show="ctrl.instagram.graphTime == 3"></canvas>
+
+                        <img src="/images/loading.gif" ng-show="ctrl.instagram.graphTime == 1 &amp;&amp; !ctrl.instagramMonthlyLoaded" class="chartwrap__loading" />
+                        <img src="/images/loading.gif" ng-show="ctrl.instagram.graphTime == 2 &amp;&amp; !ctrl.instagramWeeklyLoaded" class="chartwrap__loading" />
+                        <img src="/images/loading.gif" ng-show="ctrl.instagram.graphTime == 3 &amp;&amp; !ctrl.instagramDailyLoaded" class="chartwrap__loading" />
+                  </div>
+
+                </div><!-- .barchart -->
+
+                <table class="bandchart">
+
+                  <tr th:if="${hasInstagramNegaposi}">
+                    <th>ポジティブワード出現率</th>
+                    <td><div class="bandchart__graph bandchart__posiwords"><span class="bandchart__posiwords__active" style="width: 53%">53%</span></div></td>
+                  </tr>
+
+                  <tr th:if="${hasInstagramGenderRatio}">
+                    <th>想定男女比<span class="bandchart__caption">女性/男性</span></th>
+                    <td><div class="bandchart__graph bandchart__gender">
+                      <span class="bandchart__gender__women" style="width: 65%">65%</span>
+                      <span class="bandchart__gender__men" style="width: 35%">35%</span>
+                    </div></td>
+                  </tr>
+
+                </table><!-- .bandchrat -->
+              </div><!-- .analysisbox -->
+
+
+              <!--/* twitter */-->
+              <div class="pubprof-snsnote" th:if="${isClient and !hasTwitter}">
+                <p class="pubprof-snsnote__text twitter">
+                  Twitterアカウントの登録がありません
+                </p>
+              </div><!-- .pubprof-snsnote -->
+
+              <div class="pubprof-snsnote" th:if="${isClient and hasTwitter and (hasError or talentSummary == null or talentSummary.twitter_follower == null)}">
+                <p class="pubprof-snsnote__text twitter">
+                  Twitter現在分析中です
+                </p>
+                <p class="pubprof-snsnote__caption">分析結果はリアルタイムではありません。分析結果表示までに数日かかることがあります。</p>
+              </div><!-- .pubprof-snsnote -->
+
+              <div id="twitter_analysis_sp" class="analysisbox" th:if="${isClient and hasTwitter and !hasError and talentSummary != null and talentSummary.twitter_follower != null}">
+
+                <div class="analysisbox__h twitter">
+                  <a href="" th:href="'https://twitter.com/' + ${talentSummary.twitter_id}" th:text="'@' + ${talentSummary.twitter_id}" target="_blank">@Suzu_Mg</a>
+                </div>
+
+                <div class="analysisbox__head">
+                  <table class="analysistable">
+
+                    <tr>
+                      <th class="analysistable__label">フォロワー</th>
+                      <td class="analysistable__num" th:inline="text">
+                        [[${#numbers.formatInteger(talentSummary.twitter_follower, 3, 'COMMA')}]]<span>人</span>
+                      </td>
+                      <td class="analysistable__per"
+                          ng-class="{up: ctrl.twitterGraph.followerRatio >= 100, down: ctrl.twitterGraph.followerRatio &lt; 100}">
+                        {{ctrl.twitterGraph.followerRatio}}%
+                      </td>
+                    </tr>
+
+                    <tr>
+                      <th class="analysistable__label">平均エンゲージメント率</th>
+                      <td class="analysistable__num">{{ctrl.twitterGraph.currentEngagement | number:2}}<span>%</span></td>
+                    </tr>
+
+                  </table>
+
+                  <!-- <table class="analysisguide">
+                    <tr>
+                      <th class="analysisguide__label">エンゲージメント率</th>
+                      <td class="analysisguide__line"><img src="/images/client/talent/graphline01.png" alt="" /></td>
+                    </tr>
+                    <tr>
+                      <th class="analysisguide__label">フォロワー数</th>
+                      <td class="analysisguide__line"><img src="/images/client/talent/graphline02.png" alt="" /></td>
+                    </tr>
+                  </table> -->
+
+                </div>
+
+                <div class="barchart" ng-init="ctrl.twitter.graphTime = 3">
+                  <div class="barchart__head">
+                    <p class="barchart__date" th:text="${#dates.format(#dates.createNow(), 'yyyy/M/dd')}">2018/10</p>
+                    <ul class="barchart__menu">
+                      <li class="barchart__menu__item" ng-class="{current: ctrl.twitter.graphTime  == 3}">
+                        <a href="javascript:void(0)" ng-click="ctrl.loadTwitterGraph(3)">日</a>
+                      </li>
+                      <li class="barchart__menu__item" ng-class="{current: ctrl.twitter.graphTime  == 2}">
+                        <a href="javascript:void(0)" ng-click="ctrl.loadTwitterGraph(2)">週</a>
+                      </li>
+                      <li class="barchart__menu__item" ng-class="{current: ctrl.twitter.graphTime  == 1}">
+                        <a href="javascript:void(0)" ng-click="ctrl.loadTwitterGraph(1)">月</a>
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div class="chartwrap" ng-if="ctrl.device == 'sp'">
+                      <canvas id="barchart-twitter-month" class="chart" ng-show="ctrl.twitter.graphTime  == 1"></canvas>
+                      <canvas id="barchart-twitter-week" class="chart" ng-show="ctrl.twitter.graphTime  == 2"></canvas>
+                      <canvas id="barchart-twitter-day" class="chart" ng-show="ctrl.twitter.graphTime  == 3"></canvas>
+
+                    <img src="/images/loading.gif" ng-show="ctrl.twitter.graphTime == 1 &amp;&amp; !ctrl.twitterMonthlyLoaded" class="chartwrap__loading" />
+                    <img src="/images/loading.gif" ng-show="ctrl.twitter.graphTime == 2 &amp;&amp; !ctrl.twitterWeeklyLoaded" class="chartwrap__loading" />
+                    <img src="/images/loading.gif" ng-show="ctrl.twitter.graphTime == 3 &amp;&amp; !ctrl.twitterDailyLoaded" class="chartwrap__loading" />
+                  </div>
+
+                </div><!-- .barchart -->
+
+                <table class="bandchart" >
+
+                  <tr th:if="${hasTwitterNegaposi}">
+                    <th>ポジティブワード出現率</th>
+                    <td><div class="bandchart__graph bandchart__posiwords"><span class="bandchart__posiwords__active" style="width: 47%">47%</span></div></td>
+                  </tr>
+
+                  <tr th:if="${hasTwitterGenderRatio}">
+                    <th>想定男女比<span class="bandchart__caption">女性/男性</span></th>
+                    <td><div class="bandchart__graph bandchart__gender">
+                      <span class="bandchart__gender__women" style="width: 80%">80%</span>
+                      <span class="bandchart__gender__men" style="width: 20%">20%</span>
+                    </div></td>
+                  </tr>
+
+                </table><!-- .bandchrat -->
+
+              </div><!-- .analysisbox -->
+
+            </div><!-- .pubprof-box -->
+
+            <!--/* task request */-->
+            <div th:replace="profile/parts/task_request"></div>
+
+          </div><!-- .pubprof-wrap -->
+
+        </div><!-- .area-pubprof-skill -->
+
+    </div><!-- .area-pubprof-sp -->
+
+</div><!-- .area-pubprof -->
+
+
+<footer th:substituteby="client/home/common/footer :: footer"></footer>
+
+<!--/* body終了直前のコンテンツ */-->
+<th:block th:replace="profile/parts/content_body_end"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

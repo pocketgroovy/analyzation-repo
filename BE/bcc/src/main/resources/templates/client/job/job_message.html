@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+    <div class="block" th:fragment="message">
+        <div class="offer-cast__message">
+            <div id="messageArea" class="offer-cast__message--box" ng-if="ctrl.messageList.length != 0">
+
+                <div class="offer-cast__message--box__inner">
+
+                    <div class="offer-cast__message--box__repeat" ng-repeat="messageList in ctrl.messageList | orderBy: 'id'">
+
+                        <!--左からの吹き出し-->
+                        <div class="balloon" ng-if="messageList.senderType != 1 &amp;&amp; messageList.senderType != -1">
+                            <figure class="balloon-image-left">
+                                <img ng-if="messageList.senderType != 0 &amp;&amp; messageList.senderType != 3" ng-src="{{ctrl.selectedCast.imagePath}}" alt="no-img2" />
+                                <img ng-if="messageList.senderType == 0" th:src="@{/images/icon_admin.png}" alt="" />
+                                <img ng-if="messageList.senderType == 3" th:src="@{/images/icon_production.png}" alt="" />
+                            </figure>
+                            <div class="balloon-text-right">
+                                <p ng-if="messageList.hasPicture">
+                                    <a href="/uploaded/message/{{messageList.id}}/{{messageList.img}}" target="_blank">
+                                        <img data-src="/uploaded/message/{{messageList.id}}/{{messageList.img}}" class="img-block lazyload" alt=""/>
+                                    </a>
+                                </p>
+                                <p ng-if="messageList.hasPdf">
+                                    <a ng-click="ctrl.dowloadFile(messageList)"><img ng-src="/images/file_icon.png" class="img-block icon-file" alt="" /><span ng-if="messageList.fileName" class="title-file" >{{messageList.fileName}}</span></a>
+                                </p>
+                                <p ng-if="messageList.message" style="white-space:pre-wrap;" ng-bind-html="messageList.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></p>
+                                <p ng-if="messageList.castAcknowledgmentFlag == 0 &amp;&amp; messageList.adminApprovalFlag == 1"><br/>[ステータス]<br/>キャスト返答待ち</p>
+                                <a href="javascript:void(0);" class="message-increase-btn" ng-if="messageList.adminApprovalFlag == 1 &amp;&amp; messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 0 &amp;&amp; messageList.clientAccountType == 1 &amp;&amp; messageList.clientPaymentType == 1 &amp;&amp; messageList.paymentTiming == 1 &amp;&amp; messageList.id == messageList.increaseRemunerationMessageId" ng-click="ctrl.openJobAddSettlementDetailModal(messageList.id)">
+                                    決済する
+                                </a>
+                                <a href="javascript:void(0);" class="message-increase-btn" ng-if="messageList.adminApprovalFlag == 1 &amp;&amp; messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 0 &amp;&amp; (messageList.clientAccountType != 1 || messageList.clientPaymentType != 1) &amp;&amp; messageList.paymentTiming == 1 &amp;&amp; messageList.id == messageList.increaseRemunerationMessageId" ng-click="ctrl.openJobAddInvoiceDetailModal(messageList.id)">
+                                    決済する
+                                </a>
+                                <p ng-if="messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.adminApprovalFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 1"><br/>[ステータス]<br/>決済済み</p>
+                            </div>
+                            <div class="balloon-text-right__day">
+                                <p class="balloon-text-right__day--item">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</p>
+                            </div>
+                        </div>
+
+                        <!--/* システムからのメッセージ */-->
+                        <div class="messages-detail__notimsg" ng-if="messageList.senderType == -1">
+                            <p class="messages-detail__notimsg__text" ng-bind-html="messageList.message | nl2br"></p>
+                            <span class="messages-detail__notimsg__date">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</span>
+                        </div>
+
+                        <!--右からの吹き出し-->
+                        <div class="balloon" ng-if="messageList.senderType == 1">
+                            <figure class="balloon-image-right" ng-if="messageList.clientIcon">
+                                <img ng-src="/uploaded/client/{{messageList.clientId}}/{{messageList.clientToken}}/{{messageList.clientIcon}}" alt="" />
+                            </figure>
+                            <figure class="balloon-image-right" ng-if="!messageList.clientIcon">
+                                <img th:src="@{/images/client/icon_noImage_register.png}" alt="" />
+                            </figure>
+                            <div class="balloon-text-left">
+                                <p ng-if="messageList.hasPicture">
+                                    <a href="/uploaded/message/{{messageList.id}}/{{messageList.img}}" target="_blank">
+                                        <img data-src="/uploaded/message/{{messageList.id}}/{{messageList.img}}" class="img-block lazyload" alt=""/>
+                                    </a>
+                                </p>
+                                <p ng-if="messageList.hasPdf">
+                                    <a ng-click="ctrl.dowloadFile(messageList)"><img ng-src="/images/file_icon.png" class="img-block icon-file" alt="" /><span ng-if="messageList.fileName" class="title-file" >{{messageList.fileName}}</span></a>
+                                </p>
+                                <p ng-if="messageList.message" style="white-space:pre-wrap;" ng-bind-html="messageList.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></p>
+                                <div class="balloon-text-left__read sp" ng-if="messageList.readFlg">
+                                    <p class="balloon-text-left__read--item">既読</p>
+                                </div>
+                            </div>
+                            <div class="balloon-text-left__day">
+                                <p class="balloon-text-left__day--item">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</p>
+                            </div>
+                            <div class="balloon-text-left__read pc" ng-if="messageList.readFlg">
+                                <p class="balloon-text-left__read--item">既読</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            
+            <div class="offer-cast__message--box" ng-if="ctrl.messageList.length == 0">
+                <div class="messages-detail__notimsg">
+                    <p class="messages-detail__body__text__main">メッセージはまだありません</p>
+                    <p class="messages-detail__body__text__sub">
+                        ※メールアドレスや個人情報のやり取りはしないでください。<br />
+                        ※募集オファーの場合決済完了前のユーザーは、定型文のみの返信です。<br />
+                    </p>
+                </div>
+            </div>
+
+            <div class="offer-cast__message--bottomframe">
+                <div class="message-bottom__block pc">
+                    <div class="message-input">
+                        <div class="message-input__inner">
+                            <div class="message-input__item1">
+                                <!--<li class="message-input__item1__item">-->
+                                    <!--<a href="javascript:void(0);" class="message-input__item1&#45;&#45;link" ng-click="ctrl.displayUrlTextArea()">-->
+                                        <!--リンクを挿入-->
+                                    <!--</a>-->
+                                    <!--<a href="javascript:void(0);" class="message-input__item1__input">-->
+                                       <!--<input id="urlArea" type="text" placeholder="リンクURLを入力" style="display: none;"-->
+                                           <!--ng-model="ctrl.messageUrl" ng-keypress="ctrl.addUrlMessage($event.keyCode)"/>-->
+                                    <!--</a>-->
+                                <!--</li>-->
+                                <li class="message-input__item1__item">
+                                <!--HBLAB 20210525 change max size and file types -->
+                                    <bootstrap-file-field ng-model="ctrl.img" style="padding:0px !important;"
+                                        th:attr="max-size=10485760, content-types='png, PNG, jpg, jpeg, JPG, JPEG, gif, GIF, doc, docx, xls, xlsx, ppt, pptx, pdf, txt, zip'"
+                                        name="picture" preview="preview" for="picture" onclick=""
+                                        ng-style="{'pointerEvents': (ctrl.message) ? 'none' : 'auto'}"
+                                    >
+                                        <!--HBLAB 20210525 Add tips-->
+                                        <a href="javascript:void(0);" class="message-input__item1--fail message_upload_file" style="margin-left: 0"
+                                           ng-class="{disabled: ctrl.disableSendMessage}"
+                                           ng-style="{ 'color' : (ctrl.message) ? '#ccc' : '#56b8b8',
+										   'background-image': (ctrl.message) ? 'url(/images/client/icon_img_gray.png)' : 'url(/images/client/icon_img_green.png);'}"
+                                        >
+                                            <div class="menu_tips">
+                                                <p class="tip_content">送信できるファイル形式は、10MB以下の</p>
+                                                <p class="tip_content">jpg、gif、png、pdf、txt、doc、xls、ppt、zipです。</p>
+                                                <p class="tip_content">ファイルとメッセージは別々に送信してください。</p>
+                                            </div>
+                                            ファイルの挿入
+                                        </a>
+                                        <input type="file" id="picture" style="display:none;"
+                                               onchange="$('#upload_img').text($(this).val())"
+                                               accept=".png, .jpg, .jpeg, .gif, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .zip"
+                                               ng-disabled="ctrl.message || ctrl.disableSendMessage"
+                                        />
+                                    </bootstrap-file-field>
+                                </li>
+                                <li class="message-input__item1__item">
+                                    <a href="javascript:void(0);" class="message-input__item1--money" ng-class="{disabled: !ctrl.isOpen || ctrl.disableSendMessage}" ng-click="ctrl.isOpen &amp;&amp;!ctrl.disableSendMessage &amp;&amp;ctrl.openAddFeeModal()">
+                                        <span class="menutips">報酬の増額は決済後に可能になります。</span>
+                                        報酬の増額
+                                    </a>
+                                </li>
+                            </div>
+                            <p ng-show="ctrl.img" id="upload_img" style="display: inline-block; margin: 0;"></p>
+                            <a ng-if="ctrl.img" ng-click="ctrl.removeImage()" style="cursor: pointer; color: #32BBB7; margin-left: 5px;">[×]</a>
+                            <div class="message-input__button">
+                                <a href="javascript:void(0);" class="message-input__button--item" ng-class="!(ctrl.img || ctrl.message) || ( ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.subscriberStatus == 4 ) || (ctrl.job.jobType == 1 &amp;&amp; (ctrl.selectedCast.subscriberStatus == 2 || ctrl.selectedCast.subscriberStatus == 3 || ctrl.selectedCast.subscriberStatus == 4 )) ? 'disabled' : ''" ng-click="!ctrl.disableSendMessage &amp;&amp;ctrl.send()">メッセージを送信</a>
+                            </div>
+                        </div>
+                        <div class="message-input__item2">
+                            <p class="message-input__item2--text">定型文を使用</p>
+                            <div class="message-input__item2--regidate">
+                                <select ng-model="ctrl.job.templateType" ng-options="key as value for (key, value) in ctrl.templateType" ng-disabled="ctrl.img || ctrl.disableSendMessage"
+                                        ng-style="{ 'background-color' : (ctrl.img) ? '#efefef' : '' }"
+                                        ng-change="ctrl.templateSelect()" ng-init="ctrl.job.templateType=null">
+                                    <option value="">--</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="message-input__item3">
+                            <div class="message-input__item3--message">
+                                <textarea ng-model="ctrl.message" required="required" eb-caret="ctrl.messageCaret"
+                                      ng-disabled="ctrl.img || ctrl.disableSendMessage"
+                                      ng-readonly="ctrl.img"
+                                      ng-style="{ 'background-color' : (ctrl.img) ? '#efefef' : '' }"
+                                    th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}"
+                                    tabindex="1" placeholder="メッセージを入力してください。" ></textarea>
+                            </div>
+                            <p class="message-input__item3--text">※メールアドレスや個人情報のやり取りはしないでください。</p>
+                            <p class="message-input__item3--text2">※添付ファイルがある場合、メッセージとは別に添付ファイルのみで送信してください。</p>
+                            <p class="message-input__item3--text3">※送信できるファイル形式について<a class="message-guide--link" href="https://guide.cloudcasting.jp/faq/messagefile/" target="_blank">詳しくはこちら</a>をご覧ください。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="messages-spinput sp">
+                    <div class="messages-spinput__col1">
+                <textarea ng-model="ctrl.message" required="required" eb-caret="ctrl.messageCaret" cols="30" rows="10"
+                          th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" placeholder="メッセージを入力してください。">
+                </textarea>
+                    </div>
+                    <div class="messages-spinput__col2" ng-init="ctrl.attache = false">
+                        <a href="javascript:void(0)" class="messages-spinput__send" ng-class="!(ctrl.img || ctrl.message) ? 'disabled' : ''" ng-click="ctrl.send()"></a>
+                        <a href="javascript:void(0)" class="messages-spinput__attach" ng-click="ctrl.attache = !ctrl.attache"></a>
+                    </div>
+                </div>
+
+                <div class="messages-spattach sp" ng-if="ctrl.attache" ng-init="ctrl.link = false">
+                    <div class="messages-spattach__prev"><a href="javascript:void(0)" ng-click="ctrl.attache = false">戻る</a></div>
+                    <div class="messages-spattach__wrap">
+                        <!--
+                        <a href="javascript:void(0)" class="messages-spattach__file">
+                            <img src="/images/client/icon_file_gray.png" alt="" />
+                            <span>ファイルを追加<br />（JPG / GIF / PNG / PDF ）</span>
+
+                        </a>
+                        -->
+
+                        <bootstrap-file-field ng-model="ctrl.img" style="padding:0px !important;"
+                                              th:attr="max-size=10485760, content-types='png, PNG, jpg, jpeg, JPG, JPEG, gif, GIF, doc, docx, xls, xlsx, ppt, pptx, pdf, txt, zip'"
+                                              name="picture-sp" preview="preview" for="picture-sp" onclick="">
+                            <a href="javascript:void(0)" class="messages-spattach__file">
+                                <img src="/images/client/icon_file_gray.png" alt="" />
+                                <span>ファイルを追加<br />（JPG / GIF / PNG / PDF ）</span>
+
+                            </a>
+                            <input type="file" id="picture-sp" style="display:none;" onchange="$('#upload_img').text($(this).val())" />
+
+                        </bootstrap-file-field>
+                    </div>
+                </div>
+
+                <div class="messages-spadlink sp" ng-if="ctrl.link">
+                    <div class="messages-spadlink__prev"><a href="javascript:void(0)" ng-click="ctrl.link = false">戻る</a></div>
+                    <div class="messages-spadlink__wrap">
+                        <!--<input href="#" class="messages-spadlink__input" />-->
+                        <input id="urlArea-sp" type="text" class="messages-spadlink__input"  placeholder="リンクURLを入力"
+                               ng-model="ctrl.messageUrl" />
+                        <a href="javascript:void(0)" class="messages-spadlink__submit" ng-class="{disabled: !ctrl.messageUrl}" ng-click="ctrl.addUrl(); ctrl.link = false; ctrl.messageUrl = null">挿入する</a>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

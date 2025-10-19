@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+  <link rel="stylesheet" href="/css/DeditalPromotion/default.css"  />
+</head>
+<body >
+  <div th:fragment="promotion_modal">
+    <script type="text/ng-template" id="promotion_modal">
+
+    <div class="modal-bg">
+      <div class="modal-box">
+        <div class="modal-box__head">
+          <a><img src="/images/client/degital/logo_2x.png" class="modal-box__head__logo" /></a>
+        </div>
+        <div class="modal-box__main">
+          <div class="modal-box__main__login">
+            <p class="modal-box__main__text">CLOUDCASTINGにログインしてください</p>
+            <a class="modal-box__main__bnr login" href="javascript:void(0);" ng-click="ctrl.changePage('/client/login-form')"><span>ログイン</span></a>
+            <div class="modal-box__main__note"><span>ログイン後、ページ更新を行ってください</span></div>
+          </div>
+          <div class="modal-box__main__regist">
+            <p class="modal-box__main__text">初めてご利用される方はこちら</p>
+            <a class="modal-box__main__bnr regist" href="javascript:void(0);" ng-click="ctrl.changePage('/client/public/register')"><span>新規登録</span></a>
+          </div>
+        </div>
+        <div class="modal-box__bottom">
+        <a href="javascript:void(0);" class="modal-box__btn" ng-click="ctrl.dismiss()">キャンセル</a></div>
+      </div>
+    </div>
+
+    </script>
+  </div>
+  <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

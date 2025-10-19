@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<th:block th:fragment="login_modal">
+
+			<link rel="stylesheet" th:href="@{/css/client/profile-login-modal.css(v=${@environment.getProperty('content.version')})}" />
+
+			<script type="text/ng-template" id="login_modal">
+				<style>
+					.modal-content {
+						margin: 0 auto;
+						width: 60%;
+						top: 5%; }
+
+					@media screen and (max-width: 768px) {
+					.modal-content {
+						width: 90% !important;
+						top: 5%; }
+					}
+				</style>
+
+				<div th:fragment="login_modal">
+					<div class="modal-before-login">
+						<a href="javascript:void(0)" class="pubprof-modal__close" ng-click="ctrl.dismiss()">×</a>
+						<p class="pubprof-modal__catch">オファーの登録にはログインが必要です</p>
+						<p class="pubprof-modal__text">ログインするとさまざまな機能がご利用いただけます。</p>
+						<table class="pubprof-modal__contents pc">
+							<tr class="pubprof-modal__contents-tr">
+								<td class="pubprof-modal__list"><img src="../images/client/talent/online-research-two-color.png" /></td>
+								<td class="pubprof-modal__list"><img src="../images/client/talent/online-report-two-color.png" /></td>
+								<td class="pubprof-modal__list"><img src="../images/client/talent/group-55.png" /></td>
+								<td class="pubprof-modal__list"><img src="../images/client/talent/notes-two-color.png" /></td>
+							</tr>
+							<tr class="pubprof-modal__contents-tr">
+								<td class="pubprof-modal__list btn box1">より詳しい​検索機能​​</td>
+								<td class="pubprof-modal__list btn">限定情報​チェック</td>
+								<td class="pubprof-modal__list btn">お気に入りリスト登録​​</td>
+								<td class="pubprof-modal__list btn box4">オファー​登録​​</td>
+							</tr>
+						</table>
+						<table class="pubprof-modal__contents sp">
+							<tr class="pubprof-modal__contents-tr">
+								<td class="pubprof-modal__list"><img src="../images/client/talent/online-research-two-color@2x.png" style="width: 109px; height: 90px" /></td>
+								<td class="pubprof-modal__list"><img src="../images/client/talent/online-report-two-color@2x.png" style="width: 113px; height: 90px" /></td>
+							</tr>
+							<tr class="pubprof-modal__contents-tr">
+								<td class="pubprof-modal__list pubprof-modal__list-text">より詳しい​検索機能​​</td>
+								<td class="pubprof-modal__list pubprof-modal__list-text">限定情報​チェック</td>
+							</tr>
+							<tr class="pubprof-modal__contents-tr" style="margin-top: 20px">
+								<td class="pubprof-modal__list"><img src="../images/client/talent/group-55@2x.png" style="width: 112px; height: 90px" /></td>
+								<td class="pubprof-modal__list"><img src="../images/client/talent/notes-two-color@2x.png" style="width: 106px; height: 90px" /></td>
+							</tr>
+							<tr class="pubprof-modal__contents-tr">
+								<td class="pubprof-modal__list pubprof-modal__list-text">お気に入りリスト登録​​</td>
+								<td class="pubprof-modal__list pubprof-modal__list-text">オファー​登録​​</td>
+							</tr>
+						</table>        
+						<div class="pubprof-modal__signup">
+							<a href="/client/login-form" class="pubprof-modal__bnr">ログイン</a>
+						</div>
+					</div>
+				</div><!-- .pubprof-modal -->
+			</script>
+		</th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

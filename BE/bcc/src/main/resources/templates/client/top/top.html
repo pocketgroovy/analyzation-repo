@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}" th:with="usertype='client', active='top'">
+
+
+<!--/*<body ng-controller='ClientTopPageController as ctrl' th:attr="ng-init='ctrl.init('+${job}+','+${feature}+','+${instagramers}+','+${halfs}+','+${mrses}+','+${mens}+','+${ynn47}+','+${avex}+','+${teen}+','+${fas}+','+${watanabe}+','+${asobi}+','+${with}+','+${openWTFlag}+','+${openCampaignFlag}+','+${cast}+','+${page}+');'" class="top-body--paddingtop95px top-body--paddingtop125px">*/-->
+	<head>
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/top/client-top-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/top/client-search-by-purpose-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/top/client-walkthrough-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/top/client-top-campaign-modal-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/top/client-search-tag-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- service -->
+		<script th:src="@{/js/common/service/job-prefecture-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/cost-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resouce -->
+		<script th:src="@{/js/client/resource/recommend-cast-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/resource/model-like-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/offer-type-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/job-status-display-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/job-status-guide-text-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/gender-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/search-cast-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/search-cast-by-purpose-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/search-cast-by-purpose-category-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/search-cast-by-purpose-area-value.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<link rel="stylesheet" th:href="@{/css/client/top.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+
+	<body ng-controller='ClientTopPageController as ctrl' th:attr="ng-init='ctrl.init('+${job}+','+${cast}+','+${page}+', '+${clientCarousels}+');'" class="top-login-after">
+
+		<th:block th:include="common/google_tagmanager_body"></th:block>
+
+		<article layout:fragment="contents" class="main" id="layout" ng-cloak="">
+			<!-- モーダル include -->
+			<th:block th:include="client/top/walkthrough :: walkthrough" />
+			<th:block th:include="client/top/top_modal :: campaign" />
+			<th:block th:include="client/top/top_modal-purpose :: purpose" />
+			<th:block th:include="client/top/top_modal-tag :: tag" />
+			<th:block th:include="client/common/youtube_modal :: youtube_modal" />
+			<!-- END モーダル include -->
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<!-- スマホ用ヘッダー　ログイン後 -->
+			<div class="top-headerbar-sp sp" th:fragment="login-header-sp" ng-init="ctrl.openClientMenu = false" ng-cloak="">
+				<!--/*<p class="client-top-attention">【重要なお知らせ】新型コロナウィルス感染症（COVID-19）の感染予防のため、現在、一部在宅勤務を実施中のため、お電話によるお問い合わせをお受けしておりません。お問い合わせフォームよりご連絡ください。通常時と同等のサービスを提供するべく努めてまいりますので、何卒ご理解を賜りますようお願い申し上げます。</p>*/-->
+				<!-- <p class="client-top-attention">【重要なお知らせ】新型コロナウィルス感染症（COVID-19）の感染予防のため、全社で在宅勤務を実施中です。現在、お電話によるお問い合わせをお受けしておりません、お問い合わせフォームよりご連絡ください。</p> -->
+				<div class="top-headerbar-sp__wrap">
+					<div class="top-headerbar-sp__logo">
+						<a href="/client/top">
+							<img src="/images/client/logo_gray_142x14.png" srcset="/images/client/logo_gray_142x14.png 1x,/images/client/logo_gray_284x28.png 2x" width="142" height="14" alt="クラウドキャスティング" />
+						</a>
+					</div>
+					<ul class="top-headerbar-sp__list">
+						<li class="top-headerbar-sp__list__item"><a href="/client/message"><img src="/images/client/navi_message.png" width="18" height="20" alt="メッセージ管理" /></a></li>
+						<li class="top-headerbar-sp__list__item"><a href="/client/job?tab=0"><img src="/images/client/navi_offer.png" width="18" height="14" alt="オファー管理" /></a></li>
+						<li class="top-headerbar-sp__list__item">
+							<a href="javascript:void(0)" class="top-headerbar-sp__btn" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_menu.png" width="18" height="12" alt="メニュー" /></a>
+							<a href="javascript:void(0)" class="top-headerbar-sp__btn" style="display: none" ng-if="ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_menu.png" width="18" height="12" alt="メニュー" /></a>
+							<a href="javascript:void(0)" class="top-headerbar-sp__close" ng-if="ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_close.png" width="16" height="16" alt="閉じる" /></a>
+							<a href="javascript:void(0)" class="top-headerbar-sp__close" style="display: none" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_close.png" width="16" height="16" alt="閉じる" /></a>
+							<div class="top-headermenu-sp" ng-if="ctrl.openClientMenu">
+								<ul class="top-headermenu-sp__list">
+									<li class="top-headermenu-sp__list__item home"><a href="/client/top">ホーム</a></li>
+									<li class="top-headermenu-sp__list__item offer"><a href="/client/job?tab=0">オファー管理</a></li>
+									<li class="top-headermenu-sp__list__item message"><a href="/client/message">メッセージ管理</a></li>
+									<li class="top-headermenu-sp__list__item cast"><a href="/client/cast/search">キャスト検索</a></li>
+									<li class="top-headermenu-sp__list__item settlement"><a href="/client/settlement">決済履歴</a></li>
+									<li class="top-headermenu-sp__list__item edit"><a href="/client/edit">アカウント設定</a></li>
+								</ul>
+								<a href="/client/cast-confirm" class="top-headermenu-sp__fav"><span>お気に入りリスト</span></a>
+								<a href="/client/create/offer" class="top-headermenu-sp__makeoffer"><span>新規オファー作成</span></a>
+								<a href="/client/logout" class="top-headermenu-sp__logout"><span>ログアウト</span></a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="area-slide" style="margin-bottom: 20px;">
+				<div class="area-slide__inner">
+					<ul class="lp-home-slider" >
+						<li  class="lp-home-slider__item" tabindex="0" ng-repeat="clientCarousel in ctrl.clientCarousel" ng-if="clientCarousel.status == 0">
+							<a href="{{clientCarousel.destinationUrl}}" target="{{clientCarousel.target == 0 ? '_self' : '_blank'}}">
+								<img src="/uploaded/clientCarousel/{{clientCarousel.id}}/{{clientCarousel.bannerImg}}" alt="{{clientCarousel.alt}}" />
+							</a>
+						</li>
+					</ul>
+					<ul class="lp-home-thumbnail" style="margin-top: 50px">
+						<li class="lp-home-thumbnail__item" ng-if="clientCarousel.status == 0"></li>
+					</ul>
+					<!--/* 4/30リリース対応
+					<p class="top-information__link"><a href="#" class="top-information__link--link">インフォメーション一覧へ</a></p>
+					 */-->
+				</div>
+			</div><!-- .area-slide -->
+
+			<script></script>
+
+			<!--　進行中のオファーとToDoリスト　ここから  -->
+			<div class="top-offer-todo">
+				<div class="client-logintop__inner client-logintop__inner--offer">
+					<div class="client-logintop__h">
+						<h2>進行中のオファ―</h2>
+						<a href="/client/job?tab=0" class="client-logintop__h--link">オファー管理へ</a>
+					</div>
+					<div class="top-offer-todo__offer-zero" ng-if="ctrl.job.length == 0">
+						<p class="top-offer-todo__offer-zero__title">オファーはまだありません</p>
+						<p class="top-offer-todo__offer-zero__text">オファーを作成されると進行中のオファーが表示されます</p>
+					</div>
+					<div class="top-offer__box" ng-if="ctrl.job.length > 0" ng-repeat="job in ctrl.job track by $index">
+						<a href="javascript:void(0)" ng-click="ctrl.openOfferDetailPage(0, job)">
+							<div class="top-offer__img usrimg_s" style="background-image: url('/uploaded/job/{{job.jobToken}}/{{job.mainImg}}')"></div>
+							<div class="top-offer__inner-top">
+								<div class="top-offer__inner-mark">					
+									<div class="top-offer__inner-left">
+										<p class="top-offer__type top-offer__type--recruitment" ng-if="job.jobType == 0">募集</p>
+										<p class="top-offer__type top-offer__type--nomination" ng-if="job.jobType == 1">指名</p>
+<!--										<p id="jobStatus_{{$index}}" class="top-offer__status top-offer__status&#45;&#45;recruitment">{{ctrl.addJobStatusText(job, $index)}}</p>-->
+									</div>
+									<div class="top-offer__inner-right">
+										<p class="top-offer__number top-offer__number--cast-recommend" ng-if="job.castRecommendNumber != 0">{{job.castRecommendNumber}}</p>
+										<p class="top-offer__number top-offer__number--person">{{job.subscriberNumber}}</p>
+										<p class="top-offer__number top-offer__number--comment" ng-show="job.hasUnReadMessage">未読あり</p>
+									</div>
+								</div>
+								<p class="top-offer__title">{{job.jobName}}</p>
+							</div>
+							<div class="top-offer__bottom">
+								<p class="top-offer__bottom-text">掲載：<span class="top-offer__bottom-date top-offer__bottom-date--blue">{{job.recruitmentStartDatetime | date:'MM/dd'}}</span></p>
+								<p class="top-offer__bottom-text">締切：<span class="top-offer__bottom-date top-offer__bottom-date--blue">{{job.recruitmentEndDatetime | date:'MM/dd'}}</span></p>
+								<p class="top-offer__bottom-text">出演：<span class="top-offer__bottom-date top-offer__bottom-date--blue">{{job.workStartDatetime | date:'MM/dd'}}</span></p>
+							</div>
+							<div class="top-offer__right"></div>
+						</a>
+					</div>
+				</div>
+				<div class="client-logintop__inner client-logintop__inner--todo">
+					<div class="client-logintop__h">
+						<h2>ToDoリスト</h2>
+					</div>
+					<div class="top-offer-todo__offer-zero" th:if="${!todo.hasToDo()}">
+						<p class="top-offer-todo__offer-zero__title">ToDoはありません</p>
+						<!--/*<p class="top-offer-todo__offer-zero__text">オファーを作成されると次に行うリストが生成されます</p>*/-->
+					</div>
+					<div class="top-todo-listbox" th:if="${todo.hasToDo()}">
+						<div class="top-todo-listbox__list" th:if="${todo.hasUnreadCastRecommend}">
+							<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">未読の提案があります</a></p>
+							<p class="top-todo-listbox__list__message">内容を確認しましょう</p>
+						</div>
+						<div class="top-todo-listbox__list" th:if="${todo.hasApprovedOffers}">
+							<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">承認されたオファーがあります</a></p>
+							<p class="top-todo-listbox__list__message">キャストの反応を待って選考を進めてください</p>
+						</div>
+						<div class="top-todo-listbox__list" th:if="${todo.hasUnreadMessages}">
+							<p class="top-todo-listbox__list__link"><a href="/client/message">未読のメッセージがあります</a></p>
+							<p class="top-todo-listbox__list__message">内容を確認しましょう</p>
+						</div>
+						<div class="top-todo-listbox__list" th:if="${todo.hasUnselectOffers}">
+							<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">選考可能なオファーがあります</a></p>
+							<p class="top-todo-listbox__list__message">キャストの合否設定と決済を進めてください</p>
+						</div>
+						<div class="top-todo-listbox__list" th:if="${todo.hasUnsettleOffers}">
+							<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">未決済オファーがあります</a></p>
+							<p class="top-todo-listbox__list__message">決済作業を進めてください</p>
+						</div>
+						<div class="top-todo-listbox__list" th:if="${todo.hasStartNearlyOffers}">
+							<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">出演日が近いオファーがあります</a></p>
+							<p class="top-todo-listbox__list__message">メッセージで緊急連絡先や集合時間など確認しましょう</p>
+						</div>
+						<div class="top-todo-listbox__list" th:if="${todo.hasFinishOffers}">
+							<p class="top-todo-listbox__list__link"><a href="/client/job?tab=0">期限終了オファーがあります</a></p>
+							<p class="top-todo-listbox__list__message">出演が終わったらキャストへの評価入力し、すべての工程が完了します</p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="top-linklist">
+				<div class="top-linklist__inner">
+					<p class="top-linklist__link top-linklist__link--offer"><a href="/client/create/job">新規オファーを作成する</a></p>
+					<p class="top-linklist__link top-linklist__link--contact"><a href="/contact/">お問い合わせ</a></p>
+					<p class="top-linklist__link top-linklist__link--help"><a href="https://guide.cloudcasting.jp">ヘルプ・ご利用ガイド</a></p>
+					<p class="top-linklist__link top-linklist__link--use"><a href="javascript:void(0)" ng-click="ctrl.openWalkthrough()">ご利用の流れ</a></p>
+				</div>
+			</div>
+			<!--　進行中のオファーとToDoリスト　ここまで  -->
+
+			<!--　お知らせ　ここから  -->
+			<div class="client-logintop__inner">
+				<div class="client-logintop__h" >
+					<h2 style="">お知らせ</h2>
+					<a ng-href="/client/notification" class="client-logintop__h--link">お知らせ一覧へ</a>
+				</div>
+				<table class="notification-frame" >
+					<tbody>
+						<tr class="notification-block" th:each="notification : ${notifications}">
+							<th class="notification-days" th:text="${#dates.format(notification.startDisplayDatetime,'yyyy/M/d')}"></th>
+							<th class="notification-category" th:classappend="${notification.genre == 2 ? 'red' : ''}">
+								<span th:text="${T(jp.cloudcasting.bijin.portal.Constants.Notification).GENRE.get(notification.genre)}">お知らせ</span>
+							</th>
+							<th class="notification-title">
+								<a th:href="@{'client/notification/' + ${notification.id}}">
+									<p th:text="${notification.title}"></p>
+								</a>
+							</th>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+			<!--　お知らせ　ここまで  -->
+
+			<!--　注目のキャスト　ここから  -->
+			<div class="client-logintop__inner" th:if="${specialCasts != null}">
+				<div class="client-logintop__h">
+					<h2>注目のキャスト</h2>
+				</div>
+				<div class="top-attention-cast">
+					<div class="top-attention-cast__list" th:each="specialCast : ${specialCasts}">
+						<a th:href="@{/profile/{profileCode}(profileCode=${specialCast.profileCode})}">
+							<div class="top-attention-cast__img" th:style="|background-image: url('${specialCast.bmsImageHash1}')|"></div>
+							<div class="top-attention-cast__list-right">
+								<p class="top-attention-cast__name" th:text="${specialCast.name}"></p>
+								<p class="top-attention-cast__content" th:text="${specialCast.catchCopy}"></p>
+							</div>
+						</a>
+					</div>
+				</div>
+			</div>
+			<!--　注目のキャスト　ここまで  -->
+
+			<!--　目的別でキャストを探す　ここから↓   -->
+			<!--
+			<div class="client-logintop__inner">
+				<div class="client-logintop__h" >
+					<h2>目的別でキャストを探す</h2>
+					<a href="#" class="client-logintop__h--link">使い方・TIPS</a>
+				</div>
+				<div class="top-purpose pc">
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(1)">
+							<div class="top-purpose__title top-purpose__title--cm">CM制作</div>
+							<ul class="top-purpose__point">
+								<li>女優・俳優から探す</li>
+								<li>出演動画から探す</li>
+								<li>実績あるタレントから探す</li>
+								<li>CM出演実績から探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(2)">
+							<div class="top-purpose__title top-purpose__title--tv">番組制作</div>
+							<ul class="top-purpose__point">
+								<li>実績のあるタレントから探す</li>
+								<li>専門性のあるプロから探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(3)">
+							<div class="top-purpose__title top-purpose__title--youtube">YouTube制作</div>
+							<ul class="top-purpose__point">
+								<li>ユーチューバーから探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(4)">
+							<div class="top-purpose__title top-purpose__title--instractor">講演会・特別講師</div>
+							<ul class="top-purpose__point">
+								<li>公演実績ある講師を探す</li>
+								<li>専門性あるプロから探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(5)">
+							<div class="top-purpose__title top-purpose__title--event">イベント・催事</div>
+							<ul class="top-purpose__point">
+								<li>MC・司会から探す</li>
+								<li>実績あるタレントから探す</li>
+								<li>インフルエンサーを探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+				</div>
+				<div class="top-purpose pc">
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(6)">
+							<div class="top-purpose__title top-purpose__title--web">WEBコンテンツ制作</div>
+							<ul class="top-purpose__point">
+								<li>性別から探す</li>
+								<li>モデルジャンルから探す	</li>
+								<li>出演動画から探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(7)">
+							<div class="top-purpose__title top-purpose__title--sns">SNSマーケティング</div>
+							<ul class="top-purpose__point">
+								<li>インスタグラマーを探す</li>
+								<li>ユーチューバーを探す</li>
+								<li>ツイッタラーを探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(8)">
+							<div class="top-purpose__title top-purpose__title--monitor">モニター・サンプリング</div>
+							<ul class="top-purpose__point">
+								<li>性別から探す</li>
+								<li>在住エリアから探す</li>
+								<li>年齢から探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(9)">
+							<div class="top-purpose__title top-purpose__title--audition">オーディション</div>
+							<ul class="top-purpose__point">
+								<li>年齢から探す</li>
+								<li>性別から探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(10)">
+							<div class="top-purpose__title top-purpose__title--attract">集客・動員</div>
+							<ul class="top-purpose__point">
+								<li>在住エリアから探す</li>
+								<li>年齢から探す</li>
+								<li>ツイッタラーを探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+				</div>
+
+				<div class="top-purpose sp">
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(1)">
+							<div class="top-purpose__title top-purpose__title--cm">CM制作</div>
+							<ul class="top-purpose__point">
+								<li>女優・俳優から探す</li>
+								<li>出演動画から探す</li>
+								<li>実績あるタレントから探す</li>
+								<li>CM出演実績から探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(2)">
+							<div class="top-purpose__title top-purpose__title--tv">番組制作</div>
+							<ul class="top-purpose__point">
+								<li>実績のあるタレントから探す</li>
+								<li>専門性のあるプロから探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(3)">
+							<div class="top-purpose__title top-purpose__title--youtube">YouTube制作</div>
+							<ul class="top-purpose__point">
+								<li>ユーチューバーから探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(4)">
+							<div class="top-purpose__title top-purpose__title--instractor">講演会・特別講師</div>
+							<ul class="top-purpose__point">
+								<li>公演実績ある講師を探す</li>
+								<li>専門性あるプロから探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(5)">
+							<div class="top-purpose__title top-purpose__title--event">イベント・催事</div>
+							<ul class="top-purpose__point">
+								<li>MC・司会から探す</li>
+								<li>実績あるタレントから探す</li>
+								<li>インフルエンサーを探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(6)">
+							<div class="top-purpose__title top-purpose__title--web">WEBコンテンツ制作</div>
+							<ul class="top-purpose__point">
+								<li>性別から探す</li>
+								<li>モデルジャンルから探す	</li>
+								<li>出演動画から探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(7)">
+							<div class="top-purpose__title top-purpose__title--sns">SNSマーケティング</div>
+							<ul class="top-purpose__point">
+								<li>インスタグラマーを探す</li>
+								<li>ユーチューバーを探す</li>
+								<li>ツイッタラーを探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(8)">
+							<div class="top-purpose__title top-purpose__title--monitor">モニター・サンプリング</div>
+							<ul class="top-purpose__point">
+								<li>性別から探す</li>
+								<li>在住エリアから探す</li>
+								<li>年齢から探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(9)">
+							<div class="top-purpose__title top-purpose__title--audition">オーディション</div>
+							<ul class="top-purpose__point">
+								<li>年齢から探す</li>
+								<li>性別から探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+					<div class="top-purpose__list">
+						<a href="javascript:void(0)" ng-click="ctrl.openSearchTarget(10)">
+							<div class="top-purpose__title top-purpose__title--attract">集客・動員</div>
+							<ul class="top-purpose__point">
+								<li>在住エリアから探す</li>
+								<li>年齢から探す</li>
+								<li>ツイッタラーを探す</li>
+							</ul>
+							<p class="top-purpose__search">検索する</p>
+						</a>
+					</div>
+				</div>
+			</div>
+			-->
+			<!--　目的別でキャストを探す　ここまで↑   -->
+
+			<!--　ジャンル別にキャストを探す　ここから↓   -->
+			<!--
+			<div class="client-logintop__inner">
+				<div class="client-logintop__h" >
+					<h2>ジャンル別にキャストを探す</h2>
+					<a href="/client/cast/search" class="client-logintop__h--link">キャスト検索</a>
+				</div>
+				<div class="top-genre-cast">
+					<div class="top-genre-cast__list open" ng-repeat="(genreId, genre) in ctrl.searchCastGenre">
+						<div class="top-genre-cast__list-title">{{genre.label}}</div>
+						<div class="top-genre-cast__list-select">
+							<div class="top-genre-cast__list-all" ng-class="{'checked' : ctrl.all[genreId]}"><a href="javascript:void(0)" ng-click="ctrl.clickAll(genreId)">ALL</a></div>
+							<ul class="top-genre-cast__list-contents">
+								<li class="top-genre-cast__list-contents__li" ng-class="{'checked' : ctrl.tagIds.indexOf(tag.id) >= 0}" ng-repeat="tag in genre.hasGenre">
+									<a href="javascript:void(0)" ng-click="ctrl.clickTag(genreId, tag.id)">{{tag.label}}</a>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				<div class="search-contentbox__row">
+					<div class="search-resulttext">
+						<p class="search-resulttext__text">条件にあったキャスト</p>
+						<p class="search-resulttext__result"><span class="search-resulttext__num">{{ctrl.total}}</span>人</p>
+						<p class="search-resulttext__text2">が該当しました</p>
+					</div>
+					<ul class="search-option">
+						<li class="search-option__item"><input type="radio" id="search-option01" name="search-option" ng-model="ctrl.searchType" ng-value="1" ng-change="ctrl.selectSearchType()" /><label for="search-option01">OR検索</label></li>
+						<li class="search-option__item"><input type="radio" id="search-option02" name="search-option" ng-model="ctrl.searchType" ng-value="2" ng-change="ctrl.selectSearchType()" /><label for="search-option02">AND検索</label></li>
+					</ul>
+					<a href="javascript:void(0)" class="search-contentbox__btn" ng-click="ctrl.searchByTags()">検索</a>
+				</div>
+			</div>
+			-->
+			<!--　ジャンル別にキャストを探す　ここまで↑   -->
+
+			<!--　連携プロダクション　ここから↓   -->
+			<div class="client-logintop__inner">
+				<div class="client-logintop__h" >
+					<h2>提携プロダクション</h2> <!--HBLab 20210203 modify text-->
+				</div>
+				<div class="top-production">
+					<span class="top-production__green">400社を超えるプロダクション企業</span>
+					CLOUDCASTINGは、400社を超えるプロダクション企業と提携を行っています。<br />
+					プロダクションが抱える所属タレントの中から、目的に合うキャストを検索・オファーを行っていただくことができます。
+					<p class="top-production__btn"><a href="/collaboration/productionform/">提携プロダクションへの<br class="sp" />お問い合わせ</a></p>
+				</div>
+			</div>
+			<!--　連携プロダクション　ここまで↑   -->
+
+			<!--　料金シュミレーション　ここから↓   -->
+			<div class="simulation-frame">
+				<div class="client-logintop__h" >
+					<h2>料金シミュレーション</h2>
+				</div>
+				<form class="top-simucalc">
+					<div class="top-simucalc__box">
+						<p class="top-simucalc__h">キャストへの報酬</p>
+						<div class="top-simucalcflex">
+							<div class="top-simucalcflex__box">
+								<p class="top-simucalc__caption">報酬（自由設定）</p>
+								<div class="top-simucalcflex__input w110">
+									<input type="text" placeholder="10000" ng-model="ctrl.appearanceFee" ng-pattern="/^[0-9]+$/" maxlength="7" />円
+								</div>
+							</div>
+							<div class="top-simucalcflex__x">×</div>
+							<div class="top-simucalcflex__box">
+								<p class="top-simucalc__caption">人数</p>
+								<div class="top-simucalcflex__input w110">
+									<input type="text" placeholder="10" ng-model="ctrl.applicantCount" ng-pattern="/^[0-9]+$/" maxlength="3" />人
+								</div>
+							</div>
+						</div><!-- .top-simucalcflex -->
+					</div>
+					<div class="top-simucalc__plus">＋</div>
+					<div class="top-simucalc__box">
+						<p class="top-simucalc__h">システム利用料</p>
+						<p class="top-simucalc__caption">
+							・報酬が10万円以下の場合：1万円 ×人数<br />
+							・報酬10万円を超える場合：報酬 ×10% ×人数
+						</p>
+						<div class="top-simucalcflex_c">
+							<div class="op-simucalcflex__box" ng-if="ctrl.appearanceFee"><p class="top-systemprice">{{(ctrl.matchingCommissionCost | number) || 0}}円</p></div>
+							<div class="op-simucalcflex__box" ng-if="!ctrl.appearanceFee"><p class="top-systemprice">10000円</p></div>
+							<div class="top-simucalcflex__x">×</div>
+							<div class="op-simucalcflex__box"><p class="top-systempeople">{{(ctrl.applicantCount) || 0}}人</p></div>
+						</div><!-- .top-simucalcflex -->
+					</div>
+					<div class="top-simucalc__equal">＝</div>
+					<div class="top-simucalc__box">
+						<p class="top-simucalc__h">合計（税別）</p>
+						<p class="top-resultprice">{{(ctrl.result | number) || 0}}円</p>
+					</div>
+				</form><!-- .top-simucalc -->
+				<p class="top-simu__comments">※シミュレーション結果は目安です。ご契約条件やご請求額を保証するものではありませんので、あらかじめご了承の上ご利用ください。</p>
+				<div ></div>
+			</div>
+			<!--　料金シュミレーション　ここまで↑   -->
+
+			<!-- /.login-after-wrapper -->
+			<div th:if="${openWTFlag &amp;&amp; !openCampaignFlag}" ng-init="ctrl.openWalkthrough()"></div>
+			<div th:if="${openWTFlag &amp;&amp; openCampaignFlag}" ng-init="ctrl.openCampaign()"></div>
+
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+	</body>
+</html>

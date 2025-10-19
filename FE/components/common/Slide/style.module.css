@@ -1,0 +1,124 @@
+.wrapper {
+  margin: 0 auto;
+  padding-bottom: 0.5rem;
+  max-width: 750px;
+}
+
+.topSlide {
+  position: relative;
+}
+.slideList {
+  background-color: #fff;
+}
+.slideItem {
+  width: auto;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  cursor: pointer;
+}
+.slideItem::after {
+  content: '';
+  display: block;
+  padding-top: 48%;
+}
+.button {
+  position: absolute;
+  top: calc(50% - 30px);
+  width: 40px;
+  height: 40px;
+  color: transparent;
+  z-index: 2;
+  border-radius: 50%;
+}
+.prev {
+  left: 5px;
+  transform: rotate(-90deg);
+}
+.next {
+  right: 5px;
+  transform: rotate(90deg);
+}
+
+.dotList {
+  display: flex;
+  height: 26px;
+  align-items: flex-end;
+  justify-content: center;
+  flex-direction: row;
+}
+.dotItem {
+  position: relative;
+  display: flex;
+  padding: 0;
+  width: 75px;
+  height: 75px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot {
+  padding: 0;
+  width: 75px;
+  height: 75px;
+  object-fit: cover;
+}
+
+.active {
+  border: solid 4.3px #51b8b9;
+}
+.slideCaption {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 0.625rem 0.8rem;
+  background-color: rgba(50, 49, 64, 0.48);
+  color: #fff;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+}
+.captionContent {
+  font-size: 0.75rem;
+  line-height: 1.67;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-align: left;
+}
+.buttonPickup {
+  min-width: 70px;
+  font-family: inherit;
+  margin-right: 1rem;
+  padding: 0.625rem 0.5rem;
+  background-image: linear-gradient(244deg, #fcc85b, #fb9943);
+  border-radius: 2px;
+  display: inline-block;
+  font-size: 0.73rem;
+  text-align: center;
+  line-height: inherit;
+  font-weight: 300;
+  color: white;
+}
+.slideArea {
+  padding-bottom: 70px !important;
+}
+.carousel ul {
+  background-color: #fff !important;
+}
+@media (max-width: 768px) {
+  .button {
+    top: calc(50% - 90px);
+  }
+  .dot, .dotItem {
+    width: 55px;
+    height: 55px;
+  }
+  .slideArea {
+    padding-bottom: 50px !important;
+  }
+}

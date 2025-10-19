@@ -1,0 +1,275 @@
+<th:block th:fragment="contact_type">
+  <div class="contact-option-container">
+    <!--option 1-->
+    <div ng-if="ctrl.contact.contactOption == 1">
+      <div>
+        <div class="normal-text">ログインIDとして登録したメールアドレスが分からなくなった場合は、ログインID（現在の登録メールアドレス）を確認しメールにてお伝えいたします。</div>
+        <div class="normal-text">受け取り可能なメールアドレスをご入力ください。</div>
+        <div class="alert-text-all">※ログインID（メールアドレス）はログイン後、ご自身で変更いただけます。</div>
+        <div class="alert-text-all">※運営事務局ではログインID（メールアドレス）を変更することはできません。</div>
+      </div>
+      <div class="contact-option-detail">
+        <div ng-click="ctrl.hideError('errorShowingReceivableEmail')" ng-show="(ctrl.receivableEmailTextError || ctrl.receivableEmailTextError2) &amp;&amp; ctrl.errorShowingReceivableEmail" class="form-validation-field-5formError parentFormundefined formError" style="position: absolute; right: initial; margin-top: 20px; "><div class="formErrorContent"><span ng-if="ctrl.receivableEmailTextError">※メールアドレスは半角英数字でご入力ください<br/></span><span ng-if="ctrl.receivableEmailTextError2">※メールアドレスに「@」を挿入してください</span></div><div class="formErrorArrow"><div class="line10"><!-- --></div><div class="line9"><!-- --></div><div class="line8"><!-- --></div><div class="line7"><!-- --></div><div class="line6"><!-- --></div><div class="line5"><!-- --></div><div class="line4"><!-- --></div><div class="line3"><!-- --></div><div class="line2"><!-- --></div><div class="line1"><!-- --></div></div></div>
+        <div class="detail-header">受け取り可能なメールアドレス</div>
+        <div class="contact-formlist__td">
+          <input
+                  name="receivableEmail"
+                  class="w480"
+                  type="text"
+                  ng-change="ctrl.changeReceivableMail()"
+                  ng-mouseleave="ctrl.showError('errorShowingReceivableEmail')"
+                  ng-model="ctrl.contact.receivableEmail"
+                  ng-required="false"
+          />
+        </div>
+      </div>
+    </div> <!--Option 1 -->
+    <!--Option 2-->
+    <div ng-if="ctrl.contact.contactOption == 2">
+      <div class="contact-option-detail">
+        <div class="detail-header">お使いの端末</div>
+        <select name="device" class="contact-option-selector" ng-model="ctrl.contact.device">
+          <option value="">選択してください</option>
+          <option value="iphone">iPhone</option>
+          <option value="Android">Android</option>
+          <option value="パソコン">パソコン</option>
+        </select>
+      </div>
+      <div class="contact-option-detail">
+        <div class="detail-header">お使いの端末のOSバージョン</div>
+        <div class="contact-formlist__td">
+          <input
+                  name="osVersion"
+                  class="w480"
+                  type="text"
+                  placeholder="例) iOS9, Android4.4, 等"
+                  ng-model="ctrl.contact.osVersion"
+                  ng-required="false"
+          />
+        </div>
+        <div class="contact-option-detail">
+          <div class="detail-header">プロフィール画像</div>
+          <div class="image-upload-notice">
+            <div class="normal-text">登録したい画像4カットをお送りください</div>
+            <div class="normal-text">※画像が横転している場合もございますが届いたものは正常に表示されております</div>
+            <div class="normal-text">※JPG/JPEG/GIF/PNG 5MB以下 / 枚</div>
+          </div>
+        </div>
+        <div class="contact-option-detail">
+          <div class="image-upload-label">
+            <div class="normal-text">メイン【顔アップ】画像</div>
+            <div class="normal-text">あなたの第一印象を決める1枚を！</div>
+          </div>
+          <div class="file-uploader">
+            <label for="image1">ファイルを選択</label>
+            <input type="file" id="image1" accept=".png, .jpg, .jpeg, .gif" onchange="loadFile(event, 'image1')"/>
+            <div id="image1Name" class="file-name">{{ctrl.contact.image1 ? ctrl.contact.image1.name:'選択されていません'}}</div>
+          </div>
+          <div class="file-error-message">
+            <div id="image1MaxSizeError"></div>
+            <div id="image1ContentTypeError"></div>
+          </div>
+        </div>
+        <div class="contact-option-detail">
+          <div class="image-upload-label">
+            <div class="normal-text">【全身】画像</div>
+            <div class="normal-text">頭の先からつま先まで全身</div>
+          </div>
+          <div class="file-uploader">
+            <label for="image2">ファイルを選択</label>
+            <input type="file" id="image2" accept=".png, .jpg, .jpeg, .gif" onchange="loadFile(event, 'image2')"/>
+            <div id="image2Name" class="file-name">{{ctrl.contact.image2 ? ctrl.contact.image2.name : '選択されていません'}}</div>
+          </div>
+          <div class="file-error-message">
+            <div id="image2MaxSizeError"></div>
+            <div id="image2ContentTypeError"></div>
+          </div>
+        </div>
+        <div class="contact-option-detail">
+          <div class="image-upload-label">
+            <div class="normal-text">【出演実績1】画像</div>
+            <div class="normal-text">過去に出演した作品画像など</div>
+          </div>
+          <div class="file-uploader">
+            <label for="image3">ファイルを選択</label>
+            <input type="file" id="image3" accept=".png, .jpg, .jpeg, .gif" onchange="loadFile(event, 'image3')"/>
+            <div id="image3Name" class="file-name">{{ctrl.contact.image3 ? ctrl.contact.image3.name : '選択されていません'}}</div>
+          </div>
+          <div class="file-error-message">
+            <div id="image3MaxSizeError"></div>
+            <div id="image3ContentTypeError"></div>
+          </div>
+        </div>
+        <div class="contact-option-detail">
+          <div class="image-upload-label">
+            <div class="normal-text">【出演実績2】画像</div>
+            <div class="normal-text">過去に出演した作品画像など</div>
+          </div>
+          <div class="file-uploader">
+            <label for="image4">ファイルを選択</label>
+            <input type="file" id="image4" accept=".png, .jpg, .jpeg, .gif" onchange="loadFile(event, 'image4')"/>
+            <div id="image4Name" class="file-name">{{ctrl.contact.image4 ? ctrl.contact.image4.name : '選択されていません'}}</div>
+          </div>
+          <div class="file-error-message">
+            <div id="image4MaxSizeError"></div>
+            <div id="image4ContentTypeError"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="ctrl.contact.contactOption == 3">
+      <div class="contact-option-detail">
+        <div class="detail-header">オファーID</div>
+        <div class="contact-formlist__td">
+          <input
+                  name="offerId"
+                  class="w480"
+                  type="text"
+                  placeholder="JBxxxxxxxxxxxxxxxxxx"
+                  ng-model="ctrl.contact.offerId"
+                  ng-required="false"
+          />
+        </div>
+        <div style="margin-top: 12px;">
+          <div class="normal-text">※オファーIDは【出演履歴】のオファー詳細に記載されております。</div>
+          <div class="normal-text">コピーして貼り付けてください</div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="ctrl.contact.contactOption == 4">
+      <div class="contact-option-detail">
+        <div class="detail-header">オファーID</div>
+        <div class="contact-formlist__td">
+          <input
+                  name="offerId"
+                  class="w480"
+                  type="text"
+                  placeholder="JBxxxxxxxxxxxxxxxxxx"
+                  ng-model="ctrl.contact.offerId"
+                  ng-required="false"
+          />
+        </div>
+        <div style="margin-top: 12px;">
+          <div class="normal-text">※オファーIDは【出演履歴】のオファー詳細に記載されております。</div>
+          <div class="normal-text">コピーして貼り付けてください</div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="ctrl.contact.contactOption == 5">
+      <div class="contact-option-detail">
+        <div class="detail-header">お使いの端末</div>
+        <select name="device" class="contact-option-selector" ng-model="ctrl.contact.device">
+          <option value="">選択してください</option>
+          <option value="iPhone">iPhone</option>
+          <option value="Android">Android</option>
+          <option value="パソコン">パソコン</option>
+        </select>
+      </div>
+      <div class="contact-option-detail">
+        <div class="detail-header">お使いの端末のOSバージョン</div>
+        <div class="contact-formlist__td">
+          <input
+                  name="osVersion"
+                  class="w480"
+                  type="text"
+                  placeholder="例) iOS9, Android4.4, 等"
+                  ng-model="ctrl.contact.osVersion"
+                  ng-required="false"
+          />
+        </div>
+      </div>
+    </div>
+    <div ng-if="ctrl.contact.contactOption == 6">
+      <div class="contact-option-detail">
+        <div class="detail-header">オファーID</div>
+        <div class="contact-formlist__td">
+          <input
+                  name="offerId"
+                  class="w480"
+                  type="text"
+                  placeholder="JBxxxxxxxxxxxxxxxxxx"
+                  ng-model="ctrl.contact.offerId"
+                  ng-required="false"
+          />
+        </div>
+        <div style="margin-top: 12px;">
+          <div class="normal-text">※オファーIDは【出演履歴】のオファー詳細に記載されております。</div>
+          <div class="normal-text">コピーして貼り付けてください</div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="ctrl.contact.contactOption == 7">
+      <div class="contact-option-detail">
+        <div class="detail-header">オファーID</div>
+        <div class="contact-formlist__td">
+          <input
+                  name="offerId"
+                  class="w480"
+                  type="text"
+                  placeholder="JBxxxxxxxxxxxxxxxxxx"
+                  ng-model="ctrl.contact.offerId"
+                  ng-required="false"
+          />
+        </div>
+        <div style="margin-top: 12px;">
+          <div class="normal-text">※オファーIDは【出演履歴】のオファー詳細に記載されております。</div>
+          <div class="normal-text">コピーして貼り付けてください</div>
+        </div>
+        <div class="detail-header">オファー名</div>
+        <div class="contact-formlist__td">
+          <input
+                  name="offerName"
+                  class="w480"
+                  type="text"
+                  ng-model="ctrl.contact.offerName"
+                  ng-required="false"
+          />
+        </div>
+        <div class="detail-header">クライアント名</div>
+        <div class="contact-formlist__td">
+          <input
+                  name="clientName"
+                  class="w480"
+                  type="text"
+                  ng-model="ctrl.contact.clientName"
+                  ng-required="false"
+          />
+        </div>
+        <div class="detail-header">スクリーンショット</div>
+        <div style="margin-bottom: 15px; color: #333333;">※JPG/JPEG/GIF/PNG 5MB以下</div>
+        <div class="file-uploader">
+          <label for="screenShot">ファイルを選択</label>
+          <input type="file" accept=".png, .jpg, .jpeg, .gif" name="screenShot" id="screenShot" onchange="loadFile(event, 'screenShot')"/>
+          <span id="screenShotName" class="file-name">{{ctrl.contact.screenShot ? ctrl.contact.screenShot.name : '選択されていません'}}</span>
+        </div>
+        <div class="file-error-message">
+          <div id="screenShotMaxSizeError"></div>
+          <div id="screenShotContentTypeError"></div>
+        </div>
+      </div>
+    </div>
+    <div ng-if="ctrl.contact.contactOption == 8">
+    </div>
+  </div>
+  <script>
+    var loadFile = function(event, elementId) {
+      const ACCEPT_TYPES = ["png", "jpg", "jpeg", "gif"];
+      var fileName = event.target.files[0].name;
+      var fileExtension = fileName.split('.').pop().toLowerCase();
+      var outputName = document.getElementById(elementId + "Name");
+      outputName.innerText = fileName;
+      var contentTypeError = document.getElementById(elementId + "ContentTypeError");
+      if (!ACCEPT_TYPES.includes(fileExtension)) {
+        contentTypeError.innerText = "※画像の拡張子が正しくありません";
+      } else {
+        contentTypeError.innerText = "";
+      }
+      var maxSizeError = document.getElementById(elementId + "MaxSizeError");
+      if (event.target.files[0].size > 5242880) {
+        maxSizeError.innerText = "※画像サイズが上限を超えています";
+      } else {
+        maxSizeError.innerText = "";
+      }
+    };
+  </script>
+</th:block>

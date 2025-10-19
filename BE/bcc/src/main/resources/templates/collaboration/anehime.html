@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+    <th:block th:include="collaboration/parts/link :: link"></th:block>
+
+    <th:block th:include="collaboration/parts/required_collaboration :: required_collaboration"></th:block>
+  
+  <script src="/js/alliance/lightgallery-all.min.js"></script>
+  <script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+<body ng-controller="CollaborationController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\''+${prefix}+'\',\''+${code}+'\')'" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+<div class="area-all">
+
+  <th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+  <th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+  <!-- パンくずリスト -->
+    <th:block th:include="collaboration/parts/breadcrumb :: breadcrumb"></th:block>
+
+  <div class="alliance__mv" ng-show="!ctrl.confirm">
+    <div class="alliance__mv__inner">
+    <div class="alliance__mv-l">
+      <img style="margin: 0 auto" src="/images/alliance/ttl_logo_ane.png" srcset="/images/alliance/ttl_logo_ane.png 1x,/images/alliance/ttl_logo_ane@2x.png 2x" class="alliance__mv-l__pic" alt="Aneひめ" width="300" height="72" />
+      <p class="alliance__mv-l__text alliance__mv-l__text--center">Ane♡ひめへの
+        <br />タイアップ・取材のご依頼は以下の<br />フォームからお問い合わせください。</p>
+      <p class="alliance__mv__btn pc"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+    </div>
+    <div class="alliance__mv-r">
+    <div class="alliance__mv-r__slider">
+      <div class="alliance__up">
+          <div class="alliance__slider">
+            <a href="/images/alliance/collaboration-anehime_slider_01.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/collaboration-anehime_slider_01.png" alt="" /></a>
+            <a href="/images/alliance/collaboration-anehime_slider_02.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/collaboration-anehime_slider_02.png" alt="" /></a>
+          </div>
+          <p class="alliance__slider__big"><img src="/images/castlist/icon_search_white.png" alt="" /></p>
+      </div>
+      <ul class="alliance__thumb">
+        <li class="alliance__thumb__item">
+          <img src="/images/alliance/collaboration-anehime_slider_01.png" alt="2019年度のサンキュ！のブランドテーマ" />
+        </li>
+        <li class="alliance__thumb__item">
+          <img src="/images/alliance/collaboration-anehime_slider_02.png" alt="ブランドALLで月500万リーチから1000万人へ拡大中" />
+        </li>
+      </ul>
+    </div>
+        <p class="alliance__mv__btn sp"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+    </div>
+    </div>
+  </div>
+
+<div class="alliance__inner" ng-show="!ctrl.confirm">
+  <div class="alliance__brand">
+    <h2 class="alliance__brand__h2">このようなご要望のある<br class="sp" />企業さまへ</h2>
+    <div class="alliance__brand__contents alliance__brand__contents--btm">
+      <div class="alliance__brand__contents-l">
+        <ul class="alliance__list">
+          <li class="alliance__list__item alliance__list__item--margin20">Ane♡ひめ読モたちに<br/><span class="alliance__list__underline">商品を楽しくPR</span>してほしい</li>
+          <li class="alliance__list__item alliance__list__item--margin20"><span class="alliance__list__underline">誌面タイアップ</span>を検討したい</li>
+          <li class="alliance__list__item alliance__list__item--margin20"><span class="alliance__list__underline">主婦層・子育て層</span>にリーチしたい</li>
+        </ul>
+      </div>
+      <div class="alliance__brand__contents-r">
+        <img src="/images/alliance/cast-img-anehime.png" alt="Aneひめ所属キャストの一例" class="alliance__brand__pic" width="590" height="223" />
+      </div>
+    </div>
+  </div>
+
+  <th:block th:include="collaboration/parts/contact :: contact"></th:block>
+
+</div>
+<div class="alliance__inner2">
+    <th:block th:include="collaboration/parts/form :: form"></th:block>
+</div>
+
+  <!--/* confirm */-->
+  <th:block th:include="collaboration/parts/confirm :: confirm"></th:block>
+
+  <th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+
+</div><!-- .area-all -->
+
+<th:block th:include="contact/parts/analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

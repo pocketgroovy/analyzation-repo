@@ -1,0 +1,349 @@
+@charset "utf-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/client/job/report/●●●●（JB ID/
+   https://cloudcasting.jp/client/job/report/●●●●（OF ID/ */
+
+.offer-bottom-btn {
+  text-align: right;
+  /*「.bnr」にクリック不可用のクラス「.disabled」がついたときのみ変化させる */ }
+  .offer-bottom-btn .finish {
+    margin-bottom: 2.5rem;
+    padding: 1rem 1.5rem;
+    background-color: #56b8b8;
+    border-radius: 3px;
+    color: #fff;
+    display: inline-block;
+    font-size: 16px;
+    text-decoration: none;
+    text-align: center; }
+    .offer-bottom-btn .finish:hover {
+      opacity: 0.8; }
+  .offer-bottom-btn .finish.disabled {
+    background-color: #e5e8ec; }
+
+.offer-report-frame {
+  background: #f6f6f9; }
+
+.offer-report-main {
+  max-width: 853px;
+  margin: 0 auto; }
+  .offer-report-main .offer-report-main__frame {
+    display: flex;
+    padding: 1rem 1.5rem;
+    align-items: center; }
+    .offer-report-main .offer-report-main__frame p {
+      margin-left: 1rem; }
+    .offer-report-main .offer-report-main__frame .btn-app {
+      color: #fff;
+      background: #56b8b8;
+      width: 75px;
+      text-align: center;
+      height: 36px;
+      padding: 0.5rem;
+      border-radius: 2px;
+      margin: 0 1.5rem; }
+      .offer-report-main .offer-report-main__frame .btn-app:hover {
+        opacity: 0.8; }
+
+.offer-report-wrap {
+  max-width: 853px;
+  margin: 0 auto 2.5rem;
+  background-color: #fff;
+  border: 1px solid #e1e1e9; }
+
+ .offer-report-list__list--item {
+  padding: 1rem 1.5rem;
+  display: flex;
+  border-bottom: 1px solid #e9e9e1; }
+  .offer-report-list__list--item:last-child {
+    border-bottom: none; }
+.offer-report-list__index {
+  display: flex; }
+.offer-report-list__col1 {
+  display: flex;
+  width: 50%;
+  align-items: center; }
+.offer-report-list__col2 {
+  display: flex;
+  width: 50%;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 1.5rem; }
+.offer-report-list__checkbox {
+  margin: 0 1.5rem 0 0;
+  display: inline-flex;
+  align-items: center; }
+  .offer-report-list__checkbox label {
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    display: inline-block;
+    position: relative; }
+  .offer-report-list__checkbox input {
+    display: none; }
+    .offer-report-list__checkbox input:checked + label {
+      background-color: #56b8b8;
+      border: 1px solid #56b8b8;
+      position: relative; }
+      .offer-report-list__checkbox input:checked + label:before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        top: 1px;
+        left: 0;
+        left: 6px;
+        transform: translate(-50%, -50%);
+        width: 7px;
+        height: 12px;
+        border-bottom: 2px solid #fff;
+        border-right: 2px solid #fff;
+        transform: rotate(45deg); }
+.offer-report-list__thumb {
+  width: 64px;
+  height: 64px; }
+  .offer-report-list__thumb img {
+    border-radius: 50%;
+    height: 64px;
+    width: 64px;
+    object-fit: cover; }
+.offer-report-list__castName {
+  font-size: 1rem;
+  color: #48485a;
+  margin: 0 1rem; }
+.offer-report-list__review {
+  font-size: 12px;
+  color: #48485a;
+  background: url("/images/client/icon_edit_blue_black.png") no-repeat left center;
+  padding-left: 21px;
+  background-size: 11px; }
+.offer-report-list__rate {
+  color: #32bbb7;
+  font-size: 0.75rem;
+  line-height: 1;
+  /* star */
+  /* Background */ }
+  .offer-report-list__rate .ngrateit-star {
+    display: inline-block;
+    overflow: hidden;
+    float: left;
+    background-repeat: repeat-x;
+    padding-left: 1rem; }
+  .offer-report-list__rate .ngrateit-bg-star {
+    background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxNi4wLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+DQo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxhYWdfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHdpZHRoPSIxNnB4IiBoZWlnaHQ9IjE2cHgiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZW5hYmxlLWJhY2tncm91bmQ9Im5ldyAwIDAgMTYgMTYiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8zXyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwLjIwNyIgeTE9IjgiIHgyPSIxNS43OTIiIHkyPSI4Ij4NCgk8c3RvcCAgb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojQ0NDQ0NDIi8+DQoJPHN0b3AgIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I0U2RTZFNiIvPg0KPC9saW5lYXJHcmFkaWVudD4NCjxwYXRoIGZpbGw9InVybCgjU1ZHSURfM18pIiBkPSJNOC4zNjcsMC44MTRsMS45ODQsNC42OTFsNS4wNzQsMC40MzRjMC4zNTIsMC4wMzEsMC40OTYsMC40NzMsMC4yMjcsMC43MDNsLTMuODQ4LDMuMzM2bDEuMTUyLDQuOTYxDQoJYzAuMDgyLDAuMzQ0LTAuMjkzLDAuNjE3LTAuNTk0LDAuNDM0TDgsMTIuNzRsLTQuMzYzLDIuNjMzYy0wLjMwMSwwLjE4LTAuNjc2LTAuMDktMC41OTQtMC40MzRsMS4xNTItNC45NjFMMC4zNDQsNi42NDINCglDMC4wNzgsNi40MDgsMC4yMjMsNS45NywwLjU3NCw1LjkzOWw1LjA3NC0wLjQzNGwxLjk4NS00LjY5MUM3Ljc2OSwwLjQ4Niw4LjIzLDAuNDg2LDguMzY3LDAuODE0TDguMzY3LDAuODE0eiBNOC4zNjcsMC44MTQiLz4NCjwvc3ZnPg0K);
+    background-size: 13px;
+    background-repeat: no-repeat; }
+  .offer-report-list__rate .ngrateit-selected {
+    background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjwhLS0gR2VuZXJhdG9yOiBBZG9iZSBJbGx1c3RyYXRvciAxNi4wLjAsIFNWRyBFeHBvcnQgUGx1Zy1JbiAuIFNWRyBWZXJzaW9uOiA2LjAwIEJ1aWxkIDApICAtLT4NCjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIgImh0dHA6Ly93d3cudzMub3JnL0dyYXBoaWNzL1NWRy8xLjEvRFREL3N2ZzExLmR0ZCI+DQo8c3ZnIHZlcnNpb249IjEuMSIgaWQ9IkxhYWdfMSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayIgeD0iMHB4IiB5PSIwcHgiDQoJIHdpZHRoPSIxNnB4IiBoZWlnaHQ9IjE2cHgiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZW5hYmxlLWJhY2tncm91bmQ9Im5ldyAwIDAgMTYgMTYiIHhtbDpzcGFjZT0icHJlc2VydmUiPg0KPGxpbmVhckdyYWRpZW50IGlkPSJTVkdJRF8zXyIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwLjIwNyIgeTE9IjgiIHgyPSIxNS43OTIiIHkyPSI4Ij4NCgk8c3RvcCAgb2Zmc2V0PSIwIiBzdHlsZT0ic3RvcC1jb2xvcjojRkJCMDNCIi8+DQoJPHN0b3AgIG9mZnNldD0iMSIgc3R5bGU9InN0b3AtY29sb3I6I0ZGOTQyRCIvPg0KPC9saW5lYXJHcmFkaWVudD4NCjxwYXRoIGZpbGw9InVybCgjU1ZHSURfM18pIiBkPSJNOC4zNjcsMC44MTRsMS45ODQsNC42OTFsNS4wNzQsMC40MzRjMC4zNTIsMC4wMzEsMC40OTYsMC40NzMsMC4yMjcsMC43MDNsLTMuODQ4LDMuMzM2bDEuMTUyLDQuOTYxDQoJYzAuMDgyLDAuMzQ0LTAuMjkzLDAuNjE3LTAuNTk0LDAuNDM0TDgsMTIuNzRsLTQuMzYzLDIuNjMzYy0wLjMwMSwwLjE4LTAuNjc2LTAuMDktMC41OTQtMC40MzRsMS4xNTItNC45NjFMMC4zNDQsNi42NDINCglDMC4wNzgsNi40MDgsMC4yMjMsNS45NywwLjU3NCw1LjkzOWw1LjA3NC0wLjQzNGwxLjk4NS00LjY5MUM3Ljc2OSwwLjQ4Niw4LjIzLDAuNDg2LDguMzY3LDAuODE0TDguMzY3LDAuODE0eiBNOC4zNjcsMC44MTQiLz4NCjwvc3ZnPg0K); }
+  .offer-report-list__rate .ngrateit-rating {
+    display: inline-block;
+    overflow: hidden;
+    height: 13px; }
+    .offer-report-list__rate .ngrateit-rating:hover span {
+      cursor: pointer;
+      background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiP…AuNDg2LDguMzY3LDAuODE0TDguMzY3LDAuODE0eiBNOC4zNjcsMC44MTQiLz4NCjwvc3ZnPg0K); }
+  .offer-report-list__rate .ngrateit-rating span:hover ~ span {
+    background-image: url(data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiP…AuNDg2LDguMzY3LDAuODE0TDguMzY3LDAuODE0eiBNOC4zNjcsMC44MTQiLz4NCjwvc3ZnPg0K); }
+  .offer-report-list__rate dt {
+    width: 30%;
+    padding: 0.5rem 0;
+    display: inline-block; }
+  .offer-report-list__rate dd {
+    width: 70%;
+    padding: 0.5rem;
+    display: inline-block; }
+    .offer-report-list__rate dd:nth-of-type(2) {
+      width: 30%; }
+  .offer-report-list__rate--star {
+    width: 77px;
+    height: 13px;
+    font-size: 13px;
+    display: inline-block;
+    letter-spacing: 3px;
+    overflow: hidden;
+    position: relative; }
+    .offer-report-list__rate--star:before {
+      content: "★★★★★";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      color: #ddd;
+      height: 13px;
+      line-height: 13px; }
+    .offer-report-list__rate--star:after {
+      content: "★★★★★";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      height: 13px;
+      color: #fdb650;
+      line-height: 13px;
+      overflow: hidden;
+      white-space: nowrap; }
+    .offer-report-list__rate--star.rate30:after {
+      width: 60%; }
+
+.offer-report-headtab {
+  border-bottom: 1px solid #e5e8ec;
+  display: flex; }
+  .offer-report-headtab a {
+    cursor: pointer; }
+    .offer-report-headtab a:hover {
+      text-decoration: none; }
+  .offer-report-headtab__all, .offer-report-headtab__nojoin {
+    width: 50%;
+    padding: 0.65rem 0.65rem calc(.65rem - 4px);
+    display: block;
+    font-size: 0.75rem;
+    text-align: center; }
+    .offer-report-headtab__all.current, .offer-report-headtab__nojoin.current {
+      border-bottom: 4px solid #56b8b8;
+      color: #32bbb7; }
+
+.switch {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  width: 72px;
+  height: 24px;
+  background-color: white;
+  border-radius: 15px;
+  box-shadow: inset 0 -1px #fff, inset 0 1px 1px rgba(0, 0, 0, 0.05);
+  cursor: pointer;
+  margin-bottom: 0; }
+  .switch__label {
+    width: 72px;
+    position: relative;
+    display: inline-block; }
+  .switch__content {
+    display: block;
+    cursor: pointer;
+    position: relative;
+    border-radius: 30px;
+    height: 26px;
+    overflow: hidden; }
+    .switch__content:before {
+      content: "";
+      display: block;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      border: 1.5px solid #E5E5EA;
+      border-radius: 30px;
+      background-color: #e1e1e9;
+      content: "不参加";
+      font-size: 12px;
+      padding: 0.25rem 0rem 0.25rem 1.5rem;
+      color: #fff; }
+    .switch__content:after {
+      content: "";
+      display: block;
+      position: absolute;
+      background-color: transparent;
+      width: 0;
+      height: 0;
+      top: 50%;
+      left: 50%;
+      border-radius: 30px;
+      -webkit-transition: all 0.5s;
+      -moz-transition: all 0.5s;
+      -ms-transition: all 0.5s;
+      -o-transition: all 0.5s;
+      transition: all 0.5s; }
+  .switch__input {
+    display: none; }
+  .switch__circle {
+    display: block;
+    top: 2px;
+    left: 2px;
+    position: absolute;
+    -webkit-box-shadow: 0 2px 6px #999;
+    box-shadow: 0 2px 6px #999;
+    width: 20px;
+    height: 20px;
+    -webkit-border-radius: 20px;
+    border-radius: 20px;
+    background-color: #fff;
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    -ms-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    transition: all 0.5s; }
+
+.switch__input:checked ~ .switch__circle {
+  left: 48px; }
+
+.switch__input:checked ~ .switch__content:after {
+  background-color: #56b8b8;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  content: "参加";
+  padding: 0.25rem 0.75rem;
+  font-size: 12px;
+  color: #fff;
+  /*オファー詳細 */ }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .offer-bottom-btn {
+    width: 100%;
+    padding: 0 1.5rem; }
+    .offer-bottom-btn a {
+      width: 100%;
+      margin: 0 auto 2.5rem; }
+
+  .offer-report-main__frame {
+    padding: 1rem;
+    flex-wrap: wrap; }
+    .offer-report-main__frame .btn-app {
+      position: absolute;
+      right: 0;
+      margin-right: 1.5rem; }
+    .offer-report-main__frame .offer-report-list__rate {
+      margin: 1rem 0 0 2rem; }
+
+  .offer-report-list__list--item {
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 1rem; }
+  .offer-report-list__rate .ngrateit-rating {
+    height: 28px; }
+  .offer-report-list__rate .ngrateit-bg-star {
+    background-size: 24px; }
+    .offer-report-list__rate .ngrateit-bg-star--item {
+      flex-wrap: wrap; }
+    .offer-report-list__rate .ngrateit-bg-star__col2 {
+      width: 100%; }
+  .offer-report-list__col1 {
+    width: calc(100% - 80px); }
+  .offer-report-list__col2 {
+    width: 100%;
+    margin: 0;
+    margin-top: 1rem; }
+  .offer-report-list .switch {
+    margin: 0 0 0 0.5rem; }
+  .offer-report-list__castNameBox {
+    width: calc(100% - 116px); }
+  .offer-report-list__thumb {
+    margin-right: 1rem; }
+  .offer-report-list__castName {
+    margin: 0; }
+  .offer-report-list__checkbox {
+    margin-right: 1rem; }
+
+}

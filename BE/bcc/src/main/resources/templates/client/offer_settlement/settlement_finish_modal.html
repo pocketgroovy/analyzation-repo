@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="finish_modal">
+<script type="text/ng-template" id="settlement_finish_modal">
+<div class="block">
+    <div class="modal-header">決済が完了しました</div>
+    <section class="modal-body form">
+      <div>ありがとうございました。</div>
+      <div>決済が完了しました。</div>
+      <div><a href="http://www.bijin-co.jp/cc-support/" target="_blank">お困りの際は事務局へ連絡をしてください。</a></div>
+      <br />
+      <div>オファー名:{{ctrl.offer.name}}</div>
+      <div>報酬（ギャラ）:{{ctrl.settlement.remuneration}} 円</div>
+      <div>報酬増額:{{ctrl.settlement.addFeeTotal}} 円</div>
+      <div>マッチング手数料:{{ctrl.settlement.matchingCommissionCost}} 円</div>
+      <div>消費税:{{ctrl.settlement.consumptionTaxCost}} 円</div>
+      <br />
+      <div style="font-weight: bold;">決済金額:{{ctrl.settlement.invoiceAmount}} 円</div>
+    </section>
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-click="ctrl.dismiss()">完了</a>
+    </div>
+</div>
+</script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

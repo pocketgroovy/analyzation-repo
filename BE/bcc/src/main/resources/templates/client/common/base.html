@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" ng-app="BijinApp">
+<head th:fragment="common_header">
+
+    <!-- Google Tag Manager -->
+      <script>
+        /*<![CDATA[*/
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-5VZL8HV');
+        /*]]>*/
+      </script>
+    <!-- End Google Tag Manager -->
+
+
+    <base href="/" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+
+    <!--seoタグ-->
+    <th:block th:include="client/common/head_seo :: seo" />
+
+    <link rel="shortcut icon" th:unless="${favicon}" type="image/x-icon" href="/images/favicon.ico" />
+    <link rel="shortcut icon" th:if="${favicon}" type="image/x-icon" th:href="'/uploaded/alliance/' + ${allianceId} + '/' + ${favicon}" />
+    <link rel="apple-touch-icon-precomposed" href="/images/apple-touch-icon-precomposed.png" />
+    <!-- css -->
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.1.1/css/bootstrap.min.css}" />
+    <link rel="stylesheet" th:href="@{/css/common/entypo.css(v=${@environment.getProperty('content.version')})}"/>
+    <link rel="stylesheet" th:unless='${screen == "searchTop"}' th:href="@{/css/client/login/admin.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" th:unless='${screen == "searchTop"}' th:href="@{/css/client/login/gc.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" th:href="@{/css/client/login/common.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" th:href="@{/css/client/login/system-common.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" th:href="@{/js/client/plugins/slick/slick.css}"/>
+    <link rel="stylesheet" th:unless='${screen == "searchTop"}' th:href="@{/css/client/style.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" th:href="@{/css/client/login-after.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" th:href="@{/css/client/default.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+    <link rel="stylesheet" href="js/angular-rateit/dist/ng-rateit.css" />
+    <!-- js -->
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+    <script th:src="@{/webjars/underscorejs/1.8.3/underscore.js}"></script>
+    <script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+    <script th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"></script>
+    <script th:src="@{/webjars/angular-route/1.8.0/angular-route.js}"></script>
+    <script th:src="@{/webjars/angular-ui-bootstrap/0.13.3/ui-bootstrap-tpls.js}"></script>
+    <script th:src="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.js}"></script>
+    <script th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"></script>
+    <script th:src="@{/webjars/angular-animate/1.8.0/angular-animate.js}"></script>
+    <script th:src="@{/webjars/angular-sanitize/1.8.0/angular-sanitize.js}"></script>
+    <script th:src="@{/webjars/momentjs/2.10.6/moment.js}"></script>
+    <script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+    <script type="text/javascript" th:src="@{/js/angular-rateit/dist/ng-rateit.js}"></script>
+    <script th:src="@{/webjars/slick-carousel/1.6.0/slick/slick.js}"></script>
+    <script th:src="@{/webjars/angular-slick/0.1.17/dist/slick.js}"></script>
+    <script type="text/javascript" th:src="@{/js/client/plugins/angular-qr/lib/qrcode.js}"></script>
+    <script type="text/javascript" th:src="@{/js/client/plugins/angular-qr/angular-qr.min.js}"></script>
+
+    <script th:src="@{/js/client/app.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/bootstrap-confirm.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/bootstrap-select.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/modal-resolver.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/feature-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/prefecture-value-for-select.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/pass-level.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/pref-group.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/approval-status.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/hour-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/min-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/publication-status.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/subscriber-status.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/country-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/client/controller/home/index.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/gcs-datefield.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/gcs-file-dropzone.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/password-match.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/valid-number.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/valid-date.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/custom-checkbox.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* for header */-->
+    <link rel="stylesheet" href="/css/alliance/common.css" />
+    <link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+    <!-- <link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" /> -->
+    <script th:src="@{/js/client/controller/common/client-header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/cast-category-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script type="text/javascript" th:src="@{/js/client/plugins/slick/slick.min.js}"></script>
+    <script th:src="@{/js/common/client-header.js(v=${@environment.getProperty('content.version')})}"></script>
+    <!--/* alliance start */-->
+    <script th:src="@{/js/client/controller/alliance/common/alliance-client-header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/client/controller/alliance/common/alliance-client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <!--/* alliance end */-->
+
+    <!-- 各Viewで読み込むリンク -->
+    <div layout:fragment="css" th:remove="tag"></div>
+    <div layout:fragment="scripts" th:remove="tag"></div>
+</head>
+</html>

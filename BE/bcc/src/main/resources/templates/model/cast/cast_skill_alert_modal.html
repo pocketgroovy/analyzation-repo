@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <link rel="stylesheet" th:href="@{/css/model/default.css(v=${@environment.getProperty('content.version')})}" />
+    <div th:fragment="cast_skill_alert_modal">
+      <script type="text/ng-template" id="cast_skill_alert_modal">
+        <div class="modal-bg">
+          <div class="modal-box top-modal-bg">
+            <a href="javascript:void(0);" class="modal-box__close" ng-click="ctrl.dismiss()"></a>
+            <p class="modal-box__catch">入力内容をご確認ください</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.skillgenre.$error.required">ジャンルを選択してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.title.$error.required">スキルタイトルを入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.title.$error.maxlength">スキルタイトルは40文字以内で入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.referencePrice.$error.required">参考報酬を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.referencePrice.$error.pattern">参考報酬は半角数字で入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.period.$error.required">期間または回数を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.detail.$error.required">スキルの詳細を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.detail.$error.maxlength">スキルの詳細を100文字以内で入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.achivementUrl.$error.pattern">実績URLを半角英数字で入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.caution.$error.maxlength">注意事項を100文字以内で入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.pinFlag == 1">プロフィールTOPの登録は2つまでです。</p>
+
+            <a href="javascript:void(0);" class="modal-box__btn" ng-click="ctrl.dismiss()">閉じる</a>
+          </div>
+        </div>
+      </script>
+    </div>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+        (function () {
+            var tagjs = document.createElement("script");
+            var s = document.getElementsByTagName("script")[0];
+            tagjs.async = true;
+            tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+            s.parentNode.insertBefore(tagjs, s);
+        }());
+    </script>
+    <noscript>
+      <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

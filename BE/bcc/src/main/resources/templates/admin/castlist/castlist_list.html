@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='castlist'">
+	<body ng-controller='CastlistListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.role='+${auth.adminRole}" >
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="admin/castlist/castlist_detail_modal :: castlist_detail_modal" />
+			<th:block th:include="admin/castlist/castlist_edit_modal :: castlist_edit_modal" />
+			<th:block th:include="admin/castlist/bundle_csvregist_modal :: bundle_csvregist_modal" />
+			<!-- モーダル END -->
+
+			<header>
+				<span class="glyphicon glyphicon-tags"></span> Castlist管理
+			</header>
+
+			<!-- Castlist画面メイン -->
+			<div class="block">
+				<form name="myForm" ng-submit="!ctrl.client.keyword || !myForm.$valid || ctrl.search()">
+					<div>
+						<a type="button" class="btn btn-pink" ng-click="ctrl.movePage()" style="padding: 10px 20px;"> + 新規作成</a>
+					</div>
+					<br/>
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td class="narrow">
+										<div>該当件数：</div>
+										<div class="count" ng-cloak="">{{ctrl.page.totalElements}} <span>件</span></div>
+									</td>
+									<td class="wide">
+										<div style="height:100%;width:50px;float:left">検索</div>
+										<div style="margin-bottom: 5px;">
+											<input type="checkbox" ng-model="ctrl.check.urlCodeSelected" ng-init="ctrl.check.urlCodeSelected=false" />
+											<label>urlコード</label>
+											<input type="checkbox" ng-model="ctrl.check.castlistNameSelected" ng-init="ctrl.check.castlistNameSelected=false" />
+											<label>Castlist名</label>
+											<input type="checkbox" ng-model="ctrl.check.genretagNameSelected" ng-init="ctrl.check.genretagNameSelected=false" />
+											<label>登録タグ</label>
+											<input type = "checkbox" ng-model = "ctrl.check.tagIdSelected" ng-init = "ctrl.check.tagIdSelected=false" />
+											<label>タグID</label>
+										</div>
+										<div>
+											<input class="form-control" type="text" name="searchText" value="" placeholder="部分一致" ng-model="ctrl.search.value" style="width:60%;float:left;margin-right:16px;" />
+											<a class="btn btn-pink" type="submit" ng-click="ctrl.search()">検索</a>&nbsp;
+										</div>
+									</td>
+								</tr>
+							</table>
+						</section><br />
+					</div>
+				</form>
+				<br />
+				<div class="content-erea-all">
+					<div class="search-block-wrap">
+						<div class="sort-block-head">
+							<table>
+								<tr>
+									<td>並び替え：</td>
+									<td>Castlist名&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);" ng-click="ctrl.sort('name', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);" ng-click="ctrl.sort('name', 'desc')"></a>&nbsp;
+									</td>
+									<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+									<td>掲載開始日&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);" ng-click="ctrl.sort('postingStartDate', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);" ng-click="ctrl.sort('postingStartDate', 'desc')"></a>&nbsp;
+									</td>
+									<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+									<td>登録日時&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);" ng-click="ctrl.sort('createdAt', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);" ng-click="ctrl.sort('createdAt', 'desc')"></a>&nbsp;
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<table class="table table-striped">
+						<tbody>
+							<tr>
+								<th class="text-left" style="font-weight:bold;">ID</th>
+								<th class="text-left" style="font-weight:bold;">タグID</th>
+								<th class="text-left" style="font-weight:bold;">urlコード</th>
+								<th class="text-left" style="font-weight:bold;">Castlist名</th>
+								<th class="text-left" style="font-weight:bold;">登録タグ</th>
+								<th class="text-left" style="font-weight:bold;">掲載開始日</th>
+								<th class="text-left" style="font-weight:bold;">掲載終了日</th>
+								<th class="text-left" style="font-weight:bold;">有効/無効</th>
+								<th class="text-left" style="font-weight:bold;">詳細表示</th>
+								<th class="text-left" style="font-weight:bold;">キャスト登録</th>
+							</tr>
+							<tr ng-repeat="cl in ctrl.page.content">
+								<td ng-cloak="">{{cl.id}}</td>
+								<td ng-cloak="">{{cl.tagId}}</td>
+								<td class="preLine" ng-cloak=""><a ng-click="ctrl.openPage('/castlist/' + cl.urlCode)">{{cl.urlCode}}</a></td>
+								<td ng-cloak="">{{cl.name}}</td>
+								<td ng-cloak="">{{cl.genreTagName}}</td>
+								<td ng-cloak="">{{cl.postingStartDate | date:'yyyy/MM/dd HH:mm'}}</td>
+								<td ng-cloak="">{{cl.postingEndDate | date:'yyyy/MM/dd HH:mm'}}</td>
+								<td ng-cloak="">{{ctrl.showAvailable[cl.available]}}</td>
+								<td ng-cloak="">
+									<a class="btn btn-green" ng-click="ctrl.openDetailModal(cl, ctrl.role)">詳細</a>
+								</td>
+								<td ng-cloak="">
+									<a class="btn btn-green" ng-click="ctrl.openCsvCastRegistModal(cl, ctrl.role)">CSV登録</a>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<div class='tac'>
+						<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

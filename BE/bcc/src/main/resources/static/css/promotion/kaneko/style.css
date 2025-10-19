@@ -1,0 +1,491 @@
+@charset "UTF-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,a
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, font, img, ins, kbd, q, s, samp,
+small, strike, sub, sup, tt, var,
+dl, dt, dd, ol, ul, li,
+fieldset, form, legend, caption,
+tbody, tfoot, thead, table, label, tr, th, td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: normal;
+  outline: 0;
+  vertical-align: baseline;
+  list-style: none;
+  font-family: 'Noto Sans JP','ヒラギノ角ゴシック','Hiragino Sans','Hiragino Kaku Gothic ProN','ヒラギノ角ゴ ProN W3','メイリオ', Meiryo,'Meiryo UI',YuGothic,'Yu Gothic','Yu Gothic UI',sans-serif;
+  font-weight: 300; }
+
+* {
+  box-sizing: border-box; }
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; }
+
+html {
+  font-size: 16px; }
+
+body {
+  font-family: 'Noto Sans JP','ヒラギノ角ゴシック','Hiragino Sans','Hiragino Kaku Gothic ProN','ヒラギノ角ゴ ProN W3','メイリオ', Meiryo,'Meiryo UI',YuGothic,'Yu Gothic','Yu Gothic UI',sans-serif;
+  font-weight: 300; }
+
+img {
+  max-width: 100%; }
+
+a {
+  color: inherit;
+  text-decoration: none; }
+  a:hover {
+    color: inherit;
+    text-decoration: none; }
+
+.usrimg_s {
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover; }
+
+.usrimg_c {
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  border-radius: 50%; }
+
+.kaneko-billboard {
+  max-width: 960px;
+  margin: 0 auto; }
+  .kaneko-billboard img {
+    margin: 0 auto;
+    display: block; }
+
+.area-all {
+  /*padding-top: 64px;*/
+}
+
+.area-header {
+  height: 64px;
+  background-color: #fff;
+  border-bottom: 1px solid #e5e8ec;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10; }
+  .area-header__frame {
+    max-width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; }
+    .area-header__frame__logo {
+      width: 243px;
+      height: 24px; }
+    .area-header__frame__list {
+      color: #323140;
+      display: flex;
+      align-items: center; }
+      .area-header__frame__list__t {
+        font-size: 10px; }
+      .area-header__frame__list__item {
+        margin-left: 0.5rem;
+        font-size: 0.625rem; }
+        .area-header__frame__list__item img {
+          width: 30px;
+          height: 30px; }
+        .area-header__frame__list__item > a {
+          width: 100%;
+          height: 100%;
+          display: block; }
+          .area-header__frame__list__item > a:hover {
+            opacity: 0.6;
+            color: #48485a; }
+        .area-header__frame__list__item.login {
+          color: #56b8b8;
+          font-size: 12px; }
+          .area-header__frame__list__item.login a:hover {
+            text-decoration: underline;
+            color: #48485a;
+            opacity: unset; }
+          .area-header__frame__list__item.login span {
+            background: url("/images/client/degital/user_2x.png") no-repeat left center/10px 10px;
+            padding-left: 0.75rem;
+            margin-left: 0.5rem; }
+        .area-header__frame__list__item.contact {
+          color: #56b8b8;
+          font-size: 12px; }
+          .area-header__frame__list__item.contact a:hover {
+            text-decoration: underline;
+            opacity: unset;
+            color: #48485a; }
+          .area-header__frame__list__item.contact span {
+            background: url("/images/client/degital/mail_2x.png") no-repeat left center/10px 10px;
+            padding-left: 0.75rem;
+            margin-left: 0.5rem; }
+
+.kaneko-content.bg_f3f3f3 {
+  background-color: #f3f3f3; }
+.kaneko-content__inner {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 3.75rem 1rem 4.375rem; }
+.kaneko-content.bt .kaneko-content__inner {
+  border-top: 1px solid #ddd; }
+.kaneko-content.bb .kaneko-content__inner {
+  border-bottom: 1px solid #ddd; }
+
+.kaneko-lv2h {
+  margin-bottom: 3.75rem;
+  color: #48485a;
+  font-size: 1.5rem;
+  text-align: center; }
+.kaneko-hcaption {
+  margin-bottom: 6.125rem;
+  color: #9b9b9b;
+  font-size: .875rem;
+  text-align: center; }
+
+.kaneko-catch {
+  margin-bottom: 3rem;
+  color: #48485a;
+  font-size: 1rem;
+  font-weight: bold;
+  line-height: 1.88;
+  text-align: center; }
+
+.kaneko-text {
+  color: #4a4a4a;
+  font-size: .875rem;
+  line-height: 2;
+  text-align: center; }
+
+.kaneko-caselist {
+  color: #48485a;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  font-size: .875rem;
+  text-align: center; }
+  .kaneko-caselist__item {
+    max-width: 207px;
+    padding: .75rem; }
+    .kaneko-caselist__item img {
+      margin: 0 auto .8rem;
+      display: block; }
+  .kaneko-caselist__title {
+    font-weight: bold; }
+
+.kaneko-tooffer {
+  background-color: #f4f8fa; }
+  .kaneko-tooffer__inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2.75rem 1.875rem 2.5rem; }
+    .kaneko-tooffer__catch {
+      margin-bottom: 3rem;
+      color: #48485a;
+      font-size: 1.5rem;
+      text-align: center; }
+    .kaneko-tooffer__caption {
+      margin-bottom: 3.75rem;
+      color: #9b9b9b;
+      font-size: .875rem;
+      text-align: center; }
+    .kaneko-tooffer__bnrs {
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      line-height: 1; }
+      .kaneko-tooffer__bnrs__item {
+        width: calc(50% - .75rem); }
+        .kaneko-tooffer__bnrs__item.signup a {
+          padding: 1.5rem 2rem;
+          background: url(/images/client/degital/more_green.png) no-repeat right 1.375rem center;
+          background-color: #fff;
+          border: 1px solid #56b8b8;
+          color: #56b8b8;
+          display: block;
+          font-size: 1.375rem;
+          text-align: center; }
+          .kaneko-tooffer__bnrs__item.signup a:hover {
+            background: url(/images/client/degital/more_white.png) no-repeat right 1.375rem center;
+            background-color: #56b8b9;
+            color: #fff; }
+        .kaneko-tooffer__bnrs__item.offer a {
+          padding: 1.5rem 2rem;
+          background: url(/images/client/degital/more_white.png) no-repeat right 1.375rem center;
+          background-color: #56b8b8;
+          border: 1px solid #56b8b8;
+          color: #fff;
+          display: block;
+          font-size: 1.375rem;
+          text-align: center; }
+          .kaneko-tooffer__bnrs__item.offer a:hover {
+            background: url(/images/client/degital/more_green.png) no-repeat right 1.375rem center;
+            background-color: #fff;
+            color: #56b8b9; }
+    .kaneko-tooffer__link {
+      color: #56b8b8;
+      font-size: .875rem;
+      text-align: right; }
+      .kaneko-tooffer__link > a {
+        padding-right: 1rem;
+        background: url('/images/client/degital/more_green.png') no-repeat right center/8px 12px; }
+      .kaneko-tooffer__link a:hover {
+        text-decoration: underline;
+        color: #48485a; }
+
+.kaneko-sns {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 35px 0;
+  text-align: center; }
+  .kaneko-sns__list {
+    display: inline-flex;
+    justify-content: center; }
+    .kaneko-sns__list__item {
+      margin-right: 1rem; }
+      .kaneko-sns__list__item:last-child {margin-right: 0; }
+      .kaneko-sns__list__item a {
+        width: 115px;
+        height: 30px;
+        padding-left: 1rem;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .625rem;
+        line-height: 1; }
+      .kaneko-sns__list__item.facebook a {
+        background: url('/images/promotion/kaneko/sns_facebook.png') no-repeat left .5rem center/auto .875rem;
+        background-color: #3a579a; }
+      .kaneko-sns__list__item.twitter a {
+        background: url('/images/promotion/kaneko/sns_twitter.png') no-repeat left .5rem center/auto 1rem;
+        background-color: #55abef; }
+      .kaneko-sns__list__item.line a {
+        background: url('/images/promotion/kaneko/sns_line.png') no-repeat left .5rem center/auto 1.5rem;
+        background-color: #00b833; }
+
+.kaneko-profile {
+  display: flex; }
+  .kaneko-profile__img {
+    max-width: 284px;
+    line-height: 0; }
+  .kaneko-profile__text {
+    padding-left: 1.5rem;
+    color: #4a4a4a;
+    font-size: .875rem;
+    line-height: 2; }
+
+.kaneko-theme__item {
+  margin-bottom: 4.5rem;
+  display: flex; }
+.kaneko-theme__col1 {
+  min-width: 284px; }
+.kaneko-theme__col2 {
+  padding-left: 1.5rem;
+  color: #4a4a4a;
+  font-size: .875rem;
+  line-height: 2; }
+.kaneko-theme__title {
+  padding: 2rem 1.25rem;
+  background-color: #f4f8fa;
+  border: 1px solid #56b8b8;
+  color: #4a4a4a;
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-align: center; }
+.kaneko-theme__detail {
+  padding: 1.375rem 1.25rem;
+  border-bottom: 1px solid #56b8b8;
+  border-left: 1px solid #56b8b8;
+  border-right: 1px solid #56b8b8;
+  color: #4a4a4a;
+  font-size: .875rem; }
+
+.kaneko-about {
+  margin-bottom: 5.75rem;
+  display: flex; }
+  .kaneko-about__col1 {
+    max-width: 284px; }
+  .kaneko-about__col2 {
+    padding-left: 1.5rem;
+    color: #4a4a4a;
+    font-size: .875rem;
+    line-height: 2; }
+  .kaneko-about__title {
+    margin-bottom: 1.75rem;
+    color: #48485a;
+    font-size: 1rem;
+    font-weight: bold; }
+  .kaneko-about__text {
+    color: #4a4a4a;
+    font-size: .875rem; }
+  .kaneko-about__img {
+    text-align: center; }
+    .kaneko-about__img img {
+      width: 712px; }
+  .kaneko-about__catch {
+    padding: 2rem 0;
+    color: #48485a;
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 2;
+    text-align: center; }
+  .kaneko-about__caption {
+    margin-bottom: 2.25rem;
+    color: #9b9b9b;
+    font-size: .875rem;
+    text-align: center; }
+  .kaneko-about__logo {
+    width: 244px;
+    height: auto;
+    margin: 0 auto 1.75rem; }
+  .kaneko-about__bnr {
+    max-width: 240px;
+    margin: 0 auto;
+    padding: .875rem 2rem;
+    background: url(/images/client/degital/more_green.png) no-repeat right 1rem center/8px 12px;
+    background-color: #fff;
+    border: 1px solid #56b8b8;
+    color: #56b8b8;
+    display: block;
+    font-size: .875rem;
+    line-height: 1;
+    text-align: center; }
+    .kaneko-about__bnr:hover {
+      background: url(/images/client/degital/more_white.png) no-repeat right 1rem center/8px 12px;
+      background-color: #56b8b8;
+      color: #fff; }
+
+.lp-gototop {
+  width: 50px;
+  height: 50px;
+  display: inline-block;
+  background: url(/images/client/degital/group-14_2x.png) no-repeat center/48px 48px;
+  position: fixed;
+  right: 50px;
+  bottom: 10px;
+  opacity: 0.5; }
+
+.area-footer {
+  padding: 1.5rem 0;
+  background-color: #48485a;
+  color: #fff;
+  font-size: 0.625rem;
+  text-align: center; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+}
+@media screen and (max-width: 768px) {
+
+  .pc {display: none !important;}
+  .area-header__logo {
+    width: 122px;
+    height: 12px; }
+  .area-header__login {
+    color: #56b8b8;
+    font-size: 14px; }
+
+  .kaneko-lv2h {
+    margin-bottom: 2.75rem; }
+  .kaneko-catch {
+    margin-bottom: 2.25rem; }
+  .kaneko-caselist {
+    justify-content: space-between; }
+    .kaneko-caselist__item {
+      width: calc((100% - 1.5rem) / 2);
+      max-width: 100%;
+      margin-bottom: 2.75rem;
+      padding: 0; }
+  .kaneko-tooffer__catch {
+    margin-bottom: 4rem; }
+  .kaneko-tooffer__inner {
+    padding-bottom: 1.75rem;
+    padding-left: .625rem;
+    padding-right: .625rem; }
+  .kaneko-tooffer__bnrs {
+    margin-bottom: 0;
+    padding-bottom: .75rem;
+    flex-wrap: wrap; }
+    .kaneko-tooffer__bnrs__item {
+      width: 100%;
+      margin-bottom: 1.25rem; }
+      .kaneko-tooffer__bnrs__item.signup a {
+        padding: 1rem 2rem;
+        font-size: 1rem; }
+      .kaneko-tooffer__bnrs__item.offer a {
+        padding: 1rem 2rem;
+        font-size: 1rem; }
+  .kaneko-sns {
+    display: flex;
+    flex-wrap: wrap; }
+    .kaneko-sns__caption {
+      width: 100%;
+      margin-bottom: .8rem;
+      color: #9b9b9b;
+      font-size: .875rem;
+      text-align: center; }
+    .kaneko-sns__list {
+      margin: 0 auto;
+      display: flex;
+      justify-content: center; }
+      .kaneko-sns__list__item.facebook a,
+      .kaneko-sns__list__item.twitter a,
+      .kaneko-sns__list__item.line a {
+        width: 50px;
+        height: 50px;
+        padding: 0;
+        background-position: center center;
+        background-size: 32px auto; }
+  .kaneko-profile {
+    flex-wrap: wrap; }
+    .kaneko-profile__img {
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 2rem; }
+    .kaneko-profile__text {
+      width: 100%;
+      padding-left: 0; }
+  .kaneko-theme__item {
+    flex-wrap: wrap; }
+  .kaneko-theme__col1 {
+    width: 100%;
+    min-width: 100%;
+    margin-bottom: 2rem; }
+  .kaneko-theme__col2 {
+    width: 100%;
+    padding-left: 0; }
+  .kaneko-theme__item {
+    margin-bottom: 4rem; }
+  .kaneko-tooffer__catch {
+    margin-bottom: 1.25rem; }
+  .kaneko-tooffer__caption {
+    margin-bottom: 3rem; }
+  .kaneko-about {
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap; }
+    .kaneko-about__col1 {
+      max-width: 100%;
+      margin-bottom: 3rem; }
+    .kaneko-about__col2 {
+      padding-left: 0; }
+    .kaneko-about__title {
+      text-align: center; }
+}
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}" th:with="active='setting'">
+<body ng-controller='SnsInstagramController as ctrl' th:attr="ng-init='ctrl.init('+${instagram}+')'">
+<article layout:fragment="contents" class="main" id="layout">
+
+    <main>
+        <div class="container">
+            <div class="header__spacer"></div>
+            <form class="wrapper__inner" name="forms.form">
+                <h2 class="title__page">Instagram設定</h2>
+                <p>&nbsp;</p>
+                <div class="block__pad sns__setting">
+
+                    <h3 class="title__circle underline">ユーザーネーム　
+                        <span style="display: inline-block;background: #FC9537;width: 18px;height: 18px;font-size: 14px;color: #fff;font-weight: bold;border-radius: 50%;text-align: center;line-height: 18px;" ng-click="ctrl.instagramDescription()">
+                            ?
+                        </span>
+                    </h3>
+                    <div style="display: table;width: 100%">
+                        <span style="display: table-cell">https://www.instagram.com/</span>
+                        <input style="display: table-cell;padding: 6px 0;" type="text" name="name" ng-model="ctrl.instagram.instagramName" placeholder="bijinandco" ng-change="ctrl.updateInstagramUrl(ctrl.instagram.instagramName)" class="form__common w100per" th:attr="maxlength=255" required="" ng-pattern="/^[a-zA-Z0-9._]+$/"/>
+                    </div>
+                    <div style="padding: 6px 0;">
+                        <span style="font-size: 12px; font-weight: bolder;color:#CE0000;" ng-show="forms.form.name.$error.required">※この項目は必須です</span>
+                        <span style="font-size: 12px; font-weight: bolder;color:#CE0000;" ng-show="forms.form.name.$error.pattern">※有効な形式ではありません</span>
+                    </div>
+
+                    <div style="border: 1px solid #FC9537;padding: 6px;">URL：　
+                        <a href="javascript:void(0);" ng-click="ctrl.openPage(ctrl.instagramUrl)">
+                            <span>{{ctrl.instagramUrl}}</span></a>
+                    </div>
+
+                    <p>&nbsp;</p>
+
+                    <h3 class="title__circle underline">フォロワー数　
+                        <span style="display: inline-block;background: #FC9537;width: 18px;height: 18px;font-size: 14px;color: #fff;font-weight: bold;border-radius: 50%;text-align: center;line-height: 18px;" ng-click="ctrl.instagramDescription()">
+                            ?
+                        </span>
+                    </h3>
+                    <input type="text" ng-model="ctrl.instagram.instagramFollowerCount" class="form__common w100per" name="follower" placeholder="12345" th:attr="maxlength=9" required="" ng-pattern="/^[0-9]+$/"/>
+                    <span style="font-size: 12px; font-weight: bolder;color:#CE0000;" ng-show="forms.form.follower.$error.required">※この項目は必須です</span>
+                    <span style="font-size: 12px; font-weight: bolder;color:#CE0000;" ng-show="forms.form.follower.$error.pattern">※有効な形式ではありません</span>
+
+                    <p>&nbsp;</p>
+
+                    <div class="separater"></div>
+
+                    <p>&nbsp;</p>
+                    <p>&nbsp;</p>
+
+                    <button class="btn__3d" ng-disabled="forms.form.$invalid" ng-click="ctrl.save(ctrl.instagram)">登録</button>
+
+                    <p>&nbsp;</p>
+                    <p>&nbsp;</p>
+                </div>
+                <section class="block__history--back">
+                    <a href="javascript:history.back();" class="btn__back">戻る</a>
+                </section>
+            </form>
+        </div>
+    </main>
+</article>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{common/layout}"
+  th:with="active='paymentstatementproduction'"
+>
+  <head>
+    <script
+      th:src="@{/js/admin/resource/admin-production-statement-month-resource.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+    <script
+      th:src="@{/js/admin/resource/admin-production-statement-resource.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+    <script
+      th:src="@{/js/admin/controller/cast/cast-payment-statement-detail-controller.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+  </head>
+  <body
+    ng-controller="PaymentProductionDetailManagementController as ctrl"
+    th:attr="ng-init='ctrl.page='+${data}+';ctrl.role='+${auth.adminRole}"
+  >
+    <article
+      ng-init="ctrl.log()"
+      layout:fragment="contents"
+      class="main"
+      id="layout"
+    >
+      <style>
+        .divider {
+          width: 100%;
+          border-top: 1px dashed #ddd;
+          margin-bottom: 30px;
+        }
+      </style>
+      <header>
+        <span class="entypo-credit-card icon-ll"></span>
+        プロダクション支払明細書管理
+      </header>
+
+      <!-- CSV登録 -->
+      <div class="block" style="margin-bottom: 15px" ng-if="ctrl.role == 2">
+        <form name="myForm">
+          <div class="block">
+            <section class="form search">
+              <table>
+                <tr>
+                  <td style="width: 45%; text-align: end">
+                    <form
+                      name="myForm"
+                      enctype="multipart/form-data"
+                      style="border: none !important"
+                    >
+                      <div>
+                        <bootstrap-file-field
+                          ng-model="ctrl.registerCsv"
+                          style="padding: 0px !important; color: #000"
+                          th:attr="content-types='csv'"
+                          name="registerCsv"
+                          preview=""
+                          for="registerCsv"
+                          onclick=""
+                        >
+                          <a class="btn btn-white">決済ID別 支払CSV</a>
+                          <input
+                            type="file"
+                            id="registerCsv"
+                            style="display: none"
+                          />
+                        </bootstrap-file-field>
+                        <a
+                          class="btn btn-success"
+                          ng-show="ctrl.uploadingPaymentStatement"
+                          ng-click="ctrl.uploadCsv()"
+                          >登録</a
+                        >
+                        <a
+                          class="btn btn-danger"
+                          ng-show="ctrl.uploadingPaymentStatement"
+                          ng-click="ctrl.cancelUpload()"
+                          >キャンセル</a
+                        >
+                      </div>
+                      <p>{{ctrl.csvName}}</p>
+                      <p class="inputRequired" ng-show="ctrl.csvFileType">
+                        ※ファイル形式が不正です。アップロードができるのは.csvのみです。
+                      </p>
+                      <p
+                        class="inputRequired"
+                        ng-show="ctrl.csvFileTypeNewError"
+                      >
+                        {{ctrl.csvFileTypeNewError}}
+                      </p>
+                    </form>
+                  </td>
+                  <td style="width: 5%"></td>
+                  <td style="width: 50%">
+                    <form
+                      name="myMonthForm"
+                      enctype="multipart/form-data"
+                      style="border: none !important"
+                    >
+                      <div>
+                        <bootstrap-file-field
+                          ng-model="ctrl.registerMonthCsv"
+                          style="padding: 0px !important; color: #000"
+                          th:attr="content-types='csv'"
+                          name="monthCsv"
+                          preview=""
+                          for="monthCsv"
+                          onclick=""
+                        >
+                          <a class="btn btn-white">月間総額 支払CSV</a>
+                          <input
+                            type="file"
+                            id="monthCsv"
+                            style="display: none"
+                          />
+                        </bootstrap-file-field>
+                        <a
+                          class="btn btn-success"
+                          ng-show="ctrl.uploadingPaymentStatementMonth"
+                          ng-click="ctrl.uploadMonthCsv()"
+                          >登録</a
+                        >
+                        <a
+                          class="btn btn-danger"
+                          ng-show="ctrl.uploadingPaymentStatementMonth"
+                          ng-click="ctrl.cancelUpload()"
+                          >キャンセル</a
+                        >
+                      </div>
+                      <p>{{ctrl.csvMonthName}}</p>
+                      <p class="inputRequired" ng-show="ctrl.csvMonthFileType">
+                        ※ファイル形式が不正です。アップロードができるのは.csvのみです。
+                      </p>
+                      <p
+                        class="inputRequired"
+                        ng-show="ctrl.csvFileTypeNewErrorMonth"
+                      >
+                        {{ctrl.csvFileTypeNewErrorMonth}}
+                      </p>
+                    </form>
+                  </td>
+                </tr>
+              </table>
+            </section>
+          </div>
+        </form>
+      </div>
+
+      <!--クライアント画面メイン -->
+      <div class="block">
+        <form name="myForm" ng-submit="ctrl.search()">
+          <div class="block">
+            <section class="form search">
+              <table>
+                <tr>
+                  <td class="narrow" style="width: 15%">
+                    <div style="display: inline">該当件数：</div>
+                    <div
+                      class="count"
+                      style="padding: 0; display: inline; margin-left: 12px"
+                    >
+                      {{ctrl.page.totalElements}} <span>件</span>
+                    </div>
+                  </td>
+                  <td class="narrow" style="width: 55%; padding-top: 10px">
+                    <div style="margin-bottom: 5px">検索</div>
+                    <div class="form-inline">
+                      <div class="checkbox" style="padding-left: 40px">
+                        <label
+                          ><input
+                            type="checkbox"
+                            ng-model="ctrl.search.checkProdCode"
+                            ng-init="ctrl.search.checkProdCode=false"
+                          />プロダクション名</label
+                        >
+                        <label><input type="checkbox" ng-model="ctrl.search.checkAgencyCode" ng-init="ctrl.search.checkAgencyCode=false"/>エージェントコード</label>
+                      </div>
+                    </div>
+                    <div style="padding-left: 40px">
+                      <input
+                        maxlength="255"
+                        class="form-control"
+                        type="text"
+                        ng-model="ctrl.search.searchKey"
+                        style="width: 50%; float: left; margin-right: 16px"
+                      />
+                      <a
+                        class="btn btn-pink"
+                        type="submit"
+                        ng-click="ctrl.search()"
+                        ng-disabled="!ctrl.search.checkProdCode && !ctrl.search.checkAgencyCode "
+                        >検索</a
+                      >&nbsp;
+                    </div>
+                  </td>
+                </tr>
+              </table>
+              <br />
+            </section>
+          </div>
+        </form>
+        <div
+          style="
+            margin-top: 18px;
+            width: 100%;
+            border-top: 1px solid #ddd;
+            margin-bottom: 30px;
+          "
+        ></div>
+        <div class="content-erea-all">
+          <table class="table table-striped">
+            <tbody>
+              <tr>
+                <th style="font-weight: bold">プロダクション名<button style="background: white; border: white; font-size: smaller;" ng-click="ctrl.sort('name')">↓↑名前</button></th>
+                <th style="font-weight: bold">エージェントコード</th>
+                <th style="font-weight: bold">支払日<button style="background: white; border: white; font-size: smaller;" ng-click="ctrl.sort('paymentDate')">↓↑支払日</button></th>
+                <th style="font-weight: bold; text-align: left">支払額<button style="background: white; border: white; font-size: smaller;" ng-click="ctrl.sort('sumPaymentAmount')">↓↑支払額</button></th>
+                <th style="font-weight: bold">登録日<button style="background: white; border: white; font-size: smaller;" ng-click="ctrl.sort('registerDatetime')">↓↑登録日</button></th>
+                <th style="font-weight: bold">詳細</th>
+                <th style="font-weight: bold">削除</th>
+              </tr>
+              <tr ng-repeat="data in ctrl.page.content">
+                <td
+                  style="
+                    width: 24%;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    white-space: nowrap;
+                  "
+                >
+                  {{data.productionName}}
+                </td>
+                <td style="
+                    width: 14%;
+                    text-align: left;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    white-space: nowrap;"
+                    class="c">{{data.productionCode}}
+                </td>
+                <td
+                        style="
+                    width: 15%;
+                    text-align: left;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    white-space: nowrap;
+                  "
+                        class="c"
+                >
+                  {{data.paymentDateInMillis  | date:'yyyy/MM/dd'}}
+                </td>
+                <td
+                  style="
+                    width: 15%;
+                    text-align: left;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    white-space: nowrap;
+                  "
+                  class="c"
+                >
+                  {{data.sumPaymentAmount}}
+                </td>
+                <td
+                  style="
+                    width: 15%;
+                    text-overflow: ellipsis;
+                    overflow: hidden;
+                    white-space: nowrap;
+                  "
+                >
+                  {{ data.createAtInMillis | date:'yyyy/MM/dd HH:mm:ss'}}
+                </td>
+                <td style="width: 10%">
+                  <button
+                    ng-click="ctrl.showPaymentDetail(data.id)"
+                    type="button"
+                    class="btn btn-white btn-in-list"
+                    style="padding: 4px 25px"
+                  >
+                    詳細
+                  </button>
+                </td>
+                <td style="width: 10%">
+                  <button
+                    type="button"
+                    class="btn btn-white btn-in-list"
+                    style="padding: 4px 25px"
+                    ng-click="ctrl.deletePayment(data.id)"
+                    ng-if="ctrl.role == 2"
+                  >
+                    削除
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="tac">
+            <pagination
+              th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+              total-items="ctrl.page.totalElements"
+              items-per-page="ctrl.page.size"
+              boundary-links="true"
+              class="pagination-sm"
+              ng-model="ctrl.page.number"
+              ng-change="ctrl.load()"
+              ng-show="ctrl.page.content.length > 0"
+              previous-text="&lsaquo;"
+              next-text="&rsaquo;"
+              first-text="&laquo;"
+              last-text="&raquo;"
+            ></pagination>
+          </div>
+        </div>
+      </div>
+    </article>
+  </body>
+</html>

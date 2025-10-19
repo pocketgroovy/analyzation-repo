@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="job_edit_settlement_complete_auto_message_modal">
+    <script type="text/ng-template" id="job_edit_settlement_complete_auto_message_modal">
+        <div class="block" ng-init="ctrl.init()">
+            <form name="forms.form" novalidate="">
+                <div ng-if="ctrl.job.jobType == 0" class="modal-header" style="font-weight: bold">自動送信メッセージ編集 (募集)</div>
+                <div ng-if="ctrl.job.jobType == 1" class="modal-header" style="font-weight: bold">自動送信メッセージ編集（指名）</div>
+
+                <section class="modal-body form">
+                    <div ng-if="ctrl.job.jobType == 1" style="color: red; margin-left: 20px">※ステータス判定をadminで変更した場合にも送信されます</div>
+                    <div>
+                        <div style="margin: 20px 20px 10px 20px; display: flex; justify-content: space-between">
+                            <p style="font-weight: bold">クライアントが「決済」したら送信</p>
+                            <p>2000文字</p>
+                        </div>
+                        <textarea class="form-control" type="text" required="" 
+                                  ng-model="ctrl.job.settlementCompleteAutoMessage"
+                                  eb-caret="ctrl.messageCaret"
+                                  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}"
+                                  cols="30" rows="5"
+                                  placeholder="メッセージを入力してください。"
+                                  style="width:95%;margin:0 auto;"></textarea>
+                        <div style="margin: 10px -11px 10px 20px; display: flex; justify-content: right">
+                            <input style="width: 20px;height: 20px; border: solid 1px #dfdfdf; background-color: #f8f8f8; margin: 0 10px 5px 0; transform: scale(1); "
+                                   type="radio" ng-model="ctrl.receiverCompleteAutoMessage" ng-value="2" value="2" id="option1" >
+                            <label style="width: 117px;height: 13px; margin-right: 30px; font-family: HiraKakuPro-W3; font-size: 13px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal;"
+                                   for="option1">キャストへ送信</label>
+
+                            <input style="width: 20px;height: 20px; border: solid 1px #dfdfdf; background-color: #f8f8f8; margin: 0 10px 5px 0; transform: scale(1);"
+                                   type="radio" ng-model="ctrl.receiverCompleteAutoMessage" ng-value="1" value="1" id="option2" >
+                            <label style="width: 117px;height: 13px;margin-right: 30px; font-family: HiraKakuPro-W3; font-size: 13px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal;"
+                                   for="option2">クライアントへ送信</label>
+                        </div>
+                    </div>
+
+                    <div ng-if="ctrl.job.jobType == 1">
+                        <div style="margin: 20px 20px 10px 20px; display: flex; justify-content: space-between">
+                            <p style="font-weight: bold">クライアントがキャストを「不合格」に判定したら送信</p>
+                            <p>2000文字</p>
+                        </div>
+                        <textarea class="form-control" type="text" required=""
+                                  ng-model="ctrl.unsuccessMessage"
+                                  eb-caret="ctrl.messageCaret"
+                                  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}"
+                                  cols="30" rows="5"
+                                  placeholder="メッセージを入力してください。"
+                                  style="width:95%;margin:0 auto;"></textarea>
+                        <div style="margin: 10px -11px 10px 20px; display: flex; justify-content: right">
+                                <input style="width: 20px;height: 20px; border: solid 1px #dfdfdf; background-color: #f8f8f8; margin: 0 10px 5px 0; transform: scale(1); "
+                                       type="radio" ng-model="ctrl.receiverUnsuccessMessage" ng-value="2" value="2" id="option3" >
+                                <label style="width: 117px;height: 13px; margin-right: 30px; font-family: HiraKakuPro-W3; font-size: 13px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal;"
+                                       for="option3">キャストへ送信</label>
+
+                                <input style="width: 20px;height: 20px; border: solid 1px #dfdfdf; background-color: #f8f8f8; margin: 0 10px 5px 0; transform: scale(1); "
+                                       type="radio" ng-model="ctrl.receiverUnsuccessMessage" ng-value="1" value="1" id="option4" >
+                                <label style="width: 117px;height: 13px; margin-right: 30px; font-family: HiraKakuPro-W3; font-size: 13px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal;"
+                                       for="option4">クライアントへ送信</label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div style="margin: 20px 20px 10px 20px; display: flex; justify-content: space-between">
+                            <p ng-if="ctrl.job.jobType == 0" style="font-weight: bold">クライアントが「検討中」したら送信</p>
+                            <p ng-if="ctrl.job.jobType == 1" style="font-weight: bold">キャストが「保留して確認」を選択したら送信</p>
+                            <p>2000文字</p>
+                        </div>
+                        <textarea class="form-control" type="text" required=""
+                                  ng-model="ctrl.considerMessage"
+                                  eb-caret="ctrl.messageCaret"
+                                  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}"
+                                  cols="30" rows="5"
+                                  placeholder="メッセージを入力してください。"
+                                  style="width:95%;margin:0 auto;"></textarea>
+                        <div style="margin: 10px -11px 10px 20px; display: flex; justify-content: right">
+                                <input style="width: 20px;height: 20px; border: solid 1px #dfdfdf; background-color: #f8f8f8; margin: 0 10px 5px 0; transform: scale(1); "
+                                       type="radio" ng-model="ctrl.receiverConsiderMessage" ng-value="2" value="2" id="option5">
+                                <label style="width: 117px;height: 13px; margin-right: 30px; font-family: HiraKakuPro-W3; font-size: 13px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal;"
+                                       for="option5">キャストへ送信</label>
+
+                                <input style="width: 20px;height: 20px; border: solid 1px #dfdfdf; background-color: #f8f8f8; margin: 0 10px 5px 0; transform: scale(1); "
+                                       type="radio" ng-model="ctrl.receiverConsiderMessage" ng-value="1" value="1" id="option6" >
+                                <label style="width: 117px;height: 13px; margin-right: 30px; font-family: HiraKakuPro-W3; font-size: 13px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal;"
+                                       for="option6">クライアントへ送信</label>
+                        </div>
+                    </div>
+
+                    <div ng-if="ctrl.job.jobType == 1">
+                        <div style="margin: 20px 20px 10px 20px; display: flex; justify-content: space-between">
+                            <p style="font-weight: bold">キャストが「受ける」を選択したら送信</p>
+                            <p>2000文字</p>
+                        </div>
+                        <textarea class="form-control" type="text" required=""
+                                  ng-model="ctrl.acceptMessage"
+                                  eb-caret="ctrl.messageCaret"
+                                  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}"
+                                  cols="30" rows="5"
+                                  placeholder="メッセージを入力してください。"
+                                  style="width:95%;margin:0 auto;"></textarea>
+                        <div style="margin: 10px -11px 10px 20px; display: flex; justify-content: right">
+                                <input style="width: 20px;height: 20px; border: solid 1px #dfdfdf; background-color: #f8f8f8; margin: 0 10px 5px 0; transform: scale(1); "
+                                       type="radio" ng-model="ctrl.receiverAcceptMessage" ng-value="2" value="2" id="option7" >
+                                <label style="width: 117px;height: 13px; margin-right: 30px; font-family: HiraKakuPro-W3; font-size: 13px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal;"
+                                       for="option7">キャストへ送信</label>
+
+                                <input style="width: 20px;height: 20px; border: solid 1px #dfdfdf; background-color: #f8f8f8; margin: 0 10px 5px 0; transform: scale(1); "
+                                       type="radio" ng-model="ctrl.receiverAcceptMessage" ng-value="1" value="1" id="option8" >
+                                <label style="width: 117px;height: 13px; margin-right: 30px; font-family: HiraKakuPro-W3; font-size: 13px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal;"
+                                       for="option8">クライアントへ送信</label>
+                        </div>
+                    </div>
+
+                    <div ng-if="ctrl.job.jobType == 1">
+                        <div style="margin: 20px 20px 10px 20px; display: flex; justify-content: space-between">
+                            <p style="font-weight: bold">キャストが「断る」を選択したら送信</p>
+                            <p>2000文字</p>
+                        </div>
+                        <textarea class="form-control" type="text" required=""
+                                  ng-model="ctrl.refuseMessage"
+                                  eb-caret="ctrl.messageCaret"
+                                  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}"
+                                  cols="30" rows="5"
+                                  placeholder="メッセージを入力してください。"
+                                  style="width:95%;margin:0 auto;"></textarea>
+                        <div style="margin: 10px -11px 10px 20px; display: flex; justify-content: right">
+                                <input style="width: 20px;height: 20px; border: solid 1px #dfdfdf; background-color: #f8f8f8; margin: 0 10px 5px 0; transform: scale(1); "
+                                       type="radio" ng-model="ctrl.receiverRefuseMessage" ng-value="2" value="2" id="option9" >
+                                <label style="width: 117px;height: 13px; margin-right: 30px; font-family: HiraKakuPro-W3; font-size: 13px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal;"
+                                       for="option9">キャストへ送信</label>
+
+                                <input style="width: 20px;height: 20px; border: solid 1px #dfdfdf; background-color: #f8f8f8; margin: 0 10px 5px 0; transform: scale(1); "
+                                       type="radio" ng-model="ctrl.receiverRefuseMessage" ng-value="1" value="1" id="option10" >
+                                <label style="width: 117px;height: 13px; margin-right: 30px; font-family: HiraKakuPro-W3; font-size: 13px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal;"
+                                       for="option10">クライアントへ送信</label>
+                        </div>
+                    </div>
+                </section>
+            
+                <div class="modal-footer">
+                    <a class="btn btn-pink" bootstrap-confirm="ctrl.save()"
+                            confirm-header="自動送信メッセージの編集"
+                            confirm-message="自動送信メッセージを更新します。よろしいですか？" >
+                        <span class="add-on entypo-upload-cloud icon-l" ng-disabled="!ctrl.canSubmit"></span> 保存
+                    </a>
+                    <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+                            confirm-header="自動送信メッセージの編集"
+                            confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+                    </a>
+                </div>
+            </form>
+        </div>
+    </script>
+</div>
+</body>
+</html>

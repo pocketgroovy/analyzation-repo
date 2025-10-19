@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+ng-app="BijinApp">
+	<head>
+		<th:block th:include="client/common/head_new :: head_new" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/login/client-login-form-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resorce -->
+		<script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" th:href="@{/css/client/login-form.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+
+	<body style="background: none;" ng-controller='LoginFormController as ctrl' th:classappend="${isLogin} ? 'logouttop-body--form--login60' : ''">
+
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+			<!-- End Google Tag Manager (noscript) -->
+
+		<div id="fb-root"></div>
+		<script type="text/javascript">
+			// <![CDATA[
+			(function(d, s, id) {
+				var js, fjs = d.getElementsByTagName(s)[0];
+				if (d.getElementById(id)) return;
+				js = d.createElement(s); js.id = id;
+				js.src = "//connect.facebook.net/ja_JP/sdk.js#xfbml=1&version=v2.5&appId=837141063062497";
+				fjs.parentNode.insertBefore(js, fjs);
+			}(document, 'script', 'facebook-jssdk'));
+			// ]]>
+		</script>
+
+		<div class="area-all">
+
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+			<div class="public-breadcrumb pc">
+				<ul class="public-breadcrumb__list">
+					<li class="public-breadcrumb__list__item home"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+					<li class="public-breadcrumb__list__item">クライアントログイン</li>
+				</ul>
+			</div><!-- lp-breadcrumb -->
+
+			<div class="lp-login-wrap">
+				<div class="lp-login-wrap__inner">
+					<div class="lp-login-top__l">
+						<div style="font-size: 14px; color:#D0021B; text-align: center;" id="ie-caution">Internet Explorerでは画面が正しく表示されない可能性があります</div>
+						<div class="lp-login-box">
+							<h2 class="lp-login-box__h"><span>お仕事を依頼する方はこちら</span><br />クライアントログイン</h2>
+							<form id="login-form" class="lp-login-form" name="myForm" method="post" th:action="@{/client/login}">
+								<ul class="lp-login-form__list">
+									<li class="lp-login-form__list__item">
+										<div class="lp-login-form__th">メールアドレス</div>
+										<div class="lp-login-form__td"><input name="email" type="text" placeholder="メールアドレス" required="" autofocus="" /></div>
+									</li>
+									<li class="lp-login-form__list__item">
+										<div class="lp-login-form__th">パスワード<a th:href="@{/client/public/password-reset}" class="lp-login-links__forgotpw">パスワードを忘れた方はこちら</a></div>
+										<div class="lp-login-form__td"><input name="password" type="password" placeholder="パスワード" required="" /></div>
+									</li>
+								</ul>
+								<ul class="lp-login-form__list">
+									<li class="lp-login-form__list__item">
+										<div class="lp-login-form__td">
+											<input type="checkbox" checked="" required="" />
+											<a href="https://guide.cloudcasting.jp/terms/" target="_blank">CLOUDCASTING利用規約</a>に同意する
+										</div>
+									</li>
+								</ul>
+
+								<div class="lp-login-error" th:if="${param.error}">
+									<p class="lp-login-error__text">メールアドレスまたはパスワードが正しくありません</p>
+								</div>
+
+								<div class="lp-login-form__submit">
+									<input type="submit" id ="btn__login" ng-disabled="!myForm.$valid" value="利用規約に同意してログイン" ng-click="ctrl.click()" />
+								</div>
+							</form><!-- lp-login-form -->
+						</div><!-- lp-login-box -->
+						<div class="lp-login-links">
+							<a th:href="@{/client/public/register}" class="lp-login-links__signup">アカウントをお持ちでない方はこちらから新規登録</a> 
+						</div><!-- lp-login-links -->
+					</div>
+
+					<div class="lp-login-cast sp">
+						<a href="/cast/"><img src="/images/client/bnr-cast-sp.png" srcset="/images/client/bnr-cast-sp.png 1x,/images/client/bnr-cast-sp@2x.png 2x" width="500" height="120" alt="お仕事を受けたい方はこちら" /></a>
+					</div>
+
+					<div class="lp-login-top__r">
+						<a href="/simulator">
+							<img src="/images/client/simulator/bnr-simulator-login.png" srcset="/images/client/simulator/bnr-simulator-login.png 1x,/images/client/simulator/bnr-simulator-login@2x.png 2x,/images/client/simulator/bnr-simulator-login@3x.png 3x" width="360" height="400" alt="キャスティング業務を効率化 詳しくはこちら" />
+						</a>
+					</div>
+				</div><!-- lp-login-wrap__inner -->
+
+				<div class="lp-login-cast pc">
+					<a href="/cast/"><img src="/images/client/bnr-cast-pc.png" srcset="/images/client/bnr-cast-pc.png 1x,/images/client/bnr-cast-pc@2x.png 2x" width="930" height="88" alt="お仕事を受けたい方はこちら" /></a>
+				</div>
+
+			</div><!-- lp-login-wrap -->
+
+			<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+			<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		</div><!-- area-all -->
+
+		<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+		<script type="text/javascript" src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+
+		<script type="text/javascript">
+		// <![CDATA[
+		//画面読み込み時のローディング画像
+			$(window).load(function() {
+				$('#loading-block').fadeOut(200);
+			});
+
+			$(function(){
+
+				//headerスクロールで変化
+				$(window).on('load scroll', function(){
+					if ($(window).scrollTop() > 100 ) {
+						$('.area-footer-publish__gototop').removeClass("hidden2");
+					} else {
+						$('.area-footer-publish__gototop').addClass("hidden2");
+					}
+				});
+
+				var headerHight = 44;
+				// #で始まるアンカーをクリックした場合に処理
+				jQuery('a[href^=#]').click(function() {
+				// スクロールの速度
+				var speed = 400; // ミリ秒
+				// アンカーの値取得
+				var href= jQuery(this).attr("href");
+				// 移動先を取得
+				var target = jQuery(href == "#" || href == "" ? 'html' : href);
+				// 移動先を数値で取得
+				var position = target.offset().top-headerHight; // ※　-headerHightでズレの処理
+				// スムーズスクロール
+				jQuery('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+				});
+
+				// ブラウザ判定
+				var userAgent = window.navigator.userAgent.toLowerCase();
+				isIE = (userAgent.indexOf('msie') >= 0 || userAgent.indexOf('trident') >= 0);
+				if(isIE) {
+					$('#ie-caution').show();
+				} else {
+					$('#ie-caution').hide();
+					$('#ie-caution').attr('style', 'display: none');
+				}
+			});
+		// ]]>
+		</script>
+
+		<!-- Facebook Pixel Code -->
+		<script>
+			!function(f,b,e,v,n,t,s)
+			{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+				n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+				if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+				n.queue=[];t=b.createElement(e);t.async=!0;
+				t.src=v;s=b.getElementsByTagName(e)[0];
+				s.parentNode.insertBefore(t,s)}(window, document,'script',
+					'https://connect.facebook.net/en_US/fbevents.js');
+				fbq('init', '161159797820406');
+				fbq('track', 'PageView');
+		</script>
+		<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=161159797820406&amp;ev=PageView&amp;noscript=1"/></noscript>
+		<!-- End Facebook Pixel Code -->
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

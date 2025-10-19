@@ -1,0 +1,20 @@
+<th:block th:fragment="footer">
+    <link rel="stylesheet" href="/css/enterprise/footer.css" />
+    <footer class="area-footer">
+        <div class="area-footer__body">
+            <div class="prt-footerlogo"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_HOME}"><img src="/images/enterprise/logo.png" alt="" /></a></div>
+            <ul class="prt-footermenu">
+                <li class="prt-footermenu__item" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}"><a href="https://guide.cloudcasting.jp/ep-guide/" target="_blank">ヘルプ・ご利用ガイド</a></li>
+                <li class="prt-footermenu__item"><a href="https://cloudcasting.jp/contact/" target="_blank">お問い合わせ</a></li>
+                <li class="prt-footermenu__item" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}"><a href="https://guide.cloudcasting.jp/terms" target="_blank">利用規約</a></li>
+                <li class="prt-footermenu__item" th:if="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}"><a href="https://www.bijin-co.jp/company/agreement.html" target="_blank">利用規約</a></li>
+                <li class="prt-footermenu__item"><a href="https://guide.cloudcasting.jp/ip" target="_blank">商標・特許</a></li>
+                <li class="prt-footermenu__item"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a></li>
+                <li class="prt-footermenu__item"><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_blank">情報セキュリティポリシー</a></li>
+                <li class="prt-footermenu__item"><a href="https://guide.cloudcasting.jp/external_service/" target="_blank">外部送信規律に関する公表事項</a></li>
+                <li class="prt-footermenu__item"><a href="https://www.bijin-co.jp/company" target="_blank">企業情報</a></li>
+            </ul><!-- .prt-footermenu -->
+        </div>
+        <p class="prt-copyright">&copy;BIJIN&amp;Co.</p>
+    </footer><!-- .area-footer -->
+</th:block>

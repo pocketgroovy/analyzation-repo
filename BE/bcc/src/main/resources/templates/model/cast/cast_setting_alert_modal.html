@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <link rel="stylesheet" href="/Users/nagano/try/my_settings/data/CloudCasting/bcc/src/main/resources/static/css/model/default.css" />
+    <div th:fragment="cast_setting_alert_modal">
+      <script type="text/ng-template" id="cast_setting_alert_modal">
+
+        <div class="modal-bg">
+          <div class="modal-box">
+            <a href="javascript:void(0);" class="modal-box__close" ng-click="ctrl.dismiss()"></a>
+            <p class="modal-box__catch">入力内容をご確認ください</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.nickName.$error.required">キャスト名を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.lastName.$error.required">本名（姓）を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.firstName.$error.required">本名（名）を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.lastNameKana.$error.required">本名（セイ）を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.firstNameKana.$error.required">本名（メイ）を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.gender">性別を選択してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.protectorName.$error.required">親権者 氏名を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.protectorAddress.$error.required">親権者 住所を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.protectorTel.$error.required">親権者 電話番号を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.protectorTel.$error.pattern">半角で親権者 電話番号を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.protectorEmail.$error.pattern">正しい形式で親権者 メールアドレスを入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.zip1.$error.required || ctrl.form.zip2.$error.required">郵便番号を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.zip1.$error.pattern || ctrl.form.zip2.$error.pattern">半角で郵便番号を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.prefecture">現在お住まいの都道府県を選択してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.address1.$error.required">住所を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.birthPlace">出身都道府県を選択してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.tel.$error.required">電話番号を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.tel.$error.pattern">半角で電話番号を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.experience">活動実績はひとつ以上選択してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.myAppeal.$error.required">プロフィール詳細（略歴）を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.myAppeal.$error.minlength">プロフィール詳細（略歴）は30文字以上入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.height.$error.required">身長を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.height.$error.pattern">半角で身長を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.instagramAccount.$error.pattern">【instagram】ユーザーネームは<br/>半角英数字/アンダーバー(_)/ドット(.)以外使用できません。</p>            
+            <p class="modal-box__alert" ng-show="ctrl.form.twitterName.$error.pattern">【Twitter】ユーザーネームは<br/>半角英数字/アンダーバー(_)以外使用できません。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.instagramAccount.$error.maxlength">【instagram】ユーザーネームは30文字以下を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.twitterName.$error.maxlength">【Twitter】ユーザーネームは15文字以下を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.instagramFollowerCount.$error.pattern">【instagram】フォロワー数は数字を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.twitterFollowerCount.$error.pattern">【Twitter】フォロワー数は数字を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.youtubeChannelUrl.$error.maxlength">【YouTube】チャンネルのURLは255文字以下で入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.youtubeChannelUrl.$error.pattern">【YouTube】チャンネルのURLは正しい形式で入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.youtubeChannelRegisteredCount.$error.pattern">【YouTube】チャンネル登録数は数字を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.tiktokUserId.$error.maxlength">【TikTok】ユーザー名は24文字以下で入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.tiktokUserId.$error.pattern">【TikTok】ユーザー名は<br/>半角英数字/アンダーバー(_)/ドット(.)以外使用できません。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.tiktokFollowerCount.$error.pattern">【TikTok】フォロワー数は数字を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.youtubeUrl.$error.pattern">【YouTube】動画のURLは正しい形式で入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.bust.$error.pattern">バストは数字を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.waist.$error.pattern">ウエストは数字を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.hip.$error.pattern">ヒップは数字を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.castGenreList">種類はひとつ以上選択してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.workPrefectures">活動希望エリアはひとつ以上選択してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.profileImage">アップロードできるファイルサイズは最大10 MB以下です</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.extendWebsiteError.nameError">【追加ウェブサイト】のタイトルを入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.extendWebsiteError.urlError">【追加ウェブサイト】のURLを入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.extendWebsiteError.followerCountError">【追加ウェブサイト】のフォロワー数を入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.extendWebsiteError.urlHttpError">【追加ウェブサイト】のURLはhttpもしくはhttpsから始まるURLを入力してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.extendWebsiteError.followerCountFormat">【追加ウェブサイト】のフォロワー数は有効な形式ではありません。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.invalidCharacter1">住所に利用できない文字が含まれています。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.occupation">職業を選択してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.image">メイン画像【顔アップ】を設定してください。</p>
+            <p class="modal-box__alert" ng-show="ctrl.form.image2">【全身】を設定してください。</p>
+            <a href="javascript:void(0);" class="modal-box__btn" ng-click="ctrl.dismiss()">閉じる</a>
+          </div>
+        </div>
+      </script>
+    </div>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+        (function () {
+            var tagjs = document.createElement("script");
+            var s = document.getElementsByTagName("script")[0];
+            tagjs.async = true;
+            tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+            s.parentNode.insertBefore(tagjs, s);
+        }());
+    </script>
+    <noscript>
+      <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

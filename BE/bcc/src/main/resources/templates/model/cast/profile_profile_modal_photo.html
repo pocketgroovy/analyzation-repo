@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="">
+    <style>
+        /* body { font-family: "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif; font-size: 14px; line-height: 140%; color: #333; } */
+        .modal-content{
+            width: 457px;
+            margin: 60px auto;
+            border-radius: 2px;
+            background: none;
+            box-shadow: none;
+            border: none;  }
+        .modal-backdrop.in{
+            opacity: .7;  }
+        .image-box--top{
+            width: 457px;
+            height: 528px;  }
+        .image-box--top img{
+            width: 457px;
+            height: 528px;  }
+        .image-box-sub__list--item{
+            display: inline-block;
+            max-width: 457px; }
+        .image-box-sub__list--item li{
+            margin: 1.5rem 1.5rem 0 0;
+            display: inline-block;
+            width: 93px;
+            height: 93px; }
+        .image-box-sub__list--item li:nth-child(4n){
+            margin-right: 0;  }
+        .image-box-sub__list--item li img{
+            width: 93px;
+            height: 93px;
+            object-fit: cover; }
+        .image-box__close img{
+            position: absolute;
+            right: -91px;
+            width: 31px;
+            height: 31px;  }
+        .image-box__close{
+            width: 23px;
+            position: absolute;
+            top: 0;
+            right: -91px;
+            content: url("/images/client/icon_close_white.png"); }
+        .image-box--top::before{
+            content: "";
+            display: inline-block;
+            width: 23px;
+            height: 23px;
+            background: url(/images/client/icon_back_white.png) no-repeat center;
+            background-size: contain;
+            vertical-align: middle;
+            position: absolute;
+            top: 264px;
+            left: -91px;
+        }
+        .image-box--top::after{
+            content: "";
+            display: inline-block;
+            width: 23px;
+            height: 23px;
+            background: url(images/client/icon_more_white.png) no-repeat center;
+            background-size: contain;
+            vertical-align: middle;
+            position: absolute;
+            top: 264px;
+            right: -91px;
+        }
+    </style>
+    <script type="text/ng-template" id="job_subscriber_modal">
+        <form action="">
+            <div class="image-box">
+                <a href="" class="image-box__close"></a>
+                <div class="image-box--top" >
+                    <img src="../images/client/talentPhoto/samplePic4.jpg" />
+                </div>
+            </div>
+            <div class="image-box-sub">
+                <div class="image-box-sub__list" >
+                    <ul class="image-box-sub__list--item">
+                        <li><a href=""><img src="../images/client/model/01_NjY2Mw0074.jpg" /></a></li>
+                        <li><a href=""><img src="../images/client/talentPhoto/samplePic2.jpg" /></a></li>
+                        <li><a href=""><img src="../images/client/talentPhoto/samplePic3.jpg" /></a></li>
+                        <li><a href=""><img src="../images/client/talentPhoto/samplePic4.jpg" /></a></li>
+                        <li><a href=""><img src="../images/client/talentPhoto/samplePic1.jpg" /></a></li>
+                        <li><a href=""><img src="../images/client/talentPhoto/samplePic2.jpg" /></a></li>
+                        <li><a href=""><img src="../images/client/talentPhoto/samplePic3.jpg" /></a></li>
+                        <li><a href=""><img src="../images/client/talentPhoto/samplePic4.jpg" /></a></li>
+                        <li><a href=""><img src="../images/client/talentPhoto/samplePic3.jpg" /></a></li>
+                        <li><a href=""><img src="../images/client/talentPhoto/samplePic4.jpg" /></a></li>
+                        <li><a href=""><img src="../images/client/talentPhoto/samplePic1.jpg" /></a></li>
+                    </ul>
+                </div>
+            </div>
+        </form>
+
+    </script>
+</div><!-- /th:fragment=" -->
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

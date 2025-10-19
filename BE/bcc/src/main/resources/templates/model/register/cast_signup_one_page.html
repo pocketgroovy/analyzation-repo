@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+    <th:block th:include="model/common/head :: head"/>
+    <script type="text/javascript" src="https://www.googleadservices.com/pagead/conversion_async.js"></script>
+    <link rel="stylesheet" th:href="@{/css/model/cast_signup.css(v=${@environment.getProperty('content.version')})}"/>
+    <script th:src="@{/js/common/service/input-validator.js(v=${@environment.getProperty('content.version')})}"></script>
+</head>
+<body ng-controller='CastSignUpAllController as ctrl'
+      th:attr="ng-init='ctrl.init('+${cast}+','+${sysId}+');ctrl.cast.id='+${id}">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Yahoo Code  -->
+<script type="text/javascript">
+    yahoo_snippet_vars = function () {
+        var w = window;
+        w.yahoo_conversion_id = 1000400808;
+        w.yahoo_conversion_label = "gchoCOHV3HMQkfjHkQM";
+        w.yahoo_conversion_value = 0;
+        w.yahoo_remarketing_only = false;
+    }
+    yahoo_report_conversion = function () {
+        yahoo_snippet_vars();
+        window.yahoo_conversion_format = "3";
+        window.yahoo_is_call = true;
+        var opt = new Object();
+        var conv_handler = window['yahoo_trackConversion'];
+        if (typeof (conv_handler) == 'function') {
+            conv_handler(opt);
+        }
+    }
+</script>
+<script type="text/javascript" src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js"></script>
+<th:block th:include="model/modal :: cast_modal" />
+
+<div class="area-all area-all--padding-left0">
+
+    <header class="area-header">
+        <!-- ▼ログイン前に表示させる部分 -->
+        <div class="area-header__loginbefore">
+            <img src="/images/model/logo_black_small.png" alt="クラウドキャスティング" class="area-header__loginbefore__logo"/>
+        </div><!-- area-header__loginbefore -->
+    </header><!-- area-header -->
+
+    <div class="area-wrap">
+
+        <form action="" name="forms.form1">
+            <div class="regi-pro-box">
+                <h2 class="regi-pro-box__h" style="font-weight: 400">基本情報</h2>
+                <div class="regi-pro-inputs">
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">キャスト名</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label publish sign-up-img__alert">公開</span>
+                        <input type="text" name="nickName" class="regi-pro-inputs__inputtext"
+                               ng-class="{varidated : forms.form1.nickName.$error.required && (forms.form1.nickName.$touched || ctrl.submitted)}"
+                               placeholder="キャスト名" ng-model="ctrl.cast.nickName"
+                               th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}"
+                               required=""/>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="forms.form1.nickName.$error.required && (forms.form1.nickName.$touched || ctrl.submitted)">キャスト名を入力してください。</span>
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <div class="regi-pro-inputs__2col" style="align-items: baseline;">
+                            <div class="regi-pro-inputs__2col__col">
+                                <span class="regi-pro-inputs__h">本名 &nbsp;( 姓 )&nbsp;</span>
+                                <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                                <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                                <input type="text" name="lastName" class="regi-pro-inputs__inputtext"
+                                       ng-class="{varidated : forms.form1.lastName.$error.required && (forms.form1.lastName.$touched || ctrl.submitted)}"
+                                       placeholder="セイ" ng-model="ctrl.cast.lastName"
+                                       th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}"
+                                       required=""/>
+                                <p class="regi-pro-inputs__alert"
+                                   ng-show="forms.form1.lastName.$error.required && (forms.form1.lastName.$touched || ctrl.submitted)">
+                                    本名 (姓)を入力してください。</p>
+                            </div>
+                            <div class="regi-pro-inputs__2col__col">
+                                <span class="regi-pro-inputs__h">本名 &nbsp;( 名 )&nbsp;</span>
+                                <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                                <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                                <input type="text" name="firstName" class="regi-pro-inputs__inputtext"
+                                       ng-class="{varidated : forms.form1.firstName.$error.required && (forms.form1.firstName.$touched || ctrl.submitted)}"
+                                       placeholder="メイ" ng-model="ctrl.cast.firstName"
+                                       th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}"
+                                       required=""/>
+                                <p class="regi-pro-inputs__alert"
+                                   ng-show="forms.form1.firstName.$error.required && (forms.form1.firstName.$touched || ctrl.submitted)">
+                                    本名 (名)を入力してください。</p>
+                            </div>
+                        </div><!-- regi-pro-inputs__2col -->
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <div class="regi-pro-inputs__2col" style="align-items: baseline;">
+                            <div class="regi-pro-inputs__2col__col">
+                                <span class="regi-pro-inputs__h">本名 (セイ)</span>
+                                <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                                <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                                <input type="text" name="lastNameKana" class="regi-pro-inputs__inputtext"
+                                       ng-class="{varidated : forms.form1.lastNameKana.$error.required && (forms.form1.lastNameKana.$touched || ctrl.submitted)}"
+                                       placeholder="セイ" ng-model="ctrl.cast.lastNameKana"
+                                       th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}"
+                                       required=""/>
+                                <p class="regi-pro-inputs__alert"
+                                   ng-show="forms.form1.lastNameKana.$error.required && (forms.form1.lastNameKana.$touched || ctrl.submitted)">
+                                    本名 (セイ)を入力してください。</p>
+                            </div>
+                            <div class="regi-pro-inputs__2col__col">
+                                <span class="regi-pro-inputs__h">本名 (メイ)</span>
+                                <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                                <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                                <input type="text" name="firstNameKana" class="regi-pro-inputs__inputtext"
+                                       ng-class="{varidated : forms.form1.firstNameKana.$error.required && (forms.form1.firstNameKana.$touched || ctrl.submitted)}"
+                                       placeholder="メイ" ng-model="ctrl.cast.firstNameKana"
+                                       th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}"
+                                       required=""/>
+                                <p class="regi-pro-inputs__alert"
+                                   ng-show="forms.form1.firstNameKana.$error.required && (forms.form1.firstNameKana.$touched || ctrl.submitted)">
+                                    本名 (メイ)を入力してください。</p>
+                            </div>
+                        </div><!-- regi-pro-inputs__2col -->
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">生年月日</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label publish sign-up-img__alert">公開</span>
+                        <div class="regi-pro-birthday">
+                            <label for="">
+                                <select name="birthYear" ng-model="ctrl.birthYear"
+                                        ng-options="year for year in ctrl.year"
+                                        ng-init="ctrl.birthYear = ctrl.defaultYear"></select>
+                            </label>
+                            <label for="">
+                                <select name="birthMonth" ng-model="ctrl.birthMonth"
+                                        ng-options="month for month in ctrl.month"
+                                        ng-init="ctrl.birthMonth = ctrl.defaultMonth"></select>
+                            </label>
+                            <label for="">
+                                <select name="birthDay" ng-model="ctrl.birthDay" ng-options="day for day in ctrl.day"
+                                        ng-init="ctrl.birthDay = ctrl.defaultDay"></select>
+                            </label>
+                        </div>
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">性別</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label publish sign-up-img__alert">公開</span>
+                        <div class="regi-pro-gender" ng-init="ctrl.cast.gender = 'female'">
+                            <input type="radio" name="gender" id="radio01" checked="checked"/>
+                            <label for="radio01" class="regi-pro-gender__radio"
+                                   ng-checked="ctrl.cast.gender == 'female'"
+                                   ng-click="ctrl.inputGender('female')">女性</label>
+                            <input type="radio" name="gender" id="radio02"/>
+                            <label for="radio02" class="regi-pro-gender__radio" ng-checked="ctrl.cast.gender == 'male'"
+                                   ng-click="ctrl.inputGender('male')">男性</label>
+                            <input type="radio" name="gender" id="radio03"/>
+                            <label for="radio03" class="regi-pro-gender__radio" ng-checked="ctrl.cast.gender == 'extra'"
+                                   ng-click="ctrl.inputGender('extra')">その他</label>
+                        </div>
+                    </div><!-- regi-pro-inputs__row -->
+
+                </div><!-- regi-pro-inputs -->
+
+            </div><!-- regi-pro-box -->
+
+            <div class="regi-pro-box" ng-if="ctrl.minority">
+                <h2 class="regi-pro-box__h" style="font-weight: 400">親権者情報</h2>
+                <div class="regi-pro-inputs">
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">親権者 氏名</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                        <input type="text" name="protectorName" class="regi-pro-inputs__inputtext"
+                               ng-class="{varidated : forms.form1.protectorName.$error.required && (forms.form1.protectorName.$touched || ctrl.submitted)}"
+                               placeholder="姓名" ng-model="ctrl.cast.subProfileForm.protectorName"
+                               th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}"
+                               required=""/>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="forms.form1.protectorName.$error.required && (forms.form1.protectorName.$touched || ctrl.submitted)">親権者 氏名を入力してください。</span>
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">親権者 住所</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                        <input type="text" name="protectorAddress" class="regi-pro-inputs__inputtext"
+                               ng-class="{varidated : forms.form1.protectorAddress.$error.required && (forms.form1.protectorAddress.$touched || ctrl.submitted)}"
+                               placeholder="市区町村・丁目番地号" ng-model="ctrl.cast.subProfileForm.protectorAddress"
+                               th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ADDRESS_MAX_LENGTH}"
+                               required=""/>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="forms.form1.protectorAddress.$error.required && (forms.form1.protectorAddress.$touched || ctrl.submitted)">親権者 住所を入力してください。</span>
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">電話番号（ハイフンなし、半角数字）</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                        <input type="text" name="protectorTel" class="regi-pro-inputs__inputtext"
+                               ng-class="{varidated : (forms.form1.protectorTel.$error.required || forms.form1.protectorTel.$error.pattern) && (forms.form1.protectorTel.$touched || ctrl.submitted)}"
+                               placeholder="09011112222" ng-model="ctrl.cast.subProfileForm.protectorTel"
+                               pattern="^[0-9]+$"
+                               th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).TEL_FAX_MAX_LENGTH}"
+                               required=""/>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="forms.form1.protectorTel.$error.required && (forms.form1.protectorTel.$touched || ctrl.submitted)">親権者 電話番号を入力してください。</span>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="forms.form1.protectorTel.$error.pattern && (forms.form1.protectorTel.$touched || ctrl.submitted)">半角で親権者 電話番号を入力してください。</span>
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">メールアドレス</span>
+                        <span class="regi-pro-inputs__optional sign-up-img__alert">任意</span>
+                        <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                        <input type="email" name="protectorEmail" class="regi-pro-inputs__inputtext"
+                               placeholder="cloud@casting.jp"
+                               ng-class="{varidated : forms.form1.protectorEmail.$error.pattern && (forms.form1.protectorEmail.$touched || ctrl.submitted)}"
+                               ng-model="ctrl.cast.subProfileForm.protectorEmail"
+                               th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_EMAIL+'/'},
+								maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).EMAIL_MAX_LENGTH}"/>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="forms.form1.protectorEmail.$error.pattern && (forms.form1.protectorEmail.$touched || ctrl.submitted)">正しい形式で親権者 メールアドレスを入力してください。</span>
+                    </div><!-- regi-pro-inputs__row -->
+
+                </div><!-- regi-pro-inputs -->
+
+            </div><!-- regi-pro-box -->
+
+
+            <div class="regi-pro-box">
+                <h2 class="regi-pro-box__h" style="font-weight: 400">住所・連絡先</h2>
+                <div class="regi-pro-inputs">
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">郵便番号（半角数字）</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                        <div class="regi-pro-postcode">
+                            <input type="text" name="zip1" class="regi-pro-postcode__inputtext1"
+                                   ng-class="{varidated : (forms.form1.zip1.$error.required || forms.form1.zip1.$error.pattern) && (forms.form1.zip1.$touched || ctrl.submitted)}"
+                                   placeholder="151" ng-model="ctrl.zip1"
+                                   ng-blur="ctrl.getYubinbango()"
+                                   pattern="\d{3}"
+                                   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ZIP1_MAX_LENGTH}"
+                                   required=""/>
+                            <span class="regi-pro-postcode__hyphen">-</span>
+                            <input type="text" name="zip2" class="regi-pro-postcode__inputtext2"
+                                   ng-class="{varidated : (forms.form1.zip2.$error.required || forms.form1.zip2.$error.pattern) && (forms.form1.zip2.$touched || ctrl.submitted)}"
+                                   placeholder="0011" ng-model="ctrl.zip2"
+                                   pattern="\d{4}"
+                                   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ZIP2_MAX_LENGTH}"
+                                   required=""/>
+                            <div class="regi-pro-submit" style="margin-bottom: unset"><input
+                                    style="padding: 0.8rem; font-size: 14px;" class="btn_orange btn-focus" type="button"
+                                    value="住所自動入力" ng-click="ctrl.getAddressFromzipcode()"/></div>
+                        </div>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="(forms.form1.zip1.$error.required && (forms.form1.zip1.$touched || ctrl.submitted)) || (forms.form1.zip2.$error.required && (forms.form1.zip2.$touched || ctrl.submitted))">郵便番号を入力してください。</span>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="(forms.form1.zip1.$error.pattern && (forms.form1.zip1.$touched || ctrl.submitted)) || (forms.form1.zip2.$error.pattern && (forms.form1.zip2.$touched || ctrl.submitted))">半角で郵便番号を入力してください。</span>
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">現在お住まいの都道府県</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label publish sign-up-img__alert">公開</span>
+                        <label for="" class="regi-pro-inputs__pulldown">
+                            <select id="currentPrefectureSelect" name="currentPrefectureId"
+                                    ng-model="ctrl.cast.currentPrefectureId"
+                                    ng-options="prefecture.key as prefecture.value for prefecture in ctrl.prefectureGroupValue"
+                                    ng-init="ctrl.cast.currentPrefectureId = ctrl.currentPrefectureId"></select>
+                        </label>
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">住所</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                        <input type="text" name="address1" class="regi-pro-inputs__inputtext"
+                               ng-class="{varidated : forms.form1.address1.$error.required && (forms.form1.address1.$touched || ctrl.submitted)}"
+                               placeholder="港区芝公園5-6-8" ng-model="ctrl.cast.address1"
+                               th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ADDRESS_MAX_LENGTH}"
+                               required=""/>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="forms.form1.address1.$error.required && (forms.form1.address1.$touched || ctrl.submitted)">住所を入力してください。</span>
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">マンション名・部屋番号</span>
+                        <span class="regi-pro-inputs__optional sign-up-img__alert">任意</span>
+                        <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                        <input type="text" name="address2" class="regi-pro-inputs__inputtext"
+                               placeholder="BIJINビルディング201" ng-model="ctrl.cast.address2"
+                               th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ADDRESS_MAX_LENGTH}"/>
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">出身都道府県</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label publish sign-up-img__alert">公開</span>
+                        <label for="" class="regi-pro-inputs__pulldown">
+                            <select id="prefectureSelect" name="prefectureId" ng-model="ctrl.cast.prefectureId"
+                                    ng-options="prefecture.key as prefecture.value for prefecture in ctrl.birthplaceValue"
+                                    ng-init="ctrl.cast.prefectureId = ctrl.birthplaceValue[0].key"></select>
+                        </label>
+                    </div><!-- regi-pro-inputs__row -->
+
+                    <div class="regi-pro-inputs__row">
+                        <span class="regi-pro-inputs__h">電話番号（ハイフンなし、半角数字）</span>
+                        <span class="regi-pro-inputs__required sign-up-img__alert">必須</span>
+                        <span class="regi-pro-inputs__label sign-up-img__alert">非公開</span>
+                        <input type="text" name="tel" class="regi-pro-inputs__inputtext"
+                               ng-class="{varidated : (forms.form1.tel.$error.required || forms.form1.tel.$error.pattern) && (forms.form1.tel.$touched || ctrl.submitted)}"
+                               placeholder="09011112222" ng-model="ctrl.cast.tel"
+                               pattern="^[0-9]+$"
+                               th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).TEL_FAX_MAX_LENGTH}"
+                               required=""/>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="forms.form1.tel.$error.required && (forms.form1.tel.$touched || ctrl.submitted)">電話番号を入力してください。</span>
+                        <span class="regi-pro-inputs__alert"
+                              ng-show="forms.form1.tel.$error.pattern && (forms.form1.tel.$touched || ctrl.submitted)">半角で電話番号を入力してください。</span>
+                    </div><!-- regi-pro-inputs__row -->
+
+                </div><!-- regi-pro-inputs -->
+
+            </div><!-- regi-pro-box -->
+
+            <div class="regi-pro-box">
+                <h2 class="regi-pro-box__h" style="font-weight: 400">プロフィール画像</h2>
+                <ul class="regi-pro-profimg">
+                    <li class="regi-pro-profimg__item">
+                        <bootstrap-file-field class="regi-pro-profimg__img usrimg_s" ng-model="bmsImageHash1"
+                                              th:attr="max-size=10485760, content-types='jpeg,jpg,gif,png'"
+                                              name="image1" preview="preview" for="img1" onclick="" required="">
+                            <div class="regi-pro-profimg__img usrimg_s gray_bg" style="color: #6b6b6b">
+                                <a href="javascript:void(0);" class="regi-pro-profimg__img__cover sign-up-img"
+                                   style="background-color: #f6f6f9;"><span>写真を追加</span>
+                                    <input name="bmsImageHash1" type="file" id="img1" style="display: none;"/>
+                                    <img ng-if="bmsImageHash1!=null" ng-src="{{bmsImageHash1.preview}}" src="" id="img1"
+                                         style="display:block !important; height: 74px; width: 74px;" alt=""/>
+                                </a>
+                            </div>
+                        </bootstrap-file-field>
+                        <a style="z-index: 1; transform: translate(-50%,-10%);" href="javascript:void(0);"
+                           ng-click="ctrl.remove('img1')" ng-if="bmsImageHash1!=null"><img
+                                src="/images/model/delete.png"/></a>
+                        <div class="regi-pro-profimg__content">
+                            <div class="regi-pro-profimg__h">
+                                <span class="regi-pro-profimg__h__title sign-up-img__title">メイン画像【顔アップ】</span>
+                                <span class="regi-pro-profimg__h__required sign-up-img__alert">必須</span>
+                                <span class="regi-pro-profimg__h__label publish sign-up-img__alert">公開</span>
+                            </div>
+                            <p class="regi-pro-profimg__text">ヒント：あなたの第一印象を決める1枚を！</p>
+                        </div>
+                    </li>
+                    <li class="regi-pro-profimg__item">
+                        <bootstrap-file-field class="regi-pro-profimg__img usrimg_s" ng-model="image2"
+                                              th:attr="max-size=10485760, content-types='jpeg,jpg,gif,png'"
+                                              name="image2" preview="preview" for="img2" onclick="">
+                            <div class="regi-pro-profimg__img usrimg_s gray_bg"
+                                 style="color: #6b6b6b; background-image: url('')">
+                                <a href="javascript:void(0);" class="regi-pro-profimg__img__cover sign-up-img"
+                                   style="background-color: #f6f6f9;"><span>写真を追加</span>
+                                    <input name="image2" type="file" id="img2" style="display: none;"/>
+                                    <img ng-if="image2!=null" ng-src="{{image2.preview}}" src="" id="img2"
+                                         style="display:block !important; height: 74px; width: 74px;" alt=""/>
+                                </a>
+                            </div>
+                        </bootstrap-file-field>
+                        <a style="z-index: 1; transform: translate(-50%,-10%);" href="javascript:void(0);"
+                           ng-click="ctrl.remove('img2')" ng-if="image2!=null"><img src="/images/model/delete.png"/></a>
+                        <div class="regi-pro-profimg__content">
+                            <div class="regi-pro-profimg__h">
+                                <span class="regi-pro-profimg__h__title sign-up-img__title">【全身】</span>
+                                <span class="regi-pro-profimg__h__optional sign-up-img__alert">必須</span>
+                                <span class="regi-pro-profimg__h__label publish sign-up-img__alert">公開</span>
+                            </div>
+                            <p class="regi-pro-profimg__text">頭の先からつま先まで全身が写っているとどんな人物かイメージが湧きやすいです。</p>
+                        </div>
+                    </li>
+                    <li class="regi-pro-profimg__item">
+                        <bootstrap-file-field class="regi-pro-profimg__img usrimg_s" ng-model="image3"
+                                              th:attr="max-size=10485760, content-types='jpeg,jpg,gif,png'"
+                                              name="image3" preview="preview" for="img3" onclick="">
+                            <div class="regi-pro-profimg__img usrimg_s gray_bg"
+                                 style="color: #6b6b6b; background-image: url('')">
+                                <a href="javascript:void(0);" class="regi-pro-profimg__img__cover sign-up-img"
+                                   style="background-color: #f6f6f9;"><span>写真を追加</span>
+                                    <input name="image3" type="file" id="img3" style="display: none;"/>
+                                    <img ng-if="image3!=null" ng-src="{{image3.preview}}" src="" id="img3"
+                                         style="display:block !important; height: 74px; width: 74px;" alt=""/>
+                                </a>
+                            </div>
+                        </bootstrap-file-field>
+                        <a style="z-index: 1; transform: translate(-50%,-10%);" href="javascript:void(0);"
+                           ng-click="ctrl.remove('img3')" ng-if="image3!=null"><img src="/images/model/delete.png"/></a>
+                        <div class="regi-pro-profimg__content">
+                            <div class="regi-pro-profimg__h">
+                                <span class="regi-pro-profimg__h__title sign-up-img__title">【出演実績1】</span>
+                                <span class="regi-pro-profimg__h__optional sign-up-img__alert">任意</span>
+                                <span class="regi-pro-profimg__h__label publish sign-up-img__alert">公開</span>
+                            </div>
+                            <p class="regi-pro-profimg__text">ヒント：過去に出演した作品画像を掲載するとアピール高ポイント！</p>
+                        </div>
+                    </li>
+                    <li class="regi-pro-profimg__item">
+                        <bootstrap-file-field class="regi-pro-profimg__img usrimg_s" ng-model="image4"
+                                              th:attr="max-size=10485760, content-types='jpeg,jpg,gif,png'"
+                                              name="image4" preview="preview" for="img4" onclick="">
+                            <div class="regi-pro-profimg__img usrimg_s gray_bg"
+                                 style="color: #6b6b6b; background-image: url('')">
+                                <a href="javascript:void(0);" class="regi-pro-profimg__img__cover sign-up-img"
+                                   style="background-color: #f6f6f9;"><span>写真を追加</span>
+                                    <input name="image4" type="file" id="img4" style="display: none;"/>
+                                    <img ng-if="image4!=null" ng-src="{{image4.preview}}" src="" id="img4"
+                                         style="display:block !important; height: 74px; width: 74px;" alt=""/>
+                                </a>
+                            </div>
+                        </bootstrap-file-field>
+                        <a style="z-index: 1; transform: translate(-50%,-10%);" href="javascript:void(0);"
+                           ng-click="ctrl.remove('img4')" ng-if="image4!=null"><img src="/images/model/delete.png"/></a>
+                        <div class="regi-pro-profimg__content">
+                            <div class="regi-pro-profimg__h">
+                                <span class="regi-pro-profimg__h__title sign-up-img__title">【出演実績2】</span>
+                                <span class="regi-pro-profimg__h__optional sign-up-img__alert">任意</span>
+                                <span class="regi-pro-profimg__h__label publish sign-up-img__alert">公開</span>
+                            </div>
+                            <p class="regi-pro-profimg__text">ヒント：過去に出演した作品画像を掲載するとアピール高ポイント！</p>
+                        </div>
+                    </li>
+                </ul>
+                <span class="regi-pro-inputs__alert"
+                      ng-show="forms.form1.bmsImageHash1.$error.required && ctrl.submitted">プロフィール画像を２つ以上登録してください。</span>
+            </div>
+
+            <div class="regi-pro-alert" ng-show="ctrl.invalid">
+                <p class="regi-pro-alert__text">正しく入力されていない項目、もしくは必須項目で未入力の項目があります。</p>
+            </div>
+
+            <div class="regi-pro-submit"><input style="font-weight: 500" class="btn_orange" type="button" value="登録完了する"
+                                                ng-click="ctrl.submit(forms.form1.$invalid, ctrl.cast)"/></div>
+
+        </form>
+    </div><!-- area-wrap -->
+
+    <footer class="area-footer">
+        <div class="area-footer__purple" style="display: none"></div>
+        <div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+        <div class="area-footer__gray">© BIJIN&amp;Co.</div>
+    </footer>
+
+</div><!-- area-all -->
+
+<script type="text/javascript"
+        src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+<script type="text/javascript">
+    // <![CDATA[
+    //画面読み込み時のローディング画像
+    $(window).load(function () {
+        $('#loading-block').fadeOut(200);
+    });
+    // ]]>
+</script>
+<script id="tagjs" type="text/javascript" ng-if="ctrl.registed">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=xsYkJM1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript ng-if="ctrl.registed">
+     
+    <iframe src="//b.yjtag.jp/iframe?c=xsYkJM1" width="1" height="1"
+            frameborder="0" scrolling="no" marginheight="0"
+            marginwidth="0"></iframe>
+</noscript>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0"
+            marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

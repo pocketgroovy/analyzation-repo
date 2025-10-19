@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinAppLp">
+	<head>
+		<!-- Google Tag Manager -->
+		<script>
+			/*<![CDATA[*/
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-5VZL8HV');
+		/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+		<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+		<th:block th:include="client/_renewal_201908/parts/index_js :: header-js"></th:block>
+		<script type="text/javascript" th:src="@{/js/client/controller/lp/pre-login-lp-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" href="/css/modal/bootstrap.css" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />
+
+		<!-- recaptcha -->
+		<script th:inline="javascript">
+			var recaptchaSiteKey = [[${@environment.getProperty('recaptcha.siteKey')}]];
+		</script>
+		<script th:src="@{/js/common/service/verify-recaptcha-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{https://www.google.com/recaptcha/api.js(render=${@environment.getProperty('recaptcha.siteKey')})}"></script>
+
+	</head>
+
+	<body ng-controller="PreLoginControllerController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\'' + ${prefix} + '\')'" class="logouttop-body" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+		<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+		<ul class="logout-breadcrumb">
+			<li class="logout-breadcrumb__item"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+			<li class="logout-breadcrumb__item">講演会・特別講師（セミナー・ウェビナー・研修など、専門家への講演依頼はお任せ）</li>
+		</ul><!-- .logout-breadcrumb -->
+
+		<th:block th:include="client/_renewal_201908/lp/parts/logoutlp_menu :: logoutlp_menu"></th:block>
+
+		<div class="logoutlp-mv logoutlp-mv--lecture" ng-show="!ctrl.confirm">
+			<!-- ここにmvの記述が入る -->
+			<div class="logoutlp-mv__l logoutlp-mv__l--lecture">
+				<img src="/images/logoutlp/lecture_header.png" srcset="/images/logoutlp/lecture_header.png 1x,/images/logoutlp/lecture_header_2x.png 2x" width="396" height="279" alt="" />
+			</div>
+			<div class="logoutlp-mv__r">
+				<p class="logoutlp-mv__p-top"><span class="logoutlp-mv__p-top--big">“プロフェッショナル”</span>に<br />講演会を依頼するなら</p>
+				<p class="logoutlp-mv__p-bottom">トップアスリート・経営者・作家・専⾨家など、講師としてキャスティング</p>
+				<img src="/images/logoutlp/lecture_icon_set.png" srcset="/images/logoutlp/lecture_icon_set.png 1x,/images/logoutlp/lecture_icon_set_2x.png 2x" width="480" height="120" alt="正しい知識で災害に備える、一流のノウハウで知識を深める、アスリートの勝利哲学を学ぶ" />   
+			</div>
+		</div><!-- .logoutlp-mv -->
+
+		<p class="logoutlp-catch" ng-show="!ctrl.confirm">企業の社員研修や催事・イベントでの講演・登壇など、各分野で活躍中の「プロフェッショナル」を講師として依頼が可能です</p>
+
+		<div class="logoutlp-webinar" ng-show="!ctrl.confirm">
+			<div class="logoutlp-webinar__box">
+				<div class="logoutlp-webinar__img"><img src="/images/logoutlp/webinar.png" srcset="/images/logoutlp/webinar.png 1x,/images/logoutlp/webinar_2x.png 2x" width="199" height="143" alt="" /></div>
+				<div class="logoutlp-webinar__content">
+					<p class="logoutlp-webinar__catch">ウェビナー講師<span class="logoutlp-webinar__catch__aster">※</span>・オンライン講演依頼も大歓迎！</p>
+					<p class="logoutlp-webinar__text">
+						今、注目をあつめているオンラインセミナーのご相談も気楽にお問い合わせください。<br />
+						オンラインでの講演依頼では、よりお得に相談できる場合も！！
+					</p>
+					<p class="logoutlp-webinar__note">※ウェブセミナー、オンラインセミナーのこと。ウェブとセミナーを組み合わせた造語</p>
+				</div>
+			</div>
+		</div><!-- .logoutlp-webinar -->
+
+		<div class="logoutlp-target" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-target__h">こんなご要望ありませんか？</h2>
+			<ul class="logoutlp-targetlist">
+				<li class="logoutlp-targetlist__item">タレントを呼んでイベントを盛り上げたい</li>
+				<li class="logoutlp-targetlist__item">ビジネスをさらに広げるヒントを得たい</li>
+				<li class="logoutlp-targetlist__item">業界の最先端の情報を学びたい</li>
+				<li class="logoutlp-targetlist__item">チームのモチベーションアップをしたい</li>
+				<li class="logoutlp-targetlist__item">企業のチーム幹部の視点を高めたい</li>
+				<li class="logoutlp-targetlist__item">子どもたちに学び・気づきの場を与えたい</li>
+			</ul><!-- .logoutlp-targetlist -->
+		</div><!-- .logoutlp-target -->
+
+		<div class="logoutlp-feature" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-feature__h">クラウドキャスティングなら<br />講師が見つかる・簡単に依頼できる！</h2>
+			<p class="logoutlp-feature__caption">
+				トップアスリート・経営者・作家・専門家など、「プロフェッショナル」の講師として講演・登壇を依頼する際も、<br />
+				日本最大級の タレント・モデルの【仕事依頼・講演依頼サイト】クラウドキャスティング(CLOUDCASTING)にお任せください。<br />
+				専門のスタッフが丁寧にスピード対応いたします。お客さまのご要望に合わせてご提案することも可能です。
+			</p>
+			<ul class="logoutlp-featurelist">
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">さまざまなキャストが多数登録</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist01.png" width="72" height="56" alt="" /></div>
+					<p class="logoutlp-featurelist__text">アスリート、タレント、作家、芸人など、さまざまな才能を持つキャストが登録しています。年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。</p>
+				</li>
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">業界最高水準のコスパ</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist02.png" width="50" height="56" alt="" /></div>
+					<p class="logoutlp-featurelist__text">オファー登録は一切無料、起用人数に応じたシンプルな料金設定です。これまで属人的だったキャスティング業務をシステム化することにより実現。</p>
+				</li>
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">充実のサポート体制</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist03.png" width="61" height="56" alt="" /></div>
+					<p class="logoutlp-featurelist__text">出演の依頼や見積りに関して詳細な内容をお伺いし、専門スタッフがピッタリのキャストを見つけるためのサポートをいたします。</p>
+				</li>
+			</ul><!-- .logoutlp-featurelist -->
+		</div><!-- .logoutlp-feature -->
+
+		<div class="logoutlp-lecture" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-lecture__h">展示会、イベントや催事、研修に“プロフェッショナル”を<br />講師としてキャスティング</h2>
+			<p class="logoutlp-lecture__caption">
+				CLOUDCASTING では「企業の社員研修」や「市⺠への啓蒙⾏事」で登壇、講演を行えるプロフェッショナルへオファーをしていただけます。<br />
+				専⾨のスタッフによるサポートも可能です。まずはお気軽にお問い合わせください。
+			</p>
+			<ul class="logoutlp-lecturelist">
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/lecturelist01.png" srcset="/images/logoutlp/lecturelist01.png 1x,/images/logoutlp/lecturelist01_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>現役アスリートや監督</strong>を講師として招く</h3>
+						<p class="logoutlp-lecturelist__text">・組織連携・ マネジメント⼒を強化する<br />・メンタル強化・ モチベーションアップする<br />・トップアスリートから 競技について学ぶ</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/lecturelist02.png" srcset="/images/logoutlp/lecturelist02.png 1x,/images/logoutlp/lecturelist02_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>気象予報士</strong>を講師として招く</h3>
+						<p class="logoutlp-lecturelist__text">・正しい知識で万が⼀の 災害に備える<br />・企業の 危機管理体制を強化する<br />・⼦どもたちに正しい知識 を学ばせる</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/lecturelist03.png" srcset="/images/logoutlp/lecturelist03.png 1x,/images/logoutlp/lecturelist03_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>元経営者や⼈気著者</strong>を講師として招く</h3>
+						<p class="logoutlp-lecturelist__text">・経営改善や ビジネス拡⼤のヒントを得る<br />・⼀流のノウハウを聞いて 知識を深める<br />・トップ経営者の講演で 組織の視点を⾼める</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/lecturelist04.png" srcset="/images/logoutlp/lecturelist04.png 1x,/images/logoutlp/lecturelist04_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>タレントや業界のプロ</strong>を講師として招く</h3>
+						<p class="logoutlp-lecturelist__text">・幅広い層の 来場者に喜んでもらう<br />・⼀流のノウハウを聞いて知識を深める<br />・⼦どもたちに新しい知識を学ばせる</p>
+					</div>
+				</li>
+			</ul><!-- .logoutlp-lecturelist -->
+			<div class="logoutlp-lecture__bnr"><a href="#contact-form">お問い合わせ</a></div>
+		</div><!-- .logoutlp-lecture -->
+
+		<div class="logoutlp-casts" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-casts__h">人気講師・プロフェッショナル例<span class="logoutlp-casts__h__note">（あいうえお順）</span></h2>
+			<p class="logoutlp-casts__caption">
+				クラウドキャスティングでは講師としても人気のある多くのプロフェッショナルな方々にも多くご登録頂いております。<br /> 
+				その中からオススメの方々を一部ご紹介いたします。Web上でご紹介できない方も多数いらっしゃいますので<br />
+				ご要望の際はお気軽にお問い合わせください。
+			</p>
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">スポーツ関連講師</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_sports_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">⻘⽊愛</p>
+						<p class="logoutlp-castslist__text">元シンクロ北京五輪⽇本代表	</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_sports_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">⻘島健太</p>
+						<p class="logoutlp-castslist__text">スポーツライター/テレビキャスター	</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_sports_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">浅尾美和</p>
+						<p class="logoutlp-castslist__text">元プロビーチバレー選⼿</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_sports_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">荻原健司</p>
+						<p class="logoutlp-castslist__text">元スキーノルディック⾦メダリスト	</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_sports_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">原晋</p>
+						<p class="logoutlp-castslist__text">⼤学陸上部監督</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_sports_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">森本稀哲</p>
+						<p class="logoutlp-castslist__text">元プロ野球選⼿</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox -->
+
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">経営・防災関連講師</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_management_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">⾨倉貴史</p>
+						<p class="logoutlp-castslist__text">BRICs経済研究所代表/エコノミスト</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_management_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">⾹⼭リカ</p>
+						<p class="logoutlp-castslist__text">精神科医/⽴教⼤学映像⾝体学科教授</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_management_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">くぼてんき</p>
+						<p class="logoutlp-castslist__text">天気予報⼠/こども環境管理⼠</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_management_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">夏野剛</p>
+						<p class="logoutlp-castslist__text">慶應義塾⼤学特別招聘教授	</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_management_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">⼆宮清純</p>
+						<p class="logoutlp-castslist__text">スポーツジャーナリスト</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_management_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">森⽥正光</p>
+						<p class="logoutlp-castslist__text">お天気キャスター / 株）ウェザーマップ会⻑</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox -->
+
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">⽂化・教養関連講師</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_education_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">池田清彦</p>
+						<p class="logoutlp-castslist__text">生物学者 / 早稲田大学名誉教授</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_education_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">井筒和幸</p>
+						<p class="logoutlp-castslist__text">映画監督</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_education_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">牛窪恵</p>
+						<p class="logoutlp-castslist__text">世代・トレンド評論家</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_education_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">菊地幸夫</p>
+						<p class="logoutlp-castslist__text">弁護⼠</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_education_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">島⽥洋七</p>
+						<p class="logoutlp-castslist__text">漫才師/作家</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/lecture_cast_education_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">本村健太郎</p>
+						<p class="logoutlp-castslist__text">俳優 / 弁護⼠</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox -->
+			<div class="logoutlp-casts__catch">
+				その他、文化・経済・教育・スポーツ・芸能など、さまざまな各種分野の講演やトークショーも<br />
+				ご要望に合わせてご提案することができますので、まずはお気軽にお問い合わせください。 
+			</div>
+			<div class="logoutlp-casts__link"><a href="https://guide.cloudcasting.jp/terms_celebrity/" target="_blank">著名人キャスティングサービス利用規約</a></div>
+		</div><!-- .logoutlp-casts -->
+
+		<div class="logoutlp-price" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-price__h">キャスト報酬（ギャラ）のご参考</h2>
+			<p class="logoutlp-price__catch">
+				講師に声がけをする際の予算感についてお問い合わせを多くいただいております。以下は⼀つの基準として、オファーの際の参考にご活⽤ください。<br />
+				※ 記載の⾦額は当社実績に基づく相場です、これを確約するものではございませんので、予めご了承ください。
+			</p>
+			<div class="logoutlp-price__img pc"><img src="/images/logoutlp/lecture_comment_pc.png" width="748" height="84" alt="相場は20～30万円前後～100万円以上まで様々" /></div>
+			<div class="logoutlp-price__img sp"><img src="/images/logoutlp/lecture_comment_sp.png" alt="相場は20～30万円前後～100万円以上まで様々" /></div>
+			<table class="logoutlp-table">
+				<tr class="pc">
+					<th class="logoutlp-table__w220">講師のジャンル</th>
+					<th class="logoutlp-table__w220">講演料の相場観<p class="logoutlp-table__thcaption">※ 税別表記、交通宿泊費別途</p></th>
+					<th>ポイント</th>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__thcaption">業界に精通した</p>専⾨家や⼤学教授</th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>20万〜30万円</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						ビジネス研修をはじめ「セミナー講師」として数多活躍されている⽅や、「⼈権」などの教育関連をテーマに講演を⾏う講師が多い料⾦カテゴリーです。<br />
+						メディア出演が多い著名⼈の中にも、⼈気バラエティー番組に出演されている講師もおり、30万円以下の講演料でお呼びできるリーズナブルな講師は決して、少なくありません。
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__thcaption">輝かしい実績ある</p>メダリストや監督</th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>50万〜60万円</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						歴代の五輪メダリストや各競技の⽇本代表監督やコーチ経験者、⼈気著書の著者など、⼀般世間的に名前と顔の⼀致する⽅が多い傾向にあります。<br />
+						知名度と費⽤のコストパフォーマンスが取れた“お得”な講師のご提案も可能です。
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__thcaption">メディア露出多く知名度⾼い</p>タレント専⾨家</th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>80万〜100万円</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						クライアントさまの中で、講師を招聘するにあたって「100万円」というのが⼀つの⼤きなポイントになっていることが多くあります。<br />
+						こちらの講師ジャンルですと、国⺠的な⼈気TV番組をはじめ、メディア出演が多く、ネームバリューに⽐例した「集客」も期待できます。
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__thcaption">現役で活躍し知名度⾼い</p>アスリートやタレント</th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>100万円〜ASK</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						超⼀流のトップアスリートやテレビで引っ張りだこの⼈気タレントの⽅々は、講演以外にもTVなどのメディア出演依頼が多いため、料⾦は100万円以上になることがほとんどです。<br />
+						⼤規模な式典、常⽇頃からお世話になっているお得意様向けの招致・招待イベントなどでは⼤変⼈気なジャンルです。
+					</td>
+				</tr>
+			</table><!-- .logoutlp-table -->
+		</div><!-- .logoutlp-price -->
+
+		<div class="logoutlp-tocontact" ng-show="!ctrl.confirm">
+			<p class="logoutlp-tocontact__text">ご依頼や御見積はこちらから<br class="sp" />お気軽にご相談下さい</p>
+			<div class="logoutlp-tocontact__bnr"><a href="#contact-form">お問い合わせ</a></div>
+			<p class="logoutlp-tocontact__caption">サイトで紹介されていない講師への登壇依頼要望も承ります。ご依頼や御見積はこちらからお気軽にご相談下さい</p>
+		</div><!-- .logoutlp-tocontact -->
+
+		<div class="logoutlp-flow" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-flow__h">ご利用の流れ</h2>
+			<ul class="logoutlp-flowlist">
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP1</p>
+					<p class="logoutlp-flowlist__catch">お問い合わせ</p>
+					<p class="logoutlp-flowlist__text logoutlp-flowlist__text--green"><a href="#contact-form">こちらのお問い合わせフォームに必要事項を入力し送信してください。</a></p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP2</p>
+					<p class="logoutlp-flowlist__catch">内容確認と講師・出演者の選択</p>
+					<p class="logoutlp-flowlist__text">運営事業者であるBIJIN&amp;Co.株式会社の担当者より、お電話やメール等でご要望を詳しく確認させていただきます。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP3</p>
+					<p class="logoutlp-flowlist__catch">講師・出演者のキャスティング交渉</p>
+					<p class="logoutlp-flowlist__text">ご要望の講師へ弊社から出演交渉を行います。<br />（条件が合わない場合などは代わりの講師候補者をご提案いたします）</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP4</p>
+					<p class="logoutlp-flowlist__catch">企画実施確定</p>
+					<p class="logoutlp-flowlist__text">出演条件の確定をうけ、ご発注を頂き次第実施が確定となります。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP5</p>
+					<p class="logoutlp-flowlist__catch">完了</p>
+				</li>
+			</ul><!-- .logoutlp-flowlist -->
+			<div class="logoutlp-flow__bnr"><a href="#contact-form">お問い合わせ</a></div>
+		</div><!-- .logoutlp-flow -->
+
+		<div class="logoutlp-faq" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-faq__h">よくある質問</h2>
+			<ul class="logoutlp-faqlist">
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>CLOUDCASTINGで依頼するメリットは何ですか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						専門のスタッフが丁寧にスピード対応いたします。お客さまの要望に合わせてご提案することも可能です。まずはお気軽にお問い合わせください。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>まだ何も決まってないのですが連絡してもいいですか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						全く問題ございません。お気軽にご連絡下さい。<br />
+						イベントのイメージやご予算などをヒアリングさせて頂き、ご要望に合う講師をご提案致します。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>講演料に含まれている費用は？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						ネームバリュー、内容、拘束時間、前後のスケジュールにより異なります。ご相談の内容に合わせ、候補者、金額をスピーディーにご提案致します。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>講演料以外に必要な費用はありますか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						消費税・往復の交通費、宿泊を伴う場合の宿泊費は含まれておりませんので、別途ご用意をお願いします。<br />
+						出演者によって条件が異なりますので事前にご案内します。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>告知物に写真素材を使用してもいいですか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						権利者の許可なく複製、転用、販売などの二次利用することを固く禁じます。<br />
+						出演者側への正式依頼をいたします。確認が取れ次第、プロフィール資料・写真をお送りさせていただきます。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>当日はどのような準備が必要ですか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						正式確定次第、講師のプロフィール資料と併せて、当日ご用意頂きたい準備物（壇上・控え室）の詳細を事前にご案内します。
+					</p>
+				</li>
+			</ul><!-- .logoutlp-faqlist -->
+		</div><!-- .logoutlp-faq -->
+
+		<th:block th:include="client/_renewal_201908/lp/parts/contact_form :: contact_form"></th:block>
+		<th:block th:include="client/_renewal_201908/lp/parts/contact_confirm :: contact_confirm"></th:block>
+		<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<script type="text/javascript">
+		  // ページ内スムーススクロール
+		  $('a[href^="#"]').click(function() {
+		  	var speed = 400;
+		  	var href= $(this).attr("href");
+		  	var target = $(href == "#" || href == "" ? 'html' : href);
+		  	var position = target.offset().top - 60;
+		  	$('body,html').animate({scrollTop:position}, speed, 'swing');
+		  	return false;
+		  });
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

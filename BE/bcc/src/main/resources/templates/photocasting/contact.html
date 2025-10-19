@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="contact/parts/meta :: meta"></th:block>
+
+		<link rel="stylesheet" href="/css/client/after201909/common.css" />
+		<link rel="stylesheet" href="/css/client/after201909/beforelogin.css" />
+		<link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+
+		<th:block th:include="photocasting/parts/js :: js"></th:block>
+
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="IndexController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\')'" id="confirm_position" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+
+		<div class="area-all">
+
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+			<div class="area-breadcrumb">
+				<div class="area-breadcrumb__inner">
+					<ul class="breadcrumb">
+						<li class="breadcrumb__item"><a href="/photocasting/">トップページ</a></li>
+						<li class="breadcrumb__item">お問い合わせ</li>
+					</ul><!-- .breadcrumb -->
+				</div>
+			</div><!-- .area-breadcrumb -->
+
+			<div class="area-contacthead" ng-if="!ctrl.confirm">
+				<h2 class="area-contacthead__h">お問い合わせ</h2>
+				<div class="area-contacthead__img">
+					<img src="/images/contact/contacthead.png" srcset="/images/contact/contacthead.png 1x,/images/contact/contacthead_2x.png 2x" width="295" height="67" alt="welcome" />
+				</div>
+				<p class="area-contacthead__catch">ご利用検討いただきありがとうございます。<br />お気軽にお問い合わせください。</p>
+				<p class="area-contacthead__text">運営事業者であるBIJIN&amp;Co.株式会社の担当者よりご連絡いたします。</p>
+				<p class="area-contacthead__text">
+					※なお、多数のお問い合わせをいただいておりますため、ご返信までに１～２営業日いただくことがございます。予めご了承くださいませ。<br />
+					お急ぎの場合は、弊社サポートデスク（<span class="pc">050-3816-4240</span><a href="tel:05038164240" class="sp tellink">050-3816-4240</a>）までお電話いただけますようお願い申し上げます。
+				</p>
+			</div><!-- .area-contacthead -->
+
+			<div class="area-contactmenu" ng-if="!ctrl.confirm">
+				<ul class="contact-menu">
+				</ul><!-- .contact-menu -->
+				<p class="area-contactmenu__text">下記の注意事項をご確認いただき、必要な情報をご入力の上「入力内容の確認画面へ」ボタンをクリックしてください。（<span class="red">※</span>印がついている項目は入力必須です）</p>
+			</div><!-- .area-contactmenu -->
+
+			<div class="contact-errorhead" ng-show="ctrl.hasError" ng-cloak="" ng-if="!ctrl.confirm" id="base_position">
+				<span class="contact-errorhead__text">正しく入力されていない項目、もしくは必須項目で未入力の項目があります。</span>
+			</div><!-- .contact-errorhead -->
+
+			<form class="area-contactform" name="contactForm" ng-submit="ctrl.submit(contactForm)" novalidate="" ng-cloak="" ng-if="!ctrl.confirm">
+				<div class="contact-formbox">
+					<h3 class="contact-formbox__h">基本情報</h3>
+					<ul class="contact-formlist">
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">貴社名</div>
+							<div class="contact-formlist__td">
+								<input
+								name="company"
+								class="w480"
+								type="text"
+								placeholder=""
+								ng-model="ctrl.contact.company"
+								ng-class="{error : (contactForm.company.$touched || contactForm.$submitted) &amp;&amp; contactForm.company.$error.required}"
+								ng-required="true"
+								/>
+								<p class="contact-formlist__error" ng-show="(contactForm.company.$touched || contactForm.$submitted) &amp;&amp; contactForm.company.$error.required">※必須項目です</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">担当者名</div>
+							<div class="contact-formlist__td">
+								<input
+								name="name"
+								class="w480"
+								type="text"
+								placeholder=""
+								ng-model="ctrl.contact.name"
+								ng-class="{error : (contactForm.name.$touched || contactForm.$submitted) &amp;&amp; contactForm.name.$error.required}"
+								ng-required="true"
+								/>
+								<p class="contact-formlist__error" ng-show="(contactForm.name.$touched || contactForm.$submitted) &amp;&amp; contactForm.name.$error.required">※必須項目です</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">電話番号</div>
+							<div class="contact-formlist__td">
+								<div class="contact-formtel">
+									<input
+									type="tel"
+									name="tel1"
+									ng-model="ctrl.label.tel1"
+									ng-class="{error : (contactForm.tel1.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.required || contactForm.tel1.$error.pattern)}"
+									ng-pattern="/^-?\d+$/"
+									ng-required="true"
+									/>
+									<span class="contact-formtel__hyphen">-</span>
+									<input
+									type="tel"
+									name="tel2"
+									ng-model="ctrl.label.tel2"
+									ng-class="{error : (contactForm.tel2.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel2.$error.required || contactForm.tel2.$error.pattern)}"
+									ng-pattern="/^-?\d+$/"
+									ng-required="true"
+									/>
+									<span class="contact-formtel__hyphen">-</span>
+									<input
+									type="tel"
+									name="tel3"
+									ng-model="ctrl.label.tel3"
+									ng-class="{error : (contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel3.$error.required || contactForm.tel3.$error.pattern)}"
+									ng-pattern="/^-?\d+$/"
+									ng-required="true"
+									/>
+								</div>
+								<span class="contact-formlist__caption">半角数字</span>
+								<p class="contact-formlist__error" ng-show="(contactForm.tel1.$touched || contactForm.tel2.$touched  || contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.required || contactForm.tel2.$error.required || contactForm.tel3.$error.required)">※必須項目です</p>
+								<p class="contact-formlist__error" ng-show="(contactForm.tel1.$touched || contactForm.tel2.$touched  || contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.pattern || contactForm.tel2.$error.pattern || contactForm.tel3.$error.pattern)">※電話番号は半角数字でご入力ください</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">メールアドレス</div>
+							<div class="contact-formlist__td">
+								<input
+								name="email"
+								class="w480"
+								type="email"
+								placeholder="email@email.com"
+								ng-model="ctrl.contact.email"
+								ng-class="{error : (contactForm.email.$touched || contactForm.$submitted) &amp;&amp; (contactForm.email.$error.required || contactForm.email.$error.email)}"
+								ng-required="true"
+								/>
+								<span class="contact-formlist__caption">半角英数字</span>
+								<p class="contact-formlist__error" ng-show="(contactForm.email.$touched || contactForm.$submitted) &amp;&amp; contactForm.email.$error.required">※必須項目です</p>
+								<p class="contact-formlist__error" ng-show="(contactForm.email.$touched || contactForm.$submitted) &amp;&amp; contactForm.email.$error.email">
+									※メールアドレスは半角英数字でご入力ください<br />
+									※メールアドレスを正しくご入力ください
+								</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">貴社URL</div>
+							<div class="contact-formlist__td">
+								<input 
+								  name="url" 
+								  type="url" 
+								  placeholder="https://cloudcasting.jp/" 
+								  ng-class="{error : (contactForm.url.$touched || contactForm.$submitted) &amp;&amp; (contactForm.url.$error.required || contactForm.url.$error.url)}"
+								  ng-required="true"
+								  ng-model="ctrl.contact.url" />
+								<p class="contact-formlist__error" ng-show="(contactForm.url.$touched || contactForm.$submitted) &amp;&amp; contactForm.url.$error.required">※必須項目です</p>
+								<p class="contact-formlist__error" ng-show="(contactForm.url.$touched || contactForm.$submitted) &amp;&amp; contactForm.url.$error.url">※貴社URLを正しくご入力ください</p>
+							</div>
+						</li>	
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">希望用途</div>
+							<div class="contact-formlist__td">
+								<div class="contact-formcategory">
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="1" ng-model="ctrl.contact.contactType"/>
+											<span class="label-text" ng-class="{active:isContactType1Active}" >自社導入</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="2" ng-model="ctrl.contact.contactType" />
+											<span class="label-text" ng-class="{active:isContactType2Active}" >代理店としてクライアントへ提案</span>
+										</label>
+									</div>
+								</div>
+								<p class="contact-formlist__error" ng-show="ctrl.invalidcontactType" >※必須項目です</p>
+							</div>
+						</li>
+					</ul><!-- .contact-formlist -->
+				</div><!-- .contact-formbox -->
+
+				<div class="contact-formbox">
+					<h3 class="contact-formbox__h">お問い合わせ内容</h3>
+
+					<ul class="contact-formlist">
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">内容詳細</div>
+							<div class="contact-formlist__td">
+							  <textarea 
+							    name="etc" 
+								class="w750" 
+								ng-required="true" 
+								ng-model="ctrl.contact.etc" 
+								ng-class="{error : (contactForm.etc.$touched || contactForm.$submitted) &amp;&amp; contactForm.etc.$error.required}"></textarea>
+							  <p class="contact-formlist__error" ng-show="(contactForm.etc.$touched || contactForm.$submitted) &amp;&amp; contactForm.etc.$error.required">※必須項目です</p>
+							</div>
+						  </li>
+						</span>
+				  </ul><!-- .contact-formlist -->
+				</div><!-- .contact-formbox -->
+				  
+
+				<div class="contact-formsubmit">
+					<p class="contact-formsubmit__caption">
+						お問い合わせいただきました内容は、弊社の掲げる個人情報保護方針に沿って管理し、お客様の同意なく第三者に開示・提供することはございません。<br />
+						詳細につきましては、当サイトの「<a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank" class="link">プライバシーポリシー</a>」をご参照ください。
+					</p>
+					<div class="contact-formsubmit__submit margin4rem0">
+						<input type="submit" value="入力内容の確認画面へ" />
+					</div>
+					<p class="contact-formsubmit__caption">* 弊社からのメールは @bijin-co.jp、@cloudcasting.jpドメインのアドレスから送信されます。このドメインからのメールを受信可能にご設定ください。</p>
+				</div><!-- .contact-formsubmit -->
+
+			</form><!-- .area-contactform -->
+
+			<div class="contact-tel">
+				<p class="contact-tel__text">お電話でのお問い合わせも受け付けております</p>
+				<div class="contact-tel__num-area">
+					<p class="contact-tel__num"><a href="tel:05038164240">050-3816-4240</a></p>
+					<p class="contact-tel__bottom">受付時間 10:00 - 18:00（土日祝休み）</p>
+				</div>
+			</div>
+
+			<!--/* confirm */-->
+			<th:block th:include="photocasting/parts/confirm :: confirm"></th:block>
+
+			<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+			<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		</div><!-- .area-all -->
+
+		<th:block th:include="photocasting/parts/analytics"></th:block>
+
+		<script type="text/javascript">
+		// ページ内スムーススクロール
+			$('a[href^="#"]').click(function() {
+			var speed = 400;
+			var href= $(this).attr("href");
+			var target = $(href == "#" || href == "" ? 'html' : href);
+			var position = target.offset().top - 60;
+			$('body,html').animate({scrollTop:position}, speed, 'swing');
+			return false;
+			});
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

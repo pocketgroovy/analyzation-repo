@@ -1,0 +1,135 @@
+@charset "UTF-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/enterprise/create-offer modal */
+
+.prt-reviewbundleset {
+  display: flex;
+  align-items: center; }
+  .prt-reviewbundleset__col {
+    display: flex;
+    align-items: center; }
+    .prt-reviewbundleset__col + .prt-reviewbundleset__col {
+      margin-left: 3rem; }
+  .prt-reviewbundleset__check {
+    font-size: 1.4rem; }
+    .prt-reviewbundleset__check input {display: none; }
+    .prt-reviewbundleset__check input + label {
+      padding-left: 3rem;
+      display: block;
+      position: relative; }
+      .prt-reviewbundleset__check input + label::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 18px;
+        height: 18px;
+        background-color: #f6f6f9;
+        border: 1px solid #e1e1e9;
+        border-radius: 3px; }
+        .prt-reviewbundleset__check input:checked + label::after {
+          content: "";
+          position: absolute;
+          top: 2px; left: 2px;
+          width: 12px;
+          height: 7px;
+          border-left: 4px solid #1faede;
+          border-bottom: 4px solid #1faede;
+          border-radius: 3px;
+          transform: rotate(-45deg); }
+  .prt-reviewbundleset__rate {
+    color: #f5a714;
+    font-size: 2rem;
+    letter-spacing: .2em; }
+  .prt-reviewbundleset__set {
+    margin-left: 2rem;
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1;
+    text-align: center; }
+    .prt-reviewbundleset__set a {
+      min-width: 80px;
+      padding: 1.4rem;
+      background-color: #1faede;
+      border-radius: 2px;
+      display: block; }
+      .prt-reviewbundleset__set a:hover {opacity: .8; }
+
+.prt-reviewcastlist {
+  max-width: 1000px;
+  margin: 0 auto;
+  font-size: 1.4rem; }
+  .prt-reviewcastlist__item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; }
+  .prt-reviewcastlist__col {
+    max-width: 50%;
+    display: flex;
+    align-items: center; }
+  .prt-reviewcastlist__check {
+    margin-right: 1.6rem;
+    /*width: 20px;
+    height: 20px;*/
+    border-radius: 3px; }
+    .prt-reviewcastlist__check input {display: none; }
+    .prt-reviewcastlist__check input + label {
+      width: 20px;
+      height: 20px;
+      display: block;
+      position: relative; }
+    .prt-reviewcastlist__check input + label::before {
+      content: "";
+      position: absolute;
+      top: 0; bottom: 0; left: 0; right: 0;
+      background-color: #f6f6f9;
+      border: 1px solid #e1e1e9;
+      border-radius: 3px; }
+      .prt-reviewcastlist__check input:checked + label::after {
+        content: "";
+        position: absolute;
+        top: 2px; left: 2px;
+        width: 12px;
+        height: 7px;
+        border-left: 4px solid #1faede;
+        border-bottom: 4px solid #1faede;
+        border-radius: 3px;
+        transform: rotate(-45deg); }
+  .prt-reviewcastlist__rate {
+    margin: 0 2.4rem;
+    color: #f5a714;
+    font-size: 2rem;
+    letter-spacing: .2em; }
+  .prt-reviewcastlist__write {
+    color: #1faede;
+    font-size: 1.2rem; }
+    .prt-reviewcastlist__write a {
+      padding-left: 2rem;
+      background: url(/images/enterprise/icon_edit_blue.png) no-repeat left center/auto 16px;
+      display: inline-block; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .prt-reviewbundleset {
+    flex-wrap: wrap;
+    margin: 3rem 1.6rem 0; }
+    .prt-reviewbundleset__col + .prt-reviewbundleset__col {
+      margin-top: 1.6rem; }
+
+  .prt-reviewcastlist__item {
+    flex-wrap: wrap;
+    padding: 1.6rem;
+    border-bottom: 1px solid #e1e1e9; }
+  .prt-reviewcastlist__col {
+    max-width: 100%; }
+  .prt-reviewcastlist__write {
+    margin-left: 1.6rem; }
+
+}

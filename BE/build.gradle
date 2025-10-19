@@ -1,0 +1,552 @@
+import java.nio.file.Files
+import java.util.stream.Collectors
+import org.apache.tools.ant.taskdefs.condition.Os
+import java.util.stream.IntStream
+
+def defaultEnv = 'main'
+def stagingEnv = 'staging'
+def environments = [defaultEnv, stagingEnv, 'product']
+project.ext.env = defaultEnv
+project.ext.properties.each{name, value ->
+    if (environments.any{name.startsWith(it)}) {
+        if (file("${project(':bcc').projectDir.absolutePath}/src/${name}").directory) {
+            project.ext.env = name
+            return false
+        }
+    }
+}
+if (env != defaultEnv) {
+    task clean << {
+        file("${rootDir}/target").deleteDir()
+    }
+}
+println "Build target: [${env}]"
+
+allprojects {
+    apply plugin: 'eclipse'
+    apply plugin: 'idea'
+
+    group = 'jp.cloudcasting'
+    version = '1.0'
+}
+
+task wrapper(type: Wrapper) {
+    gradleVersion = '4.7'
+}
+
+task getHomeDir << {
+    println gradle.gradleHomeDir
+}
+
+project.ext.jdkVersion = '1.8'
+project.ext.defaultEncoding = 'UTF-8'
+
+idea {
+    pathVariables 'GRADLE_USER_HOME': gradle.gradleUserHomeDir
+    project {
+        jdkName = jdkVersion
+        languageLevel = jdkVersion
+    }
+    module {
+        inheritOutputDirs = false
+        outputDir = file("$buildDir/classes/main/")
+    }
+}
+
+subprojects {
+    apply plugin: 'java'
+    apply plugin: 'groovy'
+    apply plugin: 'org.springframework.boot'
+    apply plugin: 'io.spring.dependency-management'
+
+    [compileJava, compileTestJava, javadoc]*.options*.encoding = defaultEncoding
+
+    sourceCompatibility = jdkVersion
+    targetCompatibility = jdkVersion
+
+    task sourceJar(type: Jar, dependsOn:classes) {
+        classifier = 'sources'
+        from sourceSets.main.allSource
+    }
+
+    artifacts {
+        archives sourceJar
+    }
+
+    test {
+        // repositoryパッケージのユニットテストはDBアクセスするため、タスクから除外
+        exclude '**/repository/**'
+        useJUnitPlatform()
+    }
+
+    javadoc {
+        options.charSet = defaultEncoding
+    }
+
+    eclipse {
+        project.natures.clear()
+        project.buildCommands.clear()
+        project {
+           natures 'org.eclipse.jdt.core.javanature'
+           buildCommand 'org.eclipse.jdt.core.javabuilder'
+        }
+        
+        classpath {
+            file.whenMerged { cp ->
+                cp.entries.findAll {
+                    it instanceof org.gradle.plugins.ide.eclipse.model.SourceFolder && it.path.startsWith('src/test/')
+                }*.output = sourceSets.test.output.classesDirs.getSingleFile().path - (projectDir.path + File.separator)
+                cp.entries.findAll {
+                    it instanceof org.gradle.plugins.ide.eclipse.model.Library || it instanceof org.gradle.plugins.ide.eclipse.model.SourceFolder
+                }.each {
+                    if (it.entryAttributes['gradle_used_by_scope'] == 'test') {
+                        it.entryAttributes['test'] = 'true'
+                    }     
+                }
+            }
+        }
+    }
+
+    repositories {
+        mavenCentral()
+    }
+
+    dependencies {
+        compile 'org.projectlombok:lombok:1.18.2'
+        compile 'nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect'
+        compile 'org.springframework.data:spring-data-commons'
+        compile 'org.springframework.boot:spring-boot-starter-security'
+        compile 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.6.1'
+        compile 'org.apache.commons:commons-lang3:3.12.0'
+        compile 'org.springframework.session:spring-session-core'
+        compile 'org.springframework.boot:spring-boot-starter-data-redis'
+        compile 'org.springframework.session:spring-session-data-redis'
+        compile(group: 'org.springframework.boot', name: 'spring-boot-starter-mail')
+                {
+                    exclude group: 'com.sun.mail', module: 'jakarta.mail'
+                }
+        compile 'com.sun.mail:javax.mail:1.5.4'
+        compile 'org.springframework.boot:spring-boot-starter-actuator'
+        compile 'org.springframework.security:spring-security-oauth2-client'
+        compile 'org.springframework.security:spring-security-oauth2-jose'
+        compile('org.springframework:spring-test:2.5')
+                {
+                    exclude group: 'junit', module: 'junit'
+                }
+        compile 'org.apache.commons:commons-csv:1.1'
+        compile 'commons-io:commons-io:2.4'
+        compile 'commons-beanutils:commons-beanutils:1.9.2'
+        compile 'com.google.guava:guava:19.0-rc2'
+        compile 'joda-time:joda-time:2.9.1'
+        compile 'org.springframework.data:spring-data-jpa'
+        compile 'org.apache.httpcomponents:httpclient'
+        compile 'com.amazonaws:aws-java-sdk-s3:1.11.344'
+        compile 'net.lingala.zip4j:zip4j:1.3.2'
+        compile 'org.hashids:hashids:1.0.3'
+
+        compile 'org.bytedeco:javacv-platform:1.5.5'
+        compile 'com.opencsv:opencsv:5.5.2'
+        compile 'org.jsoup:jsoup:1.15.1'
+        compile 'com.googlecode.juniversalchardet:juniversalchardet:1.0.3'
+
+        testCompile('org.springframework.boot:spring-boot-starter-test')
+                {
+                    exclude group: 'junit', module: 'junit'
+                }
+        testCompile('org.spockframework:spock-spring:1.0-groovy-2.4')
+                {
+                    exclude group: 'junit', module: 'junit'
+                }
+        testImplementation 'org.junit.jupiter:junit-jupiter:5.5.2'
+    }
+}
+
+project(':generated') {
+
+    jar.enabled=true
+    ///////////////////////////////////////////////////////////////////////
+    // entity を自動生成するためのタスク START
+    // スキーマ変更時に実行するもので、ビルドプロセスには含まない
+    // maven が必要 TODO gradle にしたい
+    ///////////////////////////////////////////////////////////////////////
+
+    task generateEntity(dependsOn: [ 'hbm2java', 'modifyEntities' ])
+
+    task hbm2java(type: Exec) {
+        if (Os.isFamily(Os.FAMILY_WINDOWS)) {
+            commandLine 'cmd', '/c', 'mvn hibernate3:hbm2java'
+        } else {
+            commandLine 'mvn', 'hibernate3:hbm2java'
+        }
+    }
+
+    task modifyEntities << {
+        // 暗号化するカラムはここで定義する
+        def encryptColumns = [
+                user : [
+                        'email'
+                ],
+                client : [
+                        'staff_name', 'staff_name_kana', 'staff_division', 'staff_position',
+                        'tel', 'fax', 'address1', 'address2'
+                ],
+                model : [
+                        'youtube_url', 'blog_url', 'last_name', 'first_name', 'last_name_kana', 'first_name_kana', 'address1','address2','zip','tel','instagram_account','twitter_url','instagram_url','profile'
+                ],
+                subscriber : [
+                        'subscriber_status_text', 'last_name', 'first_name', 'nickname', 'age', 'email',
+                        'tel', 'zip',  'address'
+                ],
+                message : [
+                        'message'
+                ],
+                agency : [
+                        'email'
+                ],
+                model_sub_profile : [
+                        'protector_name','protector_address','protector_tel','protector_email'
+                ]
+        ]
+
+        def toSnakeCase = { text ->
+            return text.replaceAll( /([A-Z])/, /_$1/ ).toLowerCase().replaceAll( /^_/, '' )
+        }
+
+        def toCamelCase = {  text ->
+            return text.replaceAll( "(_)([A-Za-z0-9])", { arr -> arr[2].toUpperCase() } )
+            // return capitalized ? capitalize(text) : text
+        }
+
+        def getClassDefLine = { lines ->
+            return IntStream.range(0, lines.size())
+                    .filter({i -> lines.get(i).startsWith('public class ')})
+                    .findFirst()
+                    .getAsInt()
+        }
+
+        // 暗号化するカラムに対し、@Convert アノテーションを追加
+        def addAnnotationForEncryption = { table, lines ->
+            if (encryptColumns[table]) {
+                def index = 2
+                lines.add(index++, "import javax.persistence.Converts;")
+                lines.add(index++, "import javax.persistence.Convert;")
+                lines.add(index, "import jp.cloudcasting.bijin.common.crypto.CryptoConverter;")
+
+                index = getClassDefLine(lines)
+                lines.add(index++, "@Converts({")
+                encryptColumns[table].forEach({column ->
+                    lines.add(index++, "    @Convert(attributeName = \"${toCamelCase(column)}\", converter = CryptoConverter.class),")
+                })
+                lines.add(index, "})")
+            }
+        }
+
+        // 暗号化するカラムのリストをクラス内に追加
+        def addColumnListForEncryption = { table, lines ->
+            def index = getClassDefLine(lines)
+            lines.set(index, lines.get(index).replace('java.io.Serializable', 'java.io.Serializable, CryptColumns'))
+            index += 2
+            if (encryptColumns[table]) {
+                lines.add(index++, '    public static java.util.List<String> CRYPT_COLUMNS = com.google.common.collect.ImmutableList.of(')
+                lines.add(index++, '            "' + String.join('","', encryptColumns[table].stream().map(toCamelCase).collect(Collectors.toList())) + '");')
+            } else {
+                lines.add(index++, '    public static java.util.List<String> CRYPT_COLUMNS = java.util.Collections.emptyList();')
+            }
+
+            lines.add(index++, '    @Override')
+            lines.add(index,   '    public java.util.List<String> cryptColumns() { return CRYPT_COLUMNS; }')
+        }
+
+        // カスケードタイプ変更 CascadeType.All -> {CascadeType.REMOVE,CascadeType.MERGE,CascadeType.REFRESH,CascadeType.DETACH}
+        def replaceCascadeType = { table, lines ->
+            lines.eachWithIndex { line, index -> lines.set(index, line.replace('CascadeType.ALL', '{CascadeType.REMOVE,CascadeType.MERGE,CascadeType.REFRESH,CascadeType.DETACH}')) }
+        }
+
+        def addAnnotation = { path ->
+            def table = toSnakeCase(path.getFileName().toString().replace('.java',''))
+            def fileInputStream = Files.lines(path)
+            def lines = fileInputStream.collect(Collectors.toList())
+            fileInputStream.close()
+            addAnnotationForEncryption(table, lines)
+            addColumnListForEncryption(table, lines)
+            replaceCascadeType(table, lines)
+            Files.write(path, lines)
+        }
+
+        def entityDirPath = project.getProjectDir().toPath().resolve('src/main/java/jp/cloudcasting/bijin/common/entity')
+        Files.walk(entityDirPath, Integer.MAX_VALUE)
+                .filter({ path -> path.toString().endsWith('.java') })
+                .filter({ path -> !path.toString().endsWith('CryptColumns.java') })
+                .forEach({ path -> addAnnotation(path) })
+    }
+
+    ///////////////////////////////////////////////////////////////////////
+    // entity を自動生成するためのタスク END
+    ///////////////////////////////////////////////////////////////////////
+
+    dependencies {
+        compile 'org.springframework.boot:spring-boot-starter-data-jpa'
+        runtime 'mysql:mysql-connector-java'
+    }
+}
+
+project(':bcc') {
+
+    apply plugin: 'com.diffplug.gradle.spotless'
+    spotless {
+        // Apply style to code v2
+        java {
+            target 'src/*/java/jp/cloudcasting/bijin/v2/**/*.java'
+
+            prettier(["prettier": "2.8.8", "prettier-plugin-java": "latest"])
+                    .config(["tabWidth": 4, "printWidth": 120])
+
+            removeUnusedImports()
+            trimTrailingWhitespace()
+            endWithNewline()
+        }
+    }
+
+    jar.enabled=false
+    ///////////////////////////////////////////////////////////////////////
+    // js をビルドして head.html に設定するためのタスク START
+    ///////////////////////////////////////////////////////////////////////
+
+    def projectPath = project.getProjectDir().toPath()
+
+    // minify 用プラグイン ______start
+    apply plugin: 'js'
+    javascript.source {
+        prod {
+            js {
+                srcDir projectPath.resolve('src/main/resources/static/js').toString()
+                include '**/*.js'
+                exclude '**/*.min.js'
+            }
+        }
+    }
+    combineJs {
+        source = javascript.source.prod.js.files
+        dest = file("${buildDir}/resources/main/static/js/all.js")
+    }
+    minifyJs {
+        source = combineJs
+        dest = file("${buildDir}/resources/main/static/js/all.min.js")
+        closure {
+            warningLevel = 'QUIET'
+        }
+    }
+//     minify 用プラグイン ______end
+
+    // head.html の js 参照を設定する関数
+    def replaceHtmlScript = { files, dev, appType ->
+        def headHtmlPath = projectPath.resolve("src/main/resources/templates/${appType}/common/head.html")
+        def fileInputStream = Files.lines(headHtmlPath)
+        def lines = fileInputStream.filter({ line -> !(
+                line.contains('<script th:src="@{/js/') ||
+                        line.contains('generated by gradle bcc') ||
+                        line.contains('</head>') ||
+                        line.contains('</html>')) })
+                .map({ line ->
+                    dev ? line.replace('.min.js', '.js') :
+                    !line.contains('.min.js') && !line.contains('-min.js') ? line.replace('.js', '.min.js') : line })
+                .collect(Collectors.toList())
+        fileInputStream.close()
+        lines.add('    <!-- generated by gradle bcc:buildScript :: START -->')
+        files.forEach({file -> lines.add('    <script th:src="@{' + file + '}" />')})
+        lines.add('    <!-- generated by gradle bcc:buildScript :: END -->')
+        lines.add('</head>')
+        lines.add('</html>')
+
+        Files.write(headHtmlPath, lines)
+    }
+
+    // スクリプトビルド
+    def buildScript = { appType ->
+      def jsPath = projectPath.resolve("src/main/resources/static/js/${appType}")
+      def files = Files
+              .walk(jsPath, Integer.MAX_VALUE)
+              .filter({path -> path.toString().endsWith('.js')})
+              .map({path -> path.toString().replace(jsPath.toString(), "/js/${appType}")})
+      // for windows
+      if (File.separator == '\\') {
+          files = files.map({file -> file.replaceAll('\\\\', '/')})
+      }
+
+      def list = files.collect(Collectors.toList())
+      def mainJs = list.find {path -> path.equals('/js/app.js')} // app.js を先頭にする
+      list.remove(mainJs)
+      list.add(0, mainJs)
+      replaceHtmlScript(list.stream(), true, appType)
+    }
+
+    // スクリプトビルドタスク dev
+    task buildScriptForDev << {
+        //buildScript('admin')
+        //buildScript('client')
+        //buildScript('model')
+    }
+
+    configure(buildScriptForDev) {
+        group = 'build'
+        description = 'bcc/src/main/resources/static/js 以下の js ファイルを head.html に登録する'
+    }
+
+    // スクリプトビルドタスク product
+    task buildScriptForProd(dependsOn: [ 'combineJs', 'minifyJs' ]) << {
+        replaceHtmlScript(['/js/all.min.js'], false, 'admin')
+        replaceHtmlScript(['/js/all.min.js'], false, 'client')
+        replaceHtmlScript(['/js/all.min.js'], false, 'model')
+    }
+
+    configure(buildScriptForProd) {
+        group = 'build'
+        description = 'bcc/src/main/resources/static/js 以下の js ファイルを圧縮して head.html に登録する'
+    }
+
+    processResources {
+        dependsOn (project.env == 'main' ? 'buildScriptForDev' : 'buildScriptForProd')
+    }
+
+	//uploadをjavaのplugin処理から除外
+	sourceSets {
+		main {
+			java {
+				srcDir 'src/java'
+			}
+			resources {
+				srcDir 'src/resources'
+				exclude '**/uploaded/'
+			}
+		}
+	}
+
+    ///////////////////////////////////////////////////////////////////////
+    // js をビルドして head.html に設定するためのタスク END
+    ///////////////////////////////////////////////////////////////////////
+    apply plugin: "application"
+
+    mainClassName = "jp.cloudcasting.bijin.BCCMain"
+
+    task bootBcc(group: 'application', description: 'Boot run bcc application.') {
+        doFirst {
+            bootRun {
+                systemProperty 'spring.profiles.active', 'product'
+                jvmArgs = ['-Xms256m', '-Xmx1024m', '-Xmn512m']
+            }
+        }
+    }
+    distTar.enabled=false
+    distZip.enabled=false
+    bootDistTar.enabled=false
+    bootDistZip.enabled=false
+    bootBcc.finalizedBy bootRun
+
+    dependencies {
+        compile project(':generated')
+        compile 'org.springframework.boot:spring-boot-starter-web'
+        compile 'org.springframework.boot:spring-boot-starter-thymeleaf'
+        compile 'org.thymeleaf.extras:thymeleaf-extras-springsecurity5:3.0.4.RELEASE'
+
+        // javascript libraries
+        // @see http://www.webjars.org/
+        compile 'org.webjars.bower:angular:1.8.2'
+        compile 'org.webjars.bower:angular-resource:1.8.0'
+        compile 'org.webjars.bower:angular-route:1.8.0'
+        compile 'org.webjars:underscorejs:1.8.3'
+        compile 'org.webjars:angular-ui-bootstrap:0.13.3'
+        // compile 'org.webjars.bower:angular-block-ui:0.2.0'
+        compile files('webjar/angular-block-ui-0.2.0.jar')
+        compile 'org.webjars.bower:angular-i18n:1.8.0'
+        compile 'org.webjars.bower:angular-animate:1.8.0'
+        compile 'org.webjars.bower:angular-sanitize:1.8.0'
+        compile 'org.webjars.bower:momentjs:2.10.6'
+        compile 'org.webjars:ngStorage:0.3.0'
+        // compile 'org.webjars.bower:slick-carousel:1.6.0'
+        compile files('webjar/slick-carousel-1.6.0.jar')
+        // compile 'org.webjars.bower:imgLiquid:0.9.944'
+        compile files('webjar/imgLiquid-0.9.944.jar')
+        compile 'org.webjars.bower:autosize:3.0.15'
+        // compile 'org.webjars.bower:angular-slick:0.1.17'
+        compile files('webjar/angular-slick-0.1.17.jar')
+        compile 'org.webjars.bower:qrcode:1.0.2'
+        // compile 'org.webjars.bower:angular-qr:0.2.0'
+        compile files('webjar/angular-qr-0.2.0.jar')
+        compile 'org.webjars.bower:github-com-aFarkas-lazysizes:2.0.7'
+
+        // @see https://mvnrepository.com/artifact/
+        compile group: 'org.json', name: 'json', version: '20160810'
+        compile group: 'com.github.scribejava', name: 'scribejava-apis', version: '2.1.0'
+        compile group: 'com.sachinhandiekar', name: 'jInstagram', version: '1.1.9'
+//	compile group: 'com.google.oauth-client', name: 'google-oauth-client', version: '1.8.0-beta'
+	compile group: 'org.apache.oltu.oauth2', name: 'org.apache.oltu.oauth2.client', version: '1.0.0'
+
+        // Swagger
+        compile 'org.springdoc:springdoc-openapi-ui:1.7.0'
+
+        // Validation
+        compile 'org.springframework.boot:spring-boot-starter-validation'
+    }
+}
+
+///////////////////////////////////////////////////////////////////////
+// 暗号化/復号化をコマンド実行するためのタスク START
+///////////////////////////////////////////////////////////////////////
+
+def cryptoInstance() {
+    def engine = new GroovyScriptEngine(["${project(':generated').projectDir.absolutePath}/src/main/java"] as String[])
+    def cryptoClass = engine.loadScriptByName('jp/cloudcasting/bijin/common/crypto/Crypto.java')
+    def cryptoInstance = cryptoClass.newInstance()
+    return cryptoInstance
+}
+
+task crypt << {
+    configurations {
+        addToClassLoader
+    }
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        addToClassLoader 'org.springframework.boot:spring-boot-starter-security'
+        addToClassLoader 'org.apache.commons:commons-lang3:3.12.0'
+    }
+    URLClassLoader loader = GroovyObject.class.classLoader
+    configurations.addToClassLoader.each {File file ->
+        loader.addURL(file.toURL())
+    }
+    if (project.hasProperty('encrypt')) {
+        println cryptoInstance().encrypt(encrypt)
+    } else if (project.hasProperty('decrypt')) {
+        println cryptoInstance().decrypt(decrypt)
+    } else {
+        println 'Usage: gradlew crypt -Pencrypt=src-text'
+        println 'or'
+        println 'Usage: gradlew crypt -Pdecrypt=dst-data'
+    }
+}
+
+///////////////////////////////////////////////////////////////////////
+// 暗号化/復号化をコマンド実行するためのタスク END
+///////////////////////////////////////////////////////////////////////
+
+buildscript {
+    repositories {
+        mavenCentral()
+        jcenter()
+        maven {
+            url "https://plugins.gradle.org/m2/"
+        }
+    }
+    dependencies {
+        classpath 'org.springframework.boot:spring-boot-gradle-plugin:2.0.2.RELEASE'
+//        classpath 'io.spring.gradle:dependency-management-plugin:1.0.11.RELEASE'
+        // classpath 'org.springframework:springloaded:1.2.4.RELEASE' // TODO: spring version
+        classpath 'com.eriwen:gradle-js-plugin:2.14.1'
+        classpath "gradle.plugin.com.virgo47.gradle:ClasspathJar:1.0.0"
+        classpath "com.diffplug.spotless:spotless-plugin-gradle:4.5.1"
+    }
+}
+
+apply plugin: "com.virgo47.ClasspathJar"
+apply plugin: 'io.spring.dependency-management'

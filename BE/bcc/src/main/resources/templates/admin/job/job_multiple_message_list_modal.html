@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="job_multiple_message_list_modal">
+  <style>
+    .multiple-message-list-content img{
+      height: 100%;
+      padding: 10px;
+      background-position: center ;
+      background-size:cover;
+      border-radius: 50%;
+    }
+    .multiple-message-list-content .bulk-checkframe{
+      display: flex;
+      height: 40px;
+      margin-bottom: 10px;
+      font-size: 1.25em;
+      width: 100%;
+      max-width: 150px;
+    }
+    .multiple-message-list-content .select-countframe{
+      font-size: 1.25em;
+    }
+    .multiple-message-list-content .bulk-checkframe .bulk-operationframe__checkbox{
+      width: 100%;
+      display: flex;
+      align-items: center;
+    }
+    .multiple-message-list-content .bulk-checkframe .bulk-operationframe__checkbox p{
+      margin-left: 5px;
+    }
+    .multiple-message-list-content .cast-list-block ul {
+      list-style: none;
+      overflow-y:scroll;
+      height: 450px;
+    }
+    .multiple-message-list-content .cast-list-block ul li {
+      margin: 0px 5px;
+      height: 90px;
+    }
+    .multiple-message-list-content .cast-list-block ul {
+      margin: 0;
+      padding-inline-start: 0;
+      border: 1px solid #dddddd;
+    }
+    .multiple-message-list-content .cast-list-block ul li div {
+      height: 100%;
+    } 
+    .multiple-message-list-content .cast-list-block ul li div a {
+      text-decoration:none;
+      font-size: 16px;
+      color: #48485a;
+    }
+    .multiple-message-list-content p {
+      margin: 0;
+    }
+    .multiple-message-list-content input[type=checkbox] {
+      margin: 0;
+    }
+    
+    .multiple-message-list-content .cast-list-block ul li>div {
+      display: flex;
+      border-bottom: 1px solid #dddddd;
+    }
+
+    .multiple-message-list-content .cast-list-block ul li>div>div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+    .multiple-message-list-content .cast-list-block ul li>div>div:nth-of-type(1) {
+      width: 10%;
+    }
+    .multiple-message-list-content .cast-list-block ul li>div>div:nth-of-type(2) {
+      width: 20%;
+    }
+    .multiple-message-list-content .cast-list-block ul li>div>div:nth-of-type(3) {
+      width: 40%;
+    }
+    .multiple-message-list-content .cast-list-block ul li>div>div:nth-of-type(4) {
+      width: 30%;
+    }
+    .multiple-message-list-content .cast-list-block ul li>div>div:nth-of-type(4) p {
+      font-size: 12px;
+      color: #858b94;
+      border-radius: 3px;
+      border: 1px solid #dddddd;
+      padding: 1.25rem;
+      width: 90%;
+      max-height: 100%;
+      text-align:center;
+    }
+    /* フッターボタン */
+    .multiple-message-list-content .modal-footer>div {
+      display: flex;
+      width: 100%;
+      justify-content: space-between !important;
+    }
+    .choose-receiver {
+      margin-left: 80px;
+    }
+
+    input[type='radio'] {
+      transform: scale(2);
+    }
+
+    .receiver-text {
+      font-size: 12px;
+      font-weight: 300;
+      color: grey;
+    }
+
+      .choose-receiver-button {
+          width: 20px;
+          height: 20px;
+      }
+
+      .text-container {
+          display: flex;
+          padding: 2px 2px 2px 4px;
+      }
+
+      .receiver {
+          display: flex;
+      }
+
+      .choose-receiver-button {
+          cursor: pointer;
+      }
+
+      .offer-name {
+          font-size: 1.25em;
+          display: flex;
+          margin-left: 175px;
+      }
+
+  </style>
+<script type="text/ng-template" id="job_multiple_message_list_modal">
+<div class="multiple-message-list-content block">
+  <div class="modal-header">一括メッセージ キャスト選択</div>
+  <div class="modal-body" ng-init="ctrl.init()">
+    <!-- ヘッダーパーツ　ブロック -->
+      <div style="display: flex">
+          <div class="frame-container">
+              <div class="select-countframe">
+                  <p>選択中のキャスト：<span>{{ctrl.selectedCount}}名</span></p>
+              </div>
+              <div class="bulk-checkframe">
+                  <div class="bulk-operationframe__checkbox">
+                      <input type="checkbox" class="" id="underreview" ng-model="ctrl.underreview"
+                             ng-init="ctrl.underreview = false"/>
+                      <label for="underreview"></label>
+                      <p>検討中</p>
+                  </div>
+                  <div class="bulk-operationframe__checkbox">
+                      <input type="checkbox" class="" id="passed" ng-model="ctrl.passed" ng-init="ctrl.passed = false"/>
+                      <label for="passed"></label>
+                      <p>合格</p>
+                  </div>
+              </div>
+          </div>
+          <div class="choose-receiver">
+              <div class="receiver" style="padding-bottom: 7px;">
+                  <img class="choose-receiver-button" src="/images/admin/radio-button-on.png" style="padding: 0"
+                       ng-if="ctrl.receiver == 2"/>
+                  <img class="choose-receiver-button" src="/images/admin/radio-button-off.png"
+                       ng-click="ctrl.receiver = 2" style="padding: 0" ng-if="!(ctrl.receiver == 2)"/>
+                  <div class="text-container">
+                      <span class="receiver-text">キャストへ送信</span>
+                  </div>
+              </div>
+              <div class="receiver">
+                  <img class="choose-receiver-button" src="/images/admin/radio-button-on.png" style="padding: 0"
+                       ng-if="ctrl.receiver == 1"/>
+                  <img class="choose-receiver-button" src="/images/admin/radio-button-off.png"
+                       ng-click="ctrl.receiver = 1" style="padding: 0" ng-if="!(ctrl.receiver == 1)"/>
+                  <div class="text-container">
+                      <span class="receiver-text">クライアントへ送信</span>
+                  </div>
+              </div>
+          </div>
+          <div class="offer-name">
+              <div>オファー名: &nbsp; </div>
+              <div style="width: 200px; word-break: break-all">{{ctrl.job.jobName}}</div>
+          </div>
+      </div>
+    <!-- キャスト一覧ブロック -->
+    <div class="cast-list-block">
+      <ul>
+        <li ng-repeat="subscriber in ctrl.subscribers">
+          <div>
+            <!-- チェックボックス　ブロック -->
+            <div>
+              <input type="checkbox" class="" id="checkSubscriber{{subscriber.id}}" ng-model="ctrl.subscriberForm.checkSubscriber[subscriber.id]" ng-checked="ctrl.selectedCastCount()" ng-init="ctrl.subscriberForm.checkSubscriber[subscriber.id] = false" />
+              <label for="checkSubscriber{{subscriber.id}}"></label>
+            </div>
+
+            <!-- キャストイメージ　ブロック -->
+            <div>
+              <img ng-src="{{subscriber.imagePath}}" alt="" />
+            </div>
+
+            <!-- キャスト名　ブロック -->
+            <div>
+              <a>{{subscriber.nickname}}</a>
+            </div>
+            
+            <!-- Offerステータス　ブロック -->
+            <div>
+              <p>{{ctrl.getSubscriberStatusText(subscriber.subscriberStatus, subscriber.settlementOrder)}}</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <!-- フッターパーツ　ブロック -->
+  <div class="modal-footer">
+    <div>
+      <a class="btn btn-white" ng-click="ctrl.dismiss()">キャンセル</a>
+      <a class="btn" ng-class="ctrl.isButtonDisabled ? 'btn-gray' : 'btn-pink'" ng-click="ctrl.openMultipleMessageEditModal()">一括メッセージの作成</a>
+    </div>
+  </div>
+</div>
+</script>
+</div>
+</body>
+</html>

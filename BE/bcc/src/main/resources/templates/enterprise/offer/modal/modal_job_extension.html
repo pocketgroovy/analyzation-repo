@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="modal_job_extension">
+			<link rel="stylesheet" href="/css/enterprise/modal_job_extension.css" />
+			<script type="text/ng-template" id="modal_job_extension">
+				<div class="area-modal area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+						<h2 class="area-modal__h">選考結果発表日延長</h2>
+					</div>
+
+					<form class="prt-postpone" name="forms.form" novalidate="">
+						<p class="prt-postpone__text">選考結果発表日を延長します。<br />選考結果発表日を選んで下さい。</p>
+						<div class="prt-postpone2col">
+							<div class="prt-postpone2col__col">
+								<p class="prt-postpone2col__title">選考結果発表日</p>
+								<span class="" ng-show="forms.form.selectionAnnouncementDate.$error.required" >（必須）</span>
+								<span class="" ng-show="forms.form.selectionAnnouncementDate.$error.oldDate" >（過去の日付エラー）</span>
+							</div>
+							<div class="prt-postpone2col__col" style="display: flex; align-items: center;">
+								<div>
+									<input type="text" class="" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.selectionAnnouncementDate" ng-required="true" is-open="ctrl.selectionAnnouncementDateOpen" name="selectionAnnouncementDate" min-date="ctrl.job.recruitmentEndDatetime" max-date="ctrl.maxDateRecruit"valid-date="" />
+									<button type="button" class="" ng-click="ctrl.datePicker($event, 'selectionAnnouncementDateOpen')" max-date=""><i class="glyphicon glyphicon-calendar"></i></button>
+								</div>
+								<div style="margin-left: 10px;">
+									<p style="color: #333; font-size: 12px; text-align: left;">19時まで</p>
+								</div>
+							</div>
+						</div><!-- .prt-postpone2col -->
+						<p class="prt-formlistflexbox__alert selectionAnnouncementDateAlert1" ng-show="ctrl.checkSelectionAnnouncementDateForWorkStartDate">選考結果発表日は稼働開始日より前の日付を設定してください。</p>
+						<p class="prt-formlistflexbox__alert selectionAnnouncementDateAlert1" ng-show="ctrl.checkSelectionAnnouncementDateForRecruitmentEndDate">選考結果発表日は締切日時より後の日時を設定してください。</p>
+						<p class="prt-postpone__text selectionAnnouncementDateAlert" style="text-align: left; font-family: 'HiraginoSans-W3'; width: 100%; line-height: 1.42; color: #bf0000; padding: 10px 8px 12px 19px; border-radius: 6px; background-color: rgba(235, 145, 170, 0.19); font-size: 12px; margin-top: 10px;">
+							&lt;注意&gt;<br/>
+								■全応募者の選考結果発表日を延長します。<br/>
+								キャストはスケジュールをキープして選考結果をお待ちです。<br/>
+								選考結果発表日を延長した場合、 他のお仕事の調整に影響し 「辞退」の可能性が高くなります。<br/>
+								予めご了承くださいませ。<br/><br/>
+
+								■選考時間は設定した日付の19時までです。<br/>
+								19時を過ぎると [未判定] のキャストは自動的に [不合格] となります。<br/>
+								設定した日付の19時までに全応募者の選考をお願いいたします。
+						</p>
+						<div class="prt-groupstatuseditbnr prt-groupstatuseditbnr--center">
+							<div class="prt-groupstatuseditbnr__item">
+								<div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--white">
+									<a href="javascript:void(0);" ng-click="ctrl.dismiss()">キャンセル</a>
+								</div>
+							</div>
+							<div class="prt-groupstatuseditbnr__item">
+								<div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--blue">
+									<a href="javascript:void(0);" ng-style="{ 'pointer-events' : forms.form.$invalid || ctrl.selectionAnnouncementDate >= ctrl.maxDateRecruit || ctrl.selectionAnnouncementDate < ctrl.job.recruitmentEndDatetime ? 'none' : '' }" ng-disabled="forms.form.$invalid || ctrl.selectionAnnouncementDate >= ctrl.maxDateRecruit || ctrl.selectionAnnouncementDate < ctrl.job.recruitmentEndDatetime" bootstrap-confirm="ctrl.save()" confirm-header="選考結果発表日延長" confirm-message="選考結果発表日を延長します。よろしいですか?">登録</a>
+								</div>
+							</div>
+						</div><!-- .prt-groupstatuseditbnr -->
+					</form><!-- .prt-postpone -->
+				</div><!-- .area-modal -->
+			</script>
+		</div>
+	<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

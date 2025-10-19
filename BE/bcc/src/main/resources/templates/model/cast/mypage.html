@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout_custom}" th:with="active='mypage'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/mypage.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='MypageController as ctrl' th:attr="ng-init='ctrl.init('+${auth}+','+${modelOne}+','+${skill}+','+${skillGenre}+','+${registCnt}+','+${todos}+');'" >
+		<article layout:fragment="contents" class="main" id="layout">
+			<a href="#" class="mypage-gototop pc"></a>
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+			<div class="area-all">
+				<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.10.0/css/lightbox.min.css" />
+				<div class="area-pc" ng-cloak="">
+					<div class="mypage-container">
+						<div class="mypage-container__inner" ng-cloak="">
+							<div class="mypage-main">
+								<div class="mypage-main-red" th:if="${!hasBankAccount}" ng-if="!ctrl.auth.agencyCode" >
+									<div class="mypage-main-red__left">
+										<p class="mypage-main-red__title">振込先（支払先）口座のご登録はお済みですか？</p>
+										<p class="mypage-main-red__text">振込先が未定です。口座情報をご登録ください。</p>
+									</div>
+									<div class="mypage-orangebtn"><a href="#" ng-click="ctrl.changePage('/cast/bank')" class="btn-icon">振込口座設定</a></div>
+								</div>
+								<!--/*
+								<div class="mypage-main-red">
+									<div class="mypage-main-red__left">
+										<p class="mypage-main-red__title">令和 1年分 報酬、料金、契約金及び賞金の支払調書</p>
+										<p class="mypage-main-red__text">対象期間：2018/01/01〜2018/12/31</p>
+									</div>
+									<div class="mypage-orangebtn"><a href="#">支払調書を確認する</a></div>
+								</div>
+								*/-->
+								<ul class="mypage-main-tab" >
+									<li class="mypage-main-tab__list mypage-main-tab__list--todo" ng-class="{'current': ctrl.contentType == 1 }"><a href="javascript:void(0)" ng-click="ctrl.contentType = 1">ToDo</a></li>
+									<li class="mypage-main-tab__list mypage-main-tab__list--news" ng-class="{'current': ctrl.contentType == 2 }"><a href="javascript:void(0)" ng-click="ctrl.contentType = 2">お知らせ</a></li>
+								</ul>
+								<div class="mypage-main-todo" ng-show="ctrl.contentType == 1">
+									<ul class="mypage-main-todo__list-beginner">
+										<li class="mypage-main-todo__list-beginner__item" ng-repeat="todo in ctrl.todoList" >
+											<a ng-click="ctrl.todoLink(todo)">
+												<div class="mypage-main-todo__list-beginner__item__img">
+													<img ng-src="{{todo.imagePath}}" alt="" />
+												</div>
+												<div class="mypage-main-todo__list-beginner__item__list-right">
+													<p class="mypage-main-todo__list-beginner__item__title">{{todo.title}}</p>
+													<p class="mypage-main-todo__list-beginner__item__content">{{todo.detail}}</p>
+												</div>
+											</a>
+										</li>
+									</ul>
+									<div class="mypage-main-todo__btn"><a href="javascript:void(0)" ng-click="ctrl.changePage('cast/todo')">ToDo一覧を見る</a></div>
+								</div>
+								<div class="mypage-main-news" ng-show="ctrl.contentType == 2">
+									<ul class="mypage-main-news__list">
+										<li class="mypage-main-news__list__item" th:each="notice : ${notices.content}">
+											<a href="" th:attr="ng-click='ctrl.openNoticeDetailModalTh(\''+${notice.id}+'\')'">
+												<div class="mypage-main-news__list__item__img"></div>
+												<div class="mypage-main-news__list__item__list-right">
+													<p class="mypage-main-news__list__item__date" th:text="${#dates.format(notice.startDisplayDatetime,'yyyy.M.d')}"></p>
+													<p class="mypage-main-news__list__item__content" th:text="${notice.title}"></p>
+												</div>
+											</a>
+										</li>
+									</ul>
+									<div class="mypage-main-news__btn"><a href="#" ng-click="ctrl.changePage('/cast/notice')">お知らせ一覧を見る</a></div>
+								</div>
+
+								<ul class="mypage-main-banner pc">
+									<li class="mypage-main-banner__list"><a href="javascript:void(0)" ng-click="ctrl.changePage('cast/setting')"><img src="/images/model/bnr-setting.png" srcset="/images/model/bnr-setting.png 1x,/images/model/bnr-setting@2x.png 2x" width="248" height="140" alt="各種設定" />
+									<li class="mypage-main-banner__list"><a href="javascript:void(0)" ng-click="ctrl.changePage('cast/skilllist')"><img src="/images/model/bnr-skill.png" srcset="/images/model/bnr-skill.png 1x,/images/model/bnr-skill@2x.png 2x" width="248" height="140" alt="スキルの編集" /></a></li>
+									<li class="mypage-main-banner__list"><a href="javascript:void(0)" ng-click="ctrl.changePage('cast/setting/line')"><img src="/images/model/bnr-line.png" srcset="/images/model/bnr-line.png 1x,/images/model/bnr-line@2x.png 2x" width="248" height="140" alt="LINE通知設定" /></a></li>
+									<li class="mypage-main-banner__list"><a href="https://cast-guide.cloudcasting.jp/" target="_blank"><img src="/images/model/bnr-guide.png" srcset="/images/model/bnr-guide.png 1x,/images/model/bnr-guide@2x.png 2x" width="248" height="140" alt="ご利用ガイド" /></a></li>
+								</ul>
+
+								<div class="mypage-main-picsns">
+									<div class="cast-sidebar-castindex sp">
+										<div class="cast-sidebar-castindex__pic">
+											<div class="cast-sidebar-castindex__thumb usrimg_c" style="background-image: url('{{ctrl.auth.imagePath}}');"></div>
+											<div class="cast-sidebar-castindex__thumb-btn" ng-if="ctrl.auth.productionId != null" style="background-image: url('{{ctrl.productionIconUrl}}');"></div>
+											<div class="cast-sidebar-castindex__thumb-btn" ng-if="!ctrl.auth.productionId == null"></div>    
+										</div>
+										<div class="cast-sidebar-castindex__mydate">
+											<h4 class="cast-sidebar-castindex__name">{{ctrl.model.name}}</h4>
+											<p class="cast-sidebar-castindex__code">プロフィールコード：{{ctrl.model.profileCode}}</p>
+										</div>
+									</div><!-- cast-sidebar-castindex -->
+									<div class="mypage-orangebtn sp"><a href="javascript:void(0);" ng-click="ctrl.changePage('cast/mypage/profile')" class="btn-icon">プロフィールを見る</a></div>
+
+									<div class="mypage-main-picsns__contents">
+										<p class="mypage-main-picsns__contents__text">宣材写真</p>
+										<div class="mypage-main-picsns__contents__center">
+											<div class="mypage-main-picsns__contents__main">
+												<div class="mypage-main-picsns__contents__pic" style="background-image: url('{{ctrl.model.bmsImageHash1}}');"></div>
+												<div class="mypage-main-picsns__contents__pic" style="background-image: url('{{ctrl.model.image2}}');"></div>
+												<div class="mypage-main-picsns__contents__pic" style="background-image: url('{{ctrl.model.image3}}');"></div>
+												<div class="mypage-main-picsns__contents__pic" style="background-image: url('{{ctrl.model.image4}}');"></div>
+											</div>
+											<div class="mypage-orangebtn"><a href="javascript:void(0)" ng-click="ctrl.changePage('cast/profile/image')" class="btn-icon">写真の更新</a></div>
+										</div>
+									</div>
+									<div class="mypage-main-picsns__contents">
+										<p class="mypage-main-picsns__contents__text">SNS</p>
+										<div class="mypage-main-picsns__contents__center">
+											<div class="mypage-main-picsns__contents__main">
+
+												<div class="mypage-main-picsns__contents__sns">
+													<div class="mypage-main-picsns__contents__sns__twitter on" ng-if="ctrl.model.twitterFollowerCount != null &amp;&amp; ctrl.model.twitterName!=null"><span class="num"><a ng-href="https://twitter.com/{{ctrl.model.twitterName}}" target="_blank">{{ctrl.model.twitterFollowerCount}}</a></span></div>
+													<div class="mypage-main-picsns__contents__sns__twitter" ng-if="ctrl.model.twitterFollowerCount != null &amp;&amp; ctrl.model.twitterName==null"><span class="num">{{ctrl.model.twitterFollowerCount}}</span></div>
+													<div class="mypage-main-picsns__contents__sns__twitter" ng-if="ctrl.model.twitterFollowerCount == null">なし</div>
+													<div class="mypage-main-picsns__contents__sns__instagram on" ng-if="ctrl.model.instagramFollowerCount != null &amp;&amp; ctrl.model.instagramAccount!=null"><span class="num"><a ng-href="https://www.instagram.com/{{ctrl.model.instagramAccount}}" target="_blank">{{ctrl.model.instagramFollowerCount}}</a></span></div>
+													<div class="mypage-main-picsns__contents__sns__instagram" ng-if="ctrl.model.instagramFollowerCount != null &amp;&amp; ctrl.model.instagramAccount==null"><span class="num">{{ctrl.model.instagramFollowerCount}}</span></div>
+													<div class="mypage-main-picsns__contents__sns__instagram" ng-if="ctrl.model.instagramFollowerCount == null">なし</div>
+												</div>
+												<div class="mypage-main-picsns__contents__sns">
+													<!-- TODO YOUTUBEアイコン設定 -->
+													<div class="mypage-main-picsns__contents__sns__youtube" ng-if="ctrl.model.sns == null">なし</div>
+													<div class="mypage-main-picsns__contents__sns__youtube on" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.youtubeChannelUrl != null &amp;&amp; ctrl.model.sns.youtubeChannelRegisteredCount != null"><span class="num"><a ng-href="{{ctrl.model.sns.youtubeChannelUrl}}" target="_blank">{{ctrl.model.sns.youtubeChannelRegisteredCount}}</a></span></div>
+													<div class="mypage-main-picsns__contents__sns__youtube" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.youtubeChannelUrl == null &amp;&amp; ctrl.model.sns.youtubeChannelRegisteredCount != null"><span class="num">{{ctrl.model.sns.youtubeChannelRegisteredCount}}</span></div>
+													<div class="mypage-main-picsns__contents__sns__youtube" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.youtubeChannelRegisteredCount == null">なし</div>
+													<!-- TODO TIKTOKアイコン設定 -->
+													<div class="mypage-main-picsns__contents__sns__tiktok" ng-if="ctrl.model.sns == null">なし</div>
+													<div class="mypage-main-picsns__contents__sns__tiktok on" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.tiktokUserId != null &amp;&amp; ctrl.model.sns.tiktokFollowerCount != null"><span class="num"><a ng-href="https://www.tiktok.com/@{{ctrl.model.sns.tiktokUserId}}" target="_blank">{{ctrl.model.sns.tiktokFollowerCount}}</a></span></div>
+													<div class="mypage-main-picsns__contents__sns__tiktok" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.tiktokUserId == null &amp;&amp; ctrl.model.sns.tiktokFollowerCount != null"><span class="num">{{ctrl.model.instagramFollowerCount}}</span></div>
+													<div class="mypage-main-picsns__contents__sns__tiktok" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.tiktokFollowerCount == null">なし</div>
+													<!-- TODO BLOGアイコン設定 -->
+													<div class="mypage-main-picsns__contents__sns__blog" ng-if="ctrl.model.blogUrl == null || ctrl.model.blogUrl == ''">なし</div>
+													<div class="mypage-main-picsns__contents__sns__blog on" ng-if="ctrl.model.blogUrl != null &amp;&amp; ctrl.model.blogUrl != ''"><span class="num"><a ng-href="{{ctrl.model.blogUrl}}" target="_blank">blog</a></span></div>
+												</div>
+											</div>
+											<div class="mypage-orangebtn"><a href="javascript:void(0);" ng-click="ctrl.changePageWithAnchor('/cast/profile/profile#setting-sns')" class="btn-icon">SNS更新</a></div>
+										</div>
+									</div>
+								</div>
+
+								<ul class="mypage-main-banner sp">
+									<li class="mypage-main-banner__list"><a href="javascript:void(0)" ng-click="ctrl.changePage('cast/setting')"><img src="/images/model/bnr-setting@2x.png" alt="各種設定" /></a></li>
+									<li class="mypage-main-banner__list"><a href="javascript:void(0)" ng-click="ctrl.changePage('cast/skilllist')"><img src="/images/model/bnr-skill@2x.png" alt="スキルの編集" /></a></li>
+									<li class="mypage-main-banner__list"><a href="javascript:void(0)" ng-click="ctrl.changePage('cast/setting/line')"><img src="/images/model/bnr-line@2x.png" alt="LINE通知設定" /></a></li>
+									<li class="mypage-main-banner__list"><a href="https://cast-guide.cloudcasting.jp/" target="_blank"><img src="/images/model/bnr-guide@2x.png" alt="ご利用ガイド" /></a></li>
+								</ul>
+
+								<div class="mypage-main-profile">
+									<p class="mypage-main-profile__h">プロフィール</p>
+									<ul class="mypage-main-profile__table">
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">キャッチコピー</p>
+											<div class="mypage-main-profile__td">{{ctrl.model.catchCopy}}</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">プロフィール詳細（略歴）</p>
+											<div class="mypage-main-profile__td" ng-bind-html="ctrl.model.myAppeal | nl2br"></div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">あなたが出演する<br class="pc" />【YouTube】動画のURL</p>
+											<div class="mypage-main-profile__td">
+												<div class="mypage-main-profile__media" ng-if="ctrl.model.youtubeUrl != null &amp;&amp; ctrl.model.youtubeUrl != ''">
+													<iframe width="320" height="180" th:src="|https://www.youtube.com/embed/${youtubeUrl}|" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="true"></iframe>
+												</div>
+											</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">活動実績</p>
+											<div class="mypage-main-profile__td">{{ctrl.model.experience}}</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">出演実績</p>
+											<div class="mypage-main-profile__td" ng-bind-html="ctrl.model.performance | nl2br">
+											</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">職業</p>
+											<div class="mypage-main-profile__td" ng-if="ctrl.model.occupation">{{ctrl.model.occupation}}</div>
+											<div class="mypage-main-profile__td" ng-if="!ctrl.model.occupation">---</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">身長</p>
+											<div class="mypage-main-profile__td" ng-if="ctrl.model.height">{{ctrl.model.height}}cm</div>
+											<div class="mypage-main-profile__td" ng-if="!ctrl.model.height">--- cm</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">体重</p>
+											<div class="mypage-main-profile__td" ng-if="ctrl.model.weight">{{ctrl.model.weight}}kg</div>
+											<div class="mypage-main-profile__td" ng-if="!ctrl.model.weight">--- kg</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">スリーサイズ</p>
+											<div class="mypage-main-profile__td">
+												<span>B {{ctrl.model.bust > 0 ? ctrl.model.bust : "--- "}}cm  </span>
+												<span>W {{ctrl.model.waist > 0 ? ctrl.model.waist : "--- "}}cm  </span>
+												<span>H {{ctrl.model.hip > 0 ? ctrl.model.hip : "--- "}}cm</span>
+											</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">足のサイズ</p>
+											<div class="mypage-main-profile__td">{{ctrl.model.shoeSize}} cm</div> <!-- HBLAB 20210326 Add shoe size -->
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">既婚未婚</p>
+											<div class="mypage-main-profile__td" ng-if="ctrl.model.hasMarriage != null">{{ctrl.hasMarriage(ctrl.model.hasMarriage)}}</div>
+											<div class="mypage-main-profile__td" ng-if="ctrl.model.hasMarriage == null">---</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">子ども</p>
+											<div class="mypage-main-profile__td" ng-if="ctrl.model.hasChild != null">{{ctrl.booleanToString(ctrl.model.hasChild)}}</div>
+											<div class="mypage-main-profile__td" ng-if="ctrl.model.hasChild == null">---</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">プロダクション所属</p>
+											<div class="mypage-main-profile__td">{{ctrl.productionCheck(ctrl.model.productionAffiliation)}}</div>
+										</li>
+										<li class="mypage-main-profile__list">
+											<p class="mypage-main-profile__th">プロフィール公開設定</p>
+											<div class="mypage-main-profile__td" ng-if="ctrl.model.isOpenProfile">公開</div>
+											<div class="mypage-main-profile__td" ng-if="!ctrl.model.isOpenProfile">非公開</div>
+										</li>
+									</ul>
+									<div class="mypage-orangebtn"><a href="javascript:void(0)" ng-click="ctrl.changePage('/cast/profile/profile')" class="btn-icon">プロフィール編集</a></div>
+								</div>
+
+								<div class="mypage-main-skill" style="margin-bottom: 1.875rem;">
+									<p class="mypage-main-skill__h">スキル</p>
+									<ul class="mypage-main-skillset">
+										<li class="mypage-main-skillset__item" ng-repeat="item in ctrl.skill">
+											<div class="mypage-main-skillset__label"><span>{{ctrl.whichGenreName(item.skillGenreId)}}</span></div>
+											<p class="mypage-main-skillset__title">{{item.title}}</p>
+											<div class="mypage-main-skillset-table">
+												<div class="mypage-main-skillset-table__row">
+													<p class="mypage-main-skillset-table__th">参考報酬</p>
+													<p class="mypage-main-skillset-table__td" ng-if="item.referencePrice &gt; 0">{{item.referencePrice | number}}円〜</p>
+													<p class="mypage-main-skillset-table__td" ng-if="!(item.referencePrice &gt; 0)">0</p>
+												</div>
+												<div class="mypage-main-skillset-table__row">
+													<p class="mypage-main-skillset-table__th ">内容</p>
+													<p class="mypage-main-skillset-table__td noborder" ng-bind-html="item.detail | nl2br"></p>
+												</div>
+											</div>
+										</li>
+									</ul><!-- .mypage-main-skillset -->
+									<p class="mypage-main-skillset__none" ng-if="ctrl.skill.length == 0">登録はまだありません</p>
+									<div class="mypage-orangebtn"><a href="javascript:void(0)" ng-click="ctrl.changePage('/cast/skilllist/')" class="btn-icon">スキル設定</a></div>
+								</div>
+							</div><!-- mypage-mainx -->
+						</div><!-- mypage-container__inner -->
+					</div><!-- mypage-container -->
+					<div class="mypage-footer">© BIJIN&amp;Co.</div>
+				</div><!-- area-pc -->
+			</div><!-- area-all -->
+		</article>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

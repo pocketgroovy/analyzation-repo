@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="modal_offer_reject">
+			<script type="text/ng-template" id="modal_offer_reject">
+				<link rel="stylesheet" href="/css/enterprise/modal_offer_reject.css" />
+				<div class="area-modal area-modal--nopadding" ng-init="ctrl.init()">
+					<div class="ep-modal-box ep-modal-box--white">
+						<a href="javascript:void(0);" class="ep-modal-box__close" ng-click="ctrl.dismiss()"></a>
+						<div ng-if="!ctrl.isReject">
+							<p class="ep-modal-box__catch">オファーを断る</p>
+							<p class="ep-modal-box__text ep-modal-box__text--bottom">このオファーを断る理由を入力してください。</p>
+							<div class="ep-modal-box__pulldown">
+								<select ng-model="ctrl.reject.rejectType" ng-options="type.value as type.text for type in ctrl.rejectTypeList"></select>
+							</div>
+
+							<!-- ここからスケジュール -->
+							<div class="ep-modal-box__schedule" ng-if="ctrl.reject.rejectType == 1">
+								<div class="ep-modal-box__schedule__radio">
+									<input type="radio" id="schedule-option01" ng-model="ctrl.reject.scheduleUndecidedFlg" name="schedule" value="0" />
+									<label for="schedule-option01">日程変更希望</label>
+								</div>
+								<div class="ep-modal-box__schedule__day" ng-show="ctrl.reject.scheduleUndecidedFlg == 0">
+										<p class="ep-modal-box__schedule__day-title">調整可能な日時を入力してください。</p>
+										<div class="ep-modal-box__schedule__wish">
+										<p class="ep-modal-box__schedule__wish__text">第１希望</p>
+										<label for="calendar" class="ep-modal-box__schedule__calendar">
+											<input name="workStartDate" type="text" class="form-control" datepicker-popup="yyyy/MM/dd" is-open="ctrl.workStartDateOpen1" ng-model="ctrl.reject.preferredDate1" ng-required="true" ng-change="ctrl.workDateAutoInput()" min-date="ctrl.nowDate" valid-date="" placeholder="カレンダーから選択" />
+											<button type="button" class="ep-modal-box__schedule__calendar__btn" ng-click="ctrl.datePicker($event, 'workStartDateOpen1')"></button>
+										</label>
+										<div class="ep-modal-box__schedule__calendar__flex">
+	
+										<div class="ep-modal-box__schedule__pulldown">
+											<select ng-model="ctrl.reject.preferredTimeType1" ng-options="type.value as type.text for type in ctrl.datetimeTypeList"></select>
+										</div>
+										<span class="ep-modal-box__schedule__time">時頃</span>
+										</div>
+									</div>
+									<div class="ep-modal-box__schedule__wish">
+										<p class="ep-modal-box__schedule__wish__text">第２希望</p>
+										<label for="calendar" class="ep-modal-box__schedule__calendar">
+											<input name="workStartDate" type="text" class="form-control" datepicker-popup="yyyy/MM/dd" is-open="ctrl.workStartDateOpen2" ng-model="ctrl.reject.preferredDate2" ng-required="true" ng-change="ctrl.workDateAutoInput()" min-date="ctrl.nowDate" valid-date="" placeholder="カレンダーから選択" />
+											<button type="button" class="ep-modal-box__schedule__calendar__btn" ng-click="ctrl.datePicker($event, 'workStartDateOpen2')"></button>
+										</label>
+										<div class="ep-modal-box__schedule__calendar__flex">
+											<div class="ep-modal-box__schedule__pulldown">
+												<select ng-model="ctrl.reject.preferredTimeType2" ng-options="type.value as type.text for type in ctrl.datetimeTypeList"></select>
+											</div>
+											<span class="ep-modal-box__schedule__time">時頃</span>
+										</div>
+									</div>
+								</div>
+								<div class="ep-modal-box__schedule__radio">
+									<input type="radio" id="schedule-option02" ng-model="ctrl.reject.scheduleUndecidedFlg" name="schedule" value="1" />
+									<label for="schedule-option02">予定が不透明で回答できない</label>
+								</div>
+							</div>
+							<!-- スケジュールここまで -->
+		
+							<!-- ここから掲示報酬 -->
+							<div class="ep-modal-box__price" ng-if="ctrl.reject.rejectType == 2">
+								<p class="ep-modal-box__price__text">検討可能な金額を入力してください。（半角数字）</p>
+								<div class="ep-modal-box__price__flex">
+									<input type="text" name="" ng-model="ctrl.reject.lowestAmount" placeholder="検討可能金額" />
+									<p class="ep-modal-box__price__yen">円～</p>
+								</div>
+							</div>
+							<!-- 掲示報酬ここまで -->
+		
+							<!-- ここから契約内容 -->
+							<div class="ep-modal-box__contents" ng-if="ctrl.reject.rejectType == 3">
+								<p class="ep-modal-box__contents__text">断る理由をお選びください。</p>
+								<div class="ep-modal-box__contents__flex">
+									<input type="checkbox" id="contents-refuse1" ng-model="ctrl.reject.contractPeriodFlg" ng-true-value="1" ng-false-value="0" name="checkbox" value="contents" />
+									<label for="contents-refuse1">契約期間</label>
+									<input type="checkbox" id="contents-refuse2" ng-model="ctrl.reject.contractContentFlg" ng-true-value="1" ng-false-value="0" name="checkbox" value="contents" />
+									<label for="contents-refuse2">活動内容</label>
+									<input type="checkbox" id="contents-refuse3" ng-model="ctrl.reject.workAreaFlg" ng-true-value="1" ng-false-value="0" name="checkbox" value="contents" />
+									<label for="contents-refuse3">活動エリア</label>
+									<input type="checkbox" id="contents-refuse4" ng-model="ctrl.reject.otherFlg" ng-true-value="1" ng-false-value="0" name="checkbox" value="contents" />
+									<label for="contents-refuse4">その他</label>
+								</div>
+							</div>
+							<!-- 契約内容ここまで -->
+		
+							<!-- ここから他社との契約 -->
+							<div class="ep-modal-box__contract" ng-if="ctrl.reject.rejectType == 4">
+								<p class="ep-modal-box__contract__title">契約期間を入力してください。</p>
+								<label for="calendar" class="ep-modal-box__contract__calendar">
+									<input name="workStartDate" type="text" class="form-control" datepicker-popup="yyyy/MM/dd" is-open="ctrl.workStartDateOpen" ng-model="ctrl.reject.contractExpirationDate" ng-required="true" ng-change="ctrl.workDateAutoInput()" min-date="ctrl.nowDate" valid-date="" placeholder="カレンダーから選択" />
+									<button type="button" class="ep-modal-box__contract__calendar__btn" ng-click="ctrl.datePicker($event, 'workStartDateOpen')"></button>
+								</label>
+								<p class="ep-modal-box__contract__text">頃までの契約</p>
+							</div>
+							<!-- 他社との契約ここまで -->
+		
+							<div class="ep-modal-box__note" ng-if="ctrl.reject.rejectType > 0">
+								<p class="ep-modal-box__note__title">【備考】補足や要望など</p>
+								<textarea class="ep-modal-box__note__textarea" ng-model="ctrl.reject.freeText" name="schedule-text"></textarea>
+								<input type="checkbox" ng-model="ctrl.reject.reOfferRejectFlg" ng-true-value="1" ng-false-value="0" id="schedule-offer" name="checkbox" value="schedule" />
+								<label for="schedule-offer">オファーの再提案を受けない</label>
+							</div>
+		
+							<p class="ep-modal-box__refuse-btn" ng-class="{'ep-modal-box__refuse-btn--on':ctrl.isRejectBtnEnabled, 'ep-modal-box__refuse-btn--off':!ctrl.isRejectBtnEnabled}" ng-click="ctrl.save()"><a href="#">オファーを断る</a></p>
+						</div>
+
+						<!-- ここからステータス変更 -->
+						<div class="ep-modal-box__update" ng-if="ctrl.isReject">
+							<p class="ep-modal-box__catch">ステータスの更新</p>
+							<p class="ep-modal-box__text ep-modal-box__text--bottom">ステータスを更新しました</p>
+							<p class="ep-modal-box__update__btn" ng-click="ctrl.dismiss()"><a href="#">閉じる</a></p>
+						</div>
+						<!-- ステータス変更ここまで -->
+					</div>
+				</div>
+			</script>
+		</div>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

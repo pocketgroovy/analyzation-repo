@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>トップ｜プロダクション機能</title>
+		<link rel="stylesheet" href="/css/enterprise/style.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+	</head>
+	<body>
+		<th:block th:fragment="modal_entrycastselec">
+			<link rel="stylesheet" href="/css/enterprise/modal_entrycastselec.css" />
+			<script type="text/ng-template" id="modal_entrycastselec" >
+				<style>
+					.area-modal {
+						margin-bottom: 10rem; }
+				</style>
+				<div class="area-modal area-modal--nopadding-sp" >
+					<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+					<div class="prt-entrycastselect">
+						<div class="prt-entrycastselect__h">エントリーするキャストを選択する<br />オファーにエントリーするキャストを１名選択してください</div>
+						<div class="prt-entrycastselect__head">
+							<div class="prt-entrycastselect__thumb usrimg_s" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}')"></div>
+							<div class="prt-entrycastselect__content">
+								<p class="prt-entrycastselect__offername">{{ctrl.job.jobName}}</p>
+								<ul class="prt-entrycastselectlist">
+									<li class="prt-entrycastselectlist__item">
+										ジャンル：
+										<span class="prt-entrycastselectlist__td prt-entrycastselectlist__td--genre">{{ctrl.getOfferTypeLabel(ctrl.job.offerType)}}</span>
+									</li>
+									<li class="prt-entrycastselectlist__item">
+										エリア：
+										<span class="prt-entrycastselectlist__td prt-entrycastselectlist__td--area">{{ctrl.getWorkPrefectures(ctrl.job.workPrefectureId)}}</span>
+									</li>
+									<li class="prt-entrycastselectlist__item">
+										締め切り：
+										<span class="prt-entrycastselectlist__td prt-entrycastselectlist__td--deadline">{{ctrl.job.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</span>
+									</li>
+								</ul><!-- .prt-entrycastselectlist -->
+							</div>
+						</div>
+						<div class="prt-entrycastselect__body">
+							<div class="prt-entrycastfilter">
+								<div class="prt-entrycastfilter__col">
+									<div class="prt-entrycastfilter__caution">
+										<p class="prt-entrycastfilter__caution__h">CAUTION</p>
+										<p class="prt-entrycastfilter__caution__text">
+											・すでにオファーにエントリーされているキャストは選択できません。<br />
+											・募集オファーにエントリーするためにプロフィール情報が不足しているキャストは選択できません。<br />
+											（キャスト情報の編集でプロフィールの【必須】をすべて登録してください）
+										</p>
+									</div>
+									<label for="" class="prt-searchresultpulldown">
+										<select name="" id="" ng-model="ctrl.sortColumn" ng-change="ctrl.sort()" class="ng-pristine ng-untouched ng-valid">
+											<option value="registDate">登録日</option>
+											<option value="name">キャスト名</option>
+											<option value="age">年齢</option>
+											<option value="instagramCount">Instagram（フォロワー数）</option>
+											<option value="twitterCount">Twitter（フォロワー数）</option>
+										</select>
+									</label><!-- .prt-searchresultpulldown -->
+								</div>
+								<div class="prt-entrycastfilter__col">
+									<form class="prt-searchbyword ng-pristine ng-valid" ng-submit="ctrl.search()">
+										<input type="text" placeholder="キャスト名で検索" ng-model="ctrl.word" />
+										<a href="javascript:void(0)" ng-click="ctrl.search()"></a>
+									</form><!-- .prt-searchbyword -->
+								</div>
+							</div><!-- .prt-entrycastfilter -->
+							<ul class="prt-entrycastlist">
+								<li class="prt-entrycastlist__item prt-entrycastlist__item--head pc">
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--castname">キャスト名</div>
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--10per">年齢</div>
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--10per">エリア</div>
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--15per">フォロワー</div>
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--15per">プロフィール編集</div>
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--20per">エントリー</div>
+								</li>
+								<li class="prt-entrycastlist__item" ng-repeat="cast in ctrl.page.content">
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--castname">
+										<div class="prt-entrycastlist__cast">
+											<div class="prt-entrycastlist__cast__thumb usrimg_s" style="background-image: url('{{ctrl.changeUrlImageToIcon(cast.bmsImageHash1)}}')"></div>
+											<div class="prt-entrycastlist__cast__name">{{cast.name}}</div>
+										</div>
+									</div>
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--10per">{{cast.birthdate ? ctrl.getAge(cast.birthdate) : "--- "}}歳</div>
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--10per">{{cast.currentPrefecturesId ? ctrl.getPrefectureLabel(cast.currentPrefecturesId) : "---"}}</div>
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--15per">
+										<ul class="prt-castlistsns">
+											<li class="prt-castlistsns__item twitter" ng-if="cast.twitterFollowerCount != null &amp;&amp; cast.twitterAccountName != null &amp;&amp; cast.twitterAccountName != ''"><a href="https://twitter.com/{{cast.twitterAccountName}}" target="_blank">{{cast.twitterFollowerCount | number}}</a></li>
+											<li class="prt-castlistsns__item twitter prt-castlistsns__item--disabled" ng-if="cast.twitterFollowerCount == null || cast.twitterAccountName == null || cast.twitterAccountName == ''" style="word-break: keep-all"><a target="_blank">なし</a></li>
+											<li class="prt-castlistsns__item instagram" ng-if="cast.instagramAccount != null &amp;&amp; cast.instagramFollowerCount != null &amp;&amp; cast.instagramAccount != ''"><a href="https://www.instagram.com/{{cast.instagramAccount}}" target="_blank">{{cast.instagramFollowerCount | number}}</a></li>
+											<li class="prt-castlistsns__item instagram prt-castlistsns__item--disabled" ng-if="cast.instagramAccount == null || cast.instagramFollowerCount == null || cast.instagramAccount == ''" style="word-break: keep-all"><a target="_blank">なし</a></li>
+										</ul>
+									</div>
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--15per">
+										<div class="prt-entrycastlist__bnr"><a href="javascript:void(0)" ng-click="ctrl.castEdit(cast.userId)">編集する</a></div>
+									</div>
+									<div class="prt-entrycastlist__col prt-entrycastlist__col--20per">
+										<div class="prt-entrycastlist__bnr" ng-if="!cast.entryFlg &amp;&amp; cast.entryAbleProfileFlg"><a href="javascript:void(0)" ng-click="ctrl.entry(cast)">このキャストで<br />エントリーする</a></div>
+										<div class="prt-entrycastlist__bnr prt-entrycastlist__bnr--disabled" ng-if="cast.entryFlg || !cast.entryAbleProfileFlg"><a href="javascript:void(0)">{{ctrl.entryLabel(cast)}}</a></div>
+										<div ng-if="ctrl.activeRecommend(cast.userId) && ctrl.job.openForRecommend" class="prt-entrycastlist__bnr2"><a href="javascript:void(0)" ng-click="ctrl.suggestion(cast)">このキャストで<br />提案する</a></div>
+										<div ng-if="!ctrl.isActiveRecommend" class="prt-entrycastlist__bnr2 prt-entrycastlist__bnr2--check"><a href="javascript:void(0)" ng-click="ctrl.suggestionCheck(cast)"><span>提案済み<br />内容を確認する</span></a></div>
+										<div ng-if="!ctrl.job.openForRecommend" class="prt-entrycastlist__bnr prt-entrycastlist__bnr--disabled" style="margin-top: 10px"><a>提案を受け付けていません</a></div>
+									</div>
+								</li>
+							</ul><!-- .prt-entrycastlist -->
+
+							<div class="prt-entrycastlist__pagination">
+								<th:block th:include="enterprise/parts/pagination :: pagination" />
+							</div>
+						</div>
+					</div><!-- .prt-entrycastselect -->
+				</div><!-- .area-modal -->
+			</script>
+		</th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

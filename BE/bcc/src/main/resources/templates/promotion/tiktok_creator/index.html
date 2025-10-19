@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content="TikTokクリエイターを活用したプロモーションのご相談ならクラウドキャスティング。企画〜クリエイターの選定、動画制作、実施まで、経験豊富なメンバーにマルっとお任せ頂けます。特に内容が固まっていない段階のご相談でも問題ございません。ご要望に合わせ、最適なプランをご提案させていただきます。" />
+		<meta name="keywords" content="CLOUDCASTING,クラウドキャスティング,TikTok,TikTokクリエイター,TikTokプロモーション,TikTok企画,TikTok相談,インフルエンサー,キャスティング" />
+		<title>TikTokクリエイタープロモーション企画！企画・キャスティング・動画制作・実施、マルっとお任せ頂けます。</title>
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/promotion/tiktokcreator/style.css" />
+		<link rel="stylesheet" th:href="@{/js/client/plugins/slick/slick.css}" />
+		<link rel="stylesheet" th:href="@{/js/client/plugins/slick/slick-theme.css}" />
+		
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		
+		<!-- external.js -->
+		<script th:src="@{/webjars/underscorejs/1.8.3/underscore.js}"></script>
+		<script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+		<script th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"></script>
+		<script th:src="@{/webjars/angular-route/1.8.0/angular-route.js}"></script>
+		<script th:src="@{/webjars/angular-ui-bootstrap/0.13.3/ui-bootstrap-tpls.js}"></script>
+		<script th:src="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.js}"></script>
+		<script th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"></script>
+		<script th:src="@{/webjars/angular-animate/1.8.0/angular-animate.js}"></script>
+		<script th:src="@{/webjars/angular-sanitize/1.8.0/angular-sanitize.js}"></script>
+		<script th:src="@{/webjars/momentjs/2.10.6/moment.js}"></script>
+		<script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+		<script type="text/javascript" th:src="@{/js/angular-rateit/dist/ng-rateit.js}"></script>
+		<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+		<script type="text/javascript" th:src="@{/js/client/plugins/slick/slick.min.js}"></script>
+		<script th:src="@{/webjars/angular-slick/0.1.17/dist/slick.js}"></script>
+
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" href="/css/modal/bootstrap.css" />
+
+
+		<!-- app.js -->
+		<script th:src="@{/js/promotion/tiktok/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		
+		<!-- partial -->
+		<script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- recaptcha -->
+		<script th:inline="javascript">
+			var recaptchaSiteKey = [[${@environment.getProperty('recaptcha.siteKey')}]];
+		</script>
+		<script th:src="@{/js/common/service/verify-recaptcha-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{https://www.google.com/recaptcha/api.js(render=${@environment.getProperty('recaptcha.siteKey')})}"></script>
+
+		<script th:src="@{/js/promotion/tiktok/tiktok-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+	</head>
+
+	<body ng-controller="TiktokController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\')'">
+		<main id="content" class="content">
+			<section class="tiktok-mv">
+				<div class="tiktok-mv__inner">
+					<div class="tiktok-mv__cclogo">
+						<img src="/images/promotion/tiktokcreator/lv-1-logo.png" srcset="/images/promotion/tiktokcreator/lv-1-logo.png 1x,/images/promotion/tiktokcreator/lv-1-logo@2x.png 2x" width="180" height="18" alt="クラウドキャスティング" />
+					</div>
+					<div class="tiktok-mv__hgroup">
+						<p class="tiktok-mv__logo">
+							<img src="/images/promotion/tiktokcreator/mv-logo.png" srcset="/images/promotion/tiktokcreator/mv-logo.png 1x,/images/promotion/tiktokcreator/mv-logo@2x.png 2x" width="360" height="36" alt="クラウドキャスティング" />
+						</p>
+						<h1 class="tiktok-mv__ttl">TikTokクリエイター<br class="sp" />プロモーション企画</h1>
+						<p class="tiktok-mv__subttl">企画・キャスティング・動画制作・実施　マルッとお任せください！</p>
+						<p class="tiktok-mv__annotation">※TikTokをはじめ、他SNSも幅広くご対応可能です。</p>
+					</div>
+					<div class="tiktok-mv__btn"><a class="_link js-scroll anime" href="#tiktok-contact">お問い合わせ</a></div>
+				</div>
+				<p class="tiktok-mv__bottom">
+					モバイル向けショートムービープラットフォーム「TikTok(ティックトック)」で活躍するTikTokクリエイターキャスティングや、<br /> 
+					TikTokコンテンツの企画制作・収益化、データ分析を始めとする各種サービスを提供し、TikTok向けコンテンツを強化できます。
+				</p>
+			</section>
+
+			<section class="tiktok-intro">
+				<h2 class="tiktok-intro__ttl">こんなお悩みはありませんか？</h2>
+				<div class="tiktok-intro__inner">
+					<ul class="tiktok-intro__list">
+						<li class="tiktok-intro__list__txt">最近のSNSプロモーションがマンネリ化していて、新しいチャレンジをしてみたい</li>
+						<li class="tiktok-intro__list__txt">TikTokを活用してどんなPRが出来るのか分からない</li>
+						<li class="tiktok-intro__list__txt">TikTokを活用する具体的なメリットや効果が分からない</li>
+						<li class="tiktok-intro__list__txt">どのTikTokクリエイターをキャスティングすれば効果が最大化できるか分からない</li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="tiktok-about">
+				<h2 class="tiktok-about__ttl">クラウドキャスティングなら</h2>
+				<p class="tiktok-about__txt">
+					TikTokを熟知した制作陣によるTIkTokを活用するメリットや<br />
+					効果を鑑みた企画・コミュニケーション設計・楽曲プロデュース・クリエイターの選定を全てお任せ頂けます。<br />
+					※TikTokをはじめ、他SNSも幅広くご対応可能です。
+				</p>
+				<div class="tiktok-about-top">
+					<div class="tiktok-about-top__contents">
+						<div class="tiktok-about-top__contents__title">
+							<p class="tiktok-about-top__contents__title2">企画</p>
+						</div>
+						<p class="tiktok-about-top__contents__pic tiktok-about-top__contents__pic--1">
+							<img src="/images/promotion/tiktokcreator/invalid-name.png" srcset="/images/promotion/tiktokcreator/invalid-name.png 1x,/images/promotion/tiktokcreator/invalid-name@2x.png 2x" width="70" height="60" alt="" />
+						</p>
+						<p class="tiktok-about-top__contents__text">キャンペーンの全体設計</p>
+					</div>
+					<div class="tiktok-about-top__contents">
+						<div class="tiktok-about-top__contents__title">
+							<p class="tiktok-about-top__contents__title2">音楽・CM制作</p>
+						</div>
+						<p class="tiktok-about-top__contents__pic tiktok-about-top__contents__pic--2">
+							<img src="/images/promotion/tiktokcreator/group-7.png" srcset="/images/promotion/tiktokcreator/group-7.png 1x,/images/promotion/tiktokcreator/group-7@2x.png 2x" width="90" height="60" alt="" />
+						</p>
+						<p class="tiktok-about-top__contents__text">映像制作<br />音楽制作</p>
+					</div>
+					<div class="tiktok-about-top__contents">
+						<div class="tiktok-about-top__contents__title">
+							<p class="tiktok-about-top__contents__title2">振り付けの開発</p>
+						</div>
+						<p class="tiktok-about-top__contents__pic tiktok-about-top__contents__pic--3">
+							<img src="/images/promotion/tiktokcreator/group-5.png" srcset="/images/promotion/tiktokcreator/group-5.png 1x,/images/promotion/tiktokcreator/group-5@2x.png 2x" width="126" height="64" alt="" />
+						</p>
+						<p class="tiktok-about-top__contents__text">振付師ネットワーク<br />ダンス以外の動画も可能</p>
+					</div>
+					<div class="tiktok-about-top__contents">
+						<div class="tiktok-about-top__contents__title">
+							<p class="tiktok-about-top__contents__title2">TikTok投稿</p>
+						</div>
+						<p class="tiktok-about-top__contents__pic tiktok-about-top__contents__pic--4">
+							<img src="/images/promotion/tiktokcreator/group-12.png" srcset="/images/promotion/tiktokcreator/group-12.png 1x,/images/promotion/tiktokcreator/group-12@2x.png 2x" width="60" height="80" alt="" />
+						</p>
+						<p class="tiktok-about-top__contents__text">＃PRを使用した<br />プロモーション投稿</p>
+					</div>
+					<div class="tiktok-about-top__contents">
+						<div class="tiktok-about-top__contents__title">
+							<p class="tiktok-about-top__contents__title2">PR</p>
+						</div>
+						<p class="tiktok-about-top__contents__pic tiktok-about-top__contents__pic--5">
+							<img src="/images/promotion/tiktokcreator/group-6.png" srcset="/images/promotion/tiktokcreator/group-6.png 1x,/images/promotion/tiktokcreator/group-6@2x.png 2x" width="60" height="60" alt="" />
+						</p>
+						<p class="tiktok-about-top__contents__text">Webを中心とした<br />PRネットワーク</p>
+					</div>
+				</div>
+
+				<div class="tiktok-about-main">
+					<div class="tiktok-about-main__contents">
+						<div class="tiktok-about-main__contents__pic">
+							<img src="/images/promotion/tiktokcreator/about_1.png" srcset="/images/promotion/tiktokcreator/about_1.png 1x,/images/promotion/tiktokcreator/about_1@2x.png 2x" width="530" height="354" alt="" />
+						</div>
+						<div class="tiktok-about-main__contents__wrap">
+							<p class="tiktok-about-main__contents__title">①企画からレポーティングまで一気通貫でお任せ頂ける体制があります。</p>
+							<p class="tiktok-about-main__contents__text">企画はA社、制作はB社、配信はC社と施策毎にパートナーが分かれてしまう 事でお客様の説明工数が増えたり、施策によっては意図していない内容になってしまう可能性がございます。<br />
+								当社では体勢を完備しておりますので、一気通貫でご一緒させて頂くことができ、企画の段階から楽曲や振り付け、キャスティングを同時進行で進めることなども可能です。<br />
+							それにより余計なコミュニケーションを発生させず、施策の成功確率を高めます。</p>
+						</div>
+					</div>
+					<div class="tiktok-about-main__contents">
+						<div class="tiktok-about-main__contents__pic tiktok-about-main__contents__pic--right">
+							<img src="/images/promotion/tiktokcreator/about_2.png" srcset="/images/promotion/tiktokcreator/about_2.png 1x,/images/promotion/tiktokcreator/about_2@2x.png 2x" width="530" height="354" alt="" />
+						</div>
+						<div class="tiktok-about-main__contents__wrap tiktok-about-main__contents__wrap--left">
+							<p class="tiktok-about-main__contents__title">②施策に一番マッチするTikTokクリエイターをご提案致します。</p>
+							<p class="tiktok-about-main__contents__text">業界トップクラスのクリエイターネットワークと、キャスティング実績を誇ります。
+							ほぼ全てのTikTokクリエイターのキャスティングが可能で、施策内容にマッチしているかつ効果を最大化出来るクリエイターを適切にキャスティングします。</p>
+						</div>
+					</div>
+					<div class="tiktok-about-main__contents">
+						<div class="tiktok-about-main__contents__pic">
+							<img src="/images/promotion/tiktokcreator/about_3.png" srcset="/images/promotion/tiktokcreator/about_3.png 1x,/images/promotion/tiktokcreator/about_3@2x.png 2x" width="530" height="354" alt="" />
+						</div>
+						<div class="tiktok-about-main__contents__wrap">
+							<p class="tiktok-about-main__contents__title">③低予算からでもご相談可能です！</p>
+							<p class="tiktok-about-main__contents__text">ご予算に応じて企画からTikTokクリエイターの選定、動画ディレクションから事後レポートまで行います。<br />
+							与件ベースでも構いませんので、お気軽にご相談ください。</p>
+						</div>
+					</div>
+				</div>
+
+				<div class="tiktok-ask">
+					<h2 class="tiktok-ask__ttl">ご依頼や御見積はこちらから<br class="sp" />お気軽にご相談下さい</h2>
+					<div class="tiktok-ask__btn"><a href="#tiktok-contact">お問い合わせ</a></div>
+				</div>
+			</section>
+
+			<section class="tiktok-creator">
+				<h2 class="tiktok-creator__ttl">国内最大級のTikTokクリエイター<br />キャスティングネットワーク</h2>
+				<p class="tiktok-creator__text">キャスティング可能なTikTokクリエイターの一部ご紹介。<br />
+				そのほかにも多数のTikTokクリエイターのキャスティングが可能ですので、お気軽にお問い合わせください。<br />
+				（※記載のフォロワー数は2021年1月の段階の数字です。）</p>
+				<div class="tiktok-creator__box">
+					<div class="tiktok-creator__contents">
+						<div class="tiktok-creator__contents__pic">
+							<a href="/profile/NDkzMjA811e" target="_blank">
+								<img src="/images/promotion/tiktokcreator/creator_1.png" srcset="/images/promotion/tiktokcreator/creator_1.png 1x,/images/promotion/tiktokcreator/creator_1@2x.png 2x" width="300" height="300" alt="うじたまいの写真" />
+							</a>
+						</div>
+						<p class="tiktok-creator__contents__name">うじたまい</p>
+						<p class="tiktok-creator__contents__id"><a href="https://www.tiktok.com/@ujitama0" target="_blank">@ujitama0</a></p>
+						<p class="tiktok-creator__contents__follower">フォロワー数 : 238,100人</p>
+						<p class="tiktok-creator__contents__text">"TikTok を中心に "" 身近に寄り添うう た "" をコンセプトとして様々なオリジナル楽曲をリリースしている。<br />
+						代表作「# しまう まになりたいな」は # チャレンジとなり、9300 万再生を超え TikTok のトレンドとし て大流行。<br />
+						さらに TikTok へ投稿した自分自身に歌った「September 調子はどうだい」も、 多くのユーザーに拡散され瞬く間に SNS で大流行した。"</p>
+					</div>
+					<div class="tiktok-creator__contents">
+						<div class="tiktok-creator__contents__pic">
+							<a href="/profile/NTEyNjQae1a" target="_blank">
+								<img src="/images/promotion/tiktokcreator/creator_2.png" srcset="/images/promotion/tiktokcreator/creator_2.png 1x,/images/promotion/tiktokcreator/creator_2@2x.png 2x" width="300" height="300" alt="修一朗の写真" />
+							</a>
+						</div>
+						<p class="tiktok-creator__contents__name">修一朗</p>
+						<p class="tiktok-creator__contents__id"><a href="https://www.tiktok.com/@tuckinshuichiro" target="_blank">@tuckinshuichiro</a></p>
+						<p class="tiktok-creator__contents__follower">フォロワー数 : 1,300,000人</p>
+						<p class="tiktok-creator__contents__text">TikTokを2020年5月21日にスタートし、わずか4ヶ月で95万フォロワーを突破した22歳の現役大学生。<br />
+						日本では全く新しい”大学生の日常”を紹介するスタイルの投稿で脚光を浴び、1投稿の平均再生数は150万再生を超えるほどに。<br />
+						さらにTikTok上では「#修一朗」を付け、同じスタイルで投稿するTikTokクリエイターが急増中。<br />
+						現在最も旬なTikTokクリエイターの一人である</p>
+					</div>
+					<div class="tiktok-creator__contents">
+						<div class="tiktok-creator__contents__pic">
+							<a href="/profile/NTEyNjc8cd2" target="_blank">
+								<img src="/images/promotion/tiktokcreator/creator_3.png" srcset="/images/promotion/tiktokcreator/creator_3.png 1x,/images/promotion/tiktokcreator/creator_3@2x.png 2x" width="300" height="300" alt="内山さんの写真" />
+							</a>
+						</div>
+						<p class="tiktok-creator__contents__name">内山さん</p>
+						<p class="tiktok-creator__contents__id"><a href="https://www.tiktok.com/@uchiyamasan7322" target="_blank">@uchiyamasan7322</a></p>
+						<p class="tiktok-creator__contents__follower">フォロワー数 : 4,400,000人</p>
+						<p class="tiktok-creator__contents__text">音楽に合わせて体を使い様々な表現をし、面白い動きやキレのある動きで無限に見たくなる動画を制作。<br />
+						また、TikTok攻略チャンネルを立ち上げるほどTikTokでバズる方法に精通もしている。 BSチャンネルAKB48の冠番組ネ申TVにも出演。</p>
+					</div>
+					<div class="tiktok-creator__contents">
+						<div class="tiktok-creator__contents__pic">
+							<a href="/profile/NTEyNjg25fb" target="_blank">
+								<img src="/images/promotion/tiktokcreator/creator_4.png" srcset="/images/promotion/tiktokcreator/creator_4.png 1x,/images/promotion/tiktokcreator/creator_4@2x.png 2x" width="300" height="300" alt="ゆうちゃみの写真" />
+							</a>
+						</div>
+						<p class="tiktok-creator__contents__name">ゆうちゃみ</p>
+						<p class="tiktok-creator__contents__id"><a href="https://www.tiktok.com/@chamitan_09082424" target="_blank">@chamitan_09082424</a></p>
+						<p class="tiktok-creator__contents__follower">フォロワー数 : 794,100人</p>
+						<p class="tiktok-creator__contents__text">身長174cmのスーパーモデル体型でegg専属モデルとして活躍中。<br />
+						持ち前の関西弁しゃべくりスタイルで大人気!！<br />
+						2020年最注目の「TEENモデル」</p>
+					</div>
+					<div class="tiktok-creator__contents">
+						<div class="tiktok-creator__contents__pic">
+							<a href="/profile/NTEyNjk9498" target="_blank">
+								<img src="/images/promotion/tiktokcreator/creator_5.png" srcset="/images/promotion/tiktokcreator/creator_5.png 1x,/images/promotion/tiktokcreator/creator_5@2x.png 2x" width="300" height="300" alt="あかり。の写真" />
+							</a>
+						</div>
+						<p class="tiktok-creator__contents__name">あかり。</p>
+						<p class="tiktok-creator__contents__id"><a href="https://www.tiktok.com/@akari_8ss" target="_blank">@akari_8ss</a></p>
+						<p class="tiktok-creator__contents__follower">フォロワー数 : 159,400人</p>
+						<p class="tiktok-creator__contents__text">TEENS専属モデルとして活躍中。美容・ファッションが大好き。<br />
+						Abema TVの恋愛リアリティショー「今日好きになりました」出演。</p>
+					</div>
+					<div class="tiktok-creator__contents">
+						<div class="tiktok-creator__contents__pic">
+							<a href="/profile/NTEyNzA6ae3" target="_blank">
+								<img src="/images/promotion/tiktokcreator/creator_6.png" srcset="/images/promotion/tiktokcreator/creator_6.png 1x,/images/promotion/tiktokcreator/creator_6@2x.png 2x" width="300" height="300" alt="聖那の写真" />
+							</a>
+						</div>
+						<p class="tiktok-creator__contents__name">聖那</p>
+						<p class="tiktok-creator__contents__id"><a href="https://www.tiktok.com/@see__nna" target="_blank">@see__nna</a></p>
+						<p class="tiktok-creator__contents__follower">フォロワー数 : 394,200人</p>
+						<p class="tiktok-creator__contents__text">男子高生ミスターコン2019準グランプリ。<br />
+						Abema TVの恋愛リアリティショー「今日好きになりました」出演。<br />
+						NGなしで何でも挑戦することで大人気！</p>
+					</div>
+					<p class="tiktok-creator__more"><a href="/castlist/starmusic" target="_blank">もっと見る ></a></p>
+				</div>
+			</section>
+
+			<section class="tiktok-image">
+				<h2 class="tiktok-image__ttl">投稿イメージ</h2>
+				<ul class="tiktok-slidelist">
+					<li class="tiktok-slidelist__item">
+						<iframe name="__tt_embed__v21972453005193148" src="https://www.tiktok.com/embed/v2/6887878375583649025?lang=ja" style="width: 100%; height: 720px; display: block; visibility: unset; max-height: 720px;"></iframe>
+					</li>
+					<li class="tiktok-slidelist__item">
+						<iframe name="__tt_embed__v13382066462674236" src="https://www.tiktok.com/embed/v2/6840004194280295681?lang=ja" style="width: 100%; height: 756px; display: block; visibility: unset; max-height: 756px;"></iframe>
+					</li>
+					<li class="tiktok-slidelist__item">
+						<iframe name="__tt_embed__v90676972015906380" src="https://www.tiktok.com/embed/v2/6878621091762326785?lang=ja" style="width: 100%; height: 756px; display: block; visibility: unset; max-height: 756px;"></iframe>
+					</li>
+					<li class="tiktok-slidelist__item">
+						<iframe name="__tt_embed__v68485693875607370" src="https://www.tiktok.com/embed/v2/6835208835192360193?lang=ja" style="width: 100%; height: 774px; display: block; visibility: unset; max-height: 774px;"></iframe>
+					</li>
+				</ul>
+				<div class="tiktok-ask">
+					<h2 class="tiktok-ask__ttl">ご依頼や御見積はこちらから<br class="sp" />お気軽にご相談下さい</h2>
+					<div class="tiktok-ask__btn"><a href="#tiktok-contact">お問い合わせ</a></div>
+				</div>
+			</section>
+
+			<section id="tiktok-flow" class="tiktok-flow">
+				<h2 class="tiktok-flow__ttl">ご利用の流れ</h2>
+				<div class="tiktok-flow__inner">
+					<div class="tiktok-flow__box box01">
+						<p class="tiktok-flow__box__num box01__num">STEP.1</p>
+						<h3 class="tiktok-flow__box__ttl">お問い合わせ</h3>
+						<p class="tiktok-flow__box__txt"><a class="_link js-scroll" href="#tiktok-contact">こちらのお問い合わせフォーム</a>に必要事項を入力し送信してください。</p>
+					</div>
+					<div class="tiktok-flow__box box02">
+						<p class="tiktok-flow__box__num box02__num">STEP.2</p>
+						<h3 class="tiktok-flow__box__ttl">内容確認と出演者の選択</h3>
+						<p class="tiktok-flow__box__txt">運営事業者であるBIJIN&amp;Co.株式会社の担当者より、お電話やメール等でご要望を詳しく確認させていただきます。</p>
+					</div>
+					<div class="tiktok-flow__box box03">
+						<p class="tiktok-flow__box__num box03__num">STEP.3</p>
+						<h3 class="tiktok-flow__box__ttl">出演者のキャスティング交渉</h3>
+						<p class="tiktok-flow__box__txt">ご要望の出演者へ弊社から出演交渉を行います。<br /><span class="_small">（条件が合わない場合などは代わりの候補者をご提案いたします）</span></p>
+					</div>
+					<div class="tiktok-flow__box box04">
+						<p class="tiktok-flow__box__num box04__num">STEP.4</p>
+						<h3 class="tiktok-flow__box__ttl">企画実施確定</h3>
+						<p class="tiktok-flow__box__txt">出演条件の確定をうけ、ご発注を頂き次第実施が確定となります。</p>
+					</div>
+					<div class="tiktok-flow__box box05">
+						<p class="tiktok-flow__box__num box05__num">STEP.5</p>
+						<h3 class="tiktok-flow__box__ttl">完了</h3>
+					</div>
+				</div>
+			</section>
+
+			<section id="tiktok-faq" class="tiktok-faq">
+				<h2 class="tiktok-faq__ttl">よくある質問</h2>
+				<div class="tiktok-faq__body">
+					<dl class="tiktok-faq__box">
+						<dt class="tiktok-faq__box__question">クラウドキャスティングで依頼するメリットは何ですか？</dt>
+						<dd class="tiktok-faq__box__answer">専門のスタッフが丁寧にスピード対応いたします。お客さまの要望に合わせてご提案することも可能です。まずはお気軽にお問い合わせください。</dd>
+					</dl>
+					<dl class="tiktok-faq__box">
+						<dt class="tiktok-faq__box__question">まだ何も決まってないのですが連絡してもいいですか？</dt>
+						<dd class="tiktok-faq__box__answer">全く問題ございません。お気軽にご連絡下さい。<br />イベントのイメージやご予算などをヒアリングさせて頂き、ご要望に合う出演者をご提案致します。</dd>
+					</dl>
+					<dl class="tiktok-faq__box">
+						<dt class="tiktok-faq__box__question">TikTokにはどのような特徴がありますか？</dt>
+						<dd class="tiktok-faq__box__answer">TikTokの注目度は全SNSの中でも高く、他SNSと比べ拡散性が非常に高いアルゴリズムが組まれているのが特徴です。<br />
+						フォロワー数に相関しない再生回数も見込め、他媒体と比べ啓蒙・認知を目的としたプロモーションでとても高い効果が見込めます。</dd>
+					</dl>
+					<dl class="tiktok-faq__box">
+						<dt class="tiktok-faq__box__question">投稿してもらうだけのプロモーションでも問題無いですか？</dt>
+						<dd class="tiktok-faq__box__answer">問題ございません。<br />キャスティング費用のみでのPRが可能です。</dd>
+					</dl>
+					<dl class="tiktok-faq__box">
+						<dt class="tiktok-faq__box__question">オリジナル楽曲や振付を制作し、ユーザー参加型のキャンペーン実施は可能ですか？</dt>
+						<dd class="tiktok-faq__box__answer">もちろん可能です。<br />TikTokでの豊富な制作実績がありますので、プランニングから制作やキャスティングまでお任せください。	</dd>
+					</dl>
+				</div>
+			</section>
+
+			<section id="tiktok-contact" class="tiktok-contact tiktok-contact--top">
+				<h2 class="tiktok-contact__ttl">お問い合わせ<span ng-if="ctrl.confirm"> 確認</span></h2>
+				<p class="tiktok-contact__txt">運営事業者であるBIJIN&amp;Co.株式会社の担当者よりご連絡いたします。</p>
+				<p class="tiktok-contact__txt">※なお、多数のお問い合わせをいただいておりますため、ご返信までに１～２営業日いただくことがございます。予めご了承くださいませ。<br />
+				お急ぎの場合は、弊社サポートデスク（050-3816-4240）までお電話いただけますようお願い申し上げます。</p>
+				<p class="tiktok-contact__txt tiktok-contact__txt--bottom" ng-if="!ctrl.confirm">下記の注意事項をご確認いただき、必要な情報をご入力の上「入力内容の確認画面へ」ボタンをクリックしてください。（<span class="red">※</span>印がついている項目は入力必須です）</p>
+				<div class="tiktok-contact__inner" ng-show="!ctrl.confirm">
+					<form class="area-contactform" name="contactForm" ng-submit="ctrl.submit(contactForm)" novalidate="" ng-cloak="">
+						<div class="contact-formbox">
+							<h3 class="contact-formbox__h">基本情報</h3>
+							<ul class="contact-formlist">
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th required">お名前</div>
+									<div class="contact-formlist__td">
+										<input
+										name="name"
+										class="w280"
+										type="text"
+										placeholder="山田太郎"
+										ng-model="ctrl.contact.name"
+										ng-class="{error : (contactForm.name.$touched || contactForm.$submitted) &amp;&amp; contactForm.name.$error.required}"
+										ng-required="true"
+										/>
+										<p class="contact-formlist__error" ng-show="(contactForm.name.$touched || contactForm.$submitted) &amp;&amp; contactForm.name.$error.required">※必須項目です</p>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th required">お名前（ふりがな）</div>
+									<div class="contact-formlist__td">
+										<input
+										name="kana"
+										class="w280"
+										type="text"
+										placeholder="やまだたろう"
+										ng-model="ctrl.contact.kana"
+										ng-class="{error : (contactForm.kana.$touched || contactForm.$submitted) &amp;&amp; contactForm.kana.$error.required}"
+										ng-required="true"
+										/>
+										<p class="contact-formlist__error" ng-show="(contactForm.kana.$touched || contactForm.$submitted) &amp;&amp; contactForm.kana.$error.required">※必須項目です</p>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th required">メールアドレス</div>
+									<div class="contact-formlist__td">
+										<input
+										name="email"
+										class="w280"
+										type="email"
+										placeholder="email@email.com"
+										ng-model="ctrl.contact.email"
+										ng-class="{error : (contactForm.email.$touched || contactForm.$submitted) &amp;&amp; (contactForm.email.$error.required || contactForm.email.$error.email)}"
+										ng-required="true"
+										/>
+										<span class="contact-formlist__caption">半角英数字</span>
+										<p class="contact-formlist__error" ng-show="(contactForm.email.$touched || contactForm.$submitted) &amp;&amp; contactForm.email.$error.required">※必須項目です</p>
+										<p class="contact-formlist__error" ng-show="(contactForm.email.$touched || contactForm.$submitted) &amp;&amp; contactForm.email.$error.email">
+											※メールアドレスは半角英数字でご入力ください<br />
+											※メールアドレスを正しくご入力ください
+										</p>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th">電話番号</div>
+									<div class="contact-formlist__td">
+										<div class="contact-formtel">
+											<input
+											type="tel"
+											name="tel1"
+											placeholder="03"
+											ng-model="ctrl.label.tel1"
+											ng-class="{error : (contactForm.tel1.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.required || contactForm.tel1.$error.pattern)}"
+											ng-pattern="/^-?\d+$/"
+											/>
+											<span class="contact-formtel__hyphen">-</span>
+											<input
+											type="tel"
+											name="tel2"
+											placeholder="01234"
+											ng-model="ctrl.label.tel2"
+											ng-class="{error : (contactForm.tel2.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel2.$error.required || contactForm.tel2.$error.pattern)}"
+											ng-pattern="/^-?\d+$/"
+											/>
+											<span class="contact-formtel__hyphen">-</span>
+											<input
+											type="tel"
+											name="tel3"
+											placeholder="5678"
+											ng-model="ctrl.label.tel3"
+											ng-class="{error : (contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel3.$error.required || contactForm.tel3.$error.pattern)}"
+											ng-pattern="/^-?\d+$/"
+											/>
+										</div>
+										<span class="contact-formlist__caption">半角数字</span>
+										<p class="contact-formlist__error" ng-show="(contactForm.tel1.$touched || contactForm.tel2.$touched  || contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.pattern || contactForm.tel2.$error.pattern || contactForm.tel3.$error.pattern)">※電話番号は半角数字でご入力ください</p>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th required">会社名・屋号名</div>
+									<div class="contact-formlist__td">
+										<input
+										name="businessName"
+										class="w280"
+										type="text"
+										placeholder="山田商事"
+										ng-model="ctrl.contact.businessName"
+										ng-class="{error : (contactForm.businessName.$touched || contactForm.$submitted) &amp;&amp; contactForm.businessName.$error.required}"
+										ng-required="true"
+										/>
+										<p class="contact-formlist__error" ng-show="(contactForm.businessName.$touched || contactForm.$submitted) &amp;&amp; contactForm.businessName.$error.required">※必須項目です</p>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th required">お問い合わせ種別</div>
+									<div class="contact-formlist__td">
+										<span class="contact-formlist__caption">TikTokクリエイターマーケティングについて</span>	            
+									</div>
+								</li>
+							</ul><!-- .contact-formlist -->
+						</div><!-- .contact-formbox -->
+
+						<div class="contact-formbox">
+							<h3 class="contact-formbox__h">お問い合わせ内容</h3>
+							<ul class="contact-formlist">
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th">対象サービス・商品・番組</div>
+									<div class="contact-formlist__td">
+										<input name="serviceName" class="w750" type="text" placeholder="化粧品ブランド「BIJIN」"
+										ng-model="ctrl.contact.serviceName" />
+										<span class="contact-formlist__caption">ご予定の商品名・サービス名・番組名・イベント名など。</span>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th required">キャスティングの目的</div>
+									<div class="contact-formlist__td">
+										<textarea name="purpose" class="w750" ng-model="ctrl.contact.purpose"
+										ng-required="true"
+										ng-class="{error : (contactForm.purpose.$touched || contactForm.$submitted) &amp;&amp; contactForm.purpose.$error.required}"></textarea>
+										<p class="contact-formlist__error"
+										ng-show="(contactForm.purpose.$touched || contactForm.$submitted) &amp;&amp; contactForm.purpose.$error.required">
+									※必須項目です</p>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th">顧客ターゲット</div>
+									<div class="contact-formlist__td">
+										<input name="target" class="w750" type="text" placeholder="25∼35歳を中心としたファッション感度の高い男女"
+										ng-model="ctrl.contact.target" />
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th">内容詳細</div>
+									<div class="contact-formlist__td">
+										<textarea name="detail" class="w750" ng-model="ctrl.contact.detail"></textarea>
+										<span class="contact-formlist__caption">お問い合わせ内容を詳しくご記入いただけると、スムーズな応対が可能です。</span>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th">起用予定キャスト</div>
+									<div class="contact-formlist__td">
+										<input name="cast" type="text" class="w750" placeholder="山本花子、田中太郎、佐藤一郎" ng-model="ctrl.contact.cast" />
+										<span class="contact-formlist__caption">複数人の場合は、「、」や「・」などわかるように区切ってください。</span>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th required">起用予定人数</div>
+									<div class="contact-formlist__td">
+										<div class="contact-formlist__tdrow">
+											<input name="castCount" class="w280" type="text" placeholder="30" ng-model="ctrl.contact.castCount"
+											ng-class="{error : (contactForm.castCount.$touched || contactForm.$submitted) &amp;&amp; (contactForm.castCount.$error.required || contactForm.castCount.$error.pattern)}"
+											ng-pattern="/^-?\d+$/" ng-required="true" />
+										</div>
+										<span class="contact-formlist__caption">半角数字</span>
+										<p class="contact-formlist__error"
+										ng-show="(contactForm.castCount.$touched || contactForm.$submitted) &amp;&amp; contactForm.castCount.$error.pattern">※起用予定人数は半角数字でご入力ください</p>
+										<p class="contact-formlist__error"
+										ng-show="(contactForm.castCount.$touched || contactForm.$submitted) &amp;&amp; contactForm.castCount.$error.required">※必須項目です</p>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th">起用予定日</div>
+									<div class="contact-formlist__td">
+										<input name="castDate" class="w750" type="text" placeholder="2020年２月〜７月（予定）"
+										ng-model="ctrl.contact.castDate" />
+										<span class="contact-formlist__caption">実施日が確定していない場合は、おおよその目処をご入力ください。</span>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th">場所</div>
+									<div class="contact-formlist__td">
+										<input name="place" type="text" placeholder="BIJINスタジオ" class="w280" ng-model="ctrl.contact.place" />
+										<span class="contact-formlist__caption">住所・建物名など</span>
+									</div>
+								</li>
+
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th required">ご予算（消費税・交通費除く）</div>
+									<div class="contact-formlist__td">
+										<div class="contact-formlist__tdrow">
+											<input name="budget" type="text" class="w280" placeholder="50000" ng-model="ctrl.contact.budget"
+											ng-pattern="/^-?\d+$/" ng-required="true"
+											ng-class="{error : (contactForm.budget.$touched || contactForm.$submitted) &amp;&amp; (contactForm.budget.$error.required || contactForm.budget.$error.pattern)}" />
+											<span class="contact-formlist__unit">円</span>
+										</div>
+										<span class="contact-formlist__caption">半角数字</span>
+										<p class="contact-formlist__error"
+										ng-show="(contactForm.budget.$touched || contactForm.$submitted) &amp;&amp; contactForm.budget.$error.pattern">※ご予算は半角数字でご入力ください</p>
+										<p class="contact-formlist__error"
+										ng-show="(contactForm.budget.$touched || contactForm.$submitted) &amp;&amp; contactForm.budget.$error.required">※必須項目です</p>
+									</div>
+								</li>
+								<li class="contact-formlist__item">
+									<div class="contact-formlist__th">その他</div>
+									<div class="contact-formlist__td">
+										<textarea name="etc" class="w750" ng-model="ctrl.contact.etc"></textarea>
+									</div>
+								</li>
+							</ul><!-- .contact-formlist -->
+						</div><!-- .contact-formbox -->
+
+						<div class="contact-formsubmit">
+							<p class="contact-formsubmit__caption contact-formsubmit__caption--left">
+								お問い合わせいただきました内容は、弊社の掲げる個人情報保護方針に沿って管理し、お客様の同意なく第三者に開示・提供することはございません。<br />
+								詳細につきましては、当サイトの「<a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank" class="link">プライバシーポリシー</a>」をご参照ください。
+							</p>
+							<div class="contact-formsubmit__submit margin4rem0">
+								<input type="submit" value="入力内容の確認画面へ" />
+							</div>
+							<p class="contact-formsubmit__caption">* 弊社からのメールは @bijin-co.jp、@cloudcasting.jpドメインのアドレスから送信されます。このドメインからのメールを受信可能にご設定ください。</p>
+						</div><!-- .contact-formsubmit -->
+
+					</form><!-- .area-contactform -->
+				</div>
+			</section>
+
+			<div id="tiktok-contact-confirm" class="tiktok-contact-check" ng-show="ctrl.confirm">
+				<p class="tiktok-contact__txt">
+					下記情報を送信いたします。<br />
+					内容をご確認いただき、間違いがなければ【送信する】ボタンをクリックしてください。<br />
+					修正する場合は【修正する】ボタンをクリックして、前の画面で修正を行ってください。
+				</p>
+
+				<form class="area-contactform">
+					<div class="contact-formbox">
+						<ul class="contact-formlist">
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th required">お名前</div>
+								<div class="contact-formlist__td">{{ctrl.contact.name}}</div>
+								<input type="hidden" name="name" value="{{ctrl.contact.name}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th required">お名前（ふりがな）</div>
+								<div class="contact-formlist__td">{{ctrl.contact.kana}}</div>
+								<input type="hidden" name="kana" value="{{ctrl.contact.kana}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th required">メールアドレス</div>
+								<div class="contact-formlist__td">{{ctrl.contact.email}}</div>
+								<input type="hidden" name="email" value="{{ctrl.contact.email}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th">電話番号</div>
+								<div class="contact-formlist__td">{{ctrl.contact.tel}}</div>
+								<input type="hidden" name="tel" value="{{ctrl.contact.tel}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th required">会社名・屋号名</div>
+								<div class="contact-formlist__td">{{ctrl.contact.businessName}}</div>
+								<input type="hidden" name="businessName" value="{{ctrl.contact.businessName}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th required">お問い合わせ種別</div>
+								<div class="contact-formlist__td">TikTokクリエイターマーケティングについて</div>
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th">対象サービス・商品・番組</div>
+								<div class="contact-formlist__td">{{ctrl.contact.serviceName}}</div>
+								<input type="hidden" name="serviceName" value="{{ctrl.contact.serviceName}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th required">キャスティングの目的</div>
+								<div class="contact-formlist__td pre-wrap">{{ctrl.contact.purpose}}</div>
+								<input type="hidden" name="purpose" value="{{ctrl.contact.purpose}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th">顧客ターゲット</div>
+								<div class="contact-formlist__td">{{ctrl.contact.target}}</div>
+								<input type="hidden" name="target" value="{{ctrl.contact.target}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th">内容詳細</div>
+								<div class="contact-formlist__td pre-wrap">{{ctrl.contact.detail}}</div>
+								<input type="hidden" name="detail" value="{{ctrl.contact.detail}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th">起用予定キャスト</div>
+								<div class="contact-formlist__td">{{ctrl.contact.cast}}</div>
+								<input type="hidden" name="cast" value="{{ctrl.contact.cast}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th required">起用予定人数</div>
+								<div class="contact-formlist__td">{{ctrl.contact.castCount}}</div>
+								<input type="hidden" name="castCount" value="{{ctrl.contact.castCount}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th">起用予定日</div>
+								<div class="contact-formlist__td">{{ctrl.contact.castDate}}</div>
+								<input type="hidden" name="castDate" value="{{ctrl.contact.castDate}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th">場所</div>
+								<div class="contact-formlist__td">{{ctrl.contact.place}}</div>
+								<input type="hidden" name="place" value="{{ctrl.contact.place}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th required">ご予算（消費税・交通費除く）</div>
+								<div class="contact-formlist__td">{{ctrl.contact.budget}}</div>
+								<input type="hidden" name="budget" value="{{ctrl.contact.budget}}" />
+							</li>
+							<li class="contact-formlist__item">
+								<div class="contact-formlist__th">その他</div>
+								<div class="contact-formlist__td pre-wrap">{{ctrl.contact.etc}}</div>
+								<input type="hidden" name="etc" value="{{ctrl.contact.etc}}" />
+							</li>
+						</ul><!-- .contact-formlist -->
+					</div><!-- .contact-formbox -->
+
+					<div class="contact-formsubmit">
+						<div class="contact-formedit"><a href="javascript:void(0)" ng-click="ctrl.back()">修正する</a></div>
+						<div class="contact-formsubmit__submit">
+							<input type="submit" value="送信する" ng-click="ctrl.recaptcha()" />
+						</div>
+					</div><!-- .contact-formsubmit -->
+
+				</form><!-- .area-contactform -->
+			</div>
+		</main>
+		<footer class="tiktok-footer">
+			<p class="tiktok-footer__spotlight">キャスティングに関しての疑問・不安・ご希望などをお伺いし、ご案内いたします。お気軽にお問い合わせください。</p>
+			<div class="tiktok-footer__inner">
+				<p class="tiktok-footer__tel">
+					<span class="_num">050-3816-4240</span>
+					<span class="_info">受付時間：10:00～18:00<br class="sp" />（土・日・祝日・年末年始・夏季休暇を除く）</span>
+				</p>
+				<h2 class="tiktok-footer__ttl">全国からさまざまな才能を持つ<br class="sp" />キャストが登録しています。</h2>
+				<div class="tiktok-footer__btn">
+					<a class="_link" href="https://cloudcasting.jp/category" target="_blank">キャストジャンル一覧</a>
+				</div>
+			</div>
+			<div class="tiktok-footer__info">
+				<ul class="tiktok-footer__info__list">
+					<li class="tiktok-footer__info__txt"><a href="https://guide.cloudcasting.jp/terms/" target="_blank">利用規約</a></li>
+					<li class="tiktok-footer__info__txt"><a href="https://guide.cloudcasting.jp/terms_celebrity/" target="_blank">著名人キャスティングサービス利用規約</a></li>
+					<li class="tiktok-footer__info__txt"><a href="https://guide.cloudcasting.jp/ip/" target="_blank">商標・特許</a></li>
+					<li class="tiktok-footer__info__txt"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a></li>
+					<li class="tiktok-footer__info__txt"><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_blank">情報セキュリティポリシー</a></li>
+					<li class="tiktok-footer__info__txt"><a href="https://guide.cloudcasting.jp/transaction/" target="_blank">特定商取引に基づく表示</a></li>
+					<li class="tiktok-footer__info__txt"><a href="https://www.bijin-co.jp/company/" target="_blank">企業情報</a></li>
+				</ul>
+				<p class="tiktok-footer__copyright">&copy;BIJIN&amp;Co.</p>
+			</div>
+		</footer>
+
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<script type="text/javascript">
+			$('.tiktok-slidelist').slick({
+				arrow: true,
+				autoplay: true,
+				autoplaySpeed: 3000,
+				centerMode: true,
+				centerPadding: '25%',
+				prevArrow: '<img src="/images/promotion/tiktokcreator/buck-icon@2x.png" class="tiktok-slidelist__prev" />',
+				nextArrow: '<img src="/images/promotion/tiktokcreator/next-icon@2x.png" class="tiktok-slidelist__next" />',
+				responsive: [
+				{
+					breakpoint: 769,
+					settings: {
+						centerMode: false,
+						slidesToShow: 1
+					}
+				}
+				]
+			});
+			$('.tiktok-slidelist').on('breakpoint',function(){
+				$('.tiktok-slidelist').slick('setPosition');
+			});
+		</script>
+		<script type="text/javascript">
+			$(function(){
+		  //headerスクロールで変化
+		  $(window).on('load scroll', function(){
+		  	if ($(window).scrollTop() > 100 ) {
+		  		$('.area-footer-publish__gototop').removeClass("hidden2");
+		  	} else {
+		  		$('.area-footer-publish__gototop').addClass("hidden2");
+		  	}
+		  });
+
+		  var headerHight = 44;
+		        // #で始まるアンカーをクリックした場合に処理
+		        jQuery('a[href^=#]').click(function() {
+		        // スクロールの速度
+		        var speed = 400; // ミリ秒
+		        // アンカーの値取得
+		        var href= jQuery(this).attr("href");
+		        // 移動先を取得
+		        var target = jQuery(href == "#" || href == "" ? 'html' : href);
+		        // 移動先を数値で取得
+		        var position = target.offset().top-headerHight; // ※　-headerHightでズレの処理
+		        // スムーズスクロール
+		        jQuery('body,html').animate({scrollTop:position}, speed, 'swing');
+		        return false;
+		    });
+
+		    });
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

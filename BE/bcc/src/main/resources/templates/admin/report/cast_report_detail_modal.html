@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="cast_report_detail_modal">
+			<script type="text/ng-template" id="cast_report_detail_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">出演完了報告
+						<section>
+							<div>オファーID</div>
+							<div>
+								<span ng-if="ctrl.report.subscriber.job.jobType==0">JB{{ctrl.report.subscriber.job.id | zeropad:10}}</span>
+								<span ng-if="ctrl.report.subscriber.job.jobType==1">OF{{ctrl.report.subscriber.job.id | zeropad:10}}</span>
+							</div>
+							<div></div>
+						</section>
+						<section>
+							<div>オファー名</div>
+							<div class="preLine">{{ctrl.report.subscriber.jobName}}</div>
+							<div></div>
+						</section>
+					</div>
+					<section class="modal-body form">
+						<section>
+							<div>登録日</div>
+							<div class="preLine">{{ctrl.report.registerDatetime | date:'yy/MM/dd'}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>プロフィールコード</div>
+							<div>{{ctrl.report.profileCode}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>キャスト名</div>
+							<div>{{ctrl.report.subscriber.nickname}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>出演完了日</div>
+							<div>
+								<p class="input-group" ng-if="(ctrl.role == 1 || ctrl.role == 2)">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.report.operatedDatetime" ng-required="true" is-open="ctrl.operatedDateOpen" name="operatedDatetime" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'operatedDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+									</span>
+								</p>
+								<p class="input-group" ng-if="(ctrl.role == 0)">
+									<input type="text" class="form-control" readonly="readonly" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.report.operatedDatetime" ng-required="true" is-open="ctrl.operatedDateOpen" name="operatedDatetime" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" disabled="true" ng-click="ctrl.datePicker($event, 'operatedDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+									</span>
+								</p>
+							</div>
+							<div></div>
+						</section>
+						<section>
+							<div>評価</div>
+							<div ng-if="(ctrl.role == 1 || ctrl.role == 2)">
+								<style>
+									.ngrateit-star{
+										background-size: 32px;
+									}
+								</style>
+								<ng-rate-it step="1" ng-model="ctrl.report.evaluation" star-width="32" star-height="32" resetable="false" class="custom"></ng-rate-it>
+							</div>
+							<div ng-if="(ctrl.role == 0)">
+								<style>
+									.ngrateit-star{
+										background-size: 32px;
+									}
+								</style>
+								<ng-rate-it read-only="true" step="1" ng-model="ctrl.report.evaluation" star-width="32" star-height="32" resetable="false" class="custom"></ng-rate-it>
+							</div>
+						</section>
+						<section>
+							<div><p>コメント</p></div>
+							<div>{{ctrl.report.review}}</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-warning" ng-if="(ctrl.role == 1 || ctrl.role == 2)" ng-click="ctrl.edit(ctrl.report)">保存</a>
+						<a class="btn btn-warning" ng-click="ctrl.dismiss()">戻る</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

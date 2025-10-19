@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<link rel="stylesheet" type="text/css" href="/css/enterprise/slick-theme.css"/>
+		<link rel="stylesheet" type="text/css" href="/css/enterprise/slick.css"/>
+	</head>
+	<body>
+		<div th:fragment="modal_offerdetail">
+			<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css"/>
+			<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css"/>
+			<script type="text/ng-template" id="modal_offerdetail">
+				<link rel="stylesheet" href="/css/enterprise/modal_offerdetail.css" />
+				<div class="area-modal area-modal--max1300 area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+					</div>
+
+					<div class="prt-modalofferdetail">
+
+						<div class="area-tabarea area-tabarea__padding" th:attr="ng-init='ctrl.tax='+${T(jp.cloudcasting.bijin.portal.Constants.Common).TAX}">
+							<ul class="prt-tablist">
+								<li class="prt-tablist__item" ng-class="{current: ctrl.displayDetailMode == 0}">
+									<a href="javascript:void(0)" ng-click="ctrl.changeDisplayMode(0)">オファー詳細</a>
+								</li>
+								<li class="prt-tablist__item prt-bnrwithnumpop" ng-class="{current: ctrl.displayDetailMode == 1}">
+									<a href="javascript:void(0)" ng-click="(ctrl.job.jobType == 1 || (ctrl.job.jobType == 0 &amp;&amp; ctrl.job.jobStatusCode >= 5)) &amp;&amp; ctrl.subscribers.length > 0 &amp;&amp; ctrl.changeDisplayMode(1)">
+										候補者一覧
+										<span class="prt-bnrwithnumpop__num" ng-if="ctrl.subscribers.length != 0">{{ctrl.subscribers.length}}</span>
+									</a>
+								</li>
+							</ul><!-- .prt-tablist -->
+						</div><!-- .area-tabarea -->
+
+
+						<div class="area-offerdetail-offer" ng-if="ctrl.displayDetailMode == 0">
+
+							<form action="" class="area-form">
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">事業者情報</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h required">依頼主名</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.client.name}}</p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">オファー概要</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">ID</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.jobToken}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.jobType == 0">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">公開先のタグ</p>
+											</div>
+											<div class="prt-formlist__td" ng-if="!ctrl.tagList">
+												<p class="prt-formlist__text">ALL</p>
+											</div>
+											<div class="prt-formlist__td" ng-if="ctrl.tagList">
+												<p class="prt-formlist__text">
+													<ul class="prt-castlisttag">
+														<li class="prt-castlisttag__item" ng-repeat="tag in ctrl.tagList">{{tag.label}}</li>
+													</ul>
+												</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">オファー</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.jobName}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">対象サービス・商品・番組</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.main}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h required">参考URL</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.url}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h required">依頼したいこと</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.getOfferTypeLabel(ctrl.show.offerType)}}</p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">出演日について</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">開始日</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.workStartDatetime | date: 'short'}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">終了日</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.workEndDatetime | date: 'short'}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">集合時間</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.workMeetingDatetime | date: 'short'}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">出演日に関する補足</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-bind-html="ctrl.job.workDetails | nl2br"></p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">悪天候の場合</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-if="ctrl.show.weatherCondition == 1">雨天決行</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.weatherCondition == 2">雨天調整</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.weatherCondition == 2">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">悪天候の場合について</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.inBadCondition}}</p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">場所について</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">都道府県</p>
+											</div>
+											<div class="prt-formlist__td" ng-if="ctrl.show.workPrefectureId0">
+												<p class="prt-formlist__text">全国</p>
+											</div>
+											<div class="prt-formlist__td" ng-if="!ctrl.show.workPrefectureId0">
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId1">北海道</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId2">青森県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId3">岩手県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId4">宮城県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId5">秋田県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId6">山形県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId7">福島県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId8">茨城県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId9">栃木県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId10">群馬県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId11">埼玉県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId12">千葉県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId13">東京都</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId14">神奈川県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId15">新潟県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId16">富山県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId17">石川県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId18">福井県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId19">山梨県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId20">長野県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId21">岐阜県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId22">静岡県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId23">愛知県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId24">三重府</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId25">滋賀県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId26">京都府</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId27">大阪府</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId28">兵庫県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId29">奈良県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId30">和歌山県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId31">鳥取県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId32">島根県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId33">岡山県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId34">広島県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId35">山口県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId36">徳島県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId37">香川県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId38">愛媛県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId39">高知県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId40">福岡県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId41">佐賀県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId42">長崎県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId43">熊本県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId44">大分県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId45">宮崎県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId46">鹿児島県</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.workPrefectureId47">沖縄県</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">場所・施設名</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.workPlace}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">住所</p>
+											</div>
+											<div class="prt-formlist__td">{{ctrl.show.workAddress}}</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">準備物について</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">依頼主で用意するもの</p>
+											</div>
+											<div class="prt-formlist__td">{{ctrl.show.clientPreparation}}</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.clientPreparationEtc">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">その他を選択</p>
+											</div>
+											<div class="prt-formlist__td" ng-bind-html="ctrl.show.clientPreparationDetail | nl2br"></div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">ご用意いただきたいもの</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-if="ctrl.show.castPreparation == 1">あり</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.castPreparation == 0">なし</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.castPreparation == 1">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">持参物</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-bind-html="ctrl.show.castPreparationDetail | nl2br"></p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">SNSについて</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">SNSへの投稿</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-if="ctrl.show.snsUsage == 1">あり</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.snsUsage == 0">任意</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.snsUsage == 2">なし</p>
+
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.snsUsage == 1">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">投稿回数</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.snsPostCount}}回</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.snsUsage != 2">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">投稿時必須項目</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-if="ctrl.show.snsPostCondition == 1">あり</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.snsPostCondition == 0">なし</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.snsUsage != 2 &amp;&amp; ctrl.show.snsPostCondition == 1">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">ハッシュタグ</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.snsUrl}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.snsUsage == 1 || ctrl.show.snsUsage == 0">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">投稿前の事前チェック</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-if="ctrl.show.snsCheckOptionBeforePosting == 1">あり</p>
+												<p class="prt-formlist__text" ng-if="!ctrl.show.snsCheckOptionBeforePosting || ctrl.show.snsCheckOptionBeforePosting == 0">なし</p>
+											</div>
+										</li>
+							<!--  <li class="prt-formlist__item" ng-if="ctrl.show.snsUsage != 2 &amp;&amp; ctrl.show.snsPostCondition == 1">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">必須文言 / URLなど</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-bind-html="ctrl.show.snsPostConditionDetail | nl2br"></p>
+											</div>
+										</li> -->
+
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">著作物の利用期間について</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">著作物の利用期間</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-if="ctrl.show.copyrightedMatterialLimit == 1">あり</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.copyrightedMatterialLimit == 0">なし</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">期限</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-if="ctrl.show.copyrightedMatterialLimit == 1 &amp;&amp; ctrl.show.imageUsageStart &amp;&amp; ctrl.show.imageUsageNoLimit != 1">{{ctrl.show.imageUsageStart | date: 'short'}}〜{{ctrl.show.imageUsageEnd | date: 'short'}}</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.copyrightedMatterialLimit == 1 &amp;&amp; ctrl.show.imageUsageNoLimit == 1">無期限</p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">著作物の利用場所と情報解禁日について</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item" ng-if="ctrl.show.copyrightedMatterialLimit">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">著作物の利用場所</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.informationPlace}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.copyrightedMatterialLimit">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">著作物の利用場所（その他）</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-bind-html="ctrl.show.copyrightedMatterialPlaceDetail | nl2br"></p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">競合排他有無</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-if="ctrl.show.acceptsSuggestions == 1">あり</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.acceptsSuggestions == 0">なし</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.acceptsSuggestions == 1">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">競合範囲指定</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.contentionScope}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.acceptsSuggestions == 1">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">競合範囲指定</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.contentionStart | date: 'short'}}〜{{ctrl.show.contentionEnd | date: 'short'}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">情報解禁日</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.informationRelease | date: 'short'}}</p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">起用予定者について</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h" ng-if="ctrl.isStartCCInvoice">
+													キャスト報酬（ギャラ）</p>
+												<p class="prt-formlist__h" ng-if="!ctrl.isStartCCInvoice">キャスト報酬
+													</p>
+											</div>
+											<div class="prt-formlist__td" ng-if="ctrl.isStartCCInvoice">
+												<p class="prt-formlist__text" ng-if="ctrl.hasTaxCode">{{ctrl.calcFee(ctrl.show.appearanceFee, ctrl.tax) | number}}円（消費税込み）</p>
+												<p class="prt-formlist__text" ng-if="!ctrl.hasTaxCode">{{ctrl.show.appearanceFee | number}}円</p>
+												<br>
+												<ul class="offer-table__caption" style="width: 100%; color: #ff0033; background-color: #ffeef0; border: 1px solid #ff0033; padding: 1rem 1rem 1rem 3rem; border-radius: 8px; ">
+													<li class="offer-table__caption__text"> • 	案件内容に特に記載のない場合、報酬以外（交通費等の諸経費）のお支払いはありません。</li>
+													<li class="offer-table__caption__text"> • 	表示された金額からCCサービス手数料（報酬金額の10%）のご負担が発生いたします。 </li>
+
+												</ul>
+											</div>
+											<div class="prt-formlist__td" ng-if="!ctrl.isStartCCInvoice">
+												<p class="prt-formlist__text" >{{ctrl.show.appearanceFee | number}}円</p>
+											</div>
+
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.jobType == 0">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">キャスト人数</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.applicantCount | number}}人</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.jobType == 0">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">性別</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-if="ctrl.show.gender == 1">女性</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.gender == 2">男性</p>
+												<p class="prt-formlist__text" ng-if="ctrl.show.gender == 3">性別不問</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.jobType == 0">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">年齢</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.ageInRangeText}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.jobType == 0">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">その他応募資格</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-bind-html="ctrl.job.recruitmentNotes | nl2br"></p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">募集 / 選考期間について</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h" ng-if="ctrl.show.jobType == 0">公開日時</p>
+												<p class="prt-formlist__h" ng-if="ctrl.show.jobType == 1">オファー開始日時</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.recruitmentStartDatetime | date: 'short'}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h" ng-if="ctrl.show.jobType == 0">締切日時</p>
+												<p class="prt-formlist__h" ng-if="ctrl.show.jobType == 1">回答締切日時</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.recruitmentEndDatetime | date: 'short'}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.jobType == 0">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">選考方法</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.selectionMethod}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item" ng-if="ctrl.show.jobType == 0">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">選考結果発表日</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.selectionAnnouncement | date: 'yyyy/MM/dd'}} 19時まで
+													<br><br>
+													<span style="font-family:HiraginoSans-W3 !important;line-height:1.67;color:#bf0000">
+														選考時間は設定した日付の19時までです。<br>
+														19時を過ぎると [未判定] のキャストは自動的に [不合格] となります。<br>
+														設定した日付の19時までに全応募者の選考をお願いいたします。
+													</span>
+												</p>
+												<p class="prt-formlist__tdcaption"><a href="javascript:void(0);" ng-click="ctrl.openExtensionModal()">選考結果発表日延長</a></p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">原稿について</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">オファーに関する詳細原稿</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text" ng-bind-html="ctrl.job.jobDetails | nl2br"></p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">オファーに掲載するメイン画像</p>
+											</div>
+											<div class="prt-formlist__td">
+												<div class="prt-formlist__img"  ng-if="ctrl.show.mainImg"><img src="/uploaded/job/{{ctrl.show.jobToken}}/{{ctrl.show.mainImg}}" alt="" /></div>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">画像タイトル</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.catchCopy}}</p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox">
+									<h2 class="prt-formbox__h">オファーに追加する画像</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">追加画像１</p>
+											</div>
+											<div class="prt-formlist__td">
+												<div class="prt-formlist__img" ng-if="ctrl.show.img1"><img src="/uploaded/job/{{ctrl.show.jobToken}}/{{ctrl.show.img1}}" alt="" /></div>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">追加画像１（タイトル）</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.img1Caption}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">追加画像２</p>
+											</div>
+											<div class="prt-formlist__td">
+												<div class="prt-formlist__img" ng-if="ctrl.show.img2"><img src="/uploaded/job/{{ctrl.show.jobToken}}/{{ctrl.show.img2}}" alt="" /></div>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">追加画像２（タイトル）</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.img2Caption}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">追加画像３</p>
+											</div>
+											<div class="prt-formlist__td">
+												<div class="prt-formlist__img" ng-if="ctrl.show.img3">
+													<img src="/uploaded/job/{{ctrl.show.jobToken}}/{{ctrl.show.img3}}" alt="" />
+												</div>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">追加画像３（タイトル）</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.img3Caption}}</p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox" ng-if="ctrl.show.jobType == 0">
+									<h2 class="prt-formbox__h">応募時にアップしてもらう画像</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">応募時にアップしてほしい画像　１</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.picture1Caption}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">応募時にアップしてほしい画像　２</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.picture2Caption}}</p>
+											</div>
+										</li>
+										<!-- HBLab 20210303 Add video caption-->
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">動画の確認</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.movieCaption}}</p>
+											</div>
+										</li>
+										<!-- HBLab 20210303 End-->
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<div class="prt-formbox" ng-if="ctrl.show.jobType == 0">
+									<h2 class="prt-formbox__h">その他の設問</h2>
+									<ul class="prt-formlist">
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">その他の設問１</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.freeQuestion1}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">その他の設問２</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.freeQuestion2}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">その他の設問３</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.freeQuestion3}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">その他の設問４</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.freeQuestion4}}</p>
+											</div>
+										</li>
+										<li class="prt-formlist__item">
+											<div class="prt-formlist__th">
+												<p class="prt-formlist__h">その他の設問５</p>
+											</div>
+											<div class="prt-formlist__td">
+												<p class="prt-formlist__text">{{ctrl.show.freeQuestion5}}</p>
+											</div>
+										</li>
+									</ul><!-- .prt-formlist -->
+								</div><!-- .prt-formbox -->
+
+								<ul class="prt-modalbnrs">
+									<li class="prt-modalbnrs__item" ng-if="ctrl.job.jobStatusCode == 1">
+										<div class="prt-modalbnr prt-modalbnr--white">
+											<a href="javascript:void(0);" ng-click="ctrl.edit(ctrl.job, false)">編集</a>
+										</div>
+									</li>
+									<li class="prt-modalbnrs__item">
+										<div class="prt-modalbnr prt-modalbnr--blue">
+											<a href="javascript:void(0);" ng-if="ctrl.job.jobType == 0" ng-click="ctrl.edit(ctrl.job, true)">コピーして新規登録</a>
+										</div>
+									</li>
+								</ul><!-- .prt-modalbnrs -->
+							</form><!-- .area-form -->
+						</div><!-- .area-offerdetail-offer -->
+
+						<div class="area-offerdetail-cast" ng-if="ctrl.displayDetailMode == 1">
+
+							<div class="area-offerdetail-cast__main">
+								<div class="prt-flexbox prt-flexbox--spacebetween prt-flexbox--aligncenter prt-flexbox--mb2rem">
+									<div class="prt-flexbox__col">
+										<ul class="prt-bluebnrlist prt-bluebnrlist--wrap">
+											<li class="prt-bluebnrlist__item" ng-if="ctrl.job.jobType == 0">
+												<a href="javascript:void(0);" ng-click="ctrl.openMultipleJudgementModal()">未判定・検討中のキャストを一括判定</a>
+											</li>
+											<li class="prt-bluebnrlist__item prt-bluebnrlist__item--margin">
+												<a href="javascript:void(0);" ng-click="ctrl.job.jobStatusCode != 1 &amp;&amp; ctrl.job.jobStatusCode != 2 &amp;&amp; ctrl.job.jobStatusCode != 3 &amp;&amp; ctrl.job.jobStatusCode != 4 &amp;&amp; ctrl.job.jobStatusCode != 13 &amp;&amp; ctrl.job.jobStatusCode != 14 &amp;&amp; ctrl.openSendMessageModal()">メッセージの一括送信</a>
+											</li>
+										</ul><!-- .prt-bluebnrlist -->
+									</div>
+									<div class="prt-flexbox__col">
+										<ul class="prt-offerdetaillinklist">
+											<li class="prt-offerdetaillinklist__item prt-offerdetaillinklist__item--chain">
+												<a href="javascript:void(0);" ng-click="ctrl.openSubscriberModal()">応募者リストの共有</a>
+											</li>
+											<li class="prt-offerdetaillinklist__item prt-offerdetaillinklist__item--csv">
+												<a ng-href="/enterprise/api/subscriberCsv/{{ctrl.job.id}}?domainName={{ctrl.domainNameGet}}">CSVダウンロード</a>
+											</li>
+										</ul><!-- .prt-offerdetaillinklist -->
+									</div>
+								</div><!-- .prt-flexbox -->
+
+								<div class="area-offerdetailmainbox">
+									<div class="area-offerdetailmainbox__head">
+										<ul class="area-offerdetailmainmenu">
+											<li class="area-offerdetailmainmenu__item" ng-class="{'area-offerdetailmainmenu__item--current': ctrl.displayCastDetailMode == 0}">
+												<a href="javascript:void(0)" ng-click="ctrl.changeDisplayCastConfigMode(0)">プロフィール</a>
+											</li>
+											<li class="area-offerdetailmainmenu__item" ng-class="{'area-offerdetailmainmenu__item--current': ctrl.displayCastDetailMode == 1}">
+												<a href="javascript:void(0)" ng-if="ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.subscriberStatus != 4" ng-click="ctrl.changeDisplayCastConfigMode(1)">エントリー詳細</a>
+												<a ng-if="ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.subscriberStatus == 4">エントリー詳細</a>
+											</li>
+											<li class="area-offerdetailmainmenu__item" ng-class="{'area-offerdetailmainmenu__item--current': ctrl.displayCastDetailMode == 2}">
+												<a href="javascript:void(0)" ng-if="(ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.subscriberStatus != 0 &amp;&amp; ctrl.selectedCast.subscriberStatus != 4) || (ctrl.job.jobType == 1 &amp;&amp; (ctrl.selectedCast.subscriberStatus == 7 || ctrl.selectedCast.subscriberStatus == 8 || ctrl.selectedCast.subscriberStatus == 9 || ctrl.selectedCast.subscriberStatus == 10))" ng-click="ctrl.changeDisplayCastConfigMode(2)">メッセージ</a>
+												<a class="area-offerdetailmainmenu__item--disabled" ng-if="!((ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.subscriberStatus != 0 &amp;&amp; ctrl.selectedCast.subscriberStatus != 4) || (ctrl.job.jobType == 1 &amp;&amp; (ctrl.selectedCast.subscriberStatus == 7 || ctrl.selectedCast.subscriberStatus == 8 || ctrl.selectedCast.subscriberStatus == 9 || ctrl.selectedCast.subscriberStatus == 10)))">メッセージ</a>
+											</li>
+											<li class="area-offerdetailmainmenu__item" ng-class="{'area-offerdetailmainmenu__item--current': ctrl.displayCastDetailMode == 3}" ng-click="ctrl.getPostDraftList();ctrl.getListReport()">
+												<a href="javascript:void(0)" ng-if="((ctrl.job.jobType == 1 &amp;&amp; ctrl.selectedCast.subscriberStatus == 10) || (ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.settlementOrder))" ng-click="ctrl.changeDisplayCastConfigMode(3)">提出物チェック</a>
+												<a class="area-offerdetailmainmenu__item--disabled" ng-if="!((ctrl.job.jobType == 1 &amp;&amp; ctrl.selectedCast.subscriberStatus == 10) || (ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.settlementOrder))">提出物チェック</a>
+											</li>
+										</ul><!-- .area-offerdetailmainmenu -->
+										<div class="area-offerdetailmainbox__head__r" ng-if="ctrl.job.jobType == 0">
+
+											<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w120">
+												<!--Hblab 20210118 Add condition disabled for select-->
+												<select name="" id="" ng-model="ctrl.status" ng-class="!(ctrl.selectedCast.subscriberStatus == 0 || ctrl.selectedCast.subscriberStatus == 3) ? 'disabled' : ''">
+													<option value="">判定する</option>
+													<option value="2">合格候補</option>
+													<option value="3">検討中</option>
+													<option value="4">不採用</option>
+												</select>
+											</label>
+											<div class="area-offerdetailmainbox__bnr">
+												<!--<a href="javascript:void(0);" ng-click="ctrl.openUpdateStatusModal()" ng-if="(ctrl.selectedCast.subscriberStatus == 0 || ctrl.selectedCast.subscriberStatus == 3)">適用</a>
+												<a ng-if="!(ctrl.selectedCast.subscriberStatus == 0 || ctrl.selectedCast.subscriberStatus == 3)">適用</a>-->
+												<!--Hblab 20210118 Add condition disabled for button-->
+												<a href="javascript:void(0);" ng-click="ctrl.openUpdateStatusModal()" ng-class="!(ctrl.selectedCast.subscriberStatus == 0 || ctrl.selectedCast.subscriberStatus == 3) ? 'disabled' : ''">適用</a>
+											</div>
+										</div>
+									</div>
+									<div class="area-offerdetailmainbox__body area-offerdetailmainbox__body--0">
+										<div class="area-offerdetailtabarea area-offerdetailtabarea--profile" ng-if="ctrl.displayCastDetailMode == 0">
+											<div class="area-offerdetailmain2col">
+												<div class="area-offerdetailmain2col__col">
+													<div class="area-offerdetailmain2col__thumb" style="background-image: url('{{ctrl.changeUrlImageToIcon(ctrl.selectedCast.imagePath)}}')">
+														<a ng-href="/profile/{{ctrl.selectedCast.profileCode}}" target="_brank"></a>
+													</div>
+													<p class="area-offerdetailmain2col__name">{{ctrl.selectedCast.nickname}}</p>
+													<p class="area-offerdetailmain2col__text">プロフィールコード:{{ctrl.selectedCast.profileCode}}</p>
+													<p class="area-offerdetailmain2col__text">
+														{{ctrl.selectedCast.currentPrefecturesId ? ctrl.prefectureValue[ctrl.selectedCast.currentPrefecturesId] : " --- "}}:
+														{{ctrl.selectedCast.gender ? ctrl.genderValue[ctrl.selectedCast.gender] : " --- "}}
+														({{ctrl.selectedCast.age > 0 ? ctrl.selectedCast.age : " --- "}}歳)
+													</p>
+													<p class="area-offerdetailmain2col__text">{{ctrl.displayCastGenre(ctrl.selectedCast)}}</p>
+													<ul class="area-offerdetailmainsnslink">
+														<li class="area-offerdetailmainsnslink__item area-offerdetailmainsnslink__item--twitter" ng-if="ctrl.selectedCast.twitterFollowerCount != null &amp;&amp; ctrl.selectedCast.twitterName != null">
+															<a ng-href="https://twitter.com/{{ctrl.selectedCast.twitterName}}" target="_blank">{{ctrl.selectedCast.twitterFollowerCount | number}}</a>
+														</li>
+														<li class="area-offerdetailmainsnslink__item area-offerdetailmainsnslink__item--twitter" ng-if="ctrl.selectedCast.twitterFollowerCount != null &amp;&amp; ctrl.selectedCast.twitterName == null">
+															{{ctrl.selectedCast.twitterFollowerCount | number}}
+														</li>
+														<li class="area-offerdetailmainsnslink__item area-offerdetailmainsnslink__item--twitter" ng-if="ctrl.selectedCast.twitterFollowerCount == null">
+															未設定
+														</li>
+														<li class="area-offerdetailmainsnslink__item area-offerdetailmainsnslink__item--instagram area-offerdetailmainsnslink__item--disabled" ng-if="ctrl.selectedCast.instagramFollowerCount != null &amp;&amp; ctrl.selectedCast.instagramAccount != null">
+															<a ng-href="https://www.instagram.com/{{ctrl.selectedCast.instagramAccount}}" target="_blank">{{ctrl.selectedCast.instagramFollowerCount | number}}</a>
+														</li>
+														<li class="area-offerdetailmainsnslink__item area-offerdetailmainsnslink__item--instagram area-offerdetailmainsnslink__item--disabled" ng-if="ctrl.selectedCast.instagramFollowerCount != null &amp;&amp; ctrl.selectedCast.instagramAccount == null">
+															{{ctrl.selectedCast.instagramFollowerCount | number}}
+														</li>
+														<li class="area-offerdetailmainsnslink__item area-offerdetailmainsnslink__item--instagram area-offerdetailmainsnslink__item--disabled" ng-if="ctrl.selectedCast.instagramFollowerCount == null">
+															未設定
+														</li>
+													</ul><!-- .area-offerdetailmainsnslink -->
+												</div>
+
+												<div class="area-offerdetailmain2col__col">
+													<h3 class="area-offerdetailmain2col__h3" ng-show="ctrl.blacklistFlag" >注意事項
+														<a href="javascript:void(0);" ng-click="ctrl.openBlacklistModal()"><img src="/images/client/icon_quest_green.png" alt="" class="" /></a>
+													</h3>
+													<div class="area-offerdetailmain2col__warn">
+														<ul class="area-offerdetailmain2col__warn__icon" ng-repeat="cast in ctrl.negativeTagImg  | orderBy:'-upddate'">
+															<li ng-show="cast.mainImg != null">
+																<a><img src="/uploaded/genre/{{cast.id}}/{{cast.mainImg}}" alt="" /></a>
+															</li>
+															<li ng-show="cast.mainImg == null" class="">{{cast.name}}</li>
+														</ul><!-- .area-offerdetailmaincastinfo -->
+													</div>
+
+													<p class="area-offerdetailmain2col__h">基本情報</p>
+													<ul class="area-offerdetailmaincastinfo">
+														<li class="area-offerdetailmaincastinfo__item">
+															<p class="area-offerdetailmaincastinfo__th">キャスト名</p>
+															<p class="area-offerdetailmaincastinfo__td">{{ctrl.selectedCast.nickname}}</p>
+														</li>
+														<li class="area-offerdetailmaincastinfo__item">
+															<p class="area-offerdetailmaincastinfo__th">生年月日</p>
+															<p class="area-offerdetailmaincastinfo__td" ng-if="ctrl.selectedCast.birthdate">{{ctrl.selectedCast.birthdate | date:'yyyy-MM-dd'}}({{ctrl.selectedCast.age}}歳)</p>
+															<p class="area-offerdetailmaincastinfo__td" ng-if="!ctrl.selectedCast.birthdate">--- ( --- 歳 )</p>
+														</li>
+														<li class="area-offerdetailmaincastinfo__item">
+															<p class="area-offerdetailmaincastinfo__th">性別</p>
+															<p class="area-offerdetailmaincastinfo__td">{{ctrl.selectedCast.gender ? ctrl.genderValue[ctrl.selectedCast.gender] : '---'}}</p>
+														</li>
+														<li class="area-offerdetailmaincastinfo__item">
+															<p class="area-offerdetailmaincastinfo__th">在住都道府県</p>
+															<p class="area-offerdetailmaincastinfo__td">{{ctrl.selectedCast.currentPrefecturesId ? ctrl.prefectureValue[ctrl.selectedCast.currentPrefecturesId] : '---'}}</p>
+														</li>
+														<li class="area-offerdetailmaincastinfo__item">
+															<p class="area-offerdetailmaincastinfo__th">出身都道府県</p>
+															<p class="area-offerdetailmaincastinfo__td">{{ctrl.selectedCast.bornPrefectureId ? ctrl.prefectureValue[ctrl.selectedCast.bornPrefectureId] : '---'}}</p>
+														</li>
+														<li class="area-offerdetailmaincastinfo__item">
+															<p class="area-offerdetailmaincastinfo__th">職業</p>
+															<p class="area-offerdetailmaincastinfo__td">{{ctrl.selectedCast.occupation ? ctrl.selectedCast.occupation : '---'}}</p>
+														</li>
+														<li class="area-offerdetailmaincastinfo__item">
+															<p class="area-offerdetailmaincastinfo__th">身長</p>
+															<p class="area-offerdetailmaincastinfo__td">{{ctrl.selectedCast.height ? ctrl.selectedCast.height : '--- '}}cm</p>
+														</li>
+													</ul><!-- .area-offerdetailmaincastinfo -->
+												</div>
+											</div><!-- .area-offerdetailmain2col -->
+
+											<ul class="area-offerdetailkeikenlist area-offerdetailkeikenlist--margin4rem0">
+												<li class="area-offerdetailkeikenlist__item" ng-repeat="cast in ctrl.displayTagImage  | orderBy:'-upddate' | limitTo:3">
+													<img src="/uploaded/genre/{{cast.id}}/{{cast.mainImg}}" alt="" />
+												</li>
+											</ul><!-- .area-offerdetailkeikenlist -->
+
+											<ul class="area-offerdetailkeikenlist area-offerdetailkeikenlist--margin4rem0">
+												<li class="area-offerdetailkeikenlist__item" ng-repeat="cast in ctrl.displayTag" ng-if="cast.displayAreaCastManagement==1">{{cast.name}}</li>
+											</ul><!-- .area-offerdetailkeikenlist -->
+
+											<p class="area-offerdetailmainbox__text">{{ctrl.selectedCast.catchCopy}}</p>
+											<p class="area-offerdetailmainbox__text">{{ctrl.selectedCast.myAppeal}}</p>
+											<div class="" ng-if="ctrl.selectedCast.youtubeUrl">
+												<h3 class="area-offerdetailmainbox__h">出演動画</h3>
+												<div class="area-offerdetailmain2col__video">
+													<a ng-href="{{ctrl.youtubeModalUrl}}" class="" data-gallery="videos">
+														<img class="area-offerdetailmain2col__video__thumb" ng-src="{{ctrl.youtubeImgUrl}}" alt=""/>
+														<img class="area-offerdetailmain2col__video__btn" th:src="@{/images/model/icon_play.png}" alt=""/>
+													</a>
+												</div>
+											</div>
+
+											<h3 class="area-offerdetailmainbox__h" ng-if="ctrl.experienceList.length != 0">活動経験</h3>
+											<ul class="area-offerdetailkeikenlist" ng-if="ctrl.experienceList.length != 0">
+												<li class="area-offerdetailkeikenlist__item" ng-repeat="experience in ctrl.experienceList">{{experience}}</li>
+											</ul><!-- .area-offerdetailkeikenlist -->
+
+											<h3 class="area-offerdetailmainbox__h">限定情報</h3>
+											<ul class="area-offerdetaillimitedlist">
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">未婚・既婚：</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.hasMarriage != null">{{ctrl.hasMarriage(ctrl.selectedCast.hasMarriage)}}</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.hasMarriage == null">---</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">子供：</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.hasChild != null">{{ctrl.booleanToString(ctrl.selectedCast.hasChild)}}</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.hasChild == null">---</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">体重：</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.weight">{{ctrl.selectedCast.weight}}kg</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="!ctrl.selectedCast.weight">--- kg</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">スリーサイズ：</div>
+													<div class="area-offerdetaillimitedlist__td">
+														<span>{{ctrl.selectedCast.bust ? 'B' + ctrl.selectedCast.bust + 'cm   ' : 'B --- cm   '}}</span>
+														<span>{{ctrl.selectedCast.waist ? 'W' + ctrl.selectedCast.waist + 'cm   ' : 'W --- cm   '}}</span>
+														<span>{{ctrl.selectedCast.hip ? 'H' + ctrl.selectedCast.hip + 'cm   ' : 'H --- cm'}}</span>
+													</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">靴のサイズ（半角）：</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.shoeSize">{{ctrl.selectedCast.shoeSize}}cm</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="!ctrl.selectedCast.shoeSize">--- cm</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">所属プロダクション：</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.productionAffiliation != null">{{ctrl.productionCheck(ctrl.selectedCast)}}</div>
+												</li>
+											</ul><!-- .area-offerdetaillimitedlist -->
+											<div class="prt-bluebnr">
+												<a ng-href="/profile/{{ctrl.selectedCast.profileCode}}" target="_brank">プロフィール詳細を見る</a>
+											</div>
+										</div><!-- .area-offerdetailtabarea.area-offerdetailtabareaprofile -->
+
+										<div class="area-offerdetailtabarea area-offerdetailtabarea--entry" ng-if="ctrl.displayCastDetailMode == 1">
+											<ul class="area-offerdetaillimitedlist">
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">自己PR：</div>
+													<div class="area-offerdetaillimitedlist__td">{{ctrl.selectedCast.subscriberMyAppeal}}</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">追加質問１）{{ctrl.job.freeQuestion1}}</div>
+													<div class="area-offerdetaillimitedlist__td">{{ctrl.selectedCast.freeAnswer1}}</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">追加質問２）{{ctrl.job.freeQuestion2}}</div>
+													<div class="area-offerdetaillimitedlist__td">{{ctrl.selectedCast.freeAnswer2}}</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">追加質問３）{{ctrl.job.freeQuestion3}}</div>
+													<div class="area-offerdetaillimitedlist__td">{{ctrl.selectedCast.freeAnswer3}}</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">追加質問４）{{ctrl.job.freeQuestion4}}</div>
+													<div class="area-offerdetaillimitedlist__td">{{ctrl.selectedCast.freeAnswer4}}</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">追加質問５）{{ctrl.job.freeQuestion5}}</div>
+													<div class="area-offerdetaillimitedlist__td">{{ctrl.selectedCast.freeAnswer5}}</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+													<div class="area-offerdetaillimitedlist__th">追加写真１）</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.picture1">
+														<div class="area-offerdetaillimitedlist__img">
+															<img ng-src="/uploaded/subscriber/{{ctrl.selectedCast.id}}/{{ctrl.selectedCast.picture1}}" alt="" />
+														</div>
+													</div>
+												</li>
+												<li class="area-offerdetaillimitedlist__item">
+												<div class="area-offerdetaillimitedlist__th">追加写真２）</div>
+												<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.picture2">
+													<div class="area-offerdetaillimitedlist__img">
+														<img ng-src="/uploaded/subscriber/{{ctrl.selectedCast.id}}/{{ctrl.selectedCast.picture2}}" alt="" />
+													</div>
+												</div>
+											</li>
+												<!-- HBLab 20210303 Add video-->
+												<li class="area-offerdetaillimitedlist__video" ng-if="ctrl.job.movieCaption">
+													<div class="area-offerdetaillimitedlist__th">動画）</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.movie">
+														<div class="area-offerdetaillimitedlist__img">
+															<video class="offer-entry-video" controls="controls" muted="muted" webkit-playsinline="webkit-playsinline" playsinline="playsinline" preload="auto" loop="loop">
+																<source src="{{ctrl.moviePass}}" type="video/mp4" />
+																<source src="{{ctrl.moviePass}}" type="video/quicktime" />
+															</video>
+															<!--HBLAB 20210323 add link download video-->
+															<div style="font-size: 11px" class="offer-entry-video" ng-if="ctrl.selectedCast.movie"><a>動画が見られない場合は</a><a href="{{ctrl.moviePass}}" style="color: #00cccb ; text-decoration:revert" download="true">こちらからダウンロード</a><a>してご確認ください</a></div>
+															<div style="font-size: 11px" class="offer-entry-video">
+																<a ng-if="ctrl.browserDevice() == 1" style="color: #d55555">Androidで動画をダウンロードするには「Android標準ブラウザ」「Chrome」をご利用ください</a>
+																<a ng-if="ctrl.browserDevice() == 2" style="color: #d55555">iOSで動画をダウンロードするには「Safari」をご利用ください</a>
+															</div>
+															<!--HBLAB 20210408 Add message of deleting video-->
+															<div>動画は 出演終了予定日から30日で削除されます</div>
+														</div>
+													</div>
+													<div class="area-offerdetaillimitedlist__td" ng-if="ctrl.selectedCast.videoUrl">
+														<a 	href="javascript:void(0)" style="text-decoration: underline; color:#1faede" ng-click="ctrl.redirect(ctrl.selectedCast.videoUrl)">{{ctrl.selectedCast.videoUrl}}</a>
+													</div>
+												</li>
+												<!-- HBLab 20210303 End-->
+											</ul><!-- .area-offerdetaillimitedlist -->
+										</div><!-- .area-offerdetailtabarea.area-offerdetailtabareaentry -->
+
+										<div class="area-offerdetailtabarea area-offerdetailtabarea--message" ng-if="ctrl.displayCastDetailMode == 2">
+
+											<div class="area-offermessage">
+												<div class="prt-messagearea">
+
+													<div class="prt-messagepost" ng-class="{'prt-messagepost--rtl': ctrl.isSender(messageList), 'prt-messagepost--ltr': (!(ctrl.isSender(messageList)) &amp;&amp; !(messageList.senderType == -1))}" ng-repeat="messageList in ctrl.messageList | orderBy: 'id'">
+
+														<div class="prt-messagepost__wrap" ng-if="messageList.senderType != 1 &amp;&amp; messageList.senderType != -1">
+															<div class="prt-messagepost__thumb" ng-if="messageList.senderType != 0 &amp;&amp; messageList.senderType != 3" style="background-image: url({{ctrl.changeUrlImageToIcon(ctrl.selectedCast.imagePath)}})"></div>
+															<div class="prt-messagepost__thumb" ng-if="messageList.senderType == 0" style="background-image: url('/images/icon_admin.png')"></div>
+															<div class="prt-messagepost__thumb" ng-if="messageList.senderType == 3" style="background-image: url('/images/icon_production.png')"></div>
+															<div class="prt-messagepost__content">
+																<p class="prt-messagepost__message" ng-if="messageList.hasPicture">
+																	<a href="/uploaded/message/{{messageList.id}}/{{messageList.img}}" target="_blank">
+																		<img ng-src="/uploaded/message/{{messageList.id}}/{{messageList.img}}" class="" alt=""/>
+																	</a>
+																</p>
+																<p class="prt-messagepost__message" ng-if="messageList.hasPdf">
+																	<a ng-click="ctrl.dowloadFile(message)"><img ng-src="/images/file_icon.png" class="img-block icon-file" width="16" height="16" alt="" /><span ng-if="message.fileName" class="title-file" >{{message.fileName}}</span></a>
+																</p>
+																<p class="prt-messagepost__message" ng-if="messageList.message" ng-bind-html=" ctrl.replaceText(messageList.message)  | nl2br">
+																</p>
+																<p class="prt-messagepost__message" ng-if="messageList.castAcknowledgmentFlag == 0 &amp;&amp; messageList.adminApprovalFlag == 1">
+																	<br/>[ステータス]<br/>キャスト返答待ち
+																</p>
+																<!--
+																<a href="javascript:void(0);" class="prt-messagepost__settlement" ng-if="messageList.adminApprovalFlag == 1 &amp;&amp; messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 0 &amp;&amp; messageList.clientAccountType == 1 &amp;&amp; messageList.clientPaymentType == 1 &amp;&amp; messageList.paymentTiming == 1 &amp;&amp; messageList.id == messageList.increaseRemunerationMessageId" ng-click="ctrl.openJobAddSettlementDetailModal(messageList.id)">
+																	決済する
+																</a>
+																-->
+																<a href="javascript:void(0);" class="prt-messagepost__settlement" ng-if="messageList.adminApprovalFlag == 1 &amp;&amp; messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 0 &amp;&amp; (messageList.clientAccountType != 1 || messageList.clientPaymentType != 1) &amp;&amp; messageList.paymentTiming == 1 &amp;&amp; messageList.id == messageList.increaseRemunerationMessageId" ng-click="ctrl.openJobAddInvoiceDetailModal(messageList.id)">
+																	決済する
+																</a>
+																<p class="prt-messagepost__message" ng-if="messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.adminApprovalFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 1">
+																	<br/>[ステータス]<br/>決済済み
+																</p>
+																<p class="prt-messagepost__date">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</p>
+															</div>
+														</div><!-- .prt-messagepost__wrap -->
+
+														<div class="prt-messagepost__wrap" ng-class="{'prt-messagepost--read' : messageList.readFlg}" ng-if="messageList.senderId == ctrl.client.id &amp;&amp; messageList.senderType == 1">
+															<div class="prt-messagepost__thumb" th:if="${session.img}" th:style="|background-image: url(${session.img})|"></div>
+															<div class="prt-messagepost__thumb" th:if="!${session.img}" style="background-image: url('/images/client/icon_noImage_register.png')"></div>                            <div class="prt-messagepost__content">
+																<p class="prt-messagepost__message" ng-if="messageList.hasPicture">
+																	<a href="/uploaded/message/{{messageList.id}}/{{messageList.img}}" target="_blank">
+																		<img ng-src="/uploaded/message/{{messageList.id}}/{{messageList.img}}" class="" alt=""/>
+																	</a>
+																</p>
+																<p class="prt-messagepost__message" ng-if="messageList.hasPdf">
+																	<a ng-click="ctrl.dowloadFile(messageList)"><img ng-src="/images/file_icon.png" class="img-block icon-file" width="16" height="16" alt="" /><span ng-if="messageList.fileName" class="title-file" >{{messageList.fileName}}</span></a>
+																</p>
+																<p class="prt-messagepost__message" ng-if="messageList.message" ng-bind-html=" ctrl.replaceText(messageList.message)  | nl2br">
+																</p>
+																<p class="prt-messagepost__date">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</p>
+															</div>
+														</div>
+
+														<div class="prt-messagepost__wrap" ng-if="messageList.senderType == -1">
+															<div class="prt-newpostline">
+																<div class="prt-newpostline__message">
+																	<span ng-bind-html="messageList.message | nohtml | stringReplace:ctrl.messageReplaceValueWithAnchorTag | nl2br"></span>
+																</div>
+																<p class="prt-newpostline__date">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</p>
+															</div><!-- .prt-newpostline -->
+														</div>
+													</div><!-- .prt-messagepost -->
+												</div><!-- .prt-messagearea -->
+
+												<div class="area-messageinput">
+													<ul class="prt-messageinputbnrs">
+														<li class="prt-messageinputbnrs__item prt-messageinputbnrs__item--file">
+														<!--HBLAB 20210525 Change file size and file types, add menu tips-->
+															<bootstrap-file-field
+																	ng-model="ctrl.img"
+																	style="padding:0px !important;"
+																	th:attr="max-size=10485760, content-types='png, PNG, jpg, jpeg, JPG, JPEG, gif, GIF, doc, docx, xls, xlsx, ppt, pptx, pdf, txt, zip'"
+																	name="picture"
+																	preview="preview"
+																	for="picture"
+																	onclick=""
+																	ng-style="{'pointerEvents': (ctrl.message) ? 'none' : 'auto'}"
+															>
+																<a class="prt-messageinputbnrs__bnr upload_file_button" href="javascript:void(0);"
+																   ng-style="{ 'background-color' : (ctrl.message) ? '#ccc' : '#1faede'}"
+																   ng-class="{disabled: ctrl.disableSendMessage}"
+																>
+																	<div class="upload_menutips">
+																		<span class="menutips_content">送信できるファイル形式は、10MB以下の</span> <br/>
+																		<span class="menutips_content">jpg、gif、png、pdf、txt、doc、xls、ppt、zipです。</span><br/>
+																		<span class="menutips_content">ファイルとメッセージは別々に送信してください。</span>
+																	</div>
+																	<span class="prt-messageinputbnrs__btn">ファイルを送る</span>
+																</a>
+																<input type="file" id="picture" style="display:none;"
+																			 onchange="$('#upload_img').text($(this).val())"
+																			 accept=".png, .jpg, .jpeg, .gif, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .zip"
+																			ng-disabled="ctrl.message || ctrl.disableSendMessage"
+																/>
+															</bootstrap-file-field>
+															<div class="prt-messageinputbnrs__uppedimg">
+																<p ng-show="ctrl.img" id="upload_img" style="display: inline-block; margin: 0;"></p>
+																<a ng-if="ctrl.img" ng-click="ctrl.removeImage()" class="prt-messageinputbnrs__uppedimg__close"></a>
+															</div>
+														</li>
+														<li class="prt-messageinputbnrs__item prt-messageinputbnrs__item--increase">
+															<a href="javascript:void(0);" ng-class="{disabled: !ctrl.isOpen || ctrl.disableSendMessage}" ng-click="ctrl.isOpen &amp;&amp;!ctrl.disableSendMessage &amp;&amp; ctrl.openAddFeeModal()" class="prt-messageinputbnrs__bnr prt-messageinputbnrs__bnr--tip">
+																<span class="prt-messageinputbnrs__menutips">報酬の増額は決済後に可能になります。</span>
+																<span class="prt-messageinputbnrs__btn">報酬の増額</span>
+															</a>
+														</li>
+													</ul><!-- .prt-messageinputbnrs -->
+													<div class="area-messageinput__template">
+														<p class="area-messageinput__template__text">テンプレートを使用</p>
+														<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w100">
+															<select name="" id=""
+																	ng-model="ctrl.job.templateType"
+																	ng-options="key as value for (key, value) in ctrl.templateType"
+																	ng-change="ctrl.templateSelect()"
+																	ng-init="ctrl.job.templateType=null"
+																	th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}"
+																	ng-disabled="ctrl.img || ctrl.disableSendMessage"
+																	ng-style="{ 'background-color' : (ctrl.img) ? '#efefef' : '' }"
+																	tabindex="1">
+																	<option value="">-- 選択してください --</option>
+															</select>
+														</label>
+													</div>
+													<div class="area-messageinput__textarea">
+														<textarea ng-model="ctrl.message" required="required" eb-caret="ctrl.messageCaret" placeholder="メッセージを入力してください"
+														  ng-disabled="ctrl.img || ctrl.disableSendMessage"
+														  ng-readonly="ctrl.img"
+														  ng-style="{ 'background-color' : (ctrl.img) ? '#efefef' : '' }"
+														></textarea>
+													</div>
+													<div class="area-messageinput__submit" ng-class="{'area-messageinput__submit--disabled' : !ctrl.message &amp;&amp; !ctrl.img}">
+														<input type="button" ng-click="ctrl.send()" value="送信する" ng-disabled="ctrl.disableSendMessage"/>
+													</div>
+												</div><!-- .area-messageinput -->
+											</div><!-- .area-offermessage -->
+										</div><!-- .area-offerdetailtabarea.area-offerdetailtabareamessage -->
+
+										<div class="area-offerdetailtabarea area-offerdetailtabarea--entry" ng-show="ctrl.displayCastDetailMode == 3" ng-init="ctrl.getPostDraftList()">
+											<ul class="head-menu_postdraft">
+												<li class="head-menu_postdraft--item">
+													<a href="javascript:void(0)" class="postdraft--item" ng-class="{'postdraft__item--current': ctrl.displayPostDetailMode == 0}" ng-click="ctrl.changeDisplayPostMode(0); ctrl.getPostDraftList()">投稿の下書き</a>
+												</li>
+												<li class="head-menu_postdraft--item">
+													<a href="javascript:void(0)" class="postdraft--item" ng-class="{'postdraft__item--current1': ctrl.displayPostDetailMode == 1}" ng-click="ctrl.changeDisplayPostMode(1); ctrl.getListReport()">投稿報告</a>
+												</li>
+											</ul><!-- .area-offerdetailmainmenu -->
+											<ul class="area-offerdetaillimitedlist" ng-if="ctrl.displayPostDetailMode == 0">
+												<div class='container-no-data' ng-if="ctrl.draftList.length == 0">
+													<div class='no-data_text'>投稿物の下書きはまだありません</div>
+												</div>
+												<div ng-repeat="item in ctrl.draftList track by $index" ng-if="ctrl.draftList.length != 0">
+													<div class='container-draft'>
+														<div class='header-draft'>
+															<div class='title-draft'>{{item.name}}</div>
+															<div class='area-right'>
+																<div class='status-draft no-reply' ng-if="item.status == 1">未回答</div>
+																<div class='status-draft replied' ng-if="item.status != 1">回答済</div>
+																<div class='btnshow-detail_draft' ng-click="ctrl.showDetail(item.snsPostDraftId)">
+																	<img ng-if="ctrl.showDetailList.includes(item.snsPostDraftId)" src="/images/client/lv-1-arrow-arrow-up.png" />
+																	<img ng-if="!ctrl.showDetailList.includes(item.snsPostDraftId)" class='disable-detail' src="/images/client/lv-1-arrow-arrow-up.png" />
+																</div>
+															</div>
+														</div>
+														<div class='body-draft' ng-class="{listclose : !ctrl.showDetailList.includes(item.snsPostDraftId)}">
+															<div class='reply-draft'>
+																<div class='reply-title'>
+																	クライアント回答
+																	<span ng-if="item.status == 2" class='reply_status'>修正なし（確認完了）</span>
+																	<span ng-if="item.status == 3" class='reply_status'>修正依頼（再提出）</span>
+																	<span ng-if="item.status == 4" class='reply_status'>修正依頼（再提出不要）</span>
+																</div>
+																<div class='btn-area' ng-if="item.status == 1">
+																	<div class='reply-status' ng-click="ctrl.openModalReSubmit(item)">
+																		<p>修正依頼</p>
+																		<p>（再提出）</p>
+																	</div>
+																	<div class='reply-status' ng-click="ctrl.openModalNoReSubmit(item)">
+																		<p>修正依頼</p>
+																		<p>（再提出不要）</p>
+																	</div>
+																	<div class='reply-status' ng-click="ctrl.openModalNoEdit(item)">
+																		<p>修正なし</p>
+																		<p>（確認完了）</p>
+																	</div>
+																</div>
+																<div class='reply-area_content' ng-if="item.status != 1">
+																	<div class='content-edit' ng-if="item.status == 4 || item.status == 3" ng-bind-html="ctrl.convertHTML(item.contentEditRequest) | nl2br"></div>
+																	<div class='edit-time' ng-if="item.status == 3" ng-show="(item.requestStartTime || item.requestEndTime)">提出期間</div>
+																	<div class='edit-time' ng-if="item.status == 4 || item.status == 2" ng-show="(item.requestStartTime || item.requestEndTime)">投稿期間</div>
+																	<div class='time' ng-if="item.requestStartTime || item.requestEndTime">
+																		{{ctrl.convertDateToJP(item.requestStartTime)}}　〜　{{ctrl.convertDateToJP(item.requestEndTime)}}
+																	</div>
+																</div>
+																<div class='reply-note'>
+																	申請内容に不備があった場合、再度キャストに投稿の下書きを申請していただくメッセージをしてください。
+																</div>
+															</div>
+															<div class='draft-content'>
+																<div class='draft-content_title'>投稿画像</div>
+																<div class="draft-slide" ng-if="item.imageList.length > 1">
+																	<ul class="draft-slide__list">
+																		<li class="draft-slide__list__item" ng-repeat="image in item.imageList track by $index">
+																			<img id="{{$index}}" src="/uploaded/snsdraft/{{item.snsPostDraftId}}/images/{{image}}" />
+																		</li>
+																	</ul>
+																</div><!-- offer-slide -->
+
+																<div class="draft-slide" ng-if="item.imageList.length == 1">
+																	<ul class="one_image" style="text-align: center">
+																		<li class="draft-slide__list__item">
+																			<img src="/uploaded/snsdraft/{{item.snsPostDraftId}}/images/{{item.imageList[0]}}" />
+																		</li>
+																		<img class="img-slide" style="border: solid 4.3px #51b8b9; width: 75px !important; height: 75px !important; object-fit: cover" src="/uploaded/snsdraft/{{item.snsPostDraftId}}/images/{{item.imageList[0]}}"/>
+																	</ul>
+																</div><!-- offer-slide -->
+															</div>
+															<div class='draft-content'>
+																<div class='draft-content_title'>投稿動画</div>
+																<div class="pc" style="text-align: center">
+																	<video ng-if="item.videoType" width="500px" height="250px" controls muted="muted" webkit-playsinline="webkit-playsinline" playsinline preload="auto" loop>
+																	  <source src={{item.videoUrl}} type="video/mp4" />
+																	  <source src={{item.videoUrl}} type="video/quicktime" />
+																	</video>
+																	<div class='video-url' ng-if="!item.videoType">
+																	  <a href={{item.videoUrl}} target="_blank">
+																		{{item.videoUrl}}
+																	  </a>
+																	</div>
+																</div>
+																<div class="sp" style="text-align: center">
+																	<video ng-if="item.videoType" width="300px" height="150px" controls muted="muted" webkit-playsinline="webkit-playsinline" playsinline preload="auto" loop>
+																	  <source src={{item.videoUrl}} type="video/mp4" />
+																	  <source src={{item.videoUrl}} type="video/quicktime" />
+																	</video>
+																	<div class='video-url' ng-if="!item.videoType">
+																	  <a href={{item.videoUrl}} target="_blank">
+																		{{item.videoUrl}}
+																	  </a>
+																	</div>
+																</div>
+																<div class='download-video' ng-if="item.videoType">
+																動画が見られない場合は
+																<a href={{item.videoUrl}} download="video">
+																	こちらからダウンロード
+																</a>
+																してご確認ください
+																</div>
+															</div>
+															<div class='draft-content'>
+																<div class='draft-content_title'>投稿テキスト</div>
+																<div class='draft-content_text' ng-class="ctrl.showDetailCaption.includes(item.snsPostDraftId) ? 'see-more-detail' : '' " ng-bind-html="ctrl.convertHTML(item.caption) | nl2br"></div>
+																<div style='text-align: right'>
+																	<a class='see-more' ng-if="ctrl.showDetailCaption.includes(item.snsPostDraftId) && item.caption && item.caption.length > 270" ng-click="ctrl.showDetailCaptionMore(item.snsPostDraftId)">
+																	続きを見る
+																	</a>
+																</div>
+																<div style='text-align: right'>
+																	<a class='see-more' ng-if="!ctrl.showDetailCaption.includes(item.snsPostDraftId) && item.caption && item.caption.length > 270" ng-click="ctrl.showDetailCaptionMore(item.snsPostDraftId)">
+																	閉じる
+																	</a>
+																</div>
+															</div>
+															<div class='draft-content'>
+																<div class='draft-content_title'>備考</div>
+																<div class='draft-content_text' ng-class="ctrl.showDetailNote.includes(item.snsPostDraftId) ? 'see-more-detail' : '' " ng-bind-html="ctrl.convertHTML(item.note) | nl2br"></div>
+																<div style='text-align: right'>
+																	<a class='see-more' ng-if="ctrl.showDetailNote.includes(item.snsPostDraftId) && item.note && item.note.length > 270" ng-click="ctrl.showDetailNoteMore(item.snsPostDraftId)">
+																	続きを見る
+																	</a>
+																</div>
+																<div style='text-align: right'>
+																	<a class='see-more' ng-if="!ctrl.showDetailNote.includes(item.snsPostDraftId) && item.note && item.note.length > 270" ng-click="ctrl.showDetailNoteMore(item.snsPostDraftId)">
+																	閉じる
+																	</a>
+																</div>
+															</div>
+														</div>
+													</div>
+												</div>
+												<!-- HBLab 20210303 End-->
+											</ul><!-- .area-detailreportlist -->
+											<ul class="area-offerdetaillimitedlist" ng-if="ctrl.displayPostDetailMode == 1" ng-init="ctrl.reportList.length == 0 && ctrl.getListReport()">
+												<div class='container-no-data' ng-if="ctrl.reportList.length == 0">
+													<div class='no-data_text'>投稿報告はまだありません</div>
+												</div>
+												<div ng-if="ctrl.reportList.length != 0">
+													<div ng-init="ctrl.detailReport.length == 0 && ctrl.getDetailReport()">
+														<div class='detail-report' ng-repeat="item in ctrl.detailReport | orderBy: 'snsPostReportId' ">
+															<div class='report-title'>【{{item.name}}】</div>
+															<div class='post-link'>
+																<a href={{item.postUrl}} target="_blank" ng-if="item.postUrl">
+																{{item.postUrl}}
+																</a>
+																<a ng-if="!item.postUrl" href="/uploaded/postreport/{{item.snsPostReportId}}/{{item.imageReportName}}" data-lightbox="{{item.snsPostReportId}}"><img ng-if="!item.postUrl" src="/uploaded/postreport/{{item.snsPostReportId}}/{{item.imageReportName}}" /></a>
+															</div>
+															<!-- <div class='no-insight' ng-if="item.status == 1">
+																<p>インサイトの提出はありません</p>
+															</div> -->
+															<div class='insight-confirm' ng-if="item.status == 2">
+																<div style="display: none;">
+																	<a id="imageinsight{{item.snsPostInsightId}}{{$index}}" ng-repeat="image in item.imageInsightList track by $index" href="/uploaded/postinsignt/{{item.snsPostInsightId}}/{{image}}" data-lightbox="{{item.snsPostInsightId}}">
+																		<img src="/uploaded/postinsignt/{{ctrl.reportDetail.snsPostInsightId}}/{{image}}" alt=""/>
+																	</a>
+																</div>
+																<a ng-click="openSlide(item.snsPostInsightId)">インサイトを確認</a>
+															</div>
+														</div>
+													</div>
+												</div>
+												<!-- HBLab 20210303 End-->
+											</ul><!-- .area-detailreportlist -->
+										</div><!-- .area-offerdetailtabarea.area-offerdetailtabareacheckdraft -->
+									</div>
+								</div><!-- .area-offerdetailmainbox -->
+							</div><!-- .area-offerdetail-cast__main -->
+
+							<div class="area-offerdetail-cast__side">
+								<div class="prt-flexbox prt-flexbox--spacebetween">
+									<div class="prt-flexbox__col">
+										<p class="area-offerdetail-cast__side__text">キャスト名</p>
+										<form class="prt-searchbyword prt-searchbyword--w190">
+											<input type="text" 
+													name="castname"
+													ng-model="ctrl.refineCastName"
+													placeholder="部分一致" 
+													ng-keypress="ctrl.getRefinedSubscribersByCastName($event.keyCode, ctrl.refineCastName, ctrl.refineStatus)" />
+											<a href="javascript:void(0)" ng-click="ctrl.getRefinedSubscribers(ctrl.refineCastName, ctrl.refineStatus)"></a>
+										</form>
+									</div>
+									<div class="prt-flexbox__col" ng-if="ctrl.job.jobType == 0">
+										<p class="area-offerdetail-cast__side__text">ステータス</p>
+										<label for="regidate" class="prt-searchresultpulldown prt-searchresultpulldown--w190">
+											<select id="regidate" name="regidate" ng-model="ctrl.refineStatus" ng-change="ctrl.getRefinedSubscribers(ctrl.refineCastName, ctrl.refineStatus)">
+												<option value="" >すべて</option>
+												<option value="0">未判定</option>
+												<option value="1">決済待ち</option>
+												<option value="2">起用確定</option>
+												<option value="3">検討中</option>
+												<option value="4">不採用</option>
+											</select>
+										</label>
+									</div>
+									<div class="prt-flexbox__col" ng-if="ctrl.job.jobType == 1">
+										<p class="area-offerdetail-cast__side__text">ステータス</p>
+										<label for="regidate" class="prt-searchresultpulldown prt-searchresultpulldown--w190">
+											<select id="regidate" name="regidate" ng-model="ctrl.refineStatus" ng-change="ctrl.getRefinedSubscribers(ctrl.refineCastName, ctrl.refineStatus)">
+												<option value="" >すべて</option>
+												<option value="6">回答待ち</option>
+												<option value="3">辞退</option>
+												<option value="7">キャスト検討中</option>
+												<option value="8">キャスト承諾</option>
+												<option value="10">成立（合格）</option>
+												<option value="2">不成立</option>
+											</select>
+										</label>
+									</div>
+								</div><!-- .prt-flexbox -->
+								<ul class="prt-modaloffercastlist">
+									<li class="prt-modaloffercastlist__item" ng-class="(ctrl.selectedCastId == cast.id) ? 'prt-modaloffercastlist__item--current' : ''" ng-repeat="cast in ctrl.refinedSubscribers track by $index" ng-click="ctrl.openDetail = true; ctrl.selectCast(cast)">
+										<div class="prt-modaloffercastlist__thumb" style="background-image: url('{{ctrl.changeUrlImageToIcon(cast.imagePath)}}')"></div>
+										<div class="prt-modaloffercastlist__r">
+											<p class="prt-modaloffercastlist__name">{{cast.nickname}}</p>
+											<div>
+												<div class="prt-modaloffercastlist__r__wrap">
+													<span class="prt-modaloffercastlist__numpop" ng-if="cast.clientUnreadMessageCount != 0">{{cast.clientUnreadMessageCount}}</span>
+													<p class="prt-modaloffercastlist__refuse" ng-if="cast.offerReject != null" ng-click="ctrl.openRejectDetailModal(cast)"></p>
+													<p class="prt-modaloffercastlist__label" ng-if="ctrl.job.jobType == 0 && !cast.cancelType">{{ctrl.getSubscriberStatusText(cast.subscriberStatus, cast.settlementOrder)}}</p>
+													<p class="prt-modaloffercastlist__label" ng-if="ctrl.job.jobType == 1 && !cast.cancelType">{{ctrl.getOfferStatusText(cast.subscriberStatus, ctrl.job.recruitmentEndDatetime)}}</p>
+													<p class="prt-modaloffercastlist__label" ng-if="cast.cancelType">{{ctrl.getCancelType(cast.cancelType)}}</p>
+												</div>
+												<div class="offerCast-left__row3">
+													<span class="offerCast-left__attention" ng-if="ctrl.hasNegativeTag(cast)">注意</span>
+												</div>
+											</div>
+										</div>
+									</li>
+								</ul><!-- .prt-modaloffercastlist -->
+							</div><!-- .area-offerdetail-cast__side -->
+						</div><!-- .area-offerdetail-cast -->
+					</div><!-- .prt-modalofferdetail -->
+				</div><!-- .area-modal -->
+			</script>
+		</div>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

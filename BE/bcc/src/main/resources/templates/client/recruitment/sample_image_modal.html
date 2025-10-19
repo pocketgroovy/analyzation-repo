@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="sample_image_modal" th:attr="ng-init='ctrl.page='+${page}">
+    <link rel="stylesheet" th:href="@{/css/client/past-offer-modal.css(v=${@environment.getProperty('content.version')})}" />
+
+<script type="text/ng-template" id="sample_image_modal">
+<style>
+  .modal-content .modal-header.withbtn {
+    padding: 22px 24px;
+  }
+  .modal-header {
+    font-family: HiraginoSans-W5;
+    font-size: 16px;
+    color: #48485a;
+  }
+  .modal-content .modal-box {
+    border: none;
+  }
+  .modal-content .modal-radiolist > span {
+    margin-left: 0.5rem;
+  }
+  .modal-content .modal-radiolist > span + span {
+    margin-left: 0.5rem;
+  }
+  .modal-content .modal-radiolist {
+    display: unset;
+  }
+  .modal-footer {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .modal-content .modal-header__btn {
+    width: 117px;
+    background-color: #56b8b8;
+    margin-left: 24px;
+  }
+  .modal-header__btn.ok {
+    cursor: pointer;
+    font-family: HiraginoSans-W5;
+    font-size: 13px;
+    color: #fff;
+  }
+  .modal-header__btn.close {
+    font-family: HiraginoSans-W5;
+    font-size: 13px;
+    color: #858b94;
+    border-radius: 2px;
+    opacity: unset;
+    border: solid 1px #e1e1e9;
+    background-color: #fff;
+  }
+  .image-item {
+    width: 250px;
+    height: 120px;
+  }
+  @media screen and (max-width: 768px) {
+    .modal-box.spmodal {
+      display: flex !important;
+      padding: 0;
+    }
+    .modal-content .modal-radiolist {
+      display: flex;
+      justify-content: center
+    }
+    .modal-dialog.modal-lg {
+      margin: auto;
+      padding: 0 10px; }
+      .modal-content .modal-radiolist.spmodal > span {
+        width: unset;
+        display: inline-block;
+      }
+      .modal-content .modal-radiolist.spmodal > span:nth-child(2n) {
+        margin-left: 1.5rem;
+      }
+      .modal-content .modal-radiolist > span + span, .modal-content .modal-radiolist > span {
+        margin-left: 0;
+      }
+      .image-item {
+        width: 140px;
+        height: 84px;
+      }
+  }
+</style>
+<form class="block" name="forms.form" novalidate="">
+  <div class="modal-header withbtn">
+      オファーに掲載するイメージ写真サンプル
+  </div>
+  <div class="modal-container" style="padding-left: 0; padding-right: 0">  
+    <div class="modal-box spmodal" style="padding-left: 0; padding-right: 0">
+      <div class="modal-radiolist spmodal">
+        <span ng-repeat="(key, value) in ctrl.sampleImage">
+          <input id="radio_{{$index}}" type="radio" ng-model="ctrl.image" ng-value="{{$index}}"/>
+          <label for="radio_{{$index}}" style="padding-left: 28px;"><img class="image-item" src="/images/client/{{value}}" /></label>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer withbtn">
+    <a class="modal-header__btn close" ng-click="ctrl.close()">キャンセル</a>
+    <a class="modal-header__btn ok" ng-click="ctrl.ok(ctrl.image)">決定</a>
+</div>
+</form>
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

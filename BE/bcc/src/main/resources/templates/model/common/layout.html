@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+  <th:block th:include="model/common/head :: head" />
+  <script th:src="@{/js/common/service/string-util.js(v=${@environment.getProperty('content.version')})}"></script>
+</head>
+<body ng-app="BijinApp">
+<!--<th:block th:include="model/common/header :: header" />-->
+<div layout:fragment="contents"></div>
+<th:block th:include="model/common/footer :: footer(2)" />
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

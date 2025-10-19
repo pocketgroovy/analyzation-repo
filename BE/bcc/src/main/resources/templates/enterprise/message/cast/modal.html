@@ -1,0 +1,25 @@
+<th:block th:fragment="warnning_modal">
+    <!-- The Modal -->
+    <div id="myModal" ng-class="{  'modal-notification' : !ctrl.disableWarning , 'modal-notification-hidden' : ctrl.disableWarning , 'modal-notification-mobile': ctrl.isMobile  , 'modal-notification-pc' : !ctrl.isMobile }" >
+
+        <!-- Modal content -->
+        <div id="modalContent" ng-class="ctrl.isMobile ? 'modal-content-notification-mobile' : 'modal-content-notification-pc'" class="modal-content-notification">
+            <div class="modal-header-notification">
+                <span class="close" ng-click="ctrl.closeModal()">&times;</span>
+                <h2 class = "icon-notification icon-notification-pc"><span>注意｜まだオファーは確定していません</span></h2>
+            </div>
+            <p class="modal-body-notification">
+                クライアントの決済が完了すると契約完了となります。<br />
+                具体的な進行のやりとりは契約完了後に行うようにしてください。<br />
+                決済状況がわからない場合は、クライアントに確認をしましょう。
+            </p>
+            <div ng-class="ctrl.isMobile ? 'modal-checkbox-mobile' : 'modal-checkbox-pc'">
+                <input type="checkbox" name="" id="disibleTag" ng-model="ctrl.disibleTag" ng-click="ctrl.clickDisibleTag()" class="checkbox-notification"/>
+                <label for="disibleTag" style="font-size: 12px;">今後、このメッセージを表示しない</label>
+            </div>
+            <div class="modal-footer-notification">
+                <a type="button" class="btn btn-pink" ng-click="ctrl.closeModal()" style="width: 100%; color: #858b94; height: 48px; line-height: 2;" >閉じる　</a>
+            </div>
+        </div>
+    </div>
+</th:block>

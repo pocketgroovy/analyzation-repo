@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/cast_setting_info.css(v=${@environment.getProperty('content.version')})}" />
+		<script th:src="@{/js/common/service/input-validator.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller='CastSettingInfoController as ctrl' th:attr="ng-init='ctrl.cast='+${modelOne}+';ctrl.auth='+${auth}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+			<th:block th:include="model/cast/cast_setting_alert_modal :: cast_setting_alert_modal" />
+			<th:block th:include="model/modal :: cast_modal" />
+
+			<div class="area-all cast-setting">
+				<div class="config-header">
+					<div class="config-header__config" ng-controller="NavigationController as nav"><a href="javascript:void(0);" ng-click="nav.back()"></a><span>基本情報編集</span></div>
+				</div>
+				<div class="area-wrap">
+					<form action="" name="forms.form1">
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">基本情報</h2>
+							<div class="config-pro-inputs">
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">キャスト名</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<input type="text" name="nickName" class="regi-pro-inputs__inputtext" placeholder="キャスト名" ng-model="ctrl.cast.name" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" required="" />
+								</div><!-- config-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<div class="config-pro-inputs__2col">
+										<div class="config-pro-inputs__2col__col">
+											<span class="config-pro-inputs__h">本名 (姓)</span>
+											<span class="config-pro-inputs__required">必須</span>
+											<span class="config-pro-inputs__label">非公開</span>
+											<input type="text" name="lastName" class="config-pro-inputs__inputtext" placeholder="姓" ng-model="ctrl.cast.lastName" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" required="" />
+										</div>
+										<div class="config-pro-inputs__2col__col">
+											<span class="config-pro-inputs__h">本名 (名)</span>
+											<span class="config-pro-inputs__required">必須</span>
+											<span class="config-pro-inputs__label">非公開</span>
+											<input type="text" name="firstName" class="config-pro-inputs__inputtext" placeholder="名" ng-model="ctrl.cast.firstName" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" required="" />
+										</div>
+									</div><!-- config-pro-inputs__2col -->
+								</div><!-- config-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<div class="config-pro-inputs__2col">
+										<div class="config-pro-inputs__2col__col">
+											<span class="config-pro-inputs__h">本名 (セイ)</span>
+											<span class="config-pro-inputs__required">必須</span>
+											<span class="config-pro-inputs__label">非公開</span>
+											<input type="text" name="lastNameKana" class="config-pro-inputs__inputtext" placeholder="セイ" ng-model="ctrl.cast.lastNameKana"  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" required="" />
+										</div>
+										<div class="config-pro-inputs__2col__col">
+											<span class="config-pro-inputs__h">本名 (メイ)</span>
+											<span class="config-pro-inputs__required">必須</span>
+											<span class="config-pro-inputs__label">非公開</span>
+											<input type="text" name="firstNameKana" class="config-pro-inputs__inputtext" placeholder="メイ" ng-model="ctrl.cast.firstNameKana" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" required="" />
+										</div>
+									</div><!-- config-pro-inputs__2col -->
+								</div><!-- config-pro-inputs__row -->
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">生年月日</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-birthday">
+										<label for="">
+											<select name="birthYear" ng-model="ctrl.birthYear" ng-options="year for year in ctrl.year" ng-init="ctrl.birthCheck(ctrl.cast.birthdate,'year')"></select>
+										</label>
+										<label for="">
+											<select name="birthMonth" ng-model="ctrl.birthMonth" ng-options="month for month in ctrl.month" ng-init="ctrl.birthCheck(ctrl.cast.birthdate,'month')"></select>
+										</label>
+										<label for="">
+											<select name="birthDay" ng-model="ctrl.birthDay" ng-options="day for day in ctrl.day" ng-init="ctrl.birthCheck(ctrl.cast.birthdate,'day')"></select>
+										</label>
+									</div>
+								</div><!-- regi-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">性別</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<div class="config-pro-gender">
+										<input type="radio" name="gender" id="radio01" ng-checked="ctrl.cast.gender == 'female'" />
+										<label for="radio01" class="config-pro-gender__radio" ng-click="ctrl.inputGender('female')">女性</label>
+										<input type="radio" name="gender" id="radio02" ng-checked="ctrl.cast.gender == 'male'" />
+										<label for="radio02" class="config-pro-gender__radio" ng-click="ctrl.inputGender('male')">男性</label>
+										<input type="radio" name="gender" id="radio03" ng-checked="ctrl.cast.gender == 'extra'" />
+										<label for="radio03" class="config-pro-gender__radio" ng-click="ctrl.inputGender('extra')">その他</label>
+									</div>
+								</div><!-- config-pro-inputs__row -->
+							</div><!-- config-pro-inputs -->
+						</div><!-- config-pro-box -->
+						<div class="config-pro-box" ng-if="ctrl.minority">
+							<h2 class="config-pro-box__h">親権者情報</h2>
+							<div class="config-pro-inputs">
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">親権者 氏名</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label">非公開</span>
+									<input type="text" name="protectorName" class="config-pro-inputs__inputtext" placeholder="姓名" ng-model="ctrl.cast.subProfile.protectorName" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).NAME_MAX_LENGTH}" required="" />
+								</div><!-- config-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">親権者 住所</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label">非公開</span>
+									<input type="text" name="protectorAddress" class="config-pro-inputs__inputtext" placeholder="市区町村・丁目番地号" ng-model="ctrl.cast.subProfile.protectorAddress" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ADDRESS_MAX_LENGTH}" required=""/>
+								</div><!-- config-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">電話番号（ハイフンなし、半角数字）</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label">非公開</span>
+									<input type="text" name="protectorTel" class="config-pro-inputs__inputtext" placeholder="09011112222" ng-model="ctrl.cast.subProfile.protectorTel" pattern="^[0-9]+$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).TEL_FAX_MAX_LENGTH}" required="" />
+								</div><!-- config-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">メールアドレス</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label">非公開</span>
+									<input type="email" name="protectorEmail" class="config-pro-inputs__inputtext" placeholder="cloud@casting.jp" ng-model="ctrl.cast.subProfile.protectorEmail" th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_EMAIL+'/'}, maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).EMAIL_MAX_LENGTH}" />
+								</div><!-- config-pro-inputs__row -->
+							</div><!-- config-pro-inputs -->
+						</div><!-- config-pro-box -->
+
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">住所・連絡先</h2>
+							<div class="config-pro-inputs">
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">郵便番号（半角数字）</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label">非公開</span>
+									<div class="config-pro-postcode" ng-init="ctrl.separateZip(ctrl.cast.zip)">
+										<input type="text" name="zip1" class="config-pro-postcode__inputtext1" placeholder="151" ng-model="ctrl.zip1" pattern="\d{3}" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ZIP1_MAX_LENGTH}" required="" ng-blur="ctrl.getYubinbango()"/>
+										<span class="config-pro-postcode__hyphen">-</span>
+										<input type="text" name="zip2" class="config-pro-postcode__inputtext2" placeholder="0011" ng-model="ctrl.zip2" pattern="\d{4}" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ZIP2_MAX_LENGTH}" required="" />
+										<div class="regi-pro-submit" style="margin-bottom: unset"><input style="padding: 0.8rem; font-size: 14px; color: white" class="btn_orange btn-default" type="button" value="住所自動入力" ng-click="ctrl.getAddressFromzipcode()" /></div>
+									</div>
+								</div><!-- config-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">現在お住まいの都道府県</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<label for="" class="config-pro-inputs__pulldown">
+										<select id="currentPrefectureSelect" name="currentPrefectureId" ng-model="ctrl.cast.currentPrefecturesId" ng-init="ctrl.initCurrentPrefecture()" ng-options="prefecture.key as prefecture.value for prefecture in ctrl.prefectureGroupValue" ng-change="ctrl.selectPrefecture()"></select>
+									</label>
+								</div><!-- config-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">住所</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label">非公開</span>
+									<input type="text" name="address1" class="config-pro-inputs__inputtext" placeholder="港区芝公園5-6-8" ng-model="ctrl.cast.address1" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ADDRESS_MAX_LENGTH}" required="" />
+								</div><!-- config-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">マンション名・部屋番号</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<span class="config-pro-inputs__label">非公開</span>
+									<input type="text" name="address2" class="config-pro-inputs__inputtext" placeholder="BIJINビルディング201" ng-model="ctrl.cast.address2" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).ADDRESS_MAX_LENGTH}"/>
+								</div><!-- configpro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">出身都道府県</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label publish">公開</span>
+									<label for="" class="config-pro-inputs__pulldown">
+										<select id="prefectureSelect" name="prefectureId" ng-model="ctrl.cast.prefectureId" ng-init="ctrl.initBirthPlace()" ng-options="prefecture.key as prefecture.value for prefecture in ctrl.birthplaceValue" ng-change="ctrl.selectbirthPlace()"></select>
+									</label>
+								</div><!--config-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">電話番号（ハイフンなし、半角数字）</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<span class="config-pro-inputs__label">非公開</span>
+									<input type="text" name="tel" class="config-pro-inputs__inputtext" placeholder="09011112222" ng-model="ctrl.cast.tel" pattern="^[0-9]+$" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).TEL_FAX_MAX_LENGTH}" required="" />
+								</div><!-- config-pro-inputs__row -->
+							</div><!-- configi-pro-inputs -->
+						</div><!-- config-pro-box -->
+
+						<div class="config-fixbnr">
+							<ul class="config-fixbnr__list">
+								<li class="config-fixbnr__list__item"><a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.save(forms.form1.$invalid, forms.form1, ctrl.cast)">保存</a></li>
+							</ul>
+						</div>
+					</form>
+
+					<div class="config-footer">
+						<div class="config-footer__f" ng-if="!ctrl.auth.agencyCode">
+							<div class="config-footer__box1">
+								<a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/bank-invoice')">
+									<span>振込口座・課税事業者登録番号の設定</span>
+								</a>
+							</div>
+						</div>
+						<div class="config-footer__f">
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/top')"><span>トップ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')"><span>マイページ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/message')"><span>メッセージ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/history')"><span>出演履歴</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/notice')"><span>お知らせ一覧</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting')"><span>各種設定</span></a></div>
+						</div>
+					</div>
+
+					<footer class="area-footer">
+						<div class="area-footer__purple" style="display: none"></div>
+						<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+						<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+					</footer>
+				</div>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

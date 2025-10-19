@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}" th:with="active='history'">
+  <body ng-controller='PaymentListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.workEndTimeList='+${workEndTimeList}+';ctrl.paymentRecordCount='+${paymentRecordCount}">
+    <article layout:fragment="contents" class="main" id="layout">
+
+<div id="wrapper">
+
+  <div class="overlay" id="overlay"></div>
+
+
+  <div class="header__spacer"></div>
+
+
+  <div class="wrapper__inner">
+
+
+    <h2 class="title__page">出演明細書</h2>
+
+    <nav class="block__top--navi">
+        <span style="text-align: left;" ng-if="ctrl.paymentRecordCount > 0"><a href="/cast/payment/receipt" target="_blank">支払調書を確認する</a></span>
+      <select name="jobType" class="select__common select__top" ng-options="key as value for (key, value) in ctrl.sortTypes" ng-change="ctrl.search()" ng-model="ctrl.sortType">
+          <option value="">支払月</option>
+      </select>
+    </nav>
+    <!-- /.block__top-navi -->
+
+
+    <section class="block__deal--list">
+
+	<div style="padding-left: 10px;line-height: 28px;font-size: 10px;color: #666;height:15px;"></div>
+
+    <div ng-repeat="jobList in ctrl.page.content">
+
+        <a ng-click="ctrl.openPaymentDetail(jobList)" class="deal__list--history" ng-if="!jobList.subscriberId">
+            <div class="arrow"></div>
+            <div class="img__wrap img__liquid">
+                <img ng-src="/uploaded/job/{{jobList.job.jobToken}}/{{jobList.job.mainImg}}" alt=""/>
+            </div>
+            <ul class="ul__label--list" style="width:215px;">
+              <li class="label label__yellow">
+                  <span style="font-size:11px">支払月：{{ctrl.getPaymentMonth(jobList,ctrl.workEndTimeList) | date:'yyyy年M月末'}}</span>
+              </li>
+              <li class="label label__red" ng-if="jobList.updateOrderFlag">
+                  <span style="font-size:11px">追加決済</span>
+              </li>
+            </ul>
+            <h3 class="title__deal" style="font-size:13px">{{jobList.jobName}}</h3>
+            <ul class="ul__label--list" style="position:absolute;bottom:0;right:0;">
+              <li class="label label__deep--green" ng-if="jobList.castReportFlag == 1"><span style="font-size:11px">支払い申請済み</span></li>
+              <li class="label label__deep--red" ng-if="jobList.castReportFlag == 0 ">
+				<span style="font-size:11px">未払い/出演完了報告待ち</span>
+			  </li>
+            </ul>
+        </a>
+      <!-- /.deal__list -->
+    </div>
+
+    </section>
+    <!-- /.block__deal-list -->
+
+
+
+        <div class='tac'>
+            <pagination
+                    th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                    total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size"
+                    boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number"
+                    ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1"
+                    previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+            </pagination>
+        </div>
+
+  </div>
+  <!-- /.wrapper__inner -->
+</div>
+    </article>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

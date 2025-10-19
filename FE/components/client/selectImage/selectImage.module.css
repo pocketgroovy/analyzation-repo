@@ -1,0 +1,81 @@
+.select_container {
+  width: 100%;
+  max-width: 440px;
+}
+.select__image {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  gap: 10px;
+}
+.select_title {
+  font-size: 14px;
+  color: #333333;
+  margin-top: 22px;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+.imageCast {
+  width: 80px;
+  font-size: 12px;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.image_custom {
+  width: 80px;
+  height: 80px;
+  cursor: pointer;
+}
+.image_custom img {
+  background-color: #eff2f2;
+}
+.selected {
+  position: relative;
+}
+.selected .overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: solid 4px #51b8b9;
+  width: 80px;
+  height: 80px;
+  transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.5);
+  text-align: center;
+  opacity: 1;
+  cursor: pointer;
+}
+.inactive {
+  position: relative;
+}
+.inactive .overlay_inactive {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: solid 1px #727171e1;
+  width: 80px;
+  height: 80px;
+  transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  background-color: rgba(125, 119, 119, 0.549);
+  text-align: center;
+  opacity: 1;
+  cursor: not-allowed;
+}
+.inactive .overlay_inactive::after {
+  content: '申請済み';
+  font-size: 14px;
+  color: #333333;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 80px;
+}
+@media only screen and (max-width: 768px) {
+  .select_container {
+    width: 100%;
+    max-width: none;
+  }
+}

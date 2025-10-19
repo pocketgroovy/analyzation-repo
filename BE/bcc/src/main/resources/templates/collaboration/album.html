@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+		<th:block th:include="collaboration/parts/link :: link"></th:block>
+		<th:block th:include="collaboration/parts/required_collaboration :: required_collaboration"></th:block>
+
+		<script src="/js/alliance/lightgallery-all.min.js"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="CollaborationController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\''+${prefix}+'\',\''+${code}+'\')'" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+		<div class="area-all">
+
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+			<!-- パンくずリスト -->
+			<th:block th:include="collaboration/parts/breadcrumb :: breadcrumb"></th:block>
+
+			<div class="alliance__mv" ng-show="!ctrl.confirm">
+				<div class="alliance__mv__inner">
+					<div class="alliance__mv-l">
+						<img src="/images/alliance/ttl_logo_album.png" width="200" height="32" alt="ALBUM" class="alliance__mv-l__pic" />
+						<p class="alliance__mv-l__text">SNSで多くの若者から支持を集めるヘアサロン<br />「ALBUM」の人気スタイリストをキャティング！</p>
+						<p class="alliance__mv-l__text">スタイリストならではの視点や知識を<br />女性向けプロモーションに幅広くご活用いただけます</p>
+						<p class="alliance__mv__btn pc"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+					</div>
+					<div class="alliance__mv-r">
+						<div class="alliance__mv-r__slider">
+							<div class="alliance__up">
+								<div class="alliance__slider">
+									<a href="/images/alliance/ref_album_01.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/ref_album_01.png" alt="フォロワーが150万を超える超人気ヘアサロン" /></a>
+									<a href="/images/alliance/ref_album_02.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/ref_album_02.png" alt="コンセプト 特徴" /></a>
+									<a href="/images/alliance/ref_album_03.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/ref_album_03.png" alt="インスタグラム そのメディア" /></a>
+									<a href="/images/alliance/ref_album_04.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/ref_album_04.png" alt="広告商品" /></a>
+								</div>
+								<p class="alliance__slider__big"><img src="/images/castlist/icon_search_white.png" alt="" /></p>
+							</div>
+							<ul class="alliance__thumb">
+								<li class="alliance__thumb__item">
+									<img src="/images/alliance/ref_album_01.png" alt="フォロワーが150万を超える超人気ヘアサロン" />
+								</li>
+								<li class="alliance__thumb__item">
+									<img src="/images/alliance/ref_album_02.png" alt="コンセプト 特徴" />
+								</li>
+								<li class="alliance__thumb__item">
+									<img src="/images/alliance/ref_album_03.png" alt="インスタグラム そのメディア" />
+								</li>
+								<li class="alliance__thumb__item">
+									<img src="/images/alliance/ref_album_04.png" alt="広告商品" />
+								</li>
+							</ul>
+						</div>
+						<p class="alliance__mv__btn sp"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+					</div>
+				</div>
+			</div>
+
+			<div class="alliance__inner" ng-show="!ctrl.confirm">
+				<div class="alliance__brand">
+					<h2 class="alliance__brand__h2">このようなご要望のある<br class="sp" />企業さまへ</h2>
+					<div class="alliance__brand__contents">
+						<div class="alliance__brand__contents-l">
+							<ul class="alliance__list">
+								<li class="alliance__list__item"><span class="alliance__list__underline">F1層に広く</span>リーチしたい</li>
+								<li class="alliance__list__item"><span class="alliance__list__underline">美容全般に精通したインフルエンサー</span>を起用したい</li>
+								<li class="alliance__list__item"><span class="alliance__list__underline">店舗と連動したタイアップ</span>を検討したい</li>
+							</ul>
+						</div>
+						<div class="alliance__brand__contents-r">
+							<img src="/images/alliance/cast-img_album.png" width="590" height="230" alt="" class="alliance__brand__pic" />
+						</div>
+					</div>
+					<p class="alliance__brand__more"><a href="/castlist/album" target="_blank" class="alliance__brand__link">登録キャストをもっと見る</a></p>
+				</div>
+
+				<th:block th:include="collaboration/parts/contact :: contact"></th:block>
+
+			</div>
+			<div class="alliance__inner2">
+				<th:block th:include="collaboration/parts/form :: form"></th:block>
+			</div>
+
+			<!--/* confirm */-->
+			<th:block th:include="collaboration/parts/confirm :: confirm"></th:block>
+			<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+
+		</div><!-- .area-all -->
+
+		<th:block th:include="contact/parts/analytics"></th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

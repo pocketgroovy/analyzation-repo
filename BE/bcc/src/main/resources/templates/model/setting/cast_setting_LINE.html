@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{model/common/layout}" th:with="active='setting'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/cast_setting_LINE.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='LineCertificationController as ctrl' th:attr="ng-init='ctrl.init('+${sns}+','+${hasLine}+');'">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+
+			<div class="area-all cast-setting">
+
+				<div class="config-header">
+					<div class="config-header__config" ng-controller="NavigationController as nav"><a href="javascript:void(0)" ng-click="nav.back()"></a><span>LINE通知設定</span></div>
+				</div>
+
+				<div class="area-wrap">
+					<form action="">
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">LINE連携</h2>
+							<div class="config-pro-inputs">
+								<div class="config-pro-inputs__row mb0">
+									<span class="config-pro-inputs__t">今まで見逃しがちだったメールに届いていたメッセージがLINEでも受取れるようになりました！<br />【あなたへの指名オファー】などの重要な通知を見落とすことなく受け取れます。</span>
+									<span class="config-pro-inputs__img"><img src="/images/model/line_top.png" width="640" height="200" alt="" /> </span>
+									<div class="config-pro-inputs__notification">
+										<div class="config-pro-inputs__notification__box">
+											<span class="config-pro-inputs__notification__h">指名オファーのご連絡</span>
+											<span class="config-pro-inputs__notification__t">あなた宛の出演依頼が届いた時に通知されます</span>
+										</div>
+										<div class="config-pro-inputs__notification__box">
+											<span class="config-pro-inputs__notification__h">選考結果のご連絡</span>
+											<span class="config-pro-inputs__notification__t">応募した案件の選考結果が届いた時に通知されます</span>
+										</div>
+										<div class="config-pro-inputs__notification__box">
+											<span class="config-pro-inputs__notification__h">メッセージ受信のご連絡</span>
+											<span class="config-pro-inputs__notification__t">集合場所や時間などクライアントからの大事なメッセージが届いた時に通知されます</span>
+										</div>
+									</div>
+								</div><!-- config-pro-inputs__row -->
+							</div><!-- config-pro-inputs -->
+						</div><!-- config-pro-box -->
+						<div class="config-notification-bnr">
+							<!-- hblab add btn 29/04/2021-->
+							<a ng-if="!ctrl.sns.lineAccessToken &amp;&amp; !ctrl.hasLine" class="btn_orange" ng-click="ctrl.LineAuthentication()">LINE 連携する</a>
+							<a ng-if="ctrl.sns.lineAccessToken &amp;&amp; ctrl.hasLine" class="btn_linkLine">ご利用状況：LINE連携済</a>
+							<span ng-if="ctrl.sns.lineAccessToken &amp;&amp; ctrl.hasLine" class="link_delete_line" ng-click="ctrl.DeleteLineAuthentication()">LINE連携を解除するにはこちら</span>
+						</div>
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">LINEと連携する方法</h2>
+							<div class="config-pro-inputs">
+								<div class="config-pro-inputs__row mb0">
+									<span class="config-pro-inputs__t">1.［LINE連携する］ボタンをタップしてLINEのメールアドレスとパスワードでログインします。</span>
+									<div class="config-pro-inputs__line-link"><a><span>LINEのヘルプはこちら</span></a></div>
+									<span class="config-pro-inputs__img"><img src="/images/model/line_step1.png" width="400" height="340" alt="" /> </span>
+									<span class="config-pro-inputs__t">2.「通知を送信するトークルーム」は一番上の項目に出てくる「1：1でLINE Notifyから通知を受け取る」を選択し、［同意して連携する］をタップします。</span>
+									<div class="config-pro-inputs__line-link"><a><span>LINE Notify </span></a></div>
+									<span class="config-pro-inputs__img"><img src="/images/model/line_step2.png" width="400" height="850" alt="" /> </span>
+									<span class="config-pro-inputs__t">3.連携が完了するとメッセージが届きます。<br />以上で設定完了です！</span>
+									<span class="config-pro-inputs__img"><img src="/images/model/line_step3.png" width="400" height="400" alt="" /> </span>
+									<span class="config-pro-inputs__t">※ このトークルームにご返信頂いてもお返事できませんので、予めご了承ください。</span>
+								</div><!-- config-pro-inputs__row -->
+							</div><!-- config-pro-inputs -->
+						</div><!-- config-pro-box -->
+						<div class="config-notification-bnr">
+							<!-- hblab add btn 29/04/2021-->
+							<a ng-if="!ctrl.sns.lineAccessToken &amp;&amp; !ctrl.hasLine" class="btn_orange" ng-click="ctrl.LineAuthentication()">LINE 連携する</a>
+							<a ng-if="ctrl.sns.lineAccessToken &amp;&amp; ctrl.hasLine" class="btn_linkLine">ご利用状況：LINE連携済</a>
+							<span ng-if="ctrl.sns.lineAccessToken &amp;&amp; ctrl.hasLine" class="link_delete_line" ng-click="ctrl.DeleteLineAuthentication()">LINE連携を解除するにはこちら</span>
+						</div>
+					</form>
+
+					<div class="config-footer">
+						<div class="config-footer__f mb0">
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/top')"><span>トップ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')"><span>マイページ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/message')"><span>メッセージ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/history')"><span>出演履歴</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/notice')"><span>お知らせ一覧</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting')"><span>各種設定</span></a></div>
+						</div>
+					</div>
+
+					<footer class="area-footer">
+						<div class="area-footer__purple" style="display: none"></div>
+						<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+						<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+					</footer>
+				</div>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

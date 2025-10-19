@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="offer_message_modal">
+<script type="text/ng-template" id="offer_message_modal">
+
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header">{{ctrl.messageListData.name}}</div>
+    <section class="modal-body form">
+        <section ng-show="ctrl.responceFlag">
+            <div class="message-detail-header">
+                <img th:src="@{/images/client/user.bmp}" />
+                <div class="user-name">{{ctrl.messageListData.submitterName}}</div>
+            </div>
+            <div class="message-detail-body">
+ <!--           テンプレート：
+                <div class="input-append input-select transportationFeeType" id="transportationFeeType-grp">
+                    <bootstrap-select class="bootstrap-select-width220" ng-model="ctrl.job.templateType" bootstrap-select-options="ctrl.templateType" bootstrap-select-change="ctrl.templateSelect()" />
+                </div> -->
+                <textarea class="form-control textarea-large" ng-model="ctrl.message" required="required"
+                       th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" ></textarea>
+            </div>
+        </section>
+    <div class="modal-footer" ng-show="ctrl.responceFlag" style="border-top: none;">
+        <a class="btn btn-save btn-primary" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.send()"
+                confirm-header="メッセージ送信"
+                confirm-message="メッセージを送信します。よろしいですか？" >
+            <span class="add-on entypo-cog icon-l"></span> 送信
+        </a>
+        <a class="btn btn-warning" ng-click="ctrl.responceCansel()">Back</a>
+    </div>
+    <div class="modal-footer" ng-hide="ctrl.responceFlag" style="border-top: none;">
+        <a class="btn btn-primary" ng-click="ctrl.responce()">
+            <span class="add-on entypo-cog icon-l"></span> 投稿
+        </a>
+        <a class="btn btn-warning" ng-click="ctrl.close()">Back</a>
+    </div>
+        <section ng-repeat="message in ctrl.messageDetail">
+            <div class="message-detail-header">
+                <img ng-show="message.senderType == 2" th:src="@{/images/client/usericon_model.png}" />
+                <img ng-show="message.senderType == 1" th:src="@{/images/client/user.bmp}" />
+                <span ng-show="message.senderType == 2">{{message.subscriberNickname}}</span>
+                <span ng-show="message.senderType == 1">{{message.clientName}}</span>
+                <span>{{message.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</span>
+            </div>
+            <div class="message-detail-body insertBreakLine">{{message.message}}</div>
+        </section>
+    </section>
+</form>
+</script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

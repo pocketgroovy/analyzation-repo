@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<th:block th:include="model/common/head :: head" />
+	</head>
+	<body ng-controller='CastSignUpRetransmissionController as ctrl'>
+
+		<div class="area-wrap regi-wip">
+			<div class="regi-wip-agent">
+				<div th:if="${agencyPanelImgFlg}"><img th:src="@{'/uploaded/castlist/'+${agencyCode} +'/'+${agencyPanelImg}}" alt=""/></div>
+			</div>
+			<div class="regi-wip-frame">
+				<ul class="backimg-frame">
+					<li></li>
+					<li></li>
+					<li></li>
+				</ul>
+				<div class="regi-wip-box">
+					<div th:unless="${agencyCode} == 'wfrt' or ${agencyCode} == '5Gbh' or ${agencyCode} == 'x3oR' or ${agencyCode} == 'L4Uy'" class="regi-wip-head" >
+						<p>もっと大きなステージを目指すあなたに</p><img th:src="@{/images/model/cast_logo_white_24.png}" alt="クラウドキャスティング" />
+					</div>
+
+					<p class="regi-wip-text">仮登録メールの再送信</p>
+
+					<form class="form-group" name="forms.form" method="post" th:action="@{/cast/public/again-register-mail}">
+
+						<div class="regi-wip-alert" ng-if="errors!=null" ng-cloak="">
+							<div class="regi-wip-alert__box" ng-if="errors!=null">
+								<p class="regi-wip-alert__text" ng-bind-html="errors | nl2br"></p>
+							</div>
+						</div>
+
+						<input th:if="${agencyCode != null}" type="hidden" name="agencyCode" th:value="${agencyCode}" />
+						<input th:if="${organizerId != null}" type="hidden" name="organizerId" th:value="${organizerId}" />
+
+						<ul class="regi-wip-list">
+							<li class="regi-wip-list__item">
+								<div class="regi-wip-list__item__mail">
+									<input name="email" ng-model="ctrl.cast.email" type="email" placeholder="メールアドレス"
+									required="" ng-trim="false"
+									th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_EMAIL+'/'},
+									maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).EMAIL_MAX_LENGTH}" />
+								</div>
+							</li>
+							<li class="regi-wip-list__item">
+								<div class="regi-wip-list__item__pass">
+									<input name="password" ng-model="ctrl.cast.password" type="password" placeholder="パスワード（半角英数字8文字以上）"
+									required=""
+									th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_ALPHANUMERIC+'/'},
+									minlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MIN_LENGTH }" />
+								</div>
+							</li>
+							<li class="regi-wip-list__item">
+								<div class="regi-wip-list__item__pass2">
+									<input name="password2" ng-model="ctrl.cast.password2" type="password" placeholder="確認用パスワード"
+									required=""
+									th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_ALPHANUMERIC+'/'},
+									minlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MIN_LENGTH }" />
+								</div>
+							</li>
+						</ul>
+
+						<div class="regi-wip-check">
+							<span class="regi-wip-check__check">
+								<input name="checkBox" type="checkbox" ng-model="ctrl.cast.checkBox" ng-init="ctrl.cast.checkBox=true" ng-true-value="true" ng-false-value="false" id="form-checkbox" />
+								<!--<input name="checkBox" type="checkbox" ng-model="ctrl.cast.checkBox" id="form-checkbox" />-->
+								<label class="regi-wip-check__check__label" for="form-checkbox" >
+									<a href="https://guide.cloudcasting.jp/terms/" target="_blank">利用規約</a>に同意する
+								</label>
+							</span>
+						</div>
+
+						<button class="regi-wip-btn btn_orange" ng-click="ctrl.check($event);"><span class="regi-wip-btn__item">仮登録メールを送信</span></button>
+					</form>
+
+					<div class="regi-wip-login" ng-controller="NavigationController as nav">
+						<p>既にアカウントをお持ちの方は<a href="javascript:void(0)" ng-click="nav.toCastLogin()">ログイン</a></p>
+					</div>
+				</div>
+
+				<!--/* footer */-->
+				<footer class="area-footer" th:include="model/common/footer :: footer('logout')"></footer>
+
+			</div>
+		</div><!-- area-wrap -->
+
+		<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+		<script type="text/javascript">
+			// <![CDATA[
+			//画面読み込み時のローディング画像
+			$(window).load(function() {
+				$('#loading-block').fadeOut(200);
+			});
+			// ]]>
+		</script>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}"
+th:with="usertype='client', active='job'">
+	<head>
+		<script type="text/javascript" src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js"></script>
+		<!-- external css -->
+		<link rel="stylesheet" th:href="@{/css/client/job-offer-create-3.css(v=${@environment.getProperty('content.version')})}"/>
+		<link rel="stylesheet" th:href="@{/css/client/offer.css(v=${@environment.getProperty('content.version')})}" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/cast/cast-offer-step3-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- service -->
+		<script th:src="@{/js/common/service/url-small-service.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/input-validator.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resouce -->
+		<script th:src="@{/js/client/resource/offer-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/admin/resource/offer-type-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- directive -->
+		<script th:src="@{/js/common/directive/gcs-datefield.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/directive/gcs-file-dropzone.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/directive/bootstrap-file-field.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<script th:src="@{/js/common/value/hour-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/min-value-short.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- Scroll Top -->
+		<script>
+			window.addEventListener('scroll', function(){
+				if ($(window).scrollTop() > 100 ) {
+					$('.gototop').removeClass("hidden");
+				} else {
+					$('.gototop').addClass("hidden");
+				}
+			});
+			$('a[href^="/client/cast-offer/3/{{ctrl.job.jobToken}}"]').click(function() {
+				var speed = 400;
+				var href= $(this).attr("href");
+				var target = $(href == "/client/cast-offer/3/{{ctrl.job.jobToken}}" || href == "" ? 'html' : href);
+				var position = target.offset().top - 60;
+				$('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+			});
+		</script>
+		<!-- filter -->
+		<script th:src="@{/js/common/filter/nl2br.js}"></script>
+		<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+    	<script type="text/javascript" th:src="@{/js/client/plugins/imgliquid/imgLiquid-min.js}"></script>
+		<script type="text/javascript" th:src="@{/js/client/plugins/select2/select2.min.js}"></script>
+	</head>
+	<body ng-controller='CastOfferStep3Controller as ctrl' th:attr="ng-init='ctrl.init('+${client}+','+${job}+','+${models}+');'" class="top-login-after">
+		<!-- Google Code for &#12458;&#12501;&#12449;&#12540;&#24773;&#22577;&#20837;&#21147;&#23436;&#20102; Conversion Page
+		In your html page, add the snippet and call
+		goog_report_conversion when someone clicks on the
+		chosen link or button. -->
+		<script type="text/javascript">
+			 /* <![CDATA[ */
+			 goog_snippet_vars = function() {
+				var w = window;
+				w.google_conversion_id = 857868329;
+				w.google_conversion_label = "wSEcCP7UmW8QqZCImQM";
+				w.google_remarketing_only = false;
+			 }
+			 // DO NOT CHANGE THE CODE BELOW.
+			 goog_report_conversion = function(url) {
+				goog_snippet_vars();
+				window.google_conversion_format = "3";
+				var opt = new Object();
+				opt.onload_callback = function() {
+					if (typeof(url) != 'undefined') {
+						window.location = url;
+					}
+				}
+				var conv_handler = window['google_trackConversion'];
+				if (typeof(conv_handler) == 'function') {
+					conv_handler(opt);
+				}
+			}
+			/* ]]> */
+		</script>
+		<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion_async.js"></script>
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:include="client/common/redirect_confirm_modal :: redirect_confirm_modal" />
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<div id="my-breadcrumbs" class="client-breadcrumb">
+				<ul class="client-breadcrumb__list">
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item basic">
+							<span><span class="client-breadcrumb__list__item-number">1</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title center1">オファー原稿</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item date">
+							<span><span class="client-breadcrumb__list__item-number">2</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title">契約条件</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item current index">
+							<span><span class="client-breadcrumb__list__item-number">3</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title current center2">エントリー方法</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item preview">
+							<span><span class="client-breadcrumb__list__item-number">4</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title">内容確認</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item apply">
+							<span><span class="client-breadcrumb__list__item-number">5</span></span>
+						</li>
+						<span class="client-breadcrumb__list__item-title">申請完了</span>
+					</div>
+				</ul>
+			</div><!-- my-breadcrumbs -->
+
+			<div class="recruit-offer-block" ng-cloak="">
+				<form class="block" name="step3Form" novalidate="">
+					<div class="recruit-offer-box">
+						<h2 class="recruit-offer-box__h">現在指名中のキャスト</h2>
+						<ul class="recruit-offer-box__list pc">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th castName">一度に指名できるのは10名までです。</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-castlist">
+										<ul class="recruit-offer-castlist__list">
+											<li class="recruit-offer-castlist__list__item" ng-repeat="model in ctrl.models">
+												<a href="/profile/{{model.profileCode}}" target="_blank">
+													<div class="recruit-offer-castlist__list__img">
+														<img src="{{model.bmsImageHash1}}" alt="" />
+													</div>
+													<p class="recruit-offer-castlist__list__name">{{model.name}}</p>
+												</a>
+											</li>
+										</ul>
+									</div><!-- recruit-offer-castlist -->
+								</div>
+							</li>
+						</ul>
+						<ul class="recruit-offer-box__list sp">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th castName">一度に指名できるのは10名までです。
+									<div class="recruit-offer-box__th--selectbtn">
+										<!-- <a href="/client/cast/search">キャストを再選択する</a> -->
+									</div>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-castlist">
+										<ul class="recruit-offer-castlist__list">
+											<li class="recruit-offer-castlist__list__item" ng-repeat="model in ctrl.models">
+												<a href="/profile/{{model.profileCode}}" target="_blank">
+													<div class="recruit-offer-castlist__list__img">
+														<img src="{{model.bmsImageHash1}}" alt="" />
+													</div>
+													<p class="recruit-offer-castlist__list__name">{{model.name}}</p>
+												</a>
+											</li>
+										</ul>
+										<!--<div class="recruit-offer-castlist__add"><a href="javascript:void(0)" ng-click="ctrl.changeCastConfirmPage()">追加</a></div>-->
+									</div><!-- recruit-offer-castlist -->
+								</div>
+							</li>
+						</ul>
+					</div><!-- recruit-offer-box -->
+
+					<div class="recruit-offer-box" ng-init="ctrl.openSns = !(ctrl.job.offerType == 2 || ctrl.job.offerType == 4 || ctrl.job.offerType == 8 || ctrl.job.snsUsage == 1 || ctrl.job.snsUsage == 0 || ctrl.job.snsUsage == 2)">
+						<h3 class="recruit-offer-box__h">
+							SNSについて
+							<a href="javascript:void(0)" class="recruit-offer-box__h__btn" ng-class="{btnopen : !ctrl.openSns}" ng-click="ctrl.openSns = !ctrl.openSns"></a>
+						</h3>
+						<span class="recruit-offer-box__h__caption">SNS投稿を依頼する場合に必要な追加情報を入力します。</span>
+						<ul class="recruit-offer-box__list " ng-class="{listclose : ctrl.openSns}">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step3 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">SNS投稿</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">SNS投稿</div>
+											<div class="content-2">
+												SNSの投稿の有無を選択してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.job.offerType == 2 || ctrl.job.offerType == 4">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<input type="radio" id="contribution1" name="contribution" value="1" ng-model="ctrl.job.snsUsage" ng-checked="ctrl.job.snsUsage == 1" ng-required="ctrl.job.offerType == 2 || ctrl.job.offerType == 4" ng-change="ctrl.onchangeSNSPost(ctrl.job.snsUsage)"/> <label for="contribution1" name="contribution" class="recruit-offer-box__radio w30"> あり</label>
+									<input type="radio" id="contribution0" name="contribution" value="0" ng-model="ctrl.job.snsUsage" ng-checked="ctrl.job.snsUsage == 0" ng-required="ctrl.job.offerType == 2 || ctrl.job.offerType == 4" ng-change="ctrl.onchangeSNSPost(ctrl.job.snsUsage)"/> <label for="contribution0" name="contribution" class="recruit-offer-box__radio w30"> 任意</label>
+									<input type="radio" id="contribution2" name="contribution" value="2" ng-model="ctrl.job.snsUsage" ng-checked="ctrl.job.snsUsage == 2" ng-required="ctrl.job.offerType == 2 || ctrl.job.offerType == 4" ng-change="ctrl.onchangeSNSPost(ctrl.job.snsUsage)"/> <label for="contribution2" name="contribution" class="recruit-offer-box__radio w30"> なし</label>
+								</div>
+							</li>
+							<li class="recruit-offer-box__list__item" ng-if="ctrl.job.snsUsage == 1">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step3 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">投稿回数</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">投稿回数</div>
+											<div class="content-2">
+												投稿して頂く回数です。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.job.snsUsage == 1">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<label for="snscount" class="recruit-offer-snscount">
+										<select id="snscount" class="form-control" type="text" style="outline: none;" name="" required placeholder="投稿回数" ng-model="ctrl.job.snsPostCount">
+											<option value="">-- 選択してください --</option>
+											<option ng-value="1" ng-selected="ctrl.job.snsPostCount == 1">1</option>
+											<option ng-value="2" ng-selected="ctrl.job.snsPostCount == 2">2</option>
+											<option ng-value="3" ng-selected="ctrl.job.snsPostCount == 3">3</option>
+											<option ng-value="4" ng-selected="ctrl.job.snsPostCount == 4">4</option>
+											<option ng-value="5" ng-selected="ctrl.job.snsPostCount == 5">5</option>
+											<option ng-value="6" ng-selected="ctrl.job.snsPostCount == 6">6</option>
+											<option ng-value="7" ng-selected="ctrl.job.snsPostCount == 7">7</option>
+											<option ng-value="8" ng-selected="ctrl.job.snsPostCount == 8">8</option>
+											<option ng-value="9" ng-selected="ctrl.job.snsPostCount == 9">9</option>
+											<option ng-value="10" ng-selected="ctrl.job.snsPostCount == 10">10</option>
+										</select>
+									</label>
+								</div>
+							</li>
+							<li class="recruit-offer-box__list__item" ng-show="ctrl.job.snsUsage == 1 || ctrl.job.snsUsage == 0">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step3 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">投稿時必須項目</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">投稿時必須項目</div>
+											<div class="content-2 pc">
+												投稿時に必須のハッシュタグやメンションがある場合は「はい」を選択してください。</div>
+											<div class="content-2 sp">
+												投稿時に必須のハッシュタグやメンションがある場合は<br />
+												「はい」を選択してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+								</div>
+								<div class="recruit-offer-box__td">
+									<input
+									type="radio"
+									id="snsUsageOn"
+									name="snsUsage"
+									value="1"
+									ng-model="ctrl.job.snsPostCondition"
+									ng-checked="ctrl.job.snsPostCondition == 1"
+									ng-change="ctrl.checkSnsUrlError(ctrl.job.snsPostCondition)"
+									/><label for="snsUsageOn" class="recruit-offer-box__radio w30">あり</label>
+									
+									<input
+									type="radio"
+									id="snsUsageOff"
+									name="snsUsage"
+									value="0"
+									ng-model="ctrl.job.snsPostCondition"
+									ng-checked="ctrl.job.snsPostCondition == 0"
+									ng-change="ctrl.checkSnsUrlError(ctrl.job.snsPostCondition)"
+									/><label for="snsUsageOff" class="recruit-offer-box__radio w30">なし</label>
+								</div>
+							</li>
+							<!--/* ハッシュタグ < [投稿時必須項目:あり] */-->
+							<li class="recruit-offer-box__list__item" ng-if="ctrl.job.snsPostCondition == 1">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step3 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">ハッシュタグ</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">ハッシュタグ</div>
+											<div class="content-2">
+												投稿の際、必須で付けてほしいハッシュタグです。
+											</div>
+											<div class="content-3">
+												<div class="content-3-1">
+													<div class="content-3-1-text">例</div>
+												</div>
+												<div class="content-3-2">
+													<div class="content-3-2-text">#PR #Promotion #クラウドキャスティング</div>
+													<div class="content-3-2-icon" ng-click="ctrl.copyText($event)" ng-mouseleave="ctrl.mouseLeave($event)">
+														<span class="copy-tooltip">copied</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.job.offerType == 2 || ctrl.job.offerType == 4">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-box__td__row">
+										<textarea
+										type="text"
+										ng-class="(ctrl.snsUrlError || step3Form.snsUrl.$touched &amp;&amp; step3Form.snsUrl.$error.required || step3Form.snsUrl.$touched &amp;&amp; step3Form.snsUrl.$error.maxlength) ? 'error' : (ctrl.job.snsUrl.length &gt; 0) ? 'text-ok' : ''"
+										style="outline: none;"
+										name="snsUrl"
+										placeholder="#タグの指定"
+										ng-model="ctrl.job.snsUrl"
+										ng-change="ctrl.validateSnsUrl()"
+										maxlength="100"
+										></textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.snsUrlError">機種依存文字や絵文字は使用できません。</span>
+										<div class="recruit-offer-box__count">
+											文字数：
+											<span class="recruit-offer-box__count__num">100</span>
+										</div>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<div class="sns-notice-tag">令和5年10月よりステルスマーケティングは景品表示法となる制度が開始されました。金銭や物品・サービスを提供しSNSでの投稿を依頼する場合、</br>
+											「#PR」または「提供元の明示」などを記載、一般消費者にとって事業者の表示であることが社会通念上明らかにする必要があります。</br>
+											<div style="display: flex; flex-direction: row; font-weight: normal; flex-wrap: wrap;">
+												<span style="font-weight: normal;">参考：</span>
+												<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/"
+													class="sns-notice-tag-link" style="display: flex;" target="_blank">
+													<div>
+														<span style="font-weight: normal;">消費者庁からの告示</span>
+														<img class="icon_target_blank" src="/images/client/icon_target_blank_green.png" style="vertical-align: middle; margin-left: 4px;">
+													</div>
+												</a>
+												<span style="font-weight: normal;" class="pc">　/　</span>
+												<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/assets/representation_cms216_200901_01.pdf"
+													class="sns-notice-tag-link" style="display: flex;" target="_blank">
+													<div>
+														<span style="font-weight: normal;">事例で分かるステルスマーケティング告示ガイドブック</span>
+														<img class="icon_target_blank" src="/images/client/icon_target_blank_green.png" style="vertical-align: middle; margin-left: 4px;">
+													</div>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</li>
+							<!--/* 必須文言 / URLなど < [投稿時必須項目:あり] */-->
+							<li class="recruit-offer-box__list__item" ng-if="ctrl.job.snsPostCondition == 1 && ctrl.job.snsUsage != 2" style="display: none;">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step3">必須文言 / URLなど</div>
+								<div class="recruit-offer-box__td">	
+									<div class="recruit-offer-box__td__row">				
+										<textarea
+										class="form-control"
+										cols="30"
+										rows="10"
+										type="text"
+										style="outline: none; height: 200px"
+										name="preparation"
+										ng-model="ctrl.job.snsPostConditionDetail"
+										placeholder="例） SNS投稿の際には必ず「〇〇〇〇」と記載ください。
+										　　商品名がわかる画角での撮影をお願いします。"
+										maxlength="100"
+										>
+										</textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<div class="recruit-offer-box__count">
+											文字数：
+											<span class="recruit-offer-box__count__num">100</span>
+										</div>
+									</div>	
+								</div>
+							</li>
+
+							<li class="recruit-offer-box__list__item" ng-show="ctrl.job.snsUsage == 1 || ctrl.job.snsUsage == 0">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step3">投稿前の事前チェック</div>
+								<div class="recruit-offer-box__td">
+									<input
+											type="radio"
+											id="snsCheckOptionBeforePostingOn"
+											name="snsCheckOptionBeforePosting"
+											value="1"
+											ng-model="ctrl.job.snsCheckOptionBeforePosting"
+											ng-checked="ctrl.job.snsCheckOptionBeforePosting == 1"
+									/><label for="snsCheckOptionBeforePostingOn" class="recruit-offer-box__radio w30">あり</label>
+
+									<input
+											type="radio"
+											id="snsCheckOptionBeforePostingOff"
+											name="snsCheckOptionBeforePosting"
+											value="0"
+											ng-model="ctrl.job.snsCheckOptionBeforePosting"
+											ng-checked="ctrl.job.snsCheckOptionBeforePosting == 0"
+									/><label for="snsCheckOptionBeforePostingOff" class="recruit-offer-box__radio w30">なし</label>
+								</div>
+								<div class="after-offer">
+									<p class="after-offer_item"><span>•</span>あり：投稿予定の内容を事前にチェックすることが可能で、必要に応じて修正の依頼が可能です。</p>
+									<p class="after-offer_item"><span>•</span>なし：投稿前の確認が不要です。キャストが依頼内容を確認しスムーズに投稿していただけます。</p>
+								</div>
+							</li>
+						</ul>
+					</div><!-- recruit-offer-box -->
+
+					<div class="recruit-offer-box" ng-init="ctrl.openPreparation = (ctrl.job.offerType == 3)">
+						<h3 class="recruit-offer-box__h">
+							準備物について
+							<a href="javascript:void(0)" class="recruit-offer-box__h__btn" ng-class="{btnopen : !ctrl.openPreparation}" ng-click="ctrl.openPreparation = !ctrl.openPreparation"></a>
+						</h3>
+						<span class="recruit-offer-box__h__caption">撮影やSNS投稿について依頼主で用意するもの、キャストに用意してほしいものを入力します。</span>
+						<ul class="recruit-offer-box__list " ng-class="{listclose : ctrl.openPreparation}">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step3 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">依頼主で用意するもの</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">依頼主で用意するもの</div>
+											<div class="content-2">
+												クライアントでご用意いただくものに選択をお願いします。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.offerFieldRequire.preparedByClient">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<ul class="recruit-offer-radiosq">
+										<li class="recruit-offer-radiosq__row">
+											<input type="checkbox" id="preparation0" ng-change="ctrl.checkClientPreparationDetailError()" name="clientPreparation" ng-model="ctrl.clientPreparationShowing[1]" ng-click="ctrl.changePreparation(1)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for="preparation0" class="recruit-offer-radiosq__row__item">なし</label>
+											<input type='checkbox' id='preparation1' ng-change="ctrl.checkClientPreparationDetailError()" name="clientPreparation" ng-model="ctrl.clientPreparationShowing[2]" ng-click="ctrl.changePreparation(2)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation1' class='recruit-offer-radiosq__row__item'>衣装</label>
+											<input type='checkbox' id='preparation2' ng-change="ctrl.checkClientPreparationDetailError()" name="clientPreparation" ng-model="ctrl.clientPreparationShowing[3]" ng-click="ctrl.changePreparation(3)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation2' class='recruit-offer-radiosq__row__item'>ヘアメイク</label>
+											<input type='checkbox' id='preparation3' ng-change="ctrl.checkClientPreparationDetailError()" name="clientPreparation" ng-model="ctrl.clientPreparationShowing[4]" ng-click="ctrl.changePreparation(4)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation3' class='recruit-offer-radiosq__row__item'>昼食</label>
+											<input type='checkbox' id='preparation4' ng-change="ctrl.checkClientPreparationDetailError()" name="clientPreparation" ng-model="ctrl.clientPreparationShowing[5]" ng-click="ctrl.changePreparation(5)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation4' class='recruit-offer-radiosq__row__item'>宿泊施設</label>
+											<input type='checkbox' id='preparation5' ng-change="ctrl.checkClientPreparationDetailError()" name="clientPreparation" ng-model="ctrl.clientPreparationShowing[6]" ng-click="ctrl.changePreparation(6)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation5' class='recruit-offer-radiosq__row__item'>機材</label>
+											<input type='checkbox' id='preparation6' ng-change="ctrl.checkClientPreparationDetailError()" name="clientPreparation" ng-model="ctrl.clientPreparationShowing[7]" ng-click="ctrl.changePreparation(7)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation6' class='recruit-offer-radiosq__row__item'>PA エンジニア</label>
+											<input type='checkbox' id='preparation7' ng-change="ctrl.checkClientPreparationDetailError()" name="clientPreparation" ng-model="ctrl.clientPreparationShowing[8]" ng-click="ctrl.changePreparation(8)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation7' class='recruit-offer-radiosq__row__item'>マイク</label>
+											<input type='checkbox' id='preparation8' ng-change="ctrl.checkClientPreparationDetailError()" name="clientPreparation" ng-model="ctrl.clientPreparationShowing[0]" ng-click="ctrl.changePreparation(0)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation8' class='recruit-offer-radiosq__row__item'>その他</label>
+										</li>
+									</ul>
+								</div>
+								<div class="recruit-offer-box__th recruit-offer-movie__link step3 tooltip-line" ng-if="ctrl.clientPreparationShowing[0]">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">その他を選択</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">その他を選択</div>
+											<div class="content-2">
+												その他をご選択いただいた場合に記入をお願いします。
+											</div>
+											<div class="content-3">
+												<div class="content-3-1">
+													<div class="content-3-1-text">例</div>
+												</div>
+												<div class="content-3-2">
+													<div class="content-3-2-text">SNS投稿用の商品はこちらから郵送にて提供させていただきます</div>
+													<div class="content-3-2-icon" ng-click="ctrl.copyText($event)" ng-mouseleave="ctrl.mouseLeave($event)">
+														<span class="copy-tooltip">copied</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+								</div>
+								<div class="recruit-offer-box__td" ng-if="ctrl.clientPreparationShowing[0]">
+									<!--<textarea name="" id="" cols="30" rows="10" placeholder="その他を選択した場合はこちら"></textarea>-->
+									<div class="recruit-offer-box__td__row">
+										<textarea class="form-control"
+										ng-class="(ctrl.clientPreparationDetailError || step3Form.clientPreparationDetail.$touched &amp;&amp; step3Form.clientPreparationDetail.$error.required || step3Form.clientPreparationDetail.$touched &amp;&amp; step3Form.clientPreparationDetail.$error.maxlength) ? 'error' : (ctrl.job.clientPreparationDetail.length &gt; 0) ? 'ok' : ''"
+										name="preparation"
+										cols="30"
+										rows="10"
+										placeholder="例） 撮影用の小物は当社スタイリストにて用意をいたします。"
+										ng-model="ctrl.job.clientPreparationDetail"
+										ng-change="ctrl.validateClientPreparationDetail()"
+										maxlength="300"	
+										>
+										</textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.clientPreparationDetailError">機種依存文字や絵文字は使用できません。</span>
+										<div class="recruit-offer-box__count">
+											文字数：
+											<span class="recruit-offer-box__count__num">300</span>
+										</div>
+									</div>
+								</div>
+							</li>
+
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step3 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">ご用意いただきたいもの</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">ご用意いただきたいもの</div>
+											<div class="content-2">
+												キャストに用意してほしいものがある場合、ご選択ください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.offerFieldRequire.prepareByCast">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<input
+									type="radio"
+									id="bringing0"
+									name="bringing"
+									value="1"
+									ng-model="ctrl.job.castPreparation"
+									ng-checked="ctrl.job.castPreparation == 1"
+									ng-change="ctrl.checkCastPreparationDetailError(ctrl.job.castPreparation)"
+									ng-required="ctrl.offerFieldRequire.prepareByCast"
+									/>
+									<label for="bringing0" class="recruit-offer-box__radio w30"> あり</label>
+
+									<input
+									type="radio"
+									id="bringing1"
+									name="bringing"
+									value="0"
+									ng-model="ctrl.job.castPreparation"
+									ng-checked="ctrl.job.castPreparation == 0"
+									ng-change="ctrl.checkCastPreparationDetailError(ctrl.job.castPreparation)"
+									ng-required="ctrl.offerFieldRequire.prepareByCast"
+									/>
+									<label for="bringing1" class="recruit-offer-box__radio w30"> なし</label>
+								</div>
+								
+								<!--/* 持参物詳細 */-->
+								<div class="recruit-offer-box__th recruit-offer-movie__link step3 tooltip-line" ng-if="ctrl.job.castPreparation == 1">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">持ち物について</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">持ち物について</div>
+											<div class="content-2 pc">
+												『ご用意いただきたいもの』でその他を選択した場合、ご記入お願いします。</div>
+											<div class="content-2 sp">
+												『ご用意いただきたいもの』でその他を<br />
+												選択した場合、ご記入お願いします。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+								</div>
+								<div class="recruit-offer-box__td" ng-if="ctrl.job.castPreparation == 1">
+									<div class="recruit-offer-box__td__row">
+										<textarea
+										class="form-control customScroll"
+										ng-class="(ctrl.castPreparationDetailError || step3Form.castPreparationDetail.$touched &amp;&amp; step3Form.castPreparationDetail.$error.required || step3Form.castPreparationDetail.$touched &amp;&amp; step3Form.castPreparationDetail.$error.maxlength) ? 'error' : (ctrl.job.castPreparationDetail.length &gt; 0) ? 'ok' : ''"
+										style="outline: none; height: 120px;"
+										name="preparation" 
+										placeholder="例） 衣装はご自身の私服でお願いします。&#13;&#10;　　明るめの衣装が望ましいです。清潔感がある衣装でお願いします。&#13;&#10;　　キャラクターやブランドロゴが大きく入った服装はNGです。"
+										maxlength="300"
+										ng-model="ctrl.job.castPreparationDetail"
+										ng-change="ctrl.validateCastPreparationDetail()"
+										>
+										</textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.castPreparationDetailError">機種依存文字や絵文字は使用できません。</span>
+										<div class="recruit-offer-box__count">
+											文字数：
+											<span class="recruit-offer-box__count__num">300</span>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul>
+					</div><!-- recruit-offer-box -->
+
+					<div class="recruit-offer-box" ng-init="ctrl.openOfferTime = false">
+						<h3 class="recruit-offer-box__h">オファー期間について
+							<a href="javascript:void(0)" class="recruit-offer-box__h__btn" ng-class="{btnopen : !ctrl.openOfferTime}" ng-click="ctrl.openOfferTime = !ctrl.openOfferTime"></a>
+						</h3>
+						<span class="recruit-offer-box__h__caption">オファーの締切日や結果発表日などの情報を入力します。結果発表日は余裕をもって設定してください。</span>
+						<div class="recruit-offer-time__confirm pc" ng-class="{listclose : ctrl.openOfferTime}">
+							<div class="recruit-offer-time__confirm__text">
+								<div style="margin-bottom: 14px; text-align: center;">
+									<p class="recruit-offer-time__confirm__text2">只今こちらの日時で設定されています。</p>
+								</div>
+								<span>{{ctrl.convertDateToJP(ctrl.job.workStartDatetime | date: 'short')}}　～　{{ctrl.convertDateToJP(ctrl.job.workEndDatetime | date: 'short')}}</span>
+							</div>
+							<div class="recruit-offer-time__confirm__btn" ng-click="ctrl.draftAnd('back')">
+								<a href="javascript:void(0)">日程変更</a>
+							</div>
+						</div>
+						<div class="recruit-offer-time__confirm-sp sp" ng-class="{listclose : ctrl.openOfferTime}">
+							<div class="recruit-offer-time__confirm__text-sp">
+								<div >
+									<p class="recruit-offer-time__confirm__text1-sp">キャスト出演日確認</p>
+									<p class="recruit-offer-time__confirm__text2-sp">只今こちらの日時で設定されています。</p>
+								</div>
+								<span>{{ctrl.convertDateToJP(ctrl.job.workStartDatetime | date: 'short')}}　～　<br />{{ctrl.convertDateToJP(ctrl.job.workEndDatetime | date: 'short')}}</span>
+							</div>
+							<div style="display: flex; justify-content: flex-end;">
+								<div class="recruit-offer-time__confirm__btn-sp">
+									<a href="javascript:void(0)" ng-click="ctrl.draftAnd('back')">日程変更</a>
+								</div>
+							</div>
+						</div>
+						<ul class="recruit-offer-box__list" style="margin-left: 2.5rem;" ng-class="{listclose : ctrl.openOfferTime}">
+							<li class="recruit-offer-box__list__item flow-boshu__box__contents-step pb0 step1" style="background: unset; border-bottom: none;">
+								<p class="flow-boshu__box__contents-step-gray" style="font-family: HiraginoSans-W6;">STEP.1</p>
+								<div class="recruit-offer-box__th titleStep" style="color: #000">オファー審査期間</div>
+								<div class="recruit-offer-box__td step">
+									<p class="recruit-offer-box__td-text1">申請後、事務局より審査がございます。</p>
+									<p class="recruit-offer-box__td-text2">※最大3営業日程度</p>
+								</div>
+							</li>
+							<li class="recruit-offer-box__list__item flow-boshu__box__contents-step pb0 step2" style="background: unset; border-bottom: none;">
+								<p class="flow-boshu__box__contents-step-gray" style="font-family: HiraginoSans-W6;">STEP.2</p>
+								<div class="recruit-offer-box__th titleStep tooltip-line" style="color: #000; padding-left: 1.2rem;">
+									<div class="tooltip-before tooltip-show icon-question" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold; color: #48485a;" class="tooltip-text tooltip-show"
+									ng-click="ctrl.toggleTooltip($event)">公開日時</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">公開日時</div>
+											<div class="content-2">
+												募集を開始する日時です。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required">必須</span>
+								</div>
+								<div class="recruit-offer-box__td step">
+									<div class="recruit-offer-dateinfo">
+										<label for="calendar3" class="recruit-offer-dateinfo__calendar">
+											<input
+											name="recruitmentStartDate"
+											type="text"
+											class="form-control"
+											ng-class="(step3Form.recruitmentStartDate.$touched &amp;&amp; step3Form.recruitmentStartDate.$error.required || step3Form.recruitmentStartDate.$error.pattern) ? 'error' : (ctrl.recruitmentStartDate) ? 'ok' : '' "
+											datepicker-popup="yyyy/MM/dd"
+											ng-model="ctrl.recruitmentStartDate"
+											ng-required="true"
+											is-open="ctrl.recruitmentStartDateOpen"
+											min-date="ctrl.nowDate"
+											valid-date=""
+											/>
+											<button
+											type="button"
+											class="recruit-offer-dateinfo__calendar__btn"
+											ng-class="(step3Form.recruitmentStartDate.$touched &amp;&amp; step3Form.recruitmentStartDate.$error.required || step3Form.recruitmentStartDate.$error.pattern) ? 'error' : (ctrl.recruitmentStartDate) ? 'ok' : '' "
+											ng-click="ctrl.datePicker($event, 'recruitmentStartDateOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+											</button>
+										</label>
+										<label for="hour3" class="recruit-offer-dateinfo__hour">
+											<select
+											name="recruitmentStartTimeHour"
+											ng-model="ctrl.recruitmentStartTimeHour"
+											class="form-control"
+											ng-required="true"
+											ng-options="key as value for (key, value) in ctrl.hour"
+											ng-init="ctrl.recruitmentStartTimeHour">
+											</select>
+										</label>
+										<span class="recruit-offer-dateinfo__colon">：</span>
+										<label for="minute23" class="recruit-offer-dateinfo__minute">
+											<select
+											name="recruitmentStartTimeMin"
+											ng-model="ctrl.recruitmentStartTimeMin"
+											class="form-control"
+											ng-required="true"
+											ng-options="key as value for (key, value) in ctrl.min"
+											ng-init="ctrl.recruitmentStartTimeMin">
+											</select>
+										</label>
+									</div><!-- recruit-offer-dateinfo -->
+									<span class="recruit-offer-box__varidatedmsg" style="margin-top: 5px;" ng-show="step3Form.recruitmentStartDate.$touched &amp;&amp; step3Form.recruitmentStartDate.$error.required">必須項目です。</span>
+								</div>
+								<p class="recruit-offer-box__th-note">キャストに公開される日を設定してください。</p>
+							</li>
+							<li class="recruit-offer-box__list__item flow-boshu__box__contents-step pb0 step3 offer4" style="background: unset; border-bottom: none;">
+								<p class="flow-boshu__box__contents-step-gray" style="font-family: HiraginoSans-W6;">STEP.3</p>
+								<div class="recruit-offer-box__th titleStep tooltip-line" style="color: #000; padding-left: 1.2rem;">
+									<div class="tooltip-before tooltip-show icon-question" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;  color: #48485a;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">回答締切日時</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">回答締切日時</div>
+											<div class="content-2">
+												募集を締切る日時です。<br />
+												必ず選考結果発表日より前をご設定ください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required">必須</span>
+								</div>
+								<div class="recruit-offer-box__td step">
+									<div class="recruit-offer-dateinfo">
+										<label for="calendar4" class="recruit-offer-dateinfo__calendar">
+											<input
+											name="recruitmentEndDate"
+											type="text"
+											class="form-control"
+											ng-class="(step3Form.recruitmentEndDate.$touched &amp;&amp; step3Form.recruitmentEndDate.$error.required || step3Form.recruitmentEndDate.$error.pattern) ?  'error' : (ctrl.recruitmentEndDate) ? 'ok' : '' "
+											datepicker-popup="yyyy/MM/dd"
+											ng-model="ctrl.recruitmentEndDate"
+											ng-required="true"
+											is-open="ctrl.recruitmentEndDateOpen"
+											min-date="ctrl.nowDate"
+											valid-date=""
+											/>
+											<button
+											type="button"
+											class="recruit-offer-dateinfo__calendar__btn"
+											ng-class="(step3Form.recruitmentEndDate.$touched &amp;&amp; step3Form.recruitmentEndDate.$error.required || step3Form.recruitmentEndDate.$error.pattern) ? 'error' : (ctrl.recruitmentEndDate) ? 'ok' : '' "
+											ng-click="ctrl.datePicker($event, 'recruitmentEndDateOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+											</button>
+										</label>
+
+										<label for="hour4" class="recruit-offer-dateinfo__hour">
+											<select
+											name="recruitmentEndTimeHour"
+											ng-model="ctrl.recruitmentEndTimeHour"
+											class="form-control"
+											ng-required="true"
+											ng-options="key as value for (key, value) in ctrl.hour"
+											ng-init="ctrl.recruitmentEndTimeHour">
+											</select>
+										</label>
+										<span class="recruit-offer-dateinfo__colon">：</span>
+										<label for="minute4" class="recruit-offer-dateinfo__minute">
+											<select
+											name="recruitmentEndTimeMin"
+											ng-model="ctrl.recruitmentEndTimeMin"
+											class="form-control"
+											ng-required="true"
+											ng-options="key as value for (key, value) in ctrl.min"
+											ng-init="ctrl.recruitmentEndTimeMin">
+											</select>
+										</label>
+									</div>
+									<span class="recruit-offer-box__varidatedmsg" ng-show="step3Form.recruitmentEndDate.$touched &amp;&amp; step3Form.recruitmentEndDate.$error.required">必須項目です。</span>
+									<p class="recruit-offer-box__th-note pc">キャストが「承諾/辞退」の回答をする締め切り日を設定してください。</p>
+									<p class="recruit-offer-box__th-note sp" style="position:relative; left: -1.5rem; width: calc(100% + 1.5rem);">キャストが「承諾/辞退」の回答をする締め切り日を設定してください。</p>
+
+									<div class="recruit-offer-box__td__item pc" style="margin-top: 20px">
+										※回答締切日時までにキャストからの回答がない場合は、該当キャストの案件を【取り下げ】致します。<br/>
+										※案件が取り下げられた場合はキャストを変更していただくか、回答期日を延長して【再度オファー】をお願い致します。<br/>
+										<div class="recruit-offer-box__td__item_link" style="display: flex; margin-top: 5px">
+											<a class="recruit-offer-box__text__link" href="https://guide.cloudcasting.jp/howtouse/select/casts-select/" target="_blank">
+												<div class="recruit-offer-box__text__link-icon"><span style="text-decoration: underline;">複数人に指名オファー後の選考について詳しくはこちら</span></div>
+												<img class="icon_target_blank" src="/images/client/icon_target_blank_green.png">
+											</a>
+										</div>
+										<div class="recruit-offer-box__td__item_link" style="display: flex; margin-top: 5px">
+											<a class="recruit-offer-box__text__link" href="https://guide.cloudcasting.jp/howtouse/select/audition/" target="_blank">
+												<div class="recruit-offer-box__text__link-icon"><span style="text-decoration: underline;">オーディションによる選考について詳しくはこちら</span></div>
+												<img class="icon_target_blank" src="/images/client/icon_target_blank_green.png">
+											</a>
+										</div>
+									</div>
+									<div class="recruit-offer-box__td__item sp" style="position:relative; left: -1.5rem; width: calc(100% + 1.5rem); margin-top: 20px">
+										※回答締切日時までにキャストからの回答がない場合は、該当キャストの案件を【取り下げ】致します。<br/>
+										※案件が取り下げられた場合はキャストを変更していただくか、回答期日を延長して【再度オファー】をお願い致します。<br/>
+										<div class="recruit-offer-box__td__item_link" style="display: flex; margin-top: 5px">
+											<a class="recruit-offer-box__text__link" href="https://guide.cloudcasting.jp/howtouse/select/casts-select/" target="_blank">
+												<div class="recruit-offer-box__text__link-icon"><span style="text-decoration: underline;">複数人に指名オファー後の選考について詳しくはこちら</span></div>
+												<img class="icon_target_blank" src="/images/client/icon_target_blank_green.png">
+											</a>
+										</div>
+										<div class="recruit-offer-box__td__item_link" style="display: flex; margin-top: 5px">
+											<a class="recruit-offer-box__text__link" href="https://guide.cloudcasting.jp/howtouse/select/audition/" target="_blank">
+												<div class="recruit-offer-box__text__link-icon"><span style="text-decoration: underline;">オーディションによる選考について詳しくはこちら</span></div>
+												<img class="icon_target_blank" src="/images/client/icon_target_blank_green.png">
+											</a>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul>
+					</div><!-- recruit-offer-box -->
+
+					<div class="recruit-offer-btn pc">
+						<div class="recruit-offer-btn__col1">
+							<a href="javascript:void(0)" class="recruit-offer-btn__back" ng-click="ctrl.draftAnd('back')">戻る</a>
+						</div>
+						<div class="recruit-offer-btn__col2">
+							<input
+							type="button"
+							class="recruit-offer-btn__save"
+							value="下書き保存"
+							ng-click="ctrl.draftAnd('no')"
+							/>
+							<input
+							type="button"
+							class="recruit-offer-btn__next"
+							value="次へ"
+							ng-click="ctrl.draftAnd('go')"
+							ng-class="{disabled: (step3Form.$invalid || ctrl.snsUrlError || ctrl.clientPreparationDetailError || ctrl.castPreparationDetailError) }"
+							ng-disabled="(step3Form.$invalid || ctrl.snsUrlError || ctrl.clientPreparationDetailError || ctrl.castPreparationDetailError)"
+							/>
+						</div>
+					</div><!-- recruit-offer-btn -->
+
+				</form>
+			</div><!-- recruit-offer-block -->
+
+			<div class="gototop hidden">
+				<div class="gototop-area">
+					<a class="btn-link pc" href="/contact/" target="_blank">
+						<div class="gototop-area_content btn-fixed">
+							<img style="width: 24px; height: 18px" src="/images/client/icon_mail_green.png" />
+							<div><span class="gototop__text">お問い合わせ</span></div>
+						</div>
+					</a>
+					<a class="btn-link sp" ng-click="ctrl.draftAnd('back')">
+						<div class="gototop-area_content btn-fixed sp">
+							<img class="img-back" src="/images/client/icon_down_blue_black.png"/>
+							<div><span class="gototop__text" ng-click="ctrl.draftAnd('back')">戻る</span></div>
+						</div>
+					</a>
+					<a class="btn-link" 
+						ng-click="ctrl.draftAnd('no')"
+					>
+						<div class="gototop-area_content btn-fixed">
+							<img class="pc" style="width: 20px; height: 18px" src="/images/client/icon-down.png"/>
+							<img class="sp" src="/images/client/icon-down-grey.png"/>
+							<div>
+								<span class="gototop__text">下書き保存</span>
+							</div>
+						</div>
+					</a>
+					<a class="btn-link" 
+						ng-click="!(step3Form.$invalid || ctrl.snsUrlError || ctrl.clientPreparationDetailError || ctrl.castPreparationDetailError) && ctrl.draftAnd('go')"
+						ng-disabled="(step3Form.$invalid || ctrl.snsUrlError || ctrl.clientPreparationDetailError || ctrl.castPreparationDetailError )"
+					>
+						<div class="gototop-area_content-next btn-fixed" ng-class="{disabled: (step3Form.$invalid || ctrl.snsUrlError || ctrl.clientPreparationDetailError || ctrl.castPreparationDetailError) }">
+							<img class="pc" src="/images/client/icon_arrow_ltr_white.png"/>
+							<img class="sp" ng-if="(step3Form.$invalid || ctrl.snsUrlError || ctrl.clientPreparationDetailError || ctrl.castPreparationDetailError)" style="transform: rotate(-90deg);" src="/images/client/icon_down_blue_black.png"/>
+							<img class="sp" ng-if="!(step3Form.$invalid || ctrl.snsUrlError || ctrl.clientPreparationDetailError || ctrl.castPreparationDetailError)" src="/images/client/icon_more_green.png"/>
+							<div><span style="color: #fff;" class="gototop__text-next" ng-class="{disabled: (step3Form.$invalid || ctrl.snsUrlError || ctrl.clientPreparationDetailError || ctrl.castPreparationDetailError)}">次へ</span></div>
+						</div>
+					</a>
+				</div>
+				<a ng-click="ctrl.goToTop()" id="btn-gotoTop" class="btn-gototop pc"></a>
+			</div>
+		</article>
+
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

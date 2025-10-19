@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<body>
+  <div th:fragment="reject_detail_modal">
+    <script type="text/ng-template" id="reject_detail_modal">
+      <div class="block" ng-init="ctrl.init()">
+        <div class="modal-header">オファー不成立詳細</div>
+        <section class="modal-body form">
+			<section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+				<div>キャスト名</div>
+				<div>{{ctrl.castName}}</div>
+			</section>
+
+			<section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+				<div>主なオファー不成立の理由</div>
+				<div>{{ctrl.offerReject.rejectTypeDisplayText}}</div>
+			</section>
+
+			<section ng-if="ctrl.offerReject.rejectType == 1 &amp;&amp; ctrl.offerReject.scheduleUndecidedFlg == 1" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+				<div>希望日時</div>
+				<div>予定が不透明で回答できない</div>
+			</section>
+
+			<section ng-if="ctrl.offerReject.rejectType == 1 &amp;&amp; ctrl.offerReject.scheduleUndecidedFlg == 0" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+				<div>第一希望</div>
+				<div>{{ctrl.offerReject.preferredDate1 | date:'yyyy/MM/dd'}}　{{ctrl.offerReject.preferredTimeTypeText1}}</div>
+			</section>
+
+			<section ng-if="ctrl.offerReject.rejectType == 1 &amp;&amp; ctrl.offerReject.scheduleUndecidedFlg == 0" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+				<div>第二希望</div>
+				<div>{{ctrl.offerReject.preferredDate2 | date:'yyyy/MM/dd'}}　{{ctrl.offerReject.preferredTimeTypeText2}}</div>
+			</section>
+
+			<section ng-if="ctrl.offerReject.rejectType == 2" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+				<div>検討可能な金額</div>
+				<div>{{ctrl.offerReject.lowestAmount | number: 0}}円〜</div>
+			</section>
+
+			<section ng-if="ctrl.offerReject.rejectType == 3" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+				<div>断る理由</div>
+				<div>{{ctrl.offerReject.contractContentDisplayText}}</div>
+			</section>
+
+			<section ng-if="ctrl.offerReject.rejectType == 4" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+				<div>契約期間</div>
+				<div>{{ctrl.offerReject.contractExpirationDate | date:'yyyy/MM/dd'}}頃までの契約</div>
+			</section>
+
+			<section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+				<div>【備考】補足や要望など</div>
+				<div style="white-space: pre;">{{ctrl.offerReject.freeText}}</div>
+			</section>
+        </section>
+        <div class="modal-footer"> <a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a> </div>
+      </div>
+    </script>
+  </div>
+</body>
+</html>

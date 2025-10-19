@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<!-- Google Tag Manager -->
+		<script>
+			/*<![CDATA[*/
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+			})(window,document,'script','dataLayer','GTM-5VZL8HV');
+			/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"/>
+		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css"/>
+		<!--/*
+		<link rel="stylesheet" href="style.css" />
+		*/-->
+		<link rel="stylesheet" href="/css/client/after201909/common.css" />
+		<link rel="stylesheet" href="/css/client/after201909/beforelogin.css" />
+
+		<th:block th:include="client/_renewal_201908/parts/js :: header-js"></th:block>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="CategoryController as ctrl" ng-init="ctrl.init()" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+			<!-- End Google Tag Manager (noscript) -->
+
+		<div class="area-all">
+
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+			<th:block th:include="client/_renewal_201908/parts/breadcrumb :: breadcrumb"></th:block>
+
+			<div class="area-container">
+				<div class="area-container__inner">
+					<div class="area-main">
+						<div class="area-castgenre">
+							<h2 class="area-castgenre__h">キャストジャンル一覧</h2>
+							<p class="area-castgenre__caption">
+								CLOUDCASTINGにはさまざまなスキルをもつキャストが登録しています。<br />
+								プロジェクトにぴったりなキャストをジャンルから探しましょう。
+							</p>
+							<ul class="castgenre-menu" ng-cloak="">
+								<li class="castgenre-menu__item" ng-repeat="(id, category) in ctrl.castCategoryGenre">
+									<h3 class="castgenre-menu__h">{{category.label}}</h3>
+									<p class="castgenre-menu__caption">{{category.caption}}</p>
+									<a href="/genre/{{category.code}}" class="castcat1">{{category.label}}</a>
+									<ul class="castcat2list">
+										<li class="castcat2list__item" ng-repeat="genre in category.hasGenre"><a href="/castlist/{{genre.code}}">{{genre.label}}</a></li>
+									</ul><!-- .castcat2list -->
+								</li>
+							</ul><!-- .castgenre-menu -->
+						</div><!-- .area-castgenre -->
+
+						<!--/* プロダクション一覧 */-->
+						<th:block th:include="client/_renewal_201908/parts/productions :: productions"></th:block>
+
+					</div><!-- .area-main -->
+
+					<th:block th:include="client/_renewal_201908/parts/genre-list-min1025 :: genre-list-min1025"></th:block>
+
+				</div>
+			</div><!-- .area-container -->
+
+			<th:block th:include="client/home/common/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+
+		<th:block th:include="client/_renewal_201908/parts/analytics :: analytics"></th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

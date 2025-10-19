@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="modal_settlement_confirm">
+			<script type="text/ng-template" id="modal_settlement_confirm">
+				<link rel="stylesheet" href="/css/enterprise/modal_settlement_confirm.css" />
+				<div class="area-modal area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<h2 class="area-modal__h">決済内容確認</h2>
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+					</div>
+					<div class="prt-modalsettlement">
+						<form action="" class="area-modalform">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">オファー名</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<p class="prt-modalformlist__text">{{ctrl.job.jobName}}</p>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item" ng-if="ctrl.job.jobType == 0">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">募集人数</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<p class="prt-modalformlist__text">{{ctrl.job.applicantCount}}名</p>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">起用人数</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<p class="prt-modalformlist__text">{{ctrl.settlement.count}}名</p>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">キャスト報酬(総額)</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<p class="prt-modalformlist__text">{{(ctrl.settlement.remuneration * ctrl.settlement.count) + ctrl.settlement.addFeeTotal | number}}円</p>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">システム利用料(総額)</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<p class="prt-modalformlist__text">{{ctrl.settlement.matchingCommissionCost * (ctrl.settlement.count - ctrl.settlement.matchingCommissionFreeCount) + ctrl.settlement.overMatchingCommissionCost | number}}円</p>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">消費税</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<p class="prt-modalformlist__text">{{ctrl.settlement.consumptionTaxCost | number}}円</p>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">合計金額</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<p class="prt-modalformlist__text"><span class="prt-text13em prt-text13em--blue">{{ctrl.settlement.invoiceAmount | number}}円</span></p>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item" ng-if="ctrl.typeId == 8">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">お支払い方法</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<p class="prt-modalformlist__text">請求書決済</p>
+									</div>
+								</li>
+							</ul><!-- .prt-modalformlist -->
+							<p class="prt-modaltext-caution prt-modaltext--center" ng-if="ctrl.typeId == 8">決済確定後は、キャストのステータスを変更できなくなります。決済を確定してもよろしいですか？</p>
+							<p class="prt-modaltext-clause prt-modaltext--center" ng-if="ctrl.typeId == 8">オファーの決済には
+								<a href="https://guide.cloudcasting.jp/terms" class="prt-modaltext__link"  target="_blank">CLOUDCASTING利用規約</a>
+							が適用されます。</p>
+							<ul class="prt-modalbnrs bg-grey">
+								<li class="prt-modalbnrs__item">
+									<div class="prt-modalbnr prt-modalbnr--white">
+										<a href="javascript:void(0);" ng-click="ctrl.dismiss()">キャンセル</a>
+									</div>
+								</li>
+								<li class="prt-modalbnrs__item">
+									<div class="prt-modalbnr prt-modalbnr--blue">
+										<a href="javascript:void(0);" ng-click="ctrl.openJobSettlementFinishModal()"><span>決済を確定する</span></a>
+									</div>
+								</li>
+							</ul><!-- .prt-modalbnrs -->
+						</form><!-- .area-modalform -->
+					</div><!-- .prt-modalsettlement -->
+				</div><!-- .area-modal -->
+			</script>
+		</div>
+	<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

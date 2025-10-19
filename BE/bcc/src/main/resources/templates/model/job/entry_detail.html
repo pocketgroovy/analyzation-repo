@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html 
+  xmlns="http://www.w3.org/1999/xhtml" 
+  xmlns:th="http://www.thymeleaf.org" 
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" 
+  layout:decorate="~{model/common/layout}"
+  th:with="active='job'">
+<!-- HBALB 20210119 update data in retry detail-->
+<body ng-controller='EntryDetailController as ctrl' th:attr="ng-init='ctrl.init('+${job}+','+${subscriber}+','+${auth}+')'">
+  <article layout:fragment="contents" class="main" id="layout">
+
+    <!--/* header */-->
+    <th:block th:include="model/common/header :: header" />
+
+  <div class="area-all">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css"/>
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css"/>
+
+    <div class="area-wrap">
+
+      <h2 class="offer-entryhead">エントリー詳細</h2>
+
+      <ul class="offer-entrylist">
+        <li class="offer-entrylist__item"><a href="#">
+          <div class="offer-entry__offer">
+            <div class="offer-entryoffer__row1">
+              <div class="offer-entryoffer__img usrimg_s" style="background-image:  url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}')"></div>
+              <p class="offer-entryoffer__title">{{ctrl.job.jobName}}</p>
+            </div>
+            <div class="offer-entryoffer__row2">
+              <span class="offer-entryoffer__offertype">{{ctrl.offerTypeValues[ctrl.job.offerType]}}</span>
+              <span class="offer-entryoffer__area">{{ctrl.job.workPrefectureIdList}}</span>
+              <div class="offer-entryoffer__deadend">応募締め切り<span class="offer-entryoffer__deadend__date">{{ctrl.job.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</span></div>
+            </div>
+          </div>
+        </a></li>
+      </ul>
+
+      <div class="offer-box">
+        <h2 class="offer-box__h">応募者プロフィール</h2>
+        <ul class="offer-entrytable">
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">プロフィール画像</div>
+            <div class="offer-entrytable__td">
+              <div class="offer-entrytable__img usrimg_s" style="background-image: url('{{ctrl.auth.imagePath}}')"></div>
+            </div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">キャスト名</div>
+            <div class="offer-entrytable__td">{{ctrl.auth.nickname}}</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">年齢</div>
+            <div class="offer-entrytable__td">{{ctrl.auth.age > 0 ? ctrl.auth.age : "--- "}}歳</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">身長</div>
+            <div class="offer-entrytable__td">{{ctrl.cast.height ? ctrl.cast.height : '---'}} cm</div>
+          </li>
+
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">緊急連絡先</div>
+            <div class="offer-entrytable__td">{{ctrl.cast.tel}}</div>
+          </li>
+          <li class="offer-entrytable__row" ng-show="ctrl.job.picture1Caption">
+            <div class="offer-entrytable__th">{{ctrl.job.picture1Caption}}</div>
+            <div class="offer-entrytable__td"><div class="offer-entrytable__td__img"><img ng-src="/uploaded/subscriber/{{ctrl.cast.id}}/{{ctrl.cast.picture1}}" alt="" /></div></div>
+          </li>
+          <li class="offer-entrytable__row" ng-show="ctrl.job.picture2Caption">
+            <div class="offer-entrytable__th">{{ctrl.job.picture2Caption}}</div>
+            <div class="offer-entrytable__td"><div class="offer-entrytable__td__img"><img ng-src="/uploaded/subscriber/{{ctrl.cast.id}}/{{ctrl.cast.picture2}}" alt="" /></div></div>
+          </li>
+          <li class="offer-entrytable__row" ng-show="ctrl.cast.freeAnswer1">
+            <div class="offer-entrytable__th">{{ctrl.job.freeQuestion1}}</div>
+            <div class="offer-entrytable__td">{{ctrl.cast.freeAnswer1}}</div>
+          </li>
+          <li class="offer-entrytable__row" ng-show="ctrl.cast.freeAnswer2">
+            <div class="offer-entrytable__th">{{ctrl.job.freeQuestion2}}</div>
+            <div class="offer-entrytable__td">{{ctrl.cast.freeAnswer2}}</div>
+          </li>
+          <li class="offer-entrytable__row" ng-show="ctrl.cast.freeAnswer3">
+            <div class="offer-entrytable__th">{{ctrl.job.freeQuestion3}}</div>
+            <div class="offer-entrytable__td">{{ctrl.cast.freeAnswer3}}</div>
+          </li>
+          <li class="offer-entrytable__row" ng-show="ctrl.cast.freeAnswer4">
+            <div class="offer-entrytable__th">{{ctrl.job.freeQuestion4}}</div>
+            <div class="offer-entrytable__td">{{ctrl.cast.freeAnswer4}}</div>
+          </li>
+          <li class="offer-entrytable__row" ng-show="ctrl.cast.freeAnswer5">
+            <div class="offer-entrytable__th">{{ctrl.job.freeQuestion5}}</div>
+            <div class="offer-entrytable__td">{{ctrl.cast.freeAnswer5}}</div>
+          </li>
+          <!-- <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">自己PR</div>
+            <div class="offer-entrytable__td">{{ctrl.cast.myAppeal ? ctrl.cast.myAppeal : "---"}}</div>
+          </li> -->
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">出演場所</div>
+            <div class="offer-entrytable__td">了解済み</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">応募資格年齢</div>
+            <div class="offer-entrytable__td">了解済み</div>
+          </li>
+          <li class="offer-entrytable__row">
+            <div class="offer-entrytable__th">その他注意事項</div>
+            <div class="offer-entrytable__td">了解済み</div>
+          </li>
+          <li class="offer-entrytable__row" ng-if="ctrl.job.movieCaption">
+            <div class="offer-entrytable__th">動画</div>
+            <div class="offer-entrytable__td">
+              <video class="entry-video" controls="controls" playsinline="playsinline" preload="auto" loop="loop">
+                <source ng-src="{{ctrl.moviePass}}"/>
+              </video>
+              <!--HBLAB 20210323 add link download video-->
+              <div style="font-size: 11px" class="entry-video" ng-if="ctrl.cast.movie">
+                <a style="color: black">動画が見られない場合は</a>
+                <a target="_self" href="{{ctrl.moviePass}}" download="movie" style="color: #00cccb ; text-decoration:revert">こちらからダウンロード</a>
+                <a style="color: black">してご確認ください</a></div>
+              <div style="font-size: 11px" class="entry-video">
+                <a ng-if="ctrl.browserDevice() == 1" style="color: #d55555">Androidで動画をダウンロードするには「Android標準ブラウザ」「Chrome」をご利用ください</a>
+                <a ng-if="ctrl.browserDevice() == 2" style="color: #d55555">iOSで動画をダウンロードするには「Safari」をご利用ください</a>
+              </div>
+              <!--HBLAB 20210408 Add message of deleting video-->
+              <div style="font-size: 11px; max-width: 55%">動画は 出演終了予定日から30日で削除されます</div>
+            </div>
+          </li>
+        </ul>
+      </div><!-- offer-box -->
+
+      <div class="offer-entryedit toleft"><a href="javascript:void(0);" ng-click="ctrl.movingJobHistory()" class="offer-entryedit__link">オファー詳細に戻る</a></div>
+      <div class="offer-entryedit tocenter"><a href="javascript:void(0);" ng-click="ctrl.movingHistory()" class="offer-entryedit__link">出演履歴一覧</a></div>
+
+      <div class="offer-box">
+        <div class="offer-box__alert">
+          <p class="offer-box__alert__h"><span>注意事項</span></p>
+          <p class="offer-box__alert__text">
+            ※掲載されているオファー情報をSNSなどで紹介するのは厳禁です！<br /><br />
+
+            （悪質なものについてはアカウントを削除させて頂く場合もございます）
+          </p>
+        </div>
+      </div>
+
+    </div><!-- area-wrap -->
+
+    <footer class="area-footer">
+      <div class="area-footer__purple" style="display: none">
+      </div>
+
+      <div class="area-footer__transparent" style="display: none">
+        <!-- ここにログイン前のLPのフッターの内容を書く -->
+      </div>
+
+      <div class="area-footer__gray">© BIJIN&amp;Co.</div>
+    </footer>
+
+  </div><!-- area-all -->
+  
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>
+    <script type="text/javascript">
+      $(function () {
+        $('.slick').not('.slick-initialized').slick({
+          autoplay: true,
+          autoplaySpeed: 5000,
+          arrows: true,
+          dots: true,
+          infinite: true
+        });
+      });
+    </script>
+
+  </article>
+  <!-- タグマネージャータグ -->
+  <script id="tagjs" type="text/javascript">
+    (function () {
+      var tagjs = document.createElement("script");
+      var s = document.getElementsByTagName("script")[0];
+      tagjs.async = true;
+      tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+      s.parentNode.insertBefore(tagjs, s);
+    }());
+  </script>
+  <noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+  </noscript>
+  <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

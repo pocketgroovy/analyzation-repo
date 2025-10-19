@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <div th:fragment="create_modal">
+        <script type="text/ng-template" id="create_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header">アライアンス登録</div>
+
+    <section class="modal-body form">
+
+    <section>
+        <div>アライアンス企業
+            <span class="inputRequired" ng-show="forms.form.alliance.$error.required" >（必須）</span>
+        </div>
+        <div>
+            <input class="form-control" type="text" style="outline: none;"
+                   name="name" ng-model="ctrl.alliance.name" required="" 
+                   ng-required="true"
+                   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Alliance).NAME_MAX_LENGTH}" />
+        </div>
+    </section>
+
+    <section>
+        <div>サブドメイン
+            <span class="inputRequired" ng-show="forms.form.alliance.$error.required" >（必須）</span>
+        </div>
+        <div>
+            <input class="form-control" type="text" style="outline: none;"
+                   name="subdomain" ng-model="ctrl.alliance.subdomain" required="" 
+                   ng-required="true"
+                   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Alliance).SUBDOMAIN_MAX_LENGTH}" />
+        </div>
+    </section>
+
+</section>
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()"
+                confirm-header="アライアンス登録"
+                confirm-message="アライアンスを保存します。よろしいですか？" >
+            <span class="add-on entypo-upload-cloud icon-l"></span>　登録
+        </a>
+        <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+                confirm-header="アライアンス登録"
+                confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+        </a>
+    </div>
+</form>
+</script>
+    </div>
+    <th:block th:include="common/google-analytics :: google-analytics"></th:block>
+</body>
+
+</html>

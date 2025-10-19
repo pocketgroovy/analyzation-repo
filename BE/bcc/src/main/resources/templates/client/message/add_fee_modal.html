@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="add_fee_modal">
+			<style>
+				.modal-content { margin: auto !important;}
+			/* body { font-family: "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif; font-size: 14px; line-height: 140%; color: #333; } */
+			.increase-head {
+				padding: 1.5rem;
+				border-bottom: 1px solid #e7ebeb;
+				color: #48485a;
+				font-size: 1rem; }
+
+			.increase-detail {
+				padding: 0 1.5rem;
+				color: #48485a;
+				font-size: 0.875rem; }
+				.increase-detail input[type="text"] {
+					height: 36px;
+					border: 1px solid #d3d8dc;
+					border-radius: 2px; }
+				.increase-detail__col1 {
+					width: 17%;
+					padding-right: 1rem; }
+				.increase-detail__col2 {
+					width: calc(83% - 1rem); }
+				.increase-detail__col2__red {
+					color: #d81422;
+					margin-left: 15px;
+					font-size: 12px;
+					font-weight: bold; }
+				.increase-detail__caution {
+					color: #d81422;
+					font-size: 12px;
+					margin: 10px 0 0 auto;
+					padding: 5px;
+					border: 1px solid #d81422; }
+					.increase-detail__caution__bold {
+						font-weight: bold; }
+				.increase-detail__item {
+					padding: 1.5rem 0;
+					border-bottom: 1px solid #e1e1e9;
+					display: flex;
+					flex-wrap: wrap;
+					justify-content: space-between;
+					align-items: center; }
+					.increase-detail__item:nth-of-type(3) {
+						align-items: flex-start; }
+					.increase-detail__item:nth-of-type(3) .increase-detail__col1 {
+						padding-top: 0.68rem; }
+				.increase-detail #price {
+					width: 195px;
+					margin-right: 1rem; }
+				.increase-detail #condition {
+					width: 100%;
+					height: 75px; }
+
+			.increase-caption {
+				padding: 1.5rem;
+				color: #48485a; }
+
+			.increase-btn {
+				padding: 2.5rem;
+				text-align: right;
+				background: #f6f6f9; }
+				.increase-btn-btn {
+					padding: 2.5rem;
+					display: flex;
+					justify-content: flex-end;
+					text-align: right;
+					background: #f6f6f9; }
+				.increase-btn__cancel {
+					margin-right: 1.5rem;
+					padding: 1rem 2.25rem;
+					border: solid 1px #e1e1e9;
+					border-radius: 2px;
+					color: #858b94;
+					display: inline-block;
+					font-size: 0.8rem;
+					line-height: 1;
+					background: #fff; }
+				.increase-btn__submit {
+					max-width: 125px;
+					padding: 1rem 2.2rem;
+					background: url('/images/client/icon_help_green.png') no-repeat left .625rem center/16px auto;
+					background-color: #56b8b8;
+					border: 1px solid #56b8b8;
+					border-radius: 2px;
+					color: #fff;
+					display: inline-block;
+					font-size: 0.8rem;
+					line-height: 1;
+					text-align: center; }
+					.increase-btn__submit:hover{
+						color: #fff;
+						opacity: .8; }
+			@media screen and (max-width: 768px){
+			.increase-detail {
+				padding: 0 1rem; }
+				.increase-detail__item {
+					padding: 1rem 0;
+					flex-wrap: wrap; }
+				.increase-detail__col1 {
+					width: 100%;
+					padding: 0 0 1rem; }
+				.increase-detail__col2 {
+					width: 100%; }
+
+			.increase-head {
+				padding: 1rem; }
+			.increase-caption {
+				padding: 1rem; }
+			.increase-btn-btn {
+				padding: 1rem;
+				justify-content: space-between; }
+			}
+
+			</style>
+			<script type="text/ng-template" id="add_fee_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="increase-head">報酬の増額</div>
+
+					<ul class="increase-detail">
+						<li class="increase-detail__item">
+							<span class="increase-detail__col1">現在の報酬</span>
+							<span class="increase-detail__col2">{{::ctrl.subscriber.job.appearanceFee | number}}円<span class="increase-detail__col2__red">※決済済み</span></span>
+						</li>
+						<li class="increase-detail__item">
+							<span class="increase-detail__col1"><label for="increaseType">増額区分</label></span>
+							<span class="increase-detail__col2" id="increaseType" style="display: flex">
+								<input type="radio" name="increaseType" ng-model="ctrl.increaseType" ng-value="1" style="transform: scale(1.4)"/><div class="radio-text" style="margin-left: 15px; margin-right: 26px; padding-top: 1px">報酬の増額</div>
+          						<input type="radio" name="increaseType" ng-model="ctrl.increaseType" ng-value="2" style="transform: scale(1.4)"/><div class="radio-text" style="margin-left: 15px; padding-top: 1px">実費増額</div>
+							</span>
+						</li>
+						<li class="increase-detail__item">
+							<span class="increase-detail__col1"><label for="price">増額</label></span>
+							<span class="increase-detail__col2">
+								<input type="text" id="price" placeholder="3000" ng-model="ctrl.subscriber.addFee" ng-init="ctrl.subscriber.addFee = ''" required="" ng-pattern="/^[0-9]+$/" />円
+								<br/>
+								<p style="margin-top:15px; font-size:12px;">金額は半角数字のみ入力ください。「カンマ（ , ）」入力不要。</p>
+								<div ng-if="ctrl.increaseType == 2" style="display: flex; margin-top:7px; font-size:12px; color: #dc5851">※実費増額は<p style="font-weight: bold">税込で入力</p>してください。</div>
+							</span>
+							<p class="increase-detail__col2 increase-detail__caution">＜注意＞<br />オファー時に設定いただいた「報酬」は既にご決済されています。<br />「増額」の金額は元の報酬分を除いた「<span class="increase-detail__caution__bold">増額分の金額のみ</span>」入力してください。</p>
+						</li>
+						<li class="increase-detail__item">
+							<span class="increase-detail__col1"><label for="condition">増額の条件</label></span>
+							<span class="increase-detail__col2">
+								<textarea style="min-height: 100px" type="text" rows="4" id="condition" placeholder="例）
+・撮影の延長に対応してくださったため
+・追加撮影分のお支払い
+・二次利用のため
+・現場までの交通費" ng-model="ctrl.subscriber.increaseCondition" ng-init="ctrl.subscriber.increaseCondition = ''">
+								</textarea>
+								<p style="margin-top:15px; font-size:12px;">ご記入いただけると、スムーズな応対が可能です。</p>
+							</span>
+						</li>
+					</ul>
+
+					<p class="increase-caption">※報酬の変更は事務局の申請が承認され次第、キャストへ通知されます。</p>
+
+					<div class="increase-btn-btn">
+						<a href="javascript:void(0);" class="increase-btn__cancel" ng-click="ctrl.dismiss()">キャンセル</a>
+						<a href="javascript:void(0);" class="increase-btn__submit" ng-click="!(forms.form.$invalid || ctrl.paymentFlag || !ctrl.increaseType) &amp;&amp; ctrl.save()">増額する</a>
+					</div>
+				</form>
+			</script>
+		</div>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

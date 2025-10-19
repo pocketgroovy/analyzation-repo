@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="detail_modal">
+    <style>
+        .modal-content {
+            border-radius: 8px;
+            box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+            background-color: #fff;
+        }
+        .modal-header.detail-report {
+            font-family: HiraginoSans-W3;
+            font-size: 15px;
+            color: #000;
+        }
+        .title-field {
+            font-family: HiraginoSans-W3;
+            font-size: 12px;
+            line-height: 1.25;
+            color: #000;
+        }
+        .content-field {
+            font-family: HiraginoSans-W3;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #000;
+            word-break: break-all;
+        }
+        .image-report {
+            width: 124px;
+            height: 124px;
+            object-fit: cover;
+        }
+        .report-detail-white {
+            font-family: HiraginoSans-W3;
+            font-size: 14px;
+            font-weight: bold;
+            color: #48485a;
+            border: solid 1px #333;
+        }
+    </style>
+    <script type="text/ng-template"
+            id="report_detail_modal">
+        <div class="block">
+            <div class="modal-header detail-report">
+                投稿報告
+            </div>
+
+            <section class="modal-body form" style="padding-bottom: 0; margin-bottom: 0; padding-top: 0">
+                <section>
+                    <div class="title-field">
+                        オファーID
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.report.offerId}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        オファー名
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.report.offerName}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        キャスト名
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.report.castName}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        報告日時
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.report.submittedAt}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        投稿内容
+                    </div>
+                    <div class="content-field">
+                        <a ng-if="ctrl.report.postUrl" href={{ctrl.report.postUrl}} target="_blank">{{ctrl.report.postUrl}}</a>
+                        <img class="image-report" ng-if="!ctrl.report.postUrl" src="/uploaded/postreport/{{ctrl.report.id}}/{{ctrl.report.image}}" alt=""/>
+                    </div>
+                </section>
+
+                <div class="modal-footer" style="border-top: none; margin-top: 0">
+                    <a class="btn btn-white report-detail-white" ng-click="ctrl.dismiss()">戻る</a>
+                </div>
+        </div>
+    </script>
+</div>
+</body>
+</html>

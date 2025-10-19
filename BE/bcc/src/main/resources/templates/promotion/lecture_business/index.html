@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css" />
+  <link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+  <link rel="stylesheet" type="text/css" href="/css/alliance/lightgallery.min.css" />
+  <link rel="stylesheet" href="/css/client/after201909/beforelogin.css" />
+
+  <th:block th:include="promotion/parts/required_collaboration :: required_promotion"></th:block>
+  
+  <script src="/js/alliance/lightgallery-all.min.js"></script>
+
+</head>
+<body ng-controller="PromotionLectureController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\''+${prefix}+'\',\''+${promotionUrlCode}+'\')'">
+<div class="area-all">
+
+
+  <div class="lecturelp-mv" ng-show="!ctrl.confirm">
+    <div class="lecturelp-mvbox">
+    <div class="lecturelp-mvbox__col">
+      <div class="lecturelp-title">
+        <div class="lecturelp-title__col1">
+          <div class="lecturelp-title__logo"><img src="/images/client/after201909/beforelogin/logo.png" alt="クラウドキャスティング" /></div>
+          <p class="lecturelp-title__caption">講師特集</p>
+        </div>
+        <div class="lecturelp-title__col2">
+          <p class="lecturelp-title__h">「ビジネス・組織」</p>
+        </div>
+      </div><!-- .lecturelp-title -->
+      <p class="alliance__mv-l__text">
+        メディアや書籍で多くの支持を集める<br />
+        元経営者や人気著者を講師としてキャスティング！
+      </p>
+      <p class="alliance__mv-l__text">
+        業界第一人者たちの講演を聞いて<br />
+        ビジネスのヒントとして活かす！
+      </p>
+      <p class="alliance__mv__btn pc"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')"> 無料でお問い合わせ</a></p>
+    </div>
+    <div class="lecturelp-mvbox__col">
+
+      <div class="lecturelp-slider">
+        <div class="lecturelp-slider__main alliance__up ratio16-9">
+          <div class="alliance__slider">
+            <a href="/images/promotion/lecturelp/doc01.jpg" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/promotion/lecturelp/doc01.jpg" alt="" /></a>
+            <a href="/images/promotion/lecturelp/doc02.jpg" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/promotion/lecturelp/doc02.jpg" alt="" /></a>
+            <a href="/images/promotion/lecturelp/doc03.jpg" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/promotion/lecturelp/doc03.jpg" alt="" /></a>
+            <a href="/images/promotion/lecturelp/doc04.jpg" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/promotion/lecturelp/doc04.jpg" alt="" /></a>
+            <a href="/images/promotion/lecturelp/doc05.jpg" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/promotion/lecturelp/doc05.jpg" alt="" /></a>
+          </div>
+          <p class="alliance__slider__big"><img src="/images/castlist/icon_search_white.png" /></p>
+        </div>
+        <ul class="alliance__thumb ratio16-9">
+          <li class="alliance__thumb__item">
+              <img src="/images/promotion/lecturelp/doc01.jpg" alt="" />
+          </li>
+          <li class="alliance__thumb__item">
+              <img src="/images/promotion/lecturelp/doc02.jpg" alt="" />
+          </li>
+          <li class="alliance__thumb__item">
+              <img src="/images/promotion/lecturelp/doc03.jpg" alt="" />
+          </li>
+          <li class="alliance__thumb__item">
+              <img src="/images/promotion/lecturelp/doc04.jpg" alt="" />
+          </li>
+          <li class="alliance__thumb__item">
+              <img src="/images/promotion/lecturelp/doc05.jpg" alt="" />
+          </li>
+        </ul>
+      </div>
+
+      <p class="alliance__mv__btn sp"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">無料でお問い合わせ</a></p>
+    </div>
+    </div>
+  </div>
+
+  <div class="lecturelp-tel" ng-show="!ctrl.confirm">
+    <img src="/images/promotion/lecturelp/totel.png" alt="" class="pc" />
+    <img src="/images/promotion/lecturelp/totel_sp.jpg" alt="" class="sp" />
+    <a href="tel:05038164240" class="sp">
+      <img src="/images/promotion/lecturelp/totel2_sp.jpg" alt="" />
+    </a>
+  </div><!-- .lecturelp-tel -->
+
+  <div class="lecturelp-content" ng-show="!ctrl.confirm">
+    <h2 class="lecturelp-content__h">このようなご要望のある企業さまへ</h2>
+    <div class="lecturelp-flexbox">
+      <div class="lecturelp-flexbox__l">
+        <ul class="lecturelp-list">
+          <li class="lecturelp-list__item"><span class="lecturelp-list__underline">経営改善やビジネス拡大</span>のヒントを得たい</li>
+          <li class="lecturelp-list__item"><span class="lecturelp-list__underline">一流のノウハウ</span>を聞いて知識を深めたい</li>
+          <li class="lecturelp-list__item"><span class="lecturelp-list__underline">トップ経営者の講演</span>で組織の視点を高めたい</li>
+        </ul><!-- .lecturelp-list -->
+      </div>
+      <div class="lecturelp-flexbox__r">
+        <ul class="lecturelp-castlist">
+          <li class="lecturelp-castlist__item"><a target="_blank" href="https://cloudcasting.jp/profile/MzQwMTcc206"><div class="lecturelp-castlist__thumb" style="background-image: url('https://cloudcasting.jp/uploaded/model/45727/bmsImageHash1.jpg')"></div></a></li>
+          <li class="lecturelp-castlist__item"><a target="_blank" href="https://cloudcasting.jp/profile/MzM5NDM8470"><div class="lecturelp-castlist__thumb" style="background-image: url('https://cloudcasting.jp/uploaded/model/45631/bmsImageHash1.jpg')"></div></a></li>
+          <li class="lecturelp-castlist__item"><a target="_blank" href="https://cloudcasting.jp/profile/MzcxODU33a1"><div class="lecturelp-castlist__thumb" style="background-image: url('https://cloudcasting.jp/uploaded/model/49611/bmsImageHash1.jpeg')"></div></a></li>
+          <li class="lecturelp-castlist__item"><a target="_blank" href="https://cloudcasting.jp/profile/MzU1Mzgf1b0"><div class="lecturelp-castlist__thumb" style="background-image: url('https://cloudcasting.jp/uploaded/model/47685/kawaiatsushi1.jpg')"></div></a></li>
+          <li class="lecturelp-castlist__item"><a target="_blank" href="https://cloudcasting.jp/profile/MzY0NDA84f9"><div class="lecturelp-castlist__thumb" style="background-image: url('https://cloudcasting.jp/uploaded/model/48732/tomuratomonori1.jpg')"></div></a></li>
+          <li class="lecturelp-castlist__item"><a target="_blank" href="https://cloudcasting.jp/profile/MzM5NDUc814"><div class="lecturelp-castlist__thumb" style="background-image: url('https://cloudcasting.jp/uploaded/model/45633/bmsImageHash1.jpg')"></div></a></li>
+          <li class="lecturelp-castlist__item"><a target="_blank" href="https://cloudcasting.jp/profile/MzM5NDIad69"><div class="lecturelp-castlist__thumb" style="background-image: url('https://cloudcasting.jp/uploaded/model/45630/ninomiyaseijyun1.jpg')"></div></a></li>
+          <li class="lecturelp-castlist__item"><a target="_blank" href="https://cloudcasting.jp/profile/MzM1Nzc9064"><div class="lecturelp-castlist__thumb" style="background-image: url('https://cloudcasting.jp/uploaded/model/45110/wakabayashifumie1.jpg')"></div></a></li>
+        </ul>
+        <div class="lecturelp-morelink"><a href="/castlist/lecture-business" target="_blank">登録キャストをもっと見る</a></div>
+      </div>
+    </div><!-- .lecturelp-flexbox -->
+
+    <th:block th:include="promotion/parts/contact :: contact"></th:block>
+  </div><!-- .lecturelp-content -->
+
+<div class="alliance__inner2">
+    <th:block th:include="promotion/parts/form :: form"></th:block>
+</div>
+
+  <!--/* confirm */-->
+  <th:block th:include="promotion/parts/confirm :: confirm"></th:block>
+
+  <!--/* footer */-->
+  <th:block th:include="contact/parts/footer :: footer"></th:block>
+
+  <!--/* footer bar */-->
+  <th:block th:include="contact/parts/footer_bar :: footer_bar"></th:block>
+  <a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+</div><!-- .area-all -->
+
+<th:block th:include="contact/parts/analytics"></th:block>
+
+<script type="text/javascript">
+  // ページ内スムーススクロール
+  $('a[href^="#"]').click(function() {
+      var speed = 400;
+      var href= $(this).attr("href");
+      var target = $(href == "#" || href == "" ? 'html' : href);
+      var position = target.offset().top - 60;
+      $('body,html').animate({scrollTop:position}, speed, 'swing');
+      return false;
+   });
+</script>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+ng-app="BijinApp">
+	<head>
+		<th:block th:include="client/common/head_new :: head_new" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/calculator/calculator_2-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resorce -->
+		<script th:src="@{/js/client/resource/calculator-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" th:href="@{/css/client/calculator.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+
+	<body style="background: none;" ng-controller='Calculator2Controller as ctrl' th:classappend="${isLogin} ? 'logouttop-body--form--login60' : ''">
+
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"	height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+			<!-- End Google Tag Manager (noscript) -->
+
+		<div id="fb-root"></div>
+		<script type="text/javascript">
+			// <![CDATA[
+			(function(d, s, id) {
+				var js, fjs = d.getElementsByTagName(s)[0];
+				if (d.getElementById(id)) return;
+				js = d.createElement(s); js.id = id;
+				js.src = "//connect.facebook.net/ja_JP/sdk.js#xfbml=1&version=v2.5&appId=837141063062497";
+				fjs.parentNode.insertBefore(js, fjs);
+			}(document, 'script', 'facebook-jssdk'));
+			// ]]>
+		</script>
+
+		<div class="area-all">
+
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+
+			<!-- 画面２ -->
+			<div class="calculator">
+				<p class="calculator__text">この人で間違いないですか？</p>
+				<p ng-if="ctrl.wikiName" class="calculator__wiki"><a ng-href="{{ctrl.wikiUrl}}" target="_blank"><span>{{ctrl.wikiName}}</span>のWikipedia</a></p>
+				<p ng-if="!ctrl.wikiName" class="calculator__wiki"><a >Wikipediaが存在しませんでした</a></p>
+				<div  ng-if="ctrl.wikiName" class="calculator__btn-area">
+					<p class="calculator__btn calculator__btn__small"><a href="javascript:void(0);" ng-click="ctrl.confirmWikiURL(true)">YES</a></p>
+					<p class="calculator__btn calculator__btn__small calculator__btn--white"><a href="javascript:void(0);" ng-click="ctrl.confirmWikiURL(false)">NO</a></p>
+				</div>
+				<div ng-if="!ctrl.wikiName" class="calculator__btn-area">
+					<p class="calculator__btn calculator__btn__small calculator__btn--white"><a style="width: 340px;" href="javascript:void(0);" ng-click="ctrl.confirmWikiURL(false)">つぎへ
+					</a></p>
+				</div>
+			</div>
+
+			<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+			<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		</div><!-- area-all -->
+
+		<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+		<script type="text/javascript" src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+
+		<script type="text/javascript">
+		// <![CDATA[
+		//画面読み込み時のローディング画像
+			$(window).load(function() {
+				$('#loading-block').fadeOut(200);
+			});
+
+			$(function(){
+
+				//headerスクロールで変化
+				$(window).on('load scroll', function(){
+					if ($(window).scrollTop() > 100 ) {
+						$('.area-footer-publish__gototop').removeClass("hidden2");
+					} else {
+						$('.area-footer-publish__gototop').addClass("hidden2");
+					}
+				});
+
+				var headerHight = 44;
+				// #で始まるアンカーをクリックした場合に処理
+				jQuery('a[href^=#]').click(function() {
+				// スクロールの速度
+				var speed = 400; // ミリ秒
+				// アンカーの値取得
+				var href= jQuery(this).attr("href");
+				// 移動先を取得
+				var target = jQuery(href == "#" || href == "" ? 'html' : href);
+				// 移動先を数値で取得
+				var position = target.offset().top-headerHight; // ※　-headerHightでズレの処理
+				// スムーズスクロール
+				jQuery('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+				});
+
+				// ブラウザ判定
+				var userAgent = window.navigator.userAgent.toLowerCase();
+				isIE = (userAgent.indexOf('msie') >= 0 || userAgent.indexOf('trident') >= 0);
+				if(isIE) {
+					$('#ie-caution').show();
+				} else {
+					$('#ie-caution').hide();
+					$('#ie-caution').attr('style', 'display: none');
+				}
+			});
+		// ]]>
+		</script>
+
+		<!-- Facebook Pixel Code -->
+		<script>
+			!function(f,b,e,v,n,t,s)
+			{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+				n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+				if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+				n.queue=[];t=b.createElement(e);t.async=!0;
+				t.src=v;s=b.getElementsByTagName(e)[0];
+				s.parentNode.insertBefore(t,s)}(window, document,'script',
+					'https://connect.facebook.net/en_US/fbevents.js');
+				fbq('init', '161159797820406');
+				fbq('track', 'PageView');
+		</script>
+		<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=161159797820406&amp;ev=PageView&amp;noscript=1"/></noscript>
+		<!-- End Facebook Pixel Code -->
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

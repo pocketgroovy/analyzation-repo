@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<link rel="stylesheet" th:href="@{/css/model/default.css(v=${@environment.getProperty('content.version')})}" />
+		<div th:fragment="top_newoption_popup_modal">
+			<link rel="stylesheet" th:href="@{/css/model/top_newoption_popup_modal.css(v=${@environment.getProperty('content.version')})}" />
+			<script type="text/ng-template" id="top_newoption_popup_modal">
+				<div class="modal-newoption-popup">
+					<div class="modal-newoption-popup__content">
+						<div class="modal-newoption-popup__close"><a href="javascript:void(0);" ng-click="ctrl.dismiss()"></a></div>
+						<p class="modal-newoption-popup__catch">新機能追加</p>
+						<p class="modal-newoption-popup__text">【Youtube】と【TikTok】がプロフィールに表示されるようになりました！</p>
+						<img src="/images/model/sns/popimg-sns.png" srcset="/images/model/sns/popimg-sns.png 1x, /images/model/sns/popimg-sns@2x.png 2x" width="300" height="100" alt="プロフィールのSNSを更新しよう" />
+						<a href="javascript:void(0);" class="modal-newoption-popup__notagain" ng-class="{on: ctrl.acs002==1}" ng-click="ctrl.change()">次回から表示しない</a>
+					</div>
+					<div class="modal-newoption-popup__btns">
+						<a href="javascript:void(0)" class="modal-newoption-popup__btns__back" ng-click="ctrl.dismiss()">閉じる</a>
+						<a href="javascript:void(0)" class="modal-newoption-popup__btns__set" ng-click="ctrl.changePage('/cast/profile/profile#setting-sns')">今すぐ設定する</a>
+					</div>
+				</div>
+			</script>
+		</div>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

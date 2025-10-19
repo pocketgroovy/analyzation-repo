@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+	<body>
+		<div class="block" th:fragment="detail">
+			<div class="offerCast-right__entryDetail">
+				<div class="offerCast-right__entryDetail--inner">
+					<div class="offerCast-right__entryDetail--questionAnswer">
+						<dl ng-if = "ctrl.validateInformation() " style="padding-top: 70px; border: 0" class="label-no-information">
+							キャストからのコメントはありません
+						</dl>
+						<dl ng-if = "ctrl.selectedCast.subscriberMyAppeal">
+							<dt >自己PR
+								<dd>{{ctrl.selectedCast.subscriberMyAppeal}}</dd>
+							</dt>
+						</dl>
+						<dl ng-if = "ctrl.job.freeQuestion1">
+							<dt>追加質問１）{{ctrl.job.freeQuestion1}}
+								<dd>{{ctrl.selectedCast.freeAnswer1}}</dd>
+							</dt>
+						</dl>
+						<dl ng-if = "ctrl.job.freeQuestion2">
+							<dt>追加質問２）{{ctrl.job.freeQuestion2}}
+								<dd>{{ctrl.selectedCast.freeAnswer2}}</dd>
+							</dt>
+						</dl>
+						<dl ng-if = "ctrl.job.freeQuestion3">
+							<dt>追加質問３）{{ctrl.job.freeQuestion3}}
+								<dd>{{ctrl.selectedCast.freeAnswer3}}</dd>
+							</dt>
+						</dl>
+						<dl ng-if = "ctrl.job.freeQuestion4">
+							<dt>追加質問４）{{ctrl.job.freeQuestion4}}
+								<dd>{{ctrl.selectedCast.freeAnswer4}}</dd>
+							</dt>
+						</dl>
+						<dl ng-if = "ctrl.job.freeQuestion5">
+							<dt>追加質問５）{{ctrl.job.freeQuestion5}}
+								<dd>{{ctrl.selectedCast.freeAnswer5}}</dd>
+							</dt>
+						</dl>
+						<dl ng-if = "ctrl.job.picture1Caption">
+							<dt>追加写真１）
+								<dd ng-if="ctrl.selectedCast.picture1"><a href="/uploaded/subscriber/{{ctrl.selectedCast.id}}/{{ctrl.selectedCast.picture1}}" target="_blank"><img ng-src="/uploaded/subscriber/{{ctrl.selectedCast.id}}/{{ctrl.selectedCast.picture1}}" alt="" /></a></dd>
+							</dt>
+						</dl>
+						<dl ng-if = "ctrl.job.picture2Caption">
+							<dt>追加写真２）
+								<dd ng-if="ctrl.selectedCast.picture2"><a href="/uploaded/subscriber/{{ctrl.selectedCast.id}}/{{ctrl.selectedCast.picture2}}" target="_blank"><img ng-src="/uploaded/subscriber/{{ctrl.selectedCast.id}}/{{ctrl.selectedCast.picture2}}" alt="" /></a></dd>
+							</dt>
+						</dl>
+						<!-- HTMLのvideタグ仕様ではsrcのvalue値をangularにてデータを変更(データをbind)しても表示される動画は変更されない仕様のため
+						　　　それぞれvideタグを生成し、ng-ifにて表示を切り替えるよう対応している -->
+						<dl ng-repeat="subscriber in ctrl.subscribers" ng-if="ctrl.isShowMovie(ctrl.selectedCast.movie, ctrl.selectedCast.id, subscriber.id) && ctrl.job.movieCaption" >
+							<dt>動画）
+								<dd>
+									<video class="offer-entry-video" controls="controls" muted="muted" webkit-playsinline="webkit-playsinline" playsinline="playsinline" preload="auto" loop="loop">
+										<source src="{{ctrl.moviePass}}" type="video/mp4" />
+										<source src="{{ctrl.moviePass}}" type="video/quicktime" />
+									</video>
+									<!--HBLAB 20210323 add link download video-->
+									<div style="font-size: 11px" class="offer-entry-video"><a>動画が見られない場合は</a><a href="{{ctrl.moviePass}}" style="color: #00cccb ; text-decoration:revert " download="true">こちらからダウンロード</a><a>してご確認ください</a></div>
+									<div style="font-size: 11px" class="offer-entry-video">
+										<a ng-if="ctrl.browserDevice() == 1" style="color: #d55555">Androidで動画をダウンロードするには「Android標準ブラウザ」「Chrome」をご利用ください</a>
+										<a ng-if="ctrl.browserDevice() == 2" style="color: #d55555">iOSで動画をダウンロードするには「Safari」をご利用ください</a>
+									</div>
+									<!--HBLAB 20210408 Add message of deleting video-->
+									<div>動画は 出演終了予定日から30日で削除されます</div>
+								</dd>
+							</dt>
+						</dl>
+						<dl ng-if="ctrl.isNotShowMovie && ctrl.job.movieCaption">
+							<dt>動画）
+								<dd>
+									<!--HBLAB 20210408 Add message of deleting video-->
+									<div>動画は 出演終了予定日から30日で削除されます</div>
+								</dd>
+							</dt>
+						</dl>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

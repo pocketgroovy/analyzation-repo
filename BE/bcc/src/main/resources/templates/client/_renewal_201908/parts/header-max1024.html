@@ -1,0 +1,113 @@
+<th:block th:fragment="header-max1024">
+    <div class="menucover max1024"></div>
+    <a href="javascript:void(0)" class="header-hbgbtn max1024"></a>
+    <!-- ▼ログイン前のハンバーガーメニュー開いた際 -->
+    <div class="menupanel max1024" ng-controller="ClientHeaderController as header">
+        <div class="menupanel__inner">
+            <div class="menupanel__head">
+                <a href="/client/login-form" class="menupanel__login"><span>ログイン</span></a>
+                <a href="/client/public/register" class="menupanel__signin">無料で新規登録</a>
+                <form class="menupanel__search" ng-submit="header.searchCastByWord()">
+                    <input type="text" placeholder="キャスト検索" ng-model="header.keyword" />
+                    <a href="javascript:void(0)" ng-click="header.searchCastByWord()"></a>
+                </form>
+            </div>
+            <ul class="hbgmenu">
+                <li class="hbgmenu__item"><a href="/">HOME</a></li>
+                <li class="hbgmenu__item">
+                    <a href="/category">ジャンルから探す</a>
+                    <ul class="hbgmenu__child" ng-repeat="(id, category) in header.castCategoryGenre">
+                        <li class="hbgmenu__child__item">
+                            <a href="javascript:void(0)" ng-click="header.categories[id] = !header.categories[id]">{{category.label}}</a>
+                            <ul class="hbgmenu__grandchild" ng-if="header.categories[id]">
+                                <li class="hbgmenu__grandchild__item"><a href="/genre/{{category.code}}">{{category.label}}</a></li>
+                                <li class="hbgmenu__grandchild__item" ng-repeat="genre in category.hasGenre"><a href="/castlist/{{genre.code}}">{{genre.label}}</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul><!-- .hbgmenu -->
+            <div class="sp-alliancemenu">
+              <h3 class="sideheading"><a href="/collaboration">注目のコラボ</a></h3>
+              <ul class="sidemenu">
+                <li class="sidemenu__item flexbox"><a href="/collaboration/benesse">
+                  <img src="/images/client/alliance/logo_39.png" alt="ベネッセ サンキュ！" />
+                  <span class="sidemenu__item__text">30代主婦支持率No.1<br />生活情報誌</span>
+                </a></li>
+                <li class="sidemenu__item flexbox"><a href="/collaboration/with">
+                  <img src="/images/client/alliance/logo_with.png" alt="with girls" />
+                  <span class="sidemenu__item__text">オシゴト女子の為の<br />ファッション誌</span>
+                </a></li>
+                <li class="sidemenu__item flexbox"><a href="/collaboration/vivigirl">
+                  <img src="/images/client/alliance/logo_vivi.png" alt="ViVigirl" />
+                  <span class="sidemenu__item__text">最新トレンド満載の<br />ファッション誌</span>
+                </a></li>
+                <!--/*
+                <li class="sidemenu__item flexbox"><a href="/collaboration/voce">
+                  <img src="/images/client/alliance/logo_voce.png" alt="VoCE" />
+                  <span class="sidemenu__item__text">最旬コスメ情報満載の<br />人気美容雑誌</span>
+                </a></li>
+                */-->
+                <li class="sidemenu__item flexbox"><a href="/collaboration/album">
+                  <img src="/images/client/alliance/logo_album.png" alt="ALBUM" />
+                  <span class="sidemenu__item__text">フォロワー48万超！<br />超人気サロン</span>
+                </a></li>
+                <!--/*
+                <li class="sidemenu__item flexbox"><a href="/collaboration/elle">
+                  <img src="/images/client/alliance/logo_elle.png" alt="ELLEgirl" />
+                  <span class="sidemenu__item__text">世界45ヶ国で人気の<br />ファッション誌</span>
+                </a></li>
+                */-->
+              </ul><!-- .sidemenu -->
+              <div class="sidetextlink text-right"><a href="/collaboration">注目のコラボ一覧</a></div>
+            </div><!-- .sp-alliancemenu -->
+
+            <div class="menupanel__footer">
+                <div class="panelhelplink"><a href="https://guide.cloudcasting.jp">ヘルプ・ご利用ガイド</a></div>
+                <div class="paneltel">
+                    <p class="paneltel__tel">050-3816-4240</p>
+                    <p class="paneltel__caption">受付時間 10:00 - 18:00（土日祝休み）</p>
+                </div><!-- .paneltel -->
+                <div class="sidebnr white"><a href="/contact/">メールでのお問い合わせ</a></div>
+            </div>
+        </div>
+    </div><!-- .menupanel -->
+</th:block>
+
+<th:block th:fragment="login-header-sp">
+    <!-- ▼ログイン後のハンバーガーメニュー開いた際 -->
+    <div class="headerbar-sp sp max1024" ng-init="ctrl.openClientMenu = false" ng-cloak="">
+        <div class="headerbar-sp__logo max1024">
+            <a href="/client/top">
+                <img src="/images/client/logo_gray_142x14.png" srcset="/images/client/logo_gray_142x14.png 1x,/images/client/logo_gray_284x28.png 2x" width="142" height="14" alt="クラウドキャスティング" />
+            </a>
+        </div>
+        <ul class="headerbar-sp__list max1024">
+            <li class="headerbar-sp__list__item">
+                <a href="https://guide.cloudcasting.jp/" target="_blank"><img src="/images/client/newly_header_sp.png" width="14" height="18" alt="メッセージ管理" /></a></li>
+            <li class="headerbar-sp__list__item">
+                <a href="/client/message"><img src="/images/client/navi_message.png" width="18" height="20" alt="メッセージ管理" /></a></li>
+            <li class="headerbar-sp__list__item">
+                <a href="/client/job?tab=0"><img src="/images/client/navi_offer.png" width="18" height="14" alt="オファー管理" /></a></li>
+            <li class="headerbar-sp__list__item">
+                <a href="javascript:void(0)" class="headerbar-sp__btn" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_menu.png" width="18" height="12" alt="メニュー" /></a>
+                <a href="javascript:void(0)" class="headerbar-sp__btn" style="display: none" ng-if="ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_menu.png" width="18" height="12" alt="メニュー" /></a>
+                <a href="javascript:void(0)" class="headerbar-sp__close" ng-if="ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_close.png" width="16" height="16" alt="閉じる" /></a>
+                <a href="javascript:void(0)" class="headerbar-sp__close" style="display: none" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_close.png" width="16" height="16" alt="閉じる" /></a>
+                <div class="headermenu-sp" ng-if="ctrl.openClientMenu">
+                    <ul class="headermenu-sp__list">
+                        <li class="headermenu-sp__list__item home"><a href="/client/top">ホーム</a></li>
+                        <li class="headermenu-sp__list__item offer"><a href="/client/job?tab=0">オファー管理</a></li>
+                        <li class="headermenu-sp__list__item message"><a href="/client/message">メッセージ管理</a></li>
+                        <li class="headermenu-sp__list__item cast"><a href="/client/cast/search">キャスト検索</a></li>
+                        <li class="headermenu-sp__list__item settlement"><a href="/client/settlement">決済履歴</a></li>
+                        <li class="headermenu-sp__list__item edit"><a href="/client/edit">アカウント設定</a></li>
+                    </ul>
+                    <a href="/client/cast-confirm" class="headermenu-sp__fav"><span>お気に入りリスト</span></a>
+                    <a href="/client/create/job" class="headermenu-sp__makeoffer"><span>新規オファー作成</span></a>
+                    <a href="/client/logout" class="headermenu-sp__logout"><span>ログアウト</span></a>
+                </div>
+            </li>
+        </ul> 
+    </div>
+</th:block>

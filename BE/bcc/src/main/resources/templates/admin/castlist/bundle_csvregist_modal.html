@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="bundle_csvregist_modal">
+			<script type="text/ng-template" id="bundle_csvregist_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">{{ctrl.modalTitle}}キャストCSV登録</div>
+					<section class="modal-body form">
+						<div class="block">
+							<table>
+								<tr>
+									<td style="width:20%;">
+										<div>
+											ファイルアップロード
+										</div>
+										<div>対象ファイル:CSV</div>
+									</td>
+									<td>
+										<input type="text" class="btn-white form-control" style="width:70%;display:inline-block" readonly="" ng-model="ctrl.fileName"/>
+										<form name="myForm" enctype="multipart/form-data">
+											<bootstrap-file-field ng-model="ctrl.csv" style="padding:0px !important;color:#000;" th:attr="content-types='csv'" name="csv" preview="" for="registcsv" onclick="">
+												<a class="btn btn-white">csvを選択</a>
+												<input type="file" id="registcsv" style="display:none;"/>
+											</bootstrap-file-field>
+										</form>
+										<p class="inputRequired" ng-show="ctrl.fileType">※ファイル形式が不正です。アップロードができるのは.csvのみです。</p>
+										<p class="inputRequired" ng-repeat="validate in ctrl.validateResult">{{validate}}</p>
+									</td>
+								</tr>
+							</table>
+						</div>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-pink" ng-click="ctrl.regist()" ng-disabled="ctrl.csv == null || ctrl.validateResult != 0 || ctrl.fileType">登録</a>
+						<a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

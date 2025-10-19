@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav class="vartical-nav" ng-controller='NavigationController as ctrl' th:fragment="side_menu (active)" role="navigation" id="menu" ng-init="ctrl.getClient()">
+  <div class="vartical-nav_top">
+    <div class="left-nav-out" id="left-nav-out">
+        <div class="left-navi__wrap">
+            <ul class="left-nav__wrap--link">
+                <li class="left-nav__wrap--link__item">
+                    <a class="home" th:classappend="${active == 'top'} ? 'active' : ''" href="javascript:void(0);" ng-click="ctrl.redirectLink('/client/top')"><p>ホーム</p></a>
+                </li>
+                <li class="left-nav__wrap--link__item">
+                    <a class="offer" th:classappend="${active == 'job'} ? 'active' : ''" href="javascript:void(0);" ng-click="ctrl.redirectLink('/client/job?tab=0')"><p>オファー管理</p></a>
+                </li>
+                <li class="left-nav__wrap--link__item">
+                    <a class="message" th:classappend="${active == 'message'} ? 'active' : ''" href="javascript:void(0);" ng-click="ctrl.redirectLink('/client/message')"><p>メッセージ管理</p></a>
+                </li>
+                <li class="left-nav__wrap--link__item">
+                    <a class="search" th:classappend="${active == 'cast'} ? 'active' : ''" href="javascript:void(0);" ng-click="ctrl.redirectLink('/client/cast/search')"><p>キャスト検索</p></a>
+                </li>
+                <li class="left-nav__wrap--link__item">
+                    <a class="settlement" th:classappend="${active == 'settlement'} ? 'active' : ''" href="javascript:void(0);" ng-click="ctrl.redirectLink('/client/settlement')"><p>決済履歴</p></a>
+                </li>
+            </ul>
+        </div>
+    </div>
+  </div>
+    <div class="vartical-nav_top">
+        <div class="left-nav-out">
+            <div class="left-navi__wrap">
+                <ul class="left-nav__wrap--link">
+                    <li class="left-nav__wrap--link__item" style="height: 100px">
+                        <a class="help" th:classappend="${active == 'help'} ? 'active' : ''" href="https://guide.cloudcasting.jp/" target="_blank"><p>ヘルプ</p></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+  <div th:fragment="working_time_edit_modal">
+    <style>
+      @charset "utf-8";
+      @import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+      @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;700;900&display=swap');
+
+      .modal-header {
+        font-size: 16px;
+        font-weight: 500;
+        padding: 25px 20px;
+        font-family: 'Noto Sans JP', 'ヒラギノ角ゴシック', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+          'ヒラギノ角ゴ ProN W3', 'メイリオ', Meiryo, 'Meiryo UI', YuGothic, 'Yu Gothic', 'Yu Gothic UI', sans-serif;
+      }
+
+      .modal-title {
+        margin-top: 23px;
+        padding: 9px 25px;
+        background-color: #f5f5f5;
+      }
+
+      .modal-title-text {
+        padding-left: 10px;
+        border-left: 4px solid #333;
+        font-size: 20px;
+        font-weight: bold;
+        line-height: 28px;
+        font-family: 'Noto Sans JP', 'ヒラギノ角ゴシック', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+          'ヒラギノ角ゴ ProN W3', 'メイリオ', Meiryo, 'Meiryo UI', YuGothic, 'Yu Gothic', 'Yu Gothic UI', sans-serif;
+      }
+
+      .detail-modal-content {
+        font-family: 'Noto Sans JP', 'ヒラギノ角ゴシック', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+          'ヒラギノ角ゴ ProN W3', 'メイリオ', Meiryo, 'Meiryo UI', YuGothic, 'Yu Gothic', 'Yu Gothic UI', sans-serif;
+        padding: 23px 35px;
+      }
+
+      .collumn-1 {
+        font-size: 13px;
+        width: 20%;
+        color: #48485a;
+      }
+
+      .collumn-2 {
+        font-size: 13px;
+        width: 20%;
+      }
+
+      .collumn-3 {
+        display: flex;
+        font-size: 13px;
+        width: 60%;
+      }
+
+      .content-header {
+        line-height: 12px;
+        border-top: 1px solid #d8d8d8;
+        font-size: 12px;
+        font-weight: bold;
+        display: flex;
+        padding: 14px 25px;
+        font-family: 'Noto Sans JP', 'ヒラギノ角ゴシック', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+          'ヒラギノ角ゴ ProN W3', 'メイリオ', Meiryo, 'Meiryo UI', YuGothic, 'Yu Gothic', 'Yu Gothic UI', sans-serif;
+      }
+
+      .content-row {
+        display: flex;
+        padding: 13px 25px !important;
+        line-height: 34px;
+      }
+
+      .odd-row {
+        border-top: 1px solid #d8d8d8;
+        background-color: #fcfcfc;
+        border-bottom: 1px solid #d8d8d8;
+      }
+
+      .row-title {
+        font-weight: bold;
+      }
+
+      .input-time {
+        width: 140px;
+      }
+
+      .timeHour {
+        width: 140px;
+        margin-left: 27px;
+      }
+
+      .smallCell {
+        margin: 0px 7px;
+      }
+
+      .timeMin {
+        width: 140px;
+      }
+
+      .input-group {
+        margin-bottom: 0px;
+      }
+    </style>
+    <script type="text/ng-template" id="working_time_edit_modal">
+          <form class="block" name="forms.form" novalidate="">
+        	<div class="modal-header">出演詳細編集</div>
+            <div class="detail-modal-content">
+              <div class="content-header">
+                <div class="collumn-1">出演区分</div>
+                <div class="collumn-2">オファー</div>
+                <div class="collumn">個別</div>
+              </div>
+              <div class="content-row odd-row">
+                <div class="collumn-1 row-title">出演開始日時</div>
+                <div class="collumn-2">{{ctrl.workStartDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+                <div class="collumn-3">
+                  <div class="input-time">
+                    <p class="input-group">
+                      <input style="font-size: 12px;" type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.workStartDate" is-open="ctrl.workStartDateOpen" name="workStartDate" min-date="" ng-pattern="/^\d{4}\/\d{2}\/\d{2}$/"/>
+                      <span class="input-group-btn">
+                        <button style="padding: 0px; width: 34px; height: 34px;" type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'workStartDateOpen')"><i style="position: initial; vertical-align: middle;" class="glyphicon glyphicon-calendar"></i></button>
+                      </span>
+                    </p>
+                  </div>
+                  <div class="timeHour">
+                    <select ng-model="ctrl.workStartHour" class="form-control" name="workStartHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+                  </div>
+                  <div class="smallCell">:</div>
+                  <div class="timeMin">
+                    <select ng-model="ctrl.workStartMin" class="form-control" name="workStartMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+                  </div>
+                </div>
+              </div>
+              <div class="content-row even-row">
+                <div class="collumn-1 row-title">出演終了日時</div>
+                <div class="collumn-2">{{ctrl.workEndDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+                <div class="collumn-3">
+                  <div class="input-time">
+                    <p class="input-group">
+                      <input style="font-size: 12px;" type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.workEndDate" is-open="ctrl.workEndDateOpen" name="workEndDate" min-date="" ng-pattern="/^\d{4}\/\d{2}\/\d{2}$/"/>
+                      <span class="input-group-btn">
+                        <button style="padding: 0px; width: 34px; height: 34px;" type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'workEndDateOpen')"><i style="position: initial; vertical-align: middle;" class="glyphicon glyphicon-calendar"></i></button>
+                      </span>
+                    </p>
+                  </div>
+                  <div class="timeHour">
+                    <select ng-model="ctrl.workEndHour" class="form-control" name="workEndHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+                  </div>
+                  <div class="smallCell">:</div>
+                  <div class="timeMin">
+                    <select ng-model="ctrl.workEndMin" class="form-control" name="workEndMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+                  </div>
+                </div>
+              </div>
+              <div class="content-row odd-row">
+                <div class="collumn-1 row-title">集合時間</div>
+                <div class="collumn-2">{{ctrl.workMeetingDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+                <div class="collumn-3">
+                  <div class="input-time">
+                    <p class="input-group">
+                      <input style="font-size: 12px;" type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.workingDate" is-open="ctrl.workingDateOpen" name="workingDate" min-date="" ng-pattern="/^\d{4}\/\d{2}\/\d{2}$/"/>
+                      <span class="input-group-btn">
+                        <button style="padding: 0px; width: 34px; height: 34px;" type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'workingDateOpen')"><i style="position: initial; vertical-align: middle;" class="glyphicon glyphicon-calendar"></i></button>
+                      </span>
+                    </p>
+                  </div>
+                  <div class="timeHour">
+                    <select ng-model="ctrl.workingHour" class="form-control" name="workingHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+                  </div>
+                  <div class="smallCell">:</div>
+                  <div class="timeMin">
+                    <select ng-model="ctrl.workingMin" class="form-control" name="workingMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+                  </div>
+                </div>
+              </div>
+            </div>
+        	<div class="modal-footer">
+            <ng-init ng-model="canSubmit" ng-init="canSubmit = (ctrl.workStartDate && ctrl.workStartHour && ctrl.workStartMin)"></ng-init>
+        		<a class="btn btn-pink" bootstrap-confirm="ctrl.save()" confirm-header="出演詳細編集" confirm-message="編集内容を登録します。よろしいですか？"
+            ng-disabled="forms.form.$invalid || !showSubmitButton()">
+        			<span class="add-on icon-l"></span> 登録
+        		</a>
+        		<a class="btn btn-white" bootstrap-confirm="ctrl.dismiss(ctrl.subscriber, ctrl.job)" confirm-header="出演詳細編集" confirm-message="編集内容を破棄します。よろしいですか？">キャンセル</a>
+        	</div>
+        </form>
+      </script>
+  </div>
+</body>
+
+</html>

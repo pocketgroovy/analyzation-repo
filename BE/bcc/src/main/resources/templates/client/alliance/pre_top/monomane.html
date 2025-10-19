@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+		<th:block th:include="common/google_tagmanager_head"></th:block>
+
+		 <link rel="stylesheet" type="text/css" href="/css/client/monomane.css" />
+		 <link rel="stylesheet" type="text/css" href="/css/client/miha.css" />
+
+		<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+	</head>
+	<body>
+		<header class="monomane-header">
+			<div class="monomane-header__inner">
+				<div class="monomane-header__logo">
+					<a href="#">
+						<img src="/images/logouttop/monomane/logo-monomane.png" srcset="/images/logouttop/monomane/logo-monomane.png 1x,/images/logouttop/monomane/logo-monomane@2x.png 2x" width="140" height="35" alt="ものまねキャスティング" />
+					</a>
+				</div>
+				<div class="monomane-header__right">
+					<p class="monomane-header__contact pc"><a href="/contact/">お問い合わせ</a></p>
+					<p class="monomane-header__contact sp"><a href="/contact/"><img src="/images/logouttop/monomane/mail@2x.png" alt="お問い合わせ" /></a></p>
+					<p class="monomane-header__login"><a href="/client/login-form">ログイン<span class="monomane-header__login--slash pc">/</span><br class="sp" />新規登録</a></p>
+				</div>
+			</div>
+		</header>
+
+		<!-- ポップアップ -->
+		<div class="monomane-popup monomane-popup__on">
+			<a href="javascript:void(0)" class="monomane-popup__close"></a>
+			<p class="monomane-popup__h">お電話でのキャスティングオファーも承ります</p>
+			<p class="monomane-popup__tel"><a href="tel:05038164240">050-3816-4240</a></p>
+			<p class="monomane-popup__catch">受付時間：10:00-18:00（土日祝休み）</p>
+			<p class="monomane-popup__text">ご利用方法や取材に関するお問い合わせは<br />フォームからご連絡ください。</p>
+			<div class="monomane-popup__bnr"><a href="/contact/">お問い合わせ</a></div>
+		</div>
+
+		<div class="monomane-mv">
+			<div class="monomane-mv__inner">
+				<p class="monomane-mv__text">テレビやイベントで活躍するものまね芸人が<br />あなたの街へ！あなたの会社へ！</p>
+				<p class="monomane-mv__img">
+					<img src="/images/logouttop/monomane/mv.png" srcset="/images/logouttop/monomane/mv.png 1x,/images/logouttop/monomane/mv@2x.png 2x" width="439" height="180" alt="ものまねキャスティング" />
+				</p>
+				<div class="monomane-mv__flex">
+					<p class="monomane-mv__box monomane-mv__box--zoom"><span class="monomane-mv__box__top">zoom飲みなど</span><br />オンライン出演</p>
+					<p class="monomane-mv__box monomane-mv__box--tel"><span class="monomane-mv__box__top">お気軽に</span><br />電話で出演依頼</p>
+					<p class="monomane-mv__box monomane-mv__box--register"><span class="monomane-mv__box__top">登録されていない方も</span><br />出演相談OK！</p>
+				</div>
+			</div>  
+			<p class="monomane-mv__bottom-img sp"><img src="/images/logouttop/monomane/mv_sp@2x.png" alt="ものまねキャスティング" /></p>
+		</div>
+
+		<div class="monomane-menu pc">
+			<ul class="monomane-menu__inner">
+				<li class="monomane-menu__list"><a href="#monomane-cast"><span>出演依頼できるものまね芸人</span></a></li>
+				<li class="monomane-menu__list"><a href="#monomane-price"><span>ご利用料金</span></a></li>
+				<li class="monomane-menu__list"><a href="#monomane-guide"><span>ご利用開始までの流れ</span></a></li>
+			</ul>
+		</div>
+		<div class="monomane-menu sp">
+			<ul class="monomane-menu__inner">
+				<li class="monomane-menu__list"><a href="#monomane-cast"><span>ものまね芸人</span></a></li>
+				<li class="monomane-menu__list"><a href="#monomane-price"><span>ご利用料金</span></a></li>
+				<li class="monomane-menu__list"><a href="#monomane-guide"><span>ご利用の流れ</span></a></li>
+			</ul>
+		</div>
+
+		<div class="monomane-pro">
+			<h2 class="monomane-pro__h"><span class="monomane-pro__h__small">老若男女が楽しめる</span><br /><span class="monomane-pro__h__green">ものまね芸のプロ</span>が<br class="sp" />会場を盛上げます！</h2>
+			<p class="monomane-pro__title">テレビやイベントで人気のものまね芸人さんを、イベントやオンライン飲み会へ出演いただくことができます！</p>
+			<p class="monomane-pro__text">誰もが知るタレントや、往年の名曲を歌うあの歌手が同じステージに！など<br />ものまね芸人ならではの、幅広い年齢のお客さまが楽しめる楽しいステージをお楽しみください。</p>
+			<ul class="monomane-pro__inner pc">
+				<li class="monomane-pro__list">
+					<p class="monomane-pro__list__pic">
+						<img src="/images/logouttop/monomane/red-carpet.png" srcset="/images/logouttop/monomane/red-carpet.png 1x,/images/logouttop/monomane/red-carpet@2x.png 2x" width="120" height="120" alt="" />
+					</p>
+					<p class="monomane-pro__list__text">企業イベントに！</p>      
+				</li>
+				<li class="monomane-pro__list">
+					<p class="monomane-pro__list__pic">
+						<img src="/images/logouttop/monomane/online-order.png" srcset="/images/logouttop/monomane/online-order.png 1x,/images/logouttop/monomane/online-order@2x.png 2x" width="120" height="120" alt="" />
+					</p>
+					<p class="monomane-pro__list__text">オンライン飲みに！</p>      
+				</li>
+				<li class="monomane-pro__list">
+					<p class="monomane-pro__list__pic">
+						<img src="/images/logouttop/monomane/balloons.png" srcset="/images/logouttop/monomane/balloons.png 1x,/images/logouttop/monomane/balloons@2x.png 2x" width="107" height="120" alt="" />
+					</p>
+					<p class="monomane-pro__list__text">地域イベントに！</p>      
+				</li>
+				<li class="monomane-pro__list">
+					<p class="monomane-pro__list__pic">
+						<img src="/images/logouttop/monomane/band.png" srcset="/images/logouttop/monomane/band.png 1x,/images/logouttop/monomane/band@2x.png 2x" width="135" height="120" alt="" />
+					</p>
+					<p class="monomane-pro__list__text">学園祭に！</p>      
+				</li>
+				<li class="monomane-pro__list">
+					<p class="monomane-pro__list__pic">
+						<img src="/images/logouttop/monomane/dinner-table.png" srcset="/images/logouttop/monomane/dinner-table.png 1x,/images/logouttop/monomane/dinner-table@2x.png 2x" width="132" height="120" alt="" />
+					</p>
+					<p class="monomane-pro__list__text">ディナーショーに！</p>      
+				</li>
+			</ul>
+			<div class="monomane-pro__inner sp">
+				<img src="/images/logouttop/monomane/pro-sp.png" srcset="/images/logouttop/monomane/pro-sp.png 1x,/images/logouttop/monomane/pro-sp@2x.png 2x" width="448" height="600" alt="" />
+			</div>
+		</div>
+
+		<div class="monomane-cast" id="monomane-cast">
+			<h2 class="monomane-cast__h"><span class="monomane-cast__h__small">ものまねプロが会場を盛上げる！</span><br /><span class="monomane-cast__h__green">出演依頼</span>できるものまね芸人<br /><span class="monomane-cast__h__ex">（一部例）</span></h2>
+			<ul class="monomane-castlist">
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_01.png" srcset="/images/logouttop/monomane/monomane-pic_01.png 1x,/images/logouttop/monomane/monomane-pic_01@2x.png 2x" width="213" height="142" alt="アントキの猪木の写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">アントキの猪木</p>
+						<p class="monomane-castlist__text">キャッチフレーズは「I Want You!　顎人!!（あごんちゅ）」。猪木のキャラを活かした1人コント・替え歌などの持ちネタ有り。</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_02.png" srcset="/images/logouttop/monomane/monomane-pic_02.png 1x,/images/logouttop/monomane/monomane-pic_02@2x.png 2x" width="213" height="142" alt="梅小鉢の写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">梅小鉢</p>
+						<p class="monomane-castlist__text">オアシズの大久保さん、菅野美穂さんのモノマネで人気。その他にも篠原涼子さんや安めぐみさんなど数多くのレパートリーを持つものまね芸人</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_03.png" srcset="/images/logouttop/monomane/monomane-pic_03.png 1x,/images/logouttop/monomane/monomane-pic_03@2x.png 2x" width="213" height="142" alt="河口こうへいの写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">河口こうへい</p>
+						<p class="monomane-castlist__text">若手実力派のモノマネ芸人。喋りモノマネ歌モノマネなど幅広く活躍。レパートリーは50以上。【ホリプロコムものまね軍団】のメンバー</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_04.png" srcset="/images/logouttop/monomane/monomane-pic_04.png 1x,/images/logouttop/monomane/monomane-pic_04@2x.png 2x" width="213" height="142" alt="キンタロー。の写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">キンタロー。</p>
+						<p class="monomane-castlist__text">良い子、強い子、可愛い子！！デビュー1年で、前田敦子さん、光浦靖子さんなどのものまねネタでブレークを果たす。</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_05.png" srcset="/images/logouttop/monomane/monomane-pic_05.png 1x,/images/logouttop/monomane/monomane-pic_05@2x.png 2x" width="213" height="142" alt="コージー冨田の写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">コージー冨田</p>
+						<p class="monomane-castlist__text">タモリさんのものまねでお馴染み！ その他、石橋貴明、板東英二、桂歌丸、笑福亭鶴瓶など 多数のレパートリーを持つ。</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_06.png" srcset="/images/logouttop/monomane/monomane-pic_06.png 1x,/images/logouttop/monomane/monomane-pic_06@2x.png 2x" width="213" height="142" alt="沙羅の写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">沙羅</p>
+						<p class="monomane-castlist__text">綾瀬はるかさんのモノマネで人気上昇中の沙羅。歌ものまね、喋りものまね、顔ものまねを是非お楽しみください。</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_07.png" srcset="/images/logouttop/monomane/monomane-pic_07.png 1x,/images/logouttop/monomane/monomane-pic_07@2x.png 2x" width="213" height="142" alt="ジャッキーちゃんの写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">ジャッキーちゃん</p>
+						<p class="monomane-castlist__text">世界の映画スタージャッキー・チェン!?ものまね芸人「ジャッキーあるある」がメイン。本格的なアクション俳優でもある。</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_08.png" srcset="/images/logouttop/monomane/monomane-pic_08.png 1x,/images/logouttop/monomane/monomane-pic_08@2x.png 2x" width="213" height="142" alt="ニッチローの写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">ニッチロー</p>
+						<p class="monomane-castlist__text">イチロー選手のものまね芸人。イベント・バラエティ番組・ドラマ・CMなど広い分野で活躍中。</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_09.png" srcset="/images/logouttop/monomane/monomane-pic_09.png 1x,/images/logouttop/monomane/monomane-pic_09@2x.png 2x" width="213" height="142" alt="中村愛の写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">中村愛</p>
+						<p class="monomane-castlist__text">話題のものまねYoutuber☆「踊る!さんま御殿！！」や「細かすぎて伝わらない選手権」などに幅広い分野で活躍する、ものまねタレント。</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_10.png" srcset="/images/logouttop/monomane/monomane-pic_10.png 1x,/images/logouttop/monomane/monomane-pic_10@2x.png 2x" width="213" height="142" alt="花香よしあきの写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">花香よしあき</p>
+						<p class="monomane-castlist__text">ちっちゃい哀川翔など数多くのレパートリーを持つ若手から中堅へとなった彼に憧れる若手ものまね芸人</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_11.png" srcset="/images/logouttop/monomane/monomane-pic_11.png 1x,/images/logouttop/monomane/monomane-pic_11@2x.png 2x" width="213" height="142" alt="ハリウリサの写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">ハリウリサ</p>
+						<p class="monomane-castlist__text">女の子なのにダウンタウンの浜田さんのモノマネでメディアに出演。クオリティは決して高くないけど、面白いと話題に。</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_12.png" srcset="/images/logouttop/monomane/monomane-pic_12.png 1x,/images/logouttop/monomane/monomane-pic_12@2x.png 2x" width="213" height="142" alt="ホリの写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">ホリ</p>
+						<p class="monomane-castlist__text">人気ものまね芸人 レパートリーは170名超！2017・2019ものまねグランプリ優勝！各種バラエティ番組で大活躍中のホリ！</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_13.png" srcset="/images/logouttop/monomane/monomane-pic_13.png 1x,/images/logouttop/monomane/monomane-pic_13@2x.png 2x" width="213" height="142" alt="みはるの写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">みはる</p>
+						<p class="monomane-castlist__text">爆笑そっくりものまね紅白歌合戦スペシャル　ＭＶＰ受賞！！</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_14.png" srcset="/images/logouttop/monomane/monomane-pic_14.png 1x,/images/logouttop/monomane/monomane-pic_14@2x.png 2x" width="213" height="142" alt="ミラクルひかるの写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">ミラクルひかる</p>
+						<p class="monomane-castlist__text">抜群の歌唱力「歌まね」、本人が憑依したかのような「しゃべりまね」など、高クオリティーレパートリーの数々で、女性ものまね芸人の新境地を開拓。</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_15.png" srcset="/images/logouttop/monomane/monomane-pic_15.png 1x,/images/logouttop/monomane/monomane-pic_15@2x.png 2x" width="213" height="142" alt="メルヘン須長の写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">メルヘン須長</p>
+						<p class="monomane-castlist__text">「科捜研の女こと、沢口靖子です」でピン芸人NO.1決定戦「R-1ぐらんぷり2020」女性唯一の決勝進出者のモノマネ芸人。</p>
+					</div>
+				</li>
+				<li class="monomane-castlist__box">
+					<p class="monomane-castlist__img">
+						<img src="/images/logouttop/monomane/monomane-pic_16.png" srcset="/images/logouttop/monomane/monomane-pic_16.png 1x,/images/logouttop/monomane/monomane-pic_16@2x.png 2x" width="213" height="142" alt="山本高広の写真" />
+					</p>
+					<div class="monomane-castlist__inner">
+						<p class="monomane-castlist__name">山本高広</p>
+						<p class="monomane-castlist__text">テレビでおなじみ、超実力派ものまね芸人</p>
+					</div>
+				</li>
+			</ul>
+		</div>
+
+		<div class="monomane-feature" id="monomane-feature">
+			<p class="monomane-feature__text">ものまね芸人ならではの<br class="sp" />楽しいステージ！</p>
+			<div class="monomane-feature__box">
+				<div class="monomane-feature__img">
+					<img src="/images/logouttop/monomane/features-1.png" srcset="/images/logouttop/monomane/features-1.png 1x,/images/logouttop/monomane/features-1@2x.png 2x" width="520" height="260" alt="" />
+				</div>
+				<div class="monomane-feature__explanation">
+					<p class="monomane-feature__explanation__number">特徴<br /><span class="monomane-feature__explanation__number__num">01</span></p>
+					<p class="monomane-feature__explanation__title">イベント規模やご予算に合せて探せる！</p>
+					<p class="monomane-feature__explanation__text">テレビてお馴染みのものまね芸人〜ショーパブで活躍する実力派など、100名以上のものまね芸人からキャスティング頂けます！予算もご指定頂ければ、ご希望に合わせたものまね芸人をご提案！</p>
+				</div>
+			</div>
+			<div class="monomane-feature__box">
+				<div class="monomane-feature__img">
+					<img src="/images/logouttop/monomane/features-2.png" srcset="/images/logouttop/monomane/features-2.png 1x,/images/logouttop/monomane/features-2@2x.png 2x" width="520" height="261" alt="" />
+				</div>
+				<div class="monomane-feature__explanation">
+					<p class="monomane-feature__explanation__number">特徴<br /><span class="monomane-feature__explanation__number__num">02</span></p>
+					<p class="monomane-feature__explanation__title">来場者に合わせたパフォーマンスができる！</p>
+					<p class="monomane-feature__explanation__text">ものまね芸人は老若男女、幅広い層にお楽しみ頂けます！<br />企業イベントでは時事ネタを、小さなお子さま向けにはアニメネタを。などお客さまに合せて内容を変えることができます。</p>
+				</div>
+			</div>
+			<div class="monomane-feature__box">
+				<div class="monomane-feature__img">
+					<img src="/images/logouttop/monomane/features-3.png" srcset="/images/logouttop/monomane/features-3.png 1x,/images/logouttop/monomane/features-3@2x.png 2x" width="520" height="260" alt="" />
+				</div>
+				<div class="monomane-feature__explanation">
+					<p class="monomane-feature__explanation__number">特徴<br /><span class="monomane-feature__explanation__number__num">03</span></p>
+					<p class="monomane-feature__explanation__title">まるで本物の歌手！？歌唱力も大きな魅了！</p>
+					<p class="monomane-feature__explanation__text">多い方で年間１００を超えるステージ数！<br />本物の歌手そっくりのものまねはついつい聞き入ります！<br />ディナーショーも可能。様々な案件に対応いたします。</p>
+				</div>
+			</div>
+			<div class="monomane-feature__box">
+				<div class="monomane-feature__img">
+					<img src="/images/logouttop/monomane/features-4.png" srcset="/images/logouttop/monomane/features-4.png 1x,/images/logouttop/monomane/features-4@2x.png 2x" width="520" height="260" alt="" />
+				</div>
+				<div class="monomane-feature__explanation">
+					<p class="monomane-feature__explanation__number">特徴<br /><span class="monomane-feature__explanation__number__num">04</span></p>
+					<p class="monomane-feature__explanation__title">会場を盛上げるプロフェッショナル</p>
+					<p class="monomane-feature__explanation__text">ものまね芸人は芸事の仕事人。どんな場所でも全力投球！<br />笑いと感動を届ける郵便配達人と言っても大袈裟じゃありません！<br />ステージを降りてのラウンド、お客さまとの近さも魅力の一つ！</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="monomane-contact-link">
+			<div class="monomane-contact-link__inner">
+				<div class="monomane-contact-link__box">
+					<p class="monomane-contact-link__title">かんたん登録で<br class="sp" />ものまね芸人にオファーしよう</p>
+					<p class="monomane-contact-link__text">サービスの使い方、オファー作成などもサポート可能です。<br />企業イベントや学園祭にぜひご活用ください。</p>
+				</div>
+				<div class="monomane-contact-link__btn">
+					<a href="/client/public/register">新規登録はこちら</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="monomane-price" id="monomane-price">
+			<div class="monomane-price__inner">
+				<h2 class="monomane-price__h">ご利用料金</h2>
+				<p class="monomane-price__top-text">アカウント登録・オファー登録は無料、料金はオファー成立時のみ発生。<br />まずは、ご予算に合わせたオファーを作成ください。</p>
+				<p class="monomane-price__bottom-text">金額は「出演報酬」「システム利用料」「消費税」を合せた金額です。<br />出演報酬は、出演依頼をするものまね芸人によって変わります。</p>
+				<p class="monomane-price__green">ものまねキャスティングの料金設定</p>
+				<p class="monomane-price__pic pc">
+					<img src="/images/logouttop/monomane/price.png" srcset="/images/logouttop/monomane/price.png 1x,/images/logouttop/monomane/price@2x.png 2x" width="880" height="180" alt="システム利用料は報酬が10万円以下なら一律1万円、報酬が10万円以上なら報酬の10%でキャスト報酬は自由指定" />
+				</p>
+				<p class="monomane-price__pic sp">
+					<img src="/images/logouttop/monomane/price_sp.png" srcset="/images/logouttop/monomane/price_sp.png 1x,/images/logouttop/monomane/price_sp@2x.png 2x" width="580" height="378" alt="システム利用料は報酬が10万円以下なら一律1万円、報酬が10万円以上なら報酬の10%でキャスト報酬は自由指定" />
+				</p>
+				<div class="monomane-table">
+					<p class="monomane-table__title">利用例：報酬が10万円以下の場合</p>
+					<div class="monomane-table__wrap">
+						<p class="monomane-table__sub-title">5万円の報酬で1名のものまね芸人を起用した場合</p>
+						<p class="monomane-table__price">（システム利用料1万円 ＋ 5万円）✕ 1名 = 6万円（税別）</p>
+					</div>
+				</div>
+				<div class="monomane-table">
+					<p class="monomane-table__title">利用例：報酬が10万円以上の場合</p>
+					<div class="monomane-table__wrap">
+						<p class="monomane-table__sub-title">30万円の報酬で1名のものまね芸人を起用した場合</p>
+						<p class="monomane-table__price">（システム利用料3万円 ＋ 30万円）✕ 1名 = 33万円（税別）</p>
+					</div>
+				</div>
+				<p class="monomane-price__green">出演料の相場</p>
+
+				<table class="monomane-table2 pc">
+					<tr>
+						<th class="monomane-table2__w300">ものまね芸人</th>
+						<th class="monomane-table2__w300">出演料の相場</th>
+						<th class="monomane-table2__w520">ポイント</th>
+					</tr>
+					<tr>
+						<td>
+							<p class="monomane-table2__text">オンラインパーティーへの<br />出演・パフォーマンス</p>
+						</td>
+						<td>
+							<p class="monomane-table2__textcenter"><span>1.5万〜 / 15分</span><br />※税別表記、交通費別途</p>
+						</td>
+						<td>
+							<p class="monomane-table2__text">オンラインパーティーのゲスト参加は移動や拘束時間がすくなく、少ない報酬でも出演依頼をすることが可能です。</p>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<p class="monomane-table2__text">イベントへの<br />出演・パフォーマンス</p>
+						</td>
+						<td>
+							<p class="monomane-table2__textcenter"><span>5万〜 / 15分</span><br />※遠方の場合、交通費別途</p>
+						</td>
+						<td>
+							<p class="monomane-table2__text">イベントでのパフォーマンスを依頼する会場が遠方の場合は交通費を上乗せした報酬を提示が必要でございます。</p>
+						</td>
+					</tr>
+				</table>
+
+				<div class="monomane-table sp">
+					<p class="monomane-table__title">ものまね芸人</p>
+					<p class="monomane-table__text">オンラインパーティーへの<br />出演・パフォーマンス</p>
+					<p class="monomane-table__title">出演料の相場</p>
+					<p class="monomane-table__text"><span>1.5万〜 / 15分</span><br />※税別表記、交通費別途</p>
+					<p class="monomane-table__title">ポイント</p>
+					<p class="monomane-table__text">オンラインパーティーのゲスト参加は移動や拘束時間がすくなく、少ない報酬でも出演依頼をすることが可能です。</p>
+				</div>
+				<div class="monomane-table sp">
+					<p class="monomane-table__title">ものまね芸人</p>
+					<p class="monomane-table__text">イベントへの<br />出演・パフォーマンス</p>
+					<p class="monomane-table__title">出演料の相場</p>
+					<p class="monomane-table__text"><span>5万〜 / 15分</span><br />※遠方の場合、交通費別途</p>
+					<p class="monomane-table__title">ポイント</p>
+					<p class="monomane-table__text">イベントでのパフォーマンスを依頼する会場が遠方の場合は交通費を上乗せした報酬を提示が必要でございます。</p>
+				</div>
+				<div class="monomane-price__note">
+					<p class="monomane-price__note__title">＜ご留意事項＞</p>
+					<p class="monomane-price__note__text">会場の音響設備がご準備いただけない場合、出演をお受けできないケースもございます。</p>
+					<p class="monomane-price__note__text">遠方の場合、交通費を踏まえた報酬の設定をお願いいたします。または、手配をお願いすることがございます。</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="monomane-guide" id="monomane-guide">
+			<h2 class="monomane-guide__h">ご利用までの流れ</h2>
+			<ul class="monomane-guidelist">
+				<li class="monomane-guidelist__item">
+					<h3 class="monomane-guidelist__h">出演依頼（オファー作成）から実施の流れ</h3>
+					<div class="monomane-guidelist__img pc">
+						<img src="/images/logouttop/monomane/pc-offer.png" srcset="/images/logouttop/monomane/pc-offer.png 1x,/images/logouttop/monomane/pc-offer@2x.png 2x" width="902" height="117" alt="１ 会員登録 ログイン、2 出演依頼、3 事務局審査、4 キャストを選考、5 キャスティング成立" />
+					</div>
+					<div class="monomane-guidelist__img sp">
+						<img src="/images/logouttop/monomane/sp-offer.png" srcset="/images/logouttop/monomane/sp-offer.png 1x,/images/logouttop/monomane/sp-offer@2x.png 2x" width="288" height="512" alt="１ 会員登録 ログイン、2 出演依頼、3 事務局審査、4 キャストを選考、5 キャスティング成立" />
+					</div>
+					<div class="monomane-guidelist__link"><a href="https://guide.cloudcasting.jp/howtouse/" target="_blank">詳しい「ご利用の流れ」について</a></div>
+				</li>
+				<li class="monomane-guidelist__item">
+					<h3 class="monomane-guidelist__h">ご利用料金</h3>
+					<p class="monomane-guidelist__catch">アカウント登録やオファー掲載には費用は発生いたしません。</p>
+					<p class="monomane-guidelist__text">オファー登録までは一切無料、起用数に応じたシンプルな料金設定です。<br />すべての支払はクラウドキャスティングにて一元管理、オファー内で契約を成立・更新することができます。</p>
+					<div class="monomane-guidelist__link"><a href="https://guide.cloudcasting.jp/charge/" target="_blank">詳しい「ご利用料金」について</a></div>
+					<div class="monomane-guidelist__link"><a href="https://guide.cloudcasting.jp/faq/talent001/" target="_blank">タレントやインフルエンサーの「報酬の相場」について</a></div>
+				</li>
+				<li class="monomane-guidelist__item">
+					<h3 class="monomane-guidelist__h">お支払い方法</h3>
+					<p class="monomane-guidelist__text">法人の方は、お支払い手続きに「請求書発行(月末締め翌月払い)」と「カード決済」をご利用いただけます。</p>
+					<ul class="monomane-settlemenu">
+						<li class="monomane-settlemenu__item">
+							<p class="monomane-settlemenu__h">カード決済</p>
+							<p class="monomane-settlemenu__text">カード決済は「VISA/MASTER/JCB/AMEX/Diners」をご利用いただけます。</p>
+							<div class="monomane-settlemenu__img"><img src="/images/logouttop/monomane/settlemenu01.png" width="243" height="40" alt="" /></div>
+						</li>
+						<li class="monomane-settlemenu__item">
+							<p class="monomane-settlemenu__h">請求書発行 マネーフォワード ケッサイ</p>
+							<p class="monomane-settlemenu__text">マネーフォワード ケッサイ（後払い）は法人のクライアントさまのみご利用可能です。</p>
+							<div class="monomane-settlemenu__img monomane-settlemenu__img--top">
+								<img src="/images/logouttop/monomane/settlemenu02.png" srcset="/images/logouttop/monomane/settlemenu02.png 1x,/images/logouttop/monomane/settlemenu02@2x.png 2x" width="299" height="32" alt="" />
+							</div>
+						</li>
+					</ul>
+					<div class="monomane-guidelist__link"><a href="https://guide.cloudcasting.jp/howtouse/settlement/" target="_blank">詳しい「お支払い方法」について</a></div>
+				</li>
+			</ul>
+			<div class="monomane-guide__bnr"><a href="https://guide.cloudcasting.jp/" target="_blank"><span>その他・ヘルプご利用ガイド</span></a></div>
+		</div>
+
+		<div class="monomane-contact-link">
+			<div class="monomane-contact-link__inner">
+				<div class="monomane-contact-link__box">
+					<p class="monomane-contact-link__title">かんたん登録で<br class="sp" />ものまね芸人にオファーしよう</p>
+					<p class="monomane-contact-link__text">サービスの使い方、オファー作成などもサポート可能です。<br />企業イベントや学園祭にぜひご活用ください。</p>
+				</div>
+				<div class="monomane-contact-link__btn">
+					<a href="/client/public/register">新規登録はこちら</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="monomane-cloudcasting">
+			<div class="monomane-cloudcasting__inner">
+				<p class="monomane-cloudcasting__title">「ものまねキャスティング」はクラウドキャスティングが提供いたします</p>
+				<p class="monomane-cloudcasting__h">クラウドキャスティングとは？</p>
+				<div class="monomane-cloudcasting__top">
+					<p class="monomane-cloudcasting__top__pic">
+						<img src="/images/logouttop/monomane/screen.png" srcset="/images/logouttop/monomane/screen.png 1x,/images/logouttop/monomane/screen@2x.png 2x" width="180" height="96" alt="" />
+					</p>
+					<p class="monomane-cloudcasting__top__text">キャストへ仕事依頼や出演依頼・講演依頼ができる日本最大級のタレント・キャスティングのプラットフォームです。<br />
+					誰もが安心して、才能を発揮できる、才能を見つけ出せるタレント・キャスティングの未来のスタンダード、それがクラウドキャスティングです。</p>
+				</div>
+				<p class="monomane-cloudcasting__h">クラウドキャスティングの３つの特徴</p>
+				<p class="monomane-cloudcasting__bottom">これまでアナログで煩雑だったタレント・キャスティング業務をデジタルでスマートにすることで、タレント・キャスティングを必要とするさまざまなプロジェクトを圧倒的に加速させることができます。</p>
+				<ul class="monomane-cloudcasting__box">
+					<li class="monomane-cloudcasting__list">
+						<p class="monomane-cloudcasting__list__title">さまざまな才能を持つキャストが多数登録</p>
+						<p class="monomane-cloudcasting__list__text">フリーモデル、インフルエンサー、専門家など、さまざまな才能を持つキャストが登録しています。年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。</p>
+					</li>
+					<li class="monomane-cloudcasting__list">
+						<p class="monomane-cloudcasting__list__title">業界最高水準のコストパフォーマンス</p>
+						<p class="monomane-cloudcasting__list__text">出演依頼（オファー登録）は一切無料、起用人数に応じたシンプルな料金設定です。これまで属人的だったキャスティング業務をシステム化することにより実現</p>
+					</li>
+					<li class="monomane-cloudcasting__list">
+						<p class="monomane-cloudcasting__list__title">サイト上で支払や契約を完結</p>
+						<p class="monomane-cloudcasting__list__text">報酬の支払いは弊社が行いますので、所得税の源泉徴収・納税・支払調書の発行などフリーランスを起用する際に発生する面倒な事務処理も一切必要ありません。</p>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<a href="#" class="monomane-gototop hidden"></a>
+
+		<footer class="monomane-footer">
+			<ul class="monomane-footer__link-wrap">
+				<li class="monomane-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/terms/" target="_brank">利用規約</a></li>
+				<li class="monomane-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/terms_celebrity/" target="_brank">著名人キャスティングサービス利用規約</a></li>
+				<li class="monomane-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/ip/" target="_brank">商標・特許</a></li>
+				<li class="monomane-footer__link-wrap__link"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_brank">プライバシーポリシー</a></li>
+				<li class="monomane-footer__link-wrap__link"><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_brank">情報セキュリティ</a></li>
+				<li class="monomane-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/external_service/" target="_brank">外部送信規律に関する公表事項</a></li>
+				<li class="monomane-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/transaction/" target="_brank">特定商取引法に基づく表記</a></li>
+				<li class="monomane-footer__link-wrap__link"><a href="https://www.bijin-co.jp/company/" target="_brank">企業情報</a></li>
+			</ul>
+			<p class="monomane-footer__logo">
+				<img src="/images/logouttop/monomane/footer_logo.png" srcset="/images/logouttop/monomane/footer_logo.png 1x,/images/logouttop/monomane/footer_logo@2x.png 2x" width="180" height="18" alt="クラウドキャスティング" />
+			</p>
+			<small>Copyright ©  BIJIN&amp;Co.  All rights reserved.</small>
+		</footer>
+
+		<script type="text/javascript">
+			$('.monomane-popup__close').on('click', function(){
+				$('.monomane-popup').removeClass('monomane-popup__on');
+			});
+		</script>
+
+		<script type="text/javascript">
+			// ページ内スムーススクロール
+			$('a[href^="#"]').click(function() {
+				var speed = 400;
+				var href= $(this).attr("href");
+				var target = $(href == "#" || href == "" ? 'html' : href);
+				var position = target.offset().top - 60;
+				$('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+			 });
+			$(window).on('load scroll', function(){
+				if ($(window).scrollTop() > 100 ) {
+					//$('.header-bl').removeClass('green', 1000, "easeOutBounce");
+					$('.monomane-gototop').removeClass("hidden");
+				} else {
+					//$('.header-bl').addClass('green', 1000, "easeOutBounce");
+					$('.monomane-gototop').addClass("hidden");
+				}
+			});
+		</script>
+
+		<th:block th:include="common/google_tagmanager"></th:block>
+		<th:block th:include="common/google_tagmanager_body"></th:block>
+	</body>
+</html>

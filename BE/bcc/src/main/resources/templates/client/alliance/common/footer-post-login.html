@@ -1,0 +1,58 @@
+<th:block th:fragment="footer-post-login">
+    <!--HBLAB 20210414 Add a div to use controller for copyright-->
+    <div ng-controller="AllianceClientFooterController as footer" ng-init="footer.getAlliance();">
+    <div class="alliance-footer alliance-footer--login-after">
+        <div class="alliance-footer__inner">
+            <div class="alliance-footer__logo"><a href="/client/top"><img ng-src="/uploaded/alliance/{{footer.alliance.id}}/{{footer.alliance.logoImg}}" /></a></div>
+            <div class="alliance-footer__flex">
+                <ul class="alliance-footer__menu alliance-footer__menu--50">
+                    <li class="alliance-footer__list alliance-footer__list--50"><a href="/client/top">ホーム</a></li>
+                    <li class="alliance-footer__list alliance-footer__list--50"><a href="/client/job?tab=0">オファー管理</a></li>
+                    <li class="alliance-footer__list alliance-footer__list--50"><a href="/client/message">メッセージ管理</a></li>
+                    <li class="alliance-footer__list alliance-footer__list--50"><a href="/client/cast/search">キャスト検索</a></li>
+                    <li class="alliance-footer__list alliance-footer__list--50"><a href="/client/cast-confirm">お気に入りリスト</a></li>
+                    <li class="alliance-footer__list alliance-footer__list--50"><a href="/client/settlement">決済履歴</a></li>
+                    <li class="alliance-footer__list alliance-footer__list--50"><a href="/client/edit">アカウント情報編集</a></li>
+                    <li class="alliance-footer__list alliance-footer__list--50"><a href="/client/notification">お知らせ一覧</a></li>
+                </ul>
+                <ul class="alliance-footer__menu alliance-footer__menu--white">
+                    <li class="alliance-footer__list alliance-footer__list--white" ng-if="footer.alliance.linkUrl1"><a ng-href="{{footer.alliance.linkUrl1}}" target="_blank" ng-bind="footer.alliance.linkText1"></a></li>
+                    <li class="alliance-footer__list alliance-footer__list--white" ng-if="footer.alliance.linkUrl2"><a ng-href="{{footer.alliance.linkUrl2}}" target="_blank" ng-bind="footer.alliance.linkText2"></a></li>
+                    <li class="alliance-footer__list alliance-footer__list--white" ng-if="footer.alliance.linkUrl3"><a ng-href="{{footer.alliance.linkUrl3}}" target="_blank" ng-bind="footer.alliance.linkText3"></a></li>
+                    <li class="alliance-footer__list alliance-footer__list--white" ng-if="footer.alliance.linkUrl4"><a ng-href="{{footer.alliance.linkUrl4}}" target="_blank" ng-bind="footer.alliance.linkText4"></a></li>
+                    <li class="alliance-footer__list alliance-footer__list--white" ng-if="footer.alliance.linkUrl5"><a ng-href="{{footer.alliance.linkUrl5}}" target="_blank" ng-bind="footer.alliance.linkText5"></a></li>
+                </ul>
+                <ul class="alliance-footer__menu alliance-footer__menu--100">
+                    <li class="alliance-footer__list alliance-footer__list--100" ng-if="footer.alliance.link2Url1"><a ng-href="{{footer.alliance.link2Url1}}" target="_blank" class="alliance-footer__list__icon" ng-bind="footer.alliance.link2Text1"></a></li>
+                    <li class="alliance-footer__list alliance-footer__list--100" ng-if="footer.alliance.link2Url2"><a ng-href="{{footer.alliance.link2Url2}}" target="_blank" class="alliance-footer__list__icon" ng-bind="footer.alliance.link2Text2"></a></li>
+                    <li class="alliance-footer__list alliance-footer__list--100" ng-if="footer.alliance.link2Url3"><a ng-href="{{footer.alliance.link2Url3}}" target="_blank" class="alliance-footer__list__icon" ng-bind="footer.alliance.link2Text3"></a></li>
+                    <li class="alliance-footer__list alliance-footer__list--100" ng-if="footer.alliance.link2Url4"><a ng-href="{{footer.alliance.link2Url4}}" target="_blank" class="alliance-footer__list__icon" ng-bind="footer.alliance.link2Text4"></a></li>
+                    <li class="alliance-footer__list alliance-footer__list--100" ng-if="footer.alliance.link2Url5"><a ng-href="{{footer.alliance.link2Url5}}" target="_blank" class="alliance-footer__list__icon" ng-bind="footer.alliance.link2Text5"></a></li>
+                </ul>
+                <ul class="alliance-footer__menu alliance-footer__menu--bottom">
+                    <li class="alliance-footer__list--guide">
+                        <a ng-href="{{footer.alliance.helpUrl}}" target="_blank"><span>ヘルプ・ご利用ガイド</span></a>
+                    </li>
+                    <li class="alliance-footer__list alliance-footer__list--bottom">
+                        <a ng-href="{{footer.alliance.contactUrl}}" target="_blank" class="alliance-footer__list__icon">その他・ご要望のお問い合わせ</a>
+                    </li>
+                    <li class="alliance-footer__list alliance-footer__list--bottom"><a href="https://guide.cloudcasting.jp/requirements/" target="_blank" class="alliance-footer__list__icon">サービス推奨実績</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="alliance-copyright">
+        <ul class="alliance-copyright__list">
+            <!--HBLAB 20210414 Get term of service url-->
+            <li class="alliance-copyright__list__item"><a ng-href="{{footer.agreementLinkUrl}}" target="_blank">{{footer.agreementLinkText}}</a></li>
+            <li class="alliance-copyright__list__item"><a href="https://guide.cloudcasting.jp/ip/" target="_blank">商標・特許</a></li>
+            <li class="alliance-copyright__list__item"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a></li>
+            <li class="alliance-copyright__list__item"><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_blank">情報セキュリティポリシー</a></li>
+            <li class="alliance-copyright__list__item"><a href="https://guide.cloudcasting.jp/external_service/" target="_blank">外部送信規律に関する公表事項</a></li>
+            <li class="alliance-copyright__list__item"><a href="https://guide.cloudcasting.jp/transaction/" target="_blank">特定商取引法に基づく表示</a></li>
+            <li class="alliance-copyright__list__item"><a href="https://www.bijin-co.jp/company/" target="_blank">企業情報</a></li>
+        </ul>
+        <p class="alliance-copyright__text">&copy; BIJIN&amp;Co.</p>
+    </div><!-- .alliance-copyright -->
+    </div><!--HBLAB 20210414 Add a div to use controller for copyright-->
+</th:block>

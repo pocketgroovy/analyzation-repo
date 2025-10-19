@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='jobTemplate'">
+	<body ng-controller='JobTemplateListController as ctrl' th:attr="ng-init='ctrl.page='+${page}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="admin/job_template/create_modal :: create_modal" />
+			<th:block th:include="admin/job_template/edit_modal :: edit_modal" />
+			<!-- モーダル END -->
+
+			<header ng-init="ctrl.setGenre(ctrl.genre)">
+				<span class="entypo-folder icon-ll"></span> オファーテンプレート
+			</header>
+
+			<div class="block" >
+				<form name="myForm" ng-submit="ctrl.search()">
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td class="narrow">
+										<div>登録数</div>
+										<div class="count">{{ctrl.page.totalElements}} <span>件</span></div>
+										<a class="btn btn-pink" style="margin-top:20px;" ng-click="ctrl.create()">新規登録</a>&nbsp;&nbsp;
+									</td>
+								</tr>
+							</table>
+							<br />
+						</section>
+					</div>
+				</form>
+				<br />
+				<div class="content-erea-all">
+					<table class="table table-striped">
+						<tbody>
+							<tr>
+								<th class="text-left" style="font-weight:bold;">テンプレート名</th>
+								<th class="text-left" style="font-weight:bold;">オファータイプ</th>
+								<th class="text-left" style="font-weight:bold;">通常/特別</th>
+								<th class="text-left" style="font-weight:bold;">順序</th>
+								<th class="text-left" style="font-weight:bold;">編集</th>
+							</tr>
+							<tr ng-repeat="template in ctrl.page.content">
+								<td ng-class="{bgjob:count(template)}" class="preLine">{{template.templateName}}</td>
+								<td ng-class="{bgjob:count(template)}" class="preLine">{{ctrl.offerTypeLabel(template.offerType)}}</td>
+								<td ng-class="{bgjob:count(template)}" class="preLine">{{ctrl.specialLabel(template.special)}}</td>
+								<td ng-class="{bgjob:count(template)}" class="preLine">{{template.order}}</td>
+								<td ng-class="{bgjob:count(template)}" class="preLine"><a class="btn btn-pink btn-in-list" href="javascript:void(0);" ng-click="ctrl.edit(template.id)">編集</a></td>
+							</tr>
+						</tbody>
+					</table>
+
+					<div class='tac'>
+						<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

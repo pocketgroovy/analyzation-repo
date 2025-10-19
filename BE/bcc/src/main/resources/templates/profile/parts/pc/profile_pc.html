@@ -1,0 +1,183 @@
+<div class="area-pubprof-side" id="side_profile">
+    <link rel="stylesheet" th:href="@{/css/client/cast-profile-side.css(v=${@environment.getProperty('content.version')})}" />
+    <div class="area-pubprof-side__inner">
+        <div class="pubprof-sidebox">
+            <div class="pubprof-sidebox__icon usrimg_c" th:style="|background-image: url('${imageSmall.bmsImageHash1}')|"></div>
+            <h1 class="pubprof-sidebox__name" th:text="${model.name}">キャスト名</h1>
+            <p class="pubprof-sidebox__genre" th:text="${genre}"></p>
+
+            <ul class="pubprof-sidesns">
+                <!--/* twitter */-->
+                <th:block th:if="${model.twitterName == null or model.twitterName == ''}">
+                    <li class="pubprof-sidesns__item twitter" th:if="${model.twitterFollowerCount == null}">なし</li>
+                    <li class="pubprof-sidesns__item twitter" th:if="${model.twitterFollowerCount != null}" th:text="${#numbers.formatInteger(model.twitterFollowerCount, 1, 'COMMA')}"></li>
+                </th:block>
+                <th:block th:if="${model.twitterName != null and model.twitterName != ''}">
+                    <a th:href="|https://twitter.com/${model.twitterName}|" target="_blank">
+                        <li class="pubprof-sidesns__item on twitter" th:if="${model.twitterFollowerCount == null}">未取得</li>
+                        <li class="pubprof-sidesns__item on twitter" th:if="${model.twitterFollowerCount != null}" th:text="${#numbers.formatInteger(model.twitterFollowerCount, 1, 'COMMA')}"></li>
+                    </a>
+                </th:block>
+                <!--/* instagram */-->
+                <th:block th:if="${model.instagramAccount == null or model.instagramAccount == ''}">
+                    <li class="pubprof-sidesns__item instagram" th:if="${model.instagramFollowerCount == null}">なし</li>
+                    <li class="pubprof-sidesns__item instagram" th:if="${model.instagramFollowerCount != null}" th:text="${#numbers.formatInteger(model.instagramFollowerCount, 1, 'COMMA')}"></li>
+                </th:block>
+                <th:block th:if="${model.instagramAccount != null and model.instagramAccount != ''}">
+                    <a th:href="|https://www.instagram.com/${model.instagramAccount}|" target="_blank">
+                        <li class="pubprof-sidesns__item on instagram" th:if="${model.instagramFollowerCount == null}">未取得</li>
+                        <li class="pubprof-sidesns__item on instagram" th:if="${model.instagramFollowerCount != null}" th:text="${#numbers.formatInteger(model.instagramFollowerCount, 1, 'COMMA')}"></li>
+                    </a>
+                </th:block>
+            </ul>
+            <ul class="pubprof-sidesns" th:style="${extendWebsiteTop.size() > 0 ? 'margin-bottom : 0.5rem' : 'margin-bottom : 2rem'}">
+                <!-- TODO YOUTUBEアイコン設定 -->
+                <li class="pubprof-sidesns__item youtube" th:if="${model.sns == null}">なし</li>
+	            <th:block th:if="${model.sns != null &amp;&amp; model.sns.youtubeChannelUrl == null}">
+	                <li class="pubprof-sidesns__item youtube" th:if="${model.sns.youtubeChannelRegisteredCount == null}">なし</li>
+	                <li class="pubprof-sidesns__item youtube" th:if="${model.sns.youtubeChannelRegisteredCount != null}" th:text="${#numbers.formatInteger(model.sns.youtubeChannelRegisteredCount, 1, 'COMMA')}"></li>
+	            </th:block>
+	            <th:block th:if="${model.sns != null &amp;&amp; model.sns.youtubeChannelUrl != null}">
+	                <a th:href="|${model.sns.youtubeChannelUrl}|" target="_blank">
+	                    <li class="pubprof-sidesns__item on youtube" th:if="${model.sns.youtubeChannelRegisteredCount == null}">未取得</li>
+	                    <li class="pubprof-sidesns__item on youtube" th:if="${model.sns.youtubeChannelRegisteredCount != null}" th:text="${#numbers.formatInteger(model.sns.youtubeChannelRegisteredCount, 1, 'COMMA')}"></li>
+	                </a>
+                </th:block>
+                
+                <!-- TODO TIKTOKアイコン設定 -->
+                <li class="pubprof-sidesns__item tiktok" th:if="${model.sns == null}">なし</li>
+                <th:block th:if="${model.sns != null and model.sns.tiktokUserId == null}">
+                    <li class="pubprof-sidesns__item tiktok" th:if="${model.sns.tiktokFollowerCount == null}">なし</li>
+                    <li class="pubprof-sidesns__item tiktok" th:if="${model.sns.tiktokFollowerCount != null}" th:text="${#numbers.formatInteger(model.sns.tiktokFollowerCount, 1, 'COMMA')}"></li>
+                </th:block>
+                <th:block th:if="${model.sns != null and model.sns.tiktokUserId != null}">
+                    <a th:href="|https://www.tiktok.com/@${model.sns.tiktokUserId}|" target="_blank">
+                        <li class="pubprof-sidesns__item on tiktok" th:if="${model.sns.tiktokFollowerCount == null}">未取得</li>
+                        <li class="pubprof-sidesns__item on tiktok" th:if="${model.sns.tiktokFollowerCount != null}" th:text="${#numbers.formatInteger(model.sns.tiktokFollowerCount, 1, 'COMMA')}"></li>
+                    </a>
+                </th:block>
+
+                <!--/* blog */-->
+                <th:block th:if="${model.blogUrl == null or model.blogUrl == ''}">
+                    <li class="pubprof-sidesns__item blog">なし</li>
+                </th:block>
+                <th:block th:if="${model.blogUrl != null and model.blogUrl != ''}">
+                    <a th:href="${model.blogUrl}" target="_blank"><li class="pubprof-sidesns__item blog on">blog</li></a>
+                </th:block>
+
+            </ul>
+
+            <ul class="pubprof-sidesns" th:if="${extendWebsiteTop.size() > 0}" th:style="${extendWebsiteBottom.size() > 0 ? 'margin-bottom : 0.5rem' : 'margin-bottom : 2rem'}">
+                <th:block th:each="extendWebsite : ${extendWebsiteTop}">
+                    <a th:href="${extendWebsite.url}" target="_blank">
+                        <li class="pubprof-sidesns__item on extend" th:style="'background: url(https://www.google.com/s2/favicons?domain=' + ${extendWebsite.url} + ') no-repeat left center/14px auto;'" th:text="${#numbers.formatInteger(extendWebsite.followerCount, 1, 'COMMA')}"></li>
+                    </a>
+                </th:block>
+            </ul>
+
+            <ul class="pubprof-sidesns" th:if="${extendWebsiteBottom.size() > 0}">
+                <th:block th:each="extendWebsite : ${extendWebsiteBottom}">
+                    <a th:href="${extendWebsite.url}" target="_blank">
+                        <li class="pubprof-sidesns__item on extend" th:style="'background: url(https://www.google.com/s2/favicons?domain=' + ${extendWebsite.url} + ') no-repeat left center/14px auto;'" th:text="${#numbers.formatInteger(extendWebsite.followerCount, 1, 'COMMA')}"></li>
+                    </a>
+                </th:block>
+            </ul>
+
+            <div class="pubprof-sidebtn">
+                <div class="pubprof-sidebtn__production_logo" th:if="${model.logo != null}">
+                    <img class="pubproof-sidebtn__production_logo__image" th:if="${model.logo.castGenreImage == null}" src="/images/enterprise/prod-noimage.png" width="60" height="60" />
+                    <img class="pubproof-sidebtn__production_logo__image" th:if="${model.logo.castGenreImage != null}" th:attr="src='/uploaded/castlist/' + ${model.logo.tagCastListId} + '/' + ${model.logo.castGenreImage}"/>
+                    <a class="pubproof-sidebtn__production_logo__link" th:if="${model.logo.urlCode != null}" th:href="'/castlist/' + ${model.logo.urlCode}" target="blank">所属キャスト一覧</a>
+                </div>
+            </div><!-- .pubprof-sidebtn -->
+
+            <ul class="pubprof-sideprof">
+                <li class="pubprof-sideprof__item">
+                    <p class="pubprof-sideprof__th">キャスト名</p>
+                    <p class="pubprof-sideprof__td" th:text="${model.name}"></p>
+                </li>
+                <li class="pubprof-sideprof__item">
+                    <p class="pubprof-sideprof__th">生年月日</p>
+                    <p class="pubprof-sideprof__td" th:if="!${model.birthdate == null}" th:text="|${model.birthdate} (${age}歳)|"></p>
+                    <p class="pubprof-sideprof__td" th:if="${model.birthdate == null}">--- ( --- 歳 )</p>
+                </li>
+                <li class="pubprof-sideprof__item">
+                    <p class="pubprof-sideprof__th">性別</p>
+                    <p class="pubprof-sideprof__td" th:text="${genderLabel}"></p>
+                </li>
+                <li class="pubprof-sideprof__item">
+                    <p class="pubprof-sideprof__th" ng-cloak="">在住</p>
+                    <p class="pubprof-sideprof__td" ng-if="ctrl.model.country == 'JP'" ng-cloak="">{{ctrl.countryValue[ctrl.model.country] + ' ' + ctrl.prefectureValue[ctrl.model.currentPrefecturesId]}}</p>
+                    <p class="pubprof-sideprof__td" ng-if="ctrl.model.country != 'JP'" ng-cloak="">{{ctrl.countryValue[ctrl.model.country]}}</p>
+                </li>
+                <li class="pubprof-sideprof__item">
+                    <p class="pubprof-sideprof__th">出身都道府県</p>
+                    <p class="pubprof-sideprof__td" th:text="${prefectureLabel}"></p>
+                </li>
+                <li class="pubprof-sideprof__item">
+                    <p class="pubprof-sideprof__th">職業</p>
+                    <p class="pubprof-sideprof__td" th:if="!${model.occupation == null or model.occupation == ''}" th:text="${model.occupation}"></p>
+                    <p class="pubprof-sideprof__td" th:if="${model.occupation == null or model.occupation == ''}" >---</p>
+                </li>
+                <li class="pubprof-sideprof__item">
+                    <p class="pubprof-sideprof__th">身長</p>
+                    <p class="pubprof-sideprof__td" th:if="!${model.height == null or 1 > model.height}" th:text="|${model.height}cm|"></p>
+                    <p class="pubprof-sideprof__td" th:if="${model.height == null or 1 > model.height}" >--- cm</p>
+                </li>
+            </ul><!-- .pubprof-sideprof -->
+
+        </div><!-- .pubprof-sidebox -->
+
+        <div class="pubprof-fa" th:if="( !${role} and !${isAlliance} ) OR ( ${isAlliance} and ${isAllianceCast} and !${role} )">
+            <div class="pubprof-fav__flex">
+                <a href="javascript:void(0)" class="pubprof-fav__btn" th:attr="ng-click='ctrl.loginModal(\'favorite\', \'' +${model.profileCode}+ '\',' +${model.userId}+')'">
+                    <i class="far fa-bookmark fg-lg"></i>
+                </a>
+                <a href="javascript:void(0)" class="pubprof-fav__text" th:attr="ng-click='ctrl.loginModal(\'favorite\', \'' +${model.profileCode}+ '\',' +${model.userId}+')'">
+                    お気に入りに追加
+                </a>
+                <span class="pubprof-fav__btn__tips">お気に入りリストに追加登録します。</span>
+            </div>
+        </div>
+
+        <div class="pubprof-fa" th:if="((!${isAlliance} and ${role}) or ${isAlliance} and ${isAllianceCast} and ${role}  )">
+            <div class="pubprof-fav__flex" ng-if="!ctrl.isLogin">
+                <a href="javascript:void(0)" class="pubprof-fav__btn" th:attr="ng-click='ctrl.loginModal(\'favorite\', \'' +${model.profileCode}+ '\',' +${model.userId}+')'">
+                    <i class="far fa-bookmark fg-lg"></i>
+                </a>
+                <a href="javascript:void(0)" class="pubprof-fav__text" th:attr="ng-click='ctrl.loginModal(\'favorite\', \'' +${model.profileCode}+ '\',' +${model.userId}+')'">
+                    お気に入りに追加
+                </a>
+                <span class="pubprof-fav__btn__tips">お気に入りリストに追加登録します。</span>
+            </div>
+            <div class="pubprof-fav__flex" ng-if="ctrl.isLogin">
+                <a href="javascript:void(0)" class="pubprof-fav__btn" ng-class="{active: ctrl.isLogin &amp;&amp; ctrl.isLikeModel}" ng-click="ctrl.modelLikeClick()">
+                    <i class="far fa-bookmark fg-lg"></i>
+                </a>
+                <a href="javascript:void(0)" class="pubprof-fav__text" ng-if="!ctrl.isLikeModel" ng-click="ctrl.modelLikeClick()">
+                    お気に入りに追加
+                </a>
+                <a href="javascript:void(0)" class="pubprof-fav__text" ng-if="ctrl.isLikeModel" ng-click="ctrl.modelLikeClick()">
+                    お気に入りに追加済み
+                </a>
+                <span class="pubprof-fav__btn__tips" ng-if="!ctrl.isLikeModel">お気に入りリストに追加登録します。</span>
+                <span class="pubprof-fav__btn__tips" ng-if="ctrl.isLikeModel">お気に入りリストから削除します。</span>
+            </div>
+        </div>
+
+        <div class="pubprof-share">
+            <ul class="pubprof-share__list">
+                <li class="pubprof-share__list__item" ng-init="ctrl.setFacebook()">
+                    <iframe ng-src="{{ctrl.facebookLink}}" width="135" height="46" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>
+                </li>
+                <li class="pubprof-share__list__item">
+                    <a th:href="|https://twitter.com/share?ref_src=twsrc%5Etfw&amp;url=https://cloudcasting.jp/profile/${model.profileCode}|" class="twitter-share-button" data-show-count="false">Tweet</a>
+                    <script async="" src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+                </li>
+                <li class="pubprof-share__list__item"><a href="javascript:void(0)" class="pubprof-share__share" ng-click="ctrl.showShare()">SHARE</a></li>
+            </ul>
+            <img src="/images/client/pubprof/poweredby.png" srcset="/images/client/pubprof/poweredby.png 1x,/images/client/pubprof/poweredby_2x.png 2x" width="186" height="13" alt="" />
+        </div><!-- .pubprof-share -->
+
+    </div>
+</div><!-- .area-pubprof-side -->

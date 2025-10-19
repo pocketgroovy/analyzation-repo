@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+
+	<head th:replace="profile/parts/header"></head>
+	<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	<link rel="stylesheet" th:href="@{/css/alliance/common.css(v=${@environment.getProperty('content.version')})}" />
+	<link rel="stylesheet" href="/css/client/after201909/common.css" />
+	<link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+	<link rel="stylesheet" th:href="@{/css/client/cast-profile.css(v=${@environment.getProperty('content.version')})}" />
+	<script th:src="@{/js/client/controller/alliance/common/alliance-client-header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/client/controller/alliance/common/alliance-client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<!-- controller -->
+	<script th:src="@{/js/client/controller/alliance/common/alliance-pre-login-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210416 Add controller -->
+	<!-- resorce -->
+	<script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210416 Add resource -->
+	<body class="pro-pro" th:classappend="|${isAlliance == true ? 'alliance-cast-profile' : ''} ${isAlliance != true and isLogin == true ? 'profile-body--login60' : ''}|" ng-controller='ProfileController as ctrl' th:attr="ng-init='ctrl.init(' + ${model.userId} + ',' + ${role} + ',' + ${isLikeModel} + ',' + ${isEnableForLikeAlert} + ');ctrl.setModel({name:\'' + ${model.name} + '\', profileCode:\'' + ${model.profileCode} + '\', bmsImageHash1:\'' + ${model.bmsImageHash1} + '\', image2:\'' + ${model.image2} + '\', image3:\'' + ${model.image3} + '\', image4:\'' + ${model.image4} + '\', country:\'' + ${model.country} + '\', currentPrefecturesId:\'' + ${model.currentPrefecturesId} + '\'});'">
+
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+			height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+			<!-- End Google Tag Manager (noscript) -->
+
+		<th:block th:include="client/profile/profile_profile_share_modal :: profile_profile_share_modal" />
+		<th:block th:include="client/profile/profile_profile_qrcode_modal :: profile_profile_qrcode_modal" />
+		<th:block th:include="client/common/blacklist :: blacklist" />
+		<th:block th:include="client/profile/profile_limited_info_alert :: profile_limited_info_alert" />
+		<th:block th:include="profile/parts/login_modal :: login_modal"></th:block>
+
+		<!--/* body直後のコンテンツ */-->
+		<th:block th:replace="profile/parts/content_body_start"></th:block>
+
+		<div class="area-pubprof">
+
+			<div class="area-pubprof-pc pc">
+				<div class="area-pubprof-main">
+
+					<th:block th:if="!${isLogin} and !${isAlliance}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>            
+					<th:block th:if="${isLogin} and !${isAlliance}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+					<th:block th:if="!${isLogin} and ${isAlliance}" th:include="client/alliance/common/header-pre-login :: header-pre-login"></th:block>
+					<th:block th:if="${isLogin} and ${isAlliance}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+					<!--/* global links */-->
+					<div th:replace="profile/parts/header_links :: active('photo')"></div>
+					<div class="area-pubprof-photo">
+
+						<!--/* topic path */-->
+						<div th:replace="profile/parts/topic_path"></div>
+
+						<p class="pubprof-topcaption" th:text="|${model.name}さんの写真一覧です。|">castnameさんの写真一覧です。</p>
+
+						<div class="pubprof-wrap">
+							<div class="pubprof-box">
+								<h2 class="pubprof-box__h">PHOTO</h2>
+
+								<!--/*
+								<ul class="pubprof-photolist">
+									<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+									<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+									<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+									<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+									<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+									<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+								</ul>
+								*/-->
+								<!-- .pubprof-photolist -->
+
+								<ul class="pubprof-photolist">
+									<li class="pubprof-photolist__item usrimg_s">
+										<a class="href-img1" href="{{ctrl.model.bmsImageHash1}}" data-lightbox="pc">
+											<img class="mediabox-img img-delay" th:src="${imageSmall.bmsImageHash1}" data-img ="{{ctrl.model.bmsImageHash1}}" alt="" />
+										</a>
+										<span class="pubprof-photolist__zoom"></span>
+									</li>
+									<li class="pubprof-photolist__item usrimg_s" th:if="${model.image2 != null}">
+										<a class="href-img2" href="{{ctrl.model.image2}}" data-lightbox="pc">
+											<img style="content-visibility: auto;" class="mediabox-img img-delay" th:src="${imageSmall.image2}" data-img ="{{ctrl.model.image2}}" alt="" />
+										</a>
+										<span class="pubprof-photolist__zoom"></span>
+									</li>
+									<li class="pubprof-photolist__item usrimg_s" th:if="${model.image3 != null &amp;&amp; model.image3.length() != 0}">
+										<a class="href-img3" href="{{ctrl.model.image3}}" data-lightbox="pc">
+											<img class="mediabox-img img-delay" th:src="${imageSmall.image3}" data-img ="{{ctrl.model.image3}}" alt="" />
+										</a>
+										<span class="pubprof-photolist__zoom"></span>
+									</li>
+									<li class="pubprof-photolist__item usrimg_s" th:if="${model.image4 != null &amp;&amp; model.image4.length() != 0}">
+										<a class="href-img4" href="{{ctrl.model.image4}}" data-lightbox="pc">
+											<img class="mediabox-img img-delay" th:src="${imageSmall.image4}" data-img ="{{ctrl.model.image4}}" alt="" />
+										</a>
+										<span class="pubprof-photolist__zoom"></span>
+									</li>
+								</ul><!-- .pubprof-photolist -->
+							</div><!-- .pubprof-box -->
+						</div><!-- .pubprof-wrap -->
+
+						<!--/* task request */-->
+						<div th:replace="profile/parts/task_request"></div>
+					</div><!-- .area-pubprof-photo -->
+				</div><!-- .area-pubprof-main -->
+
+				<!--/* side profile */-->
+				<div th:replace="profile/parts/pc/profile_pc"></div>
+			</div><!-- .area-pubprof-pc -->
+
+			<div class="area-pubprof-sp sp">
+
+				<th:block th:if="!${isLogin} and !${isAlliance}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>            
+				<th:block th:if="${isLogin} and !${isAlliance}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+				<th:block th:if="!${isLogin} and ${isAlliance}" th:include="client/alliance/common/header-pre-login :: header-pre-login"></th:block>
+				<th:block th:if="${isLogin} and ${isAlliance}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+				<!--/* header links */-->
+				<div th:replace="profile/parts/header_links :: active('photo')"></div>
+
+				<div class="area-pubprof-photo">
+
+					<p class="pubprof-topcaption" th:text="|${model.name}さんの写真一覧です。|">［castname］さんの写真一覧です。</p>
+
+					<div class="pubprof-wrap">
+						<div class="pubprof-box">
+							<h2 class="pubprof-box__h">PHOTO</h2>
+
+							<!--/*
+							<ul class="pubprof-photolist">
+								<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+								<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+								<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+								<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+								<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+								<li class="pubprof-photolist__item usrimg_s" style="background-image: url('https://www.zakzak.co.jp/images/news/180906/soc1809060028-p1.jpg')"><a href="javascript:void(0)"></a></li>
+							</ul>
+							*/-->
+							<!-- .pubprof-photolist -->
+
+							<ul class="pubprof-photolist">
+								<li class="pubprof-photolist__item usrimg_s">
+									<a class="href-img1" href="{{ctrl.model.bmsImageHash1}}" data-lightbox="sp">
+										<img class="mediabox-img img-delay" th:src="${imageSmall.bmsImageHash1}" data-img ="{{ctrl.model.bmsImageHash1}}" alt="" />
+									</a>
+									<span class="pubprof-photolist__zoom"></span>
+								</li>
+								<li class="pubprof-photolist__item usrimg_s" th:if="${model.image2 != null}">
+									<a class="href-img2" href="{{ctrl.model.image2}}" data-lightbox="sp">
+										<img style="content-visibility: auto;" class="mediabox-img img-delay" th:src="${imageSmall.image2}" data-img ="{{ctrl.model.image2}}" alt="" />
+									</a>
+									<span class="pubprof-photolist__zoom"></span>
+								</li>
+								<li class="pubprof-photolist__item usrimg_s" th:if="${model.image3 != null &amp;&amp; model.image3.length() != 0}">
+									<a class="href-img3" href="{{ctrl.model.image3}}" data-lightbox="sp">
+										<img class="mediabox-img img-delay" th:src="${imageSmall.image3}" data-img ="{{ctrl.model.image3}}" alt="" />
+									</a>
+									<span class="pubprof-photolist__zoom"></span>
+								</li>
+								<li class="pubprof-photolist__item usrimg_s" th:if="${model.image4 != null &amp;&amp; model.image4.length() != 0}">
+									<a class="href-img4" href="{{ctrl.model.image4}}" data-lightbox="sp">
+										<img class="mediabox-img img-delay" th:src="${imageSmall.image4}" data-img ="{{ctrl.model.image4}}" alt="" />
+									</a>
+									<span class="pubprof-photolist__zoom"></span>
+								</li>
+							</ul><!-- .pubprof-photolist -->
+						</div><!-- .pubprof-box -->
+					</div><!-- .pubprof-wrap -->
+
+					<!--/* task request */-->
+					<div th:replace="profile/parts/task_request"></div>
+				</div><!-- .area-pubprof-photo -->
+			</div><!-- .area-pubprof-sp -->
+		</div><!-- .area-pubprof -->
+
+		<!--/* footer */-->
+		<th:block th:if="!${isAlliance}" th:include="client/home/common/footer :: footer"></th:block>            
+		<th:block th:if="${isAlliance}" th:include="client/alliance/common/footer-pre-login :: footer-pre-login"></th:block>
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<!--/* body終了直前のコンテンツ */-->
+		<th:block th:replace="profile/parts/content_body_end"></th:block>
+
+		<script type="text/javascript">
+		// ページ内スムーススクロール
+		$('a[href^="#"]').click(function() {
+			var speed = 400;
+			var href= $(this).attr("href");
+			var target = $(href == "#" || href == "" ? 'html' : href);
+			var position = target.offset().top - 60;
+			$('body,html').animate({scrollTop:position}, speed, 'swing');
+			return false;
+		});
+		</script>
+
+		<script type="text/javascript">
+		// スマホハンバーガーメニューボタン
+		$(function(){
+			var s = $('.alliance-hbgmenu--60');
+			$(window).scroll(function () {
+				if ( $(this).scrollTop() > 1 ) {
+					s.addClass('alliance-hbgmenu--60--hidden');
+				} else {
+					s.removeClass('alliance-hbgmenu--60--hidden');
+				}
+			});
+		});
+		$(function () {
+			var hbgbtn = $('.alliance-hbgmenu__btn');
+			var hbgbg = $('.alliance-hbgmenu__bg');
+			var hbgmenu = $('.alliance-hbgmenulist');
+
+			hbgbtn.on('click', function () {
+				hbgbtn.toggleClass('alliance-hbgmenu__btn--pushed');
+				hbgbg.toggleClass('alliance-hbgmenu__bg--on');
+				hbgmenu.toggleClass('alliance-hbgmenulist--open');
+			});
+		});
+		</script>
+		<script th:src="@{/js/jquery/change-small-image.js}"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

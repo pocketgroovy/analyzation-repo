@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}"
+th:with="usertype='client', active='job'">
+	<head>
+		<script type="text/javascript" src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js"></script>
+		<link rel="stylesheet" th:href="@{/css/client/offer.css(v=${@environment.getProperty('content.version')})}" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/cast/cast-offer-step2-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- service -->
+		<script th:src="@{/js/common/service/input-validator.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/job-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/settlement-order-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/url-small-service.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resouce -->
+		<script th:src="@{/js/client/resource/offer-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/admin/resource/offer-type-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/hour-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/min-value-short.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/appearance-fee-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/information-place-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+    	<script type="text/javascript" th:src="@{/js/client/plugins/imgliquid/imgLiquid-min.js}"></script>
+		<script type="text/javascript" th:src="@{/js/client/plugins/select2/select2.min.js}"></script>
+		<script>
+			window.addEventListener('scroll', function(){
+				if ($(window).scrollTop() > 100 ) {
+					$('.gototop').removeClass("hidden");
+				} else {
+					$('.gototop').addClass("hidden");
+				}
+			});
+			$('a[href^="/client/cast-offer/2/{{ctrl.job.jobToken}}"]').click(function() {
+				var speed = 400;
+				var href= $(this).attr("href");
+				var target = $(href == "/client/cast-offer/2/{{ctrl.job.jobToken}}" || href == "" ? 'html' : href);
+				var position = target.offset().top - 60;
+				$('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+			});
+		</script>
+	</head>
+	<body ng-controller='CastOfferStep2Controller as ctrl' th:attr="ng-init='ctrl.init(' + ${client} + ',' + ${job} + ',' + ${models} + ',' + '\'' + ${subDomain} + '\'' + ');'" class="top-login-after">
+		<!-- Google Code for &#12458;&#12501;&#12449;&#12540;&#24773;&#22577;&#20837;&#21147;&#23436;&#20102; Conversion Page
+		In your html page, add the snippet and call
+		goog_report_conversion when someone clicks on the
+		chosen link or button. -->
+		<script type="text/javascript">
+			 /* <![CDATA[ */
+			 goog_snippet_vars = function() {
+				   var w = window;
+				   w.google_conversion_id = 857868329;
+				   w.google_conversion_label = "wSEcCP7UmW8QqZCImQM";
+				   w.google_remarketing_only = false;
+			 }
+		 // DO NOT CHANGE THE CODE BELOW.
+		 goog_report_conversion = function(url) {
+			   goog_snippet_vars();
+			   window.google_conversion_format = "3";
+			   var opt = new Object();
+			   opt.onload_callback = function() {
+				   if (typeof(url) != 'undefined') {
+					     window.location = url;
+				   }
+			 }
+			 var conv_handler = window['google_trackConversion'];
+			 if (typeof(conv_handler) == 'function') {
+				   conv_handler(opt);
+			 }
+		}
+		/* ]]> */
+		</script>
+		<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion_async.js"></script>
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:include="client/common/redirect_confirm_modal :: redirect_confirm_modal" />
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<div id="my-breadcrumbs" class="client-breadcrumb">
+				<ul class="client-breadcrumb__list">
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item basic">
+							<span><span class="client-breadcrumb__list__item-number">1</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title center1">オファー原稿</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item current date">
+							<span><span class="client-breadcrumb__list__item-number">2</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title current">契約条件</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item index">
+							<span><span class="client-breadcrumb__list__item-number">3</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title center2">エントリー方法</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item preview">
+							<span><span class="client-breadcrumb__list__item-number">4</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title">内容確認</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item apply">
+							<span><span class="client-breadcrumb__list__item-number">5</span></span>
+						</li>
+						<span class="client-breadcrumb__list__item-title">申請完了</span>
+					</div>
+				</ul>
+			</div><!-- my-breadcrumbs -->
+
+			<div class="recruit-offer-block">
+				<form class="block" name="step2Form">
+					<div class="recruit-offer-box">
+						<h2 class="recruit-offer-box__h">現在指名中のキャスト</h2>
+						<ul class="recruit-offer-box__list pc">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th castName">一度に指名できるのは10名までです。
+									<!-- <div class="recruit-offer-box__th--selectbtn">
+										<a href="/client/cast/search">キャストを再選択する</a>
+									</div> -->
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-castlist">
+										<ul class="recruit-offer-castlist__list">
+											<li class="recruit-offer-castlist__list__item" ng-repeat="model in ctrl.models">
+												<a href="/profile/{{model.profileCode}}" target="_blank">
+													<div class="recruit-offer-castlist__list__img">
+														<img src="{{model.bmsImageHash1}}" alt="" />
+													</div>
+													<p class="recruit-offer-castlist__list__name">{{model.name}}</p>
+												</a>
+											</li>
+										</ul>
+										<!--<div class="recruit-offer-castlist__add"><a href="javascript:void(0)" ng-click="ctrl.changeCastConfirmPage()">追加</a></div>-->
+									</div><!-- recruit-offer-castlist -->
+								</div>
+							</li>
+						</ul>
+						<ul class="recruit-offer-box__list sp">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th castName">一度に指名できるのは10名までです。
+									<div class="recruit-offer-box__th--selectbtn">
+										<a href="javascript:void(0)" ng-click="ctrl.redirectLink('/client/cast/search')">キャストを再選択する</a>
+									</div>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-castlist">
+										<ul class="recruit-offer-castlist__list">
+											<li class="recruit-offer-castlist__list__item" ng-repeat="model in ctrl.models">
+												<a href="/profile/{{model.profileCode}}" target="_blank">
+													<div class="recruit-offer-castlist__list__img">
+														<img src="{{model.bmsImageHash1}}" alt="" />
+													</div>
+													<p class="recruit-offer-castlist__list__name">{{model.name}}</p>
+												</a>
+											</li>
+										</ul>
+										<!--<div class="recruit-offer-castlist__add"><a href="javascript:void(0)" ng-click="ctrl.changeCastConfirmPage()">追加</a></div>-->
+									</div><!-- recruit-offer-castlist -->
+								</div>
+							</li>
+						</ul>
+					</div><!-- recruit-offer-box -->
+
+					<div class="recruit-offer-box" ng-init="ctrl.openRecruitPlan = false">
+						<h3 class="recruit-offer-box__h">
+							起用予定者について
+							<a href="javascript:void(0)" class="recruit-offer-box__h__btn" ng-class="{btnopen : !ctrl.openRecruitPlan}" ng-click="ctrl.openRecruitPlan = !ctrl.openRecruitPlan"></a>
+						</h3>
+						<span class="recruit-offer-box__h__caption">起用人数や報酬などオファーへの参加条件を入力します。報酬は交通費を含めた金額を入力してください。</span>
+						<ul class="recruit-offer-box__list " ng-class="{listclose : ctrl.openRecruitPlan}">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										キャスト報酬（半角）</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">キャスト報酬</div>
+											<div class="content-2">
+												1人あたりの報酬額を入力してください。<br />
+												報酬には交通費を含めた金額を入力してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-box__td__row recruit-offer-box__td__row--center" style="display: inline-flex; position: relative;">
+										<input 
+										type="text" 
+										name="appearanceFee" 
+										class="inputtext-s" 
+										ng-class="(step2Form.appearanceFee.$touched &amp;&amp; step2Form.appearanceFee.$error.required || step2Form.appearanceFee.$touched &amp;&amp; step2Form.appearanceFee.$error.maxlength || step2Form.appearanceFee.$error.pattern) ? 'error' : (ctrl.job.appearanceFee.length &gt; 0 || ctrl.job.appearanceFee == 0) ? 'ok' : '' "
+										ng-model="ctrl.job.appearanceFee" 
+										ng-required="true" 
+										ng-pattern="/^[0-9]+$/" 
+										maxlength="7" />
+										円
+										<div ng-if="ctrl.job.appearanceFee.length &gt; 0 || ctrl.job.appearanceFee == 0" style="right: 25px;" class="icon-validate" ng-class="(step2Form.appearanceFee.$touched &amp;&amp; step2Form.appearanceFee.$error.required || step2Form.appearanceFee.$touched &amp;&amp; step2Form.appearanceFee.$error.maxlength) ? 'error' : 'ok' " ></div>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="(step2Form.appearanceFee.$touched &amp;&amp; step2Form.appearanceFee.$error.required || step2Form.appearanceFee.$touched &amp;&amp; step2Form.appearanceFee.$error.maxlength)">必須項目です。</span>
+									</div>
+									<div class="recruit-offer-box__td__row" ng-show="step2Form.appearanceFee.$error.pattern">
+										<span class="recruit-offer-box__varidatedmsg">半角数7桁</span>
+									</div>					
+								</div>
+								<div class="recruit-offer-box__th">
+									<!--<a class="border-b" href="https://guide.cloudcasting.jp/charge/referencelevel/" target="_blank">報酬（ギャラ）参考基準</a>-->
+								</div>
+								<div class="recruit-offer-box__td castOffer">
+									報酬（ギャラ）は交通費を含めた金額を入力してください。<br />
+									金額のカンマ（,）入力不要。<br />
+									<div>
+										<div style="margin-right: 6px;" class="link-reference">
+											<a href="https://guide.cloudcasting.jp/charge/referencelevel" target="_blank"
+												style="text-decoration: underline;">報酬（ギャラ）参考基準</a>
+											<img class="icon_target_blank" src="/images/client/icon_target_blank_green.png" />
+										</div>
+										<div style="display: inline;">
+											<a href="/simulator" target="_blank" style="text-decoration: underline;">キャスティング報酬シミュレーター</a>
+											<img class="icon_target_blank" src="/images/client/icon_target_blank_green.png" />
+										</div>
+									</div>
+								</div>
+							</li>
+
+							<li class="recruit-offer-box__list__item recruit-offer-box__list__item__relative">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+											キャスト人数</div>
+										<div class="tooltip-1">
+											<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+												<div class="close-icon"></div>
+											</div>
+											<div class="tooltip-content">
+												<div class="content-1">キャスト人数</div>
+												<div class="content-2">
+													起用予定人数を入力してください。
+												</div>
+											</div>
+											<div class="tooltip-bottom"></div>
+											<div class="tooltip-triangle"></div>
+										</div>
+									<span class="recruit-offer-box__required">必須</span>
+								</div>
+								<div class="recruit-offer-box__td margin-bottom__1">
+									<input type="hidden" name="applicantCount" class="inputtext-s" ng-init="ctrl.job.applicantCount = ctrl.job.castIds.length" ng-model="ctrl.job.applicantCount" ng-required="true" value="{{ctrl.job.castIds.length}}" />
+									<span style="font-size: 1.5rem; font-family: HiraginoSans-W6; margin-left: 1.5rem">{{ctrl.job.castIds.length}}</span>　人
+								</div>
+							</li>
+						</ul>
+					</div>
+					<div ng-show="!ctrl.openRecruitPlan" class="recruit-offer-box_money" style="margin-bottom: 20px">
+						<ul class="recruit-offer-box__list money">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th step2" style="padding-top: 8px; padding-bottom: 5px; margin-top: 0px; margin-bottom: 10px;">金額シミュレーション</div>
+								<div class="recruit-offer-box__td">
+									<table class="prt-simupricetable pc">
+										<tr>
+											<th class="prt-simupricetable__th">システム利用料合計</th>
+											<th class="prt-simupricetable__th">キャスト報酬額合計</th>
+											<th class="prt-simupricetable__th prt-simupricetable__th--right">合計（税込）</th>
+										</tr>
+										<tr>
+											<td class="prt-simupricetable__td">{{ctrl.systemFee | number}}円</td>
+											<td class="prt-simupricetable__td">{{ctrl.showFee | number}}円</td>
+											<td class="prt-simupricetable__td"><span class="prt-simupricetable__resultprice">{{ctrl.totalPay | number}}円</span></td>
+										</tr>
+									</table>
+									<table class="prt-simupricetable sp">
+										<tr>
+											<th class="prt-simupricetable__th">システム利用料合計</th>
+											<td class="prt-simupricetable__td">{{ctrl.systemFee | number}}円</td>
+										</tr>
+										<tr>
+											<th class="prt-simupricetable__th">キャスト報酬額合計</th>
+											<td class="prt-simupricetable__td">{{ctrl.showFee | number}}円</td>
+										</tr>
+										<tr>
+											<th class="prt-simupricetable__th">合計（税込）</th>
+											<td class="prt-simupricetable__td"><span class="prt-simupricetable__resultprice castOffer">{{ctrl.totalPay | number}}円</span></td>
+										</tr>
+									</table>
+									<div class="recruit-offer-box__td__item ml" th:if="${subDomain == 'miha'}">
+										表示額は「候補者数から算定した金額」です。<br />
+										最終的なご請求額は、募集・指名オファーともに「起用確定した人数から算定した金額」となります。<br />
+										ご請求額（税別） = 報酬 x 起用確定人数<br/>
+										※本契約では個別のシステム利用料は発生致しません
+									</div>
+									<div class="recruit-offer-box__td__item ml" th:unless="${subDomain == 'miha'}" style="font-family: HiraginoSans-W3;">
+										表示額は「候補者数から算定した金額」です。<br />
+										最終的なご請求額は、募集・指名オファーともに「起用確定した人数から算定した金額」となります。<br />
+										ご請求額（税別） = （報酬+システム利用料）x 起用確定人数<br/>
+										<a href="https://guide.cloudcasting.jp/charge/" style="text-decoration: underline; font-size: 12px;" target="_blank">ご利用料金について</a>
+										<img class="icon_target_blank" src="/images/client/icon_target_blank_green.png" />
+									</div>
+								</div>
+							</li>
+						</ul>
+					</div>
+					<div class="recruit-offer-box" ng-init="ctrl.openWorkDate = false">
+						<div class="pc" style="position: relative;">
+							<h3 class="recruit-offer-box__h">出演日について</h3>
+							<span class="recruit-offer-box__h__caption">撮影日・投稿日などの役務完了予定の日程を入力します。キャストが応募・応諾する重要な情報となります。</span>
+							<a href="javascript:void(0)" class="recruit-offer-box__h__btn" ng-class="{btnopen : !ctrl.openWorkDate}" ng-click="ctrl.openWorkDate = !ctrl.openWorkDate"></a>
+						</div>
+						<h3 class="recruit-offer-box__h sp">出演日について
+							<a href="javascript:void(0)" class="recruit-offer-box__h__btn" ng-class="{btnopen : !ctrl.openWorkDate}" ng-click="ctrl.openWorkDate = !ctrl.openWorkDate"></a>
+						</h3>
+						<span class="recruit-offer-box__h__caption sp">撮影日・投稿日などの役務完了予定の日程を入力します。キャストが応募・応諾する重要な情報となります。</span>
+
+						<ul class="recruit-offer-box__list " ng-class="{listclose : ctrl.openWorkDate}">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 ml0 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										開始日</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">開始日</div>
+											<div class="content-2 pc">
+												撮影日や投稿日など、依頼する仕事の開始日を入力してください。</div>
+											<div class="content-2 sp">
+												撮影日や投稿日など、依頼する仕事の開始日を<br />
+												入力してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-dateinfo">
+										<label for="calendar" class="recruit-offer-dateinfo__calendar">
+											<input
+											name="workStartDate"
+											type="text"
+											class="form-control"
+											ng-class="(step2Form.workStartDate.$touched &amp;&amp; step2Form.workStartDate.$error.required || step2Form.workStartDate.$touched &amp;&amp; step2Form.workStartDate.$error.maxlength || step2Form.workStartDate.$error.pattern) ? 'error' : (ctrl.workStartDate) ? 'ok' : ''  ; (ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate) ? 'error': 'ok'"
+											datepicker-popup="yyyy/MM/dd"
+											is-open="ctrl.workStartDateOpen"
+											ng-model="ctrl.workStartDate"
+											ng-required="true"
+											ng-change="ctrl.workDateAutoInput()" 
+											min-date="ctrl.workStartMinDate"
+											max-date="ctrl.workStartMaxDate"
+											valid-date=""
+											/>
+											<button
+											type="button"
+											class="recruit-offer-dateinfo__calendar__btn"
+											ng-class="(step2Form.workStartDate.$touched &amp;&amp; step2Form.workStartDate.$error.required || step2Form.workStartDate.$touched &amp;&amp; step2Form.workStartDate.$error.maxlength || step2Form.workStartDate.$error.pattern) ? 'error' : (ctrl.workStartDate) ? 'ok' : '' ; (ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate) ? 'error': 'ok' "
+											ng-click="ctrl.datePicker($event, 'workStartDateOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+											</button>
+										</label>
+										<label for="workStartTimeHour" class="recruit-offer-dateinfo__hour">
+											<select
+											id="workStartTimeHour"
+											name="workStartTimeHour"
+											class="form-control"
+											ng-model="ctrl.workStartTimeHour"
+											ng-options="key as value for (key, value) in ctrl.hour"
+											ng-init="ctrl.workStartTimeHour"
+											ng-required="true">
+											</select>
+										</label>
+										<span class="recruit-offer-dateinfo__colon">：</span>
+										<label for="workStartTimeMin" class="recruit-offer-dateinfo__minute">
+											<select
+											id="workStartTimeMin"
+											name="workStartTimeMin"
+											class="form-control"
+											ng-model="ctrl.workStartTimeMin"
+											ng-options="key as value for (key, value) in ctrl.min"
+											ng-init="ctrl.workStartTimeMin"
+											ng-required="true">
+											</select>
+										</label>
+									</div><!-- recruit-offer-dateinfo -->
+									<span class="recruit-offer-box__varidatedmsg" style="margin-top: 5px;" ng-show="step2Form.workStartDate.$touched &amp;&amp; step2Form.workStartDate.$error.required">必須項目です。</span>
+									<span class="recruit-offer-box__varidatedmsg" style="margin-top: 5px;" ng-show="(ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate)">著作物利用期間の開始日より後の日付は入力できません</span>
+								</div>
+							</li><!--/* 確定:開始日 */-->
+
+							<!--/* 確定:終了日 */-->
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 ml0 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										終了日</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">終了日</div>
+											<div class="content-2 pc">
+												撮影日や投稿日など、依頼する仕事の終了日を入力してください。</div>
+											<div class="content-2 sp">
+												撮影日や投稿日など、依頼する仕事の終了日を<br />
+												入力してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-dateinfo">
+										<label for="calendar2" class="recruit-offer-dateinfo__calendar">
+											<input
+											name="workEndDate"
+											type="text"
+											class="form-control"
+											ng-class="(step2Form.workEndDate.$touched &amp;&amp; step2Form.workEndDate.$error.required || step2Form.workEndDate.$error.pattern) ? 'error' : (ctrl.workEndDate) ? 'ok' : '' "
+											datepicker-popup="yyyy/MM/dd"
+											is-open="ctrl.workEndDateOpen"
+											ng-model="ctrl.workEndDate"
+											ng-required="true"
+											ng-change="ctrl.workDateAutoInput()"
+											min-date="ctrl.workEndMinDate"
+											max-date="ctrl.workEndMaxDate"
+											valid-date=""
+											/>
+											<button
+											type="button"
+											class="recruit-offer-dateinfo__calendar__btn"
+											ng-class="(step2Form.workEndDate.$touched &amp;&amp; step2Form.workEndDate.$error.required || step2Form.workEndDate.$error.pattern) ? 'error' : (ctrl.workEndDate) ? 'ok' : '' "
+											ng-click="ctrl.datePicker($event, 'workEndDateOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+											</button>
+										</label>
+										<label for="hour2" class="recruit-offer-dateinfo__hour">
+											<select
+											ng-model="ctrl.workEndTimeHour"
+											class="form-control"
+											name="workEndTimeHour"
+											ng-options="key as value for (key, value) in ctrl.hour"
+											ng-required="true"
+											ng-init="ctrl.workEndTimeHour">
+											</select>
+										</label>
+										<span class="recruit-offer-dateinfo__colon">：</span>
+										<label for="minute2" class="recruit-offer-dateinfo__minute">
+											<select
+											ng-model="ctrl.workEndTimeMin"
+											class="form-control"
+											name="workEndTimeMin"
+											ng-options="key as value for (key, value) in ctrl.min"
+											ng-required="true"
+											ng-init="ctrl.workEndTimeMin">
+											</select>
+										</label>
+									</div><!-- recruit-offer-dateinfo -->
+									<span class="recruit-offer-box__varidatedmsg" style="margin-top: 5px;" ng-show="step2Form.workEndDate.$touched &amp;&amp; step2Form.workEndDate.$error.required">必須項目です。</span>
+									<p class="recruit-offer-box__text">開始日から終了日は1ヶ月以内で設定してください。<br />
+										SNS投稿を依頼する場合、「開始日」「終了日」は投稿期間を設定してください。<br />
+										なお、キャストへの報酬の支払は、BIJIN&Co.株式会社より出演終了日が属する月の末締め翌月末の支払いとなります。</p>
+								</div>
+							</li><!--/* 確定:終了日 */-->
+
+							<!--/* 集合時間 */-->
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										集合時間</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">集合時間</div>
+											<div class="content-2">
+												撮影当日の集合時間を記載してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.offerFieldRequire.concentratingTime">必須</span>
+								</div>
+
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-dateinfo">
+										<label for="calendar" class="recruit-offer-dateinfo__calendar">
+											<!-- <input type="text" id="calendar" /> -->
+											<input
+											name="workMeetingDate"
+											type="text"
+											class="form-control"
+											ng-class="(step2Form.workMeetingDate.$touched &amp;&amp; step2Form.workMeetingDate.$error.required || step2Form.workMeetingDate.$error.pattern) ? 'error' : (ctrl.workMeetingDate) ? 'ok' : '' "
+											datepicker-popup="yyyy/MM/dd"
+											is-open="ctrl.workMeetingDateOpen"
+											ng-model="ctrl.workMeetingDate"
+											ng-required="ctrl.offerFieldRequire.concentratingTime"
+											min-date="ctrl.nowDate"
+											valid-date=""
+											/>
+											<!-- <span class="input-group-btn"> -->
+											<button
+											type="button"
+											class="recruit-offer-dateinfo__calendar__btn"
+											ng-class="(step2Form.workMeetingDate.$touched &amp;&amp; step2Form.workMeetingDate.$error.required || step2Form.workMeetingDate.$error.pattern) ? 'error' : (ctrl.workMeetingDate) ? 'ok' : '' "
+											ng-click="ctrl.datePicker($event, 'workMeetingDateOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+											</button>
+											<!-- </span> -->
+											<!-- <button class="recruit-offer-dateinfo__calendar__btn"><img src="/images/client/icon_calendar.png" alt="" /></button> -->
+										</label>
+										<label for="workMeetingTimeHour" class="recruit-offer-dateinfo__hour">
+											<select
+											id="workMeetingTimeHour"
+											name="workMeetingTimeHour"
+											class="form-control"
+											ng-model="ctrl.workMeetingTimeHour"
+											ng-options="key as value for (key, value) in ctrl.hour"
+											ng-init="ctrl.workMeetingTimeHour"
+											ng-required="ctrl.offerFieldRequire.concentratingTime">
+											</select>
+										</label>
+										<span class="recruit-offer-dateinfo__colon">：</span>
+										<label for="workMeetingTimeMin" class="recruit-offer-dateinfo__minute">
+											<select
+											id="workMeetingTimeMin"
+											name="workMeetingTimeMin"
+											class="form-control"
+											ng-model="ctrl.workMeetingTimeMin"
+											ng-options="key as value for (key, value) in ctrl.min"
+											ng-init="ctrl.workMeetingTimeMin"
+											ng-required="ctrl.offerFieldRequire.concentratingTime">
+											</select>
+										</label>
+									</div><!-- recruit-offer-dateinfo -->
+								</div>
+							</li><!--/* 集合時間 */-->
+
+							<!--/* 稼働日に関する補足 */-->
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 ml0 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										出演日に関する補足</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">出演日に関する補足</div>
+											<div class="content-2 pc">
+												集合場所の詳細や、商品発送日、合格者で日程調整がある場合など入力してください。</div>
+											<div class="content-2 sp">
+												集合場所の詳細や、商品発送日、合格者で日程調整が<br />
+												ある場合など入力してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.offerFieldRequire.workingdayNote">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-box__td__row">
+										<textarea
+											style="line-height: 1.5; font-size: 14px !important;"
+											class="form-control customScroll"
+											name="workDetails"
+											ng-class="(ctrl.workDetailError || step2Form.workDetails.$touched &amp;&amp; step2Form.workDetails.$error.required || step2Form.workDetails.$touched &amp;&amp; step2Form.workDetails.$error.maxlength) ? 'error' : (ctrl.job.workDetails.length &gt; 0) ? 'ok' : '' "
+											cols="30"
+											rows="10"
+											placeholder="※出演日調整などの可能性がある場合は、こちらに補足を記載ください。"
+											ng-model="ctrl.job.workDetails"
+											th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).WORK_DETAILS_MAX_LENGTH}"
+											ng-change="ctrl.validateWorkDetails()"
+											ng-required="ctrl.offerFieldRequire.workingdayNote"
+										>
+									</textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="(step2Form.workDetails.$touched &amp;&amp; step2Form.workDetails.$error.required || step2Form.workDetails.$touched &amp;&amp; step2Form.workDetails.$error.maxlength)">必須項目です。</span>
+										<div><span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.workDetailError">機種依存文字や絵文字は使用できません。</span></div>
+										<div class="recruit-offer-box__count">文字数：<span class="recruit-offer-box__count__num">300</span></div>
+									</div>		
+								</div>
+							</li><!--/* 稼働日に関する補足 */-->
+
+							<!--/* 悪天候時 */-->
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th step2 ml0" style="margin-top: 10px; margin-bottom: 10px;">悪天候の場合<span class="recruit-offer-box__required" ng-if="ctrl.job.offerType == 1 || ctrl.job.offerType == 5 || ctrl.job.offerType == 7">必須</span></div>
+								<div class="recruit-offer-box__td">
+									<!--<input type="radio" id="fix" />-->
+									<input 
+									id="operation0"
+									name="operation"
+									type="radio"
+									value="1"
+									ng-model="ctrl.job.weatherCondition"
+									ng-checked="ctrl.job.weatherCondition == 1"
+									ng-change="ctrl.checkInBadConditionError(ctrl.job.weatherCondition)"
+									ng-required="ctrl.job.offerType == 1 || ctrl.job.offerType == 5 || ctrl.job.offerType == 7"
+									/>
+									<label for="operation0" class="recruit-offer-box__radio castOffer w30">雨天決行</label>
+
+									<!--<input type="radio" id="adjust" />-->
+									<input 
+									id="operation1"
+									name="operation"
+									type="radio"
+									value="2"
+									ng-model="ctrl.job.weatherCondition"
+									ng-checked="ctrl.job.weatherCondition == 2"
+									ng-change="ctrl.checkInBadConditionError(ctrl.job.weatherCondition)"
+									ng-required="ctrl.job.offerType == 1 || ctrl.job.offerType == 5 || ctrl.job.offerType == 7"
+									/>
+									<label for="operation1" class="recruit-offer-box__radio castOffer w30">雨天調整</label>
+								</div>
+							</li><!--/* 悪天候時 */-->
+
+							<!--/* 悪天候時:雨天調整 */-->
+							<li class="recruit-offer-box__list__item" ng-if="ctrl.job.weatherCondition == 2">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div id="tooltip-text" style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										悪天候の場合について</div>
+									<div id="tooltip" class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">悪天候の場合について</div>
+											<div class="content-2">
+												雨天調整にチェックを入れた際の詳細を入力してください。
+											</div>
+											<div class="content-3">
+												<div class="content-3-1">
+													<div class="content-3-1-text">例</div>
+												</div>
+												<div class="content-3-2">
+													<div class="content-3-2-text pc" style="font-size: 12px;">悪天候の場合は◯月◯日〜◯月◯日の間で再調整となる予定です</div>
+													<div class="content-3-2-text sp" style="font-size: 10px;">悪天候の場合は◯月◯日〜◯月◯日の間で再調整となる予定です</div>
+													<div class="content-3-2-icon" ng-click="ctrl.copyText($event)" ng-mouseleave="ctrl.mouseLeave($event)">
+														<span class="copy-tooltip">copied</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+								</div>
+								<div class="recruit-offer-box__td">
+									<!--<input type="text" placeholder="（例）雨天の場合は屋内撮影となります。" />-->
+									<div class="recruit-offer-box__td__row">
+										<textarea
+										class="form-control"
+										ng-class="(ctrl.inBadConditionError || step2Form.inBadCondition.$touched &amp;&amp; step2Form.inBadCondition.$error.required || step2Form.inBadCondition.$touched &amp;&amp; step2Form.inBadCondition.$error.maxlength) ? 'error' : (ctrl.job.inBadCondition.length &gt; 0) ? 'text-ok' : '' "
+										type="text"
+										ng-change="ctrl.validateInBadCondition()"
+										style="outline: none;"
+										placeholder="例） 雨天の場合は屋内撮影となる予定です。"
+										ng-model="ctrl.job.inBadCondition"
+										maxlength="300"
+										></textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<div><span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.inBadConditionError">機種依存文字や絵文字は使用できません。</span></div>
+										<div class="recruit-offer-box__count">
+											文字数：
+											<span class="recruit-offer-box__count__num">300</span>
+										</div>
+									</div>	
+								</div>
+							</li><!--/* 悪天候時:雨天調整 */-->
+						</ul>
+					</div><!-- recruit-offer-box -->
+
+					<div class="recruit-offer-box" ng-init="ctrl.openWorkPlace = false">
+						<h3 class="recruit-offer-box__h">
+							場所について
+							<a href="javascript:void(0)" class="recruit-offer-box__h__btn" ng-class="{btnopen : !ctrl.openWorkPlace}" ng-click="ctrl.openWorkPlace = !ctrl.openWorkPlace"></a>
+						</h3>
+						<span class="recruit-offer-box__h__caption">オファー参加者に活動してもらう場所を入力します。SNS投稿など参加場所を問わない場合は全国を指定して下さい。</span>
+						<ul class="recruit-offer-box__list " ng-class="{listclose : ctrl.openWorkPlace}">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 ml0 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										都道府県
+									</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">都道府県</div>
+											<div class="content-2">
+												キャストの出演場所です。<br />
+												例）撮影/収録：撮影場所<br />
+												&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;SNS投稿：全国
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<ul class="recruit-offer-radiosq address">
+										<li class="recruit-offer-radiosq__row castOffer">
+											<input type="checkbox" id="prefecture0" ng-model="ctrl.workPrefecture.statusId0" ng-change="ctrl.prefectureSelectAll(ctrl.workPrefecture.statusId0)" /><label for="prefecture0" class="recruit-offer-radiosq__row__item">全国</label>
+										</li>
+										<li class="recruit-offer-radiosq__row castOffer">
+											<div class="recruit-offer-radiosq__row__title">北海道・東北</div>
+											<input type='checkbox' id='prefecture1' ng-model="ctrl.workPrefecture.statusId1" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture1' class='recruit-offer-radiosq__row__item'>北海道</label>
+											<input type='checkbox' id='prefecture2' ng-model="ctrl.workPrefecture.statusId2" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture2' class='recruit-offer-radiosq__row__item'>青森県</label>
+											<input type='checkbox' id='prefecture3' ng-model="ctrl.workPrefecture.statusId3" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture3' class='recruit-offer-radiosq__row__item'>岩手県</label>
+											<input type='checkbox' id='prefecture5' ng-model="ctrl.workPrefecture.statusId5" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture5' class='recruit-offer-radiosq__row__item'>秋田県</label>
+											<input type='checkbox' id='prefecture4' ng-model="ctrl.workPrefecture.statusId4" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture4' class='recruit-offer-radiosq__row__item'>宮城県</label>
+											<input type='checkbox' id='prefecture6' ng-model="ctrl.workPrefecture.statusId6" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture6' class='recruit-offer-radiosq__row__item'>山形県</label>
+											<input type='checkbox' id='prefecture7' ng-model="ctrl.workPrefecture.statusId7" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture7' class='recruit-offer-radiosq__row__item'>福島県</label>
+										</li>
+										<li class="recruit-offer-radiosq__row castOffer">
+											<div class="recruit-offer-radiosq__row__title">関東</div>
+											<input type='checkbox' id='prefecture13' ng-model="ctrl.workPrefecture.statusId13" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture13' class='recruit-offer-radiosq__row__item'>東京都</label>
+											<input type='checkbox' id='prefecture14' ng-model="ctrl.workPrefecture.statusId14" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture14' class='recruit-offer-radiosq__row__item'>神奈川県</label>
+											<input type='checkbox' id='prefecture11' ng-model="ctrl.workPrefecture.statusId11" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture11' class='recruit-offer-radiosq__row__item'>埼玉県</label>
+											<input type='checkbox' id='prefecture12' ng-model="ctrl.workPrefecture.statusId12" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture12' class='recruit-offer-radiosq__row__item'>千葉県</label>
+											<input type='checkbox' id='prefecture8' ng-model="ctrl.workPrefecture.statusId8" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture8' class='recruit-offer-radiosq__row__item'>茨城県</label>
+											<input type='checkbox' id='prefecture9' ng-model="ctrl.workPrefecture.statusId9" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture9' class='recruit-offer-radiosq__row__item'>栃木県</label>
+											<input type='checkbox' id='prefecture10' ng-model="ctrl.workPrefecture.statusId10" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture10' class='recruit-offer-radiosq__row__item'>群馬県</label>
+										</li>
+										<li class="recruit-offer-radiosq__row castOffer">
+											<div class="recruit-offer-radiosq__row__title">中部・北陸</div>
+											<input type='checkbox' id='prefecture23' ng-model="ctrl.workPrefecture.statusId23" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture23' class='recruit-offer-radiosq__row__item'>愛知県</label>
+											<input type='checkbox' id='prefecture21' ng-model="ctrl.workPrefecture.statusId21" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture21' class='recruit-offer-radiosq__row__item'>岐阜県</label>
+											<input type='checkbox' id='prefecture22' ng-model="ctrl.workPrefecture.statusId22" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture22' class='recruit-offer-radiosq__row__item'>静岡県</label>
+											<input type='checkbox' id='prefecture24' ng-model="ctrl.workPrefecture.statusId24" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture24' class='recruit-offer-radiosq__row__item'>三重県</label>
+											<input type='checkbox' id='prefecture15' ng-model="ctrl.workPrefecture.statusId15" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefectur()"  /><label for='prefecture15' class='recruit-offer-radiosq__row__item'>新潟県</label>
+											<input type='checkbox' id='prefecture19' ng-model="ctrl.workPrefecture.statusId19" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture19' class='recruit-offer-radiosq__row__item'>山梨県</label>
+											<input type='checkbox' id='prefecture20' ng-model="ctrl.workPrefecture.statusId20" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture20' class='recruit-offer-radiosq__row__item'>長野県</label>
+											<input type='checkbox' id='prefecture17' ng-model="ctrl.workPrefecture.statusId17" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture17' class='recruit-offer-radiosq__row__item'>石川県</label>
+											<input type='checkbox' id='prefecture16' ng-model="ctrl.workPrefecture.statusId16" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture16' class='recruit-offer-radiosq__row__item'>富山県</label>
+											<input type='checkbox' id='prefecture18' ng-model="ctrl.workPrefecture.statusId18" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()"  /><label for='prefecture18' class='recruit-offer-radiosq__row__item'>福井県</label>
+										</li>
+										<li class="recruit-offer-radiosq__row castOffer">
+											<div class="recruit-offer-radiosq__row__title">関西</div>
+											<input type='checkbox' id='prefecture27' ng-model="ctrl.workPrefecture.statusId27" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture27' class='recruit-offer-radiosq__row__item'>大阪府</label>
+											<input type='checkbox' id='prefecture28' ng-model="ctrl.workPrefecture.statusId28" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture28' class='recruit-offer-radiosq__row__item'>兵庫県</label>
+											<input type='checkbox' id='prefecture26' ng-model="ctrl.workPrefecture.statusId26" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture26' class='recruit-offer-radiosq__row__item'>京都府</label>
+											<input type='checkbox' id='prefecture25' ng-model="ctrl.workPrefecture.statusId25" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture25' class='recruit-offer-radiosq__row__item'>滋賀県</label>
+											<input type='checkbox' id='prefecture29' ng-model="ctrl.workPrefecture.statusId29" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture29' class='recruit-offer-radiosq__row__item'>奈良県</label>
+											<input type='checkbox' id='prefecture30' ng-model="ctrl.workPrefecture.statusId30" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture30' class='recruit-offer-radiosq__row__item'>和歌山県</label>
+										</li>
+										<li class="recruit-offer-radiosq__row castOffer">
+											<div class="recruit-offer-radiosq__row__title">中国・四国</div>
+											<input type='checkbox' id='prefecture33' ng-model="ctrl.workPrefecture.statusId33" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture33' class='recruit-offer-radiosq__row__item'>岡山県</label>
+											<input type='checkbox' id='prefecture34' ng-model="ctrl.workPrefecture.statusId34" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture34' class='recruit-offer-radiosq__row__item'>広島県</label>
+											<input type='checkbox' id='prefecture31' ng-model="ctrl.workPrefecture.statusId31" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture31' class='recruit-offer-radiosq__row__item'>鳥取県</label>
+											<input type='checkbox' id='prefecture32' ng-model="ctrl.workPrefecture.statusId32" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture32' class='recruit-offer-radiosq__row__item'>島根県</label>
+											<input type='checkbox' id='prefecture35' ng-model="ctrl.workPrefecture.statusId35" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture35' class='recruit-offer-radiosq__row__item'>山口県</label>
+											<input type='checkbox' id='prefecture36' ng-model="ctrl.workPrefecture.statusId36" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture36' class='recruit-offer-radiosq__row__item'>徳島県</label>
+											<input type='checkbox' id='prefecture37' ng-model="ctrl.workPrefecture.statusId37" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture37' class='recruit-offer-radiosq__row__item'>香川県</label>
+											<input type='checkbox' id='prefecture38' ng-model="ctrl.workPrefecture.statusId38" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture38' class='recruit-offer-radiosq__row__item'>愛媛県</label>
+											<input type='checkbox' id='prefecture39' ng-model="ctrl.workPrefecture.statusId39" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture39' class='recruit-offer-radiosq__row__item'>高知県</label>
+										</li>
+										<li class="recruit-offer-radiosq__row castOffer">
+											<div class="recruit-offer-radiosq__row__title">九州・沖縄</div>
+											<input type='checkbox' id='prefecture40' ng-model="ctrl.workPrefecture.statusId40" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture40' class='recruit-offer-radiosq__row__item'>福岡県</label>
+											<input type='checkbox' id='prefecture41' ng-model="ctrl.workPrefecture.statusId41" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture41' class='recruit-offer-radiosq__row__item'>佐賀県</label>
+											<input type='checkbox' id='prefecture42' ng-model="ctrl.workPrefecture.statusId42" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture42' class='recruit-offer-radiosq__row__item'>長崎県</label>
+											<input type='checkbox' id='prefecture43' ng-model="ctrl.workPrefecture.statusId43" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture43' class='recruit-offer-radiosq__row__item'>熊本県</label>
+											<input type='checkbox' id='prefecture44' ng-model="ctrl.workPrefecture.statusId44" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture44' class='recruit-offer-radiosq__row__item'>大分県</label>
+											<input type='checkbox' id='prefecture45' ng-model="ctrl.workPrefecture.statusId45" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture45' class='recruit-offer-radiosq__row__item'>宮崎県</label>
+											<input type='checkbox' id='prefecture46' ng-model="ctrl.workPrefecture.statusId46" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture46' class='recruit-offer-radiosq__row__item'>鹿児島県</label>
+											<input type='checkbox' id='prefecture47' ng-model="ctrl.workPrefecture.statusId47" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture47' class='recruit-offer-radiosq__row__item'>沖縄県</label>
+										</li>
+									</ul>
+								</div>
+								<div class="recruit-offer-box__td__row">
+									<span class="recruit-offer-box__varidatedmsg ml0" style="margin-left: 1.5rem;" ng-show="ctrl.hasSelectedPrefecture()">必須項目です。</span>
+								</div>	
+							</li>
+
+							<!--/* 場所・施設名 */-->
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 ml0 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										場所・施設名</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">場所・施設名</div>
+											<div class="content-2">
+												SNSの場合は「自宅」で可能なことを記載する<br />
+												と応募数の増加傾向にあります。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.offerFieldRequire.placeName">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-box__td__row" style="position: relative;">
+										<textarea
+										name="workPlace"
+										class="form-control"
+										ng-class="(ctrl.workPlaceError || step2Form.workPlace.$touched &amp;&amp; step2Form.workPlace.$error.required || step2Form.workPlace.$touched &amp;&amp; step2Form.workPlace.$error.maxlength) ? 'error' : (ctrl.job.workPlace.length &gt; 0) ? 'ok' : ''"
+										type="text"
+										style="outline: none;"
+										ng-model="ctrl.job.workPlace"
+										ng-change="ctrl.validateWorkPlace()"
+										placeholder="例） スタジオCC"
+										ng-required="ctrl.offerFieldRequire.placeName"
+										th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).PLACE_MAX_LENGTH}"
+										></textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="step2Form.workPlace.$touched &amp;&amp; step2Form.workPlace.$error.required">必須項目です。</span>
+										<span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.workPlaceError">機種依存文字や絵文字は使用できません。</span>
+										<div class="recruit-offer-box__count">文字数：<span class="recruit-offer-box__count__num">100</span></div>
+									</div>
+								</div>
+							</li><!--/* 場所・施設名 */-->
+
+							<!--/* 住所 */-->
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 ml0 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										住所</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">住所</div>
+											<div class="content-2 pc">
+												キャストがわかるように詳細な住所を記載しましょう。<br />
+												まだ決まっていない場合は起用後に別途連絡する旨を記載しましょう。</div>
+											<div class="content-2 sp">
+												キャストがわかるように詳細な住所を記載しましょう。<br />
+												まだ決まっていない場合は起用後に別途連絡する旨を<br />
+												記載しましょう。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.offerFieldRequire.address">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-box__td__row" style="position: relative;">
+										<textarea 
+											name="workAddress"
+											ng-class="(ctrl.workAddressError || step2Form.workAddress.$touched &amp;&amp; step2Form.workAddress.$error.required || step2Form.workAddress.$touched &amp;&amp; step2Form.workAddress.$error.maxlength) ? 'error' : (ctrl.job.workAddress.length &gt; 0) ? 'ok' : ''"
+											class="form-control" 
+											type="text" 
+											placeholder="例） 東京都目黒区下目黒1-2-18"
+											ng-model="ctrl.job.workAddress" 
+											maxlength="80" 
+											ng-change="ctrl.validateWorkAddress()"
+											ng-required="ctrl.offerFieldRequire.address"
+										></textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="step2Form.workAddress.$touched &amp;&amp; step2Form.workAddress.$error.required">必須項目です。</span>
+										<span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.workAddressError">機種依存文字や絵文字は使用できません。</span>
+										<div class="recruit-offer-box__count">文字数：<span class="recruit-offer-box__count__num">80</span></div>
+									</div>	
+								</div>
+							</li><!--/* 住所 */-->
+
+						</ul>
+					</div><!-- recruit-offer-box -->
+
+					<div class="recruit-offer-box">
+						<h3 class="recruit-offer-box__h">
+							著作物の利用について
+							<a href="javascript:void(0)" class="recruit-offer-box__h__btn" ng-class="{btnopen : !ctrl.openDate}" ng-click="ctrl.openDate = !ctrl.openDate"></a>
+						</h3>
+						<span class="recruit-offer-box__h__caption">撮影した写真や投稿記事などの著作物の利用範囲と利用期間を入力します。</span>
+						<ul class="recruit-offer-box__list " ng-class="{listclose : ctrl.openDate}">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th step2 ml0" style="margin-top: 10px; margin-bottom: 10px;">著作物の利用有無<span class="recruit-offer-box__required">必須</span></div>
+								<div class="recruit-offer-box__td">
+									<input
+									id="copyrightedMatterialLimitOn"
+									name="copyrightedMatterialLimit"
+									type="radio"
+									value="1"
+									ng-model="ctrl.job.copyrightedMatterialLimit"
+									ng-checked="ctrl.job.copyrightedMatterialLimit == 1"
+									ng-required="true"
+									/>
+									<label for="copyrightedMatterialLimitOn" class="recruit-offer-box__radio castOffer w30">著作物利用あり</label>
+									
+									<input
+									id="copyrightedMatterialLimitOff"
+									name="copyrightedMatterialLimit"
+									type="radio"
+									value="0"
+									ng-model="ctrl.job.copyrightedMatterialLimit"
+									ng-checked="ctrl.job.copyrightedMatterialLimit == 0"
+									ng-required="true"
+									/>
+									<label for="copyrightedMatterialLimitOff" class="recruit-offer-box__radio castOffer w30" ng-click="ctrl.resetImageUsageValue()">著作物利用なし</label>
+									<div class="recruit-offer-box__td castOffer" style="padding-left: 0;">
+										※著作物（成果物）とは、キャストが案件に出演した結果生ずる著作物<br />
+										（具体的にはキャストが被写体となった写真、キャストが出演した動画、キャストが創作した写真・動画・テキスト等）を指します。
+									</div>
+								</div>
+							</li>
+							<li class="recruit-offer-box__list__item" ng-if="ctrl.job.copyrightedMatterialLimit == 1">
+								<div class="recruit-offer-box__th step2 ml0" style="margin-top: 10px; margin-bottom: 10px;">著作物の利用期間<span class="recruit-offer-box__required">必須</span></div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-imgsdate">
+										<div class="recruit-offer-imgsdate__row">
+											<input type="radio" id="3months" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="0"/><label for="3months" class="recruit-offer-box__radio castOffer">３ヶ月</label>
+											<input type="radio" id="6months" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="2"/><label for="6months" class="recruit-offer-box__radio castOffer">６ヶ月</label>
+											<input type="radio" id="1year" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="3"/><label for="1year"
+																		class="recruit-offer-box__radio castOffer">１年</label>
+											<input type="radio" id="2years" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="4"/><label for="2years"
+																		class="recruit-offer-box__radio castOffer">２年</label>
+											<input type="radio" id="3years" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="5"/><label for="3years"
+																		class="recruit-offer-box__radio castOffer">３年</label>
+											<div ng-click="ctrl.resetImageUsageValue()">
+											<input type="radio" id="option" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="6"/><label for="option" class="recruit-offer-box__radio castOffer">日付選択</label>
+											</div>
+											<div ng-click="ctrl.resetImageUsageValue()">
+											<input type="radio" id="indefinite" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="1" /><label for="indefinite" class="recruit-offer-box__radio castOffer">無期限</label>
+											</div>
+										</div>
+										<div class="recruit-offer-date" ng-if="ctrl.job.imageUsageNoLimit != 1">
+											<div class="recruit-offer-date-item">
+												<span ng-if="ctrl.job.imageUsageNoLimit != 1" style="font-family: HiraKakuPro-W6; font-size: 13px; color: #858b94; font-weight: bold">開始日をご入力ください</span>
+												<div ng-if="ctrl.job.imageUsageNoLimit !== 1">
+													<label class="recruit-offer-calendars__calendar">
+														<input
+																id="imageUsageStart"
+																name="imageUsageStart"
+																type="text"
+																class="form-control"
+																ng-class="ctrl.checkRequireImageUsageInput(ctrl.job.imageUsageNoLimit) ? 'error' : (ctrl.job.imageUsageStart) ? 'ok' : ''"
+																datepicker-popup="yyyy/MM/dd"
+																is-open="ctrl.imageUsageStartOpen"
+																ng-model="ctrl.job.imageUsageStart"
+																ng-change="ctrl.imageUsageStartOn()"
+																min-date="ctrl.workStartDate"
+																max-date="ctrl.job.imageUsageEnd"
+																valid-date=""
+																placeholder="開始"
+																ng-value="ctrl.getImageUsageStartValue() | date:'yyyy/MM/dd'"
+																ng-required="ctrl.checkRequireImageUsageInput(ctrl.job.imageUsageNoLimit)"
+														/>
+														<button
+																type="button"
+																class="recruit-offer-dateinfo__calendar__btn"
+																ng-class="ctrl.checkRequireImageUsageInput(ctrl.job.imageUsageNoLimit) ? 'error' : (ctrl.job.imageUsageStart) ? 'ok' : ''"
+																ng-click="ctrl.datePicker($event, 'imageUsageStartOpen')">
+															<i class="glyphicon glyphicon-calendar"></i>
+														</button>
+													</label>
+													<span class="recruit-offer-imgsdate__tilde">〜</span>
+												</div>
+											</div>
+											<div class="recruit-offer-date-item">
+												<span ng-style="{'display': ctrl.checkDisplayImageUsageEnd(ctrl.job.imageUsageNoLimit)}"
+													  ng-if="ctrl.job.imageUsageStart"
+													  style="font-family: HiraKakuPro-W6; font-size: 12px; color: #858b94; font-weight: bold;">終了日をご確認ください</span>
+												<span ng-style="{'display': ctrl.checkDisplayImageUsageEndOption(ctrl.job.imageUsageNoLimit)}"
+													  style="font-family: HiraKakuPro-W6; font-size: 12px; color: #858b94; font-weight: bold;">終了日をご入力ください</span>
+												<label ng-style="{'display': ctrl.checkDisplayImageUsageEnd(ctrl.job.imageUsageNoLimit)}"
+													   ng-if="ctrl.job.imageUsageNoLimit !== 1"
+													   class="recruit-offer-calendars__calendar mt10"
+													   style="padding-top: 8px; margin-top: 0">
+														<span style="font-size: 17px; font-weight: bold; margin-top: 17px;"
+															  ng-model="ctrl.job.imageUsageEnd"
+															  ng-bind="ctrl.job.imageUsageNoLimit != 6 ? ctrl.displayImageUsageEnd(ctrl.job.imageUsageNoLimit) : null | date:'yyyy/MM/dd'; ctrl.job.imageUsageStart ? ctrl.displayImageUsageEnd(ctrl.job.imageUsageNoLimit) : null | date:'yyyy/MM/dd'"></span>
+												</label>
+
+												<label ng-style="{'display': ctrl.checkDisplayImageUsageEndOption(ctrl.job.imageUsageNoLimit)}"
+													   ng-if="ctrl.job.imageUsageNoLimit !== 1"
+													   style="margin-top: 0"
+													   class="recruit-offer-calendars__calendar mt10">
+													<input
+															id="imageUsageEnd"
+															name="imageUsageEnd"
+															type="text"
+															class="form-control"
+															ng-class="ctrl.checkRequireImageUsageInput(ctrl.job.imageUsageNoLimit) ? 'error' : (ctrl.job.imageUsageStart) ? 'ok' : '' "
+															datepicker-popup="yyyy/MM/dd"
+															is-open="ctrl.imageUsageEndOpen"
+															ng-model="ctrl.job.imageUsageEnd"
+															ng-change="ctrl.imageUsageEndOn()"
+															min-date="ctrl.job.imageUsageStart ? ctrl.job.imageUsageStart : ctrl.workStartDate"
+															valid-date=""
+															placeholder="終了"
+															ng-required="ctrl.checkRequireImageUsageInput(ctrl.job.imageUsageNoLimit)"
+													/>
+													<button
+															type="button"
+															class="recruit-offer-dateinfo__calendar__btn"
+															ng-class="ctrl.checkRequireImageUsageInput(ctrl.job.imageUsageNoLimit) ? 'error' : (ctrl.job.imageUsageStart) ? 'ok' : '' "
+															ng-click="ctrl.datePicker($event, 'imageUsageEndOpen')">
+														<i class="glyphicon glyphicon-calendar"></i>
+													</button>
+												</label>
+											</div>
+										</div>
+										<div class="recruit-offer-box__td__row"
+											 ng-style="{'display': ctrl.showImageUsageWarning(ctrl.job.imageUsageNoLimit)}">
+											<span style="color: #da2647; font-weight: bold; font-size: 12px; font-family: HiraKakuPro-W3;">※「無期限」以外は日付をご入力ください</span>
+										</div>
+										<div class="recruit-offer-box__td__row"
+											 ng-if="ctrl.job.imageUsageNoLimit === 1">
+											<span style="color: #da2647; font-weight: bold; font-size: 12px; font-family: HiraKakuPro-W3;">
+												※プロダクション所属のキャストには「無期限」の設定はできません。<br>
+												※「無期限」での利用は、報酬額が大きく上がります。「無期限」での利用を希望する場合、相応の報酬設定をするようにしましょう。
+											</span>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li class="recruit-offer-box__list__item" ng-if="ctrl.job.copyrightedMatterialLimit == 1">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 ml0 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										著作物の利用場所</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">著作物の利用場所</div>
+											<div class="content-2">
+												著作物を使用する可能性がある場所を<br />
+												全て選択してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.offerFieldRequire.copyrightedUsingPlace">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<span ng-repeat="(key, value) in ctrl.informationPlaceValue" >
+										<input
+										type="checkbox"
+										id="{{key}}"
+										name="informationPlace"
+										ng-required="ctrl.informationPlaceRequired() && ctrl.offerFieldRequire.copyrightedUsingPlace"
+										ng-model="ctrl.informationPlace[key]"
+										ng-init="ctrl.informationPlace[key] = ctrl.isMatchInformationPlace(ctrl.job.informationPlace, value)"
+										ng-change="ctrl.informationPlaceSelect()"
+										/>
+										<label for="{{key}}" class='recruit-offer-radiosq__row__item'>{{value}}</label>
+									</span>
+								</div>
+								
+								<div class="recruit-offer-box__th step2 ml0" ng-if="ctrl.informationPlace[8] && ctrl.job.copyrightedMatterialLimit == 1" style="margin-top: 10px; margin-bottom: 10px;">著作物の利用場所（その他）</div>
+								<div class="recruit-offer-box__td" ng-if="ctrl.informationPlace[8] && ctrl.job.copyrightedMatterialLimit == 1">
+									<div class="recruit-offer-box__td__row">
+										<textarea
+										class="form-control"
+										ng-class="(ctrl.copyrightedMatterialPlaceDetailError || step2Form.copyrightedMatterialPlaceDetailError.$touched &amp;&amp; step2Form.copyrightedMatterialPlaceDetailError.$touched &amp;&amp; step2Form.copyrightedMatterialPlaceDetailError.$error.maxlength) ? 'error' : (ctrl.job.copyrightedMatterialPlaceDetail.length &gt; 0) ? 'text-ok' : '' "
+										type="text"
+										name="informationPlace" 
+										placeholder="その他を選択した方はこちら"
+										maxlength="80"
+										ng-change="ctrl.validateCopyrightedMatterialPlaceDetail()"
+										ng-model="ctrl.job.copyrightedMatterialPlaceDetail"
+										>
+										</textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<div><span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.copyrightedMatterialPlaceDetailError">機種依存文字や絵文字は使用できません。</span></div>
+										<div class="recruit-offer-box__count">
+											文字数：
+											<span class="recruit-offer-box__count__num">80</span>
+										</div>
+									</div>	
+									<!-- <textarea name="" id="" cols="30" rows="10" placeholder="その他を選択した場合はこちら"></textarea> -->
+								</div>
+							</li>
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 ml0 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										競合排他有無</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">競合排他有無</div>
+											<div class="content-2">
+												競合排他の有無を選択してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required" ng-if="ctrl.job.offerType == 3 || ctrl.job.offerType == 6">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<input
+									type="radio"
+									id="acceptSuggestionOn"
+									name="acceptSuggestion"
+									ng-value="1"
+									ng-model="ctrl.job.acceptsSuggestions"
+									ng-change="ctrl.checkContentionScopeError(ctrl.job.acceptsSuggestions)"
+									ng-required="ctrl.job.offerType == 3 || ctrl.job.offerType == 6"
+									/>
+									<label for="acceptSuggestionOn" class="recruit-offer-box__radio castOffer w30">あり</label>
+									
+									<input
+									type="radio"
+									id="acceptSuggestionOff"
+									name="acceptSuggestion"
+									ng-value="0"
+									ng-model="ctrl.job.acceptsSuggestions"
+									ng-change="ctrl.checkContentionScopeError(ctrl.job.acceptsSuggestions)"
+									ng-required="ctrl.job.offerType == 3 || ctrl.job.offerType == 6"
+									/>
+									<label for="acceptSuggestionOff" class="recruit-offer-box__radio castOffer w30">なし</label>
+								</div>
+								
+								<div class="recruit-offer-box__th step2 ml0" style="margin-top: 10px; margin-bottom: 10px;" ng-if="ctrl.job.acceptsSuggestions == 1">競合指定範囲</div>
+								<div class="recruit-offer-box__td" ng-if="ctrl.job.acceptsSuggestions == 1">
+									<div class="recruit-offer-box__td__row">
+										<textarea
+										type="text"
+										name="contentionScope"
+										ng-class="(ctrl.contentionScopeError || step2Form.contentionScope.$touched &amp;&amp; step2Form.contentionScope.$error.required || step2Form.contentionScope.$touched &amp;&amp; step2Form.contentionScope.$error.maxlength || ctrl.contentionScopeError) ? 'error' : (ctrl.job.contentionScope.length &gt; 0) ? 'text-ok' : ''"
+										ng-model="ctrl.job.contentionScope"
+										placeholder="ありを選択した方はこちら"
+										ng-change="ctrl.validateContentionScope()"
+										maxlength="300"
+										></textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.contentionScopeError">機種依存文字や絵文字は使用できません。</span>
+										<div class="recruit-offer-box__count">
+											文字数：
+											<span class="recruit-offer-box__count__num">300</span>
+										</div>
+									</div>
+								</div>
+							</li>
+
+							<li class="recruit-offer-box__list__item" ng-if="ctrl.job.acceptsSuggestions == 1">
+								<div class="recruit-offer-box__th step2 ml0" style="margin-top: 10px; margin-bottom: 10px;">競合排他期間</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-calendars">
+										<div class="recruit-offer-calendars-item--first">
+											<div style="font-family: HiraKakuPro-W6; font-size: 13px; color: #858b94; font-weight: bold">開始日をご入力ください</div>
+											<div style="display: flex; align-items: center">
+												<label for="calendar_imgs" class="recruit-offer-calendars__calendar">
+													<input
+															type="text"
+															placeholder="開始"
+															class="form-control"
+															ng-class="(step2Form.contentionStart.$touched &amp;&amp; step2Form.contentionStart.$error.required || step2Form.contentionStart.$error.pattern) ? 'error' : (ctrl.job.contentionStart) ? 'ok' : '' "
+															datepicker-popup="yyyy/MM/dd"
+															ng-model="ctrl.job.contentionStart"
+															is-open="ctrl.contentionStartOpen"
+															name="contentionStart"
+															min-date="ctrl.nowDate"
+															valid-date=""
+													/>
+													<button
+															type="button"
+															class="recruit-offer-dateinfo__calendar__btn"
+															ng-class="(step2Form.contentionStart.$touched &amp;&amp; step2Form.contentionStart.$error.required || step2Form.contentionStart.$error.pattern) ? 'error' : (ctrl.job.contentionStart) ? 'ok' : '' "
+															ng-click="ctrl.datePicker($event, 'contentionStartOpen')">
+														<i class="glyphicon glyphicon-calendar"></i>
+													</button>
+												</label>
+												<span class="recruit-offer-imgsdate__tilde">〜</span>
+											</div>
+										</div>
+										<div>
+											<div style="font-family: HiraKakuPro-W6; font-size: 13px; color: #858b94; font-weight: bold">終了日をご入力ください</div>
+											<label for="calendar_imgs2" class="recruit-offer-calendars__calendar">
+												<input
+														type="text"
+														placeholder="終了"
+														class="form-control"
+														ng-class="(step2Form.contentionEnd.$touched &amp;&amp; step2Form.contentionEnd.$error.required || step2Form.contentionEnd.$error.pattern) ? 'error' : (ctrl.job.contentionEnd) ? 'ok' : '' "
+														datepicker-popup="yyyy/MM/dd"
+														ng-model="ctrl.job.contentionEnd"
+														is-open="ctrl.contentionEndOpen"
+														name="contentionEnd"
+														min-date="ctrl.nowDate"
+														valid-date=""
+												/>
+												<button
+														type="button"
+														class="recruit-offer-dateinfo__calendar__btn"
+														ng-class="(step2Form.contentionEnd.$touched &amp;&amp; step2Form.contentionEnd.$error.required || step2Form.contentionEnd.$error.pattern) ? 'error' : (ctrl.job.contentionEnd) ? 'ok' : '' "
+														ng-click="ctrl.datePicker($event, 'contentionEndOpen')">
+													<i class="glyphicon glyphicon-calendar"></i>
+												</button>
+											</label>
+										</div>
+									</div><!-- recruit-offer-calendars -->
+								</div>
+							</li>
+
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step2 ml0 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show"
+										ng-click="ctrl.toggleTooltip($event)">
+										情報解禁日</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">情報解禁日</div>
+											<div class="content-2">
+												著作物を公に発表する日です。<br />
+												キャストの投稿や公言の目処にもなります。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__help recruit-offer-box__required" ng-if="ctrl.offerFieldRequire.informationReleaseDate">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-calendar">
+										<label for="calendar_imgs2" class="recruit-offer-calendar__calendar">
+											<input
+											type="text"
+											class="form-control"
+											ng-class="(step2Form.informationRelease.$touched &amp;&amp; step2Form.informationRelease.$error.required || step2Form.informationRelease.$error.pattern) ? 'error' : (ctrl.job.informationRelease) ? 'ok' : '' "
+											datepicker-popup="yyyy/MM/dd"
+											ng-model="ctrl.job.informationRelease"
+											is-open="ctrl.informationReleaseOpen"
+											name="informationRelease"
+											min-date="ctrl.nowDate"
+											valid-date=""
+											ng-required="ctrl.offerFieldRequire.informationReleaseDate"
+											/>
+											<button
+											type="button"
+											class="recruit-offer-dateinfo__calendar__btn"
+											ng-class="(step2Form.informationRelease.$touched &amp;&amp; step2Form.informationRelease.$error.required || step2Form.informationRelease.$error.pattern) ? 'error' : (ctrl.job.informationRelease) ? 'ok' : '' "
+											ng-click="ctrl.datePicker($event, 'informationReleaseOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+											</button>
+										</label>
+									</div>
+								</div>
+							</li>
+						</ul>
+					</div><!-- recruit-offer-box -->
+
+					<div class="recruit-offer-btn">
+						<div class="recruit-offer-btn__col1">
+							<a href="javascript:void(0)" class="recruit-offer-btn__back" ng-click="ctrl.draftAnd('back')">戻る</a>
+						</div>
+						<div class="recruit-offer-btn__col2">
+							<input
+							type="button"
+							class="recruit-offer-btn__save"
+							value="下書き保存"
+							ng-click="ctrl.draftAnd('no')"
+							ng-class="{disabled: step2Form.$invalid || ctrl.workDetailError}"
+							/>
+							<input
+							type="button"
+							class="recruit-offer-btn__next"
+							value="次へ"
+							ng-click="ctrl.draftAnd('go')"
+							ng-class="{disabled: step2Form.$invalid || ctrl.workDetailError || ctrl.workPlaceError || ctrl.workAddressError || ctrl.recruitmentNotesError || ctrl.inBadConditionError || ctrl.copyrightedMatterialPlaceDetailError || ctrl.contentionScopeError || (ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate)}"
+							ng-disabled="step2Form.$invalid || ctrl.workDetailError || ctrl.workPlaceError || ctrl.workAddressError || ctrl.recruitmentNotesError || ctrl.inBadConditionError || ctrl.copyrightedMatterialPlaceDetailError || ctrl.contentionScopeError || (ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate)"
+							/>
+						</div>
+					</div><!-- recruit-offer-btn -->
+
+				</form>
+			</div><!-- recruit-offer-block -->
+			<div class="gototop hidden">
+				<div class="gototop-area">
+					<a class="btn-link pc" href="/contact/" target="_blank">
+						<div class="gototop-area_content btn-fixed">
+							<img style="width: 24px; height: 18px" src="/images/client/icon_mail_green.png" />
+							<div><span class="gototop__text">お問い合わせ</span></div>
+						</div>
+					</a>
+					<a class="btn-link sp" ng-click="ctrl.draftAnd('back')">
+						<div class="gototop-area_content btn-fixed sp">
+							<img class="img-back" src="/images/client/icon_down_blue_black.png"/>
+							<div><span class="gototop__text" ng-click="ctrl.draftAnd('back')">戻る</span></div>
+						</div>
+					</a>
+					<a class="btn-link" 
+						ng-click="ctrl.draftAnd('no')"
+					>
+						<div class="gototop-area_content btn-fixed">
+							<img class="pc" style="width: 20px; height: 18px" src="/images/client/icon-down.png"/>
+							<img class="sp" src="/images/client/icon-down-grey.png"/>
+							<div>
+								<span class="gototop__text">下書き保存</span>
+							</div>
+						</div>
+					</a>
+					<a class="btn-link"
+					   ng-click="!(step2Form.$invalid || ctrl.recruitmentAgeInValid || ctrl.workDetailError || ctrl.workPlaceError || ctrl.workAddressError || ctrl.recruitmentNotesError || ctrl.inBadConditionError || ctrl.copyrightedMatterialPlaceDetailError || ctrl.contentionScopeError || (ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate)) && ctrl.draftAnd('go')"
+					   ng-disabled="step2Form.$invalid || ctrl.recruitmentAgeInValid || ctrl.workDetailError || ctrl.workPlaceError || ctrl.workAddressError || ctrl.recruitmentNotesError || ctrl.inBadConditionError || ctrl.copyrightedMatterialPlaceDetailError || ctrl.contentionScopeError"
+					>
+						<div class="gototop-area_content-next btn-fixed" ng-class="{disabled: step2Form.$invalid || ctrl.recruitmentAgeInValid || ctrl.workDetailError || ctrl.workPlaceError || ctrl.workAddressError || ctrl.recruitmentNotesError || ctrl.inBadConditionError || ctrl.contentionScopeError || ctrl.copyrightedMatterialPlaceDetailError || (ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate)}">
+							<img class="pc" src="/images/client/icon_arrow_ltr_white.png"/>
+							<img class="sp" ng-if="step2Form.$invalid || ctrl.workDetailError || ctrl.workPlaceError || ctrl.workAddressError || (ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate) || ctrl.contentionScopeError || ctrl.copyrightedMatterialPlaceDetailError" style="transform: rotate(-90deg);" src="/images/client/icon_down_blue_black.png"/>
+							<img class="sp" ng-if="!(step2Form.$invalid || ctrl.workDetailError || ctrl.workPlaceError || ctrl.workAddressError || (ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate) || ctrl.contentionScopeError || ctrl.copyrightedMatterialPlaceDetailError)" src="/images/client/icon_more_green.png"/>
+							<div>
+								<span style="color: #fff;" class="gototop__text-next" ng-class="{disabled: step2Form.$invalid || (ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate) || ctrl.workDetailError || ctrl.workPlaceError || ctrl.workAddressError || ctrl.contentionScopeError || ctrl.copyrightedMatterialPlaceDetailError}">次へ</span>
+							</div>
+						</div>
+					</a>
+				</div>
+				<a ng-click="ctrl.goToTop()" id="btn-gotoTop" class="btn-gototop pc"></a>
+			</div>
+		</article>
+
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

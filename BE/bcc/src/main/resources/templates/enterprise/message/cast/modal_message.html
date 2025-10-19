@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>モーダル　メッセージ送受信｜プロダクション機能</title>
+		<link rel="stylesheet" href="/css/enterprise/style.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+	</head>
+	<body>
+		<th:block th:fragment="message">
+			<script type="text/ng-template" id="message" >
+				<div class="area-modal area-modal--nopadding">
+					<div class="area-modalmessage">
+						<div class="area-modal__head">      
+							<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+							<!--/*<p class="area-modalmessage__label area-modalmessage__label--boshu">募集</p>*/-->
+							<h2 class="area-messagearea__h">{{ctrl.cast.name}}</h2>
+						</div>
+
+						<div class="prt-messagearea" ng-if="ctrl.messages.length > 0">
+							<div class="prt-messagepost" ng-repeat="message in ctrl.messages" ng-class="{'prt-messagepost--rtl': ctrl.isSender(message), 'prt-messagepost--ltr': !ctrl.isSender(message)}" ng-if="message.hasRead">
+								<!--/* for attached */-->
+								<div class="prt-messagepost__wrap" ng-if="message.attached != null">
+									<div class="prt-messagepost__thumb" th:if="${session.img}" ng-if="ctrl.isSender(message)" th:style="|background-image: url(${session.img})|"></div>
+									<div class="prt-messagepost__thumb" th:if="!${session.img}" ng-if="ctrl.isSender(message)" style="background-image: url('/images/client/icon_noImage_register.png')"></div>
+									<div class="prt-messagepost__thumb" ng-if="!ctrl.isSender(message)" ng-style="{'background-image': 'url(\'' + ctrl.changeUrlImageToIcon(ctrl.cast.image) + '\')'}"></div>
+									<div class="prt-messagepost__content">
+										<p class="prt-messagepost__message" ng-if="message.hasPicture">
+											<img class="prt-messagepost__date" src="/uploaded/common-message/{{message.id}}/{{message.attached}}" alt=""/>
+										</p>
+										<p class="prt-messagepost__message" ng-if="message.hasPdf">
+											<a th:href="@{${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.Messages).MESSAGE_UPLOAD_DIRECTORY} + '{{message.id}}/{{message.attached}}'}" style="display: inline-grid;" target="_blank">
+												<img class="img-block" style="width: 100px;" src="/images/icon_pdf.png" alt=""/>
+											</a>
+										</p>
+									</div>
+								</div>
+								<!--/* for message */-->
+								<div class="prt-messagepost__wrap" ng-if="message.message != null &amp;&amp; message.message != ''">
+									<div class="prt-messagepost__thumb" th:if="${session.img}" ng-if="ctrl.isSender(message)" th:style="|background-image: url(${session.img})|"></div>
+									<div class="prt-messagepost__thumb" th:if="!${session.img}" ng-if="ctrl.isSender(message)" style="background-image: url('/images/client/icon_noImage_register.png')"></div>
+									<div class="prt-messagepost__thumb" ng-if="!ctrl.isSender(message)" ng-style="{'background-image': 'url(\'' + ctrl.changeUrlImageToIcon(ctrl.cast.image) + '\')'}"></div>
+									<div class="prt-messagepost__content">
+										<p class="prt-messagepost__message" ng-bind-html="message.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></p>
+									</div>
+								</div>
+								<p class="prt-messagepost__date">{{message.createdAt | date:'yyyy/M/d HH:mm'}}</p>
+							</div><!-- .prt-messagepost -->
+
+							<div class="prt-messagepost">
+								<div class="prt-messagepost__wrap">
+									<div class="prt-newpostline">
+										<div class="prt-newpostline__message" ng-if="ctrl.hasUnreadMessage"><span>新着メッセージ</span></div>
+									</div><!-- .prt-newpostline -->
+								</div>
+							</div><!-- .prt-messagepost -->
+
+							<div class="prt-messagepost" ng-repeat="message in ctrl.messages" ng-class="{'prt-messagepost--rtl': ctrl.isSender(message), 'prt-messagepost--ltr': !ctrl.isSender(message)}" ng-if="!message.hasRead">
+								<!--/* for attached */-->
+								<div class="prt-messagepost__wrap" ng-if="message.attached != null">
+									<div class="prt-messagepost__thumb" th:if="${session.img}" ng-if="ctrl.isSender(message)" th:style="|background-image: url(${session.img})|"></div>
+									<div class="prt-messagepost__thumb" th:if="!${session.img}" ng-if="ctrl.isSender(message)" style="background-image: url('/images/client/icon_noImage_register.png')"></div>
+									<div class="prt-messagepost__thumb" ng-if="!ctrl.isSender(message)" ng-style="{'background-image': 'url(\'' + ctrl.changeUrlImageToIcon(ctrl.cast.image) + '\')'}"></div>
+									<div class="prt-messagepost__content">
+										<p class="prt-messagepost__message" ng-if="message.attached != null &amp;&amp; message.hasPicture">
+											<img class="prt-messagepost__date" src="/uploaded/common-message/{{message.id}}/{{message.attached}}" alt=""/>
+										</p>
+										<p class="prt-messagepost__message" ng-if="message.attached != null &amp;&amp; message.hasPdf">
+											<a th:href="@{${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.Messages).MESSAGE_UPLOAD_DIRECTORY} + '{{message.id}}/{{message.attached}}'}" style="display: inline-grid;" target="_blank">
+												<img class="img-block" style="width: 100px;" src="/images/icon_pdf.png" alt=""/>
+											</a>
+										</p>
+									</div>
+								</div>
+
+								<!--/* for message */-->
+								<div class="prt-messagepost__wrap" ng-if="message.message != null &amp;&amp; message.message != ''">
+									<div class="prt-messagepost__thumb" th:if="${session.img}" ng-if="ctrl.isSender(message)" th:style="|background-image: url(${session.img})|"></div>
+									<div class="prt-messagepost__thumb" th:if="!${session.img}" ng-if="ctrl.isSender(message)" style="background-image: url('/images/client/icon_noImage_register.png')"></div>
+									<div class="prt-messagepost__thumb" ng-if="!ctrl.isSender(message)" ng-style="{'background-image': 'url(\'' + ctrl.changeUrlImageToIcon(ctrl.cast.image) + '\')'}"></div>
+									<div class="prt-messagepost__content">
+										<p class="prt-messagepost__message" ng-bind-html="message.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></p>
+									</div>
+								</div>
+
+								<p class="prt-messagepost__date">{{message.createdAt | date:'yyyy/M/d H:mm'}}</p>
+							</div><!-- .prt-messagepost -->
+						</div><!-- .prt-messagearea -->
+
+						<!--/* メッセージなし */-->
+						<div class="prt-messagearea" ng-if="ctrl.messages.length == 0">
+							<div class="prt-messagepost">
+								<div class="prt-messagepost__wrap">
+									<div class="prt-newpostline">
+										<div class="prt-newpostline__message"><span>メッセージはありません</span></div>
+									</div><!-- .prt-newpostline -->
+								</div>
+							</div><!-- .prt-messagepost -->
+						</div>
+
+						<div action="" class="area-messageinput modal_message area-messageinput--message">
+							<div class="prt-messageinputbnrs prt-messageinputbnrs__flex">
+								<ul class="prt-messageinputbnrs prt-messageinputbnrs--message">
+									<li class="prt-messageinputbnrs__item prt-messageinputbnrs__item--file">
+										<bootstrap-file-field ng-model="ctrl.tmp.img" style="padding:0px !important;" th:attr="max-size=5242880, content-types='jpeg,jpg,gif,png,pdf'" name="picture" preview="preview" for="picture" onclick=""
+															  ng-style="{'pointerEvents': (ctrl.sendMessage) ? 'none' : 'auto'}"
+										>
+											<a href="javascript:void(0);" class="prt-messageinputbnrs__bnr prt-messageinputbnrs__bnr--w150 upload_file_button"
+											   ng-style="{ 'background-color': (ctrl.sendMessage) ? '#ccc' : '#1faede'}"
+											>
+												<div class="upload_menutips">
+													<span class="menutips_content">送信できるファイル形式は、10MB以下の</span> <br/>
+													<span class="menutips_content">jpg、gif、png、pdf、txt、doc、xls、ppt、zipです。</span><br/>
+													<span class="menutips_content">ファイルとメッセージは別々に送信してください。</span>
+												</div>
+												<span class="prt-messageinputbnrs__btn">ファイルを送る</span>
+											</a>
+											<input type="file" id="picture" style="display:none;" onchange="$('#upload_img').text($(this).val())" ng-disabled="ctrl.sendMessage" />
+										</bootstrap-file-field>
+										<div class="prt-messageinputbnrs__uppedimg--message" ng-class="{'prt-messageinputbnrs__uppedimg' : ctrl.tmp.img != null}">
+											<p ng-show="ctrl.tmp.img" id="upload_img" style="display: inline-block; margin: 0;"></p>
+											<a ng-if="ctrl.tmp.img" ng-click="ctrl.removeImage()" class="prt-messageinputbnrs__uppedimg__close"></a>
+										</div>
+									</li>
+									<li class="prt-messageinputbnrs__item">
+										<a href="javascript:void(0);" class="message-input__item1__input aiueo message-input__item1__input--relative">
+											<input id="urlArea" type="text" placeholder="リンクURLを入力" style="display: none;" ng-model="ctrl.tmp.messageUrl" ng-keypress="ctrl.addUrlMessage($event.keyCode)" />
+										</a>
+										<a id="urlAreaInsert" style="display: none;" href="javascript:void(0);" class="message-input__item1__input--btn" ng-click="ctrl.addUrlMessage(13)">挿入</a>
+									</li>
+								</ul><!-- .prt-messageinputbnrs -->
+
+								<div class="area-messageinput__template area-messageinput__template--message">
+									<div class="area-messageinput__template__link">
+										<a href="/enterprise/setting#link-message" class="area-messageinput__template__link__setting">テンプレートの編集はこちら</a>
+									</div>
+									<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w340 pc">
+										<select id="" name="" ng-model="ctrl.tmp.template" ng-options="template.template as template.title for template in ctrl.templates" ng-change="ctrl.selectTemplate()" ng-init="ctrl.template = null" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" tabindex="1"
+												ng-disabled="ctrl.tmp.img"
+												ng-style="{ 'background-color' : (ctrl.tmp.img) ? '#efefef' : '' }"
+										>
+											<option value="">メッセージテンプレートを選択してください</option>
+										</select>
+									</label>
+									<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w100 sp">
+										<select id="" name="" ng-model="ctrl.tmp.template" ng-options="template.template as template.title for template in ctrl.templates" ng-change="ctrl.selectTemplate()" ng-init="ctrl.template = null" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" tabindex="1"
+												ng-disabled="ctrl.tmp.img"
+												ng-style="{ 'background-color' : (ctrl.tmp.img) ? '#efefef' : '' }"
+										>
+											<option value="">メッセージテンプレートを選択</option>
+										</select>
+									</label>
+								</div>
+							</div>
+
+							<div class="area-messageinput__textarea">
+								<textarea ng-model="ctrl.sendMessage" required="required" eb-caret="ctrl.messageCaret" placeholder="メッセージを入力してください"
+									  ng-disabled="ctrl.tmp.img"
+									  ng-readonly="ctrl.tmp.img"
+									  ng-style="{ 'background-color' : (ctrl.tmp.img) ? '#efefef' : '' }"
+								></textarea>
+							</div>
+
+							<div class="area-messageinput__submit" ng-class="{'area-messageinput__submit--disabled' : (ctrl.sendMessage == null &amp;&amp; ctrl.tmp.img == null)}">
+								<input type="button" value="送信する" ng-click="ctrl.send()" />
+							</div>
+						</div><!-- .area-messageinput -->
+					</div><!-- .area-modalmessage -->
+				</div><!-- .area-modal -->
+			</script>
+		</th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

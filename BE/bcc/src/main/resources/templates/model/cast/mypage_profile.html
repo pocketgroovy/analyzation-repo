@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout_custom}" th:with="active='mypage'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/mypage-profile.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='MypageProfileController as ctrl' th:attr="ng-init='ctrl.init('+${auth}+','+${modelOne}+','+${skill}+','+${skillGenre}+','+${registCnt}+ ',' +${extendWebsites} + ');'" >
+
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<th:block th:include="model/cast/cast_mypage_modal :: share_modal" />
+
+			<div ng-controller='NavigationController as ctrl'>
+
+				<header class="area-header" th:attr="ng-init='ctrl.auth='+${auth}" ng-cloak="">
+					<!-- ▼ログイン前に表示させる部分 -->
+					<div class="area-header__loginbefore" ng-if="!ctrl.auth">
+						<img src="/images/model/logo_black_small.png" alt="クラウドキャスティング" class="area-header__loginbefore__logo" ng-click="ctrl.pageChange('/cast/login-form/')" />
+					</div><!-- area-header__loginbefore -->
+
+					<!-- ▼ログイン後に表示させる部分 -->
+					<div class="area-header__loginafter max-width" ng-if="ctrl.auth">
+						<img src="/images/model/logo_black_small.png" alt="クラウドキャスティング" class="area-header__loginafter__logo" ng-click="ctrl.pageChange('/cast/top/')" />
+						<ul class="area-header__loginafter__list">
+							<li class="area-header__loginafter__list__item todo" style="display: none;">
+								<a href="javascript:void(0);" ng-click="ctrl.pageChange('/cast/mypage/')"><span>TODO</span></a>
+							</li>
+							<li class="area-header__loginafter__list__item mypage">
+								<a href="javascript:void(0);" ng-click="ctrl.pageChange('/cast/mypage/')"><span>MYPAGE</span></a>
+							</li>
+							<li class="area-header__loginafter__list__item message">
+								<a href="javascript:void(0);" ng-click="ctrl.pageChange('/cast/message/')"><span>MESSAGE</span>
+									<span class="header-badge ng-binding ng-scope" ng-if="(ctrl.auth.itemCount.unreadMessages + ctrl.auth.itemCount.unreadOfferMessage) &gt; 0">{{ctrl.auth.itemCount.unreadMessages + ctrl.auth.itemCount.unreadOfferMessage}}</span></a>
+							</li>
+							<li class="area-header__loginafter__list__item menu">
+								<a href="javascript:void(0);" ng-click="ctrl.toggleMenu()"><span>MENU</span></a>
+							</li>
+						</ul>
+					</div><!-- area-header__loginafter -->
+				</header><!-- area-header -->
+				<!-- /.header -->
+
+				<div class="sidemenu" ng-show="ctrl.sideNavFlag" ng-init="ctrl.initBankAccount(ctrl.auth.profileCode)" ng-cloak="">
+					<div class="sidemenu__inner">
+						<div class="sidemenu__head">
+							<div class="sidemenu__thumb usrimg_c" style="background-image: url('{{ctrl.auth.imagePath}}')"></div>
+							<div class="sidemenu__prof">
+								<p class="sidemenu__prof__name">{{ctrl.auth.nickname}}さん</p>
+								<p class="sidemenu__prof__id">プロフィールコード：<br />{{ctrl.auth.profileCode}}</p>
+							</div>
+							<a href="javascript:void(0)" class="sidemenu__close" ng-click="ctrl.toggleMenu()"></a>
+						</div><!-- sidemenu__head -->
+						<th:block th:include="model/cast/cast_mypage_modal :: share_modal" />
+						<div class="sidemenu__url"><a href="javascript:void(0)" ng-click="ctrl.openShareModal(ctrl.auth.profileCode)">オファー受付URLを発行する</a></div>
+						<ul class="sidemenu__list">
+							<li class="sidemenu__list__item"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/top')">トップ</a></li>
+							<li class="sidemenu__list__item"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/mypage')">マイページ</a></li>
+							<li class="sidemenu__list__item"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/mypage/profile')">プロフィール確認</a></li>
+							<li class="sidemenu__list__item"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/message')">メッセージ</a><span class="sidemenu__badge" ng-if="(ctrl.auth.itemCount.unreadMessages + ctrl.auth.itemCount.unreadOfferMessage) &gt; 0">{{ctrl.auth.itemCount.unreadMessages + ctrl.auth.itemCount.unreadOfferMessage}}</span></li>
+							<li class="sidemenu__list__item"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/history')">あなたの出演履歴</a></li>
+							<li class="sidemenu__list__item" ng-show="ctrl.isDisplayPaymentRecord" ng-init="ctrl.initDisplayPaymentRecord()"><a href="/cast/payment/receipt" target="_blank">支払調書を確認する</a></li>
+							<li class="sidemenu__list__item"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/notice')">お知らせ一覧</a></li>
+							<li class="sidemenu__list__item"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/setting')">各種設定</a></li>
+							<li class="sidemenu__list__item"><a href="https://cast-guide.cloudcasting.jp/" target="_blank">ヘルプ・ご利用ガイド</a></li>
+							<li class="sidemenu__list__item"><a href="/cast/support" target="_blank">お問い合せ</a></li>
+							<li class="sidemenu__list__item"><a href="javascript:void(0)" class="sidemenu__logout" ng-click="ctrl.pageChange('/cast/logout')">ログアウト</a></li>
+						</ul>
+						<div class="sidemenu__alert" ng-if="!ctrl.auth.agencyCode &amp;&amp; (ctrl.auth.itemCount.receivedJobs + ctrl.auth.itemCount.receivedOffers) &gt; 0 &amp;&amp; !ctrl.hasBankAccount">
+							<a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/bank')"><span>振込口座の設定へ</span></a>
+						</div>
+					</div>
+					<!-- <a href="javascript:void(0)" class="sidemenu__logout" ng-click="ctrl.pageChange('/cast/logout')"><span>ログアウト</span></a> -->
+				</div><!-- sidemenu -->
+			</div>
+
+			<div class="area-all area-all--padding-left0">
+				<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.10.0/css/lightbox.min.css" />
+				<div class="area-pc pc" ng-cloak="">
+					<div class="mypage-castprof-container">
+						<div class="mypage-castprof-container__inner" ng-cloak="">
+							<!--/* [プロフィール]を選択 */-->
+							<div class="mypage-castprof-main" ng-show="ctrl.contentType == 1">
+								<div class="mypage-castprof-headtab" ng-cloak="">
+									<div class="mypage-castprof-headtab__flex">
+										<p class="mypage-castprof-headtab__text">公開中のプロフィールが確認できます</p>
+										<p class="mypage-castprof-headtab__btn"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')">マイページへ</a></p>
+									</div>
+									<ul class="mypage-castprof-headtab__list" >
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 1}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 1">TOP</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 4}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 4">SKILL</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 2}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 2">PHOTO</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 3}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 3">LIMITED</a></li>
+									</ul>
+								</div><!-- mypage-castprof-headtab -->
+
+								<div class="mypage-castprof-wrap">
+									<ul class="mypage-castprof-upimg">
+										<li class="mypage-castprof-upimg__item usrimg_s"><a ng-href="{{ctrl.model.bmsImageHash1}}" ng-style="{'background-image': 'url({{ctrl.model.bmsImageHash1}})'}" data-lightbox="pc"></a><span class="mypage-castprof-upimg__zoom"></span></li>
+										<li class="mypage-castprof-upimg__item usrimg_s" ng-if="ctrl.model.image2 != null"><a ng-href="{{ctrl.model.image2}}" ng-style="{'background-image': 'url({{ctrl.model.image2}})'}" data-lightbox="pc"></a><span class="mypage-castprof-upimg__zoom"></span></li>
+										<li class="mypage-castprof-upimg__item usrimg_s" ng-if="ctrl.model.image3"><a ng-href="{{ctrl.model.image3}}" ng-style="{'background-image': 'url({{ctrl.model.image3}})'}" data-lightbox="pc"></a><span class="mypage-castprof-upimg__zoom"></span></li>
+										<li class="mypage-castprof-upimg__item usrimg_s" ng-if="ctrl.model.image4"><a ng-href="{{ctrl.model.image4}}" ng-style="{'background-image': 'url({{ctrl.model.image4}})'}" data-lightbox="pc"></a><span class="mypage-castprof-upimg__zoom"></span></li>
+									</ul><!-- .mypage-castprof-upimg -->
+
+									<!--/* 活動経験 */-->
+									<h2 class="mypage-castprof-lv2h">{{ctrl.model.name}}のプロフィール略歴</h2>
+									<div class="mypage-castprofile">
+										<p class="mypage-castprofile__title" ng-if="ctrl.model.catchCopy != null &amp;&amp; ctrl.model.catchCopy != ''">{{ctrl.model.catchCopy}}</p>
+										<div class="mypage-castprofile__flex">
+											<div class="mypage-castprofile__text" ng-bind-html="ctrl.model.myAppeal | nl2br" ng-if="ctrl.model.myAppeal != null &amp;&amp; ctrl.model.myAppeal != ''">
+											</div>
+											<!--/* 動画 */-->
+											<div class="pubprof-bio__media" th:if="${youtubeUrl != null and youtubeUrl != ''}">
+												<iframe width="320" height="180" th:src="|https://www.youtube.com/embed/${youtubeUrl}|" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="true"></iframe>
+											</div>
+										</div>
+									</div>
+
+									<h2 class="mypage-castprof-lv2h">{{ctrl.model.name}}のスキル</h2>
+									<ul class="mypage-castprof-skillset" ng-init="ctrl.registCnt &gt; 0">
+										<li class="mypage-castprof-skillset__item" ng-repeat="item in ctrl.skill" >
+											<div class="mypage-castprof-skillset__label"><span>{{ctrl.whichGenreName(item.skillGenreId)}}</span></div>
+											<p class="mypage-castprof-skillset__title">{{item.title}}</p>
+											<div class="mypage-castprof-skillset-table">
+												<div class="mypage-castprof-skillset-table__row">
+													<p class="mypage-castprof-skillset-table__th">参考報酬</p>
+													<p class="mypage-castprof-skillset-table__td" ng-if="item.referencePrice &gt; 0">{{item.referencePrice | number}}円〜</p>
+													<p class="mypage-castprof-skillset-table__td" ng-if="!(item.referencePrice &gt; 0)">0</p>
+												</div>
+												<div class="mypage-castprof-skillset-table__row">
+													<p class="mypage-castprof-skillset-table__th ">内容</p>
+													<p class="mypage-castprof-skillset-table__td noborder" ng-bind-html="item.detail | nl2br"></p>
+												</div>
+											</div>
+										</li>
+									</ul><!-- .mypage-castprof-skillset -->
+									<p class="mypage-skillset-more"><a href="#" ng-click="ctrl.contentType = 4">もっと見る</a></p>
+
+									<!--/* 出演実績 */-->
+									<h2 class="mypage-castprof-lv2h" ng-if="ctrl.model.performance">{{ctrl.model.name}}の出演実績</h2>
+									<div class="mypage-castprof-exp2" ng-if="ctrl.model.performance" ng-init="ctrl.openWatchMore = false">
+										<p class="mypage-castprof-exp2__text" ng-class="ctrl.openWatchMore ? '' : 'textclose' " ng-bind-html="ctrl.model.performance | nl2br" ng-cloak=""></p>
+										<a href="javascript:void(0);" class="mypage-castprof-exp2__more" ng-if="!ctrl.openWatchMore" ng-click="ctrl.openWatchMore = true">すべて表示する</a>
+										<a href="javascript:void(0);" class="mypage-castprof-exp2__more linkopen" ng-if="ctrl.openWatchMore" ng-click="ctrl.openWatchMore = false">閉じる</a>
+									</div><!-- mypage-castprof-exp2 -->
+								</div>
+							</div>
+
+							<!--/* 画像タブ */-->
+							<div class="mypage-castprof-main" ng-show="ctrl.contentType == 2">
+								<div class="mypage-castprof-headtab" ng-cloak="">
+									<div class="mypage-castprof-headtab__flex">
+										<p class="mypage-castprof-headtab__text">公開中のプロフィールが確認できます</p>
+										<p class="mypage-castprof-headtab__btn"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')">マイページへ</a></p>
+									</div>
+									<ul class="mypage-castprof-headtab__list" >
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 1}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 1">TOP</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 4}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 4">SKILL</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 2}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 2">PHOTO</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 3}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 3">LIMITED</a></li>
+									</ul>
+								</div><!-- mypage-castprof-headtab -->
+
+								<div class="mypage-castprof-wrap">
+									<div class="mypage-castprof-btnflex">
+										<h2 class="mypage-castprof-lv2h">PHOTO</h2>
+										<p class="mypage-castprof-orange-btn"><a href="javascript:void(0);" ng-click="ctrl.changePage('cast/profile/image')">写真の編集</a></p>
+									</div>
+									<ul class="mypage-castprof-photolist">
+										<li class="mypage-castprof-photolist__item usrimg_s"><a ng-href="{{ctrl.model.bmsImageHash1}}" ng-style="{'background-image': 'url({{ctrl.model.bmsImageHash1Small}})'}" data-lightbox="pc"></a><span class="mypage-castprof-photolist__zoom"></span></li>
+										<li class="mypage-castprof-photolist__item usrimg_s" ng-if="ctrl.model.image2 != null"><a ng-href="{{ctrl.model.image2}}" ng-style="{'background-image': 'url({{ctrl.model.image2Small}})'}" data-lightbox="pc"></a><span class="mypage-castprof-photolist__zoom"></span></li>
+										<li class="mypage-castprof-photolist__item usrimg_s" ng-if="ctrl.model.image3"><a ng-href="{{ctrl.model.image3}}" ng-style="{'background-image': 'url({{ctrl.model.image3Small}})'}" data-lightbox="pc"></a><span class="mypage-castprof-photolist__zoom"></span></li>
+										<li class="mypage-castprof-photolist__item usrimg_s" ng-if="ctrl.model.image4"><a ng-href="{{ctrl.model.image4}}" ng-style="{'background-image': 'url({{ctrl.model.image4Small}})'}" data-lightbox="pc"></a><span class="mypage-castprof-photolist__zoom"></span></li>
+									</ul><!-- .mypage-castprof-photolist -->
+								</div>
+							</div><!-- mypage-castprof-main -->
+
+							<!--/* [限定情報]選択 */-->
+							<div class="mypage-castprof-main" ng-if="ctrl.contentType == 3">
+								<div class="mypage-castprof-headtab" ng-cloak="">
+									<div class="mypage-castprof-headtab__flex">
+										<p class="mypage-castprof-headtab__text">公開中のプロフィールが確認できます</p>
+										<p class="mypage-castprof-headtab__btn"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')">マイページへ</a></p>
+									</div>
+									<ul class="mypage-castprof-headtab__list" >
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 1}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 1">TOP</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 4}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 4">SKILL</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 2}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 2">PHOTO</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 3}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 3">LIMITED</a></li>
+									</ul>
+								</div><!-- mypage-castprof-headtab -->
+
+								<div class="mypage-castprof-wrap">
+									<h2 class="mypage-castprof-lv2h">クライアントからの評価</h2>
+									<div class="mypage-castprof-score">
+										<div class="mypage-castprof-score__rate">
+											<img style="width: 36px; height: auto; vertical-align: middle;" ng-src="/images/model/icon_score.png" alt="スコア"/>&nbsp;&nbsp;&nbsp;&nbsp;
+											<span class="mypage-castprof-score__rate__star {{ctrl.getEvaluationClass(ctrl.model)}}"></span>
+										</div>
+										<p class="mypage-castprof-score__text" ng-if="!ctrl.model.averageEvaluation">※出演後クライアントからの評価により<span class="star">★</span>が付きます</p>
+									</div><!-- mypage-castprof-score -->
+
+									<div class="mypage-castprof-btnflex">
+										<h2 class="mypage-castprof-lv2h">限定情報</h2>
+										<p class="mypage-castprof-orange-btn"><a  ng-click="ctrl.changePageWithAnchor('/cast/profile/profile#setting-limited')">限定情報の編集</a></p>
+									</div>
+
+									<div class="mypage-castprof-limited">
+										<p class="mypage-castprof-limited__text">※限定情報は、クラウドキャスティングに登録する事業者のみに公開されます</p>
+										<ul class="mypage-castprof-limited__list">
+											<li class="mypage-castprof-limited__list__item">
+												<div class="mypage-castprof-limited__th">未婚・既婚：</div>
+												<div class="mypage-castprof-limited__td" ng-if="ctrl.model.hasMarriage != null">{{ctrl.hasMarriage(ctrl.model.hasMarriage)}}</div>
+												<div class="mypage-castprof-limited__td" ng-if="ctrl.model.hasMarriage == null">---</div>
+											</li>
+											<li class="mypage-castprof-limited__list__item">
+												<div class="mypage-castprof-limited__th">子供：</div>
+												<div class="mypage-castprof-limited__td" ng-if="ctrl.model.hasChild != null">{{ctrl.booleanToString(ctrl.model.hasChild)}}</div>
+												<div class="mypage-castprof-limited__td" ng-if="ctrl.model.hasChild == null">---</div>
+											</li>
+											<li class="mypage-castprof-limited__list__item">
+												<div class="mypage-castprof-limited__th">体重：</div>
+												<div class="mypage-castprof-limited__td" ng-if="ctrl.model.weight">{{ctrl.model.weight}}kg</div>
+												<div class="mypage-castprof-limited__td" ng-if="!ctrl.model.weight">--- kg</div>
+											</li>
+											<li class="mypage-castprof-limited__list__item">
+												<div class="mypage-castprof-limited__th">スリーサイズ：</div>
+												<div class="mypage-castprof-limited__td">
+													<span>B {{ctrl.model.bust > 0 ? ctrl.model.bust : "--- "}}cm  </span>
+													<span>W {{ctrl.model.waist > 0 ? ctrl.model.waist : "--- "}}cm  </span>
+													<span>H {{ctrl.model.hip > 0 ? ctrl.model.hip : "--- "}}cm</span>
+												</div>
+											</li>
+											<li class="mypage-castprof-limited__list__item">
+												<div class="mypage-castprof-limited__th">靴のサイズ：</div>
+												<div class="mypage-castprof-limited__td" ng-if="ctrl.model.shoeSize">{{ctrl.model.shoeSize}}cm</div>
+												<div class="mypage-castprof-limited__td" ng-if="!ctrl.model.shoeSize">--- cm</div>
+											</li>
+											<li class="mypage-castprof-limited__list__item">
+												<div class="mypage-castprof-limited__th">所属プロダクション：</div>
+												<div class="mypage-castprof-limited__td">{{ctrl.productionCheck(ctrl.model.productionAffiliation)}}</div>
+											</li>
+										</ul>
+									</div><!-- mypage-castprof-limited -->
+								</div>
+							</div>
+
+							<div class="mypage-castprof-main" ng-show="ctrl.contentType == 4">
+
+								<div class="mypage-castprof-headtab" ng-cloak="">
+									<div class="mypage-castprof-headtab__flex">
+										<p class="mypage-castprof-headtab__text">公開中のプロフィールが確認できます</p>
+										<p class="mypage-castprof-headtab__btn"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')">マイページへ</a></p>
+									</div>
+									<ul class="mypage-castprof-headtab__list" >
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 1}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 1">TOP</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 4}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 4">SKILL</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 2}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 2">PHOTO</a></li>
+										<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 3}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 3">LIMITED</a></li>
+									</ul>
+								</div><!-- mypage-castprof-headtab -->
+
+								<div class="mypage-castprof-wrap">
+									<div class="mypage-castprof-btnflex">
+										<h2 class="mypage-castprof-lv2h">SKILL</h2>
+										<p class="mypage-castprof-orange-btn"><a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.changePage('/cast/skilllist')">スキル設定</a></p>
+									</div>
+									<ul class="mypage-castprof-skillset" ng-if="ctrl.registCnt > 0">
+										<li class="mypage-castprof-skillset__item" ng-repeat="item in ctrl.skill" >
+											<div class="mypage-castprof-skillset__label"><span>{{ctrl.whichGenreName(item.skillGenreId)}}</span></div>
+											<p class="mypage-castprof-skillset__title">{{item.title}}</p>
+											<div class="mypage-castprof-skillset-table">
+												<div class="mypage-castprof-skillset-table__row">
+													<p class="mypage-castprof-skillset-table__th">参考報酬</p>
+													<p class="mypage-castprof-skillset-table__td" ng-if="item.referencePrice &gt; 0">{{item.referencePrice | number}}円〜</p>
+													<p class="mypage-castprof-skillset-table__td" ng-if="!(item.referencePrice &gt; 0)">0</p>
+												</div>
+												<div class="mypage-castprof-skillset-table__row">
+													<p class="mypage-castprof-skillset-table__th">内容</p>
+													<p class="mypage-castprof-skillset-table__td" ng-bind-html="item.detail | nl2br"></p>
+												</div>
+												<div class="mypage-castprof-skillset-table__row">
+													<p class="mypage-castprof-skillset-table__th">期間</p>
+													<p class="mypage-castprof-skillset-table__td">{{item.period}}</p>
+												</div>
+												<div class="mypage-castprof-skillset-table__row">
+													<p class="mypage-castprof-skillset-table__th">実績</p>
+													<p class="mypage-castprof-skillset-table__td"><a ng-href="{{item.achivementUrl}}" ng-show="item.achivementUrl!=null &amp;&amp; item.achivementUrl!=''" target="_blank">【詳細を見る】</a></p>
+												</div>
+												<div class="mypage-castprof-skillset-table__row">
+													<p class="mypage-castprof-skillset-table__th">注意事項</p>
+													<p class="mypage-castprof-skillset-table__td noborder" ng-bind-html="item.caution | nl2br"></p>
+												</div>
+											</div>
+										</li>
+									</ul><!-- .mypage-castprof-skillset -->
+									<div class="mypage-castprof-skillsetzero" ng-if="ctrl.registCnt == 0">
+										<p class="mypage-castprof-skillsetzero__text">登録はまだありません</p>
+										<p class="mypage-castprof-orange-btn mypage-castprof-orange-btn--center">
+											<a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.changePage('/cast/skilllist')">スキル設定</a>
+										</p>
+										<div class="mypage-castprof-skillsetzero__comment">
+											<p class="mypage-castprof-skillsetzero__comment__title">「スキル設定」とは？</p>
+											<p class="mypage-castprof-skillsetzero__comment__text">あなたがどんなオファーを受けることができるか？をアピールすることができます。<br />「これまでの実績」や「参考報酬」を提示いただくことで、よりスムーズに指名オファーを受付けることができます。</p>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="mypage-castprof-sub">
+
+								<div class="mypage-castprof-castindex" ng-cloak="">
+									<div class="mypage-castprof-castindex__wrap">
+										<div class="mypage-castprof-castindex__thumb usrimg_c" style="background-image: url('{{ctrl.auth.imagePath}}');"></div>
+										<p class="mypage-castprof-castindex__thumb-btn"><a href="javascript:void(0);" ng-click="ctrl.changePage('cast/profile/image')"></a></p>
+									</div>
+
+									<h3 class="mypage-castprof-castindex__name">{{ctrl.model.name}}</h3>
+
+									<div class="mypage-castprof-castindex__detail">
+										<p class="mypage-castprof-castindex__detail__code">プロフィールコード：{{ctrl.model.profileCode}}</p>
+										<p class="mypage-castprof-castindex__detail__cat">{{ctrl.displayCastGenre(ctrl.model)}}</p>
+									</div>
+
+									<div class="mypage-castprof-castindex__sns">
+										<div class="mypage-castprof-castindex__sns__twitter on" ng-if="ctrl.model.twitterFollowerCount != null &amp;&amp; ctrl.model.twitterName!=null"><span class="num"><a ng-href="https://twitter.com/{{ctrl.model.twitterName}}" target="_blank">{{(ctrl.model.twitterFollowerCount | number: 0)}}</a></span></div>
+										<div class="mypage-castprof-castindex__sns__twitter" ng-if="ctrl.model.twitterFollowerCount != null &amp;&amp; ctrl.model.twitterName==null"><span class="num">{{(ctrl.model.twitterFollowerCount | number: 0)}}</span></div>
+										<div class="mypage-castprof-castindex__sns__twitter" ng-if="ctrl.model.twitterFollowerCount == null">なし</div>
+										<div class="mypage-castprof-castindex__sns__instagram on" ng-if="ctrl.model.instagramFollowerCount != null &amp;&amp; ctrl.model.instagramAccount!=null"><span class="num"><a ng-href="https://www.instagram.com/{{ctrl.model.instagramAccount}}" target="_blank">{{(ctrl.model.instagramFollowerCount | number: 0)}}</a></span></div>
+										<div class="mypage-castprof-castindex__sns__instagram" ng-if="ctrl.model.instagramFollowerCount != null &amp;&amp; ctrl.model.instagramAccount==null"><span class="num">{{(ctrl.model.instagramFollowerCount | number: 0)}}</span></div>
+										<div class="mypage-castprof-castindex__sns__instagram" ng-if="ctrl.model.instagramFollowerCount == null">なし</div>
+									</div>
+									<div class="mypage-castprof-castindex__sns">
+										<!-- TODO YOUTUBEアイコン設定 -->
+										<div class="mypage-castprof-castindex__sns__youtube" ng-if="ctrl.model.sns == null">なし</div>
+										<div class="mypage-castprof-castindex__sns__youtube on" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.youtubeChannelUrl != null &amp;&amp; ctrl.model.sns.youtubeChannelRegisteredCount != null"><span class="num"><a ng-href="{{ctrl.model.sns.youtubeChannelUrl}}" target="_blank">{{(ctrl.model.sns.youtubeChannelRegisteredCount | number: 0)}}</a></span></div>
+										<div class="mypage-castprof-castindex__sns__youtube" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.youtubeChannelUrl == null &amp;&amp; ctrl.model.sns.youtubeChannelRegisteredCount != null"><span class="num">{{(ctrl.model.sns.youtubeChannelRegisteredCount | number: 0)}}</span></div>
+										<div class="mypage-castprof-castindex__sns__youtube" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.youtubeChannelRegisteredCount == null">なし</div>
+										<!-- TODO TIKTOKアイコン設定 -->
+										<div class="mypage-castprof-castindex__sns__tiktok" ng-if="ctrl.model.sns == null">なし</div>
+										<div class="mypage-castprof-castindex__sns__tiktok on" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.tiktokUserId != null &amp;&amp; ctrl.model.sns.tiktokFollowerCount != null"><span class="num"><a ng-href="https://www.tiktok.com/@{{ctrl.model.sns.tiktokUserId}}" target="_blank">{{(ctrl.model.sns.tiktokFollowerCount | number: 0)}}</a></span></div>
+										<div class="mypage-castprof-castindex__sns__tiktok" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.tiktokUserId == null &amp;&amp; ctrl.model.sns.tiktokFollowerCount != null"><span class="num">{{(ctrl.model.sns.tiktokFollowerCount | number: 0)}}</span></div>
+										<div class="mypage-castprof-castindex__sns__tiktok" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.tiktokFollowerCount == null">なし</div>
+										<!-- TODO BLOGアイコン設定 -->
+										<div class="mypage-castprof-castindex__sns__blog" ng-if="ctrl.model.blogUrl == null || ctrl.model.blogUrl == ''">なし</div>
+										<div class="mypage-castprof-castindex__sns__blog on" ng-if="ctrl.model.blogUrl != null &amp;&amp; ctrl.model.blogUrl != ''"><span class="num"><a ng-href="{{ctrl.model.blogUrl}}" target="_blank">blog</a></span></div>
+									</div>
+
+									<div class="mypage-castprof-castindex__sns" ng-if="ctrl.extendWebsites.length > 0">
+										<div class="mypage-castprof-castindex__sns__extend on" ng-style="{'background-image': 'url(https://www.google.com/s2/favicons?domain=' + extendWebsite.url + ')'}" ng-repeat="extendWebsite in ctrl.extendWebsites track by $index" ng-if="$index < 3"><span class="num"><a ng-href="{{extendWebsite.url}}" target="_blank">{{(extendWebsite.followerCount | number: 0)}}</a></span></div>
+									</div>
+
+									<div class="mypage-castprof-castindex__sns" ng-if="ctrl.extendWebsites.length > 3">
+										<div class="mypage-castprof-castindex__sns__extend on" ng-style="{'background-image': 'url(https://www.google.com/s2/favicons?domain=' + extendWebsite.url + ')'}" ng-repeat="extendWebsite in ctrl.extendWebsites track by $index" ng-if="$index >= 3"><span class="num"><a ng-href="{{extendWebsite.url}}" target="_blank">{{(extendWebsite.followerCount | number: 0)}}</a></span></div>
+									</div>
+
+									<p class="mypage-castprof-castindex__orange-btn"><a href="javascript:void(0);" ng-click="ctrl.changePageWithAnchor('/cast/profile/profile#setting-sns')">SNS更新</a></p>
+
+									<div class="mypage-castprof-castindex__production_logo" ng-if="ctrl.model.logo != null">
+										<img class="mypage-castprof-castindex__production_logo__image" ng-if="ctrl.model.logo.castGenreImage == null" src="/images/enterprise/prod-noimage.png" alt="" />
+										<img class="mypage-castprof-castindex__production_logo__image" ng-if="ctrl.model.logo.castGenreImage != null" ng-src="/uploaded/castlist/{{ctrl.model.logo.tagCastListId}}/{{ctrl.model.logo.castGenreImage}}" alt="" />
+										<a class="mypage-castprof-castindex__production_logo__link" ng-if="ctrl.model.logo.urlCode != null" ng-href="/castlist/{{ctrl.model.logo.urlCode}}" target="blank">所属キャスト一覧</a>
+									</div>
+								</div><!-- mypage-castprof-castindex -->
+
+								<div class="mypage-castprof-castbasic">
+									<dl class="mypage-castprof-castbasic__table">
+										<dt>キャスト名</dt>
+										<dd>{{ctrl.model.name}}</dd>
+
+										<dt>生年月日</dt>
+										<dd ng-if="ctrl.model.birthdate">{{ctrl.reformatAge(ctrl.model.birthdate)}} {{ctrl.calcAge(ctrl.model.birthdate)}}</dd>
+										<dd ng-if="!ctrl.model.birthdate">---</dd>
+
+										<dt>性別</dt>
+										<dd ng-if="ctrl.model.gender">{{ctrl.genderJa(ctrl.model.gender)}}</dd>
+										<dd ng-if="!ctrl.model.gender">---</dd>
+
+										<dt>在住都道府県</dt>
+										<dd ng-if="ctrl.model.currentPrefecturesId">{{ctrl.getPrefecture(ctrl.model.currentPrefecturesId)}}</dd>
+										<dd ng-if="!ctrl.model.currentPrefecturesId">---</dd>
+
+										<dt>出身都道府県</dt>
+										<dd ng-if="ctrl.model.prefectureId">{{ctrl.getBirthplace(ctrl.model.prefectureId)}}</dd>
+										<dd ng-if="!ctrl.model.prefectureId">---</dd>
+
+										<dt>職業</dt>
+										<dd ng-if="ctrl.model.occupation">{{ctrl.model.occupation}}</dd>
+										<dd ng-if="!ctrl.model.occupation">---</dd>
+
+										<dt>身長</dt>
+										<dd ng-if="ctrl.model.height">{{ctrl.model.height}}cm</dd>
+										<dd ng-if="!ctrl.model.height">--- cm</dd>
+									</dl>
+								</div>
+
+								<div class="mypage-castprof-castindex__orange-btn">
+									<a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting')">各種設定</a>
+								</div>
+							</div>
+						</div><!-- mypage-castprof-container__inner -->
+					</div><!-- mypage-castprof-container -->
+
+					<footer class="area-footer" th:include="model/common/login_footer :: footer"></footer>
+
+				</div><!-- area-pc -->
+
+				<div class="area-sp sp" ng-cloak="">
+					<div class="mypage-castprof-headtab" ng-cloak="">
+						<div class="mypage-castprof-headtab__flex">
+							<p class="mypage-castprof-headtab__text">公開中のプロフィールが確認できます</p>
+							<p class="mypage-castprof-headtab__btn"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')">マイページへ</a></p>
+						</div>
+					</div><!-- mypage-castprof-headtab -->
+
+					<div class="mypage-castprof-spbox">
+						<div class="mypage-castprof-castindex__wrap">
+							<div class="mypage-castprof-castindex__thumb usrimg_c" style="background-image: url('{{ctrl.auth.imagePath}}')"></div>
+							<p class="mypage-castprof-castindex__thumb-btn"><a href="javascript:void(0);" ng-click="ctrl.changePage('cast/profile/image')"></a></p>
+						</div>
+						<div class="mypage-castprof-spdetail">
+							<h3 class="mypage-castprof-castindex__name">{{ctrl.model.name}}</h3>
+							<div class="mypage-castprof-castindex__detail">
+								<p class="mypage-castprof-castindex__detail__code">プロフィールコード：{{ctrl.model.profileCode}}</p>
+								<p class="mypage-castprof-castindex__detail__cat">{{ctrl.displayCastGenre(ctrl.model)}}</p>
+							</div>
+
+							<div class="mypage-castprof-castindex__sns">
+								<div class="mypage-castprof-castindex__sns__twitter on" ng-if="ctrl.model.twitterFollowerCount != null &amp;&amp; ctrl.model.twitterName!=null"><span class="num"><a ng-href="https://twitter.com/{{ctrl.model.twitterName}}" target="_blank">{{ctrl.model.twitterFollowerCount | number}}</a></span></div>
+								<div class="mypage-castprof-castindex__sns__twitter" ng-if="ctrl.model.twitterFollowerCount != null &amp;&amp; ctrl.model.twitterName==null"><span class="num">{{ctrl.model.twitterFollowerCount | number}}</span></div>
+								<div class="mypage-castprof-castindex__sns__twitter" ng-if="ctrl.model.twitterFollowerCount == null">なし</div>
+								<div class="mypage-castprof-castindex__sns__instagram on" ng-if="ctrl.model.instagramFollowerCount != null &amp;&amp; ctrl.model.instagramAccount!=null"><span class="num"><a ng-href="https://www.instagram.com/{{ctrl.model.instagramAccount}}" target="_blank">{{ctrl.model.instagramFollowerCount | number}}</a></span></div>
+								<div class="mypage-castprof-castindex__sns__instagram" ng-if="ctrl.model.instagramFollowerCount != null &amp;&amp; ctrl.model.instagramAccount==null"><span class="num">{{ctrl.model.instagramFollowerCount | number}}</span></div>
+								<div class="mypage-castprof-castindex__sns__instagram" ng-if="ctrl.model.instagramFollowerCount == null">なし</div>
+							</div>
+							<div class="mypage-castprof-castindex__sns">
+								<!-- TODO YOUTUBEアイコン設定 -->
+								<div class="mypage-castprof-castindex__sns__youtube" ng-if="ctrl.model.sns == null">なし</div>
+								<div class="mypage-castprof-castindex__sns__youtube on" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.youtubeChannelUrl != null &amp;&amp; ctrl.model.sns.youtubeChannelRegisteredCount != null"><span class="num"><a ng-href="{{ctrl.model.sns.youtubeChannelUrl}}" target="_blank">{{ctrl.model.sns.youtubeChannelRegisteredCount | number}}</a></span></div>
+								<div class="mypage-castprof-castindex__sns__youtube" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.youtubeChannelUrl == null &amp;&amp; ctrl.model.sns.youtubeChannelRegisteredCount != null"><span class="num">{{ctrl.model.sns.youtubeChannelRegisteredCount | number}}</span></div>
+								<div class="mypage-castprof-castindex__sns__youtube" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.youtubeChannelRegisteredCount == null">なし</div>
+								<!-- TODO TIKTOKアイコン設定 -->
+								<div class="mypage-castprof-castindex__sns__tiktok" ng-if="ctrl.model.sns == null">なし</div>
+								<div class="mypage-castprof-castindex__sns__tiktok on" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.tiktokUserId != null &amp;&amp; ctrl.model.sns.tiktokFollowerCount != null"><span class="num"><a ng-href="https://www.tiktok.com/@{{ctrl.model.sns.tiktokUserId}}" target="_blank">{{ctrl.model.sns.tiktokFollowerCount | number}}</a></span></div>
+								<div class="mypage-castprof-castindex__sns__tiktok" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.tiktokUserId == null &amp;&amp; ctrl.model.sns.tiktokFollowerCount != null"><span class="num">{{ctrl.model.sns.tiktokFollowerCount | number}}</span></div>
+								<div class="mypage-castprof-castindex__sns__tiktok" ng-if="ctrl.model.sns != null &amp;&amp; ctrl.model.sns.tiktokFollowerCount == null">なし</div>
+								<!-- TODO BLOGアイコン設定 -->
+								<div class="mypage-castprof-castindex__sns__blog" ng-if="ctrl.model.blogUrl == null || ctrl.model.blogUrl == ''">なし</div>
+								<div class="mypage-castprof-castindex__sns__blog on" ng-if="ctrl.model.blogUrl != null &amp;&amp; ctrl.model.blogUrl != ''"><span class="num"><a ng-href="{{ctrl.model.blogUrl}}" target="_blank">blog</a></span></div>
+							</div>
+
+							<div class="mypage-castprof-castindex__sns" ng-if="ctrl.extendWebsites.length > 0">
+								<div class="mypage-castprof-castindex__sns__extend on" ng-style="{'background-image': 'url(https://www.google.com/s2/favicons?domain=' + extendWebsite.url + ')'}" ng-repeat="extendWebsite in ctrl.extendWebsites track by $index" ng-if="$index < 3"><span class="num"><a ng-href="{{extendWebsite.url}}" target="_blank">{{extendWebsite.followerCount | number}}</a></span></div>
+							</div>
+
+							<div class="mypage-castprof-castindex__sns" ng-if="ctrl.extendWebsites.length > 3">
+								<div class="mypage-castprof-castindex__sns__extend on" ng-style="{'background-image': 'url(https://www.google.com/s2/favicons?domain=' + extendWebsite.url + ')'}" ng-repeat="extendWebsite in ctrl.extendWebsites track by $index" ng-if="$index >= 3"><span class="num"><a ng-href="{{extendWebsite.url}}" target="_blank">{{extendWebsite.followerCount | number}}</a></span></div>
+							</div>
+
+							<p class="mypage-castprof-castindex__orange-btn"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/profile/profile')">SNS更新</a></p>
+
+							<div class="mypage-castprof-castindex__production_logo" ng-if="ctrl.model.logo != null">
+								<img class="mypage-castprof-castindex__production_logo__image" ng-if="ctrl.model.logo.castGenreImage == null" src="/images/enterprise/prod-noimage.png" alt="" />
+								<img class="mypage-castprof-castindex__production_logo__image" ng-if="ctrl.model.logo.castGenreImage != null" ng-src="/uploaded/castlist/{{ctrl.model.logo.tagCastListId}}/{{ctrl.model.logo.castGenreImage}}" alt="" />
+								<a class="mypage-castprof-castindex__production_logo__link" ng-if="ctrl.model.logo.urlCode != null" ng-href="/castlist/{{ctrl.model.logo.urlCode}}" target="blank">所属キャスト一覧</a>
+							</div>
+
+							<div class="mypage-castprof-castbasic">
+								<dl class="mypage-castprof-castbasic__table">
+									<dt>キャスト名</dt>
+									<dd>{{ctrl.model.name}}</dd>
+
+									<dt>生年月日</dt>
+									<dd ng-if="ctrl.model.birthdate">{{ctrl.reformatAge(ctrl.model.birthdate)}} {{ctrl.calcAge(ctrl.model.birthdate)}}</dd>
+									<dd ng-if="!ctrl.model.birthdate">---</dd>
+
+									<dt>性別</dt>
+									<dd ng-if="ctrl.model.gender">{{ctrl.genderJa(ctrl.model.gender)}}</dd>
+									<dd ng-if="!ctrl.model.gender">---</dd>
+
+									<dt>在住都道府県</dt>
+									<dd ng-if="ctrl.model.currentPrefecturesId">{{ctrl.getPrefecture(ctrl.model.currentPrefecturesId)}}</dd>
+									<dd ng-if="!ctrl.model.currentPrefecturesId">---</dd>
+
+									<dt>出身都道府県</dt>
+									<dd ng-if="ctrl.model.prefectureId">{{ctrl.getBirthplace(ctrl.model.prefectureId)}}</dd>
+									<dd ng-if="!ctrl.model.prefectureId">---</dd>
+
+									<dt>職業</dt>
+									<dd ng-if="ctrl.model.occupation">{{ctrl.model.occupation}}</dd>
+									<dd ng-if="!ctrl.model.occupation">---</dd>
+
+									<dt>身長</dt>
+									<dd ng-if="ctrl.model.height">{{ctrl.model.height}}cm</dd>
+									<dd ng-if="!ctrl.model.height">--- cm</dd>
+								</dl>
+							</div>
+
+							<div class="mypage-castprof-castindex__orange-btn">
+								<a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting')">各種設定</a>
+							</div>
+						</div>
+
+						<ul class="mypage-castprof-headtab__list" >
+							<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 1}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 1">TOP</a></li>
+							<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 4}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 4">SKILL</a></li>
+							<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 2}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 2">PHOTO</a></li>
+							<li class="mypage-castprof-headtab__list__item" ng-class="{current : ctrl.contentType == 3}"><a href="javascript:void(0)" ng-click="ctrl.contentType = 3">LIMITED</a></li>
+						</ul>
+					</div><!-- lp-prof-spbox -->
+
+					<div class="mypage-castprof-spbox">
+						<div class="mypage-castprof-secret" ng-show="ctrl.contentType == 4">
+							<div class="mypage-castprof-btnflex">
+								<h2 class="mypage-castprof-lv2h">SKILL</h2>
+								<p class="mypage-castprof-orange-btn"><a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.changePage('/cast/skilllist')">スキル設定</a></p>
+							</div>
+
+							<ul class="mypage-castprof-skillset" ng-if="ctrl.registCnt > 0">
+								<li class="mypage-castprof-skillset__item" ng-repeat="item in ctrl.skill" >
+									<div class="mypage-castprof-skillset__label"><span>{{ctrl.whichGenreName(item.skillGenreId)}}</span></div>
+									<p class="mypage-castprof-skillset__title">{{item.title}}</p>
+									<div class="mypage-castprof-skillset-table">
+										<div class="mypage-castprof-skillset-table__row">
+											<p class="mypage-castprof-skillset-table__th">参考報酬</p>
+											<p class="mypage-castprof-skillset-table__td" ng-if="item.referencePrice &gt; 0">{{item.referencePrice | number}}円〜</p>
+											<p class="mypage-castprof-skillset-table__td" ng-if="!(item.referencePrice &gt; 0)">0</p>
+										</div>
+										<div class="mypage-castprof-skillset-table__row">
+											<p class="mypage-castprof-skillset-table__th">内容</p>
+											<p class="mypage-castprof-skillset-table__td" ng-bind-html="item.detail | nl2br"></p>
+										</div>
+										<div class="mypage-castprof-skillset-table__row">
+											<p class="mypage-castprof-skillset-table__th">期間</p>
+											<p class="mypage-castprof-skillset-table__td">{{item.period}}</p>
+										</div>
+										<div class="mypage-castprof-skillset-table__row">
+											<p class="mypage-castprof-skillset-table__th">実績</p>
+											<p class="mypage-castprof-skillset-table__td"><a ng-href="{{item.achivementUrl}}" ng-show="item.achivementUrl!=null &amp;&amp; item.achivementUrl!=''">【詳細を見る】</a></p>
+										</div>
+										<div class="mypage-castprof-skillset-table__row">
+											<p class="mypage-castprof-skillset-table__th">注意事項</p>
+											<p class="mypage-castprof-skillset-table__td noborder" ng-bind-html="item.caution | nl2br"></p>
+										</div>
+									</div>
+								</li>
+							</ul><!-- .mypage-castprof-skillset -->
+							<div class="mypage-castprof-skillsetzero" ng-if="ctrl.registCnt == 0">
+								<p class="mypage-castprof-skillsetzero__text">登録はまだありません</p>
+								<p class="mypage-castprof-orange-btn mypage-castprof-orange-btn--center">
+									<a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.changePage('/cast/skilllist')">スキル設定</a>
+								</p>
+								<div class="mypage-castprof-skillsetzero__comment">
+									<p class="mypage-castprof-skillsetzero__comment__title">「スキル設定」とは？</p>
+									<p class="mypage-castprof-skillsetzero__comment__text">あなたがどんなオファーを受けることができるか？をアピールすることができます。<br />「これまでの実績」や「参考報酬」を提示いただくことで、よりスムーズに指名オファーを受付けることができます。</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="mypage-castprof-secret" ng-if="ctrl.contentType == 3">
+							<h2 class="mypage-castprof-lv2h">クライアントからの評価</h2>
+
+							<div class="mypage-castprof-score">
+								<div class="mypage-castprof-score__rate">
+									<img style="width: 36px; height: auto; vertical-align: middle;" ng-src="/images/model/icon_score.png" alt="スコア"/>&nbsp;&nbsp;&nbsp;&nbsp;
+									<span class="mypage-castprof-score__rate__star {{ctrl.getEvaluationClass(ctrl.model)}}"></span>
+								</div>
+								<p class="mypage-castprof-score__text" ng-if="!ctrl.model.averageEvaluation">※出演後クライアントからの評価により<span class="star">★</span>が付きます</p>
+							</div><!-- mypage-castprof-score -->
+
+							<div class="mypage-castprof-btnflex">
+								<h2 class="mypage-castprof-lv2h">限定情報</h2>
+								<p class="mypage-castprof-orange-btn"><a ng-click="ctrl.changePageWithAnchor('/cast/profile/profile#setting-limited')">限定情報の編集</a></p>
+							</div>
+
+							<div class="mypage-castprof-limited">
+								<p class="mypage-castprof-limited__text">※限定情報は、クラウドキャスティングに登録する事業者のみに公開されます</p>
+								<ul class="mypage-castprof-limited__list">
+									<li class="mypage-castprof-limited__list__item">
+										<div class="mypage-castprof-limited__th">未婚・既婚：</div>
+										<div class="mypage-castprof-limited__td" ng-if="ctrl.model.hasMarriage != null">{{ctrl.hasMarriage(ctrl.model.hasMarriage)}}</div>
+										<div class="mypage-castprof-limited__td" ng-if="ctrl.model.hasMarriage == null">---</div>
+									</li>
+									<li class="mypage-castprof-limited__list__item">
+										<div class="mypage-castprof-limited__th">子供：</div>
+										<div class="mypage-castprof-limited__td" ng-if="ctrl.model.hasChild != null">{{ctrl.booleanToString(ctrl.model.hasChild)}}</div>
+										<div class="mypage-castprof-limited__td" ng-if="ctrl.model.hasChild == null">---</div>
+									</li>
+									<li class="mypage-castprof-limited__list__item">
+										<div class="mypage-castprof-limited__th">体重：</div>
+										<div class="mypage-castprof-limited__td" ng-if="ctrl.model.weight">{{ctrl.model.weight}}kg</div>
+										<div class="mypage-castprof-limited__td" ng-if="!ctrl.model.weight">--- kg</div>
+									</li>
+									<li class="mypage-castprof-limited__list__item">
+										<div class="mypage-castprof-limited__th">スリーサイズ：</div>
+										<div class="mypage-castprof-limited__td">
+											<span>B {{ctrl.model.bust > 0 ? ctrl.model.bust : "--- "}}cm  </span>
+											<span>W {{ctrl.model.waist > 0 ? ctrl.model.waist : "--- "}}cm  </span>
+											<span>H {{ctrl.model.hip > 0 ? ctrl.model.hip : "--- "}}cm</span>
+										</div>
+									</li>
+									<li class="mypage-castprof-limited__list__item">
+										<div class="mypage-castprof-limited__th">靴のサイズ：</div>
+										<div class="mypage-castprof-limited__td" ng-if="ctrl.model.shoeSize">{{ctrl.model.shoeSize}}cm</div>
+										<div class="mypage-castprof-limited__td" ng-if="!ctrl.model.shoeSize">--- cm</div>
+									</li>
+									<li class="mypage-castprof-limited__list__item">
+										<div class="mypage-castprof-limited__th">所属プロダクション：</div>
+										<div class="mypage-castprof-limited__td">{{ctrl.productionCheck(ctrl.model.productionAffiliation)}}</div>
+									</li>
+								</ul>
+							</div><!-- mypage-castprof-limited -->
+						</div>
+
+						<div class="mypage-castprof-photo" ng-show="ctrl.contentType == 2">
+							<ul class="mypage-castprof-photo__list">
+								<li class="mypage-castprof-photo__list__item"><a data-lightbox="2" href="{{ctrl.getImagePathOrNoImage(ctrl.model.bmsImageHash1)}}" style="background-image: url('{{ctrl.getImagePathOrNoImage(ctrl.model.bmsImageHash1)}}')" class="usrimg_s"></a></li>
+								<li class="mypage-castprof-photo__list__item"><a data-lightbox="2" href="{{ctrl.getImagePathOrNoImage(ctrl.model.image2)}}" style="background-image: url('{{ctrl.getImagePathOrNoImage(ctrl.model.image2)}}')" class="usrimg_s"></a></li>
+								<li class="mypage-castprof-photo__list__item"><a data-lightbox="2" href="{{ctrl.getImagePathOrNoImage(ctrl.model.image3)}}" style="background-image: url('{{ctrl.getImagePathOrNoImage(ctrl.model.image3)}}')" class="usrimg_s"></a></li>
+								<li class="mypage-castprof-photo__list__item"><a data-lightbox="2" href="{{ctrl.getImagePathOrNoImage(ctrl.model.image4)}}" style="background-image: url('{{ctrl.getImagePathOrNoImage(ctrl.model.image4)}}')" class="usrimg_s"></a></li>
+							</ul>
+
+							<div class="mypage-castprof-btnflex">
+								<h2 class="mypage-castprof-lv2h">PHOTO</h2>
+								<p class="mypage-castprof-orange-btn"><a href="javascript:void(0);" ng-click="ctrl.changePage('cast/profile/image')">写真の編集</a></p>
+							</div>
+
+							<ul class="mypage-castprof-photolist">
+								<li class="mypage-castprof-photolist__item usrimg_s"><a ng-href="{{ctrl.model.bmsImageHash1}}" ng-style="{'background-image': 'url({{ctrl.model.bmsImageHash1}})'}" data-lightbox="pc"></a><span class="mypage-castprof-photolist__zoom"></span></li>
+								<li class="mypage-castprof-photolist__item usrimg_s" ng-if="ctrl.model.image2 != null"><a ng-href="{{ctrl.model.image2}}" ng-style="{'background-image': 'url({{ctrl.model.image2}})'}" data-lightbox="pc"></a><span class="mypage-castprof-photolist__zoom"></span></li>
+								<li class="mypage-castprof-photolist__item usrimg_s" ng-if="ctrl.model.image3"><a ng-href="{{ctrl.model.image3}}" ng-style="{'background-image': 'url({{ctrl.model.image3}})'}" data-lightbox="pc"></a><span class="mypage-castprof-photolist__zoom"></span></li>
+								<li class="mypage-castprof-photolist__item usrimg_s" ng-if="ctrl.model.image4"><a ng-href="{{ctrl.model.image4}}" ng-style="{'background-image': 'url({{ctrl.model.image4}})'}" data-lightbox="pc"></a><span class="mypage-castprof-photolist__zoom"></span></li>
+							</ul><!-- .mypage-castprof-photolist -->
+						</div>
+
+						<div class="mypage-castprof-spacv" ng-show="ctrl.contentType == 1">
+
+							<ul class="mypage-castprof-upimg">
+								<li class="mypage-castprof-upimg__item usrimg_s"><a ng-href="{{ctrl.model.bmsImageHash1}}" ng-style="{'background-image': 'url({{ctrl.model.bmsImageHash1}})'}" data-lightbox="pc"></a><span class="mypage-castprof-upimg__zoom"></span></li>
+								<li class="mypage-castprof-upimg__item usrimg_s" ng-if="ctrl.model.image2 != null"><a ng-href="{{ctrl.model.image2}}" ng-style="{'background-image': 'url({{ctrl.model.image2}})'}" data-lightbox="pc"></a><span class="mypage-castprof-upimg__zoom"></span></li>
+								<li class="mypage-castprof-upimg__item usrimg_s" ng-if="ctrl.model.image3"><a ng-href="{{ctrl.model.image3}}" ng-style="{'background-image': 'url({{ctrl.model.image3}})'}" data-lightbox="pc"></a><span class="mypage-castprof-upimg__zoom"></span></li>
+								<li class="mypage-castprof-upimg__item usrimg_s" ng-if="ctrl.model.image4"><a ng-href="{{ctrl.model.image4}}" ng-style="{'background-image': 'url({{ctrl.model.image4}})'}" data-lightbox="pc"></a><span class="mypage-castprof-upimg__zoom"></span></li>
+							</ul><!-- .mypage-castprof-upimg -->
+
+							<!--/* 活動経験 */-->
+							<h2 class="mypage-castprof-lv2h">{{ctrl.model.name}}のプロフィール略歴</h2>
+							<div class="mypage-castprofile">
+								<p class="mypage-castprofile__title" ng-if="ctrl.model.catchCopy != null &amp;&amp; ctrl.model.catchCopy != ''">{{ctrl.model.catchCopy}}</p>
+								<div class="mypage-castprofile__flex">
+									<div class="mypage-castprofile__text" ng-bind-html="ctrl.model.myAppeal | nl2br" ng-if="ctrl.model.myAppeal != null &amp;&amp; ctrl.model.myAppeal != ''"></div>
+									<!--/* 動画 */-->
+									<div class="pubprof-bio__media" th:if="${youtubeUrl != null and youtubeUrl != ''}">
+										<iframe width="320" height="180" th:src="|https://www.youtube.com/embed/${youtubeUrl}|" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="true"></iframe>
+									</div>
+								</div>
+							</div>
+
+							<h2 class="mypage-castprof-lv2h">{{ctrl.model.name}}のスキル</h2>
+							<ul class="mypage-castprof-skillset" ng-init="ctrl.registCnt &gt; 0">
+								<li class="mypage-castprof-skillset__item" ng-repeat="item in ctrl.skill" >
+									<div class="mypage-castprof-skillset__label"><span>{{ctrl.whichGenreName(item.skillGenreId)}}</span></div>
+									<p class="mypage-castprof-skillset__title">{{item.title}}</p>
+									<div class="mypage-castprof-skillset-table">
+										<div class="mypage-castprof-skillset-table__row">
+											<p class="mypage-castprof-skillset-table__th">参考報酬</p>
+											<p class="mypage-castprof-skillset-table__td" ng-if="item.referencePrice &gt; 0">{{item.referencePrice | number}}円〜</p>
+											<p class="mypage-castprof-skillset-table__td" ng-if="!(item.referencePrice &gt; 0)">0</p>
+										</div>
+										<div class="mypage-castprof-skillset-table__row">
+											<p class="mypage-castprof-skillset-table__th ">内容</p>
+											<p class="mypage-castprof-skillset-table__td noborder" ng-bind-html="item.detail | nl2br"></p>
+										</div>
+									</div>
+								</li>
+							</ul><!-- .mypage-castprof-skillset -->
+							<p class="mypage-skillset-more"><a href="#" ng-click="ctrl.skillOpen()">もっと見る</a></p>
+
+							<!--/* 出演実績 */-->
+							<h2 class="mypage-castprof-lv2h" ng-if="ctrl.model.performance">{{ctrl.model.name}}の出演実績</h2>
+							<div class="mypage-castprof-exp2" ng-if="ctrl.model.performance" ng-init="ctrl.openWatchMore = false">
+								<p class="mypage-castprof-exp2__text" ng-class="ctrl.openWatchMore ? '' : 'textclose' " ng-bind-html="ctrl.model.performance | nl2br" ng-cloak=""></p>
+								<a href="javascript:void(0);" class="mypage-castprof-exp2__more" ng-if="!ctrl.openWatchMore" ng-click="ctrl.openWatchMore = true">すべて表示する</a>
+								<a href="javascript:void(0);" class="mypage-castprof-exp2__more linkopen" ng-if="ctrl.openWatchMore" ng-click="ctrl.openWatchMore = false">閉じる</a>
+							</div><!-- mypage-castprof-exp2 -->
+						</div>
+					</div><!-- lp-prof-spbox -->
+
+					<footer class="area-footer" th:include="model/common/login_footer :: footer"></footer>
+
+				</div><!-- area-sp -->
+			</div><!-- area-all -->
+		</article>
+
+		<script type="text/javascript">
+			// ページトップ
+			$(function () {
+				var urlHash = location.hash;
+				if (urlHash) {
+					$('body,html').stop().scrollTop(0);
+					setTimeout(function(){
+						var headerHight = 63;
+						var target = $(urlHash);
+						var position = target.offset().top - headerHight;
+						$('body,html').stop().animate({scrollTop:position}, 400);
+				}, 100);
+			}
+			});
+		</script>
+	</body>
+</html>

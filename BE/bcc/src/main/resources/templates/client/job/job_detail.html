@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/layout}" th:with="usertype='client', active='job'">
+	<head>
+		<!--/* controller */-->
+		<script th:src="@{/js/client/controller/job/reject-detail-modal-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/file-error-alert-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210525 Add controller for alert modal -->
+		<link rel="stylesheet" th:href="@{/css/client/job-detail.css(v=${@environment.getProperty('content.version')})}" />
+		<script th:src="@{/js/common/value/cancel-type.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller='JobDetailController as ctrl' th:attr="ng-init='ctrl.init('+${job}+','+${counts}+','+${offerItem}+','+${castList}+','+${castRecommendList}+');'" class="top-login-after">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル include -->
+			<th:block th:include="client/message/add_fee_modal :: add_fee_modal" />
+			<th:block th:include="client/job_settlement/settlement_detail_modal :: settlement_detail_modal" />
+			<th:block th:include="client/job_settlement/settlement_input_modal :: settlement_input_modal" />
+			<th:block th:include="client/job_settlement/settlement_confirm_modal :: settlement_confirm_modal" />
+			<th:block th:include="client/job_settlement/settlement_finish_modal :: settlement_finish_modal" />
+			<th:block th:include="client/job/job_multiple_judgement_modal :: job_multiple_judgement_modal" />
+			<th:block th:include="client/job_message/job_multiple_message_list_modal :: job_multiple_message_list_modal" />
+			<th:block th:include="client/job_message/job_multiple_message_edit_modal :: job_multiple_message_edit_modal" />
+			<th:block th:include="client/job/job_subscriber_list_modal :: job_subscriber_list_modal" />
+			<th:block th:include="client/job/job_status_update_modal :: job_status_update_modal" />
+			<th:block th:include="client/job_settlement/add_settlement_detail_modal :: add_detail_modal" />
+			<th:block th:include="client/job_settlement/add_settlement_confirm_modal :: add_confirm_modal" />
+			<th:block th:include="client/job_invoice/add_invoice_detail_modal :: add_invoice_detail_modal" />
+			<th:block th:include="client/job/job_extension_modal :: job_extension_modal" />
+			<th:block th:include="client/common/blacklist :: blacklist" />
+			<th:block th:include="client/job/reject_detail_modal :: reject_detail_modal" />
+			<th:block th:include="client/job/job_prompt_payment_modal :: job_prompt_payment_modal" />
+			<th:block th:include="common/job_message_alert_modal :: job_message_alert_modal" /> <!--HBLAB 20210525 Add modal alert -->
+			<th:block th:include="client/job/candidate_displayed_in_list_feature_modal :: candidate_displayed_in_list_feature_modal" />
+			<!-- END モーダル include -->
+
+			<!-- HBLAB 20210324 Add resource -->
+			<script th:src="@{/js/client/resource/cast-recommend-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<div class="head-menu pc">
+				<div class="menu">
+					<a ng-href="/client/job?tab=0" class="menu_item" ng-class="{current: ctrl.tabCode == 0}">すべて（<span class="menu_num">{{ctrl.counts.allCount}}</span>）</a>
+					<a ng-href="/client/job?tab=1" class="menu_item" ng-class="{current: ctrl.tabCode == 1}"> 審査（<span class="menu_num">{{ctrl.counts.examinationCount}}</span>）</a>
+					<a ng-href="/client/job?tab=2" class="menu_item" ng-class="{current: ctrl.tabCode == 2}">掲載中（<span class="menu_num">{{ctrl.counts.wantedCount}}</span>）</a>
+					<a ng-href="/client/job?tab=3" class="menu_item" ng-class="{current: ctrl.tabCode == 3}">掲載終了（<span class="menu_num">{{ctrl.counts.postExitCount}}</span>）</a>
+					<a ng-href="/client/job?tab=4" class="menu_item" ng-class="{current: ctrl.tabCode == 4}">終了（<span class="menu_num">{{ctrl.counts.endCount}}</span>）</a>
+				</div>
+			</div>
+			<div class="offer-head-project-frame">
+				<div class="offer-head-project">
+					<div class="offer-head-project__col1">
+						<div class="offer-head-project__projectType">
+							<span class="offer-head-project__projectType--recruitment" ng-if="ctrl.job.jobType == 0">募集</span>
+							<span class="offer-head-project__projectType--nomination" ng-if="ctrl.job.jobType == 1">指名</span>
+						</div>
+						<div class="offer-head-project__projectName">
+							<a class="offer-head-project__projectName--name" ng-class="ctrl.job.jobType == 0 ? 'bosyu' : 'simei'">{{ctrl.job.jobName}}</a>
+						</div>
+					</div>
+					<div class="offer-head-project__col2">
+						<div class="offer-head-project__status">
+							<div class="offer-head-project__status--projectType">
+								<p id="jobStatus" class="">{{ctrl.addJobStatusText(ctrl.job)}}</p>
+								<div class="offer-head-project__status--balloon-recruitment" ng-if="ctrl.job.jobType == 0">{{ctrl.jobStatusGuideTextValue[ctrl.job.jobStatusCode]}}</div>
+								<div class="offer-head-project__status--balloon-nomination" ng-if="ctrl.job.jobType == 1">{{ctrl.jobStatusGuideTextValue[ctrl.job.jobStatusCode]}}</div>
+								<div class="offer-head-project__status--status">
+									<img src="../images/client/status/{{ctrl.setStatusBarImg(ctrl.job)}}" alt="" />
+									<table class="offer-head-project__period">
+										<tr class="offer-head-project__period--period" ng-if="ctrl.job.jobType == 0">
+											<td class="offer-head-project__period--item1" >掲載</td>
+											<td class="offer-head-project__period--item2" >締切</td>
+											<td class="offer-head-project__period--item3" >実施</td>
+										</tr>
+										<tr class="offer-head-project__period--period" ng-if="ctrl.job.jobType == 1">
+											<td class="offer-head-project__period--item1" >オファー開始</td>
+											<td class="offer-head-project__period--item2" >オファー終了</td>
+											<td class="offer-head-project__period--item3" >実施</td>
+										</tr>
+										<tr class="offer-head-project__period--periodDay" ng-class="ctrl.job.jobType == 0 ? 'bosyu' : 'simei'">
+											<td class="offer-head-project__period--item4">{{ctrl.job.recruitmentStartDatetime | date:'MM/dd'}}</td>
+											<td class="offer-head-project__period--item5">{{ctrl.job.recruitmentEndDatetime | date:'MM/dd'}}</td>
+											<td class="offer-head-project__period--item6">{{ctrl.job.workStartDatetime | date:'MM/dd'}}</td>
+										</tr>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="offer-head-btn" ng-if="ctrl.job.jobStatusCode == 1">
+				<a href="javascript:void(0);" class="bnr" ng-click="ctrl.edit(ctrl.job, false)">編集</a>
+			</div>
+			<!--/* バナーの非活性化（リンク押せてしまうためng-click削除 */-->
+			<div class="offer-head-btn" ng-if="ctrl.job.jobStatusCode == 4">
+				<a class="bnr disabled">編集</a>
+			</div>
+			<div class="offer-head-btn" style="align-items: baseline;" ng-if="!(ctrl.job.jobStatusCode == 1 || ctrl.job.jobStatusCode == 2 || ctrl.job.jobStatusCode == 3 || ctrl.job.jobStatusCode == 4 || ctrl.job.jobStatusCode == 10 || ctrl.job.jobStatusCode == 11 || ctrl.job.jobStatusCode == 13 || ctrl.job.jobStatusCode == 14)">
+				<div ng-if="ctrl.job.jobType == 1" class="caution-message">起用しないキャストが居る場合は人数をご確認のうえ決済へ進んでください</div>
+				<a href="javascript:void(0);" class="bnr" ng-class="!(ctrl.job.subscriberUnsettlementFlag || ctrl.job.offerUnsettlementFlag) ? 'disabled' : ''" ng-click="(ctrl.job.subscriberUnsettlementFlag || ctrl.job.offerUnsettlementFlag) &amp;&amp; ctrl.openJobSettlementDetailModal()">決済へ進む</a>
+			</div>
+			<div class="offer-head-btn" ng-if="ctrl.job.jobStatusCode == 10">
+				<a href="javascript:void(0);" class="bnr" ng-class="!(ctrl.job.jobStatusCode == 10) ? 'disabled' : ''" ng-click="ctrl.job.jobStatusCode == 10 &amp;&amp; ctrl.openJobReportPage(ctrl.job.jobToken)">評価を入力</a>
+			</div>
+			<div class="offer-head-btn" ng-if="ctrl.job.jobStatusCode == 2 || ctrl.job.jobStatusCode == 3 || ctrl.job.jobStatusCode == 11 || ctrl.job.jobStatusCode == 13 || ctrl.job.jobStatusCode == 14">
+				<label href="javascript:void(0);" class="bnr disabled">完了</label>
+			</div>
+
+			<div class="offer-detail-main">
+				<div class="recruit-offer-block">
+					<div class="head-menu">
+						<div class="menu">
+							<a href="javascript:void(0);" class="menu_item" ng-class="(ctrl.displayDetailMode == 0) ? 'current' : ''" ng-click="ctrl.changeDisplayMode(0)">オファー詳細</a>
+							<a href="javascript:void(0);" class="menu_item newbadge" ng-class="(ctrl.displayDetailMode == 1) ? 'current' : ''" ng-click="(ctrl.job.jobType == 1 || (ctrl.job.jobType == 0 &amp;&amp; ctrl.job.jobStatusCode >= 5)) &amp;&amp; ctrl.subscribers.length > 0 &amp;&amp; ctrl.changeDisplayMode(1)">
+								<span class="newbadge__icon" ng-if="ctrl.subscribers.length != 0">{{ctrl.subscribers.length}}</span>
+								キャスト管理
+							</a>
+							<a href="javascript:void(0);" class="menu_item newbadge" ng-class="(ctrl.displayDetailMode == 2) ? 'current' : ''" ng-click="ctrl.recommendedCasts.length > 0 &amp;&amp; ctrl.changeDisplayMode(2);ctrl.setSeenFlag(ctrl.recommendedCasts[0].userId)">
+								<span class="newbadge__icon" ng-if="ctrl.recommendedCasts">{{ctrl.recommendedCasts.length}}</span>
+								キャストからの提案
+							</a>
+						</div>
+					</div>
+					<div ng-show="ctrl.displayDetailMode == 0">
+						<div class="recruit-offer-box" ng-if="(ctrl.job.approvalStatus == 3 || ctrl.job.approvalStatus == 4) &amp;&amp; ctrl.job.jobType == 0">
+							<h2 class="recruit-offer-box__h" ng-if="ctrl.job.approvalStatus == 3">否認理由</h2>
+							<h2 class="recruit-offer-box__h" ng-if="ctrl.job.approvalStatus == 4">取り下げ理由</h2>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__td">
+										<p class="recruit-offer-box__text3" ng-bind-html="ctrl.job.approvalNotes | nl2br">
+										</p>
+									</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box" ng-if="ctrl.job.jobType == 1 &amp;&amp; ctrl.isOfferStatusCondition()">
+							<h2 class="recruit-offer-box__h">取り下げ理由</h2>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item" ng-repeat="reason in ctrl.refinedSubscribers" ng-if="reason.subscriberStatusText!=null">
+									<div class="recruit-offer-box__td">
+										<p><a href="/profile/{{reason.profileCode}}" target="_blank">■{{reason.nickname}}さん</a></p>
+										<p class="recruit-offer-box__text3" ng-bind-html="reason.subscriberStatusText | nl2br">
+										</p>
+									</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box" th:attr="ng-init='ctrl.client='+${client}">
+							<h2 class="recruit-offer-box__h">事業者情報</h2>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<span class="recruit-offer-box__th">依頼主名</span>
+									<span class="recruit-offer-box__td">{{ctrl.client.name}}</span>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<span class="recruit-offer-box__th">依頼主URL</span>
+									<span class="recruit-offer-box__td">{{ctrl.client.url}}<a ng-href="/client/edit" class="recruit-offer-box__link"></a></span>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">オファー概要</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;" ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 1)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">オファーID</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.jobToken}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">オファー名</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.jobName}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">対象サービス・商品・番組</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.main}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">参考URL</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.url}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">依頼したいこと</div>
+									<div class="recruit-offer-box__td">{{ctrl.getOfferTypeLabel(ctrl.show.offerType)}}</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">出演日について</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;" ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 2)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<!--/*
+								<li class="recruit-offer-box__list__item">
+								    <div class="recruit-offer-box__th">{{ctrl.showToDoDateLabel[ctrl.job.offerType]}}</div>
+								    <div class="recruit-offer-box__td">確定</div>
+								</li>
+								*/-->
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">開始日</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.workStartDatetime | date: 'short'}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">終了日</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.workEndDatetime | date: 'short'}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">集合時間</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.workMeetingDatetime | date: 'short'}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">出演日に関する補足</div>
+									<div class="recruit-offer-box__td" ng-bind-html="ctrl.job.workDetails | nl2br"></div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">悪天候の場合</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.weatherCondition == 1">雨天決行</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.weatherCondition == 2">雨天調整</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.weatherCondition == 2">
+									<div class="recruit-offer-box__th">悪天候の場合について</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.inBadCondition}}</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">場所について</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;" ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 2)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">撮影場所</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.workPrefectureId0">
+										<p>全国</p>
+									</div>
+									<div class="recruit-offer-box__td" ng-if="!ctrl.show.workPrefectureId0">
+										<p ng-if="ctrl.show.workPrefectureId1">北海道</p>
+										<p ng-if="ctrl.show.workPrefectureId2">青森県</p>
+										<p ng-if="ctrl.show.workPrefectureId3">岩手県</p>
+										<p ng-if="ctrl.show.workPrefectureId4">宮城県</p>
+										<p ng-if="ctrl.show.workPrefectureId5">秋田県</p>
+										<p ng-if="ctrl.show.workPrefectureId6">山形県</p>
+										<p ng-if="ctrl.show.workPrefectureId7">福島県</p>
+										<p ng-if="ctrl.show.workPrefectureId8">茨城県</p>
+										<p ng-if="ctrl.show.workPrefectureId9">栃木県</p>
+										<p ng-if="ctrl.show.workPrefectureId10">群馬県</p>
+										<p ng-if="ctrl.show.workPrefectureId11">埼玉県</p>
+										<p ng-if="ctrl.show.workPrefectureId12">千葉県</p>
+										<p ng-if="ctrl.show.workPrefectureId13">東京都</p>
+										<p ng-if="ctrl.show.workPrefectureId14">神奈川県</p>
+										<p ng-if="ctrl.show.workPrefectureId15">新潟県</p>
+										<p ng-if="ctrl.show.workPrefectureId16">富山県</p>
+										<p ng-if="ctrl.show.workPrefectureId17">石川県</p>
+										<p ng-if="ctrl.show.workPrefectureId18">福井県</p>
+										<p ng-if="ctrl.show.workPrefectureId19">山梨県</p>
+										<p ng-if="ctrl.show.workPrefectureId20">長野県</p>
+										<p ng-if="ctrl.show.workPrefectureId21">岐阜県</p>
+										<p ng-if="ctrl.show.workPrefectureId22">静岡県</p>
+										<p ng-if="ctrl.show.workPrefectureId23">愛知県</p>
+										<p ng-if="ctrl.show.workPrefectureId24">三重府</p>
+										<p ng-if="ctrl.show.workPrefectureId25">滋賀県</p>
+										<p ng-if="ctrl.show.workPrefectureId26">京都府</p>
+										<p ng-if="ctrl.show.workPrefectureId27">大阪府</p>
+										<p ng-if="ctrl.show.workPrefectureId28">兵庫県</p>
+										<p ng-if="ctrl.show.workPrefectureId29">奈良県</p>
+										<p ng-if="ctrl.show.workPrefectureId30">和歌山県</p>
+										<p ng-if="ctrl.show.workPrefectureId31">鳥取県</p>
+										<p ng-if="ctrl.show.workPrefectureId32">島根県</p>
+										<p ng-if="ctrl.show.workPrefectureId33">岡山県</p>
+										<p ng-if="ctrl.show.workPrefectureId34">広島県</p>
+										<p ng-if="ctrl.show.workPrefectureId35">山口県</p>
+										<p ng-if="ctrl.show.workPrefectureId36">徳島県</p>
+										<p ng-if="ctrl.show.workPrefectureId37">香川県</p>
+										<p ng-if="ctrl.show.workPrefectureId38">愛媛県</p>
+										<p ng-if="ctrl.show.workPrefectureId39">高知県</p>
+										<p ng-if="ctrl.show.workPrefectureId40">福岡県</p>
+										<p ng-if="ctrl.show.workPrefectureId41">佐賀県</p>
+										<p ng-if="ctrl.show.workPrefectureId42">長崎県</p>
+										<p ng-if="ctrl.show.workPrefectureId43">熊本県</p>
+										<p ng-if="ctrl.show.workPrefectureId44">大分県</p>
+										<p ng-if="ctrl.show.workPrefectureId45">宮崎県</p>
+										<p ng-if="ctrl.show.workPrefectureId46">鹿児島県</p>
+										<p ng-if="ctrl.show.workPrefectureId47">沖縄県</p>
+									</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">場所・施設名</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.workPlace}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">住所</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.workAddress}}</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%;">準備物について</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;" ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 2)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">依頼主で用意するもの</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.clientPreparation}}</div>
+									<div class="recruit-offer-box__th" ng-if="ctrl.show.clientPreparationEtc">その他を選択</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.clientPreparationEtc" ng-bind-html="ctrl.show.clientPreparationDetail | nl2br"></div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">ご持参いただきたいもの</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.castPreparation == 1">あり</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.castPreparation == 0">なし</div>
+									<div class="recruit-offer-box__th" ng-if="ctrl.show.castPreparation == 1">持参物</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.castPreparation == 1" ng-bind-html="ctrl.show.castPreparationDetail | nl2br"></div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">SNSについて</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;" ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 2)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">SNS投稿</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.snsUsage == 1">あり</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.snsUsage == 0">任意</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.snsUsage == 2">なし</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.snsUsage == 1">
+									<div class="recruit-offer-box__th">投稿回数</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.snsPostCount}}回</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.snsUsage != 2">
+									<div class="recruit-offer-box__th">投稿時必須項目</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.snsPostCondition == 1">あり</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.snsPostCondition == 0">なし</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.snsUsage != 2 &amp;&amp; ctrl.show.snsPostCondition == 1">
+									<div class="recruit-offer-box__th">ハッシュタグ</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.snsUrl}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.snsUsage != 2 &amp;&amp; ctrl.show.snsPostCondition == 1">
+									<div class="recruit-offer-box__th">必須文言 / URLなど</div>
+									<div class="recruit-offer-box__td" ng-bind-html="ctrl.show.snsPostConditionDetail | nl2br"></div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">利用期間について</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;"	ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 2)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">著作物の利用期間</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.copyrightedMatterialLimit == 1">あり</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.copyrightedMatterialLimit == 0">なし</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">期限</div>
+									<div class="recruit-offer-box__td"  ng-if="ctrl.show.copyrightedMatterialLimit == 1 && ctrl.show.imageUsageStart && ctrl.show.imageUsageNoLimit != 1">{{ctrl.show.imageUsageStart | date: 'short'}}〜{{ctrl.show.imageUsageEnd | date: 'short'}}</div>
+									<div class="recruit-offer-box__td"  ng-if="ctrl.show.imageUsageNoLimit == 1">無期限</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">利用場所について</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;"	ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 2)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.job.copyrightedMatterialLimit == 1">
+									<div class="recruit-offer-box__th">著作物の利用場所</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.informationPlace}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.job.copyrightedMatterialLimit == 1">
+									<div class="recruit-offer-box__th">著作物の利用場所その他</div>
+									<div class="recruit-offer-box__td" ng-bind-html="ctrl.show.copyrightedMatterialPlaceDetail | nl2br"></div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">競合排他有無</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.acceptsSuggestions == 1">あり</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.acceptsSuggestions == 0">なし</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.acceptsSuggestions == 1">
+									<div class="recruit-offer-box__th">競合範囲指定</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.contentionScope}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.acceptsSuggestions == 1">
+									<div class="recruit-offer-box__th">競合範囲指定</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.contentionStart | date: 'short'}}〜{{ctrl.show.contentionEnd | date: 'short'}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">情報公開開始日</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.informationRelease | date: 'short'}}</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">起用予定者について</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;"	ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 2)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">キャスト報酬</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.appearanceFee | number}}円</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.jobType == 0">
+									<div class="recruit-offer-box__th">キャスト人数</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.applicantCount | number}}人</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.jobType == 0">
+									<div class="recruit-offer-box__th">性別</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.gender == 1">女性</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.gender == 2">男性</div>
+									<div class="recruit-offer-box__td" ng-if="ctrl.show.gender == 3">性別不問</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.jobType == 0">
+									<div class="recruit-offer-box__th">年齢</div>
+									<div class="recruit-offer-box__td">{{ctrl.ageInRangeText}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.jobType == 0">
+									<div class="recruit-offer-box__th">その他応募資格</div>
+									<div class="recruit-offer-box__td" ng-bind-html="ctrl.job.recruitmentNotes | nl2br"></div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">募集 / 選考期間について</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;"	ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 2)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th" ng-if="ctrl.show.jobType == 0">公開日時</div>
+									<div class="recruit-offer-box__th" ng-if="ctrl.show.jobType == 1">オファー開始日時</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.recruitmentStartDatetime | date: 'short'}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th" ng-if="ctrl.show.jobType == 0">締切日時</div>
+									<div class="recruit-offer-box__th" ng-if="ctrl.show.jobType == 1">回答締切日時</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.recruitmentEndDatetime | date: 'short'}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.jobType == 0">
+									<div class="recruit-offer-box__th">選考方法</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.selectionMethod}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item" ng-if="ctrl.show.jobType == 0">
+									<div class="recruit-offer-box__th">選考結果発表日</div>
+									<div class="recruit-offer-box__td result">{{ctrl.show.selectionAnnouncement | date: 'yyyy/MM/dd'}}
+										<div class="recruit-offer-box__td__bnr"><a href="javascript:void(0);" ng-click="ctrl.openExtensionModal()">選考結果発表日延長</a></div>
+									</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">原稿について</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;"	ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 3)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">オファーに関する詳細原稿</div>
+									<div class="recruit-offer-box__td">
+										<p class="recruit-offer-box__text3" ng-bind-html="ctrl.job.jobDetails | nl2br">
+										</p>
+									</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">
+										オファー掲載するメイン画像
+									</div>
+									<div class="recruit-offer-box__td">
+										<div class="recruit-offer-thximg" ng-if="ctrl.show.mainImg">
+											<img src="uploaded/job/{{ctrl.show.jobToken}}/{{ctrl.show.mainImg}}" alt="" />
+										</div>
+									</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">画像タイトル</div>
+									<div class="recruit-offer-box__td">
+										{{ctrl.show.catchCopy}}
+									</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">オファーに追加する追加画像</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;"	ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 3)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">追加画像１</div>
+									<div class="recruit-offer-box__td">
+										<div class="recruit-offer-thximg" ng-if="ctrl.show.img1">
+											<img src="uploaded/job/{{ctrl.show.jobToken}}/{{ctrl.show.img1}}" alt="" />
+										</div>
+									</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">追加画像タイトル</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.img1Caption}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">追加画像2</div>
+									<div class="recruit-offer-box__td">
+										<div class="recruit-offer-thximg" ng-if="ctrl.show.img2">
+											<img src="uploaded/job/{{ctrl.show.jobToken}}/{{ctrl.show.img2}}" alt="" />
+										</div>
+									</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">追加画像タイトル</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.img2Caption}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">追加画像3</div>
+									<div class="recruit-offer-box__td">
+										<div class="recruit-offer-thximg" ng-if="ctrl.show.img3">
+											<img src="uploaded/job/{{ctrl.show.jobToken}}/{{ctrl.show.img3}}" alt="" />
+										</div>
+									</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">追加画像タイトル</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.img3Caption}}</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box" ng-if="ctrl.show.jobType == 0">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%"><!--HBLAB 20210317 Change text-->応募時にアップしてほしい画像</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;" ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 3)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">応募時に確認したい画像１</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.picture1Caption}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">応募時に確認したい画像２</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.picture2Caption}}</div>
+								</li>
+								<!--/*
+								<li class="recruit-offer-box__list__item">
+									div class="recruit-offer-box__th">応募時に確認したい画像3</div>
+									<div class="recruit-offer-box__td">髪型・髪色がわかる写真を送ってください</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									div class="recruit-offer-box__th">応募時に確認したい画像3</div>
+									<div class="recruit-offer-box__td">髪型・髪色がわかる写真を送ってください</div>
+								</li>
+								*/-->
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">動画の確認</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.movieCaption}}</div>
+								</li>
+								<!--
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">SNSアカウントの確認</div>
+									<div class="recruit-offer-box__td">instagram<br /><br />ユーザーネームを教えてください</div>
+								</li>
+								*/-->
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box" ng-if="ctrl.show.jobType == 0">
+							<!--HBLAB 20210406 Add edit link -->
+							<div style="display: flex">
+								<h3 class="recruit-offer-box__h" style="width: 50%">その他の追加事項</h3>
+								<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;"	ng-if="ctrl.job.jobStatusCode == 1">
+									<button ng-click="ctrl.editByStep(ctrl.job, 3)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+							</div>
+							<ul class="recruit-offer-box__list">
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">その他設問1</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.freeQuestion1}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">その他設問2</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.freeQuestion2}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">その他設問3</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.freeQuestion3}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">その他設問4</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.freeQuestion4}}</div>
+								</li>
+								<li class="recruit-offer-box__list__item">
+									<div class="recruit-offer-box__th">その他設問5</div>
+									<div class="recruit-offer-box__td">{{ctrl.show.freeQuestion5}}</div>
+								</li>
+							</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="recruit-offer-box" ng-if="ctrl.show.jobType == 0">
+						<!--HBLAB 20210406 Add edit link -->
+						<div style="display: flex">
+							<h3 class="recruit-offer-box__h" style="width: 50%">公開範囲選択</h3>
+							<div style="width: 50%; text-align: end; align-self: center;margin-bottom: 2%;" ng-if="ctrl.job.jobStatusCode == 1">
+								<button ng-click="ctrl.editByStep(ctrl.job, 3)" class="recruit-offer-box-left__link">編集する</button>
+								</div>
+						</div>
+						<ul class="recruit-offer-box__list">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th">公開範囲</div>
+								<div class="recruit-offer-box__td" ng-if="ctrl.show.openFlag == 1">キャスト以外にも公開</div>
+								<div class="recruit-offer-box__td" ng-if="ctrl.show.openFlag == 0">キャストにのみ公開</div>
+							</li>
+						</ul>
+						</div><!-- recruit-offer-box -->
+
+						<div class="manage-offer-thxbtn">
+							<a href="javascript:void(0);" class="manage-offer-thxbtn__edit" ng-class="!(ctrl.job.jobStatusCode == 1) ? 'disabled' : ''" ng-click="ctrl.edit(ctrl.job, false)">編集</a>
+							<input type="button" class="manage-offer-thxbtn__next" ng-if="ctrl.job.jobType == 0" ng-click="ctrl.edit(ctrl.job, true)" value="コピーして新規登録" />
+						</div><!-- manage-offer-thxbtn -->
+					</div>
+
+					<div class="offerCast-block" ng-show="ctrl.displayDetailMode == 1" ng-init="ctrl.openDetail = false">
+						<div class="offerCast-block_frame">
+							<div class="offerCast-left" ng-show="ctrl.device == 'pc' || (ctrl.device == 'sp' &amp;&amp; !ctrl.openDetail)">
+								<div class="offerCast-left__search">
+									<div class="offerCast-left__castname">
+										<p>キャスト名</p>
+										<div class="offerCast-left__searchbox">
+											<input type="text" name="castname" ng-model="ctrl.refineCastName" placeholder="部分一致" ng-keypress="ctrl.getRefinedSubscribersByCastName($event.keyCode, ctrl.refineCastName, ctrl.refineStatus, ctrl.refineStatusFlg)" />
+											<button ng-click="ctrl.getRefinedSubscribers(ctrl.refineCastName, ctrl.refineStatus, ctrl.refineStatusFlg)"></button>
+										</div>
+									</div>
+									<div class="offerCast-left__regidate" ng-if="ctrl.job.jobType == 0">
+										<p>ステータス</p>
+										<select name="regidate" ng-model="ctrl.refineStatus" ng-change="ctrl.getRefinedSubscribers(ctrl.refineCastName, ctrl.refineStatus, ctrl.refineStatusFlg)">
+											<option value="" >すべて</option>
+											<option value="0">未判定</option>
+											<option value="2">合格</option>
+											<option value="3">検討中</option>
+											<option value="4">不合格</option>
+										</select>
+									</div>
+									<div class="offerCast-left__regidate" ng-if="ctrl.job.jobType == 1">
+										<p>ステータス</p>
+										<select name="regidate" ng-model="ctrl.refineStatus" ng-change="ctrl.getRefinedSubscribers(ctrl.refineCastName, ctrl.refineStatus, ctrl.refineStatusFlg)">
+											<option value="" >すべて</option>
+											<option value="6">オファー中</option>
+											<option value="7">キャスト検討中</option>
+											<option value="8">キャスト承諾済み</option>
+											<option value="10">成立（決済完了）</option>
+											<option value="2">不成立</option>
+										</select>
+									</div>
+								</div>
+
+								<div class="offerCast-left__search" style="border: 1px solid #d3d8dc; display: block">
+									<div style="vertical-align: middle;">
+										<div class="header-list-function-text background-list-function ">
+											候補者リスト
+										</div>
+									</div>
+									<div class="select-box-list-function">
+										<select class="ng-pristine ng-valid ng-touched" name="candidateStatus" ng-model="ctrl.refineStatusFlg" ng-change="ctrl.getRefinedSubscribers(ctrl.refineCastName, ctrl.refineStatus, ctrl.refineStatusFlg)">
+											<option value="">すべてのキャスト</option>
+											<option value="1">ピックアップした候補者</option>
+											<option value="2">スター付きの候補者</option>
+										</select>
+									</div>
+									<div style="display: flex">
+										<div class="button-link-list-function" ng-class="ctrl.job.jobType == 0 ? 'button-link-list-function-2' : ''" style="display: flex; justify-content: center; height: 36px;" ng-click="ctrl.openMultiplListFeatureeModal()">
+											<div class="label-container-for-button">
+												<img src="/images/icon-pin-black.png" style="width: 20px; height: 20px; margin-right: 9px" alt="" />
+												<a href="javascript:void(0);">ピックアップ候補者</a>
+											</div>
+										</div>
+										<div class="button-link-list-function" ng-class="ctrl.job.jobType == 0 ? 'button-link-list-function-2' : ''" style="display: flex; justify-content: center; height: 36px;" ng-click="ctrl.openSubscriberModal()">
+											<div class="label-container-for-button">
+												<img src="/images/icon-share-black.png" style="width: 20px; height: 20px; margin-right: 12px" alt="" />
+												<a href="javascript:void(0);">候補者リストの共有</a>
+											</div>
+										</div>
+									</div>
+								</div>
+
+								<ul class="offerCast-left__castlist">
+									<li style="padding: unset" class="offerCast-left__castlist--item"
+									ng-class="(ctrl.selectedCastId == cast.id) ? 'selected' : ''"
+									ng-repeat="cast in ctrl.refinedSubscribers track by cast.id">
+										<div style="display: flex">
+											<div style="padding-left: 4px;padding-top: 4px; width: 35px">
+												<img ng-if="cast.externalCheckFlg == 1" style="" class="lazyload" src="images/icon-external.png" alt="" />
+												<div ng-if="cast.candidateFlag == 1 &amp;&amp; cast.externalCheckFlg != 1" style="width: 24px; height: 30px;"></div>
+												<img ng-if="cast.candidateFlag == 1" style="margin-top: 6px;" class="lazyload" src="images/icon-pin.png" alt="" />
+											</div>
+											<div style="width: 93%; padding: 1rem 1rem 1rem 14px;" class="offerCast-left__index" ng-click="ctrl.openDetail = true; ctrl.selectCast(cast)">
+												<div class="offerCast-left__thumb usrimg_c">
+													<img style="width: 64px;height: 64px;object-fit: cover;border-radius: 100%"
+													class="lazyload" data-src="{{cast.imagePath}}" alt="" />
+													<div class="offerCast-left__thumb__production_logo"
+													ng-if="cast.logo != null &amp;&amp; cast.logo.castGenreImage == null"
+													style="background-image: url('/images/enterprise/prod-noimage.png')"></div>
+													<div class="offerCast-left__thumb__production_logo"
+													ng-if="cast.logo != null &amp;&amp; cast.logo.castGenreImage != null"
+													ng-style="{'background-image': 'url(/uploaded/castlist/{{cast.logo.tagCastListId}}/{{cast.logo.castGenreImage}})'}"></div>
+												</div>
+												<div class="offerCast-left__castNameBox">
+													<span class="offerCast-left__newBadge" ng-if="cast.clientUnreadMessageCount != 0">●</span>
+													<div class="offerCast-left__castName">
+														<a class="offerCast-left__castName--name">{{ctrl.adjustCastName(cast.nickname)}}</a>
+														<div class="offerCast-left__refuse" ng-if="cast.offerReject != null" ng-click="ctrl.openRejectDetailModal(cast)"></div>
+														<div class="offerCast-left__status"
+														ng-style="{'margin-left': cast.offerReject == null ? 'auto' : '4px' }"
+														ng-if="ctrl.job.jobType == 0 && !cast.cancelType">
+														{{ctrl.getSubscriberStatusText(cast.subscriberStatus,
+															cast.settlementOrder)}}
+														</div>
+														<div class="offerCast-left__status"
+														ng-style="{'margin-left': cast.offerReject == null ? 'auto' : '4px' }"
+														ng-if="ctrl.job.jobType == 1 && !cast.cancelType">{{ctrl.offerStatus[cast.subscriberStatus]}}
+														</div>
+														<div class="offerCast-left__status"
+															 ng-style="{'margin-left': cast.offerReject == null ? 'auto' : '4px' }"
+															 ng-if="cast.cancelType">{{ctrl.getCancelType(cast.cancelType)}}
+														</div>
+													</div>
+													<div class="offerCast-left__row3">
+														<p class="offerCast-left__profileCode">{{cast.profileCode}}</p>
+														<span class="offerCast-left__attention"	ng-if="ctrl.hasNegativeTag(cast)">注意</span>
+													</div>
+												</div>
+											</div>
+										</div>
+									</li>
+								</ul>
+							</div>
+
+							<div class="offerCast-right" ng-show="ctrl.device == 'pc' || (ctrl.device == 'sp' &amp;&amp; ctrl.openDetail)">
+								<div class="offerCast-optionMenu pc">
+									<div class="offerCast-optionMenu__right" style="display: flex">
+										<div ng-if="ctrl.job.jobType == 0 &amp;&amp; ctrl.subscribers.length > 1" ng-click="ctrl.openMultipleJudgementModal()"><a href="javascript:void(0);"
+											class="offerCast-optionMenu__left--item users"
+											>キャストを一括判定</a>
+										</div>
+										<div ng-click="ctrl.job.jobStatusCode != 1 &amp;&amp; ctrl.job.jobStatusCode != 2 &amp;&amp; ctrl.job.jobStatusCode != 3 &amp;&amp; ctrl.job.jobStatusCode != 4 &amp;&amp; ctrl.job.jobStatusCode != 13 &amp;&amp; ctrl.job.jobStatusCode != 14 &amp;&amp; ctrl.openSendMessageModal()">
+											<a href="javascript:void(0);"
+											class="offerCast-optionMenu__left--item message">メッセージの一括送信</a>
+										</div>
+										<div ng-click="ctrl.dowloadCSV()">
+											<a class="ctrl.job.jobStatusCode == 5 &amp;&amp; ctrl.job.jobStatusCode == 6 &amp;&amp; ctrl.job.jobStatusCode == 7 &amp;&amp; ctrl.job.jobStatusCode == 8 &amp;&amp; ctrl.job.jobStatusCode == 9 &amp;&amp; ctrl.job.jobStatusCode == 10 &amp;&amp; ctrl.job.jobStatusCode == 15 &amp;&amp; offerCast-optionMenu__right--item upload-cloud">CSVダウンロード</a>
+
+										</div>
+									</div>
+								</div>
+								<div class="offerCast-right__list-back sp"><a href="javascript:void(0)" class="offerCast-right__list-back__item" ng-click="ctrl.openDetail = false">キャスト一覧へ戻る</a></div>
+								<div class="head-menu">
+									<div class="menu">
+										<a href="javascript:void(0);" class="menu_item" ng-class="(ctrl.displayCastDetailMode == 0) ? 'current' : ''" ng-click="ctrl.changeDisplayCastConfigMode(0)">プロフィール</a>
+										<a href="javascript:void(0);" class="menu_item" ng-if="ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.subscriberStatus != 4" ng-class="(ctrl.displayCastDetailMode == 1) ? 'current' : ''" ng-click="ctrl.changeDisplayCastConfigMode(1)"> エントリー詳細</a>
+										<a class="menu_item disable" ng-if="ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.subscriberStatus == 4"> エントリー詳細</a>
+										<a href="javascript:void(0);" class="menu_item" ng-class="(ctrl.displayCastDetailMode == 2) ? 'current' : ''" ng-if="(ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.subscriberStatus != 0 ) || (ctrl.job.jobType == 1 &amp;&amp; (ctrl.selectedCast.subscriberStatus == 2 || ctrl.selectedCast.subscriberStatus == 3 || ctrl.selectedCast.subscriberStatus == 4 || ctrl.selectedCast.subscriberStatus == 7 || ctrl.selectedCast.subscriberStatus == 8 || ctrl.selectedCast.subscriberStatus == 9 || ctrl.selectedCast.subscriberStatus == 10))" ng-click="ctrl.changeDisplayCastConfigMode(2)"> メッセージ</a>
+										<a class="menu_item disable" ng-if="(ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.subscriberStatus == 0) || (ctrl.job.jobType == 1 &amp;&amp; ctrl.selectedCast.subscriberStatus == 6)" ng-click="(ctrl.job.jobType == 0 &amp;&amp; ctrl.selectedCast.subscriberStatus == 0) &amp;&amp; ctrl.openAlertMessage()"> メッセージ</a>
+									</div>
+									<div class="offerCast-right__head" ng-if="ctrl.job.jobType == 1 &amp;&amp; ctrl.selectedCast.subscriberStatus == 8">
+										<div class="offerCast-right__regidate">
+											<select ng-model="ctrl.status">
+												<option value="">合格</option>
+												<option value="4">不合格</option>
+											</select>
+										</div>
+										<div class="offerCast-right__apply">
+											<a href="javascript:void(0);" class="offerCast-right__apply--apply" ng-class="!ctrl.status  ? 'disabled' : ''" ng-click="ctrl.openUpdateStatusModal()">適用</a>
+										</div>
+									</div>
+									<div class="offerCast-right__head" ng-if="ctrl.job.jobType == 0">
+										<div class="offerCast-right__regidate">
+											<select ng-model="ctrl.status" class="" ng-class="!(ctrl.selectedCast.subscriberStatus == 0 || ctrl.selectedCast.subscriberStatus == 3) ? 'disabled' : ''">
+												<option value="">判定する</option>
+												<option value="2">合格</option>
+												<option value="3">検討中</option>
+												<option value="4">不合格</option>
+											</select>
+										</div>
+										<div class="offerCast-right__apply">
+											<a href="javascript:void(0);" class="offerCast-right__apply--apply" ng-class="!(ctrl.selectedCast.subscriberStatus == 0 || ctrl.selectedCast.subscriberStatus == 3) ? 'disabled' : ''" ng-click="ctrl.openUpdateStatusModal()">適用</a>
+										</div>
+									</div>
+								</div>
+								<div ng-show="ctrl.displayCastDetailMode == 0" th:include="client/job/job_cast_profile :: profile"></div>
+								<div ng-show="ctrl.displayCastDetailMode == 1" th:include="client/job/job_entry_detail :: detail"></div>
+								<div ng-show="ctrl.displayCastDetailMode == 2" th:include="client/job/job_message :: message"></div>
+							</div>
+						</div>
+					</div>
+					<div class="offerCast-block" ng-show="ctrl.displayDetailMode == 2" ng-init="ctrl.openDetail = false">
+						<div class="offerCast-block_frame">
+							<div class="offerCast-left" ng-show="ctrl.device == 'pc' || (ctrl.device == 'sp' &amp;&amp; !ctrl.openDetail)">
+								<div class="offerCast-left__search">
+									<div class="offerCast-left__castname">
+										<p>キャスト名</p>
+										<div class="offerCast-left__searchbox">
+											<input type="text" name="castrecommendname" ng-model="ctrl.refineCastRecommendName" placeholder="部分一致" ng-keypress="ctrl.getRefinedCastRecommendByCastName($event.keyCode, ctrl.refineCastRecommendName, ctrl.refineRecommendSubscriberStatus)" />
+											<button ng-click="ctrl.getRecommendedSubscribersByName(ctrl.refineCastRecommendName, ctrl.refineRecommendSubscriberStatus)"></button>
+										</div>
+									</div>
+									<div class="offerCast-left__regidate">
+										<p>ステータス</p>
+										<select name="regidate" ng-model="ctrl.refineRecommendSubscriberStatus" ng-change="ctrl.getRecommendedSubscribersByName(ctrl.refineCastRecommendName, ctrl.refineRecommendSubscriberStatus)">
+											<option value="" >すべて</option>
+											<option value="1">依頼済</option>
+											<option value="0">未判定</option>
+										</select>
+									</div>
+								</div>
+								<ul class="offerCast-left__castlist">
+									<li class="offerCast-left__castlist--item" ng-class="(ctrl.selectedRecommendedCastId == cast.userId) ? 'selected' : ''" ng-repeat="cast in ctrl.recommendedCasts track by $index">
+										<div class="offerCast-left__index" ng-click="ctrl.changeSelectedRecommend(cast.userId)">
+											<div class="offerCast-left__thumb usrimg_c" style="background-image: url('{{cast.bmsImageHash1}}')">
+											</div>
+											<div class="offerCast-left__castNameBox">
+												<div class="offerCast-left__castName">
+													<a class="offerCast-left__castName--name">{{cast.userName}}</a>
+													<div ng-if="(cast.seenFlag == 0);cast.seenFlag == 0">
+														<span class="offerCast-left__newBadge">●</span>
+													</div>
+													<div class="offerCast-left__status " style="margin-left : auto;" ng-if="(cast.status == 1)">依頼済</div>
+													<div class="offerCast-left__status " style="margin-left : auto;" ng-if="(cast.status == 0)">未判定</div>
+												</div>
+											</div>
+										</div>
+									</li>
+								</ul>
+							</div>
+
+							<div class="offerCast-right">
+							　　<div ng-show="ctrl.displayCastDetailMode == 0">
+								　　<p class="production-red">プロダクションから提案が届いています。<br />提案条件を了承し起用する場合は、「提案条件からオファーする」のボタンから指名オファーを作成していただけます。</p>
+									<div class="production-box">
+										<div class="production-profile">
+											<div class="production-profile__l">
+												<p class="production-profile__pic" style="background-image: url('{{ ctrl.setUrlIconListCast(ctrl.castDetail.bmsImageHash1)}}')"></p>
+												<p class="production-profile__link"><a ng-href="/profile/{{ctrl.castDetail.profileCode}}">プロフィールを見る</a></p>
+											</div>
+											<div class="production-profile__r">
+												<p class="production-profile__name">{{ctrl.castDetail.name}}</p>
+												<p class="production-profile__text">{{ctrl.castDetail.catchCopy}}</p>
+												<div class="production-profile__prod">
+													<div ng-if="ctrl.logoDetail.castGenreImage != null">
+														<p class="production-profile__prod-img" style="background-image: url('/uploaded/castlist/{{ctrl.logoDetail.tagCastListId}}/{{ctrl.logoDetail.castGenreImage}}')"></p>
+													</div>
+													<div ng-if="ctrl.logoDetail.castGenreImage == null">
+														<p class="production-profile__prod-img" style="background-image: url('/images/enterprise/prod-noimage.png')"></p>
+													</div>
+													<p class="production-profile__prod-text">
+														<a ng-if="ctrl.logoDetail.urlCode" href="javascript:void(0)" ng-click="ctrl.profile(ctrl.logoDetail.urlCode)">{{ctrl.castDetail.productionName}}</a>
+														<span ng-if="!ctrl.logoDetail.urlCode" style="font-size: 14px;">{{ctrl.castDetail.productionName}}</span>
+													</p>
+												</div>
+											</div>
+										</div>
+										<div class="production-proposal">
+											<div class="production-proposal__flex">
+												<h3 class="production-proposal__h">所属プロダクションからの提案</h3>
+												<p class="production-proposal__btn"><a href="javascript:void(0)" ng-click="ctrl.createOfferForCastRecommend(ctrl.job.id,ctrl.castDetail.userId)">提案条件からオファー作成</a></p>
+											</div>
+											<div class="production-proposal__introduction">
+												<p class="production-proposal__introduction__h">キャスト紹介文</p>
+												<p class="production-proposal__introduction__text">
+													{{ctrl.recommendDetail.myAppeal}}
+												</p>
+											</div>
+										</div>
+										<div class="production-offer">
+											<p class="production-offer__h">以下の条件でオファーを承ることができます。一度ご検討ください。</p>
+											<table class="production-offer__table">
+												<tr ng-if="ctrl.recommendDetail.workStartTime || ctrl.recommendDetail.workEndTime">
+													<th class="production-offer__table__th" rowspan="3">出演日</th>
+													<td class="production-offer__table__td1" ng-if="ctrl.recommendDetail.workStartTime">開始日</td>
+													<td class="production-offer__table__td2" ng-if="ctrl.recommendDetail.workStartTime">{{ctrl.recommendDetail.workStartTime | date:'yyyy/MM/dd　HH:mm'}}</td>
+												</tr>
+												<tr ng-if="ctrl.recommendDetail.workEndTime">
+													<td class="production-offer__table__td1">終了日</td>
+													<td class="production-offer__table__td2">{{ctrl.recommendDetail.workEndTime | date:'yyyy/MM/dd　HH:mm'}}</td>
+												</tr>
+												<tr ng-if="ctrl.recommendDetail.workTimeComment">
+													<td class="production-offer__table__td1" >コメント</td>
+													<td class="production-offer__table__td2 production-offer__table__td2--left">{{ctrl.recommendDetail.workTimeComment}}</td>
+												</tr>
+												<tr ng-if="ctrl.recommendDetail.contractStartTime || ctrl.recommendDetail.contractEndTime">
+													<th class="production-offer__table__th" rowspan="3" >契約期間</th>
+													<td class="production-offer__table__td1" ng-if="ctrl.recommendDetail.contractStartTime">開始日</td>
+													<td class="production-offer__table__td2" ng-if="ctrl.recommendDetail.contractStartTime">{{ctrl.recommendDetail.contractStartTime | date:'yyyy/MM/dd'}}</td>
+												</tr>
+												<tr ng-if="ctrl.recommendDetail.contractEndTime">
+													<td class="production-offer__table__td1" >終了日</td>
+													<td class="production-offer__table__td2" >{{ctrl.recommendDetail.contractEndTime | date:'yyyy/MM/dd'}}</td>
+												</tr>
+												<tr ng-if="ctrl.recommendDetail.contractPeriodComment">
+													<td class="production-offer__table__td1" >コメント</td>
+													<td class="production-offer__table__td2 production-offer__table__td2--left">{{ctrl.recommendDetail.contractPeriodComment}}</td>
+												</tr>
+												<tr ng-if="ctrl.recommendDetail.wageProposal">
+													<th class="production-offer__table__th" rowspan="2" >希望報酬</th>
+													<td class="production-offer__table__td1">金額</td>
+													<td class="production-offer__table__td2">{{ctrl.recommendDetail.wageProposal}}円</td>
+												</tr>
+												<tr ng-if="ctrl.recommendDetail.wageProposalComment">
+													<td class="production-offer__table__td1">コメント</td>
+													<td class="production-offer__table__td2 production-offer__table__td2--left">{{ctrl.recommendDetail.wageProposalComment}}</td>
+												</tr>
+												<tr  ng-if="ctrl.recommendDetail.others">
+													<th class="production-offer__table__th">その他（留意事項など）</th>
+													<td class="production-offer__table__td1">コメント</td>
+													<td class="production-offer__table__td2 production-offer__table__td2--left production-offer__table__td2--border">{{ctrl.recommendDetail.others}}</td>
+												</tr>
+											</table>
+										</div>
+										<div class="production-answer">
+											<h3 class="production-answer__h">所属プロダクションからの提案</h3>
+											<div class="production-answer__box">
+												<p class="production-answer__box__title">自己PR</p>
+												<p class="production-answer__box__text">{{ctrl.castDetail.myAppeal}}</p>
+											</div>
+											<div class="production-answer__box" ng-if="ctrl.jobDetail.movieCaption">
+												<p class="production-answer__box__title">追加動画依頼</p>
+												<p class="production-answer__box__text-bold">{{ctrl.jobDetail.movieCaption}}</p>
+												<p class="production-answer__box__video">
+													<video  width="300" height="150" controls="controls" muted="muted" webkit-playsinline="webkit-playsinline" playsinline="playsinline" preload="auto" loop="loop">
+														<source src="{{ctrl.movieRecommend}}" type="video/mp4" />
+														<source src="{{ctrl.movieRecommend}}" type="video/quicktime" />
+													</video>
+												</p>
+											</div>
+											<div class="production-answer__box" ng-if="ctrl.jobDetail.freeQuestion1">
+												<p class="production-answer__box__title">{{ctrl.jobDetail.freeQuestion1}}</p>
+												<p class="production-answer__box__text">{{ctrl.recommendDetail.answer1}}</p>
+											</div>
+											<div class="production-answer__box" ng-if="ctrl.jobDetail.freeQuestion2">
+												<p class="production-answer__box__title">{{ctrl.jobDetail.freeQuestion2}}</p>
+												<p class="production-answer__box__text">{{ctrl.recommendDetail.answer2}}</p>
+											</div>
+											<div class="production-answer__box" ng-if="ctrl.jobDetail.freeQuestion3">
+												<p class="production-answer__box__title">{{ctrl.jobDetail.freeQuestion3}}</p>
+												<p class="production-answer__box__text">{{ctrl.recommendDetail.answer3}}</p>
+											</div>
+											<div class="production-answer__box" ng-if="ctrl.jobDetail.freeQuestion4">
+												<p class="production-answer__box__title">{{ctrl.jobDetail.freeQuestion4}}</p>
+												<p class="production-answer__box__text">{{ctrl.recommendDetail.answer4}}</p>
+											</div>
+											<div class="production-answer__box" ng-if="ctrl.jobDetail.freeQuestion5">
+												<p class="production-answer__box__title">{{ctrl.jobDetail.freeQuestion5}}</p>
+												<p class="production-answer__box__text">{{ctrl.recommendDetail.answer5}}</p>
+											</div>
+											<div class="production-answer__box" ng-if="ctrl.jobDetail.picture1Caption">
+												<p class="production-answer__box__text-bold">画像1</p>
+												<p class="production-answer__box__text-bold">{{ctrl.jobDetail.picture1Caption}}</p>
+												<p class="production-answer__box__pic">
+													<img src="{{ctrl.image1Recommend}}" alt="" />
+												</p>
+											</div>
+											<div class="production-answer__box production-answer__box--last" ng-if="ctrl.jobDetail.picture2Caption">
+												<p class="production-answer__box__text-bold">画像2</p>
+												<p class="production-answer__box__text-bold">{{ctrl.jobDetail.picture2Caption}}</p>
+												<p class="production-answer__box__pic">
+													<img src="{{ctrl.image2Recommend}}" alt="" />
+												</p>
+											</div>
+											<p class="production-proposal__btn" style="margin: auto; padding-top: 1rem"><a href="javascript:void(0)" ng-click="ctrl.createOfferForCastRecommend(ctrl.job.id,ctrl.castDetail.userId)">提案条件からオファー作成</a></p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div><!-- recruit-offer-block -->
+			</div>
+			<script th:src="@{/js/jquery/lazysizes.min.js}"></script>
+			<script>
+				$(function() {
+					$(".offerCast-left__castlist").scroll(function (event) {
+						var scrolltop = event.currentTarget.scrollTop;
+						if (scrolltop > 0) {
+							var pos_body = $('html,body').scrollTop();
+							$('html,body').animate({scrollTop: pos_body + 1}, 0);
+							$('html,body').animate({scrollTop: pos_body}, 0);
+						}
+					});
+				});
+			</script>
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+	</body>
+</html>

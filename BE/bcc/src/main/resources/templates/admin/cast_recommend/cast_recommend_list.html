@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{common/layout}" th:with="active='cast-recommend'">
+<body ng-controller='CastRecommendController as ctrl' th:attr="ng-init='ctrl.page='+${page}">
+<article layout:fragment="contents" class="main" id="layout">
+    <!-- モーダル START -->
+    <th:block th:include="admin/cast_recommend/cast_recommend_detail_modal :: cast_recommend_detail_modal" />
+    <!-- モーダル END -->
+
+    <header>
+        <span class="entypo-folder icon-ll"></span> プロダクションからの提案
+    </header>
+
+    <!--案件画面メイン -->
+    <div class="block" >
+        <div class="content-erea-all">
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th style="font-weight:bold;">オファーID</th>
+                    <th style="font-weight:bold;">オファー名</th>
+                    <th style="font-weight:bold;">社名</th>
+                    <th style="font-weight:bold;">提案キャスト</th>
+                    <th style="font-weight:bold;">提案PROD</th>
+                    <th style="font-weight:bold;">提案日</th>
+                    <th style="font-weight:bold;">提案詳細</th>
+                </tr>
+                <tr ng-repeat="cjob in ctrl.page.content">
+                    <td style="text-align: center" class="c" ng-class="{bgjob:count(cjob)}">JB{{cjob.jobId | zeropad:13}}</td>
+                    <td style="text-align: center" ng-class="{bgjob:count(cjob)}" class="preLine"><span ng-if="cjob.recommendLevel == 1" class="subscriber-status-type3" style="padding:2px;font-size:10px">おすすめ<br/></span><span ng-if="cjob.recommendLevel == 2" class="subscriber-status-type3" style="padding:2px;font-size:10px;background:#D82C2A">一押し<br/></span>{{cjob.jobName}}</td>
+                    <td style="text-align: center" ng-class="{bgjob:count(cjob)}" ng-bind="ctrl.checkClientName(cjob)"></td>
+                    <td style="text-align: center" ng-class="{bgjob:count(cjob)}">{{cjob.modelName}}<br /><span style="color:#036eb7;">{{cjob.profileCode}}</span></td>
+                    <td style="text-align: center" ng-class="{bgjob:count(cjob)}">{{cjob.productionName}}</td>
+                    <td style="text-align: center" ng-class="{bgjob:count(cjob)}">{{cjob.createDate | date:'yyyy/MM/dd HH:mm'}}</td>
+                    <td style="text-align: center" ng-class="{bgjob:count(cjob)}" class="c">
+                        <a class="btn btn-pink" href="javascript:void(0);" ng-click="ctrl.openDetailModal(cjob)">詳細</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class='tac'>
+                <pagination
+                        th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                        total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size"
+                        boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number"
+                        ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1"
+                        previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+                </pagination>
+            </div>
+        </div>
+    </div>
+</article>
+</body>
+</html>

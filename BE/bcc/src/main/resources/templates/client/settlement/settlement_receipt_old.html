@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  ng-app="BijinApp"
+>
+  <head>
+    <!-- Google Tag Manager -->
+    <script>
+      /*<![CDATA[*/
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s),
+          dl = l != "dataLayer" ? "&l=" + l : "";
+        j.async = true;
+        j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, "script", "dataLayer", "GTM-5VZL8HV");
+      /*]]>*/
+    </script>
+    <!-- End Google Tag Manager -->
+
+    <base href="/" />
+    <meta charset="UTF-8" />
+    <title>領収証</title>
+
+    <link
+      rel="stylesheet"
+      type="text/css"
+      media="all"
+      href="/css/client/receipt.css"
+    />
+    <script th:src="@{/webjars/underscorejs/1.8.3/underscore.js}"></script>
+    <script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+    <script
+      th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"
+    ></script>
+    <script th:src="@{/webjars/angular-route/1.8.0/angular-route.js}"></script>
+    <script
+      th:src="@{/webjars/angular-ui-bootstrap/0.13.3/ui-bootstrap-tpls.js}"
+    ></script>
+    <script
+      th:src="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.js}"
+    ></script>
+    <script
+      th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"
+    ></script>
+    <script
+      th:src="@{/webjars/angular-animate/1.8.0/angular-animate.js}"
+    ></script>
+    <script
+      th:src="@{/webjars/angular-sanitize/1.8.0/angular-sanitize.js}"
+    ></script>
+    <script th:src="@{/webjars/momentjs/2.10.6/moment.js}"></script>
+    <script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+    <script
+      type="text/javascript"
+      th:src="@{/js/angular-rateit/dist/ng-rateit.js}"
+    ></script>
+    <script
+      th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"
+    ></script>
+    <!-- controller -->
+    <script
+      th:src="@{/js/client/app.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+    <script
+      th:src="@{/js/client/controller/settlement/settlement-receipt-controller.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+
+    <script
+      type="text/javascript"
+      th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"
+    ></script>
+    <script
+      type="text/javascript"
+      th:src="@{/js/client/plugins/bxslider/js/jquery.bxslider.js}"
+    ></script>
+    <script
+      type="text/javascript"
+      th:src="@{/js/client/plugins/imgliquid/imgLiquid-min.js}"
+    ></script>
+    <script
+      type="text/javascript"
+      th:src="@{/js/client/plugins/select2/select2.min.js}"
+    ></script>
+    <script
+      type="text/javascript"
+      th:src="@{/js/client/plugins/slick/slick.min.js}"
+    ></script>
+    <script th:src="@{/js/jquery/jquery-common.js}"></script>
+    <script th:src="@{/webjars/slick-carousel/1.6.0/slick/slick.js}"></script>
+    <script th:src="@{/webjars/angular-slick/0.1.17/dist/slick.js}"></script>
+    <script
+      src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"
+      integrity="sha384-0mSbJDEHialfmuBBQP6A4Qrprq5OVfW37PRR3j5ELqxss1yVqOtnepnHVP9aJ7xS"
+      crossorigin="anonymous"
+    ></script>
+
+    <!--/* for header */-->
+    <link
+      rel="stylesheet"
+      th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}"
+    />
+    <link
+      rel="stylesheet"
+      th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}"
+    />
+    <script
+      th:src="@{/js/client/controller/common/client-header-controller.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+    <script
+      th:src="@{/js/common/value/cast-category-genre-value.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+
+    <script
+      type="text/javascript"
+      src="https://code.jquery.com/jquery-1.11.0.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"
+    ></script>
+    <script
+      type="text/javascript"
+      th:src="@{/js/client/plugins/slick/slick.min.js}"
+    ></script>
+    <script
+      th:src="@{/js/common/client-header.js(v=${@environment.getProperty('content.version')})}"
+    ></script>
+  </head>
+
+  <body
+    ng-controller="SettlementReceiptController as ctrl"
+    th:attr="ng-init='ctrl.settlement='+${settlement}+';ctrl.client='+${client}"
+  >
+    <!-- Google Tag Manager (noscript) -->
+    <noscript
+      ><iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+        height="0"
+        width="0"
+        style="display: none; visibility: hidden"
+      ></iframe
+    ></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+
+    <div class="receipt-wrapper">
+      <div class="inner">
+        <h1>領収証</h1>
+        <div
+          class="name-block"
+          ng-if="ctrl.client.usageCorporateAbbreviation == 1 || ctrl.client.usageCorporateAbbreviation == 2"
+          style="margin-bottom: 0px;"
+        >
+          <span
+            style="font-size: 20px; font-weight: bold; margin-bottom: 20px"
+            ng-if="ctrl.client.usageCorporateAbbreviation == 1"
+            >{{ctrl.client.corporateAbbreviation}} </span
+          >{{ctrl.settlement.companyName}}<span
+            style="font-size: 20px; font-weight: bold; margin-bottom: 20px"
+            ng-if="ctrl.client.usageCorporateAbbreviation == 2"
+          >
+            {{ctrl.client.corporateAbbreviation}}</span
+          >
+          <span>御中</span>
+        </div>
+        <div
+          class="name-block"
+          ng-if="ctrl.client.usageCorporateAbbreviation == 0"
+          style="margin-bottom: 0px;"
+        >
+          {{ctrl.client.staffName}}<span> 様</span>
+        </div>
+        <div style="font-size: 12px; color: #333; margin-top: 5px; margin-bottom: 5px;">{{ctrl.clientIdDisplay(ctrl.settlement.job.clientId)}}</div>
+        <section class="content-top-block" style="margin-bottom: 30px">
+          <div class="company-data pt30">
+            <img src="/images/client/receipt/cc_sign.png" alt="" />
+            <div  style=" font-size: 12px; margin-bottom: 10px; display: flex; margin-left: 3px;">
+              <div style="font-weight: normal;">課税事業者登録番号　</div><div style="font-weight: normal;">T4010401098653</div>
+            </div>
+            <table >
+              <thead>
+              <tr>
+                <th style="border: 1px solid #ccc;  padding: 9px 18px;
+                    background-color: #f7f7f7;
+                    font-size: 12px;
+                    font-weight: normal;
+                  ">お問い合わせ・ご質問などはこちら</th>
+              </tr>
+              </thead>
+              <tbody>
+              <td style="border: 1px solid #ccc;  padding: 9px 18px; font-size: 12px; color: #2171b1; text-align: center;"><a href="https://cloudcasting.jp/contact/">https://cloudcasting.jp/contact/<a></td>
+              </tbody>
+            </table>
+          </div>
+          <!-- /.company-data -->
+          <div class="receipt-block old">
+            <p class="mb10">下記のとおり、領収いたしました。</p>
+            <table class="w100per mb20">
+              <tr>
+                <th class="txt-center w200">ご利用金額<br />（税込）</th>
+                <td class="txt-right price">
+                  ¥<span class="number-comma"
+                    >{{ctrl.settlement.invoiceAmount | number}}</span
+                  >
+                </td>
+              </tr>
+            </table>
+            <table class="w100per">
+              <tr>
+                <th class="txt-center w200">但し</th>
+                <td>
+                  クラウドキャスティングご利用代金として
+                </td>
+              </tr>
+              <tr>
+                <th class="txt-center">お支払い方法</th>
+                <td ng-if="ctrl.settlement.creditCompanyName">
+                  クレジットカードにてお支払い
+                </td>
+                <td
+                  ng-if="!ctrl.settlement.creditCompanyName &amp;&amp; !(ctrl.settlement.accountType == 0 &amp;&amp; ctrl.settlement.paymentType == 0)"
+                >
+                  銀行振込（請求書発行）
+                </td>
+              </tr>
+              <tr>
+                <th class="txt-center">決済日</th>
+                <td>
+                  {{ctrl.settlement.transactionDatetime | date:'yyyy年M月d日'}}
+                </td>
+              </tr>
+            </table>
+          </div>
+          <!-- /.receipt-block -->
+        </section>
+        <!-- /.content-top-block -->
+
+        <section class="project-name">
+          <div class="title">案件名</div>
+          <div
+            class="project"
+            ng-if="!ctrl.settlement.offer.name"
+            style="
+              font-weight: bold;
+              font-size: 16px;
+              border-bottom: solid 1px #ccc;
+              padding-bottom: 10px;
+            "
+          >
+            {{ctrl.settlement.job.jobName}}
+          </div>
+          <div class="project" ng-if="!ctrl.settlement.job.jobName">
+            {{ctrl.settlement.offer.name}}
+          </div>
+        </section>
+        <!-- /.project-name -->
+
+        <section class="receipt-detail">
+          <div class="title">ご利用明細</div>
+          <table>
+            <thead>
+              <tr>
+                <th class="w55per">取引内容</th>
+                <th ng-show="ctrl.settlement.increaseType != 2">単価（円）</th>
+                <th ng-show="ctrl.settlement.increaseType == 2">税込単価（円）</th>
+                <th>数量</th>
+                <th ng-show="ctrl.settlement.increaseType != 2">金額（円）</th>
+                <th ng-show="ctrl.settlement.increaseType == 2">税込金額（円）</th>
+              </tr>
+            </thead>
+            <tbody ng-if="!ctrl.settlement.addSettlementFlag">
+              <tr
+                ng-if="!ctrl.matchingCommissionCostFreeFlag"
+                ng-init="ctrl.isFreeFlag(ctrl.settlement)"
+              >
+                <td>クラウドキャスティング　システム利用料</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.matchingCommissionCost | number}}
+                </td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount}}
+                </td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.matchingCommissionCost *
+                  (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount)
+                  | number}}
+                </td>
+              </tr>
+              <tr>
+                <td>クラウドキャスティング　キャスト報酬</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.remuneration | number}}
+                </td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.count}}
+                </td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.remuneration * ctrl.settlement.count |
+                  number}}
+                </td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+              </tr>
+              <tr ng-if="ctrl.settlement.overMatchingCommissionCost">
+                <td>増額　システム利用料</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.overMatchingCommissionCost | number}}
+                </td>
+                <td class="txt-right number-comma">1</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.overMatchingCommissionCost | number}}
+                </td>
+              </tr>
+              <tr ng-if="ctrl.settlement.addFeeTotal">
+                <td>増額　キャスト報酬</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.addFeeTotal | number}}
+                </td>
+                <td class="txt-right number-comma">1</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.addFeeTotal | number}}
+                </td>
+              </tr>
+              <tr ng-if="ctrl.matchingCommissionCostFreeFlag">
+                <td>&nbsp;</td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+              </tr>
+              <tr ng-if="!ctrl.settlement.overMatchingCommissionCost">
+                <td>&nbsp;</td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+              </tr>
+              <tr ng-if="!ctrl.settlement.addFeeTotal">
+                <td>&nbsp;</td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+              </tr>
+              <tr>
+                <td class="txt-right" colspan="3">小計</td>
+                <td class="txt-right number-comma">
+                  {{(ctrl.settlement.remuneration * ctrl.settlement.count) +
+                  (ctrl.settlement.matchingCommissionCost *
+                  (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount))
+                  + ctrl.settlement.addFeeTotal +
+                  ctrl.settlement.overMatchingCommissionCost | number}}
+                </td>
+              </tr>
+              <tr ng-show="ctrl.settlement.increaseType != 2">
+                <td class="txt-right" colspan="3">消費税</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.consumptionTaxCost | number}}
+                </td>
+              </tr>
+              <tr ng-show="ctrl.settlement.increaseType != 2">
+                <td class="txt-right" colspan="3">合計（税込）</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.invoiceAmount | number}}
+                </td>
+              </tr>
+            </tbody>
+            <tbody ng-if="ctrl.settlement.addSettlementFlag">
+              <tr ng-if="ctrl.settlement.overMatchingCommissionCost">
+                <td>増額　システム利用料</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.overMatchingCommissionCost | number}}
+                </td>
+                <td class="txt-right number-comma">1</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.overMatchingCommissionCost | number}}
+                </td>
+              </tr>
+              <tr>
+                <td>増額　キャスト報酬</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.remuneration | number}}
+                </td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.count}}
+                </td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.remuneration * ctrl.settlement.count |
+                  number}}
+                </td>
+              </tr>
+              <tr ng-if="!ctrl.settlement.overMatchingCommissionCost">
+                <td>&nbsp;</td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+              </tr>
+              <tr>
+                <td>&nbsp;</td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+                <td class="txt-right number-comma"></td>
+              </tr>
+              <tr>
+                <td class="txt-right" colspan="3">小計</td>
+                <td class="txt-right number-comma">
+                  {{(ctrl.settlement.remuneration * ctrl.settlement.count) +
+                  ctrl.settlement.overMatchingCommissionCost | number}}
+                </td>
+              </tr>
+              <tr ng-show="ctrl.settlement.increaseType != 2">
+                <td class="txt-right" colspan="3">消費税</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.consumptionTaxCost | number}}
+                </td>
+              </tr>
+              <tr ng-show="ctrl.settlement.increaseType != 2">
+                <td class="txt-right" colspan="3">合計（税込）</td>
+                <td class="txt-right number-comma">
+                  {{ctrl.settlement.invoiceAmount | number}}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+        <!-- /.receipt-detail -->
+
+        <p class="mt20">{{ctrl.settlement.id}}</p>
+
+        <p class="txt-center pt20 pb10">ご利用ありがとうございました</p>
+
+        <p class="txt-center mb20">
+          <img src="/images/client/receipt/logo_cc.png" alt="" />
+        </p>
+
+        <div class="no-print">
+          <a href="#" onclick="window.print(); return false;">印刷する</a>
+        </div>
+      </div>
+      <!-- /.inner -->
+    </div>
+    <!-- /.receipt-wrapper -->
+
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+      (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+      })();
+    </script>
+    <noscript>
+      <iframe
+        src="//b.yjtag.jp/iframe?c=TSDT5T1"
+        width="1"
+        height="1"
+        frameborder="0"
+        scrolling="no"
+        marginheight="0"
+        marginwidth="0"
+      ></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

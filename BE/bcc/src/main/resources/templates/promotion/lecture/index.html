@@ -1,0 +1,875 @@
+<!DOCTYPE HTML>
+<html lang="ja"
+xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+ng-app="BijinApp">
+
+	<head>
+		<!-- Google Tag Manager -->
+		<script>
+			/*<![CDATA[*/
+			(function (w, d, s, l, i) {
+				w[l] = w[l] || []; w[l].push({
+					'gtm.start':
+					new Date().getTime(), event: 'gtm.js'
+				}); var f = d.getElementsByTagName(s)[0],
+				j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+				'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+			})(window, document, 'script', 'dataLayer', 'GTM-5VZL8HV');
+			/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=0" />
+		<meta name="format-detection" content="telephone=no" />
+		<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+		<title>プロフェッショナル”に講演会を依頼するなら | CLOUDCASTING</title>
+		<meta name="keywords" content="講演会,講師,アスリート,気象予報士,経営者,作家,タレント" />
+		<meta name="description" content="トップアスリート・経営者・作家・専⾨家など、講師としてキャスティング。CLOUDCASTINGのサービスご紹介ページです。「ビジネス・イベント・催事」などに、さまざまな分野のプロフェッショナルをキャスティングします。オファー登録は無料なのでお気軽にご連絡ください" />
+
+		<!-- external.js -->
+		<script th:src="@{/webjars/underscorejs/1.8.3/underscore.js}"></script>
+		<script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+		<script th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"></script>
+		<script th:src="@{/webjars/angular-route/1.8.0/angular-route.js}"></script>
+		<script th:src="@{/webjars/angular-ui-bootstrap/0.13.3/ui-bootstrap-tpls.js}"></script>
+		<script th:src="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.js}"></script>
+		<script th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"></script>
+		<script th:src="@{/webjars/angular-animate/1.8.0/angular-animate.js}"></script>
+		<script th:src="@{/webjars/angular-sanitize/1.8.0/angular-sanitize.js}"></script>
+		<script th:src="@{/webjars/momentjs/2.10.6/moment.js}"></script>
+		<script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+		<script type="text/javascript" th:src="@{/js/angular-rateit/dist/ng-rateit.js}"></script>
+		<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+		<script th:src="@{/js/promotion/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/promotion/lp_lecture/promotion-lecture-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" href="/css/modal/bootstrap.css" />
+		<!-- resource -->
+		<script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<!-- service -->
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<!-- filter -->
+		<script th:src="@{/js/common/filter/nl2br.js}"></script>
+
+		<!-- recaptcha -->
+		<script th:inline="javascript">
+			var recaptchaSiteKey = [[${@environment.getProperty('recaptcha.siteKey')}]];
+		</script>
+		<script th:src="@{/js/common/service/verify-recaptcha-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{https://www.google.com/recaptcha/api.js(render=${@environment.getProperty('recaptcha.siteKey')})}"></script>
+
+
+		<link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+		<link rel="stylesheet" th:href="@{/css/promotion/lecture/style.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+
+	<body ng-controller="PromotionLectureController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\')'">
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+		<header class="header header--top anime">
+			<div class="header__body">
+				<picture class="header__logo anime">
+					<a href="/"><img src="/images/promotion/lp_lecture/logo.svg" width="180" height="18" alt="クラウドキャスティング" /></a>
+				</picture>
+				<div class="header__menu hamburger">
+					<div class="header__menu__bar">
+						<span class="anime"></span>
+						<span class="anime"></span>
+						<span class="anime"></span>
+					</div>
+				</div>
+			</div>
+			<nav class="gnav anime">
+				<ul class="gnav__list">
+					<li class="gnav__list__txt"><a class="js-scroll hamburger" href="#about">CLOUDCASTINGとは？</a></li>
+					<li class="gnav__list__txt"><a class="js-scroll hamburger" href="#casting">活用シーン・登録キャストのご案内</a></li>
+					<li class="gnav__list__txt"><a class="js-scroll hamburger" href="#price">講演料相場のご参考</a></li>
+					<li class="gnav__list__txt"><a class="js-scroll hamburger" href="#flow">ご利用の流れ</a></li>
+					<li class="gnav__list__txt"><a class="js-scroll hamburger" href="#faq">よくある質問</a></li>
+					<li class="gnav__list__txt gnav__list__btn"><a class="_link js-scroll hamburger" href="#contact">お問い合わせ</a></li>
+				</ul>
+			</nav>
+		</header>
+		<main id="content" class="content">
+			<div class="o-scroll anime">
+				<a class="_link js-scroll" href="#content"><img src="/images/promotion/lp_lecture/ico_scroll.svg" alt="Topへ移動" /></a>
+			</div>
+			<section class="mv">
+				<div class="mv__inner">
+					<div class="mv__hgroup">
+						<h1 class="mv__ttl">“プロフェッショナル”<span class="_small">に</span><br />講演会を依頼するなら</h1>
+						<p class="mv__subttl">トップアスリート・経営者・作家・専⾨家など、講師としてキャスティング</p>
+					</div>
+					<div class="mv__btn">
+						<a class="_link js-scroll anime" href="#contact">お問い合わせ</a>
+					</div>
+					<div class="mv__img">
+						<div class="mv__img__inner">
+							<img class="mv__img__ico mv__img--01" src="/images/promotion/lp_lecture/mv_ico01.png" width="198" height="198" alt="正しい知識で災害に備える" />
+							<img class="mv__img__ico mv__img--02" src="/images/promotion/lp_lecture/mv_ico02.png" width="198" height="198" alt="一流のノウハウで知識を深める" />
+							<img class="mv__img__ico mv__img--03" src="/images/promotion/lp_lecture/mv_ico03.png" width="198" height="198" alt="アスリートの勝利哲学を学ぶ" />
+						</div>
+					</div>
+				</div>
+				<p class="mv__spotlight">企業の社員研修や市⺠への啓蒙⾏事で登壇など、それぞれの分野でご活躍されているプロフェッショナルを講師としてキャスティングオファーしていただけます。</p>
+			</section>
+			<section class="webinar">
+				<p class="webinar__img pc">
+					<img src="/images/promotion/lp_lecture/pc.png" srcset="/images/promotion/lp_lecture/pc.png 1x,/images/promotion/lp_lecture/pc.png 2x" width="199" height="143" alt="" />
+				</p>
+				<div class="webinar__txt">
+					<h2 class="webinar__txt__ttl">ウェビナー講師<span class="webinar__txt__ttl__small">※</span>・オンライン講演依頼も大歓迎！</h2>
+					<p class="webinar__img sp">
+						<img src="/images/promotion/lp_lecture/pc.png" srcset="/images/promotion/lp_lecture/pc.png 1x,/images/promotion/lp_lecture/pc.png 2x" width="199" height="143" alt="" />
+					</p>
+					<p class="webinar__txt__normal">今、注目をあつめているオンラインセミナーのご相談も気楽にお問い合わせください。<br />オンラインでの講演依頼では、よりお得に相談できる場合も！！</p>
+					<p class="webinar__annotation">※ウェブセミナー、オンラインセミナーのこと。ウェブとセミナーを組み合わせた造語</p>
+				</div>
+			</section>
+			<section class="intro">
+				<h2 class="intro__ttl">こんなお悩みはありませんか？</h2>
+				<div class="intro__inner">
+					<ul class="intro__list">
+						<li class="intro__list__txt">タレントを呼んでイベントを盛り上げたい</li>
+						<li class="intro__list__txt">ビジネスをさらに広げるヒントを得たい</li>
+						<li class="intro__list__txt">業界の最先端の情報を学びたい</li>
+						<li class="intro__list__txt">チームのモチベーションアップをしたい</li>
+						<li class="intro__list__txt">企業のチーム幹部の視点を高めたい</li>
+						<li class="intro__list__txt">子どもたちに学び・気づきの場を与えたい</li>
+					</ul>
+				</div>
+			</section>
+			<section id="about" class="about grd">
+				<h2 class="about__ttl">CLOUDCASTINGなら</h2>
+				<p class="about__txt">
+					プロフェッショナルの講師としてキャスティングする際も、CLOUDCASTINGにお任せください。<br />
+					専門のスタッフが丁寧にスピード対応いたします。お客さまの要望に合わせてご提案することも可能です。まずはお気軽にお問い合わせください。
+				</p>
+				<div class="about__inner">
+					<div class="about__card">
+						<h3 class="about__card__ttl">さまざまなキャストが多数登録</h3>
+						<picture class="about__card__img">
+							<img src="/images/promotion/lp_lecture/about_card01_img.png" srcset="/images/promotion/lp_lecture/about_card01_img.png 1x,/images/promotion/lp_lecture/about_card01_img@2x.jpg 2x" width="340" height="162" alt="" />
+						</picture>
+						<p class="about__card__txt">アスリート、タレント、作家、芸人など、さまざまな才能を持つキャストが登録しています。年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。</p>
+					</div>
+					<div class="about__card">
+						<h3 class="about__card__ttl">業界最高水準のコスパ</h3>
+						<picture class="about__card__img">
+							<img src="/images/promotion/lp_lecture/about_card02_img.png" srcset="/images/promotion/lp_lecture/about_card02_img.png 1x,/images/promotion/lp_lecture/about_card02_img@2x.jpg 2x" width="340" height="162" alt="" />
+						</picture>
+						<p class="about__card__txt">オファー登録は一切無料、起用人数に応じたシンプルな料金設定です。これまで属人的だったキャスティング業務をシステム化することにより実現。</p>
+					</div>
+					<div class="about__card">
+						<h3 class="about__card__ttl">充実のサポート体制</h3>
+						<picture class="about__card__img">
+							<img src="/images/promotion/lp_lecture/about_card03_img.png" srcset="/images/promotion/lp_lecture/about_card03_img.png 1x,/images/promotion/lp_lecture/about_card03_img@2x.jpg 2x" width="340" height="162" alt="" />
+						</picture>
+						<p class="about__card__txt">出演の依頼や見積りに関して詳細な内容をお伺いし、専門スタッフがピッタリのキャストを見つけるためのサポートをいたします。</p>
+					</div>
+				</div>
+			</section>
+			<section id="casting" class="casting">
+				<h2 class="casting__ttl">イベントや催事に<br class="sp" />プロフェッショナルを<br class="sp" />キャスティング</h2>
+				<p class="casting__txt">CLOUDCASTINGでは「企業の社員研修」や「市⺠への啓蒙⾏事」で登壇、講演を行えるプロフェッショナルへオファーをしていただけます。<br /> 専⾨のスタッフによるサポートも可能です。まずはお気軽にお問い合わせください。</p>
+				<div class="casting__inner">
+					<div class="casting__card">
+						<picture class="casting__card__ico">
+							<img src="/images/promotion/lp_lecture/about_card01_ico.png" srcset="/images/promotion/lp_lecture/about_card01_ico.png 1x,/images/promotion/lp_lecture/about_card01_ico@2x.png 2x" width="80" height="80" alt="" />
+						</picture>
+						<div class="casting__card__details">
+							<h3 class="casting__card__ttl"><em>現役アスリートや監督</em>を<br class="sp" />講師として招く</h3>
+							<ul class="casting__card__list">
+								<li class="casting__card__txt">・組織連携・マネジメント⼒を強化する</li>
+								<li class="casting__card__txt">・メンタル強化・モチベーションアップする</li>
+								<li class="casting__card__txt">・トップアスリートから競技について学ぶ</li>
+							</ul>
+						</div>
+					</div>
+					<div class="casting__card">
+						<picture class="casting__card__ico">
+							<img src="/images/promotion/lp_lecture/about_card02_ico.png" srcset="/images/promotion/lp_lecture/about_card02_ico.png 1x,/images/promotion/lp_lecture/about_card02_ico@2x.png 2x" width="80" height="80" alt="" />
+						</picture>
+						<div class="casting__card__details">
+							<h3 class="casting__card__ttl"><em>元経営者や⼈気著者</em>を<br class="sp" />講師として招く</h3>
+							<ul class="casting__card__list">
+								<li class="casting__card__txt">・経営改善やビジネス拡⼤のヒントを得る</li>
+								<li class="casting__card__txt">・⼀流のノウハウを聞いて知識を深める</li>
+								<li class="casting__card__txt">・トップ経営者の講演で組織の視点を⾼める</li>
+							</ul>
+						</div>
+					</div>
+					<div class="casting__card">
+						<picture class="casting__card__ico">
+							<img src="/images/promotion/lp_lecture/about_card03_ico.png" srcset="/images/promotion/lp_lecture/about_card03_ico.png 1x,/images/promotion/lp_lecture/about_card03_ico@2x.png 2x" width="80" height="80" alt="" />
+						</picture>
+						<div class="casting__card__details">
+							<h3 class="casting__card__ttl"><em>気象予報⼠</em>を<br class="sp" />講師として招く</h3>
+							<ul class="casting__card__list">
+								<li class="casting__card__txt">・正しい知識で万が⼀の災害に備える</li>
+								<li class="casting__card__txt">・企業の危機管理体制を強化する</li>
+								<li class="casting__card__txt">・⼦どもたちに正しい知識を学ばせる</li>
+							</ul>
+						</div>
+					</div>
+					<div class="casting__card">
+						<picture class="casting__card__ico">
+							<img src="/images/promotion/lp_lecture/about_card04_ico.png" srcset="/images/promotion/lp_lecture/about_card04_ico.png 1x,/images/promotion/lp_lecture/about_card04_ico@2x.png 2x" width="80" height="80" alt="" />
+						</picture>
+						<div class="casting__card__details">
+							<h3 class="casting__card__ttl"><em>タレントや業界のプロ</em>を<br class="sp" />講師として招く</h3>
+							<ul class="casting__card__list">
+								<li class="casting__card__txt">・幅広い層の来場者に喜んでもらう</li>
+								<li class="casting__card__txt">・⼀流のノウハウを聞いて知識を深める </li>
+								<li class="casting__card__txt">・⼦どもたちに新しい知識を学ばせる</li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</section>
+			<section class="registrant">
+				<h2 class="registrant__ttl">⼈気講師・プロフェッショナル例<br class="sp" /><span class="_small">（あいうえお順）</span></h2>
+				<p class="registrant__txt">CLOUDCASTINGでは講師としても⼈気のある多くのプロフェッショナルな方々にも多くご登録頂いております。<br class="pc" />その中からオススメの方々を⼀部ご紹介いたします。<br class="pc" />Web上でご紹介できない方も多数いらっしゃいますのでご要望の際はお気軽にお問い合わせください。</p>
+				<div class="registrant__inner">
+					<div class="registrant__blockheader">
+						<div class="registrant__box">
+							<h3 class="registrant__box__ttl">スポーツ関連講師</h3>
+							<div class="registrant__box__inner">
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card01_img.png" srcset="/images/promotion/lp_lecture/registrant_card01_img.png 1x,/images/promotion/lp_lecture/registrant_card01_img@2x.jpg 2x" width="142" height="142" alt="⻘⽊愛の画像" />
+									</picture>
+									<h4 class="registrant__card__name">⻘⽊愛</h4>
+									<p class="registrant__card__txt">元シンクロ北京五輪⽇本代表</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">ゲスト講師、トークショー（対談形式）</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card02_img.png" srcset="/images/promotion/lp_lecture/registrant_card02_img.png 1x,/images/promotion/lp_lecture/registrant_card02_img@2x.jpg 2x" width="142" height="142" alt="⻘島健太の画像" />
+									</picture>
+									<h4 class="registrant__card__name">⻘島健太</h4>
+									<p class="registrant__card__txt">スポーツライター/テレビキャスター</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">個を活かす組織論、スポーツ地域活性</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card03_img.png" srcset="/images/promotion/lp_lecture/registrant_card03_img.png 1x,/images/promotion/lp_lecture/registrant_card03_img@2x.jpg 2x" width="142" height="142" alt="浅尾美和の画像" />
+									</picture>
+									<h4 class="registrant__card__name">浅尾美和</h4>
+									<p class="registrant__card__txt">元プロビーチバレー選⼿</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">健康と絆、挑戦の⼤切さなど</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card04_img.png" srcset="/images/promotion/lp_lecture/registrant_card04_img.png 1x,/images/promotion/lp_lecture/registrant_card04_img@2x.jpg 2x" width="142" height="142" alt="千葉真⼦の画像" />
+									</picture>
+									<h4 class="registrant__card__name">千葉真⼦</h4>
+									<p class="registrant__card__txt">マラソンランナー/スポーツコメンテーター</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">命を輝かす⼈間、競技⼈⽣からの学び</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card05_img.png" srcset="/images/promotion/lp_lecture/registrant_card05_img.png 1x,/images/promotion/lp_lecture/registrant_card05_img@2x.jpg 2x" width="142" height="142" alt="荻原健司の画像" />
+									</picture>
+									<h4 class="registrant__card__name">荻原健司</h4>
+									<p class="registrant__card__txt">元スキーノルディック⾦メダリスト</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">⼈材育成、家族でとった⾦メダル</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card06_img.png" srcset="/images/promotion/lp_lecture/registrant_card06_img.png 1x,/images/promotion/lp_lecture/registrant_card06_img@2x.jpg 2x" width="142" height="142" alt="原晋の画像" />
+									</picture>
+									<h4 class="registrant__card__name">原晋</h4>
+									<p class="registrant__card__txt">⼤学陸上部監督</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">成⻑の秘訣、常勝軍団の組織論</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card07_img.png" srcset="/images/promotion/lp_lecture/registrant_card07_img.png 1x,/images/promotion/lp_lecture/registrant_card07_img@2x.jpg 2x" width="142" height="142" alt="森本稀哲の画像" />
+									</picture>
+									<h4 class="registrant__card__name">森本稀哲</h4>
+									<p class="registrant__card__txt">元プロ野球選⼿</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">⼰の貫き⽅、チームの⼀体感など</dd>
+									</dl>
+								</div>
+							</div>
+						</div>
+						<div class="registrant__box">
+							<h3 class="registrant__box__ttl">経営・防災関連講師</h3>
+							<div class="registrant__box__inner">
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card08_img.png" srcset="/images/promotion/lp_lecture/registrant_card08_img.png 1x,/images/promotion/lp_lecture/registrant_card08_img@2x.jpg 2x" width="142" height="142" alt="⾨倉貴史の画像" />
+									</picture>
+									<h4 class="registrant__card__name">⾨倉貴史</h4>
+									<p class="registrant__card__txt">BRICs経済研究所代表/エコノミスト</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">世界経済と企業戦略、統計数字を疑う</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card09_img.png" srcset="/images/promotion/lp_lecture/registrant_card09_img.png 1x,/images/promotion/lp_lecture/registrant_card09_img@2x.jpg 2x" width="142" height="142" alt="⾹⼭リカの画像" />
+									</picture>
+									<h4 class="registrant__card__name">⾹⼭リカ</h4>
+									<p class="registrant__card__txt">精神科医/⽴教⼤学映像⾝体学科教授</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">ストレスに負けない、⼦どもの⼼</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card10_img.png" srcset="/images/promotion/lp_lecture/registrant_card10_img.png 1x,/images/promotion/lp_lecture/registrant_card10_img@2x.jpg 2x" width="142" height="142" alt="久保井朝美の画像" />
+									</picture>
+									<h4 class="registrant__card__name">久保井朝美</h4>
+									<p class="registrant__card__txt">天気予報⼠/防災⼠</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">建設現場で役⽴つ天気、ゴルフと天気</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card11_img.png" srcset="/images/promotion/lp_lecture/registrant_card11_img.png 1x,/images/promotion/lp_lecture/registrant_card11_img@2x.jpg 2x" width="142" height="142" alt="くぼてんきの画像" />
+									</picture>
+									<h4 class="registrant__card__name">くぼてんき</h4>
+									<p class="registrant__card__txt">天気予報⼠/こども環境管理⼠</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">環境、防災について考えよう</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card12_img.png" srcset="/images/promotion/lp_lecture/registrant_card12_img.png 1x,/images/promotion/lp_lecture/registrant_card12_img@2x.jpg 2x" width="142" height="142" alt="夏野剛の画像" />
+									</picture>
+									<h4 class="registrant__card__name">夏野剛</h4>
+									<p class="registrant__card__txt">慶應義塾⼤学特別招聘教授</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">IT⾰命時代のリーダーシップ論</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card13_img.png" srcset="/images/promotion/lp_lecture/registrant_card13_img.png 1x,/images/promotion/lp_lecture/registrant_card13_img@2x.jpg 2x" width="142" height="142" alt="⼆宮清純の画像" />
+									</picture>
+									<h4 class="registrant__card__name">⼆宮清純</h4>
+									<p class="registrant__card__txt">スポーツジャーナリスト</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">勝者の思考法、リーダーのあり⽅</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card14_img.png" srcset="/images/promotion/lp_lecture/registrant_card14_img.png 1x,/images/promotion/lp_lecture/registrant_card14_img@2x.jpg 2x" width="142" height="142" alt="森⽥正光の画像" />
+									</picture>
+									<h4 class="registrant__card__name">森⽥正光</h4>
+									<p class="registrant__card__txt">お天気キャスター/株）ウェザーマップ会⻑</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">異常気象と環境問題、天気のヒミツ</dd>
+									</dl>
+								</div>
+							</div>
+						</div>
+						<div class="registrant__box">
+							<h3 class="registrant__box__ttl">⽂化・教養関連講師</h3>
+							<div class="registrant__box__inner">
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card15_img.png" srcset="/images/promotion/lp_lecture/registrant_card15_img.png 1x,/images/promotion/lp_lecture/registrant_card15_img@2x.jpg 2x" width="142" height="142" alt="岡本⿇⾥の画像" />
+									</picture>
+									<h4 class="registrant__card__name">岡本⿇⾥</h4>
+									<p class="registrant__card__txt">起業家/クリエイター</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">交流⼒、メイクプロセス</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card16_img.png" srcset="/images/promotion/lp_lecture/registrant_card16_img.png 1x,/images/promotion/lp_lecture/registrant_card16_img@2x.jpg 2x" width="142" height="142" alt="菊地幸夫の画像" />
+									</picture>
+									<h4 class="registrant__card__name">菊地幸夫</h4>
+									<p class="registrant__card__txt">弁護⼠</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">⾝近な法律問題、⼈権教育のあり⽅</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card17_img.png" srcset="/images/promotion/lp_lecture/registrant_card17_img.png 1x,/images/promotion/lp_lecture/registrant_card17_img@2x.jpg 2x" width="142" height="142" alt="金子恵美の画像" />
+									</picture>
+									<h4 class="registrant__card__name">金子恵美</h4>
+									<p class="registrant__card__txt">タレント/政治評論家</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">輝く女性が日本を救う、女性活躍の未来</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card18_img.png" srcset="/images/promotion/lp_lecture/registrant_card18_img.png 1x,/images/promotion/lp_lecture/registrant_card18_img@2x.jpg 2x" width="142" height="142" alt="島⽥洋七の画像" />
+									</picture>
+									<h4 class="registrant__card__name">島⽥洋七</h4>
+									<p class="registrant__card__txt">漫才師/作家</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">がばいばあちゃんの健康法</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card19_img.png" srcset="/images/promotion/lp_lecture/registrant_card19_img.png 1x,/images/promotion/lp_lecture/registrant_card19_img@2x.jpg 2x" width="142" height="142" alt="タケカワヒデユキの画像" />
+									</picture>
+									<h4 class="registrant__card__name">タケカワヒデユキ</h4>
+									<p class="registrant__card__txt">⾳楽家</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">⾳楽を楽しもう、マンガ⽂化論</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card20_img.png" srcset="/images/promotion/lp_lecture/registrant_card20_img.png 1x,/images/promotion/lp_lecture/registrant_card20_img@2x.jpg 2x" width="142" height="142" alt="パックンマックンの画像" />
+									</picture>
+									<h4 class="registrant__card__name">パックンマックン</h4>
+									<p class="registrant__card__txt">タレント・お笑い芸⼈</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">笑って覚える英語、グローバル⼈材のホント</dd>
+									</dl>
+								</div>
+								<div class="registrant__card">
+									<picture class="registrant__card__img">
+										<img src="/images/promotion/lp_lecture/registrant_card21_img.png" srcset="/images/promotion/lp_lecture/registrant_card21_img.png 1x,/images/promotion/lp_lecture/registrant_card21_img@2x.jpg 2x" width="142" height="142" alt="本村健太郎の画像" />
+									</picture>
+									<h4 class="registrant__card__name">本村健太郎</h4>
+									<p class="registrant__card__txt">俳優/弁護⼠</p>
+									<dl class="registrant__card__details">
+										<dt class="registrant__card__ttl">演題</dt>
+										<dd class="registrant__card__content">⾏列のできない法律相談所</dd>
+									</dl>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="registrant__blockfooter">
+						<p class="registrant__blockfooter__message">その他、文化・経済・教育・スポーツ・芸能など、さまざまな各種分野の講演やトークショーも<br class="pc" />ご要望に合わせてご提案することができますので、まずはお気軽にお問い合わせください。</p>
+					</div>
+				</div>
+			</section>
+			<section id="price" class="price">
+				<h2 class="price__ttl">講演料相場のご参考</h2>
+				<p class="price__txt">講演料相場のご参考講師に声がけをする際の予算感についてお問い合わせを多くいただいております。以下は⼀つの基準として、オファーの際の参考にご活⽤ください。<br />※記載の⾦額は当社実績に基づく相場です、これを確約するものではございませんので、予めご了承ください。</p>
+				<div class="price__inner">
+					<div class="price__table">
+						<ul class="price__cat">
+							<li class="price__cat--01">講師の<br class="sp" />ジャンル</li>
+							<li class="price__cat--02">講演料の<br class="sp" />相場観<span class="_note">※税別表記、交通宿泊費別途</span></li>
+							<li class="price__cat--03">ポイント</li>
+						</ul>
+						<ul class="price__details">
+							<li class="price__details--01 _doted"><span class="_small">業界に<br class="sp" /> 精通した</span>専⾨家や<br class="sp" />⼤学教授</li>
+							<li class="price__details--02 _doted">20万<br class="sp" />〜30万</li>
+							<li class="price__details--03 _doted">ビジネス研修をはじめ「セミナー講師」として数多活躍されている⽅や、「⼈権」などの教育関連をテーマに講演を⾏う講師が多い料⾦カテゴリーです。<br />メディア出演が多い著名⼈の中にも、⼈気バラエティー番組に出演されている講師もおり、30万円以下の講演料でお呼びできるリーズナブルな講師は決して、少なくありません。</li>
+						</ul>
+						<ul class="price__details">
+							<li class="price__details--01 _doted"><span class="_small">輝かしい<br class="sp" />実績ある</span>メダリスト<br class="sp" />や監督</li>
+							<li class="price__details--02 _doted">50万<br class="sp" />〜60万</li>
+							<li class="price__details--03 _doted">歴代の五輪メダリストや各競技の⽇本代表監督やコーチ経験者、⼈気著書の著者など、⼀般世間的に名前と顔の⼀致する⽅が多い傾向にあります。<br />知名度と費⽤のコストパフォーマンスが取れた“お得”な講師のご提案も可能です。</li>
+						</ul>
+						<ul class="price__details">
+							<li class="price__details--01 _doted"><span class="_small">メディア露出<br class="sp" />多く<br class="sp" />知名度⾼い</span>タレント<br class="sp" />専⾨家</li>
+							<li class="price__details--02 _doted">80万<br class="sp" />〜100万</li>
+							<li class="price__details--03 _doted">クライアントさまの中で、講師を招聘するにあたって「100万円」というのが⼀つの⼤きなポイントになっていることが多くあります。<br />こちらの講師ジャンルですと、国⺠的な⼈気TV番組をはじめ、メディア出演が多く、ネームバリューに⽐例した「集客」も期待できます。</li>
+						</ul>
+						<ul class="price__details">
+							<li class="price__details--01"><span class="_small">現役で活躍し<br class="sp" />知名度⾼い</span>アスリートやタレント</li>
+							<li class="price__details--02">100万<br class="sp" />〜ASK</li>
+							<li class="price__details--03">超⼀流のトップアスリートやテレビで引っ張りだこの⼈気タレントの⽅々は、講演以外にもTVなどのメディア出演依頼が多いため、料⾦は100万円以上になることがほとんどです。<br /> ⼤規模な式典、常⽇頃からお世話になっているお得意様向けの招致・招待イベントなどでは⼤変⼈気なジャンルです。</li>
+						</ul>
+					</div>
+				</div>
+			</section>
+			<section class="ask">
+				<h2 class="ask__ttl">ご依頼や御見積はこちらから<br class="sp" />お気軽にご相談下さい</h2>
+				<div class="ask__btn"><a class="js-scroll _link" href="#contact">お問い合わせ</a></div>
+				<p class="ask__txt">サイトで紹介されていない講師への登壇依頼要望も承ります。ご依頼や御見積はこちらからお気軽にご相談下さい</p>
+			</section>
+			<section id="flow" class="flow">
+				<h2 class="flow__ttl">ご利用の流れ</h2>
+				<div class="flow__inner">
+					<div class="flow__box box01">
+						<p class="flow__box__num box01__num">STEP.1</p>
+						<h3 class="flow__box__ttl">お問い合わせ</h3>
+						<p class="flow__box__txt"><a class="_link js-scroll" href="#contact">こちらのお問い合わせフォーム</a>に必要事項を入力し送信してください。</p>
+					</div>
+					<div class="flow__box box02">
+						<p class="flow__box__num box02__num">STEP.2</p>
+						<h3 class="flow__box__ttl">内容確認と講師・出演者の選択</h3>
+						<p class="flow__box__txt">運営事業者であるBIJIN&amp;Co.株式会社の担当者より、お電話やメール等でご要望を詳しく確認させていただきます。</p>
+					</div>
+					<div class="flow__box box03">
+						<p class="flow__box__num box03__num">STEP.3</p>
+						<h3 class="flow__box__ttl">講師・出演者のキャスティング交渉</h3>
+						<p class="flow__box__txt">ご要望の講師へ弊社から出演交渉を行います。<span class="_small">（条件が合わない場合などは代わりの講師候補者をご提案いたします）</span></p>
+					</div>
+					<div class="flow__box box04">
+						<p class="flow__box__num box04__num">STEP.4</p>
+						<h3 class="flow__box__ttl">企画実施確定</h3>
+						<p class="flow__box__txt">出演条件の確定をうけ、ご発注を頂き次第実施が確定となります。</p>
+					</div>
+					<div class="flow__box box05">
+						<p class="flow__box__num box05__num">STEP.5</p>
+						<h3 class="flow__box__ttl">完了</h3>
+					</div>
+				</div>
+			</section>
+			<section id="faq" class="faq">
+				<h2 class="faq__ttl">よくある質問</h2>
+				<div class="faq__body">
+					<dl class="faq__box">
+						<dt class="faq__box__question">CLOUDCASTINGで依頼するメリットは何ですか？</dt>
+						<dd class="faq__box__answer">専門のスタッフが丁寧にスピード対応いたします。お客さまの要望に合わせてご提案することも可能です。まずはお気軽にお問い合わせください。</dd>
+					</dl>
+					<dl class="faq__box">
+						<dt class="faq__box__question">まだ何も決まってないのですが連絡してもいいですか？</dt>
+						<dd class="faq__box__answer">全く問題ございません。お気軽にご連絡下さい。イベントのイメージやご予算などをヒアリングさせて頂き、ご要望に合う講師をご提案致します。</dd>
+					</dl>
+					<dl class="faq__box">
+						<dt class="faq__box__question">講演料に含まれている費用は？</dt>
+						<dd class="faq__box__answer">消費税・往復の交通費、宿泊を伴う場合の宿泊費は含まれておりませんので、別途ご用意をお願いします。出演者によって条件が異なりますので事前にご案内します。</dd>
+					</dl>
+					<dl class="faq__box">
+						<dt class="faq__box__question">講演料以外に必要な費用はありますか？</dt>
+						<dd class="faq__box__answer">消費税・往復の交通費、宿泊を伴う場合の宿泊費は含まれておりませんので、別途ご用意をお願いします。出演者によって条件が異なりますので事前にご案内します。</dd>
+					</dl>
+					<dl class="faq__box">
+						<dt class="faq__box__question">告知物に写真素材を使用してもいいですか？</dt>
+						<dd class="faq__box__answer">権利者の許可なく複製、転用、販売などの二次利用することを固く禁じます。出演者側への正式依頼をいたします。確認が取れ次第、プロフィール資料・写真をお送りさせていただきます。</dd>
+					</dl>
+					<dl class="faq__box">
+						<dt class="faq__box__question">当日はどのような準備が必要ですか？</dt>
+						<dd class="faq__box__answer">正式確定次第、講師のプロフィール資料と併せて、当日ご用意頂きたい準備物（壇上・控え室）の詳細を事前にご案内します。</dd>
+					</dl>
+				</div>
+			</section>
+			<section id="contact" class="contact contact--top">
+				<h2 class="contact__ttl">お問い合わせ</h2>
+				<p class="contact__txt contact__txt--top">運営事業者であるBIJIN&amp;Co.株式会社の担当者よりご連絡いたします。<br /><br /> ※なお、多数のお問い合わせをいただいておりますため、ご返信までに１～２営業日いただくことがございます。予めご了承くださいませ。<br /><br />下記の注意事項をご確認いただき、必要な情報をご入力の上「入力内容の確認画面へ」ボタンをクリックしてください。（<span class="red">※</span>印がついている項目は入力必須です）</p>
+				<div class="contact__inner">
+					<form data-parsley-validate="data-parsley-validate" name="contactForm" ng-submit="ctrl.submit(contactForm)" class="mailForm" ng-show="!ctrl.confirm">
+						<div class="contact__box contact__box--01">
+							<h3 class="contact__box__ttl">基本情報</h3>
+							<div class="f-block">
+								<h3 class="f-block__ttl f-required">お名前</h3>
+								<div class="f-block__input f-block__input--float">
+									<div class="f-block__input__inner">
+										<input class="f-block__input--mid" type="text" placeholder="山田太郎" name="name" ng-model="ctrl.contact.name" required="required" ng-required="true" data-parsley-errors-container="#error01" />
+									</div>
+									<div id="error01" class="f-block__input--error01"></div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl f-required">メールアドレス</h3>
+								<div class="f-block__input f-block__input--float">
+									<div class="f-block__input__inner">
+										<input class="f-block__input--mid" ng-class="{ 'parsley-error' : (contactForm.email.$touched || contactForm.$submitted) &amp;&amp; contactForm.email.$error.email }" type="email" placeholder="emaii@email.com" ng-model="ctrl.contact.email" name="email" required="required" ng-required="true" />
+										<p class="_note">半角英数字</p>
+									</div>
+									<div id="error02" class="f-block__input--error01"></div>
+									<div class="f-block__input--error01" ng-show="contactForm.email.$error.email">※メールアドレスを正しくご入力ください</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl">電話番号</h3>
+								<div class="f-block__input f-block__input--float">
+									<div class="f-block__input__inner">
+										<input class="f-block__input--small" type="text" placeholder="03" ng-model="ctrl.label.tel1" name="tel1" /><span class="_bar">-</span><input class="f-block__input--small" type="text" placeholder="1234" ng-model="ctrl.label.tel2" name="tel2" /><span class="_bar">-</span><input class="f-block__input--small" type="text" placeholder="5678" name="tel3" ng-model="ctrl.label.tel3" />
+										<p class="_note">半角英数字</p>
+									</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl f-required">会社名・屋号名</h3>
+								<div class="f-block__input f-block__input--float">
+									<div class="f-block__input__inner">
+										<input class="f-block__input--mid" type="text" placeholder="山田商事" name="businessName" ng-model="ctrl.contact.businessName" ng-required="true" required="required" data-parsley-errors-container="#error03" />
+									</div>
+									<div id="error03" class="f-block__input--error01"></div>
+								</div>
+							</div>
+						</div>
+						<div class="contact__box contact__box--02">
+							<h3 class="contact__box__ttl">お問い合わせ内容</h3>
+							<div class="f-block">
+								<h3 class="f-block__ttl">主催者名</h3>
+								<div class="f-block__input">
+									<div class="f-block__input__inner">
+										<input type="text" placeholder="全店舗マネージャー　社内実行委員会" name="organizerName" ng-model="ctrl.contact.organizerName" />
+									</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl f-required">実施日時 希望</h3>
+								<div class="f-block__input">
+									<div class="f-block__input__inner">
+										<input type="text" placeholder="2019年3月22日（金）" name="implementation" required="required" ng-model="ctrl.contact.implementation" ng-required="true"/>
+									</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl">イベント名</h3>
+								<div class="f-block__input">
+									<div class="f-block__input__inner">
+										<input type="text" placeholder="社内研修" name="eventName" ng-model="ctrl.contact.eventName" />
+									</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl">講演予定出演時間</h3>
+								<div class="f-block__input">
+									<div class="f-block__input__inner">
+										<input type="text" placeholder="11:00～15:00の間、60～90分予定" name="talkTime" ng-model="ctrl.contact.talkTime" />
+									</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl">会場名</h3>
+								<div class="f-block__input">
+									<div class="f-block__input__inner">
+										<input class="_gutter" type="text" placeholder="（施設名）例　品川プリンスホテル　メインタワー　10F　宴会場" name="facilitie" ng-model="ctrl.contact.facilitie" />
+										<input class="_gutter" type="text" placeholder="（住所）例　〒108-8611東京都港区高輪４丁目１０−３０" name="address" ng-model="ctrl.contact.address" />
+										<input type="text" placeholder="（最寄り駅からのアクセス）　例　JR「品川」駅から徒歩2分など" name="access" ng-model="ctrl.contact.access" />
+									</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl">聴講対象者</h3>
+								<div class="f-block__input">
+									<div class="f-block__input__inner">
+										<input type="text" placeholder="主催管理職の方々" name="targetAudience" ng-model="ctrl.contact.targetAudience" />
+									</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl">来場予定人数</h3>
+								<div class="f-block__input">
+									<div class="f-block__input__inner">
+										<input class="f-block__input--mid" type="text" placeholder="30" name="customerCount" ng-model="ctrl.contact.customerCount" />
+										<p class="_note">半角英数字</p>
+									</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl">年齢層</h3>
+								<div class="f-block__input">
+									<div class="f-block__input__inner">
+										<input type="text" placeholder="40−50代がメインほぼ男性（9：1）" name="ageGroupAndGenderRatio" ng-model="ctrl.contact.ageGroupAndGenderRatio" />
+									</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl">希望講師or出演者</h3>
+								<div class="f-block__input">
+									<div class="f-block__input__inner">
+										<textarea class="f-block__input__textarea" placeholder="優先順位に沿って、ご入力下さい。
+										第1希望：
+										第2希望：
+										第3希望：
+										第4希望：
+										第5希望：
+										" ng-model="ctrl.contact.performer" name="performer" cols="6" rows="6"></textarea>
+									</div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl f-required">ご予算<span class="_small">（消費税・交通費除く）</span></h3>
+								<div class="f-block__input f-block__input--float">
+									<div class="f-block__input__inner">
+										<input class="f-block__input--mid" type="text" placeholder="50000" ng-model="ctrl.contact.budget" ng-pattern="/^-?\d+$/" name="budget" data-parsley-trigger="change" required="required" data-parsley-type="digits" data-parsley-errors-container="#error04" ng-required="true" />
+										<p class="_note">半角数字</p>
+									</div>
+									<p class="_txt">円</p>
+									<div id="error04" class="f-block__input--error03"></div>
+								</div>
+							</div>
+							<div class="f-block">
+								<h3 class="f-block__ttl">その他</h3>
+								<div class="f-block__input">
+									<div class="f-block__input__inner">
+										<textarea class="f-block__input__textarea" name="etc" cols="6" rows="6" ng-model="ctrl.contact.etc"></textarea>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="f-block__confirm">
+							<p class="f-block__confirm__txt">お問い合わせいただきました内容は、弊社の掲げる個人情報保護方針に沿って管理し、お客様の同意なく第三者に開示・提供することはございません。<br />詳細につきましては、当サイトの「<a class="_link" href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a>」をご参照ください。</p>
+							<div class="f-block__confirm__btn">
+								<input type="submit" value="入力内容の確認画面へ" name="__submit__" />
+							</div>
+							<p class="f-block__confirm__note">*弊社からのメールは@bijin-co.jp、@cloudcasting.jpドメインのアドレスから送信されます。このドメインからのメールを受信可能に設定ください。</p>
+						</div>
+					</form>
+					<form class="mailForm" ng-show="ctrl.confirm">
+						<div class="f-confirm">
+							<div class="f-confirm__details">
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">お名前</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.name}}</dd>
+									<input type="hidden" name="name" value="{{ctrl.contact.name}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">メールアドレス</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.email}}</dd>
+									<input type="hidden" name="email" value="{{ctrl.contact.email}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">電話番号</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.tel}}</dd>
+									<input type="hidden" name="tel" value="{{ctrl.contact.tel}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">会社名・屋号名</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.businessName}}</dd>
+									<input type="hidden" name="businessName" value="{{ctrl.contact.businessName}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">主催者名</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.organizerName}}</dd>
+									<input type="hidden" name="organizerName" value="{{ctrl.contact.organizerName}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">実施日時 希望</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.implementation}}</dd>
+									<input type="hidden" name="implementation" value="{{ctrl.contact.implementation}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">イベント名</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.eventName}}</dd>
+									<input type="hidden" name="eventName" value="{{ctrl.contact.eventName}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">講演予定出演時間</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.talkTime}}</dd>
+									<input type="hidden" name="talkTime" value="{{ctrl.contact.talkTime}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">会場名</dt>
+									<dd class="f-confirm__list__txt">
+										{{ctrl.contact.facilitie}} {{ctrl.contact.address}} {{ctrl.contact.access}}
+										<input type="hidden" name="facilitie" value="{{ctrl.contact.facilitie}}" />
+									</dd>
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">聴講対象者</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.targetAudience}}</dd>
+									<input type="hidden" name="targetAudience" value="{{ctrl.contact.targetAudience}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">来場予定人数</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.customerCount}}</dd>
+									<input type="hidden" name="customerCount" value="{{ctrl.contact.customerCount}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">年齢層</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.ageGroupAndGenderRatio}}</dd>
+									<input type="hidden" name="ageGroupAndGenderRatio" value="{{ctrl.contact.ageGroupAndGenderRatio}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">希望講師or出演者</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.performer}}</dd>
+									<input type="hidden" name="performer" value="{{ctrl.contact.performer}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">ご予算</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.budget}}</dd>
+									<input type="hidden" name="budget" value="{{ctrl.contact.budget}}" />
+								</dl>
+								<dl class="f-confirm__list">
+									<dt class="f-confirm__list__cat">その他</dt>
+									<dd class="f-confirm__list__txt">{{ctrl.contact.etc}}</dd>
+									<input type="hidden" name="etc" value="{{ctrl.contact.etc}}" />
+								</dl>
+								<input type="hidden" name="prefix" value="{{ctrl.contact.prefix}}" />
+								<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+							</div>
+							<div class="f-confirm__request">
+								<div class="f-confirm__btn f-confirm__btn--back">
+									<input id="editform" type="button" name="__retry_input__" value="修正する" class="anime" href="javascript:void(0)" ng-click="ctrl.back()" />
+								</div>
+								<div class="f-confirm__btn f-confirm__btn--send">
+									<input id="submitform" type="button" name="__send__" value="送信する" class="anime" ng-click="ctrl.recaptcha()" />
+								</div>
+							</div>
+						</div>
+					</form>
+					<!--/* 
+					<p class="thanks">正常に送信されました。<br />
+					お問い合わせいただきました内容につきましては、担当者より後日ご連絡いたします。</p>
+					<p class="thanks"><a href="/">＞トップページへ戻る</a></p>
+					*/-->
+				</div>
+			</section>
+		</main>
+		<footer class="footer">
+			<p class="footer__spotlight">キャスティングに関しての疑問・不安・ご希望などをお伺いし、ご案内いたします。お気軽にお問い合わせください。</p>
+			<div class="footer__inner">
+			<!-- <p class="footer__tel">
+					<span class="_num">03-3433-6688</span>
+					<span class="_info">受付時間：10:00～18:00<br class="sp" />（土・日・祝日・年末年始・夏季休暇を除く）</span>
+				</p> -->
+				<h2 class="footer__ttl">全国からさまざまな才能を持つ<br class="sp" />キャストが登録しています。</h2>
+				<div class="footer__btn">
+					<a class="_link" href="https://cloudcasting.jp/category" target="_blank">キャストジャンル一覧</a>
+				</div>
+			</div>
+			<div class="footer__info">
+				<ul class="footer__info__list">
+					<li class="footer__info__txt"><a href="https://guide.cloudcasting.jp/terms_celebrity/" target="_blank">著名人キャスティングサービス利用規約</a></li>
+					<li class="footer__info__txt"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a></li>
+					<li class="footer__info__txt"><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_blank">情報セキュリティポリシー</a></li>
+					<li class="footer__info__txt"><a href="https://www.bijin-co.jp/company/agreement.html" target="_blank">ウェブサイト利用規約</a></li>
+					<li class="footer__info__txt"><a href="https://www.bijin-co.jp/company/" target="_blank">企業情報</a></li>
+				</ul>
+				<p class="footer__copyright">&copy;BIJIN&amp;Co.</p>
+			</div>
+		</footer>
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+		<script src="/js/promotion/lp_lecture/lib/parsley.min.js"></script>
+		<script src="/js/promotion/lp_lecture/lib/ja.js"></script>
+		<script type="text/javascript" src="/js/promotion/lp_lecture/common.js"></script>
+		<script type="text/javascript" src="/js/promotion/lp_lecture/form.js"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

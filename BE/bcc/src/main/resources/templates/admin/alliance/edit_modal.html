@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <div th:fragment="edit_modal">
+        <script type="text/ng-template" id="edit_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header">アライアンス詳細</div>
+
+<section class="modal-body form">
+    <section>
+        <div>
+            <span>title</span><br>
+            <span>推奨文字数：30文字程度</span><br>
+            <span>（最大60文字）</span>
+        </div>
+        <div>
+            <input class="form-control" type="text" style="outline: none;" placeholder="新規登録ページ｜クラウドキャスティング" maxlength="60"
+                   name="contactUrl" ng-model="ctrl.allianceCustom.title"
+            />
+        </div>
+    </section>
+    <section>
+        <div>
+            <span>description</span><br>
+            <span>推奨文字数：70文字程度</span><br>
+            <span>（表示数：SP50文字、PC120文字）</span>
+        </div>
+        <div>
+            <textarea class="form-control" type="text" style="outline: none; height: 100px; margin-bottom: 13px" maxlength="500" placeholder="【キャスティングならクラウドキャスティング！】出演依頼・講演依頼ができる日本最大級のタレント・キャスティングのプラッ トフォームです。講演会講師、フリーモデル、インフルエンサー、専門家など、さまざまな分野の才能を持つキャストが登録しています。"
+                   name="contactUrl" ng-model="ctrl.allianceCustom.description"></textarea>
+            <span>ページ説明文です。文章内にキーワードを含めると効果的です。改行することはできません。</span>
+        </div>
+    </section>
+    <section>
+        <div>
+            <span>OG title</span><br>
+            <span>SNSシェア用title</span>
+        </div>
+        <div>
+            <input class="form-control" type="text" style="outline: none;" placeholder="新規登録ページ｜クラウドキャスティング"
+                   name="contactUrl" ng-model="ctrl.allianceCustom.ogTitle"
+            />
+        </div>
+    </section>
+    <section>
+        <div>
+            <span>OG description</span><br>
+            <span>SNSシェア用説明文</span>
+        </div>
+        <div>
+            <textarea class="form-control" type="text" style="outline: none; height: 100px; margin-bottom: 13px" maxlength="500" placeholder="【キャスティングならクラウドキャスティング！】出演依頼・講演依頼ができる日本最大級のタレント・キャスティングのプラッ トフォームです。講演会講師、フリーモデル、インフルエンサー、専門家など、さまざまな分野の才能を持つキャストが登録しています。"
+                   name="contactUrl" ng-model="ctrl.allianceCustom.ogDescription"></textarea>
+            <span>ページ説明文です。文章内にキーワードを含めると効果的です。改行することはできません。</span>
+        </div>
+    </section>
+    <section>
+        <div>
+            <p><img class="og-image-info" ng-src="{{window.location.origin + '/images/admin/icons8-info-48.png'}}" alt="#" ng-mouseover="ctrl.showingOgInfo = true" ng-mouseleave="ctrl.showingOgInfo = false"></p>
+            OG image
+            <p style="margin-top:10px;">推奨サイズ：w1200px×h630px</p>
+            <img ng-show="ctrl.showingOgInfo" class="og-image-info-img" ng-src="{{window.location.origin + '/images/admin/sample-ogp-image.png'}}" alt="#">
+        </div>
+        <div>
+            <div
+                    style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999; margin-bottom: 13px"
+                    gcs-file-dropzone="[image/png, image/jpeg, image/gif]"
+                    ng-model="ctrl.allianceCustom.ogImage" data-max-file-size="5"
+                    data-max-file-length="1" name="ogImage"
+                    data-init-subdir="/uploaded/alliance/{{ctrl.allianceCustom.id}}/">
+                <label for="ogImage" class="img-label" style="padding: 20px;">
+                    <span>ドラッグ＆ドロップで画像を追加</span><br />
+                    <br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+                </label>
+            </div>
+            <p>SNSによって長方形や正方形など表示サイズはさまざまです。汎用性の高いデザイン推奨</p>
+            <p><a class="image-guide-url" href="https://ogimage.tsmallfield.com/" target="_blank">OGP画像シミュレータ</a>で確認してからアップしてください。</p>
+            <p>設定がない場合はクラウドキャスティングと同じものが表示されます。</p>
+        </div>
+    </section>
+    <section>
+        <div>favicon
+            <p style="margin-top:10px;">推奨サイズ：256px × 256px</p>
+            <p>ファイル形式：.ico</p>
+        </div>
+        <div>
+            <div
+                    style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999; margin-bottom: 17px"
+                    gcs-file-dropzone="[image/x-icon]"
+                    ng-model="ctrl.allianceCustom.favicon" data-max-file-size="5"
+                    data-max-file-length="1" name="favicon"
+                    data-init-subdir="/uploaded/alliance/{{ctrl.allianceCustom.id}}/">
+                <label for="favicon" class="img-label" style="padding: 20px;">
+                    <span>ドラッグ＆ドロップで画像を追加</span><br />
+                    <br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+                </label>
+            </div>
+            <p>ブラウザのタブやお気に入りに表示されるアイコンです。</p>
+        </div>
+    </section>
+       
+    <section>
+        <div>ロゴ画像
+            <span class="inputRequired" style="color:red;">（必須）</span>
+            <p style="margin-top:10px;">推奨サイズ：w200px×h40px</p>
+        </div>
+        <div>
+            <div
+                 style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999"
+                 gcs-file-dropzone="[image/png, image/jpeg, image/gif]"
+                 ng-model="ctrl.allianceCustom.logoImg" data-max-file-size="5"
+                 data-max-file-length="1" name="logoImg"
+                 required=""
+                 data-init-subdir="/uploaded/alliance/{{ctrl.allianceCustom.id}}/">
+                <label for="logoImg" class="img-label" style="padding: 20px;">
+                    <span>ドラッグ＆ドロップで画像を追加</span><br />
+                    <br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+                </label>
+            </div>
+       </div>
+    </section>
+
+    <section>
+        <div>ログインヘッダー背景
+            <span class="inputRequired" style="color:red;">（必須）</span>
+            <p style="margin-top:10px;">推奨サイズ：w1340px×h352px</p>
+        </div>
+        <div>
+            <div
+                 style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999"
+                 gcs-file-dropzone="[image/png, image/jpeg, image/gif]"
+                 ng-model="ctrl.allianceCustom.loginHeaderBackgroundImg" data-max-file-size="5"
+                 data-max-file-length="1" name="loginHeaderBackgroundImg"
+                 required=""
+                 data-init-subdir="/uploaded/alliance/{{ctrl.allianceCustom.id}}/">
+                <label for="loginHeaderBackgroundImg" class="img-label" style="padding: 20px;">
+                    <span>ドラッグ＆ドロップで画像を追加</span><br />
+                    <br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div>ログインヘッダー画像
+            <span class="inputRequired" style="color:red;">（必須）</span>
+            <p style="margin-top:10px;">推奨サイズ：w642px×h200px</p>
+        </div>
+        <div>
+            <div
+                 style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999"
+                 gcs-file-dropzone="[image/png, image/jpeg, image/gif]"
+                 ng-model="ctrl.allianceCustom.loginHeaderImg" data-max-file-size="5"
+                 data-max-file-length="1" name="loginHeaderImg"
+                 required=""
+                 data-init-subdir="/uploaded/alliance/{{ctrl.allianceCustom.id}}/">
+                <label for="loginHeaderImg" class="img-label" style="padding: 20px;">
+                    <span>ドラッグ＆ドロップで画像を追加</span><br />
+                    <br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+                </label>
+            </div>
+        </div>
+    </section>
+    <style>
+    .alliance-edit-submenu{
+        float: left;
+        padding: 10px;
+        width: 33%;
+    }
+    .alliance-edit-input{
+        width: 67%;
+        float: left;
+    }
+    </style>
+    <section>
+        <div>ログインヘッダーリンク</div>
+        <div>
+            <div class="alliance-edit-submenu">ヘッダー画像</div>
+             <input class="form-control alliance-edit-input" type="text" style="outline: none;"
+                   name="mvLink" ng-model="ctrl.allianceCustom.mvLink"
+                    />
+            <div class="alliance-edit-submenu">サービス案内</div>
+             <input class="form-control alliance-edit-input" type="text" style="outline: none;"
+                   name="loginHeaderUrl1" ng-model="ctrl.allianceCustom.loginHeaderUrl1"
+                    />
+            <div class="alliance-edit-submenu">使い方</div>
+            <input class="form-control alliance-edit-input" type="text" style="outline: none;"
+                   name="loginHeaderUrl2" ng-model="ctrl.allianceCustom.loginHeaderUrl2"
+                    /> 
+        </div>
+    </section>
+
+    <section>
+        <div>フッタ常設リンク①
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.linkText1"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.linkUrl1"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>フッタ常設リンク②
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.linkText2"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.linkUrl2"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>フッタ常設リンク③
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.linkText3"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.linkUrl3"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>フッタ常設リンク④
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.linkText4"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.linkUrl4"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>フッタ常設リンク⑤
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.linkText5"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.linkUrl5"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>フッタ常設2リンク①
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.link2Text1"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.link2Url1"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>フッタ常設2リンク②
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.link2Text2"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.link2Url2"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>フッタ常設2リンク③
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.link2Text3"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.link2Url3"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>フッタ常設2リンク④
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.link2Text4"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.link2Url4"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>フッタ常設2リンク⑤
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.link2Text5"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.link2Url5"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>ヘルプ・ガイド</div>
+        <div>
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="helpurl" ng-model="ctrl.allianceCustom.helpUrl"
+                   ng-required="false"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>お問い合わせ</div>
+        <div>
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control alliance-edit-input" type="text" style="outline: none;"
+                   name="contactUrl" ng-model="ctrl.allianceCustom.contactUrl"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>関連タグ（カンマ区切りテキスト)
+            <span class="inputRequired" style="color:red;">（必須）</span>
+        </div>
+        <div>
+            <div class="alliance-edit-submenu"></div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="genreTag" ng-model="ctrl.allianceCustom.genreTag" required=""
+                   th:attr="ng-pattern='/^[0-9,]+$/'"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>関連タグ（おすすめ)
+            <span class="inputRequired" style="color:red;">（必須）</span>
+        </div>
+        <div>
+            <div class="alliance-edit-submenu"></div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="recommendTag" ng-model="ctrl.allianceCustom.recommendTag" required=""
+                   th:attr="ng-pattern='/^[0-9]+$/'"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>請求方法
+            <span class="inputRequired" style="color:red;">（必須）</span>
+        </div>
+        <div>
+            <div class="alliance-edit-submenu"></div>
+            <div class="alliance-edit-input">
+                <label ng-repeat="(key, value) in ctrl.radioItem1">
+                    <input class="form-control" type="radio" name="billingFlg" ng-checked="ctrl.isMatch(ctrl.allianceCustom.billingType, value)" ng-click="ctrl.inputBillingType(value)" required=""/>
+                    <span style="padding-right:15px">{{key}}</span>
+                </label> 
+             </div>
+            <div class="alliance-edit-submenu">請求元</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="billingName" ng-model="ctrl.allianceCustom.billingName" required=""
+                   ng-required="false"
+                    />
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <textarea class="form-control  alliance-edit-input textarea-large" type="text" style="outline: none;"
+                   name="billingDisplayText" ng-model="ctrl.allianceCustom.billingDisplayText" required="" 
+                   ng-required="false"></textarea>
+        </div>
+    </section>
+    
+    <section>
+        <div>識別コード
+            <span class="inputRequired" style="color:red;">（必須）</span>
+        </div>
+        <div>
+            <div class="alliance-edit-submenu"></div>
+            <div class="alliance-edit-input">
+                <label ng-repeat="(key, value) in ctrl.radioItem2">
+                    <input class="form-control" type="radio" name="identificationCodeFlg" ng-checked="ctrl.isMatch(ctrl.allianceCustom.identificationCodeFlg, value)" ng-click="ctrl.inputIdentificationCodeFlg(value)" required=""/>
+                    <span style="padding-right:15px">{{key}}</span>
+                </label> 
+            </div>
+            <div class="alliance-edit-submenu">表示テキスト
+                <span class="inputRequired" style="color:red;" ng-if="ctrl.allianceCustom.identificationCodeFlg == 1">（必須）</span>
+            </div>
+            <textarea class="form-control  alliance-edit-input textarea-large" type="text" style="outline: none;"
+                   name="identificationCodeDisplayText" ng-model="ctrl.allianceCustom.identificationCodeDisplayText"
+                   ng-required="ctrl.allianceCustom.identificationCodeFlg == 1"
+                   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).JOB_NAME}"></textarea>
+        </div>
+    </section>
+
+    <section>
+        <div>URL入力説明</div>
+        <div>
+            <div class="alliance-edit-submenu"></div>
+            <textarea class="form-control  alliance-edit-input textarea-large" type="text" style="outline: none;"
+                   name="urlInputDescription" ng-model="ctrl.allianceCustom.urlInputDescription"
+                   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).JOB_NAME}"></textarea>
+        </div>
+    </section>
+
+    <section>
+        <div>利用規約
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">表示テキスト</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkText1" ng-model="ctrl.allianceCustom.agreementLinkText"
+                    />
+            <div class="alliance-edit-submenu">URL</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="linkUrl1" ng-model="ctrl.allianceCustom.agreementLinkUrl"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>お問い合わせ
+        </div>
+        <div>
+            <div class="alliance-edit-submenu">宛先名</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="contactDestinationName" ng-model="ctrl.allianceCustom.contactDestinationName"
+                    />
+            <div class="alliance-edit-submenu">宛先Email</div>
+            <input class="form-control  alliance-edit-input" type="text" style="outline: none;"
+                   name="contactDestinationEmail" ng-model="ctrl.allianceCustom.contactDestinationEmail"
+                    />
+        </div>
+    </section>
+
+    <section>
+        <div>非公開キャスト表示フラグ
+            <span class="inputRequired" style="color:red;">（必須）</span>
+        </div>
+        <div>
+            <div class="alliance-edit-submenu"></div>
+            <div class="alliance-edit-input">
+                <label ng-repeat="(key, value) in ctrl.radioItem3">
+                    <input class="form-control" type="radio" name="showCastFlg" ng-checked="ctrl.isMatch(ctrl.allianceCustom.showCastFlg, value)" ng-click="ctrl.inputShowCastFlg(value)" required=""/>
+                    <span style="padding-right:15px">{{key}}</span>
+                </label>
+            </div>
+        </div>
+    </section>
+
+</section>
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save(ctrl.allianceCustom.id)"
+                confirm-header="アライアンス登録"
+                confirm-message="アライアンスを保存します。よろしいですか？" >
+            <span class="add-on entypo-upload-cloud icon-l"></span>　登録
+        </a>
+        <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+                confirm-header="アライアンス登録"
+                confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+        </a>
+    </div>
+</form>
+</script>
+    </div>
+    <th:block th:include="common/google-analytics :: google-analytics"></th:block>
+</body>
+
+</html>

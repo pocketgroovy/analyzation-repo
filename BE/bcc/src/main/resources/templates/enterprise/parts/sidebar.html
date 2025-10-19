@@ -1,0 +1,42 @@
+<th:block th:fragment="sidebar">
+    <link rel="stylesheet" href="/css/enterprise/sidebar.css" />
+    <div style="background-color: #fff;">
+        <ul class='side-bar_area pc'>
+            <li class='side-bar_item' ng-click="ctrl.changePage('/enterprise/message-client/offer-detail')" th:classappend="${active == 'offer-detail'} ? 'active' : ''">
+                <a th:classappend="${active == 'offer-detail'} ? 'active-link' : ''" th:href=@{/enterprise/message-client/offer-detail}>オファー詳細</a>
+            </li>
+            <li class='side-bar_item' ng-click="ctrl.changePage('/enterprise/message-client/message-detail')" th:classappend="${active == 'message-detail'} ? 'active' : ''">
+                <a th:classappend="${active == 'message-detail'} ? 'active-link' : ''" th:href="@{/enterprise/message-client/message-detail}">メッセージ</a>
+            </li>
+            <li class='side-bar_item disabled-sidebar'>
+                やることリスト
+            </li>
+            <li style="position: relative;" ng-click="ctrl.changePage('/enterprise/message-client/report')" class='side-bar_item' th:classappend="${active == 'report'} ? 'active' : ''">
+                <a th:href=@{/enterprise/message-client/report} th:classappend="${active == 'report'} ? 'active-link' : ''">レポート</a>
+                <span ng-if="ctrl.checkShowDot()" class='dotsidebar'></span>
+            </li>
+        </ul>
+        <ul class='side-bar sp'>
+            <li class='sidebar_item' ng-click="ctrl.changePage('/enterprise/message-client/offer-detail')" th:classappend="${active == 'offer-detail'} ? 'active' : ''">
+                <img th:if="${active == 'offer-detail'}" src="/images/client/lv-1-icon-step-experience.png" />
+                <img th:if="${active != 'offer-detail'}" src="/images/client/icon-step-experience.png" />
+                <p><a th:href=@{/enterprise/message-client/offer-detail}>オファー詳細</a></p>
+            </li>
+            <li class='sidebar_item' ng-click="ctrl.changePage('/enterprise/message-client/message-detail')" th:classappend="${active == 'message-detail'} ? 'active' : ''">
+                <img th:if="${active == 'message-detail'}" src="/images/client/lv-1-icon-message-black.png" style="padding-bottom: 2px;" />
+                <img th:if="${active != 'message-detail'}" src="/images/client/lv-1-icon-message.png" style="padding-bottom: 2px; width: 10px;" />
+                <p><a th:href="@{/enterprise/message-client/message-detail}">メッセージ</a></p>
+            </li>
+            <li class='sidebar_item disabled-sidebar'>
+                <img src="/images/client/lv-1-icon-chack-3.png" style="padding-bottom: 4px;" />
+                <p>やることリスト</p>
+            </li>
+            <li class='sidebar_item' ng-click="ctrl.changePage('/enterprise/message-client/report')" th:classappend="${active == 'report'} ? 'active' : ''">
+                <img th:if="${active == 'report'}" src="/images/client/lv-1-icon-file.png" />
+                <img th:if="${active != 'report'}" src="/images/client/icon-file.png" />
+                <p><a th:href=@{/enterprise/message-client/report}>レポート</a></p>
+                <span ng-if="ctrl.checkShowDot()" class='dotsidebar dotsp'></span>
+            </li>
+        </ul>
+    </div>
+</th:block>

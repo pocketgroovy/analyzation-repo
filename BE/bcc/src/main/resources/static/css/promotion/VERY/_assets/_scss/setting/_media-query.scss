@@ -1,0 +1,28 @@
+@charset "utf-8";
+
+// メディアクエリ
+//-------------------------------
+
+// ブレイクポイント
+$break-pointPC: 641px;//PC min-width
+$break-pointTB: 980px;//タブレット max-width
+$break-pointSP: 640px;//スマホ max-width
+
+@mixin mdPC {
+  @media (min-width:$break-pointPC) {
+    @content
+  }
+}
+
+@mixin mdTB {
+  @media (max-width:$break-pointTB) {
+    @content
+  }
+}
+
+@mixin mdSP {
+  @media (max-width:$break-pointSP) {
+    @content
+  }
+}
+

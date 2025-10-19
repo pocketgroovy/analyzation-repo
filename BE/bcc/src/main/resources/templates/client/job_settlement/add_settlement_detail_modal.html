@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="add_detail_modal">
+<script type="text/ng-template" id="add_settlement_detail_modal">
+<div class="block">
+  <div class="modal-header">決済内容の確認（カード情報入力）</div>
+  <section class="modal-body form" style="margin-bottom: 0;">
+  <div class="settlement-modal-top-wrap">
+    <div class="title">{{ctrl.job.jobName}}</div>
+    <div class="id"><span>案件ID：</span>{{ctrl.job.jobToken}}</div>
+  </div>
+  <!-- /.settlement-modal-top-wrap -->
+  <div class="settlement-modal-cast-data no-cast-img">
+    <div class="data">
+      <div class="name"><span>キャスト名：</span>{{ctrl.subscriber.nickname}}</div>
+      <div class="code"><span>プロフィールコード：</span>{{ctrl.subscriber.profileCode}}</div>
+    </div>
+  </div>
+  <!-- /.settlement-modal-cast-data -->
+  
+  <table class="table-modal-increase" style="margin-left: 10px;">
+    <tr>
+      <th style="text-align: left;" ng-show="ctrl.settlement.increaseType != 2">増額報酬</th>
+      <th style="text-align: left;" ng-show="ctrl.settlement.increaseType == 2">増額報酬（税込）</th>
+      <td>{{ctrl.settlement.remuneration | number}} 円</td>
+    </tr>
+    <tr>
+      <th style="text-align: left;">増額条件</th>
+      <td style="white-space:pre-wrap; text-align:left;">{{ctrl.settlement.increaseCondition}}</td>
+    </tr>
+    <tr>
+      <th style="text-align: left;" ng-show="ctrl.settlement.increaseType != 2">システム利用料　<a href="https://guide.cloudcasting.jp/charge/" class="icon-link" target="_blank"><span class="icon-quest"></span></a></th>
+      <th style="text-align: left;" ng-show="ctrl.settlement.increaseType == 2">システム利用料（税込）<a href="https://guide.cloudcasting.jp/charge/" class="icon-link" target="_blank"><span class="icon-quest"></span></a></th>
+      <td>{{ctrl.settlement.matchingCommissionCost * (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount) + ctrl.settlement.overMatchingCommissionCost | number}} 円</td>
+    </tr>
+    <tr ng-show="ctrl.settlement.increaseType != 2">
+      <th style="text-align: left;">消費税</th>
+      <td>{{ctrl.settlement.consumptionTaxCost | number}} 円</td>
+    </tr>
+    <tr>
+      <th class="th-goukei" style="text-align: left;">合計（税込）</th>
+      <td class="td-goukei">{{ctrl.settlement.invoiceAmount | number}} 円</td>
+    </tr>
+  </table>
+
+  <table class="table-modal-increase">
+    <tr>
+      <th>お支払い方法　</th>
+      <td>カード決済</td>
+    </tr>
+  </table>
+
+
+
+  <div style="margin-bottom:20px; font-size:12px;">
+    <p style="margin:0">法人の方は、お支払い手続きに「請求書発行（月末締め翌月未払い）」と「カード決済」をご利用いただけます。</p>
+    <p style="margin:0">ご希望に応じて、アカウント情報編集から決済方法を選択してください。</p>
+    <p style="margin:0"><a href="https://cloudcasting.jp/client/edit">[アカウント情報を編集する]</a></p>
+  </div>
+
+  <form class="block" name="forms.form" novalidate="">
+    <div class="block">
+  <div class="settlement-modal-top-wrap">
+    <div>カード情報入力</div>
+  </div>
+  <!-- /.settlement-modal-top-wrap -->
+      <section class="modal-body form">
+        <section>
+          <div>カード番号
+            <span class="inputRequired" ng-show="forms.form.number.$error.required" >（必須）</span>
+          </div>
+          <div>
+            <input class="form-control" type="text" style="outline: none;"
+            name="number" ng-model="ctrl.credit.number" required="" placeholder="半角数字14から16文字まで" th:attr="ng-pattern='/^[0-9]+$/'" />
+          </div>
+        </section>
+        <section>
+          <div>有効期限</div>
+          <div>
+            <select ng-model="ctrl.credit.limitMonth" required="" class="form-control" name="limitMonth" ng-options="value for value in ctrl.limitMonth" >
+            </select>
+          </div>
+          <div>
+            <select ng-model="ctrl.credit.limitYear" required="" class="form-control" name="limitYear" ng-options="value for value in ctrl.limitYear" >
+            </select>
+          </div>
+        </section>
+        <section>
+          <div>セキュリティコード
+            <span class="inputRequired" ng-show="forms.form.securityCode.$error.required" >（必須）</span>
+          </div>
+          <div>
+            <input class="form-control" type="text" style="outline: none;"
+            name="securityCode" ng-model="ctrl.credit.securityCode" required="" placeholder="半角数字3から4文字まで" th:attr="ng-pattern='/^[0-9]+$/'" />
+          </div>
+        </section>
+      </section>
+    </div>
+  </form>
+
+  </section>
+  <div class="modal-footer" style="margin-top:0;">
+      <a class="btn btn-pink" ng-disabled="forms.form.$invalid" id="tokenButton" ng-click="ctrl.openJobSettlementConfirmModalByToken()">次へ進む</a>
+      <a class="btn btn-pink" ng-if ="ctrl.settlement.invoiceAmount == 0;" ng-click="ctrl.openJobSettlementConfirmModal()">決済を確定する</a>
+      <a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+
+      <input type="hidden" name="token" ng-model="vm.token" />
+      <input type="hidden" name="token" id="Token" ng-controller="SetTokenController" ng-model="vm.token" />
+  </div>
+</div>
+</script>
+<script type="text/javascript">
+var app = angular.module('BijinApp');
+app.controller('SetTokenController', ['$scope', function($scope) {
+    
+}]);
+
+function setToken (token,card) {
+// データ送信フォーム内の要素へトークンとカード番号を設定
+var element = document.getElementById('Token');
+var $scope = angular.element(element).scope();
+$scope.vm.token = token;
+$scope.$apply();
+}
+</script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

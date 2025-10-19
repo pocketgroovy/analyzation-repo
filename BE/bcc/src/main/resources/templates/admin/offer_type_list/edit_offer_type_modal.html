@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div th:fragment="edit_offer_type_modal">
+<script type="text/ng-template" id="edit_offer_type_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header">編集</div>
+    <section class="modal-body form">
+        <section>
+            <div>ラベル
+                <span class="inputRequired" >（必須）</span>
+            </div>
+            <div>
+                <input class="form-control" type="text" style="outline: none;"
+                       name="label" ng-model="ctrl.offerType.label" required="" placeholder="全角50文字まで"
+                       ng-required="true"
+                       th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.OfferType).LABEL}" />
+            </div>
+        </section>
+
+        <section>
+            <div>値
+                <span class="inputRequired" >（必須）</span>
+            </div>
+            <div>
+                <label style="outline: none;width: 100px;float: right;color:  #555;font-size: 14px" >{{ctrl.offerType.value}}</label>
+            </div>
+        </section>
+        <section>
+            <div>説明
+                <span class="inputRequired" >（必須）</span>
+            </div>
+            <div>
+        <textarea class="form-control"
+                  name="description"
+                  cols="30"
+                  rows="10"
+                  placeholder="全角500文字まで"
+                  ng-model="ctrl.offerType.description"
+                  th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.OfferType).DESCRIPTION}" ng-required="true"
+        >
+        </textarea>
+            </div>
+        </section>
+        <section>
+            <div>タグ名
+                <span class="inputRequired" >（必須）</span>
+            </div>
+            <div>
+                <input class="form-control" type="text" style="outline: none;"
+                       name="tagName" ng-model="ctrl.offerType.tagName" required="" placeholder="全角50文字まで"
+                       ng-required="true"
+                       th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.OfferType).LABEL}" />
+            </div>
+        </section>
+        <section>
+            <div>順序
+                <span class="inputRequired" >（必須）</span>
+            </div>
+            <div>
+                <input class="form-control" type="text" style="outline: none;width: 100px;float: right"
+                       name="orderNum" ng-model="ctrl.offerType.orderNum" required=""
+                       ng-required="true" th:attr="ng-pattern='/^[0-9]+$/'"
+                />
+            </div>
+        </section>
+        <section>
+            <div>有効/無効</div>
+            <div>
+                <input type="radio" name="status" id="offerTypeOn" value="1" ng-model="ctrl.offerType.status" ng-checked = "ctrl.offerType.status == 1" />
+                <label for="offerTypeOn" style="margin-right: 50px;">有効</label>
+                <input type="radio" name="status" id="offerTypeOff" value="0" ng-model="ctrl.offerType.status" ng-checked="ctrl.offerType.status == 0" />
+                <label for="offerTypeOff">無効</label>
+            </div>
+        </section>
+
+        <!--HBLAB 20210311 Add checkboxes to choose showing template environment -->
+        <section>
+            <div>表示するサービス</div>
+            <div class="section-separate">
+                <div class="custom-checkbox" style="width: auto; margin: 10px 5px;">
+                    <input type="checkbox" id="ccTemplateChecked" ng-model="ctrl.ccOfferTypeChecked" ng-change="ctrl.changeShowEnvironmentCC()" custom-checkbox="" />
+                    <label for="ccTemplateChecked"> CC</label>
+                </div>
+                <div class="custom-checkbox" ng-repeat="alliance in ctrl.alliances" style="width: auto; margin: 10px 5px;">
+                    <input type="checkbox" ng-model="alliance.allianceChecked" id="{{alliance.id}}" ng-change="ctrl.changeShowEnvironment(alliance)" custom-checkbox="" />
+                    <label for="{{alliance.id}}"> {{alliance.name}}</label>
+                </div>
+            </div>
+        </section>
+        <!--HBLAB showing checkboxes end -->
+        <section>
+            <div><p>必須項目の選択</p>
+                </br>
+                <span>•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;「必須」にしたい項目にチェックを入れてください。
+                </br>
+                    •&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	「<span style="color: red">*</span>」はすべての「依頼したいこと」で絶対必須になっており、変更不可です。
+                </br>
+                •&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;	任意でよさそうなものは除外しています。</span></div>
+            <div>
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">オファー概要</span></div>
+                <div style="padding-bottom:12px">
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">オファー名</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">対象サービス・商品・番組</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">参考URL</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">依頼したいこと</span> <span class="trig-offer-require">*</span>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">出演日について</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">開始日</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">終了日</span><span class="trig-offer-require" style="margin-left: -2px">*</span>
+                    </div>
+                    <div style="padding-right: 19px; display:inline-block;">
+                        <div class="custom-checkbox ng-scope" style="width: auto; margin: 10px 5px;">
+                            <input type="checkbox" ng-model="ctrl.offerFieldRequire.concentratingTime" id="concentratingTime"  custom-checkbox="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <label for="concentratingTime" class="ng-binding" style="color: #000000;">集合時間</label>
+                        </div>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <div class="custom-checkbox ng-scope" style="width: auto; margin: 10px 5px;">
+                            <input type="checkbox" ng-model="ctrl.offerFieldRequire.workingdayNote" id="workingday_note"  custom-checkbox="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <label for="workingday_note" class="ng-binding" style="color: #000000;">出演日に関する補足</label>
+                        </div>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">悪天候の場合</span> <span class="trig-offer-require">*</span>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">場所について</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">都道府県</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 19px; display:inline-block;">
+                        <div class="custom-checkbox ng-scope" style="width: auto; margin: 10px 5px;">
+                            <input type="checkbox" ng-model="ctrl.offerFieldRequire.placeName" id="place_name"  custom-checkbox="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <label for="place_name" class="ng-binding" style="color: #000000;">場所・施設名</label>
+                        </div>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <div class="custom-checkbox ng-scope" style="width: auto; margin: 10px 5px;">
+                            <input type="checkbox" ng-model="ctrl.offerFieldRequire.address" id="address"  custom-checkbox="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <label for="address" class="ng-binding" style="color: #000000;">住所</label>
+                        </div>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">準備物について</span></div>
+                <div>
+                    <div style="padding-right: 19px; display:inline-block;">
+                        <div class="custom-checkbox ng-scope" style="width: auto; margin: 10px 5px;">
+                            <input type="checkbox" ng-model="ctrl.offerFieldRequire.preparedByClient" id="prepared_by_client"  custom-checkbox="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <label for="prepared_by_client" class="ng-binding" style="color: #000000;">依頼主で用意するもの</label>
+                        </div>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <div class="custom-checkbox ng-scope" style="width: auto; margin: 10px 5px;">
+                            <input type="checkbox" ng-model="ctrl.offerFieldRequire.prepareByCast" id="prepare_by_cast"  custom-checkbox="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <label for="prepare_by_cast" class="ng-binding" style="color: #000000;">ご用意いただきたいもの</label>
+                        </div>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">SNSについて</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">SNSへの投稿</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">投稿時必須項目</span> <span class="trig-offer-require">*</span>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">著作物の利用期間について</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">著作物の利用</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">利用期間</span> <span class="trig-offer-require">*</span>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">著作物の利用場所と情報解禁日について</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <div class="custom-checkbox ng-scope" style="width: auto; margin: 10px 5px;">
+                            <input type="checkbox" ng-model="ctrl.offerFieldRequire.copyrightedUsingPlace" id="copyrighted_using_place"  custom-checkbox="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <label for="copyrighted_using_place" class="ng-binding" style="color: #000000;">著作物の利用場所</label>
+                        </div>
+                    </div>
+                    <div style="padding-right: 19px; display:inline-block;">
+                        <span style="color: #858b94;">競合排他有無</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <div class="custom-checkbox ng-scope" style="width: auto; margin: 10px 5px;">
+                            <input type="checkbox" ng-model="ctrl.offerFieldRequire.informationReleaseDate" id="information_release_date"  custom-checkbox="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <label for="information_release_date" class="ng-binding" style="color: #000000;">情報解禁日</label>
+                        </div>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">起用予定者について</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">キャスト報酬</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">キャスト人数</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 19px; display:inline-block;">
+                        <span style="color: #858b94;">性別</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 19px; display:inline-block;">
+                        <div class="custom-checkbox ng-scope" style="width: auto; margin: 10px 5px;">
+                            <input type="checkbox" ng-model="ctrl.offerFieldRequire.age" id="age"  custom-checkbox="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <label for="age" class="ng-binding" style="color: #000000;">年齢</label>
+                        </div>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <div class="custom-checkbox ng-scope" style="width: auto; margin: 10px 5px;">
+                            <input type="checkbox" ng-model="ctrl.offerFieldRequire.otherQualifications" id="other_qualifications"  custom-checkbox="" class="ng-pristine ng-untouched ng-valid ng-empty">
+                            <label for="other_qualifications" class="ng-binding" style="color: #000000;">その他応募資格</label>
+                        </div>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">募集 / 選考期間について</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">公開日時</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">締切日時</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">選考方法</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">選考結果発表日</span> <span class="trig-offer-require">*</span>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">原稿について</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">オファーに関する紹介文</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">オファーに掲載するメイン画像</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">画像タイトル</span>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">オファーに追加する画像</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">追加画像１</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">追加画像１（タイトル）</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">追加画像２</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">追加画像２（タイトル）</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">追加画像３</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">追加画像３（タイトル）</span>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">応募時にアップしてほしい画像</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">応募時にアップしてほしい画像１</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">応募時にアップしてほしい画像２</span> <span class="trig-offer-require">*</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">動画の確認</span> <span class="trig-offer-require">*</span>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">その他の設問</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">その他の設問１</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">その他の設問２</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">その他の設問３</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">その他の設問４</span>
+                    </div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">その他の設問５</span>
+                    </div>
+                </div>
+                <div class = "path-offer-require"></div>
+
+                <div style=" display: flex; padding-bottom: 10px;">
+                    <div class="line-div-offer-require"></div>
+                    <span class="span-title-offer-require">公開範囲選択</span></div>
+                <div>
+                    <div style="padding-right: 24px; display:inline-block;">
+                        <span style="color: #858b94;">公開範囲選択</span> <span class="trig-offer-require">*</span>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+
+    </section>
+
+
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()"
+                confirm-header="オファーテンプレート編集"
+                confirm-message="オファーテンプレートを保存します。よろしいですか？" >
+            <span class="add-on entypo-upload-cloud icon-l"></span>　更新
+        </a>
+        <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+                confirm-header="オファーテンプレート編集"
+                confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+        </a>
+    </div>
+</form>
+</script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+</body>
+</html>

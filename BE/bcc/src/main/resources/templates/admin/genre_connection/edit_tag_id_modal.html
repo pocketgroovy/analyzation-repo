@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body ng-controller='TagIdEditController as ctrl'>
+		<div th:fragment="edit_tag_id_modal">
+			<script type="text/ng-template" id="edit_tag_id_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">タグ変更</div>
+					<section class="modal-body form">
+						<section>
+							<div><p>タグID</p></div>
+							<div>
+								<input class="form-control" type="text" style="width: 100%; height: 100%;" ng-model="ctrl.tagId"  ng-pattern="/^[0-9]+$/" ng-required="true">
+							</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()" confirm-header="登録します" confirm-message="登録します。よろしいですか？" >
+							<span class="add-on entypo-upload-cloud icon-l"></span> 保存
+						</a>
+						<a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()" confirm-header="キャンセルの確認" confirm-message="編集内容をキャンセルします。よろしいですか。" >キャンセル</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

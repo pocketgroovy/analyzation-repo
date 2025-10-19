@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="detail_modal">
+<script type="text/ng-template" id="settlement_detail_modal">
+<div class="block">
+  <div class="modal-header">決済内容確認</div>
+  <section class="modal-body form">
+    <section>
+      <div>オファー名</div>
+      <div>{{ctrl.offer.name}}</div>
+    </section>
+    <section>
+      <div>報酬（ギャラ）</div>
+      <div>{{ctrl.settlement.remuneration}} 円</div>
+    </section>
+    <section>
+        <div>報酬増額</div>
+        <div>{{ctrl.settlement.addFeeTotal | number}} 円</div>
+    </section>
+    <section>
+      <div>マッチング手数料</div>
+      <div>{{ctrl.settlement.matchingCommissionCost + ctrl.settlement.overMatchingCommissionCost | number}} 円</div>
+    </section>
+    <section>
+      <div>消費税</div>
+      <div>{{ctrl.settlement.consumptionTaxCost}} 円</div>
+    </section>
+    <section>
+      <div>決済金額</div>
+      <div>{{ctrl.settlement.invoiceAmount}} 円</div>
+    </section>
+    <section>
+      <div>対応クレジットカード</div>
+      <div>VISA、MasterCard、AMEX</div>
+    </section>
+  </section>
+  <div class="modal-footer" style="text-align:center">
+      <div style="display:inline-block;text-align:left;margin-right: 20px;">法人の方は、お支払い手続きに「請求書発行(月末締め翌月末払い)」と「カード決済」をご利用いただけます。<br/>
+           ご希望に応じて、アカウント情報編集から決済方法を選択してください。<br/>
+           <a th:href="@{/client/edit/}">【アカウント情報を編集する】</a></div>
+      <a class="btn btn-pink" style="margin-top: -30px;" ng-click="ctrl.openOfferSettlementInputModal()">カード情報入力</a>
+      <a class="btn btn-white" style="margin-top: -30px;" ng-click="ctrl.dismiss()">戻る</a>
+  </div>
+</div>
+</script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

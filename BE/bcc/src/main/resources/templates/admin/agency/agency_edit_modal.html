@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body th:attr="'ctrl.role='+${auth.adminRole}">
+		<div th:fragment="edit_modal">
+			<script type="text/ng-template" id="agency_edit_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">代理店編集</div>
+					<section class="modal-body form">
+						<section>
+							<div>代理店ID
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="agencyId" ng-model="ctrl.agency.id" readonly="" />
+							</div>
+						</section>
+						<section>
+							<div>代理店名
+								<span class="inputRequired" ng-show="forms.form.agencyName.$error.required" >（必須）</span>
+								<span class="form-note">代理店フォームサイトタイトル</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="agencyName" ng-model="ctrl.agency.agencyName" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Agency).AGENCY_NAME_MAX_LENGTH}" />
+							</div>
+						</section>
+						<section>
+							<div>代理店カナ
+								<span class="inputRequired" ng-show="forms.form.agencyKana.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="agencyKana" ng-model="ctrl.agency.agencyKana" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Agency).AGENCY_KANA_MAX_LENGTH}" />
+							</div>
+						</section>
+						<section>
+							<div>メールアドレス
+								<span class="inputRequired" ng-show="forms.form.email.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="email" ng-model="ctrl.agency.email" ng-blur="ctrl.checkEmail(ctrl.agency.email)" required="" th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_EMAIL+'/'}, maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).EMAIL_MAX_LENGTH}" />
+								<span class="inputRequired" ng-show="ctrl.emailExists">同じアドレスが存在します。</span>
+							</div>
+						</section>
+						<section>
+							<div>ディスクリプション
+								<span class="inputRequired" ng-show="forms.form.description.$error.required" >（必須）</span>
+								<span class="inputRequired" ng-show="forms.form.description.$error.maxlength" >300文字以内で入力してください</span>
+								<span class="form-note">検索に表示されるサイトの説明文<br />300文字</span>
+							</div>
+							<div>
+								<textarea class="form-control" rows="3" style="outline: none;" name="description" ng-model="ctrl.agency.description" required="" ng-maxlength="300" ></textarea>
+							</div>
+						</section>
+						<section>
+							<div>クライアント登録画面<br />TOP企業ロゴ
+								<span class="inputRequired" ng-show="forms.form.clientLogoImg.$error.required" >（必須）</span>
+								<span class="form-note">w160px推奨<br />透過推奨</span>
+							</div>
+							<div>
+								<div id="createClientLogoImgErea" style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" ng-model="ctrl.agency.clientLogoImg" data-max-file-size="5" data-max-file-length="1" name="clientLogoImg" data-init-subdir="/uploaded/castlist/{{ctrl.agency.agencyCode}}/" required="">
+									<label for="clientLogoImg" class="img-label" style="padding: 20px;">
+										<span>ドラッグ＆ドロップで画像を追加</span>
+										<br />
+										<br />
+										<span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+									</label>
+								</div>
+							</div>
+						</section>
+						<section>
+							<div>クライアント登録画面<br />TOP企業背景
+								<span class="form-note">w1200xh628px推奨</span>
+							</div>
+							<div>
+								<div id="createClientBackgroundImgErea" style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" ng-model="ctrl.agency.clientBackgroundImg" data-max-file-size="5" data-max-file-length="1" name="clientBackgroundImg" data-init-subdir="/uploaded/castlist/{{ctrl.agency.agencyCode}}/">
+									<label for="clientBackgroundImg" class="img-label" style="padding: 20px;">
+										<span>ドラッグ＆ドロップで画像を追加</span><br />
+										<br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+									</label>
+								</div>
+							</div>
+						</section>
+						<section>
+							<div>クライアント登録画面<br />TOP企業キャッチフレーズ
+								<span class="inputRequired" ng-show="forms.form.catchPhrase.$error.required" >（必須）</span>
+								<span class="inputRequired" ng-show="forms.form.catchPhrase.$error.maxlength" >60文字以内で入力してください</span>
+								<span class="form-note">改行できます。<br />一行20文字3行程度推奨<br />（60文字）</span>
+							</div>
+							<div>
+								<textarea class="form-control" rows="3" style="outline: none;" name="catchPhrase" ng-model="ctrl.agency.catchPhrase" required="" ng-maxlength="60"></textarea>
+							</div>
+						</section>
+						<section>
+							<div>クライアント登録画面<br />ABOUTリード文
+								<span class="inputRequired" ng-show="forms.form.aboutLede.$error.maxlength" >300文字以内で入力してください</span>
+								<span class="form-note">改行できます。<br />一行20文字程度推奨<br />（300文字）</span>
+							</div>
+							<div>
+								<textarea class="form-control" rows="3" name="aboutLede" ng-model="ctrl.agency.aboutLede" ng-maxlength="300" ></textarea>
+							</div>
+						</section>
+						<section>
+							<div>クライアント登録画面<br />ABOUT画像1
+								<span class="form-note">（JPG/GIF/PNG 5MB以下）<br />1枚の場合：w1440×h400推奨<br />2枚の場合：w720×h400推奨<br />2枚の場合は、画像の高さを同じにする事</span>
+							</div>
+							<div>
+								<div id="createClientAboutImg1Erea" style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" ng-model="ctrl.agency.clientAboutImg1" data-max-file-size="5" data-max-file-length="1" name="clientAboutImg1" data-init-subdir="/uploaded/castlist/{{ctrl.agency.agencyCode}}/">
+									<label for="clientAboutImg1" class="img-label" style="padding: 20px;">
+										<span>ドラッグ＆ドロップで画像を追加</span><br />
+										<br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+									</label>
+								</div>
+							</div>
+						</section>
+						<section>
+							<div>クライアント登録画面<br />ABOUT画像2
+								<span class="form-note">（JPG/GIF/PNG 5MB以下）<br />2枚の場合：w720×h400推奨<br />2枚の場合は、画像の高さを同じにする事</span>
+							</div>
+							<div>
+								<div id="createClientAboutImg2Erea" style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" ng-model="ctrl.agency.clientAboutImg2" data-max-file-size="5" data-max-file-length="1" name="clientAboutImg2" data-init-subdir="/uploaded/castlist/{{ctrl.agency.agencyCode}}/">
+									<label for="clientAboutImg2" class="img-label" style="padding: 20px;">
+										<span>ドラッグ＆ドロップで画像を追加</span><br />
+										<br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+									</label>
+								</div>
+							</div>
+						</section>
+						<section>
+							<div>クライアント登録画面 <br>
+								キャスト表示
+								<span name = "errorRequiredTagId" class="inputRequired" ng-show="forms.form.tagId.$error.required && ctrl.agency.clientRegistrationScreenFlg == 2" >（必須）</span>
+								<span name = "errorTagId" class="inputRequired" ng-show="ctrl.invalidTagId && ctrl.agency.clientRegistrationScreenFlg == 2 && !forms.form.tagId.$error.required" >有効なタグIDではありません。</span>
+							</div>
+							<div  style="display:flex; gap:30px; align-items: center ">
+								<label style="display: flex; align-items: center;width: 75px; " >
+									<input class="form-control" type="radio" name="clientRegistrationScreenFlg" ng-checked="ctrl.isMatch(ctrl.agency.clientRegistrationScreenFlg, 0)" ng-click="ctrl.selectClientRegistration(0)" />
+									<span style="padding-left: 8px; white-space: nowrap;">通常</span>
+								</label>
+								<label style="display: flex; align-items: center;width: 120px;  " >
+									<input class="form-control" type="radio" name="clientRegistrationScreenFlg" ng-checked="ctrl.isMatch(ctrl.agency.clientRegistrationScreenFlg, 1)" ng-click="ctrl.selectClientRegistration(1)" />
+									<span style="padding-left: 8px; white-space: nowrap;">タレント表示</span>
+								</label>
+								<label style="display: flex; align-items: center;width: 110px;" >
+									<input class="form-control" type="radio" name="clientRegistrationScreenFlg" ng-checked="ctrl.isMatch(ctrl.agency.clientRegistrationScreenFlg, 2)" ng-click="ctrl.selectClientRegistration(2)" />
+									<span style="padding-left: 8px; white-space: nowrap;">タグで指定</span>
+								</label>
+							</div>
+							<div ng-if="ctrl.agency.clientRegistrationScreenFlg == 2" style="display: block">
+								<input class="form-control" type="text" style="outline: none;" name="tagId" ng-model="ctrl.agency.tagId" ng-change="ctrl.ensureHalfwidth()" required/>
+							</div>
+						</section>
+						<section>
+							<div>キャスト一覧画像</div>
+							<div>
+								<div id="createCastListImgErea" style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" ng-model="ctrl.agency.castListImg" data-max-file-size="5" data-max-file-length="1" name="castListImg" data-init-subdir="/uploaded/castlist/{{ctrl.agency.agencyCode}}/">
+									<label for="castListImg" class="img-label" style="padding: 20px;">
+										<span>ドラッグ＆ドロップで画像を追加</span><br />
+										<br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+									</label>
+								</div>
+							</div>
+						</section>
+						<section>
+							<div>cast一覧を生成する </div>
+							<div  style="display:inline-block;margin-top:10px !important;margin-right:10px;">
+								<label ng-repeat="(key, value) in ctrl.radioItem2">
+									<input class="form-control" type="radio" name="createCastListFlg" ng-checked="ctrl.isMatch(ctrl.agency.createCastListFlg, value)" ng-click="ctrl.inputCastListFlg(value)" />
+										<span style="padding-right:15px">{{key}}</span>
+								</label>
+							</div>
+						</section>
+						<section>
+							<div>キャスト登録画面パネル画像</div>
+							<div>
+								<div style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" ng-model="ctrl.agency.castPanelImg" data-max-file-size="5" data-max-file-length="1" name="castPanelImg" data-init-subdir="/uploaded/castlist/{{ctrl.agency.agencyCode}}/">
+									<label for="castPanelImg" class="img-label" style="padding: 20px;">
+										<span>ドラッグ＆ドロップで画像を追加</span><br />
+										<br /> <span style="background-color: #ADADAD; padding: 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+									</label>
+								</div>
+							</div>
+						</section>
+						<section>
+							<div>キャスト登録画面にパネルを表示する</div>
+							<div  style="display:inline-block;margin-top:10px !important;margin-right:10px;">
+								<label ng-repeat="(key, value) in ctrl.radioItem3">
+									<input class="form-control" type="radio" name="displayCastPanelFlg" ng-checked="ctrl.isMatch(ctrl.agency.displayCastPanelFlg, value)" ng-click="ctrl.inputCastPanelFlg(value)" />
+									<span style="padding-right:15px">{{key}}</span>
+								</label>
+							</div>
+						</section>
+						<section>
+							<div>パスワード（半角英数8文字以上）
+								<span class="inputRequired" ng-show="forms.form.password.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="password" style="outline: none;" name="password" ng-model="ctrl.agency.resetPassword" autocomplete="new-password" th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_ALPHANUMERIC+'/'}, minlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MIN_LENGTH }" />
+							</div>
+						</section>
+						<section>
+							<div>パスワード確認
+								<span class="inputRequired" ng-show="forms.form.password2.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="password" style="outline: none;" name="password2" ng-model="ctrl.agency.resetPassword2" th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_ALPHANUMERIC+'/'}, minlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MIN_LENGTH }" />
+							</div>
+						</section>
+						<section>
+							<div>代理店コード
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="agencyCode" ng-model="ctrl.agency.agencyCode" readonly="" />
+							</div>
+						</section>
+						<section>
+							<div>代理店タイプ
+							</div>
+							<div>
+								<div class="input-group input-append input-select passLevel" id="passLevel-grp">
+									<bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.agency.type" bootstrap-select-options="ctrl.agencyType" />
+								</div>
+							</div>
+						</section>
+						<section>
+							<div>プロダクションとの関連付け
+							</div>
+							<div>
+								<label class="select-wrap entypo-down-open-mini">
+									<select class="btn-white admin-select-custom" ng-model="ctrl.agency.linkedProductionCode" ng-options="production[0] as production[1] for production in ctrl.production"></select>
+								</label>
+							</div>
+						</section>
+						<section>
+							<div>権限レベル</div>
+							<div  style="display:inline-block;margin-top:10px !important;margin-right:10px;">
+								<label>
+									<input class="form-control" type="radio" name="authorityLevel" ng-checked="ctrl.isMatch(ctrl.agency.authorityLevel, 1)" ng-click="ctrl.agency.authorityLevel = 1" />
+									<span style="padding-right:15px">弱</span>
+								</label>
+								<label>
+									<input class="form-control" type="radio" name="authorityLevel" ng-checked="ctrl.isMatch(ctrl.agency.authorityLevel, 2)" ng-click="ctrl.agency.authorityLevel = 2" />
+									<span style="padding-right:15px">強</span>
+								</label>
+							</div>
+						</section>
+						<section>
+							<div>テストフラグ</div>
+							<div  style="display:flex; gap:30px; align-items: center ">
+								<label style="display: flex; align-items: center;width: 126px; " >
+									<input class="form-control" type="radio" name="clientRegistrationScreenFlg" ng-checked="ctrl.isMatch(ctrl.agency.testFlg, 0) || ctrl.agency.testFlg === null" ng-click="ctrl.selectTestFlg(0)" />
+									<span style="padding-left: 8px; white-space: nowrap;">通常アカウント</span>
+								</label>
+								<label style="display: flex; align-items: center;width: 138px;  " >
+									<input class="form-control" type="radio" name="clientRegistrationScreenFlg" ng-checked="ctrl.isMatch(ctrl.agency.testFlg, 1)" ng-click="ctrl.selectTestFlg(1)" />
+									<span style="padding-left: 8px; white-space: nowrap;">テストアカウント</span>
+								</label>
+							</div>
+						</section>
+						<section ng-if="ctrl.userMemo !== null && ctrl.userMemo.memo !== null">
+							<div>メモ</div>
+							<div style="white-space:pre-wrap; word-break: break-word">{{ctrl.userMemo.memo}}</div>
+						</section>
+					</section>
+
+					<div class="modal-footer">
+						<a class="btn btn-green-memo" ng-click="ctrl.openMemoModal()">
+							<span class="add-on entypo-upload-cloud icon-l"></span>メモ
+						</a>
+						<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" bootstrap-confirm="ctrl.delete()" confirm-header="代理店削除" confirm-message="代理店を削除します。よろしいですか？" >
+							<span class="add-on entypo-trash icon-l"></span>削除
+						</a>
+						<a class="btn btn-pink" ng-disabled="forms.form.$invalid || !(ctrl.agency.resetPassword == ctrl.agency.resetPassword2) || ctrl.invalidTagId || ctrl.emailExists" ng-if="(ctrl.role == 1 || ctrl.role == 2)" bootstrap-confirm="ctrl.save()" confirm-header="代理店編集" confirm-message="代理店を保存します。よろしいですか？" >
+							<span class="add-on entypo-upload-cloud icon-l"></span>登録
+						</a>
+						<a class="btn btn-white" ng-click="ctrl.dismiss()">キャンセル</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

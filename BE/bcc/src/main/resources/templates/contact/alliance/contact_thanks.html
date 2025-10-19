@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      ng-app="BijinApp">
+<head>
+
+  <th:block th:include="common/datalayer_uuid"/>
+  <th:block th:include="common/google_tagmanager_head"></th:block>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <th:block th:include="contact/parts/meta :: meta"></th:block>
+
+  <link rel="stylesheet" th:href="@{/css/alliance/common.css(v=${@environment.getProperty('content.version')})}" />
+  <link rel="stylesheet" href="/css/client/after201909/common.css" />
+  <link rel="stylesheet" href="/css/client/after201909/beforelogin.css" />
+  <link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+
+  <th:block th:include="contact/parts/js :: js"></th:block>
+
+  <script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/client/controller/alliance/common/alliance-client-header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/client/controller/alliance/common/alliance-client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+  <!-- controller -->
+  <script th:src="@{/js/client/controller/alliance/common/alliance-pre-login-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210416 Add controller -->
+  <!-- resorce -->
+  <script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210416 Add resource -->
+
+</head>
+<body ng-controller="IndexController as ctrl" ng-init="ctrl.init()">
+
+<div class="area-all">
+
+  <th:block th:if="${isLogin}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+  <th:block th:unless="${isLogin}" th:include="client/alliance/common/header-pre-login :: header-pre-login"></th:block>
+
+<div class="area-contacthead">
+  <h2 class="area-contacthead__h">
+    お問い合わせ 送信完了
+    <span class="area-contacthead__h__caption">THANK YOU FOR YOUR INQUIRY!</span>
+  </h2>
+  <div class="area-contacthead__img w80"><img src="/images/client/after201909/beforelogin/contacthead_thanks.png" alt="お問い合わせ" /></div>
+  <p class="area-contacthead__text2">
+    この度はお問い合せありがとうございました。内容確認の上、事務局よりご連絡いたします。
+  </p>
+  <p class="area-contacthead__text2">
+    ※なお、多数のお問い合わせをいただいておりますため、ご返信までに１～２営業日いただくことがございます、予めご了承くださいませ。<br />
+    お問い合わせ内容によっては、メールではなく電話でご連絡させていただく場合もございます。
+  </p>
+</div><!-- .area-contacthead -->
+
+<div class="contact-gototop contact-gototop--margin"><a href="/">トップページへ</a></div>
+
+<div class="contact-thanksnote contact-thanksnote--margin">
+  <div class="contact-thanksnote__inner contact-thanksnote__inner--padding">
+    <p class="contact-thanksnote__catch">【受信確認メール】を自動送信いたします。もし、受信確認メールが届かない場合は次の項目をご覧ください。</p>
+    <p class="contact-thanksnote__text">
+      ・特定アドレス以外からのメールを受信拒否にしている場合<br />
+      メールの受信確認をご確認の上、フォームより再度お問い合わせください。
+    </p>
+    <p class="contact-thanksnote__text">
+      ・ご入力のメールアドレスに誤りがあった場合<br />
+      メールアドレスをご確認の上、フォームより再度お問い合わせください。
+    </p>
+    <p class="contact-thanksnote__text">
+      ・「ウィルス対策ソフト」や「セキュリティソフト」をご利用の場合<br />
+      迷惑メールフォルダや削除済みアイテム等にメールが届いていないかご確認ください。
+    </p>
+  </div>
+</div><!-- .contact-thanksnote -->
+
+  <!--/* footer */-->
+  <th:block th:if="${isLogin}" th:include="client/alliance/common/footer-post-login :: footer-post-login"></th:block>
+  <th:block th:unless="${isLogin}" th:include="client/alliance/common/footer-pre-login :: footer-pre-login"></th:block>
+
+</div><!-- .area-all -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<script type="text/javascript">
+// スマホハンバーガーメニューボタン
+    $(function(){
+      var s = $('.alliance-hbgmenu--60');
+      $(window).scroll(function () {
+        if ( $(this).scrollTop() > 1 ) {
+          s.addClass('alliance-hbgmenu--60--hidden');
+        } else {
+          s.removeClass('alliance-hbgmenu--60--hidden');
+        }
+      });
+    });
+    $(function () {
+      var hbgbtn = $('.alliance-hbgmenu__btn');
+      var hbgbg = $('.alliance-hbgmenu__bg');
+      var hbgmenu = $('.alliance-hbgmenulist');
+
+      hbgbtn.on('click', function () {
+        hbgbtn.toggleClass('alliance-hbgmenu__btn--pushed');
+        hbgbg.toggleClass('alliance-hbgmenu__bg--on');
+        hbgmenu.toggleClass('alliance-hbgmenulist--open');
+      });
+    });
+</script>
+<th:block th:include="contact/parts/analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

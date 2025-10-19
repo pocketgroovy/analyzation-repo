@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div th:fragment="template_detail_modal">
+<script th:src="@{/js/client/controller/job/job-template-detail-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+<script type="text/ng-template" id="template_detail_modal">
+<div class="block" novalidate="">
+  <div class="modal-header withbtn">
+    内容確認
+    <a href="javascript:void(0)" class="modal-header__btn" ng-click="ctrl.close()">閉じる</a>
+  </div>
+
+  <div class="modal-container">  
+  	<div class="modal-detail">
+	  	<div class="modal-detail__table">
+	  		<p class="modal-detail__th">依頼したいこと</p>
+		  	<div class="modal-detail__td modal-detail__td--btn">
+				<p class="modal-detail__td__gray-tag" ng-class="{'modal-detail__td__tag--movie' : ctrl.template.offerType == 1, 'modal-detail__td__tag--sns' : ctrl.template.offerType == 2, 'modal-detail__td__tag--cm' : ctrl.template.offerType == 3, 'modal-detail__td__tag--writing' : ctrl.template.offerType == 4, 'modal-detail__td__tag--event' : ctrl.template.offerType == 5, 'modal-detail__td__tag--song' : ctrl.template.offerType == 6, 'modal-detail__td__tag--audition' : ctrl.template.offerType == 7, 'modal-detail__td__tag--other' : ctrl.template.offerType == 8}">{{ctrl.offerTypeLabel(ctrl.template.offerType)}}</p>
+		  		<p class="modal-detail__td__pickup" ng-if="ctrl.template.special">PICKUP</p>
+			</div>
+		</div>
+	  	<div class="modal-detail__table">
+		  	<p class="modal-detail__th">オファー名</p>
+		  	<div class="modal-detail__td">{{ctrl.template.jobName}}</div>
+		</div>
+	  	<div class="modal-detail__table">
+	  		<p class="modal-detail__th">場所・施設名</p>
+	  		<div class="modal-detail__td">{{ctrl.template.workPlace}}</div>
+	  	</div>
+	  	<div class="modal-detail__table">
+		  	<p class="modal-detail__th">キャストへの報酬</p>
+		  	<div class="modal-detail__td">{{ctrl.template.appearanceFee | number}}円</div>
+	  	</div>
+	  	<div class="modal-detail__table">
+		  	<p class="modal-detail__th">詳細</p>
+		  	<div class="modal-detail__td modal-detail__td--syosai">
+			<p class="modal-detail__td__text" ng-bind-html="ctrl.template.jobDetails | nl2br">
+			</p>
+			</div>
+		</div>
+ 	</div>
+  </div>
+	<div class="modal-detail__footer">
+		<p class="modal-detail__btn"><a href="javascript:void(0)" ng-click="ctrl.close()">閉じる</a></p>
+	</div>
+</div>
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

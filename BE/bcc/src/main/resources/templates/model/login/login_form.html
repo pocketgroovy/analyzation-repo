@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<th:block th:include="model/common/head_new :: head_new" />
+		<link rel="stylesheet" th:href="@{/css/model/login-form.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body id="login" ng-controller='LoginFormController as ctrl' th:attr="ng-init='ctrl.systemId='+${systemId}+';'">
+		<script type="text/javascript">
+		  // <![CDATA[
+		  (function () {
+		  	'use strict';
+		  	var app = angular.module('BijinApp');
+		  	app.controller('LoginFormController', ['$scope', 'blockUI', "$window",
+		  		function ($scope, blockUI, $window) {
+		  			var ctrl = this;
+
+		         ctrl.changePage = function (path) {
+		         	$window.location = path;
+		         }
+
+		         ctrl.check = function () {
+		         	var element = document.getElementById("form-checkbox");
+		         	if (element.checked) {
+		         		element.setCustomValidity('');
+		         		var form = document.getElementById('login-form');
+		         		form.addEventListener('submit', function (evt) {
+		         			blockUI.start();
+		         			var submit = document.getElementById('btn__login');
+		         			submit.disabled = true;
+		         		}, false);
+		         	} else {
+		         		element.setCustomValidity('利用規約を確認の上、同意するにチェックしてください');
+		         	}
+		         }
+
+		       }]);
+		  })();
+		    // ]]>
+	  </script>
+
+	  <div class="area-wrap login">
+	  	<div class="login-frame">
+	  		<ul class="backimg-frame">
+	  			<li></li>
+	  			<li></li>
+	  			<li></li>
+	  		</ul>
+	  		<div class="login-box">
+	  			<div class="login-head">
+	  				<p>もっと大きなステージを目指すあなたに</p>
+	  				<a th:href="@{/cast}"><img src="../images/model/cast_logo_white_24.png" alt="クラウドキャスティング" /></a>
+	  			</div>
+
+	  			<p class="login-text">ログイン</p>
+	  			<form id="login-form" method="post" name="forms.form" th:action="@{${systemId != null ? (systemId == 171 ? 'op/withlab/login' : 'op/cocreco/login') : 'cast/login'}}">
+	  				<div class="login-alert" th:if="${param.error} != null">
+	  					<div class="login-alert__box"><p class="login-alert__text">パスワードが一致しません。</p></div>
+	  				</div>
+	  				<ul class="login-list">
+	  					<li class="login-list__item">
+	  						<div class="login-list__item__mail"><input type="email" name="email" placeholder="メールアドレス" required="" /></div>
+	  					</li>
+	  					<div class="login-pass"><a href="javascript:void(0)" ng-click="ctrl.changePage('/cast/public/password-reset')">パスワードを忘れた場合</a></div>
+	  					<li class="login-list__item">
+	  						<div class="login-list__item__pass"><input type="password" name="password" ng-model="password" placeholder="パスワード（半角英数字8文字以上）" required="" /></div>
+	  					</li>
+	  				</ul>
+
+	  				<div class="login-check">
+	  					<span class="login-check__check">
+	  						<input type="checkbox" id="form-checkbox" name="checkBox" checked="" required="" />
+	  						<label class="login-check__check__label" for="form-checkbox" >
+	  							<a href="https://guide.cloudcasting.jp/terms/" target="_blank">利用規約</a>に同意する
+	  						</label>
+	  					</span>
+	  				</div>
+	  				<button type="submit" class="btn__3d btn_orange login-btn" id="btn__login" ng-click="ctrl.check()">ログイン</button>
+	  			</form>
+	  			<div ng-if="ctrl.systemId" class="login-login">
+	  				<p>アカウントをお持ちでない方は<a href="javascript:void(0)" ng-click="ctrl.changePage('/cast/public/register')">新規登録</a></p>
+	  			</div>
+	  			<hr ng-if="!ctrl.systemId" class="area-footer-withlab__transparent__border" style="margin-top: 0px;margin-bottom: 10px"/>
+	  			<div ng-if="!ctrl.systemId" class="login-login" style="text-align: left;">
+	  				<p>他サービスIDでログイン</a></p>
+	  			</div>
+	  			<button ng-if="ctrl.systemId == 171 || !ctrl.systemId" type="submit" class="btn__3d btn_wh login-btn" style="color: #000;font-weight: bold" id="btn__login" ng-click="ctrl.changePage('/cast/public/oidc/login?conn_sys_id=171')">withLabでログイン</button>
+	  			<button ng-if="ctrl.systemId == 384 || !ctrl.systemId" type="submit" class="btn__3d btn_wh login-btn" style="color: #000;font-weight: bold" id="btn__login" ng-click="ctrl.changePage('/cast/public/oidc/login?conn_sys_id=384')">Aneひめ読者モデルでログイン</button>
+	  		</div>
+
+	  		<!--/* footer */-->
+	  		<footer ng-if="!ctrl.systemId" class="area-footer" th:include="model/common/footer :: footer('logout-withlab')"></footer>
+	  		<footer ng-if="ctrl.systemId" class="area-footer" th:include="model/common/footer :: footer('logout')"></footer>
+
+	  	</div>
+	  </div><!-- area-wrap -->
+
+	  <script>
+	  	$(function() {
+	  		$(document).on("keypress", "input:not(.allow_submit)", function(event) {
+	  			return event.which !== 13;
+	  		});
+	  	});
+	  </script>
+	  <!-- タグマネージャータグ -->
+	  <script id="tagjs" type="text/javascript">
+	  	(function () {
+	  		var tagjs = document.createElement("script");
+	  		var s = document.getElementsByTagName("script")[0];
+	  		tagjs.async = true;
+	  		tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+	  		s.parentNode.insertBefore(tagjs, s);
+	  	}());
+	  </script>
+	  <noscript>
+	  	<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+	  </noscript>
+	  <th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

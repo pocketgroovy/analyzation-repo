@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="service_fee_modal">
+			<script type="text/ng-template" id="service_fee_update_modal">
+				<div class="block" ng-init="ctrl.init()">
+					<form  name="forms.form" novalidate="">
+						<div class="modal-header">サービス利用料変更</div>
+						<section class="modal-body form">
+
+							<section>
+								<div><p style="width:240px;">オファーID</p></div>
+								<div>
+									<label>
+										<span style="padding-right:15px; font-weight: normal;" ng-if="ctrl.clientType == 1 && ctrl.job.jobType == 1">OF{{ctrl.job.id | zeropad:13}}</span>
+										<span style="padding-right:15px; font-weight: normal;" ng-if="ctrl.clientType == 3 && ctrl.job.jobType == 1">PO{{ctrl.job.id | zeropad:13}}</span>
+										<span style="padding-right:15px; font-weight: normal;" ng-if="ctrl.clientType == 8 && ctrl.job.jobType == 1">AO{{ctrl.job.id | zeropad:13}}</span>
+										<span style="padding-right:15px; font-weight: normal;" ng-if="ctrl.clientType == 1 && ctrl.job.jobType == 0">JB{{ctrl.job.id | zeropad:13}}</span>
+										<span style="padding-right:15px; font-weight: normal;" ng-if="ctrl.clientType == 3 && ctrl.job.jobType == 0">PJ{{ctrl.job.id | zeropad:13}}</span>
+										<span style="padding-right:15px; font-weight: normal;" ng-if="ctrl.clientType == 8 && ctrl.job.jobType == 0">AJ{{ctrl.job.id | zeropad:13}}</span>
+									</label>
+								</div>
+							</section>
+							<section>
+								<div><p style="width:240px;">オファータイトル</p></div>
+								<div>
+									<label>
+										<span style="padding-right:15px; font-weight: normal;">{{ctrl.job.jobName}}</span>
+									</label>
+								</div>
+							</section>
+							<section ng-show="true">
+								<div><p style="width:240px;">サービス利用料</p></div>
+								<div>
+									<label>
+										<input type="radio" ng-model="ctrl.job.serviceCastFee" ng-value="0" ng-checked="ctrl.job.serviceCastFee == 0"	/>&nbsp;
+										<span style="padding-right:15px; font-weight: normal; margin-right:100px; margin-left: 10px">0%</span>&nbsp;&nbsp;
+										<input type="radio" ng-model="ctrl.job.serviceCastFee" ng-value="0.1" ng-checked="ctrl.job.serviceCastFee != 0"/>&nbsp;
+										<span style="padding-right:15px; font-weight: normal; margin-right:100px; margin-left: 10px">10%</span>&nbsp;&nbsp;
+									</label>
+								</div>
+							</section>
+						</section>
+					
+						<div class="modal-footer">
+							<a class="btn btn-pink" bootstrap-confirm="ctrl.save()" confirm-header="サービス利用料変更" confirm-message="サービス利用料を保存します。よろしいですか？" >
+								<span class="add-on entypo-upload-cloud icon-l"></span> 保存
+							</a>
+							<a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()" confirm-header="サービス利用料変更" confirm-message="サービス利用料を破棄します。よろしいですか？" >キャンセル</a>
+						</div>
+					</form>
+				</div>
+			</script>
+		</div>
+	</body>
+</html>

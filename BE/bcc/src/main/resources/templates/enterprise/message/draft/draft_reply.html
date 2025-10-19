@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp"
+    th:with="active='report',pagenamejp='レポート管理',pagenameen='MESSAGE',message='message',clientMess='クライアントとのメッセージ'">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>クライアントからの回答｜プロダクション機能</title>
+    <th:block th:include="enterprise/parts/css :: common"></th:block>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" href="/css/enterprise/draft_detail.css" />
+    <link rel="stylesheet" href="/css/enterprise/add.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick-theme.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick.css" />
+    <th:block th:include="enterprise/parts/js :: base"></th:block>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/controller/message/draft/draft-reply-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* resource */-->
+	<script th:src="@{/js/enterprise/resource/enterprise-sns-draft-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/template-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* service */-->
+	<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/modal-resolver.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <script th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+
+<body ng-controller="DraftReplyController as ctrl" th:attr="ng-init='ctrl.init(' + ${jobId} + ',' + ${modelId} + ',' + ${snsPostDraftId} + ')'">
+    <div th:fragment="draft_reply">
+        <div class="draft-detail" th:attr="ng-init='ctrl.tax='+${T(jp.cloudcasting.bijin.portal.Constants.Common).TAX}">
+            <th:block th:include="enterprise/parts/header :: header"></th:block>
+            <div class="header-message_job pc">
+                <div class="header-message_job--content">
+                    <a href="/enterprise/message-client" class="btnBack"></a>
+                    <p class="header-message_job--boshu" ng-if="ctrl.jobType == 0">募集</p>
+                    <p class="header-message_job--shimei" ng-if="ctrl.jobType == 1">指名</p>
+                    <p class="header-message_job__title">{{ctrl.adjustMessageText(ctrl.jobName)}}</a>
+                </div>
+            </div><!-- .prt-messageoffer -->
+            <div class="content-detail">
+                <th:block th:include="enterprise/parts/sidebar :: sidebar"></th:block>
+                <div class="draft-detail_area">
+                    <div class='header-draftdetail'>
+                        <div class='header-content draft-name'>
+                            <div class='btn-header'>
+                                <img ng-click="goBack()" src="/images/model/icon_back_toleft_black.png" class='btn-image' />
+                                <span ng-click="goBack()" class='btn-back'>
+                                    戻る
+                                </span>
+                            </div>
+                            <div class='btn-text'>クライアントからの回答</div>
+                        </div>
+                        <div style="width: 50%;" class='pc'></div>
+                    </div>
+                    <div class='container-draftdetail' style="padding-top: 30px">
+                        <div class='body'>
+                            <div class='title'>
+                                <p>クライアントからの回答</p>
+                            </div>
+                            <div class='caption-area'>
+                                <div ng-if="ctrl.draftDetail.status == 0 || ctrl.draftDetail.status == 1"
+                                    class='caption-area_nodata'>クライアントからの回答はありません。</div>
+                                <div class='caption-area_text' ng-if="!(ctrl.draftDetail.status == 0 || ctrl.draftDetail.status == 1)">
+                                    <div ng-if="ctrl.draftDetail.status == 2" class='reply-status status3'>確認完了（修正なし）</div>
+                                    <div ng-if="ctrl.draftDetail.status == 3" class='reply-status status1'>修正依頼（再提出）</div>
+                                    <div ng-if="ctrl.draftDetail.status === 4" class='reply-status status2'>修正依頼（再提出不要）</div>
+                                    <div ng-if="ctrl.draftDetail.editRequest" class='reply-content' ng-bind-html="ctrl.convertHTML(ctrl.draftDetail.editRequest) | nl2br"></div>
+                                    <div class='reply-date'>
+
+                                        <div class='reply-date_title' ng-if="ctrl.draftDetail.status == 2">修正箇所はございません。</div>
+                                        <div class='reply-date_title' ng-if="ctrl.draftDetail.status == 3">再提出が必要です。</div>
+                                        <div class='reply-date_title' ng-if="ctrl.draftDetail.status == 4">再提出は不要です。</div>
+                                        <p class='reply-time' ng-if="ctrl.draftDetail.status == 2">
+                                            そのままの内容で、期日を守って投稿してください。
+                                            <br />
+                                            投稿が完了したら忘れずに投稿の報告をしましょう。
+                                        </p>
+                                        <p class='reply-time' ng-if="ctrl.draftDetail.status == 3">
+                                            修正依頼内容を確認し、修正の上期日に余裕を持って、再度下書きの申請を行なってください。
+                                        </p>
+                                        <p class='reply-time' ng-if="ctrl.draftDetail.status == 4">
+                                            修正依頼内容を確認し、修正の上期日を守って投稿してください。
+                                            <br />
+                                            投稿が完了したら忘れずに投稿の報告をしましょう。
+                                        </p>
+
+                                        <div ng-if="ctrl.draftDetail.requestStartTime && ctrl.draftDetail.requestStartTime">
+                                            <div class='reply-date_title' ng-if="ctrl.draftDetail.status == 3">提出期日</div>
+                                            <div class='reply-date_title' ng-if="ctrl.draftDetail.status == 4">投稿期間</div>
+                                            <div class='reply-date_title' ng-if="ctrl.draftDetail.status == 2">投稿期日</div>
+                                            <div class='reply-time'>
+                                                {{ctrl.convertDateToJp(ctrl.draftDetail.requestStartTime)}} から <br />
+                                                {{ctrl.convertDateToJp(ctrl.draftDetail.requestEndTime)}} まで
+                                            </div>
+                                        </div>
+                                        <div ng-if="ctrl.draftDetail.status == 3" style="text-align: center;">
+                                            <div class='btn-button copy-draft'>
+                                                <div class='btn-add' ng-click="ctrl.copyDraft(ctrl.draftDetail.snsPostDraftId, ctrl.draftDetail.jobId, ctrl.draftDetail.modelId)">
+                                                    下書きをコピーして作成
+                                                </div>
+                                            </div>
+                                            <div class='note note1'>
+                                                ※画像・動画はコピーされませんので再度入力してください。
+                                            </div>
+                                        </div>
+                                        <div class='redirect-report'
+                                            ng-if="ctrl.draftDetail.status == 2 || ctrl.draftDetail.status == 4">
+                                            <p ng-click="ctrl.addReport(ctrl.draftDetail.jobId, ctrl.draftDetail.modelId)">投稿の報告はこちら</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/* sidemenu */-->
+            <th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+        </div><!-- .area-modal -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    </div>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

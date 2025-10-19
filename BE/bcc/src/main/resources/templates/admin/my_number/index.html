@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{common/layout}" th:with="active='myNumber'">
+<body ng-controller='MyNumberController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.role='+${auth.adminRole}" >
+<article layout:fragment="contents" class="main" id="layout">
+
+    <!-- モーダル START -->
+    <th:block th:include="admin/agency/agency_create_modal :: create_modal" />
+    <th:block th:include="admin/agency/agency_edit_modal :: edit_modal" />
+    <!-- モーダル END -->
+
+    <header>
+        <span class="entypo-users icon-ll"></span> マイナンバー確認書類
+    </header>
+
+    <div class="block">
+
+        <form name="myForm" ng-submit="ctrl.search()">
+            <div class="block">
+                <section class="form search">
+                    <table>
+                        <tr>
+                            <td class="narrow">
+                                <div>件数</div>
+                                <div class="count">{{ctrl.page.totalElements}} <span>件</span></div>
+                                <!--/*<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" href="/admin/api/agencyCsv">CSV出力</a>*/-->
+                            </td>
+                            <td class="narrow">
+                                <div style="margin-bottom:5px; margin-top:25px;">検索
+                                    <input type="radio" ng-model="ctrl.search.column" value="profileCode" />
+                                    <label>プロフィールコード</label>
+                                    <input type="radio" ng-model="ctrl.search.column" value="name" />
+                                    <label>本名</label>
+                                </div>
+                                <div>
+                                    <input
+                                            class="form-control"
+                                            type="text"
+                                            name="myNumberSearch"
+                                            value=""
+                                            ng-pattern=""
+                                            placeholder=""
+                                            ng-model="ctrl.searchText"
+                                            style="width:60%;float:left;margin-right:16px;"
+                                    />
+                                    <a class="btn btn-pink" type="submit" ng-click="ctrl.searchMyNumber()" ng-disabled="!ctrl.searchText">検索</a>&nbsp;
+                                </div>
+                                <!--/*<div style="margin-bottom: 5px;"><a type="button" class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" ng-click="ctrl.openCreateModal()" style="padding:5px 20px;"><span class="entypo-plus icon-ll"></span>新規　</a></div>*/-->
+                            </td>
+                        </tr>
+                    </table>
+                    <br />
+                    <div ng-show="ctrl.search.value" ng-init="ctrl.search.value = '0'" >
+                    </div><br />
+                </section>
+            </div>
+        </form>
+        <br />
+        <div class="search-block-wrap">
+            <div class="sort-block-head">
+                <table>
+                    <tr>
+                        <td>並び替え：</td>
+                        <td>
+                            本名&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.sort('name','DESC')" class="icon-forward"></a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.sort('name','ASC')" class="icon-reverse"></a>
+                        </td>
+                        <td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+                        <td>
+                            登録日時&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.sort('created','DESC')" class="icon-forward"></a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.sort('created','ASC')" class="icon-reverse"></a>&nbsp;
+                        </td>
+                        <!-- <td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+                        <td>
+                            クライアント登録&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.sort('clientRegisterNum','DESC')" class="icon-forward">↑</a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.sort('clientRegisterNum','ASC')" class="icon-reverse">↓</a>&nbsp;
+                        </td>
+                        <td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+                        <td>
+                            キャスト登録&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.sort('castRegisterNum','DESC')" class="icon-forward">↑</a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.sort('castRegisterNum','ASC')" class="icon-reverse">↓</a>&nbsp;
+                        </td> -->
+                    </tr>
+                </table>
+            </div><!-- /.sort-block-head -->
+        </div><!-- /.search-block-wrap -->
+        
+        <div class="content-erea-all">
+            <table class="table table-striped">
+                <tbody>
+                    <tr>
+                        <th class="text-left" style="font-weight:bold;">ID</th>
+                        <th class="text-left" style="font-weight:bold;">プロフィールコード</th>
+                        <th class="text-left" style="font-weight:bold;">本名</th>
+                        <th class="text-left" style="font-weight:bold;">ファイル</th>
+                        <th class="text-left" style="font-weight:bold;">作成日時</th>
+                        <th class="text-left" style="font-weight:bold;">操作</th>
+                    </tr>
+                    <tr ng-repeat="object in ctrl.page.content">
+                        <td>{{object.id}}</td>
+                        <td>{{object.profileCode}}</td>
+                        <td>{{object.name}}</td>
+                        <td class="preLine"><a ng-href="/admin/confirmation-file/images/{{object.id}}" target="_blank">表示</a></td>
+                        <td>{{object.created | date:'yyyy/MM/dd'}}</td>
+                        <td class="preLine"><a href="javascript:void(0);" ng-click="ctrl.delete(object.id)">削除</a></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class='tac'>
+                <pagination
+                        th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                        total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size"
+                        boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number"
+                        ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1"
+                        previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+                </pagination>
+            </div>
+        </div>
+    </div>
+</article>
+</body>
+</html>

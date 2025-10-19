@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="cast_detail_modal">
+			<style>
+				.content-modal {
+					position: absolute;
+					bottom: 150px;
+					width: 600px;
+					right: 30px;
+					border-radius: 6px;
+					box-shadow: 0 2px 10px 0 rgba(0, 0, 0, 0.5);
+					border: solid 1px #979797;
+					background-color: #fff;
+				}
+				.modal-setting_bankaccount {
+					font-family: HiraginoSans-W3;
+					font-size: 16px;
+					font-weight: bold;
+					color: #333;
+					padding: 20px;
+					border-bottom: 1px solid #ddd;
+				}
+				.modal-setting_bankaccount-footer {
+					text-align: right;
+					padding: 15px 18px 15px 0;
+					border-top: 1px solid #ddd;
+				}
+			</style>
+			<script type="text/ng-template" id="cast_detail_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">キャスト詳細</div>
+
+					<section class="modal-body form">
+						<section ng-show="ctrl.cast.email && ctrl.role != 0">
+							<div>メールアドレス</div>
+							<div>{{ctrl.cast.email}}</div>
+						</section>
+						<section ng-show="ctrl.cast.name">
+							<div>キャスト名</div>
+							<div>{{ctrl.cast.name}}</div>
+						</section>
+						<section ng-show="ctrl.cast.typeId">
+							<div>キャストジャンル</div>
+							<div>{{ctrl.displayCastGenre(ctrl.cast)}}</div>
+						</section>
+						<section ng-show="ctrl.cast.lastName && ctrl.role != 0">
+							<div>姓</div>
+							<div>{{ctrl.cast.lastName}}</div>
+						</section>
+						<section ng-show="ctrl.cast.firstName && ctrl.role != 0">
+							<div>名</div>
+							<div>{{ctrl.cast.firstName}}</div>
+						</section>
+						<section ng-show="ctrl.cast.lastNameKana && ctrl.role != 0">
+							<div>姓（カナ）</div>
+							<div>{{ctrl.cast.lastNameKana}}</div>
+						</section>
+						<section ng-show="ctrl.cast.firstNameKana && ctrl.role != 0">
+							<div>名（カナ）</div>
+							<div>{{ctrl.cast.firstNameKana}}</div>
+						</section>
+						<section>
+							<div>性別</div>
+							<div ng-if="ctrl.cast.gender == 'male'">男性</div>
+							<div ng-if="ctrl.cast.gender == 'female'">女性</div>
+							<div ng-if="ctrl.cast.gender == 'extra'">その他</div>
+							<div ng-if="ctrl.cast.gender == null">---</div>
+						</section>
+						<section>
+							<div>生年月日</div>
+							<div ng-show="ctrl.cast.birthdate">{{ctrl.cast.birthdate | date:'yyyy/MM/dd'}}</div>
+							<div ng-show="!ctrl.cast.birthdate">---</div>
+						</section>
+						<section ng-show="ctrl.role != 0">
+							<div>親権者氏名</div>
+							<div>{{ctrl.cast.protectorName ? ctrl.cast.protectorName : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.role != 0">
+							<div>親権者住所</div>
+							<div>{{ctrl.cast.protectorAddress ? ctrl.cast.protectorAddress : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.role != 0">
+							<div>親権者電話番号</div>
+							<div>{{ctrl.cast.protectorTel ? ctrl.cast.protectorTel : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.role != 0">
+							<div>親権者メールアドレス</div>
+							<div>{{ctrl.cast.protectorEmail ? ctrl.cast.protectorEmail : '---'}}</div>
+						</section>
+
+						<section class="profImgErea">
+							<div>プロフィール画像</div>
+							<table style="width:100%;">
+								<tr>
+									<td style="padding:5px;">
+										<div class="profImgBody"><!-- プロフィール画像1 -->
+											<img ng-if="ctrl.cast.bmsImageHash1" ng-src="{{ctrl.changeUrlImageToIcon(ctrl.cast.bmsImageHash1)}}" class="detail-image" />
+											<img ng-if="!ctrl.cast.bmsImageHash1" src="/images/no-image.png" class="detail-image" />
+										</div>
+									</td>
+									<td style="padding:5px;">
+										<div class="profImgBody"><!-- プロフィール画像2 -->
+											<img ng-if="ctrl.cast.image2" ng-src="{{ctrl.changeUrlImageToIcon(ctrl.cast.image2)}}" class="detail-image" />
+											<img ng-if="!ctrl.cast.image2" src="/images/no-image.png" class="detail-image" />
+										</div>
+									</td>
+								</tr>
+								<tr>
+									<td style="padding:5px;">
+										<div class="profImgBody"><!-- プロフィール画像3 -->
+											<img ng-if="ctrl.cast.image3" ng-src="{{ctrl.changeUrlImageToIcon(ctrl.cast.image3)}}" class="detail-image" />
+											<img ng-if="!ctrl.cast.image3" src="/images/no-image.png" class="detail-image" />
+										</div>
+									</td>
+									<td style="padding:5px;">
+										<div class="profImgBody"><!-- プロフィール画像4 -->
+											<img ng-if="ctrl.cast.image4" ng-src="{{ctrl.changeUrlImageToIcon(ctrl.cast.image4)}}" class="detail-image" />
+											<img ng-if="!ctrl.cast.image4" src="/images/no-image.png" class="detail-image" />
+										</div>
+									</td>
+								</tr>
+							</table>
+						</section>
+
+						<section ng-show="ctrl.cast.tel && ctrl.role != 0">
+							<div>電話番号</div>
+							<div>{{ctrl.cast.tel ? ctrl.cast.tel : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.cast.zip && ctrl.role != 0">
+							<div>郵便番号</div>
+							<div>{{ctrl.cast.zip ? ctrl.cast.zip : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.cast.currentPrefecturesId">
+							<div>在住都道府県</div>
+							<div>{{ctrl.cast.currentPrefecturesId ? ctrl.prefecture[ctrl.cast.currentPrefecturesId] : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.cast.country">
+							<div>居住地国</div>
+							<div>{{ctrl.countryValue[ctrl.cast.country]}}</div>
+						</section>
+						<section ng-show="ctrl.cast.address1 && ctrl.role != 0">
+							<div>住所</div>
+							<div ng-if="(ctrl.role == 1 || ctrl.role == 2)">{{ctrl.cast.address1 ? ctrl.cast.address1 : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.cast.address2 && ctrl.role != 0">
+							<div>マンション名・部屋番号</div>
+							<div ng-if="(ctrl.role == 1 || ctrl.role == 2)">{{ctrl.cast.address2 ? ctrl.cast.address2 : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.cast.prefectureId">
+							<div>出身都道府県</div>
+							<div>{{ctrl.cast.prefectureId ? ctrl.getBirthplace(ctrl.cast.prefectureId) : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.cast.occupation">
+							<div>職業</div>
+							<div>{{ctrl.cast.occupation ? ctrl.cast.occupation : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.cast.occupationDetail">
+							<div>職業詳細</div>
+							<div>{{ctrl.cast.occupationDetail ? ctrl.cast.occupationDetail : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.cast.hasMarriage != null">
+							<div>結婚</div>
+							<div ng-if="ctrl.cast.hasMarriage > 0">既婚</div>
+							<div ng-if="ctrl.cast.hasMarriage == 0">未婚</div>
+							<div ng-if="ctrl.cast.hasMarriage == null">---</div>
+						</section>
+						<section ng-show="ctrl.cast.hasChild != null">
+							<div>子ども</div>
+							<div ng-if="ctrl.cast.hasChild > 0">あり</div>
+							<div ng-if="ctrl.cast.hasChild == 0">なし</div>
+							<div ng-if="ctrl.cast.hasChild == null">---</div>
+						</section>
+						<section ng-show="ctrl.cast.height">
+							<div>身長</div>
+							<div ng-show="ctrl.cast.height > 0">{{ctrl.cast.height ? ctrl.cast.height : '---'}} cm</div>
+							<div ng-show="ctrl.cast.height == 0"></div>
+						</section>
+						<section ng-show="ctrl.cast.weight">
+							<div>体重</div>
+							<div>{{ctrl.cast.weight}} kg</div>
+						</section>
+						<section ng-show="ctrl.cast.bust">
+							<div>スリーサイズ</div>
+							<div>
+								<span>B {{ctrl.cast.bust ? ctrl.cast.bust : '---'}} cm</span>
+								<span>W {{ctrl.cast.waist ? ctrl.cast.waist : '---'}} cm</span>
+								<span>H {{ctrl.cast.hip ? ctrl.cast.hip : '---'}} cm</span>
+							</div>
+						</section>
+						<section ng-show="ctrl.cast.shoeSize">
+							<div>靴のサイズ</div>
+							<div>{{ctrl.cast.shoeSize ? ctrl.cast.shoeSize : '---'}} cm</div>
+						</section>
+						<section ng-show="ctrl.cast.performance">
+							<div>出演実績</div>
+							<div style="white-space: pre-wrap;">{{ctrl.cast.performance}}</div>
+						</section>
+						<section ng-show="ctrl.cast.experience">
+							<div>活動経験</div>
+							<div>{{ctrl.cast.experience}}</div>
+						</section>
+						<section ng-show="ctrl.cast.catchCopy">
+							<div>キャッチコピー</div>
+							<div style="white-space: pre-wrap;">{{ctrl.cast.catchCopy ? ctrl.cast.catchCopy : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.cast.myAppeal">
+							<div>自己ＰＲ</div>
+							<div style="white-space: pre-wrap;">{{ctrl.cast.myAppeal}}</div>
+						</section>
+						<section ng-show="ctrl.cast.youtubeUrl">
+							<div>出演動画URL(youtube)</div>
+							<div><a href="{{ctrl.cast.youtubeUrl}}" target="_blank">{{ctrl.cast.youtubeUrl}}</a></div>
+						</section>
+						<section ng-show="ctrl.cast.productionAffiliation != null">
+							<div>プロダクション所属あり/なし</div>
+							<div ng-if="ctrl.cast.productionAffiliation">あり</div>
+							<div ng-if="!ctrl.cast.productionAffiliation">なし</div>
+						</section>
+						<section ng-show="ctrl.cast.productionName &amp;&amp; ctrl.cast.productionAffiliation">
+							<div>所属プロダクション名</div>
+							<div>{{ctrl.cast.productionName ? ctrl.cast.productionName : '---'}}</div>
+						</section>
+						<section ng-show="ctrl.cast.facebookFriendCount">
+							<div>facebookフレンド数</div>
+							<div>{{ctrl.cast.facebookFriendCount}}</div>
+						</section>
+						<section ng-show="ctrl.cast.facebookUrl">
+							<div>facebook URL</div>
+							<div><a href="{{ctrl.cast.facebookUrl}}" target="_blank">{{ctrl.cast.facebookUrl ? ctrl.cast.facebookUrl : '---'}}</a></div>
+						</section>
+						<section ng-show="ctrl.cast.twitterFollowerCount">
+							<div>twitterフォロワー数</div>
+							<div ng-if="ctrl.cast.twitterName!=null"><a ng-href="https://twitter.com/{{ctrl.cast.twitterName}}" target="_blank">{{ctrl.cast.twitterFollowerCount}}</a></div>
+							<div ng-if="ctrl.cast.twitterName==null">{{ctrl.cast.twitterFollowerCount}}</div>
+						</section>
+						<section ng-show="ctrl.cast.twitterUrl">
+							<div>twitter URL</div>
+							<div><a href="{{ctrl.cast.twitterUrl}}" target="_blank">{{ctrl.cast.twitterUrl ? ctrl.cast.twitterUrl : '---'}}</a></div>
+						</section>
+						<section ng-show="ctrl.cast.instagramFollowerCount">
+							<div>instagramフォロワー数</div>
+							<div ng-if="ctrl.cast.instagramAccount!=null"><a ng-href="https://www.instagram.com/{{ctrl.cast.instagramAccount}}" target="_blank">{{ctrl.cast.instagramFollowerCount}}</a></div>
+							<div ng-if="ctrl.cast.instagramAccount==null">{{ctrl.cast.instagramFollowerCount}}</div>
+						</section>
+						<section ng-show="ctrl.cast.instagramUrl">
+							<div>instagram URL</div>
+							<div><a href="{{ctrl.cast.instagramUrl}}" target="_blank">{{ctrl.cast.instagramUrl ? ctrl.cast.instagramUrl : '---'}}</a></div>
+						</section>
+						<section>
+							<div>LINE</div>
+							<div ng-if="ctrl.cast.line">認証済</div>
+							<div ng-if="!ctrl.cast.line">認証前</div>
+						</section>
+						<section>
+							<div>Twitter</div>
+							<div ng-if="ctrl.cast.twitter">認証済</div>
+							<div ng-if="!ctrl.cast.twitter">認証前</div>
+						</section>
+						<section>
+							<div>Twitterリンク</div>
+							<div ng-if="ctrl.cast.twitterName"><a ng-href="https://twitter.com/{{ctrl.cast.twitterName}}" target="_blank">{{ctrl.cast.twitterName}}</a></div>
+							<div ng-if="!ctrl.cast.twitterName">---</div>
+						</section>
+						<section>
+							<div>Facebook</div>
+							<div ng-if="ctrl.cast.facebook">認証済</div>
+							<div ng-if="!ctrl.cast.facebook">認証前</div>
+						</section>
+						<section>
+							<div>Facebookリンク</div>
+							<div ng-if="ctrl.cast.facebookName"><a ng-href="https://www.facebook.com/{{ctrl.cast.facebookName}}" target="_blank">{{ctrl.cast.facebookName}}</a></div>
+							<div ng-if="!ctrl.cast.facebookName">---</div>
+						</section>
+						<section>
+							<div>Instagram</div>
+							<div ng-if="ctrl.cast.instagram">登録済</div>
+							<div ng-if="!ctrl.cast.instagram">未登録</div>
+						</section>
+						<section>
+							<div>Instagramユーザー名</div>
+							<div>{{ctrl.cast.instagramAccount ? ctrl.cast.instagramAccount : '---'}}</div>
+						</section>
+						<section>
+							<div>Instagramリンク</div>
+							<div ng-if="ctrl.cast.instagramName"><a ng-href="https://www.instagram.com/{{ctrl.cast.instagramName}}" target="_blank">{{ctrl.cast.instagramName}}</a></div>
+							<div ng-if="!ctrl.cast.instagramName">---</div>
+						</section>
+						<section>
+							<div>YouTuneチャンネルURL</div>
+							<div ng-if="ctrl.cast.youtubeChannelUrl"><a ng-href="{{ctrl.cast.youtubeChannelUrl}}" target="_blank">{{ctrl.cast.youtubeChannelUrl}}</a></div>
+							<div ng-if="!ctrl.cast.youtubeChannelUrl">---</div>
+						</section>
+						<section>
+							<div>YouTubeチャンネル登録数</div>
+							<div>{{ctrl.cast.youtubeChannelRegisteredCount}}</div>
+						</section>
+						<section>
+							<div>TikTokユーザー名</div>
+							<div ng-if="ctrl.cast.tiktokUserId"><a ng-href="https://www.tiktok.com/@{{ctrl.cast.tiktokUserId}}" target="_blank">{{ctrl.cast.tiktokUserId}}</a></div>
+							<div ng-if="!ctrl.cast.tiktokUserId">---</div>
+						</section>
+						<section>
+							<div>TikTokフォロワー数</div>
+							<div>{{ctrl.cast.tiktokFollowerCount}}</div>
+						</section>
+						<section ng-show="ctrl.cast.blogUrl">
+							<div>ブログ URL</div>
+							<div><a href="{{ctrl.cast.blogUrl}}" target="_blank">{{ctrl.cast.blogUrl}}</a></div>
+						</section>
+						<div ng-repeat="website in ctrl.cast.extendWebsite" ng-if="website.id != 0">
+							<section>
+								<div style="width: 33%">追加ウェブサイト</div>
+								<div>{{website.websiteTitle}}</div>
+							</section>
+							<section>
+								<div style="width: 33%">URL</div>
+								<div><a href="{{website.url}}" target="_blank">{{website.url}}</a></div>
+							</section>
+							<section>
+								<div style="width: 33%">フォロワー数</div>
+								<div>{{website.followerCount}}</div>
+							</section>
+						</div>
+						<section>
+							<div>プロフィール公開/非公開</div>
+							<div ng-if="ctrl.cast.isOpenProfile == 1">公開</div>
+							<div ng-if="ctrl.cast.isOpenProfile == 0">非公開</div>
+						</section>
+						<section>
+							<div>テストフラグ</div>
+							<div>{{ ctrl.cast.testFlg === 1 ? 'テストアカウント' : '通常アカウント' }}</div>
+						</section>
+						<section>
+							<div>表示優先度</div>
+							<div>{{ctrl.getPriority(ctrl.cast.priority)}}</div>
+						</section>
+						<section ng-if="ctrl.userMemo !== null && ctrl.userMemo.memo !== null">
+							<div>メモ</div>
+							<div style="white-space:pre-wrap; word-break: break-word">{{ctrl.userMemo.memo}}</div>
+						</section>
+					</section>
+
+					<div class="modal-footer">
+						<a class="btn btn-pink" id="open-confirm-modal" ng-if="ctrl.role == 2"
+						   style="position: absolute; left: 20px">
+							<span ng-if="!ctrl.cast.organizerId">振込口座・課税事業者登録番号の設定</span>
+							<span ng-if="ctrl.cast.organizerId">振込口座・課税事業者登録番号の確認</span>
+						</a>
+						<a class="btn btn-green-memo" ng-click="ctrl.openMemoModal()">
+							<span class="add-on entypo-upload-cloud icon-l"></span>メモ
+						</a>
+						<a class="btn btn-green" ng-if="(ctrl.role == 1 || ctrl.role == 2)" bootstrap-confirm="ctrl.edit(ctrl.cast)" confirm-header="{{ctrl.editMessageTitle}}" confirm-message="{{ctrl.editMessage}}" >
+							<span class="add-on entypo-upload-cloud icon-l"></span>編集
+						</a>
+						<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" bootstrap-confirm="ctrl.ModelRejectStatus(ctrl.cast.userId)" confirm-header="{{ctrl.deleteMessageTitle}}" confirm-message="{{ctrl.deleteMessage}}" >
+							<span class="add-on entypo-upload-cloud icon-l"></span>削除
+						</a>
+						<a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+					</div>
+					<div class="content-modal" id="popup" style="display: none">
+						<div class="modal-setting_bankaccount">
+							振込口座・課税事業者登録番号の設定
+						</div>
+						<section>
+							<div style="width: 90%; margin: 30px auto">
+								<div>振込口座・課税事業者登録番号の編集を行いますか？</div>
+							</div>
+						</section>
+						<div class="modal-setting_bankaccount-footer">
+							<a class="btn btn-pink" ng-click="ctrl.openSettingCastBankAccountModal()">
+								はい
+							</a>
+							<a class="btn btn-white" id="close-modal">いいえ</a>
+						</div>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

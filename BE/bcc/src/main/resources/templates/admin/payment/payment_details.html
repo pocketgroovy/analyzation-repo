@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{common/layout}" th:with="active='paymentstatement'">
+<head>
+    <script th:src="@{/js/admin/resource/admin-payment-statement-month-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/admin/resource/admin-payment-statement-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/admin/controller/cast/cast-payment-statement-detail-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <link rel="stylesheet" th:href="@{/css/model/payment_detail.css(v=${@environment.getProperty('content.version')})}" />
+</head>
+<body ng-controller='PaymentDetailManagementController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.role='+${auth.adminRole}">
+<article layout:fragment="contents" class="main" id="layout">
+    <header>
+        <span class="entypo-users icon-ll"></span> キャスト支払明細書管理
+    </header>
+
+    <!-- CSV登録 -->
+    <div class="block" style="margin-bottom:15px;" ng-if="ctrl.role == 2">
+        <form name="myForm">
+            <div class="block">
+                <section class="form search">
+                    <table>
+                        <tr>
+                            <td style="width: 45%;">
+                                <div style="display: flex;justify-content: space-between;align-items: center;">
+                                    <p style="font-size: 12px;color: #48485a;margin: 0;">OLD：</p>
+                                    <div>
+                                        <form name="myForm" enctype="multipart/form-data" style="border: none !important;">
+                                            <div>
+                                                <bootstrap-file-field ng-model="ctrl.registerCsv" style="padding:0px !important;color:#000;"
+                                                                      th:attr="content-types='csv'"
+                                                                      name="registerCsv" preview="" for="registerCsv" onclick="">
+                                                    <a class="btn btn-white font-bold">決済ID別 支払CSV</a>
+                                                    <input type="file" id="registerCsv" style="display:none;"/>
+                                                </bootstrap-file-field>
+                                                <a class="btn btn-success" ng-show="ctrl.uploadingPaymentStatement" ng-click="ctrl.uploadCsv()">登録</a>
+                                                <a class="btn btn-danger" ng-show="ctrl.uploadingPaymentStatement" ng-click="ctrl.cancelUpload()">キャンセル</a>
+                                            </div>
+                                            <p>{{ctrl.csvName}}</p>
+                                            <p class="inputRequired" ng-show="ctrl.csvFileType">※ファイル形式が不正です。アップロードができるのは.csvのみです。</p>
+                                        </form>
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="width: 5%"></td>
+                            <td style="width: 50%;">
+                                <form name="myMonthForm" enctype="multipart/form-data" style="border: none !important;">
+                                    <div>
+                                        <bootstrap-file-field ng-model="ctrl.registerMonthCsv" style="padding:0px !important;color:#000;"
+                                                              th:attr="content-types='csv'"
+                                                              name="monthCsv" preview="" for="monthCsv" onclick="">
+                                            <a class="btn btn-white font-bold">月間総額 支払CSV</a>
+                                            <input type="file" id="monthCsv" style="display:none;"/>
+                                        </bootstrap-file-field>
+                                        <a class="btn btn-success" ng-show="ctrl.uploadingPaymentStatementMonth" ng-click="ctrl.uploadMonthCsv()">登録</a>
+                                        <a class="btn btn-danger" ng-show="ctrl.uploadingPaymentStatementMonth" ng-click="ctrl.cancelUpload()">キャンセル</a>
+                                    </div>
+                                    <p>{{ctrl.csvMonthName}}</p>
+                                    <p class="inputRequired" ng-show="ctrl.csvMonthFileType">※ファイル形式が不正です。アップロードができるのは.csvのみです。</p>
+                                </form>
+                            </td>
+                        </tr>
+                    </table>
+                </section>
+            </div>
+        </form>
+    </div>
+
+    <div class="block" style="margin-bottom:15px;" ng-if="ctrl.role == 2">
+        <div class="block">
+            <section class="form search">
+                <table>
+                    <tr>
+                        <td style="width: 45%;">
+                            <div style="display: flex;justify-content: space-between;align-items: center;">
+                                <p style="font-size: 12px;color: #48485a;margin: 0;">適格様式：</p>
+                                <div>
+                                    <form name="myForm" enctype="multipart/form-data" style="border: none !important;">
+                                        <div style="display: flex;flex-direction: column;align-items: end;justify-content: center;">
+                                            <div>
+                                                <bootstrap-file-field ng-model="ctrl.registerCsvNew" style="padding:0px !important;color:#000;"
+                                                                      th:attr="content-types='csv'"
+                                                                      name="registerCsvNew" preview="" for="registerCsvNew" onclick="">
+                                                    <a class="btn btn-white font-bold">決済ID別 支払CSV</a>
+                                                    <input type="file" id="registerCsvNew" style="display:none;"/>
+                                                </bootstrap-file-field>
+                                                <a class="btn btn-success" ng-show="ctrl.uploadingPaymentStatementNew" ng-click="ctrl.uploadCsvNew()">登録</a>
+                                                <a class="btn btn-danger" ng-show="ctrl.uploadingPaymentStatementNew" ng-click="ctrl.cancelUpload()">キャンセル</a>
+                                            </div>
+                                            <p>{{ctrl.csvNameNew}}</p>
+                                        </div>
+                                        <p class="inputRequired" ng-show="ctrl.csvFileTypeNew">※ファイル形式が不正です。アップロードができるのは.csvのみです。</p>
+                                        <p class="inputRequired" ng-show="ctrl.csvFileTypeNewError">{{ctrl.csvFileTypeNewError}}</p>
+                                    </form>
+                                </div>
+                            </div>
+                        </td>
+                        <td style="width: 5%"></td>
+                        <td style="width: 50%;">
+                            <form name="myMonthForm" enctype="multipart/form-data" style="border: none !important;">
+                                <div style="display: flex;flex-direction: column;align-items: start;justify-content: center;">
+                                    <div>
+                                        <bootstrap-file-field ng-model="ctrl.registerMonthCsvNew" style="padding:0px !important;color:#000;"
+                                                              th:attr="content-types='csv'"
+                                                              name="monthCsvNew" preview="" for="monthCsvNew" onclick="">
+                                            <a class="btn btn-white font-bold">月間総額 支払CSV</a>
+                                            <input type="file" id="monthCsvNew" style="display:none;"/>
+                                        </bootstrap-file-field>
+                                        <a class="btn btn-success" ng-show="ctrl.uploadingPaymentStatementMonthNew" ng-click="ctrl.uploadMonthCsvNew()">登録</a>
+                                        <a class="btn btn-danger" ng-show="ctrl.uploadingPaymentStatementMonthNew" ng-click="ctrl.cancelUpload()">キャンセル</a>
+                                    </div>
+                                    <p>{{ctrl.csvMonthNameNew}}</p>
+                                </div>
+                                <p class="inputRequired" ng-show="ctrl.csvMonthFileTypeNew">※ファイル形式が不正です。アップロードができるのは.csvのみです。</p>
+                                <p class="inputRequired" ng-show="ctrl.csvFileTypeNewErrorMonth">{{ctrl.csvFileTypeNewErrorMonth}}</p>
+                            </form>
+                        </td>
+                    </tr>
+                </table>
+            </section>
+        </div>
+    </div>
+    <!--クライアント画面メイン -->
+    <div class="block" >
+        <form name="myForm" ng-submit="!ctrl.client.keyword || !myForm.$valid || ctrl.search()">
+        <div class="block">
+            <section class="form search">
+                <table>
+                    <tr>
+                        <td class="narrow" style="width:15%;">
+                            <div>該当件数：</div>
+                            <div class="count" ng-cloak="">{{ctrl.page.totalElements}} <span>件</span></div>
+                        </td>
+                        <td class="narrow" style="width:55%;padding-top:10px;">
+                            <div style="margin-bottom: 5px;">検索</div>
+                            <div class="form-inline">
+								<div class="checkbox" style="padding-left:40px;">
+									<label><input type="checkbox" ng-model="ctrl.search.checkProfCode" ng-init="ctrl.search.checkProfCode=false"/>プロフコード</label>
+							   </div>
+							</div>
+                            <div style="padding-left:40px;">
+                                <input
+                                    class="form-control"
+                                    type="text"
+                                    name="srcReceiveOrderId"
+                                    value=""
+                                    ng-pattern="ctrl.search.checkProfCode == true"
+                                    ng-model="ctrl.search.profileCode"
+                                    style="width: 60%; float: left; margin-right: 16px;"
+                                />
+                                <a class="btn btn-pink" type="submit" ng-click="ctrl.search()" ng-disabled="!ctrl.search.checkProfCode">検索</a>
+                            </div>
+                        </td>
+                        
+                    </tr>
+                </table><br />
+                <div ng-show="ctrl.search.profileCode" ng-cloak="">検索項目　：　プロフィールコード</div>
+                <div ng-show="ctrl.search.profileCode" ng-cloak="">検索キーワード　：　{{ctrl.search.profileCode}}</div>
+            </section>
+        </div>
+        </form>
+        <br />
+
+        <div class="content-erea-all">
+
+          <table class="table table-striped">
+            <tbody>
+              <tr class="result-label">
+                <th style="width: 16%;">キャスト名 <button style="background: white; border: white; font-size: smaller;" ng-click="ctrl.sort('castName')">↓↑名前</button></th>
+                <th style="width: 16%;">支払日 <button style="background: white; border: white; font-size: smaller;" ng-click="ctrl.sort('paymentDate')">↓↑支払日</button></th>
+                <th style="width: 16%;">支払額 <button style="background: white; border: white; font-size: smaller;" ng-click="ctrl.sort('sumPaymentAmount')">↓↑支払額</button></th>
+                <th style="width: 16%;">登録日 <button style="background: white; border: white; font-size: smaller;" ng-click="ctrl.sort('registerDatetime')">↓↑登録日</button></th>
+                <th style="width: 16%;">様式</th>
+                <th style="width: 10%">詳細</th>
+                <th style="width: 10%">削除</th>
+              </tr>
+              <tr ng-repeat="record in ctrl.page.content">
+                <td class="c" ng-cloak="" style="text-align: start;">{{record.name}}<br /><span style="color:#036eb7;">{{record.profileCode}}</span></td>
+                <td class="c" ng-cloak="" style="text-align: start;">{{record.paymentDate | date:'yyyy/MM/dd'}}</td>
+                <td class="c" ng-cloak="" style="text-align: start;">{{record.sumPaymentAmount}}</td>
+                <td class="c" ng-cloak="" style="text-align: start;">{{record.registerDatetime | date:'yyyy/MM/dd HH:mm'}}</td>
+                  <td class="c" ng-cloak="" style="text-align: start;">
+                      {{ record.version === 2 ? '適格様式' : 'OLD' }}
+                  </td>
+                  <td class="c" ng-cloak="" style="text-align: start;">
+                      <button style="width: 80%" ng-click="ctrl.showPaymentDetail(record.obfuscatedPaymentId)">詳細</button>
+                  </td>
+                  <td class="c" ng-cloak="" style="text-align: start;">
+                      <button style="width: 80%" ng-click="ctrl.deletePayment(record.obfuscatedPaymentId)" ng-if="ctrl.role == 2">削除</button>
+                  </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class='tac'>
+            <pagination
+                    th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                    total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size"
+                    boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number"
+                    ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1"
+                    previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+            </pagination>
+          </div>
+        </div>
+    </div>
+</article>
+</body>
+</html>

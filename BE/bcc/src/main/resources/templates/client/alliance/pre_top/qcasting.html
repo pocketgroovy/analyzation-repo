@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width" />
+    <!--title-->
+    <title>企業とタレントをつなぐQcasting｜ニーズに合わせた最適なキャスティングからコンテンツ制作までワンストップでご提案</title>
+    <!--favicon-->
+    <link rel="shortcut icon" href="/images/alliance/qcast/icons/qcasting.ico">
+    <link rel="apple-touch-icon" href="/images/alliance/qcast/icons/qcasting-favicon-180.png">
+    <link rel="icon" type="image/png" href="/images/alliance/qcast/icons/qcasting-favicon-192.png">
+    <!--メタディスクリプション-->
+    <meta name="Description" content="俳優、歌手、芸人、スポーツ選手、アナウンサー、ラジオパーソナリティ、声優、文化人など幅広く著名なタレントが登録。CM契約、公演、イベント、ライブコマース等の分野でのキャスティング仲介を承ります。" />
+    <!--キーワード-->
+    <meta name="Keywords" content="モデル,タレント,芸能人,キャスティング,出演依頼,仕事依頼,講師,講演会" />
+    <!--OGPtag-->
+    <meta property="og:url" content="https://qcasting.cloudcasting.jp/" />
+    <meta property="og:title" content="企業とタレントをつなぐQcasting｜ニーズに合わせた最適なキャスティングからコンテンツ制作までワンストップでご提案" />
+    <meta property="og:type" content="website"/>
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content="https://qcasting.cloudcasting.jp/images/alliance/qcast/qcasting_ogp.png" />
+    <meta property="og:site_name" content="Qcasting" />
+    <meta property="fb:app_id" content="1730180843936498" />
+    <meta property="og:description" content="俳優、歌手、芸人、スポーツ選手、アナウンサー、ラジオパーソナリティ、声優、文化人など幅広く著名なタレントが登録。CM契約、公演、イベント、ライブコマース等の分野でのキャスティング仲介を承ります。" />
+    <!--URLの正規化-->
+    <link rel="canonical" href="https://qcasting.cloudcasting.jp/" />
+    <!--CSS-->
+    <link rel="stylesheet" href="/css/alliance/qcast.css" />
+    <!-- controller -->
+    <script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+    <script th:src="@{/js/client/alliance/controller/client/qcast-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+</head>
+<header>
+    <div class="logo-Qcasting_small">
+        <img src="/images/alliance/qcast/logo-miha-copy-5.png" />
+    </div>
+    <div class="send-mail">
+        <div class="btn-send-mail">
+            <a href="/contact/"><img class="pc" src="/images/alliance/qcast/icons/mail.png" /></a>
+            <a href="/contact/"><img class="sp" src="/images/alliance/qcast/icons/mail@2x.png" /></a>
+            <a class="pc" href="/contact/">お問い合わせ</a>
+        </div>
+        <a href="/client/login-form"><button class="btn-register pc">ログイン / 新規登録</button></a>
+        <a href="/client/login-form"><button class="btn-register sp">ログイン <br /> 新規登録</button></a>
+    </div>
+</header>
+
+<body ng-controller='QCastController as ctrl' th:attr="ng-init='ctrl.randomCastList='+${randomCastList}">
+    <div class="Qcasting-banner">
+        <img class="pc" src="/images/alliance/qcast/logo-qcasting.png" />
+        <img class="sp" src="/images/alliance/qcast/group-34.png" />
+    </div>
+    <div class="guide" id="qcast-guide">
+        <div class="qcast-menu">
+            <ul class="qcast-menu__inner">
+                <li class="qcast-menu__list"><a href="#qcast-guide"><span>Qcastingとは？</span></a></li>
+                <li class="qcast-menu__list"><a href="#qcast-live"><span>登録タレント例</span></a></li>
+                <li class="qcast-menu__list"><a href="#qcast-flow"><span>ご利用までの流れ</span></a></li>
+            </ul>
+        </div>
+        <div class="guide__inner">
+            <h1 class="title">Qcastingとは？</h1>
+            <div class="guide--content">
+                <div class="guide-content__text">Qcastingは、人気ラジオ出演者を中心に、各タレント、芸人、俳優、声優、文化人、アナウンサー、<br>
+                    クリエイター、アスリートなど幅広いジャンルでネットワークを構築し、クライアント様のニーズに <br>
+                    最適なキャスティング提案からコンテンツ制作までワンストップでご提案します。</div>
+            </div>
+            <div class="guide-content">
+                <h2 class="sub-title">＼ さまざまなシーンでご活用いただけます ／</h2>
+                <ul class="guide-content__point">
+                    <li class="guide-content__point__img">
+                        <img src="/images/alliance/qcast/pr-1.png" alt="" />
+                    </li>
+                    <li class="guide-content__point__img">
+                        <img src="/images/alliance/qcast/pr-2.png" alt="" />
+                    </li>
+                    <li class="guide-content__point__img">
+                        <img src="/images/alliance/qcast/pr-3.png" alt="" />
+                    </li>
+                    <li class="guide-content__point__img">
+                        <img src="/images/alliance/qcast/pr-4.png" alt="" />
+                    </li>
+                    <li class="guide-content__point__img">
+                        <img src="/images/alliance/qcast/pr-5.png" alt="" />
+                    </li>
+                    <li class="guide-content__point__img">
+                        <img class="pc" src="/images/alliance/qcast/pr-1-copy.png" alt="" />
+                        <img class="sp" src="/images/alliance/qcast/pr-1-copy-sp.png" alt="" />
+                    </li>
+                    <li class="guide-content__point__img">
+                        <img class="pc" src="/images/alliance/qcast/pr-2-copy.png" alt="" />
+                        <img class="sp" src="/images/alliance/qcast/pr-2-copy-sp.png" alt="" />
+                    </li>
+                    <li class="guide-content__point__img">
+                        <img class="pc" src="/images/alliance/qcast/pr-3-copy.png" alt="" />
+                        <img class="sp" src="/images/alliance/qcast/pr-3-copy-sp.png" alt="" />
+                    </li>
+                    <li class="guide-content__point__img">
+                        <img class="pc" src="/images/alliance/qcast/pr-4-copy.png" alt="" />
+                        <img class="sp" src="/images/alliance/qcast/pr-4-copy-sp.png" alt="" />
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="available-functions">
+        <h2 class="sub-title">＼ ご利用いただける機能例 ／</h2>
+        <div class="available-functions-group">
+            <div class="available-functions_item">
+                <p>さまざまなタレント<br>から探せる</p>
+                <div><img src="/images/alliance/qcast/icons/function-1.png" /></div>
+                <div class="available-functions_item__title">検索機能</div>
+            </div>
+            <div class="available-functions_item">
+                <p>フォームに沿って入力<br>最短10分で完了</p>
+                <div><img src="/images/alliance/qcast/icons/function-2.png" /></div>
+                <div class="available-functions_item__title">募集機能</div>
+            </div>
+            <div class="available-functions_item">
+                <p>安心して<br>実施できる</p>
+                <div><img src="/images/alliance/qcast/icons/function-3.png" /></div>
+                <div class="available-functions_item__title">審査機能</div>
+            </div>
+            <div class="available-functions_item">
+                <p>専門スタッフと連絡でき<br>やりとりが早い</p>
+                <div><img src="/images/alliance/qcast/icons/function-4.png" /></div>
+                <div class="available-functions_item__title">DM機能</div>
+            </div>
+            <div class="available-functions_item">
+                <p>面倒な支払い業務の<br>必要なし</p>
+                <div><img src="/images/alliance/qcast/icons/function-5.png" /></div>
+                <div class="available-functions_item__title" style="letter-spacing: -2px;">支払・契約代行機能</div>
+            </div>
+            <div class="available-functions_item">
+                <p>事務局がサポートで<br>初めてでもスムーズ</p>
+                <div><img src="/images/alliance/qcast/icons/function-6.png" /></div>
+                <div class="available-functions_item__title">サポート機能</div>
+            </div>
+        </div>
+    </div>
+    <div class="qcast-live" id="qcast-live">
+        <h1 class="title">登録タレント例</h1>
+        <ul class="qcast-live__list">
+            <li class="qcast-live__box" ng-repeat="cast in ctrl.randomCastList">
+                <a href="/profile/{{cast.profileCode}}" target="_blank"><div class="qcast-live__box__pic"><img src="{{cast.bmsImageHash1}}" width="213" height="213" alt="" /></div></a>
+                <a href="/profile/{{cast.profileCode}}" target="_blank"><p class="qcast-live__box__name" ng-bind="cast.name"></p></a>
+                <p class="qcast-live__box__genre" ng-bind="cast.catchCopy"></p>
+            </li>
+        </ul>
+        <p class="qcast-client__home__search__title">さまざまなスキルを持つタレント・キャストが登録しています。</p>
+        <a class="qcast-client__home__search" href="/client/home/search"> 
+            <span class="qcast-client__home__search__text">キャスト検索</span> 
+        </a>
+    </div>
+    <div class="login-area">
+        <h1>たった1分！今すぐご登録ください</h1>
+        <a href="/client/login-form"><button>新規登録</button></a>
+    </div>
+    <div class="qcast-feature">
+        <p class="qcast-feature__text">Qcastingなら、<br />安心して、ぴったりのタレントを<br class="sp" />起用できます！</p>
+        <div class="qcast-feature__inner">
+            <div class="qcast-feature__box qcast-feature__box--01">
+                <div><img src="/images/alliance/qcast/point-img-1.png" /></div>
+                <div class="qcast-feature__explanation">
+                    <p class="qcast-feature__explanation__number qcast-feature__explanation__number--01">特徴<br />01</p>
+                    <p class="qcast-feature__explanation__title">ぴったりのタレントを簡単に探せます。</p>
+                    <p class="qcast-feature__explanation__text">約160名以上※の中から、ネット上でプロフィールや実績を確認でき <br>
+                        プロモーションにぴったりなタレントを簡単に探すことができます。</p>
+                    <p class="qcast-feature__explanation__text-note" style="font-size: 12px;">※ 2022年10月時点</p>
+                </div>
+            </div>
+            <div class="qcast-feature__box qcast-feature__box--02">
+                <div class="qcast-feature__explanation">
+                    <p class="qcast-feature__explanation__number qcast-feature__explanation__number--02">特徴 <br />02</p>
+                    <p class="qcast-feature__explanation__title">アカウント登録、オファー登録は無料、<br>
+                        料金はオファー成立時のみ発生。</p>
+                    <p class="qcast-feature__explanation__text">まずは、ご予算にあわせたオファーを作成して下さい。</p>
+                </div>
+                <div><img src="/images/alliance/qcast/point-img-2.png" /></div>
+            </div>
+            <div class="qcast-feature__box qcast-feature__box--03">
+                <div><img src="/images/alliance/qcast/point-img-3.png" /></div>
+                <div class="qcast-feature__explanation">
+                    <p class="qcast-feature__explanation__number qcast-feature__explanation__number--03">特徴 <br />03</p>
+                    <p class="qcast-feature__explanation__title">安心のサポート体制</p>
+                    <p class="qcast-feature__explanation__text">お電話やメールフォームからお問い合わせいただくと、<br>
+                        専門スタッフが丁寧にスピード対応いたします。<br>
+                        ご要望に合わせてご提案することも可能です。</p>
+                </div>
+            </div>
+            <div class="qcast-feature__box qcast-feature__box--04">
+                <div class="qcast-feature__explanation">
+                    <p class="qcast-feature__explanation__number qcast-feature__explanation__number--04">特徴<br /> 04</p>
+                    <p class="qcast-feature__explanation__title">取引による庶務も必要なし</p>
+                    <p class="qcast-feature__explanation__text">取引する際の支払い業務や契約書の締結は<br>
+                        Qcastingがすべて行うので面倒な庶務は必要ありません。</p>
+                </div>
+                <div><img src="/images/alliance/qcast/point-img-4.png" /></div>
+            </div>
+        </div>
+    </div>
+    <div class="qcast-flow" id="qcast-flow">
+        <div class="qcast-flow__inner">
+            <h1 class="title">ご利用までの流れ</h1>
+            <div class="qcast-flow__inner-content">
+                <div class="qcast-flow__item">
+                    <p class="qcast-flow__item-number">01</p>
+                    <p class="qcast-flow__item-title">新規登録・ログイン</p>
+                </div>
+                <p class="qcast-flow__item-text">まずはQcastingのアカウント登録、ログインをお願いします。<br />
+                    オファー登録までは一切無料です。
+                </p>
+                <div class="qcast-flow__item">
+                    <p class="qcast-flow__item-number">02</p>
+                    <p class="qcast-flow__item-title">出演依頼（オファー作成）</p>
+                </div>
+                <p class="qcast-flow__item-text">オファー詳細（希望タレント群、希望媒体、訴求内容、予算等）の記載をお願いします。<br>
+                    詳細のオファーをかけることが難しい場合、その段階からご相談頂くことも可能です。
+                </p>
+                <div class="qcast-flow__item">
+                    <p class="qcast-flow__item-number">03</p>
+                    <p class="qcast-flow__item-title">審査</p>
+                </div>
+                <p class="qcast-flow__item-text">Ｑcasting利用規約の審査基準に照らし、審査・承認されたもののみがタレントへ公開されます。<br>
+                    ※タレントを厳選しての公開も可能です。
+                </p>
+                <div class="qcast-flow__item">
+                    <p class="qcast-flow__item-number">04</p>
+                    <p class="qcast-flow__item-title">調整</p>
+                </div>
+                <p class="qcast-flow__item-text">弊社でキャスト側との条件調整を行います。</p>
+                <div class="qcast-flow__item">
+                    <p class="qcast-flow__item-number">05</p>
+                    <p class="qcast-flow__item-title">オファー成立</p>
+                </div>
+            </div>
+            <div class="using-fee_note">
+                <p class="using-fee_note__title">＜ご留意事項＞
+                <p>
+                <p class="using-fee_note__text">オファーは全て事務局による審査承認制です。実施内容が不明瞭な場合、承認・公開されない場合がございますのでご注意ください。</p>
+                <p class="using-fee_note__text">オファーは必ず成立するとは限りません。依頼した本人の活動状況や実施内容の趣旨によって、出演をお受けできないこともございますのでご注意ください。
+                </p>
+                <p class="using-fee_note__text">本サービスでは、決済前の原則本サービス外でのやりとりを禁止とさせて頂いております。</p>
+            </div>
+        </div>
+    </div>
+    <div class="login-area">
+        <h1>たった1分！今すぐご登録ください</h1>
+        <a href="/client/login-form"><button>新規登録</button></a>
+    </div>
+    <div class="phone-guide">
+        <h2 class="sub-title">＼ お電話でもご相談いただけます ／</h2>
+        <p>
+            本格的にご検討の方から、情報収集段階の方まで、幅広くお問い合わせいただいております。<br>
+            専門のスタッフが丁寧にスピード対応いたします。お客さまの要望に合わせてご提案することも可能です。<br>
+            まずはお気軽にお問い合わせください。
+        </p>
+        <div class="phone-guide_imagegroup">
+            <img class="phone-guide_imagegroup-1" src="/images/alliance/qcast/undraw-business-chat-re-gg-4-h.png" />
+            <img src="/images/alliance/qcast/group-12.png" />
+        </div>
+    </div>
+    <div class="cloudcasting-guide">
+        <div class="cloudcasting-guide__inner">
+            <p class="cloudcasting-guide__title">Qcasting は文化放送とクラウドキャスティングが共同でご提供しています。</p>
+            <p class="cloudcasting-guide__h">クラウドキャスティングとは？</p>
+            <div class="cloudcasting-guide__top">
+                <p class="cloudcasting-guide__top__pic">
+                    <img src="/images/alliance/qcast/bitmap.png" />
+                </p>
+                <p class="cloudcasting-guide__top__text">
+                    キャストへ仕事依頼や出演依頼・講演依頼ができる日本最大級のタレント・キャスティングのプラットフォームです。<br />誰もが安心して、才能を発揮できる、才能を見つけ出せるタレント・キャスティングの未来のスタンダード、それがクラウドキャスティングです。
+                </p>
+            </div>
+            <p class="cloudcasting-guide__h">クラウドキャスティングの３つの特徴</p>
+            <p class="cloudcasting-guide__bottom">
+                これまでアナログで煩雑だったタレント・キャスティング業務をデジタルでスマートにすることで、タレント・キャスティングを必要とするさまざまなプロジェクトを圧倒的に加速させることができます。</p>
+            <ul class="cloudcasting-guide__box">
+                <li class="cloudcasting-guide__list">
+                    <p class="cloudcasting-guide__list__title">さまざまな才能を持つキャストが多数登録</p>
+                    <p class="cloudcasting-guide__list__text">
+                        フリーモデル、インフルエンサー、専門家など、さまざまな才能を持つキャストが登録しています。年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。</p>
+                </li>
+                <li class="cloudcasting-guide__list">
+                    <p class="cloudcasting-guide__list__title">業界最高水準のコストパフォーマンス</p>
+                    <p class="cloudcasting-guide__list__text">
+                        出演依頼（オファー登録）は一切無料、起用人数に応じたシンプルな料金設定です。これまで属人的だったキャスティング業務をシステム化することにより実現</p>
+                </li>
+                <li class="cloudcasting-guide__list">
+                    <p class="cloudcasting-guide__list__title">サイト上で支払や契約を完結</p>
+                    <p class="cloudcasting-guide__list__text">
+                        報酬の支払いは弊社が行いますので、所得税の源泉徴収・納税・支払調書の発行などフリーランスを起用する際に発生する面倒な事務処理も一切必要ありません。</p>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="gcast-gototop hidden">
+        <div class="gcast-register">
+            <a class="btn-link" href="/client/login-form">
+                <div class="gcast-register__content btn-fixed-register">
+                    <img src="/images/alliance/qcast/icons/icon-register.png" />
+                    <p>新規登録</p>
+                </div>
+            </a>
+            <a class="btn-link" href="/contact/">
+                <div class="gcast-register__mail btn-fixed-register">
+                    <img style="height: 20px; width: 28px" src="/images/alliance/qcast/icons/mail@2x.png" />
+                    <p>お問い合わせ</p>
+                </div>
+            </a>
+        </div>
+        <a href="#" class="btn-gcast-gototop"></a>
+    </div>
+
+    <script type="text/javascript">
+        // ページ内スムーススクロール
+        $('a[href^="#"]').click(function () {
+            var speed = 400;
+            var href = $(this).attr("href");
+            var target = $(href == "#" || href == "" ? 'html' : href);
+            var position = target.offset().top - 60;
+            $('body,html').animate({ scrollTop: position }, speed, 'swing');
+            return false;
+        });
+        $(window).on('load scroll', function () {
+            if ($(window).scrollTop() > 100) {
+                $('.gcast-gototop').removeClass("hidden");
+            } else {
+                $('.gcast-gototop').addClass("hidden");
+            }
+        });
+    </script>
+</body>
+<footer>
+    <div class="gcast-footer__purple">
+        <ul class="gcast-footer__purple__list">
+            <li class="gcast-footer__purple__list__item"><a href="https://guide.cloudcasting.jp/terms/"
+                    target="_blank">利用規約</a></li>
+            <li class="gcast-footer__purple__list__item"><a href="https://guide.cloudcasting.jp/ip/"
+                    target="_blank">商標・特許</a></li>
+            <li class="gcast-footer__purple__list__item"><a href="https://www.bijin-co.jp/company/privacypolicy.html"
+                    target="_blank">プライバシーポリシー</a></li>
+            <li class="gcast-footer__purple__list__item"><a href="https://www.bijin-co.jp/company/securitypolicy.html"
+                    target="_blank">情報セキュリティ</a></li>
+            <li class="gcast-footer__purple__list__item"><a href="https://guide.cloudcasting.jp/external_service/"
+                                                            target="_blank">外部送信規律に関する公表事項</a></li>
+            <li class="gcast-footer__purple__list__item"><a href="https://guide.cloudcasting.jp/transaction/"
+                    target="_blank">特定商取引法に基づく表記</a></li>
+            <li class="gcast-footer__purple__list__item"><a href="https://www.bijin-co.jp/company/"
+                    target="_blank">企業情報</a></li>
+        </ul>
+        <img src="/images/alliance/qcast/lv-1-logo.png" />
+        <div class="gcast-footer__purple__copyright">Copyright © BIJIN&Co. All rights reserved.</div>
+    </div>
+</footer>
+
+</html>

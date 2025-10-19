@@ -1,0 +1,13 @@
+<div class="pubprof-contact">
+	<link rel="stylesheet" th:href="@{/css/client/task-request.css(v=${@environment.getProperty('content.version')})}" />
+	<h2 class="pubprof-contact__name"><span th:text="${model.name}"></span>さんに関するお問い合わせ</h2>
+	<div class="pubprof-contact__btn-area">
+		<p class="pubprof-contact__btn">
+			<a href="javascript:void(0)" th:attr="ng-click='ctrl.contact(\'' + ${model.name} + '\', \'' + ${model.profileCode} + '\')'"><span>メールでのお問い合わせはこちら</span></a>
+		</p>
+		<p class="pubprof-contact__btn">
+			<a th:if="( !${role} and !${isAlliance} ) OR ( ${isAlliance} and ${isAllianceCast} and !${role} )" href="javascript:void(0)" th:attr="ng-click='ctrl.loginModal(\'offer\', \'' +${model.profileCode}+ '\',' +${model.userId}+')'"><span>このキャストにオファーする</span></a>
+			<a th:if="( !${isAlliance} and ${role} ) OR ( ${isAlliance} and ${isAllianceCast} and ${role}  )" href="javascript:void(0)" th:attr="ng-click='ctrl.offerClick(\'' + ${model.profileCode} + '\', ' + ${role} + ')'"><span>このキャストにオファーする</span></a>
+		</p>
+	</div>
+</div>

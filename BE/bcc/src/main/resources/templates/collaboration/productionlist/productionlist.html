@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+		<th:block th:include="collaboration/parts/link :: link"></th:block>
+		<th:block th:include="collaboration/parts/required_collaboration :: required_collaboration"></th:block>
+
+		<script src="/js/alliance/lightgallery-all.min.js"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="CollaborationController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\''+${prefix}+'\',\''+${code}+'\')'" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+		<div class="area-all">
+
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+			<!-- パンくずリスト -->
+			<div class="area-breadcrumb pc">
+				<div class="area-breadcrumb__inner">
+					<ul class="breadcrumb">
+						<li class="breadcrumb__item"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+						<li class="breadcrumb__item"><a href="/collaboration/productionform/">提携プロダクションへのお問い合わせ</a></li>
+						<li class="breadcrumb__item">提携プロダクション一覧</li>
+					</ul><!-- .breadcrumb -->
+				</div>
+			</div><!-- .area-breadcrumb -->
+
+			<div class="production-list__inner">
+				<div class="productionlist__title">
+					<h2 class="productionlist__title__h2">提携プロダクション一覧</h2>
+					<p class="productionlist__title__btn"><a href="/collaboration/productionform/">提携プロダクションへのお問い合わせ</a></p>
+				</div>
+
+				<form class="productionlist__search" name="form" method="get" th:action="@{/collaboration/productionform/productionlist}">
+					<input type="text" class="productionlist__search__input" name="q" placeholder="プロダクション名を入力してください" />
+				</form>
+
+				<ul class="productionlist__pagination">
+					<li class="productionlist__pagination__li"><a href="/collaboration/productionform/productionlist">すべて</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList1) eq 0 ? 'list-none':''}"><a href="#gyou-a">あ行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList2) eq 0 ? 'list-none':''}"><a href="#gyou-ka">か行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList3) eq 0 ? 'list-none':''}"><a href="#gyou-sa">さ行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList4) eq 0 ? 'list-none':''}"><a href="#gyou-ta">た行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList5) eq 0 ? 'list-none':''}"><a href="#gyou-na">な行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList6) eq 0 ? 'list-none':''}"><a href="#gyou-ha">は行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList7) eq 0 ? 'list-none':''}"><a href="#gyou-ma">ま行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList8) eq 0 ? 'list-none':''}"><a href="#gyou-ya">や行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList9) eq 0 ? 'list-none':''}"><a href="#gyou-ra">ら行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList10) eq 0 ? 'list-none':''}"><a href="#gyou-wa">わ行</a></li>
+				</ul>
+
+				<div class="productionlist__contents">
+
+					<h3 class="productionlist__contents__h3" id="gyou-a" th:unless="${#lists.size(productionList1) eq 0}">あ行</h3>
+					<div class="productionlist__contents-flex" th:unless="${#lists.size(productionList1) eq 0}">
+						<div class="productionlist__contents-box" th:each="production1 : ${productionList1}" th:object="${production1}">
+							<a th:href="@{'/castlist/' + *{urlCode}}">
+								<div class="productionlist__contents-box__top">
+									<div class="productionlist__contents-box__name">
+										<p class="productionlist__contents-box__name__en" th:text="*{name}"></p>
+										<p class="productionlist__contents-box__name__jp" th:text="*{kana}"></p>
+									</div>
+									<div class="productionlist__contents-box__pic" th:style="|background-image: url('/uploaded/castlist/*{castListId}/*{castgenreImage}')|"></div>
+								</div>
+								<p class="productionlist__contents-box__text" th:text="*{description}"></p>
+							</a>
+						</div>
+					</div>
+
+					<h3 class="productionlist__contents__h3" id="gyou-ka" th:unless="${#lists.size(productionList2) eq 0}">か行</h3>
+					<div class="productionlist__contents-flex" th:unless="${#lists.size(productionList2) eq 0}">
+						<div class="productionlist__contents-box" th:each="production2 : ${productionList2}" th:object="${production2}">
+							<a th:href="@{'/castlist/' + *{urlCode}}">
+								<div class="productionlist__contents-box__top">
+									<div class="productionlist__contents-box__name">
+										<p class="productionlist__contents-box__name__en" th:text="*{name}"></p>
+										<p class="productionlist__contents-box__name__jp" th:text="*{kana}"></p>
+									</div>
+									<div class="productionlist__contents-box__pic" th:style="|background-image: url('/uploaded/castlist/*{castListId}/*{castgenreImage}')|"></div>
+								</div>
+								<p class="productionlist__contents-box__text" th:text="*{description}"></p>
+							</a>
+						</div>
+					</div>
+
+					<h3 class="productionlist__contents__h3" id="gyou-sa" th:unless="${#lists.size(productionList3) eq 0}">さ行</h3>
+					<div class="productionlist__contents-flex" th:unless="${#lists.size(productionList3) eq 0}">
+						<div class="productionlist__contents-box" th:each="production3 : ${productionList3}" th:object="${production3}">
+							<a th:href="@{'/castlist/' + *{urlCode}}">
+								<div class="productionlist__contents-box__top">
+									<div class="productionlist__contents-box__name">
+										<p class="productionlist__contents-box__name__en" th:text="*{name}"></p>
+										<p class="productionlist__contents-box__name__jp" th:text="*{kana}"></p>
+									</div>
+									<div class="productionlist__contents-box__pic" th:style="|background-image: url('/uploaded/castlist/*{castListId}/*{castgenreImage}')|"></div>
+								</div>
+								<p class="productionlist__contents-box__text" th:text="*{description}"></p>
+							</a>
+						</div>
+					</div>
+
+					<h3 class="productionlist__contents__h3" id="gyou-ta" th:unless="${#lists.size(productionList4) eq 0}">た行</h3>
+					<div class="productionlist__contents-flex" th:unless="${#lists.size(productionList4) eq 0}">
+						<div class="productionlist__contents-box" th:each="production4 : ${productionList4}" th:object="${production4}">
+							<a th:href="@{'/castlist/' + *{urlCode}}">
+								<div class="productionlist__contents-box__top">
+									<div class="productionlist__contents-box__name">
+										<p class="productionlist__contents-box__name__en" th:text="*{name}"></p>
+										<p class="productionlist__contents-box__name__jp" th:text="*{kana}"></p>
+									</div>
+									<div class="productionlist__contents-box__pic" th:style="|background-image: url('/uploaded/castlist/*{castListId}/*{castgenreImage}')|"></div>
+								</div>
+								<p class="productionlist__contents-box__text" th:text="*{description}"></p>
+							</a>
+						</div>
+					</div>
+
+					<h3 class="productionlist__contents__h3" id="gyou-na" th:unless="${#lists.size(productionList5) eq 0}">な行</h3>
+					<div class="productionlist__contents-flex" th:unless="${#lists.size(productionList5) eq 0}">
+						<div class="productionlist__contents-box" th:each="production5 : ${productionList5}" th:object="${production5}">
+							<a th:href="@{'/castlist/' + *{urlCode}}">
+								<div class="productionlist__contents-box__top">
+									<div class="productionlist__contents-box__name">
+										<p class="productionlist__contents-box__name__en" th:text="*{name}"></p>
+										<p class="productionlist__contents-box__name__jp" th:text="*{kana}"></p>
+									</div>
+									<div class="productionlist__contents-box__pic" th:style="|background-image: url('/uploaded/castlist/*{castListId}/*{castgenreImage}')|"></div>
+								</div>
+								<p class="productionlist__contents-box__text" th:text="*{description}"></p>
+							</a>
+						</div>
+					</div>
+
+					<h3 class="productionlist__contents__h3" id="gyou-ha" th:unless="${#lists.size(productionList6) eq 0}">は行</h3>
+					<div class="productionlist__contents-flex" th:unless="${#lists.size(productionList6) eq 0}">
+						<div class="productionlist__contents-box" th:each="production6 : ${productionList6}" th:object="${production6}">
+							<a th:href="@{'/castlist/' + *{urlCode}}">
+								<div class="productionlist__contents-box__top">
+									<div class="productionlist__contents-box__name">
+										<p class="productionlist__contents-box__name__en" th:text="*{name}"></p>
+										<p class="productionlist__contents-box__name__jp" th:text="*{kana}"></p>
+									</div>
+									<div class="productionlist__contents-box__pic" th:style="|background-image: url('/uploaded/castlist/*{castListId}/*{castgenreImage}')|"></div>
+								</div>
+								<p class="productionlist__contents-box__text" th:text="*{description}"></p>
+							</a>
+						</div>
+					</div>
+
+					<h3 class="productionlist__contents__h3" id="gyou-ma" th:unless="${#lists.size(productionList7) eq 0}">ま行</h3>
+					<div class="productionlist__contents-flex" th:unless="${#lists.size(productionList7) eq 0}">
+						<div class="productionlist__contents-box" th:each="production7 : ${productionList7}" th:object="${production7}">
+							<a th:href="@{'/castlist/' + *{urlCode}}">
+								<div class="productionlist__contents-box__top">
+									<div class="productionlist__contents-box__name">
+										<p class="productionlist__contents-box__name__en" th:text="*{name}"></p>
+										<p class="productionlist__contents-box__name__jp" th:text="*{kana}"></p>
+									</div>
+									<div class="productionlist__contents-box__pic" th:style="|background-image: url('/uploaded/castlist/*{castListId}/*{castgenreImage}')|"></div>
+								</div>
+								<p class="productionlist__contents-box__text" th:text="*{description}"></p>
+							</a>
+						</div>
+					</div>
+
+					<h3 class="productionlist__contents__h3" id="gyou-ya" th:unless="${#lists.size(productionList8) eq 0}">や行</h3>
+					<div class="productionlist__contents-flex" th:unless="${#lists.size(productionList8) eq 0}">
+						<div class="productionlist__contents-box" th:each="production8 : ${productionList8}" th:object="${production8}">
+							<a th:href="@{'/castlist/' + *{urlCode}}">
+								<div class="productionlist__contents-box__top">
+									<div class="productionlist__contents-box__name">
+										<p class="productionlist__contents-box__name__en" th:text="*{name}"></p>
+										<p class="productionlist__contents-box__name__jp" th:text="*{kana}"></p>
+									</div>
+									<div class="productionlist__contents-box__pic" th:style="|background-image: url('/uploaded/castlist/*{castListId}/*{castgenreImage}')|"></div>
+								</div>
+								<p class="productionlist__contents-box__text" th:text="*{description}"></p>
+							</a>
+						</div>
+					</div>
+
+					<h3 class="productionlist__contents__h3" id="gyou-ra" th:unless="${#lists.size(productionList9) eq 0}">ら行</h3>
+					<div class="productionlist__contents-flex" th:unless="${#lists.size(productionList9) eq 0}">
+						<div class="productionlist__contents-box" th:each="production9 : ${productionList9}" th:object="${production9}">
+							<a th:href="@{'/castlist/' + *{urlCode}}">
+								<div class="productionlist__contents-box__top">
+									<div class="productionlist__contents-box__name">
+										<p class="productionlist__contents-box__name__en" th:text="*{name}"></p>
+										<p class="productionlist__contents-box__name__jp" th:text="*{kana}"></p>
+									</div>
+									<div class="productionlist__contents-box__pic" th:style="|background-image: url('/uploaded/castlist/*{castListId}/*{castgenreImage}')|"></div>
+								</div>
+								<p class="productionlist__contents-box__text" th:text="*{description}"></p>
+							</a>
+						</div>
+					</div>
+
+					<h3 class="productionlist__contents__h3" id="gyou-wa" th:unless="${#lists.size(productionList10) eq 0}">わ行</h3>
+					<div class="productionlist__contents-flex" th:unless="${#lists.size(productionList10) eq 0}">
+						<div class="productionlist__contents-box" th:each="production10 : ${productionList10}" th:object="${production10}">
+							<a th:href="@{'/castlist/' + *{urlCode}}">
+								<div class="productionlist__contents-box__top">
+									<div class="productionlist__contents-box__name">
+										<p class="productionlist__contents-box__name__en" th:text="*{name}"></p>
+										<p class="productionlist__contents-box__name__jp" th:text="*{kana}"></p>
+									</div>
+									<div class="productionlist__contents-box__pic" th:style="|background-image: url('/uploaded/castlist/*{castListId}/*{castgenreImage}')|"></div>
+								</div>
+								<p class="productionlist__contents-box__text" th:text="*{description}"></p>
+							</a>
+						</div>
+					</div>
+				</div>
+
+				<ul class="productionlist__pagination productionlist__pagination--mb4rem">
+					<li class="productionlist__pagination__li"><a href="/collaboration/productionform/productionlist">すべて</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList1) eq 0 ? 'list-none':''}"><a href="#gyou-a">あ行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList2) eq 0 ? 'list-none':''}"><a href="#gyou-ka">か行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList3) eq 0 ? 'list-none':''}"><a href="#gyou-sa">さ行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList4) eq 0 ? 'list-none':''}"><a href="#gyou-ta">た行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList5) eq 0 ? 'list-none':''}"><a href="#gyou-na">な行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList6) eq 0 ? 'list-none':''}"><a href="#gyou-ha">は行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList7) eq 0 ? 'list-none':''}"><a href="#gyou-ma">ま行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList8) eq 0 ? 'list-none':''}"><a href="#gyou-ya">や行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList9) eq 0 ? 'list-none':''}"><a href="#gyou-ra">ら行</a></li>
+					<li class="productionlist__pagination__li" th:classappend="${#lists.size(productionList10) eq 0 ? 'list-none':''}"><a href="#gyou-wa">わ行</a></li>
+				</ul>
+
+				<p class="productionlist__btn"><a href="/collaboration/productionform/">提携プロダクションへのお問い合わせ</a></p>
+
+			</div>
+
+			<!--/* confirm */-->
+			<th:block th:include="collaboration/parts/confirm :: confirm"></th:block>
+
+			<!--/* footer */-->
+			<footer class="area-contactfooter" ng-cloak="">
+				<p class="area-contactfooter__catch">キャスティングに関しての疑問・不安・ご希望などをお伺いし、ご案内いたします。 お気軽にお問い合わせください。</p>
+				<div class="area-contactfooter__inner">
+					<!--/* 
+					<div class="area-contactfooter__head">
+						<p class="area-contactfooter__tel">
+							<span class="pc">03-3433-6688</span>
+							<a href="tel:0334336688" class="sp">03-3433-6688</a>
+						</p>
+						<p class="area-contactfooter__caption">受付時間：10:00～18:00<br class="sp" />（土・日・祝日・年末年始・夏季休暇を除く）</p>
+					</div>
+					*/-->
+					<p class="area-contactfooter__catch2">全国からさまざまな才能を持つ<br class="sp" />キャストが登録しています。</p>
+					<div class="area-contactfooter__bnr white"><a href="/category">キャストジャンル一覧</a></div>
+
+					<div class="footer-sns">
+						<div class="fb-like" data-href="https://cloudcasting.jp/collaboration/productionform/productionlist" data-width="" data-layout="button" data-action="like" data-size="small" data-share="true"></div>
+						<div class="footer-sns__list footer-sns__list--twitter">
+							<a href="https://twitter.com/share?url=https://cloudcasting.jp/collaboration/productionform/productionlist" target="_blank">ツイート</a>
+						</div><!-- twitter -->
+						<div class="line-it-button" data-lang="ja" data-type="share-a" data-ver="3" data-url="https://cloudcasting.jp/collaboration/productionform/productionlist" data-color="default" data-size="small" data-count="false" style="display: none;"></div>
+						<script src="https://d.line-scdn.net/r/web/social-plugin/js/thirdparty/loader.min.js" async="async" defer="defer"></script>
+					</div>
+
+					<ul class="contact-footermenu pc">
+						<li class="contact-footermenu__item" ng-repeat="category in ctrl.castCategoryGenre">
+							<h3 class="contact-footermenu__h"><a href="/genre/{{category.code}}">{{category.label}}</a></h3>
+							<ul class="contact-footercat">
+								<li class="contact-footercat__item" ng-repeat="genre in category.hasGenre"><a href="/castlist/{{genre.code}}">{{genre.label}}</a></li>
+							</ul>
+						</li>
+					</ul>
+					<ul class="contact-footerspmenu sp">
+						<li class="contact-footerspmenu__item" ng-repeat="category in ctrl.castCategoryGenre"><a href="/genre/{{category.code}}">{{category.label}}</a></li>
+					</ul><!-- .contact-footerspmenu -->
+				</div>
+			</footer><!-- .area-contactfooter -->
+
+			<!--/* footer bar */-->
+			<th:block th:include="contact/parts/footer_bar :: footer_bar"></th:block>
+			<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+			<script type="text/javascript">
+				//headerスクロールで変化
+				$(window).on('load scroll', function(){
+					if ($(window).scrollTop() > 100 ) {
+						$('.login-header').removeClass('transparent', 1000, "easeOutBounce");
+						$('.area-footer-publish__gototop').removeClass("hidden2");
+						} else {
+						$('.login-header').addClass('transparent', 1000, "easeOutBounce");
+						$('.area-footer-publish__gototop').addClass("hidden2");
+					}
+				});
+
+				$('a[href^="#"]').click(function() {
+					var speed = 400;
+					var href= $(this).attr("href");
+					var target = $(href == "#" || href == "" ? 'html' : href);
+					var position = target.offset().top - 60;
+					$('body,html').animate({scrollTop:position}, speed, 'swing');
+					return false;
+				});
+			</script>
+		</div><!-- .area-all -->
+
+		<th:block th:include="contact/parts/analytics"></th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

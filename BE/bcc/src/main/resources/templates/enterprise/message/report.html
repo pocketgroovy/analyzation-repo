@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp"
+    th:with="active='report',pagenamejp='レポート管理',pagenameen='MESSAGE',message='message',clientMess='クライアントとのメッセージ'">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>レポート｜プロダクション機能</title>
+    <th:block th:include="enterprise/parts/css :: common"></th:block>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" href="/css/enterprise/add.css" />
+    <link rel="stylesheet" href="/css/enterprise/report.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick-theme.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick.css" />
+    <th:block th:include="enterprise/parts/js :: base"></th:block>
+	<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* controller */-->
+	<script th:src="@{/js/enterprise/controller/message/client/modal-setting-video-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/controller/message/client/report-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/check-file.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/modal-resolver.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/job-prefecture-util.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/resize-image.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/url-small-service.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210607 Add change url -->
+    <script th:src="@{/js/common/service/message-url-service.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/yubinbango-service.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* resource */-->
+    <script th:src="@{/js/enterprise/resource/message-client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/offer-message-client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/template-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/cast-acknowledgment-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/offer-nomination-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/offer-recruitment-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/offer-entry-cast-select-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/offer-entry-input-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/cast-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/enterprise-sns-draft-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/skill-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/extend-website-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* value */-->
+    <script th:src="@{/js/common/value/message-replace.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/offer-type.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/occupation-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/has-child-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/has-marriage-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/cast-birthplace-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/pref-group.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/age-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/offer-type-value.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/country-value.js(v=${@environment.getProperty('content.version')})}"></script>
+</head>
+
+<body ng-controller="ReportController as ctrl" th:attr="ng-init='ctrl.init()'">
+    <th:block th:include="enterprise/message/modal_setting_video :: modal_setting_video" />
+    <div th:fragment="offer_detail">
+        <link rel="stylesheet" href="/css/enterprise/nomination_modal_offer.css" />
+        <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
+        <link rel="stylesheet" type="text/css"
+            href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css" />
+        <div class="area-modal area-modal--max900 offer-detail" style="padding: 0;"
+            th:attr="ng-init='ctrl.tax='+${T(jp.cloudcasting.bijin.portal.Constants.Common).TAX}">
+            <th:block th:include="enterprise/parts/header :: header"></th:block>
+            <div class="header-message_job">
+                <div class="header-message_job--content">
+                    <a href="/enterprise/message-client" class="btnBack"></a>
+                    <p class="header-message_job--boshu" ng-if="ctrl.jobType == 0">募集</p>
+                    <p class="header-message_job--shimei" ng-if="ctrl.jobType == 1">指名</p>
+                    <p class="header-message_job__title">{{ctrl.adjustMessageText(ctrl.jobName)}}</a>
+                </div>
+            </div><!-- .prt-messageoffer -->
+            <div class="content-detail" style="height: unset;">
+                <th:block th:include="enterprise/parts/sidebar :: sidebar" th:with="showdot='${ctrl.checkShowDot()}'"></th:block>
+                <div class="area-min-750">
+                    <div ng-show="ctrl.job.snsCheckOptionBeforePosting == 1" class='container-report' ng-style="{'margin-top': ctrl.job.snsCheckOptionBeforePosting == 1 ? '0px' : '50px'}">
+                        <div class="report-imagestep">
+                            <img src="/images/client/step@2x.png" />
+                        </div>
+                        <div class='post-title'>
+                            <p>原稿の作成</p>
+                        </div>
+                        <div>
+                            <div class='no-data' ng-if="ctrl.draftList.length == 0">原稿はまだありません</div>
+
+                            <a ng-if="ctrl.draftList.length != 0" ng-repeat="item in ctrl.draftList" class='post-item' th:href="@{/enterprise/message-client/{{item.jobId}}/{{item.modelId}}/draft/draft-detail/{{item.snsPostDraftId}}}">
+                                <div class='post-item_name'>{{item.name}}</div>
+                                <div class='post-item_status status2' ng-if="item.status == 0">未申請</div>
+                                <div style="position: relative;" ng-if="item.status != 0">
+                                    <span class='dot' ng-if="(item.status == 2 || item.status == 3 || item.status == 4) && !item.view"></span>
+                                    <div class='post-item_status status1'>申請済</div>
+                                </div>
+                            </a>
+
+                        </div>
+                        <div class='btn-button_add' ng-click="ctrl.createNewEmptyDraft()">
+                            原稿を追加
+                        </div>
+                    </div>
+                    <div class='container-report' style="margin-bottom: 178px; margin-top: 50px;">
+                        <div class='post-title post-title_report'>
+                            <p>投稿の報告</p>
+                        </div>
+                        <div>
+                            <div class='no-data' ng-if="ctrl.listReport.length == 0">投稿の報告はまだありません</div>
+                            <div ng-if="ctrl.listReport.length != 0" ng-repeat="item in ctrl.listReport">
+                                <a ng-if="item.status == 0" th:href="@{/enterprise/message-client/{{item.jobId}}/{{item.modelId}}/report/create-report/{{item.snsPostReportId}}}" class='post-item'>
+                                    <div class='post-item_name'>{{item.name}}</div>
+                                </a>
+                                <a ng-if="item.status != 0" th:href="@{/enterprise/message-client/{{item.jobId}}/{{item.modelId}}/report/report-detail/{{item.snsPostReportId}}}" class='post-item'>
+                                    <div class='post-item_name'>{{item.name}}</div>
+                                    <div class='post-item_status status1' ng-if="item.status == 2">インサイト提出済</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class='btn-button_add' ng-click="ctrl.createNewEmptyReport()">
+                            投稿の報告
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--/* sidemenu */-->
+            <th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+        </div><!-- .area-modal -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    </div>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

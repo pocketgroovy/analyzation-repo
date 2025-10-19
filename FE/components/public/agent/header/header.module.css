@@ -1,0 +1,157 @@
+@charset "utf-8";
+
+.agency-header {
+  height: 44px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 2rem;
+  position: fixed;
+  z-index: 10;
+  background-color: #fff; }
+  .agency-header.agency-header--69 {
+    height: 69px; }
+  .agency-header__logo {
+    width: 180px;
+    line-height: 0; }
+    .agency-header__logo a {
+      width: 100%;
+      height: 18px;
+      background: url("/images/client/agency/logo.svg") no-repeat left center/180px auto;
+      display: inline-block; }
+  .agency-header__nav {
+    position: relative; }
+    .agency-header__nav ul, .agency-header__nav li, .agency-header__nav p {
+      display: inline-block; }
+    .agency-header__nav li {
+      padding: 1.2rem; }
+      .agency-header__nav li a {
+        font-size: 1.4rem;
+        color: #555;
+        cursor: pointer; }
+        .agency-header__nav li a:hover {
+          color: #51B8B9; }
+      .agency-header__nav p a {
+        width: 120px;
+        height: 36px;
+        font-size: 1.4rem;
+        font-weight: bold;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        border-radius: 18px;
+        background-color: #4BB7B9;
+        margin-left: 1.2rem; }
+        .agency-header__nav p a:hover {
+          opacity: .8; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+}
+
+@media screen and (max-width: 768px) {
+
+  .pc {display: none !important; }
+
+  .agency-header {
+    box-sizing: border-box;
+    height: 90px;
+    max-height: initial; }
+    .agency-header.agency-header--69 {
+      height: 90px; }
+    .agency-header__logo {
+      width: 240px;
+      z-index: 2; }
+      .agency-header__logo a {
+        height: 24px;
+        background: url(/images/client/agency/logo.svg) no-repeat left center/240px auto; }
+    .agency-header__menu {
+      width: 40px;
+      height: 30px;
+      background: url("/images/client/agency/spmenu.svg") center/100% auto no-repeat;
+      position: absolute;
+      top: 30px;
+      right: 20px; }
+      .agency-header__menu + .navbg {
+        position: fixed;
+        top: -100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        transition: all 0.5s ease; }
+      .agency-header__menu.pushed {
+        width: 32px;
+        height: 32px;
+        background: url("/images/client/agency/spmenu_close.svg") center/100% auto no-repeat;
+        z-index: 2; }
+        .agency-header__menu.pushed + .navbg {
+          background: rgba(0, 0, 0, 0.5);
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          width: 100%;
+          height: 100vh;
+          z-index: 1;
+          transition: all 0.5s ease; }
+    .agency-header__nav {
+      min-width: initial;
+      width: 100%;
+      background: #ffffff;
+      padding: 10rem 0 0;
+      margin: 0 auto;
+      box-sizing: border-box;
+      opacity: 0;
+      transition: all 0.5s ease; }
+      .agency-header__nav.open {
+        opacity: 1; }
+      .agency-header__nav ul, .agency-header__nav li, .agency-header__nav p {
+        display: block; }
+      .agency-header__nav li {
+        border-bottom: 1px solid #ddd;
+        padding: 0; }
+        .agency-header__nav li:first-child {
+          border-top: 1px solid #ddd; }
+        .agency-header__nav li a {
+          background: #fff url("/images/client/agency/arrow-right.svg") no-repeat center right 30px/12px auto;
+          padding: 3rem;
+          color: #002;
+          font-size: 2rem;
+          font-weight: 600;
+          display: block; }
+        .agency-header__nav p {
+          padding: 0 2rem; }
+          .agency-header__nav p a {
+            max-width: 400px;
+            width: 100%;
+            background-color: #fff;
+            border: 3px solid #002;
+            color: #002;
+            height: 60px;
+            border-radius: 30px;
+            font-size: 2.4rem;
+            margin: 0 auto 2rem; }
+    .agency-header.transparent .agency-header__menu {
+      background: url("/images/client/agency/spmenu.svg") no-repeat center/100% auto; }
+      .agency-header.transparent .agency-header__menu.pushed {
+        background: url("/images/client/agency/spmenu_close.svg") no-repeat center/100% auto; }
+}
+
+@media screen and (max-width: 500px) {
+
+  .agency-header {
+    padding: 1.6rem;}
+    .agency-header__nav {
+      padding-top: 8rem; }
+      .agency-header__nav p {
+        padding: 0 1.6rem; }
+        .agency-header__nav p a {
+          font-size: 1.9rem;
+          margin-bottom: 1.6rem; }
+      .agency-header__nav li a {
+        font-size: 1.6rem;
+        padding: 2.4rem; }
+
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+		xmlns:th="http://www.thymeleaf.org"
+		xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+		layout:decorate="~{model/common/layout}" th:with="active='job_finish'">
+	<body ng-controller='JobFinishController as ctrl'
+					th:attr="ng-init='ctrl.auth='+${auth}+';ctrl.recommendations='+${recommendations}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<div class="area-all">
+				<!--/* header */-->
+				<th:block th:include="model/common/header :: header" />
+					
+				<div class="area-wrap">
+					<h2 class="offer-entryhead">エントリー完了</h2>
+					<div class="offer-entrycomplete">
+						<img src="/images/model/thanks.png" alt="" />
+						<p class="offer-entrycomplete__text">ご応募ありがとうございました。<br />選考結果発表までしばらくお待ち下さい。<br />応募した内容は「出演履歴」をご確認ください。</p>
+					</div>
+
+					<div class="offer-entryedit"><a href="javascript:void(0);" class="offer-entryedit__link" ng-click="ctrl.changePage('/cast/history')">あなたの出演履歴</a></div>
+
+					<p class="offer-entrycomplete__cancel">契約確定後にキャンセルした場合、損害賠償が発生する可能性があります。<br />キャンセルポリシーを必ずご確認ください。</p>
+
+					<div class="offer-entryedit"><a href="/cast/cancel-policy" target="_blank" class="offer-entryedit__link">キャンセルポリシー</a></div>
+
+					<div class="offer-entryinduction">
+						<div class="offer-entryinduction__box">
+							<h3 class="offer-entryinduction__h profile">プロフィールを充実させましょう</h3>
+							<div class="offer-entryinduction__inner">
+								<ul class="offer-entryinduction__list">
+									<li class="offer-entryinduction__list__item">Instagramを連携しましょう！</li>
+									<li class="offer-entryinduction__list__item">プロフィール写真を4枚設定しましょう！</li>
+									<li class="offer-entryinduction__list__item">YouTubeの出演動画を登録しましょう！</li>
+								</ul>
+								<a href="javascript:void(0);" class="offer-entryinduction__link" ng-click="ctrl.changePage('/cast/profile/profile')">プロフィール情報編集</a>
+							</div>
+						</div><!-- offer-entryinduction__box -->
+
+						<div class="offer-entryinduction__box">
+							<h3 class="offer-entryinduction__h line">LINEで受け取る</h3>
+							<div class="offer-entryinduction__inner">
+								<p class="offer-entryinduction__text">「選考結果」や「メッセージ」をすぐにお知らせ<br /><br />クライアントからの大切な連絡を<br />LINEで随時受け取れます</p>
+								<a href="javascript:void(0);" class="offer-entryinduction__link" ng-click="ctrl.changePage('/cast/setting/line')">LINE通知設定</a>
+							</div>
+						</div><!-- offer-entryinduction__box -->
+					</div><!-- offer-entryinduction -->
+
+					<h2 class="offer-entryhead" ng-if="ctrl.recommendations.length &gt; 0 "><span class="offer-entrycastname">{{ctrl.auth.nickname}}</span>さんへのおすすめ</h2>
+
+					<ul class="offer-entrylist">
+						<li class="offer-entrylist__item" ng-repeat="recommend in ctrl.recommendations">
+							<a href="javascript:void(0);" ng-click="ctrl.changeJobDetailPage('/cast/job/', recommend)">
+								<div class="offer-entry__offer">
+									<div class="offer-entryoffer__row1">
+										<div class="offer-entryoffer__img usrimg_s" style="background-image: url('/uploaded/job/{{recommend.jobId}}/{{recommend.mainImg}}')"></div>
+										<p class="offer-entryoffer__title">{{recommend.jobName}}</p>
+									</div>
+									<div class="offer-entryoffer__row2">
+										<span class="offer-entryoffer__offertype">{{ctrl.offerTypeValues[recommend.offerType]}}</span>
+										<span class="offer-entryoffer__area">{{ctrl.getWorkPrefectures(recommend.workPrefectureId)}}</span>
+										<div class="offer-entryoffer__deadend">応募締め切り<span class="offer-entryoffer__deadend__date">{{recommend.recruitmentEndDatetime | date: 'yyyy/MM/dd HH:mm'}}</span></div>
+									</div>
+								</div>
+							</a>
+						</li>
+					</ul>
+				</div><!-- area-wrap -->
+
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+			</div><!-- area-all -->
+		<!--    </script>-->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

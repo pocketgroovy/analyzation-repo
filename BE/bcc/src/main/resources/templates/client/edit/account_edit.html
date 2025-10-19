@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{common/new_layout}"
+	th:with="usertype='client', active='account-edit'">
+<head>
+    <link rel="stylesheet" th:href="@{/css/client/edit_form.css(v=${@environment.getProperty('content.version')})}" />
+    <style>
+        .account-edit-img__col1 img, .account-edit-no-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .dropzoneImageThumb {
+            width: 80px !important;
+            height: 80px !important;
+            margin: 0 !important;
+            -webkit-border-radius: 50%;
+            -moz-border-radius: 50%;
+            border-radius: 50%;
+        }
+
+        .dropzoneImageThumbDeleteButton {
+            width: 20px !important;
+            height: 20px !important;
+            border-radius: 50% !important;
+            top: 0 !important;
+            right: 0 !important;
+            border: 1px solid gray;
+        }
+
+        .entypo-cancel {
+            color: grey !important;
+            font-size: 1.4em !important;
+            top: -45% !important;
+            left: -15% !important;
+        }
+
+        .account-edit__box input {
+            font-size: 12px !important;
+        }
+    </style>
+    <!-- controller -->
+    <script th:src="@{/js/client/controller/client/client-email-edit-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <!-- service -->
+    <script th:src="@{/js/common/service/input-validator.js(v=${@environment.getProperty('content.version')})}"></script>
+    <!-- directive -->
+    <script th:src="@{/js/common/directive/gcs-datefield.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/gcs-file-dropzone.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/directive/bootstrap-file-field.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+<body ng-controller='ClientEmailEditController as ctrl' th:attr="ng-init='ctrl.init('+${client}+');'" class="top-login-after">
+    <article layout:fragment="contents" class="main" id="layout">
+
+        <div class="area-all">
+
+            <th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+            <th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>        
+
+            <div class="account-edit" ng-init="ctrl.initTemp(ctrl.client)">
+                <div class="block">
+
+                    <form class="account-edit__box" name="forms.form2" style="margin-bottom: 0">
+                        <h2 class="account-edit__box__h">アカウント情報</h2>
+
+                        <ul class="account-edit__list">
+
+                            <!--/* メールアドレス入力 */-->
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th" style="width: 25%">メールアドレス（半角）</div>
+                                <div class="account-edit__td" style="width: 75%">
+                                    <input name="email" type="text" placeholder="メールアドレス（半角）" ng-model="ctrl.client.email" ng-required="true" autofocus=""
+                                        th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).EMAIL_MAX_LENGTH}" class="w85" ng-change="ctrl.checkRegex()"/>
+                                    <p class="varidatedmsg" ng-show="forms.form2.email.$error.required">※この項目は必須です</p>
+                                    <p class="varidatedmsg" ng-show="ctrl.mailRegexError">※有効な形式ではありません</p>
+                                    <!--/* <p class="varidatedmsg" ng-show="ctrl.invalidSettlement">※法人の事業者さまで「請求書発行」をご希望の方はフリーアドレスでは登録できません。（<a style="text-decoration: underline" href="https://guide.cloudcasting.jp/howtouse/signup/#i-3" target="_blank">詳しくはこちら</a>）</p> */-->
+                                </div>
+                            </li>
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th" style="width: 25%">メールアドレス（確認）</div>
+                                <div class="account-edit__td" style="width: 75%">
+                                    <input name="emailConfirm" type="text" placeholder="メールアドレス（半角）" ng-model="ctrl.client.emailConfirm" ng-required="true" autofocus=""
+                                        th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).EMAIL_MAX_LENGTH}" class="w85" ng-change="ctrl.checkRegex()"/>
+                                    <p class="varidatedmsg" ng-show="forms.form2.emailConfirm.$error.required">※この項目は必須です</p>
+                                    <p class="varidatedmsg" ng-show="ctrl.client.email !== ctrl.client.emailConfirm && ctrl.client.emailConfirm != empty">※メールアドレスと確認用メールアドレスが一致していません。</p>
+                                </div>
+                            </li>
+
+                            <!--/* アイコン */-->
+                            <li class="account-edit__list__item">
+                                <div class="account-edit__th" style="padding-top: 37px; width: 25%">
+                                    アイコン
+                                </div>
+                                <div class="account-edit__td" style="padding-top: 19px; padding-bottom: 35px; width: 75%">
+                                    <div class="account-edit-img">
+                                        <div class="account-edit-img__col1" style="display: flex; padding-left: 0">
+                                            <div class="account-edit-no-image" style="background-image: url('/images/client/icon_noImage_register.png')" ng-show="(!ctrl.client.icon || ctrl.client.icon.length == 0)"></div>
+                                            <span id="client_icon" name="icon" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" style="margin-left: 0; margin-right: 35px;" ng-model="ctrl.client.icon" data-max-file-size="5" data-max-file-length="1" data-init-subdir="uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/">
+                                            </span>
+                                            <!--<a href="#" class="account-edit-img__bnr">-->
+                                            <span class="account-edit-upbox">
+                                                <label for="icon" class="account-edit-up" style="font-size: 13px"><span>画像をアップロード</span></label>
+                                                <p class="account-edit-img__text">※法人・団体ロゴなど</p>
+                                                <p class="account-edit-img__text" style="margin-top: 0">※アップロードされたプロフィール画像は自動的に丸形に切り取られます。</p>
+                                            </span>
+
+                                            <!--</a>-->
+                                        </div>
+                                        <div class="account-edit-img__col2" style="display: none">
+                                            <img src="uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/{{ctrl.client.icon}}" ng-if="ctrl.client.icon != null" alt="" />
+                                            <img src="/images/client/icon_noImage_register.png" alt="" ng-if="ctrl.client.icon == null" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+
+                            <!--/* メールマガジン配信 */-->
+                            <li class="account-edit__list__item" style="border-bottom: 1px dotted #ddd;">
+                                <div class="account-edit__th" style="width: 25%">メールマガジン配信</div>
+                                <div class="account-edit__td" style="width: 75%">
+                                    <input type="radio" name="newsletter" id="newsletter1" ng-model="ctrl.client.newsletterReceiptFlg" ng-checked="ctrl.client.newsletterReceiptFlg == 1" value="1" /><label for="newsletter1" class="recruit-offer-box__radio w30" style="margin-right: 80px;">配信を希望する</label>
+                                    <input type="radio" name="newsletter" id="newsletter2" ng-model="ctrl.client.newsletterReceiptFlg" ng-checked="ctrl.client.newsletterReceiptFlg == 0" value="0" /><label for="newsletter2" class="recruit-offer-box__radio w30">配信を希望しない</label>
+                                </div>
+                            </li>
+            
+                        </ul><!-- account-edit__list -->
+
+                    </form><!-- account-edit__box -->
+
+                    <div class="account-edit-submit" style="background: #ffff;"><a href="javascript:void(0)" class="account-edit-submit__btn" style=" margin-top: 35px; margin-bottom: 40px" ng-click="ctrl.save((forms.form2.$invalid || ctrl.mailRegexError || ctrl.client.email !== ctrl.client.emailConfirm), ctrl.client)">更新する</a></div>
+                    <div class="account-edit-back"><a href="/client/edit" class="account-edit-back__btn">戻る</a></div>
+
+                </div>
+            </div>
+
+        </div><!-- area-all -->
+
+    </article>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+        (function () {
+            var tagjs = document.createElement("script");
+            var s = document.getElementsByTagName("script")[0];
+            tagjs.async = true;
+            tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+            s.parentNode.insertBefore(tagjs, s);
+        }());
+    </script>
+    <noscript>
+        <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}" th:with="usertype='client', active='message'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/client/message.css(v=${@environment.getProperty('content.version')})}" />
+
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/message/message-list-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- service -->
+		<script th:src="@{/js/common/service/url-small-service.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resouce -->
+		<script th:src="@{/js/client/resource/message-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/subscriber-status-for-client.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-status-value.js(v=${@environment.getProperty('content.version')})}"></script>
+
+	</head>
+	<body ng-controller='MessageController as ctrl' th:attr="ng-init='ctrl.load()'" class="top-login-after">
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<div class="messages-block">
+
+				<div class="messages-search">
+					<div class="messages-search__jobname">
+						<p class="messages-search__h">オファー名</p>
+						<input type="text" placeholder="部分一致" ng-model="ctrl.searchJob" />
+					</div>
+					<div class="messages-search__status">
+						<p class="messages-search__h">ステータス</p>
+						<label for="">
+							<select ng-model="ctrl.subscriberSortValue"> <!--HBLAB 20210114 Init value is moved into MessageController-->
+								<option value="0">すべて</option>
+								<option value="1">検討中</option>
+								<option value="2">承諾/決済待ち</option>
+								<option value="3">成立/確定</option>
+							</select>
+						</label>
+					</div>
+					<div class="messages-search__cast">
+						<p class="messages-search__h">キャスト名</p>
+						<input type="text" placeholder="部分一致" ng-model="ctrl.searchCast" />
+					</div>
+					<div class="messages-search__btn">
+						<a href="javascript:void(0);" ng-click="ctrl.sortSearch()">検索する</a>
+					</div>
+				</div><!-- messages-search -->
+
+				<div class="messages-wrap" ng-if="ctrl.page.totalElements != 0">
+
+					<div class="messages-headtab">
+						<a class="messages-headtab__all" ng-class="{current: ctrl.searchType == 1}" ng-click="ctrl.searchByType(1)"><span>すべて</span></a>
+						<a class="messages-headtab__unsent" ng-class="{current: ctrl.searchType == 2}" ng-click="ctrl.searchByType(2)"><span>未読</span></a>
+						<a class="messages-headtab__sent" ng-class="{current: ctrl.searchType == 3}" ng-click="ctrl.searchByType(3)"><span>送信済み</span></a>
+					</div><!-- messages-headtab -->
+
+					<div class="messages-list">
+						<ul class="messages-list__list">
+							<li class="messages-list__list__item " ng-class="message.clientHasUnreadMessages ? 'unread' : ''" ng-repeat="message in ctrl.page.content">
+								<div class="messages-list__body">
+									<div class="messages-list__col1">
+										<img class="messages-list__thumb usrimg_c lazyload"
+										data-src="{{ctrl.changeUrlImageToIcon(message.imagePath)}}" alt=""/>
+									</div>
+									<a href="javascript:void(0);" class="messages-list__col2" ng-click="ctrl.openDetailPage(message)">
+										<div class="messages-list__name">{{message.subscriberNickname}}</div>
+										<div class="messages-list__message">{{ctrl.adjustMessageText(message.lastMessage)}}</div>
+									</a>
+									<div class="messages-list__col3">
+										<span class="messages-list__status" ng-if="message.castMessageCancel == null && message.job.jobType == 0">{{ctrl.getSubscriberStatusText(message.subscriberStatus, message.settlementStatus)}}</span>
+										<span class="messages-list__status" ng-if="message.castMessageCancel == null && message.job.jobType == 1">{{ctrl.offerStatusForClient[message.subscriberStatus]}}</span>
+										<span class="messages-list__status" ng-if="message.castMessageCancel != null && message.castMessageCancel.cancelType == 0">キャスト都合キャンセル</span>
+										<span class="messages-list__status" ng-if="message.castMessageCancel != null && message.castMessageCancel.cancelType == 1">クライアント都合キャンセル</span>
+										<span class="messages-list__date">{{ctrl.changeDateFormat(message.latestUpdate)}}</span>
+									</div>
+								</div>
+								<div class="messages-list__offer wanted" ng-if="message.job.jobType == 0">
+									<span class="messages-list__offer__category">募集</span>
+									<a href="javascript:void(0);" class="messages-list__offer__title" ng-click="ctrl.openJobDetailPage(0, message.job)">{{message.job.jobName}}</a>
+								</div>
+								<div class="messages-list__offer nominate" ng-if="message.job.jobType == 1">
+									<span class="messages-list__offer__category">指名</span>
+									<a href="javascript:void(0);" class="messages-list__offer__title" ng-click="ctrl.openJobDetailPage(0, message.job)">{{message.job.jobName}}</a>
+								</div>
+							</li>
+						</ul>
+					</div><!-- messages-list -->
+				</div><!-- messages-wrap -->
+
+				<div class="messages-pg-box" ng-if="ctrl.page.totalElements != 0">
+					<div class="search-result__pn">
+						<pagination
+						th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+						total-items="ctrl.page.totalElements"
+						items-per-page="ctrl.page.size" boundary-links="true"
+						class="pagination-sm" ng-model="ctrl.page.number"
+						ng-change="ctrl.load()" previous-text="&lsaquo;"
+						next-text="&rsaquo;" first-text="&laquo;"
+						last-text="&raquo;">
+						</pagination>
+						<p class="search-result__caption">{{ctrl.page.totalElements}}件中 {{ctrl.page.numberOfElements}}件表示</p>
+					</div>
+				</div>
+
+				<div class="messages-none" ng-if="ctrl.page.totalElements == 0">
+					<p class="messages-none__catch">メッセージはまだありません</p>
+					<p class="messages-none__text">オファー公開後、キャストの判定を進めることで<br />キャストとのメッセージが出来るようになります。</p>
+					<a href="/client/create/job" class="messages-none__link">新規オファーを作成する</a>
+				</div><!-- search-none -->
+
+			</div><!-- messages-block -->
+			<script src="/js/jquery/lazysizes.min.js"></script>
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

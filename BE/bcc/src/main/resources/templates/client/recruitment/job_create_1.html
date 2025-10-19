@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}"
+th:with="usertype='client', active='job'">
+	<head>
+		<script type="text/javascript" src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js"></script>
+		<!-- external css -->
+		<link rel="stylesheet" th:href="@{/css/client/offer-modal.css(v=${@environment.getProperty('content.version')})}"/>
+		<link rel="stylesheet" th:href="@{/css/client/offer.css(v=${@environment.getProperty('content.version')})}" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/job/job-register-step1-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/job/past-offer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/job/sample-image-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/job/caption-image-modal-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/controller/job/past-offer-detail-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- service -->
+		<script th:src="@{/js/common/service/input-validator.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resouce -->
+		<script th:src="@{/js/client/resource/job-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/resource/job-template-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/help-message.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-type-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/approval-status.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- filter -->
+		<script th:src="@{/js/common/filter/nl2br.js}"></script>
+		<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+    	<script type="text/javascript" th:src="@{/js/client/plugins/imgliquid/imgLiquid-min.js}"></script>
+		<script type="text/javascript" th:src="@{/js/client/plugins/select2/select2.min.js}"></script>
+		<!-- Scroll Top -->
+		<script type="text/javascript">
+			window.addEventListener('scroll', function(){
+				if ($(window).scrollTop() > 100 ) {
+					$('.gototop').removeClass("hidden");
+				} else {
+					$('.gototop').addClass("hidden");
+				}
+			});
+			$('a[href^="/client/recruitment"]').click(function() {
+				var speed = 400;
+				var href= $(this).attr("href");
+				var target = $(href == "/client/recruitment" || href == "" ? 'html' : href);
+				var position = target.offset().top - 60;
+				$('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+			});
+		</script>
+		<!-- directive -->
+		<script th:src="@{/js/common/directive/gcs-datefield.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/directive/gcs-file-dropzone-create-offer.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/directive/bootstrap-file-field.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller='JobRegisterStep1Controller as ctrl' th:attr="ng-init='ctrl.init('+${client}+','+${job}+','+${mode}+','+${c}+','+${listOfferType}+');'" class="top-login-after">
+		<!-- Google Code for &#12458;&#12501;&#12449;&#12540;&#24773;&#22577;&#20837;&#21147;&#23436;&#20102; Conversion Page
+		In your html page, add the snippet and call
+		goog_report_conversion when someone clicks on the
+		chosen link or button. -->
+		<script type="text/javascript">
+			/* <![CDATA[ */
+			goog_snippet_vars = function() {
+				var w = window;
+				w.google_conversion_id = 857868329;
+				w.google_conversion_label = "wSEcCP7UmW8QqZCImQM";
+				w.google_remarketing_only = false;
+			}
+			// DO NOT CHANGE THE CODE BELOW.
+			goog_report_conversion = function(url) {
+				goog_snippet_vars();
+				window.google_conversion_format = "3";
+				var opt = new Object();
+				opt.onload_callback = function() {
+					if (typeof(url) != 'undefined') {
+						window.location = url;
+					}
+				}
+				var conv_handler = window['google_trackConversion'];
+				if (typeof(conv_handler) == 'function') {
+					conv_handler(opt);
+				}
+			}
+			/* ]]> */
+		</script>
+		<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion_async.js"></script>
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+			<th:block th:include="client/recruitment/past_offer_modal :: past_offer_modal" />
+			<th:block th:include="client/recruitment/sample_image_modal :: sample_image_modal" />
+			<th:block th:include="client/recruitment/caption_image_modal :: caption_image_modal" />
+			<th:block th:include="client/recruitment/template_modal :: template_modal" />
+			<th:block th:include="client/common/youtube_modal :: youtube_modal" />
+			<th:block th:include="client/common/redirect_confirm_modal :: redirect_confirm_modal" />
+
+			<div id="my-breadcrumbs" class="client-breadcrumb">
+				<ul class="client-breadcrumb__list">
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item current basic">
+							<span><span class="client-breadcrumb__list__item-number">1</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title current center1">オファー原稿</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item date">
+							<span><span class="client-breadcrumb__list__item-number">2</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title">契約条件</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item index">
+							<span><span class="client-breadcrumb__list__item-number">3</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title center2">エントリー方法</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item preview">
+							<span><span class="client-breadcrumb__list__item-number">4</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title">内容確認</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item apply">
+							<span><span class="client-breadcrumb__list__item-number">5</span></span>
+						</li>
+						<span class="client-breadcrumb__list__item-title">申請完了</span>
+					</div>
+				</ul>
+			</div><!-- my-breadcrumbs -->
+
+			<div class="recruit-offer__guide">
+				<h1 class="pc">オファー作成 ご利用ガイド</h1>
+				<div class="recruit-offer__guide-area">
+					<div class="recruit-offer__guide--box">
+						<img src="/images/client/guide_1.png" />
+						<div>
+							<p class="recruit-offer__guide--text pc">ご利用シーンごとにオファーのテンプ<br />レートをご用意いたしました。</p>
+						</div>
+						<div class="recruit-offer__guide--btn">
+							<a href="javascript:void(0)" ng-click="ctrl.openTemplate()">テンプレートを使う</a>
+						</div>
+					</div>
+					<div class="recruit-offer__guide--box">
+						<img src="/images/client/guide_2.png" />
+						<div>
+							<p class="recruit-offer__guide--text pc">一度登録したオファーを再利用してオ<br />ファーを作成することができます。</p>
+						<div class="recruit-offer__guide--btn">
+							<a href="javascript:void(0)" ng-click="ctrl.copyPastOffer()">過去オファーをコピー</a>
+						</div>
+						</div>
+					</div>
+					<div class="recruit-offer__guide--box">
+						<img src="/images/client/guide_3.png" />
+						<div>
+							<p class="recruit-offer__guide--text pc">オファー作成方法を動画で詳しく説明し<br />ております。</p>
+						</div>
+						<div class="recruit-offer__guide--btn">
+							<a href="javascript:void(0)" ng-click="ctrl.youtubeModal()">動画で確認</a>
+						</div>
+					</div>
+					<div class="recruit-offer__guide--box">
+						<img src="/images/client/receptionist-two-color.png" />			
+						<p class="recruit-offer__guide--text pc">専門スタッフによるサポート・ご要望に<br />合わせてご提案することも可能です。</p>						
+						<div class="recruit-offer__guide--btn">
+							<a href="/contact/" target="_blank">お問い合わせ</a>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="recruit-offer-block" ng-cloak="">
+				<form class="block" name="step1Form" novalidate="">
+
+					<div class="recruit-offer-box" style="padding-left: 0; padding-right: 0;">
+						<div class="recruit-offer-box__h" style="margin-left: 1.5rem;">
+							<span style="font-weight: bold;">オファー基本情報</span>
+						</div>
+						<span class="recruit-offer-box-caution">機種依存文字や絵文字は使用できません。</span>
+						<div class="caution-container-sp">
+							<span class="recruit-offer-box-caution-sp">機種依存文字や絵文字は使用できません。</span>
+						</div>
+						<ul class="recruit-offer-box__list">
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step1 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show" ng-click="ctrl.toggleTooltip($event)">オファー名</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">オファー名</div>
+											<div class="content-2">
+												キャストから最も目を引くテキストです。<br />
+												【】などで飾るとより目につきやすくなります。
+											</div>
+											<div class="content-3">
+												<div class="content-3-1">
+													<div class="content-3-1-text">例</div>
+												</div>
+												<div class="content-3-2">
+													<div class="content-3-2-text">【撮影】「〇〇（商品名）」WEB広告イメージモデル募集</div>
+													<div class="content-3-2-icon" ng-click="ctrl.copyText($event)" ng-mouseleave="ctrl.mouseLeave($event)">
+														<span class="copy-tooltip">copied</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required">必須</span>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-box__td__row input-job-name" style="position: relative;">
+										<input
+										name="jobName"
+										ng-class="(step1Form.jobName.$touched &amp;&amp; step1Form.jobName.$error.required || step1Form.jobName.$touched &amp;&amp; step1Form.jobName.$error.maxlength || ctrl.offerNameError) ? 'error' : (ctrl.job.jobName.length &gt; 0) ? 'ok' : '' "
+										class="form-control"
+										type="text"
+										placeholder="例）【動画出演】○○の紹介動画出演"
+										ng-model="ctrl.job.jobName"
+										ng-required="true"
+										ng-maxlength="100"
+										ng-change="ctrl.validateOfferName()"
+										></input>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="step1Form.jobName.$touched &amp;&amp; step1Form.jobName.$error.required">必須項目です。</span>
+										<span class="recruit-offer-box__varidatedmsg" ng-show="step1Form.jobName.$touched &amp;&amp; step1Form.jobName.$error.maxlength">オファー名は100文字以内です。</span>
+										<span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.offerNameError">機種依存文字や絵文字は使用できません。</span>
+										<div class="recruit-offer-box__count">文字数：<span class="recruit-offer-box__count__num">100</span></div>
+									</div>
+								</div>
+							</li>
+
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th step1" style="display: flex;">対象サービス・商品・番組<span class="recruit-offer-box__required">必須</span></div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-box__td__row" style="position: relative;">
+										<textarea
+										name="main"
+										ng-class="(ctrl.inputServiceError || step1Form.main.$touched &amp;&amp; step1Form.main.$error.required || step1Form.main.$touched &amp;&amp; step1Form.main.$error.maxlength) ? 'error' : (ctrl.job.main.length &gt; 0) ? 'ok' : ''"
+										class="form-control"
+										type="text"
+										placeholder="例）夏にフルリニューアル予定『〇〇』"
+										ng-model="ctrl.job.main"
+										ng-required="true"
+										ng-maxlength="100"
+										ng-change="ctrl.validateInputService()"
+										></textarea>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="step1Form.main.$touched &amp;&amp; step1Form.main.$error.required">必須項目です。</span>
+										<span class="recruit-offer-box__varidatedmsg" ng-show="step1Form.main.$touched &amp;&amp; step1Form.main.$error.maxlength">対象サービス・商品・番組は100文字以内です。</span>
+										<span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.inputServiceError">機種依存文字や絵文字は使用できません。</span>
+										<div class="recruit-offer-box__count">文字数：<span class="recruit-offer-box__count__num">100</span></div>
+									</div>
+								</div>
+							</li>
+
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step1 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show" ng-click="ctrl.toggleTooltip($event)">
+										参考URL
+									</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">参考URL</div>
+											<div class="content-2">
+												掲載場所や商品ページのURLを入力してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+								</div>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-box__td__row" style="position: relative;">
+										<input
+										name="url"
+										ng-class="(ctrl.inputURLError || step1Form.url.$touched &amp;&amp; step1Form.url.$error.required || step1Form.url.$touched &amp;&amp; step1Form.url.$error.maxlength || (step1Form.url.$touched &amp;&amp; (step1Form.url.$error.maxlength || step1Form.url.$error.url))) ? 'error' : (ctrl.job.url.length &gt; 0) ? 'ok' : ''"
+										class="form-control bd-gray"
+										type="url"
+										placeholder="http://www.bijin-co.jp"
+										th:attr="ng-maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).URL}"
+										ng-model="ctrl.job.url"
+										ng-change="ctrl.validateURL()"
+										></input>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.inputURLError" style="margin-bottom: 10px;">機種依存文字や絵文字は使用できません。</span>
+										<span class="recruit-offer-box__varidatedmsg" ng-show="step1Form.url.$touched &amp;&amp; (step1Form.url.$error.maxlength || step1Form.url.$error.url)">半角英数字255文字</span>
+										<div class="recruit-offer-box__count">文字数：<span class="recruit-offer-box__count__num">255</span></div>
+									</div>
+								</div>
+							</li>
+
+							<!--/* For offer type form */-->
+							<!-- <input type="hidden" ng-value="ctrl.job.offerType" ng-model="ctrl.job.offerType" ng-required="true"></input> -->
+
+							<li class="recruit-offer-box__list__item" ng-if="ctrl.listOfferType != null &amp;&amp; ctrl.listOfferType.length > 0" >
+								<div class="recruit-offer-box__th step1" style="display: flex;">依頼したいこと<span class="recruit-offer-box__required">必須</span></div>
+								<div style="position: relative;">
+									<select name="offerType" class="recruit-offer-genre"
+										required
+										ng-model="ctrl.job.offerType"
+										ng-class="(ctrl.job.offerType == '' || ctrl.job.offerType == null) ? 'error' : 'ok'">
+										<option class="recruit-offer-genre__item" value="" selected>&#45;&#45; 選択してください &#45;&#45;</option>
+										<option class="recruit-offer-genre__item" ng-repeat="offerType in ctrl.listOfferType" value="{{offerType.value}}">
+											<h3 class="recruit-offer-genre__h">{{offerType.label}}</h3>
+										</option>
+									</select>
+									<div class="icon-pulldown" ng-show="(ctrl.job.offerType == '' || ctrl.job.offerType == null)"></div>
+									<div class="icon-pulldownOK" ng-show="!(ctrl.job.offerType == '' || ctrl.job.offerType == null)"></div>
+								</div>
+							</li>
+
+							<li class="recruit-offer-box__list__item jobDetail">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step1 tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show" ng-click="ctrl.toggleTooltip($event)">
+										オファーに関する紹介文</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">オファーに関する紹介文</div>
+											<div class="content-2 pc">
+												オファーの魅力や出演に関する詳細などをフリーテキストで入力してください。</div>
+											<div class="content-2 sp">
+												オファーの魅力や出演に関する詳細などを<br />
+												フリーテキストで入力してください。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required">必須</span>
+								</div>
+								<ul class="recruit-offer-box__annotation">
+									<li>
+										<div class="annotation-dot-1">・</div>
+										<div>オファーの内容はCLOUDCASTING運営事務局によって審査を行っており、承認されたもののみが掲載されます。</div>
+									</li>
+									<li>
+										<div class="annotation-dot-1">・</div>
+										<div>オファーの中に別サイトへのURLを記載し誘導する内容や、連絡先を開示し直接連絡を希望するような内容は承認されません。</div>
+									</li>
+									<li>
+										<div class="annotation-dot-1">・</div>
+										<div>その他、当社が定めるガイドラインに違反する内容は承認されません。詳しくは<a style="color: #51b8b9; text-decoration: underline;" href="https://guide.cloudcasting.jp/terms/" target="_blank">利用規約</a>をご確認ください。ルールを守ってご利用いただけますようお願いいたします。</div>
+									</li>
+									<li>
+										<div class="annotation-dot-1">・</div>
+										<div>オファー内容には機種依存文字や絵文字は使用できません。</div>
+									</li>
+								</ul>
+								<div class="recruit-offer-box__td">
+									<div class="recruit-offer-box__td__row" style="position: relative;">
+										<textarea class="form-control customScroll"
+										ng-class="(ctrl.jobDetailsError || step1Form.jobDetails.$touched &amp;&amp; step1Form.jobDetails.$error.required || step1Form.jobDetails.$touched &amp;&amp; step1Form.jobDetails.$error.maxlength || ctrl.jobDetailsInvalidFlag) ? 'error' : (ctrl.job.jobDetails.length &gt; 0) ? 'ok' : ''"
+										name="jobDetails"
+										style="font-size: 13px !important;"
+										id="Introduction"
+										cols="30"
+										rows="20"
+										placeholder="───────────────&#13;&#10;▼オファー概要&#13;&#10;───────────────&#13;&#10;&#13;&#10;＊オファーに関する詳細や参加キャストへのPRをご自由に入力ください＊&#13;&#10;例）地上波でのCM放送を予定しています&#13;&#10;例）イベントや屋外広告での広告を予定しています&#13;&#10;例）◯円相当のサービスを無料で体験いただけます&#13;&#10;例）招待者限定のイベントに参加いただけます&#13;&#10;例）〇〇な方&#13;&#10;例）〇〇の実績がある方&#13;&#10;例）〇〇の資格を持っている方&#13;&#10;&#13;&#10;───────────────&#13;&#10;▼出演内容&#13;&#10;───────────────&#13;&#10;&#13;&#10;＊出演の流れやスケジュールなどご自由に入力ください＊&#13;&#10;&#13;&#10;───────────────&#13;&#10;▼参加条件と注意事項&#13;&#10;───────────────&#13;&#10;&#13;&#10;例） 撮影案件&#13;&#10;・お子様連れでご参加いただくことは出来ません&#13;&#10;・妊婦の方はご参加いただくとが出来ません&#13;&#10;・撮影に影響するほどの目立つピアス、タトゥー、歯列矯正などがある方はご参加いただけません&#13;&#10;・髪色、髪型、体型など、プロフィール・応募写真と実際の容姿に差違がある方はご参加いただけません&#13;&#10;&#13;&#10;例）SNS投稿案件&#13;&#10;・投稿したら期日までに必ず投稿URLをメッセージでお送りください&#13;&#10;・SNSに投稿した記事は投稿日から1年間は消さずに残してください&#13;&#10;・Instagramの投稿はフィード投稿が必須です（ストーリーズのみNG）&#13;&#10;・Instagramの投稿はフィード投稿とストーリーズ投稿です&#13;&#10;・投稿内容に不備がある場合は修正、または再投稿を依頼する場合がございます&#13;&#10;・無関係なテキスト、ハッシュタグなどがあった場合は修正または再投稿を依頼することがございます&#13;&#10;・投稿写真を複数アップする場合「1枚目」は商品写真に設定してください（無関係の写真NG）&#13;&#10;・投稿写真に自身の顔出しがNGの場合はご参加いただけません&#13;&#10;・期日までに指定の投稿回数がお約束できない場合はご参加いただけません"
+										ng-model="ctrl.job.jobDetails"
+										ng-required="true"
+										ng-change="ctrl.checkJobDetailsChanged()"
+										maxlength="2000"
+										></textarea>
+									</div>
+									<div class="recruit-offer-box__td__row" style="margin-bottom: 30px;">
+										<div style="margin-top: 10px;">
+											<span class="recruit-offer-box__varidatedmsg" ng-show="ctrl.jobDetailsError">機種依存文字や絵文字は使用できません。</span>
+											<span class="recruit-offer-box__varidatedmsg" ng-show="step1Form.jobDetails.$touched &amp;&amp; step1Form.jobDetails.$error.required">必須項目です。</span>
+											<span class="recruit-offer-box__varidatedmsg" ng-if="ctrl.jobDetailsInvalidFlag">入力されている定型紹介文を編集してください。</span>
+										</div>
+										<div class="recruit-offer-box__count">文字数：<span class="recruit-offer-box__count__num">2000</span></div>
+									</div>
+								</div>
+							</li>
+
+							<li class="recruit-offer-box__list__item">
+								<div class="recruit-offer-box__th recruit-offer-movie__link step1 pc tooltip-line">
+									<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+									<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show" ng-click="ctrl.toggleTooltip($event)">
+										オファーに掲載するイメージ写真</div>
+									<div class="tooltip-1">
+										<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+											<div class="close-icon"></div>
+										</div>
+										<div class="tooltip-content">
+											<div class="content-1">オファーに掲載するイメージ写真</div>
+											<div class="content-2">
+												オファーに掲載するイメージ写真を登録してください。<br />
+												写真サイズは「W750px × H360px」を推奨。
+											</div>
+										</div>
+										<div class="tooltip-bottom"></div>
+										<div class="tooltip-triangle"></div>
+									</div>
+									<span class="recruit-offer-box__required">必須</span>
+									<span>  （最大4枚までアップロードできます）</span>
+								</div>
+								<div class="recruit-offer-box__th sp" style="margin-left: 0;">
+									<div class="recruit-offer-movie__link step1 tooltip-line">
+										<div class="tooltip-before tooltip-show" ng-click="ctrl.toggleTooltip($event)" ng-mouseenter="ctrl.handleLinkHover($event)" ng-mouseleave="ctrl.handleLinkLeave($event)"></div>
+										<div style="display: inline; cursor: pointer; font-weight: bold;" class="tooltip-text tooltip-show" ng-click="ctrl.toggleTooltip($event)">
+											オファーに掲載するイメージ写真</div>
+										<div class="tooltip-1">
+											<div class="tooltip-close" ng-click="ctrl.closeTooltip($event)">
+												<div class="close-icon"></div>
+											</div>
+											<div class="tooltip-content">
+												<div class="content-1">オファーに掲載するイメージ写真</div>
+												<div class="content-2">
+													オファーに掲載するイメージ写真を登録してください。<br />
+													写真サイズは「W750px × H360px」を推奨。
+												</div>
+											</div>
+											<div class="tooltip-bottom"></div>
+											<div class="tooltip-triangle"></div>
+										</div>
+										<span class="recruit-offer-box__required">必須</span>
+									</div>
+									<p> （最大4枚までアップロードできます）</p>
+								</div>
+								<div class="image-upload__area">
+									<div><a class="recruit-offer-box__list__item-text" href="javascript:void(0)" ng-click="ctrl.openSampleImageModal()">サンプル画像を使用する</a></div>
+									<div class="recruit-offer-box__td" style="display: flex; flex-wrap: wrap; padding-left: 0;">
+										<ul
+										id="jobMainImgErea"
+										class="image-zone"
+										style="display: flex; flex-wrap: wrap;"
+										gcs-file-dropzone="[image/png, image/jpeg, image/gif]"
+										data-max-file-size="5"
+										ng-model="ctrl.imgArray"
+										data-max-file-length="4"
+										name="imgArray"
+										ng-required="true"
+										data-init-subdir="{{ctrl.job.jobToken}}/"
+										>
+											<div id="list-image" class="list-image-drag" style="display: flex; flex-wrap: wrap;">
+												<li
+													ondragstart="dragStart(event, this)"
+													ondragenter="dragEnter(event, this)"
+													ng-repeat="img in ctrl.imgArray"
+													id="imageId{{$index}}" class='dropzoneImageThumb draggable' draggable="true"
+													ng-style="{'background': 'url(' + img.link + ') no-repeat center center, #f4f3f2'}" >
+													<div style="border-radius: 20px; border: 1px solid #48485a; background: #FFFFFF; width: 24px; height: 24px; position: relative; top: -10px; right: -235px; opacity: 0.8;">
+														<div ng-click="ctrl.removeImg()" class="entypo-cancel iconClass icon-xl"
+															style="cursor: pointer;top: -9px;left: -9px;bottom: 0;right: 0;color: black;position: absolute;"></div>
+													</div>
+													<div style="display: flex">
+														<input ng-value="ctrl.adjustCastName(ctrl.captionArray[$index])" readonly class='inputDetail' ng-click="ctrl.openCaptionImageModal(img, $index)" placeholder="画像の説明文を入力" type="text" />
+													</div>
+												</li>
+											</div>
+
+											<label style="cursor: pointer;" for="imgArray"><div ng-if="ctrl.imgArray.length < 4" ng-style="{'border': (ctrl.imgArray.length == 0) ? '1px solid #d0021b' : 'solid 1px #ddd'}" class="recruit-offer-box__upload-image">
+												<div style="margin-top: 16px;"><img src="/images/client/icon_plus_grey.png" /></div>
+												<div class="recruit-offer-box_text">画像を追加 <br /><span style="font-size: 12px; font-family: HiraginoSans-W6;">あと</span><span>{{4 - ctrl.imgArray.length}}</span><span style="font-size: 12px; font-family: HiraginoSans-W6;">枚</span></div>
+											</div></label>
+										</ul>
+									</div>
+									<div class="recruit-offer-box__td__row">
+										<span class="recruit-offer-box__varidatedmsg" style="margin-top: 18px;" ng-show="ctrl.imgArray.length == 0">必須項目です。</span>
+									</div>
+
+									<p style="margin-bottom: 23px" ng-style="{'margin-top': (ctrl.imgArray.length > 0) ? '5rem' : '1rem'}" class="recruit-offer-box__text">
+										※5MB以内のJPEG・PNG・GIF形式の画像を登録してください。<br />
+										※画像はW750px×H360pxで登録することを推奨しています。<br />
+										※画像をクリックしながら動かすと並び替えられます。<br />
+									</p>
+								</div>
+							</li>
+						</ul>
+					</div><!-- recruit-offer-box -->
+
+					<div class="recruit-offer-btn">
+						<div class="recruit-offer-btn__col1"></div>
+						<div class="recruit-offer-btn__col2">
+							<input
+							type="button"
+							class="recruit-offer-btn__save"
+							value="下書き保存"
+							ng-class="{disabled: ctrl.inputServiceError || ctrl.offerNameError || ctrl.jobDetailsError || ctrl.inputURLError}"
+							ng-click="ctrl.draftAnd('no')"
+							ng-disabled="ctrl.offerNameError || ctrl.inputServiceError || ctrl.jobDetailsError || ctrl.inputURLError"
+							/>
+							<input
+							type="button"
+							class="recruit-offer-btn__next"
+							value="次へ"
+							ng-class="{disabled: step1Form.$invalid || ctrl.jobDetailsInvalidFlag || ctrl.offerNameError || ctrl.inputServiceError || ctrl.imgArray.length == 0 || ctrl.jobDetailsError || ctrl.inputURLError}"
+							ng-disabled="!ctrl.canSubmit || step1Form.$invalid || ctrl.jobDetailsInvalidFlag || ctrl.offerNameError || ctrl.inputServiceError || ctrl.imgArray.length == 0 || ctrl.jobDetailsError || ctrl.inputURLError"
+							ng-click="ctrl.draftAnd('go')"
+							/>
+						</div>
+					</div>
+
+				</form>
+			</div><!-- recruit-offer-block -->
+			<div class="gototop hidden">
+				<div class="gototop-area">
+					<a class="btn-link pc" href="/contact/" target="_blank">
+						<div class="gototop-area_content btn-fixed">
+							<img style="width: 24px; height: 18px" src="/images/client/icon_mail_green.png"/>
+							<div><span class="gototop__text">お問い合わせ</span></div>
+						</div>
+					</a>
+					<a class="btn-link" 
+						ng-click="!(ctrl.offerNameError || ctrl.inputServiceError || ctrl.jobDetailsError) && ctrl.draftAnd('no')"
+						ng-disabled="ctrl.offerNameError || ctrl.inputServiceError || ctrl.jobDetailsError"
+					>
+						<div class="gototop-area_content btn-fixed">
+							<img class="pc" style="width: 20px; height: 18px" src="/images/client/icon-down.png"/>
+							<img class="sp" style="width: 20px; height: 18px" src="/images/client/icon-down-grey.png"/>
+							<div>
+								<span class="gototop__text">下書き保存</span>
+							</div>
+						</div>
+					</a>
+					<a class="btn-link" 
+						ng-click="!(step1Form.$invalid || ctrl.jobDetailsInvalidFlag || ctrl.offerNameError || ctrl.inputServiceError || ctrl.imgArray.length == 0 || ctrl.jobDetailsError || ctrl.inputURLError) && ctrl.draftAnd('go')"
+						ng-disabled="!ctrl.canSubmit || step1Form.$invalid || ctrl.jobDetailsInvalidFlag || ctrl.offerNameError || ctrl.inputServiceError || ctrl.jobDetailsError || ctrl.inputURLError"
+					>
+						<div class="gototop-area_content-next btn-fixed" ng-class="{disabled: step1Form.$invalid || ctrl.jobDetailsInvalidFlag || ctrl.offerNameError || ctrl.inputServiceError || ctrl.imgArray.length == 0 || ctrl.jobDetailsError || ctrl.inputURLError}">
+							<img class="pc" src="/images/client/icon_arrow_ltr_white.png"/>
+							<img class="sp" ng-if="step1Form.$invalid || ctrl.jobDetailsInvalidFlag || ctrl.offerNameError || ctrl.inputServiceError || ctrl.imgArray.length == 0 || ctrl.jobDetailsError || ctrl.inputURLError" style="transform: rotate(-90deg);" src="/images/client/icon_down_blue_black.png"/>
+							<img class="sp" ng-if="!(step1Form.$invalid || ctrl.jobDetailsInvalidFlag || ctrl.offerNameError || ctrl.inputServiceError || ctrl.imgArray.length == 0 || ctrl.jobDetailsError || ctrl.inputURLError)" src="/images/client/icon_more_green.png"/>
+						<div>
+							<span style="color: #fff;" class="gototop__text-next" ng-class="{disabled: step1Form.$invalid || ctrl.jobDetailsInvalidFlag || ctrl.offerNameError || ctrl.inputServiceError|| ctrl.imgArray.length == 0 || ctrl.jobDetailsError || ctrl.inputURLError}">次へ</span></div>
+						</div>
+					</a>
+				</div>
+				<a ng-click="ctrl.goToTop()" class="btn-gototop pc"></a>
+			</div>
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		
+	</body>
+</html>

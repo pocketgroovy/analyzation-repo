@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="modal_job_multiple_judgement">
+			<link rel="stylesheet" href="/css/enterprise/modal_job_multiple.css" />
+			<script type="text/ng-template" id="modal_job_multiple_judgement">
+				<div class="area-modal">
+					<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+					<h2 class="area-modal__h">一括操作</h2>
+					<form class="area-groupstatusedit">
+						<h3 class="area-groupstatusedit__h">選択中のキャスト：{{ctrl.selectedCount}}名</h3>
+						<ul class="prt-groupstatuseditcheckbox">
+							<li class="prt-groupstatuseditcheckbox__item">
+								<input type="checkbox" id="unreviewed" ng-model="ctrl.unreviewed" ng-init="ctrl.unreviewed = false" />
+								<label for="unreviewed">未判定</label>
+							</li>
+							<li class="prt-groupstatuseditcheckbox__item">
+								<input type="checkbox" id="underreview" ng-model="ctrl.underreview" ng-init="ctrl.underreview = false" />
+								<label for="underreview">検討中</label>
+							</li>
+						</ul><!-- .prt-groupstatuseditcheckbox -->
+						<ul class="prt-groupstatuseditlist">
+							<li class="prt-groupstatuseditlist__item" ng-repeat="subscriber in ctrl.subscribers">
+								<div class="prt-groupstatuseditlist__col1">
+									<div class="prt-groupstatuseditlist__check">
+										<input type="checkbox" id="checkSubscriber{{subscriber.id}}" ng-model="ctrl.subscriberForm.checkSubscriber[subscriber.id]" ng-checked="ctrl.selectedCastCount()" ng-init="ctrl.subscriberForm.checkSubscriber[subscriber.id] = false"/>
+										<label for="checkSubscriber{{subscriber.id}}"></label>
+									</div>
+									<div class="prt-groupstatuseditlist__thumb" style="background-image: url('{{subscriber.imagePath}}')"></div>
+									<p class="prt-groupstatuseditlist__name">{{subscriber.nickname}}</p>
+									<span ng-if="subscriber.clientUnreadMessageCount != 0">{{subscriber.clientUnreadMessageCount}}</span>
+								</div>
+								<div>
+									<div class="prt-groupstatuseditlist__col2">
+										<p class="prt-groupstatuseditlist__status">{{ctrl.getSubscriberStatusText(subscriber.subscriberStatus, subscriber.settlementOrder)}}</p>
+									</div>
+									<div class="offerCast-left__row3">
+										<span class="prt-groupstatuseditlist__attention" ng-if="ctrl.hasNegativeTag(subscriber)">注意</span>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-groupstatuseditlist -->
+
+						<div class="prt-groupstatuseditbnr">
+							<div class="prt-groupstatuseditbnr__item">
+								<div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--white">
+									<a href="javascript:void(0);" ng-click="ctrl.dismiss()">キャンセル</a>
+								</div>
+							</div>
+							<div class="prt-groupstatuseditbnr__item">
+								<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w190">
+									<select name="" ng-model="ctrl.subscriberForm.subscriberCheckStatus">
+										<option value="">判定する</option>
+										<option value="2">合格候補</option>
+										<option value="3">検討中</option>
+										<option value="4">不採用</option>
+									</select>
+								</label>
+								<div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--blue prt-groupstatuseditbnr__bnr--ml2rem">
+									<a ng-if="!ctrl.subscriberForm.subscriberCheckStatus">適用</a>
+									<a href="javascript:void(0);" ng-if="ctrl.subscriberForm.subscriberCheckStatus" ng-click="ctrl.openUpdateStatusModal()">適用</a>
+								</div>
+							</div>
+						</div><!-- .prt-groupstatuseditbnr -->
+					</form><!-- .area-groupstatusedit -->
+				</div><!-- .area-modal -->
+			</script>
+		</div>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

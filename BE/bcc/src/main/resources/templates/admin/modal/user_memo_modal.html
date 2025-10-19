@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="user_memo_modal">
+    <script type="text/ng-template" id="user_memo_modal">
+        <form class="block" name="forms.form" novalidate="">
+            <div class="modal-header">
+                メモ
+            </div>
+            <section>
+                <div style="width: 90%; margin: 50px auto">
+                    <div style="margin-bottom: 10px">メモ</div>
+                    <textarea class="form-control"
+                              name="memo"
+                              cols="30"
+                              rows="10"
+                              placeholder="メモを入力してください。"
+                              ng-model="ctrl.memo"
+                              maxlength="1000"
+                    >
+                </textarea>
+                </div>
+            </section>
+            <div class="modal-footer">
+                <a class="btn btn-pink" bootstrap-confirm="ctrl.save()" ng-disabled="forms.form.$invalid"
+                   confirm-header="メモ編集" confirm-message="メモを保存します。よろしいでしょうか？">
+                    <span class="add-on entypo-upload-cloud icon-l"></span> 保存
+                </a>
+                <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()" confirm-header="メモ編集"
+                   confirm-message="編集内容を破棄します。よろしいですか？">キャンセル</a>
+            </div>
+        </form>
+    </script>
+</div>
+</body>
+</html>

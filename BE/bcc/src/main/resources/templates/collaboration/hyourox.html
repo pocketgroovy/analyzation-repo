@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+    <th:block th:include="collaboration/parts/link :: link"></th:block>
+
+    <th:block th:include="collaboration/parts/required_collaboration :: required_collaboration"></th:block>
+  
+  <script src="/js/alliance/lightgallery-all.min.js"></script>
+  <script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+<body ng-controller="CollaborationController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\''+${prefix}+'\',\''+${code}+'\')'" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+<div class="area-all">
+
+  <th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+  <th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+  <!-- パンくずリスト -->
+    <th:block th:include="collaboration/parts/breadcrumb :: breadcrumb"></th:block>
+
+  <div class="alliance__mv hyourox" ng-show="!ctrl.confirm">
+    <div class="alliance__mv__inner pc" style="padding: 0; height: 400px; align-items: end;">
+    <div class="alliance__mv-l" style="padding: 37px 26px; width: 50%; margin-right: 0">
+      <p class="alliance__mv-l__text alliance__mv-l__text--center" style="color: #fff; line-height: 1.2"><span style="font-size: 18px; font-weight: 600">【ひょうろく】への出演依頼は下記フォームより<br/>
+        お問合せくださいませ。<br/>
+        </span>
+        <br><span style="font-size: 14px; font-weight: 600">ドラマ、映画、バラエティ、ラジオ、WEB関連、<br/>
+        イベント、広告など全ての問合せをお待ちしております。</span></p>
+      <p class="alliance__mv__btn pc"><a style="background-color: #ffffff; color: #51b8b9" href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+    </div>
+    </div>
+    <div class="alliance__mv__inner sp">
+      <div class="alliance__mv-l">
+        <p class="alliance__mv-l__text alliance__mv-l__text--center" style="color: #fff; line-height: 1.2; margin-bottom: 65%;"><span style="font-size: 1.45rem; font-weight: 600">【ひょうろく】への出演依頼は下記フォームよりお問合せくださいませ。<br/>
+        </span>
+          <br><span style="font-size: 11px; font-weight: 600">ドラマ、映画、バラエティ、ラジオ、WEB関連、<br/>
+        イベント、広告など全ての問合せをお待ちしております。</span>
+        </p>
+      </div>
+      <div class="alliance__mv-r" style="display: flex; justify-content: center;">
+        <p class="alliance__mv__btn" style="width: 88%"><a style="background-color: #ffffff; color: #51b8b9; font-size: 20px; padding: 10px" href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+      </div>
+    </div>
+  </div>
+
+<div class="alliance__inner" ng-show="!ctrl.confirm">
+  <!-- 事例紹介 -->
+  <div class="alliance__brand2">
+    <h2 class="alliance__brand__h2 add_section">話題の出演動画</h2>
+    <ul class="saraba_video-list">
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/vubFLxuMTbo?si=Nu4AIeHmmcbVhX8T" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/RZS1B69jBB8?si=kxvL6uYRVwfGr7F7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/_1a0prILaFw?si=sTsfNVhYj8PGx26t" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/uXunjWHvArw?si=QUhaJ0FSNyz9gquk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/5Nh8idNciP4?si=KBdtsxy3rrcd2XYo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/lvKdPJekIwQ?si=fbq37eTKHFSD6oej" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+    </ul>
+  </div>
+
+  <th:block th:include="collaboration/parts/contact :: contact"></th:block>
+
+</div>
+<div class="alliance__inner2">
+    <th:block th:include="collaboration/parts/form :: form"></th:block>
+</div>
+
+  <!--/* confirm */-->
+  <th:block th:include="collaboration/parts/confirm :: confirm"></th:block>
+
+  <th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+
+</div><!-- .area-all -->
+
+<th:block th:include="contact/parts/analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

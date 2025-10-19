@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}">
+	<body ng-controller='ViolationReportDoneController as ctrl'>
+		<article layout:fragment="contents" class="main" id="layout">
+			<div class="area-all">
+				<!--/* header */-->
+				<th:block th:include="model/common/header :: header" />
+				<div class="area-wrap">
+					<p class="history-head-text">依頼者の違反行為に関する報告</p>
+					<div class="history-report-frame">
+						<div class="history-report-frame__box">
+							<p class="history-report-frame__box__item1">送信完了</p>
+							<div class="history-report-frame__box__item2">
+								<p class="history-report-frame__box__item2__t">報告いただいた内容は、当サイトにて慎重に判断を行い適切に処置いたします。</p>
+								<p >違反するかどうかの判断や結果、<br/>違反理由への回答や返信は行っておりませんので<br/>御了承下さい。</p>
+							</div>
+						</div>
+					</div>
+					<div class="history-report-bottom-frame">
+						<div class="history-report-bnr">
+							<a href="javascript:void(0);" class="history-report-bnr__btn btn_orange" ng-click="ctrl.changePage('/cast/history')">あなたの出演履歴</a>
+						</div>
+					</div>
+				</div><!-- area-wrap -->
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

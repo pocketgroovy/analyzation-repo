@@ -1,0 +1,250 @@
+@charset "utf-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/client/message/
+   https://cloudcasting.jp/client/message/detail/ */
+
+.messages-block {
+  background-color: #f6f6f9; }
+
+.messages-search {
+  max-width: 850px;
+  margin: 2.5rem auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end; }
+  .messages-search label {
+    width: 100%;
+    position: relative; }
+    .messages-search label:before {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      top: 50%;
+      right: 0.875rem;
+      width: 16px;
+      height: 16px;
+      background: url("/images/client/icon_arrow_pulldown.png") no-repeat;
+      transform: translate(0, -50%); }
+  .messages-search input {
+    width: 100%;
+    height: 36px;
+    padding: 0 0.75rem;
+    background-color: #fff;
+    border: 1px solid #d3d8dc;
+    border-radius: 2px;
+    border-radius: 2px;
+    line-height: 1; }
+  .messages-search select {
+    width: 100%;
+    height: 36px;
+    padding: 0 2rem 0 0.75rem;
+    background-color: #fff;
+    border: 1px solid #d3d8dc;
+    border-radius: 2px;
+    line-height: 1; }
+  .messages-search__h {
+    margin-bottom: 1rem;
+    font-size: 0.875rem;
+    line-height: 1; }
+  .messages-search__jobname {
+    width: 42%; }
+  .messages-search__status {
+    width: 16%; }
+  .messages-search__cast {
+    width: 24%; }
+  .messages-search__btn {
+    width: 12%; }
+    .messages-search__btn a {
+      padding: 0.75rem 0.75rem 0.75rem 2rem;
+      background: url("/images/client/icon_search_white.png") no-repeat left 0.75rem center/14px 14px;
+      background-color: #56b8b8;
+      border-radius: 3px;
+      color: #fff;
+      display: inline-block;
+      font-size: 0.8rem;
+      line-height: 1; }
+      .messages-search__btn a:hover {
+        opacity: 0.8; }
+
+.messages-wrap {
+  max-width: 850px;
+  margin: 0 auto 2.5rem;
+  background-color: #fff;
+  border: 1px solid #e1e1e9; }
+
+.messages-list {
+  position: relative; }
+  .messages-list img {
+    max-width: 100%; }
+  .messages-list__body {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e1e1e9;
+    display: flex;
+    position: relative; }
+  .messages-list__thumb {
+    width: 64px;
+    height: 64px;
+    margin-right: 1rem;
+    line-height: 0; }
+  .messages-list__col2 {
+    width: calc(100% - 8rem);
+    padding: 0.3rem 0 0.75rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; }
+  .messages-list__name {
+    color: #48485a;
+    font-size: 1rem; }
+  .messages-list__message {
+    color: #a8a8a8;
+    line-height: 1;
+    position: relative; }
+  .messages-list__list__item {
+    padding: 1rem;
+    border-bottom: 1px solid #e1e1e9; }
+    .messages-list__list__item:last-child {
+      border-bottom: none; }
+    .messages-list__list__item.unread {
+      background-color: rgba(218, 38, 71, 0.04); }
+      .messages-list__list__item.unread .messages-list__message {
+        padding-left: 1.2rem; }
+        .messages-list__list__item.unread .messages-list__message:before {
+          content: "";
+          position: absolute;
+          pointer-events: none;
+          top: 0;
+          left: 0;
+          width: 11px;
+          height: 11px;
+          border-radius: 50%;
+          background-color: #da2647; }
+  .messages-list__col3 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: calc(100% - 1rem); }
+  .messages-list__status {
+    padding: 0.56rem;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    color: #858b94;
+    font-size: 12px;
+    line-height: 1;
+    text-align: center; }
+  .messages-list__date {
+    color: #a8a8a8;
+    text-align: right; }
+  .messages-list__offer {
+    padding-top: 1rem; }
+    .messages-list__offer__category {
+      width: 4rem;
+      margin-right: 0.75rem;
+      padding: 0.56rem;
+      border-radius: 3px;
+      display: inline-block;
+      font-size: 0.8rem;
+      line-height: 1;
+      text-align: center; }
+    .messages-list__offer__title {
+      font-size: 0.8rem; }
+    .messages-list__offer.wanted .messages-list__offer__category {
+      border: 1px solid #56b8b8;
+      color: #56b8b8; }
+    .messages-list__offer.wanted .messages-list__offer__title {
+      color: #56b8b8; }
+    .messages-list__offer.nominate .messages-list__offer__category {
+      border: 1px solid #fdb650;
+      color: #fdb650; }
+    .messages-list__offer.nominate .messages-list__offer__title {
+      color: #fdb650; }
+
+.messages-pg-box {
+  max-width: 850px;
+  margin: 0 auto 5rem;
+  display: flex;
+  justify-content: space-between; }
+
+.messages-none {
+  margin: 4rem 0;
+  padding: 4.3rem 0;
+  background-color: #fff;
+  color: #858b94;
+  text-align: center; }
+  .messages-none__catch {
+    margin-bottom: 1.1rem;
+    padding-top: 6.2rem;
+    background: url("/images/client/icon_messages_none.png") no-repeat center top;
+    font-size: 1.1rem; }
+  .messages-none__text {
+    margin-bottom: 3.125rem;
+    font-size: 0.8rem; }
+  .messages-none__link {
+    padding-left: 1.5rem;
+    background: url("/images/client/icon_plius_light_gray.png") no-repeat left center/14px auto;
+    color: #48485a;
+    display: inline-block;
+    font-size: 0.75rem; }
+
+.messages-move {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 1.5rem 0;
+  font-size: 0.8rem; }
+  .messages-move a {
+    color: #32bbb7; }
+  .messages-move__prev {
+    padding-left: 1.2rem;
+    background: url("/images/client/icon_prev_green.png") no-repeat left center/6px 10px; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .messages-search {
+    padding: 0 0.5rem;
+    flex-wrap: wrap; }
+    .messages-search__jobname {
+      width: 100%;
+      margin-bottom: 1rem; }
+    .messages-search__status {
+      width: 39%; }
+    .messages-search__cast {
+      width: 57%; }
+    .messages-search__btn {
+      width: 100%;
+      margin-top: 1rem;
+      text-align: right; }
+
+  .messages-list__body {
+    flex-wrap: wrap; }
+  .messages-list__col2 {
+    width: calc(100% - 80px); }
+  .messages-list__col3 {
+    width: 100%;
+    margin-top: 1rem;
+    flex-direction: row;
+    align-items: center;
+    position: static; }
+  .messages-list__list__item {
+    border-bottom: 1rem solid #f6f6f9; }
+
+  .messages-pg-box {
+    padding: 0 0.5rem; }
+
+  .messages-move {
+    padding: 1rem; }
+    .messages-move h2 {
+      font-size: 1.2rem;
+      line-height: 1.3; }
+
+}

@@ -1,0 +1,87 @@
+@charset "UTF-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/enterprise/client-regist/
+   https://cloudcasting.jp/enterprise/client-offer/ */
+
+.prt-clientresultlist {
+  border: 1px solid #d0dadb;
+  font-size: 1.2rem; }
+  .prt-clientresultlist__item {
+    position: relative; }
+    .prt-clientresultlist__item + .prt-clientresultlist__item {
+      border-top: 1px solid #d0dadb; }
+    .prt-clientresultlist__item:nth-of-type(odd) {background-color: #fcfcfc; }
+    .prt-clientresultlist__item--grayout {background-color: #ccc; }
+    .prt-clientresultlist__item--head {
+      background-color: #f5f3ef !important; }
+      .prt-clientresultlist__item--head * {font-weight: bold; }
+
+.prt-clientlist {
+  display: flex; }
+  .prt-clientlist__col {
+    width: 10%;
+    padding: 2rem 1.4rem;
+    display: flex;
+    align-items: center; }
+    .prt-clientlist__col + .prt-clientlist__col {
+      border-left: 1px solid #d0dadb; }
+    .prt-clientlist__col--center {
+      display: flex;
+      align-items: center;
+      justify-content: center; }
+    .prt-clientlist__col--per10 {
+      width: 10%; }
+    .prt-clientlist__col--per12 {
+      width: 12%; }
+    .prt-clientlist__col--per15 {
+      width: 15%; }
+    .prt-clientlist__col--per25 {
+      width: 25%; }
+    .prt-clientlist__col--per28 {
+      width: 28%; }
+    .prt-clientlist__col--per30 {
+      width: 30%; }
+    .prt-clientlist__col--per45 {
+      width: 45%; }
+    .prt-clientlist__col--title {
+      padding: 1.4rem .5rem;
+      text-align: center; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .prt-clientresultlist {
+    border: none; }
+    .prt-clientresultlist__item {
+      border : 1px solid #d0dadb; }
+    .prt-clientresultlist__item + .prt-clientresultlist__item {
+      margin-top: 1rem; }
+
+  .prt-clientlist {
+    flex-wrap: wrap; }
+    .prt-clientlist__col {
+      padding: 1rem;
+      margin: 0 1rem; }
+      .prt-clientlist__col span {
+        font-weight: bold;
+        margin-right: 1rem;
+        min-width: 120px; }
+      .prt-clientlist__col--center {
+        justify-content: flex-start; }
+      .prt-clientlist__col--per28,
+      .prt-clientlist__col--per25,
+      .prt-clientlist__col--per12,
+      .prt-clientlist__col--per10 {
+        width: 100%; }
+      .prt-clientlist__col + .prt-clientlist__col {
+        border-left: none;
+        border-top: 1px solid #d0dadb; }
+ 
+}

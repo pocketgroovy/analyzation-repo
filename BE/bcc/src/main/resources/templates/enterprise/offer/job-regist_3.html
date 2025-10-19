@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='offer',pagenamejp='オファー管理',pagenameen='OFFER'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>募集オファー作成｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/offer-regist.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- controller -->
+		<script th:src="@{/js/enterprise/controller/offer/offer-recruit-step3-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- service -->
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/job-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/settlement-order-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resource -->
+		<script th:src="@{/js/enterprise/resource/job-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/hour-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/min-value-short.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/appearance-fee-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/information-place-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/help-message.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-type.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/consumption-tax-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- directive --> 
+		<script th:src="@{/js/common/directive/gcs-datefield.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/directive/gcs-file-dropzone.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="OfferRecruitStep3Controller as ctrl" th:attr="ng-init='ctrl.init('+${client}+','+${job}+');'">
+		<div class="area-all">
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+
+			<div class="area-main">
+				<div class="prt-aboutofferhead">
+					<p class="prt-aboutofferhead__text">
+						△ CAUTION<br />
+						画面から作成したオファーは「貴社で登録したキャストのみに公開」され、その他のキャストには公開されることはありません。<br />
+						登録したキャスト以外へオファーを行う場合は、通常のCLOUDCASTING（<a href="#" class="link" target="_blank">https://cloudcasting.jp</a>）からアカウント登録・オファーを作成してください。
+					</p>
+				</div><!-- .prt-aboutofferhead -->
+
+				<ul class="prt-offerflow">
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">1</p></div>
+						<p class="prt-offerflow__text">基本情報の設定</p>
+					</li>
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">2</p></div>
+						<p class="prt-offerflow__text">日程・<br />エントリー要項の設定</p>
+					</li>
+					<li class="prt-offerflow__item prt-offerflow__item--current">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">3</p></div>
+						<p class="prt-offerflow__text">原稿の作成</p>
+					</li>
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">4</p></div>
+						<p class="prt-offerflow__text">プレビュー</p>
+					</li>
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">5</p></div>
+						<p class="prt-offerflow__text">事務局中継</p>
+					</li>
+				</ul><!-- .prt-offerflow -->
+
+				<div class="prt-flexbox prt-flexbox--spacebetween prt-flexbox--mb3rem">
+					<div class="prt-flexbox__col"></div>
+				</div><!-- .prt-flexbox -->
+
+				<form class="area-form" name="step3Form" novalidate="">
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">原稿について<span class="prt-formbox__hcaption">登録するオファーの魅力や詳細などをフリーテキストで入力します。</span></h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">オファーに関する紹介文<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<textarea name="introduction" id="" cols="30" rows="10" ng-model="ctrl.job.jobDetails" ng-required="true" placeholder="例） この春リニューアル予定の〇〇のCM動画への出演依頼です。&#13;&#10;     〇〇な方にご出演依頼させていただく予定です。反響が大きい場合、&#13;&#10;     継続して出演の依頼を検討しておりますのでぜひ、奮ってご応募ください。&#13;&#10;   ・サービスのアピールポイント&#13;&#10;   ・選考時の優遇条件&#13;&#10;   ・制作物のイメージ&#13;&#10;   ・カメラマンなどの紹介　　　…など" maxlength="2000"></textarea>
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<span class="prt-formlistflexbox__alert" ng-show="step3Form.introduction.$touched &amp;&amp; step3Form.introduction.$error.required">オファーに関する紹介文は必須項目です。</span>
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">2000</span></div>
+									</div>
+									<p class="prt-formlist__tdcaption">オファーの記載内容はCLOUDCASTING運営事務局によって検閲しており、承認がされたもののみが掲載開始となります。</p>
+									<p class="prt-formlist__tdcaption">当サイトを介さない仕事の依頼は禁止されていますので、本文に別サイトへのURLを記載し誘導したり、メールアドレスを記載して直接連絡を希望するような記載は行わないでください。</p>
+									<p class="prt-formlist__tdcaption">上記のような記載内容が確認された場合は承認はされず、当サイトへの掲載も行われませんのでルールを守ってご利用いただきますようお願い致します。</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">オファーに掲載するメイン画像<span class="prt-formlist__required">必須</span></p>
+									<p class="prt-formlist__hcaption">（JPG/GIF/PNG 5MB以下）</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div id="jobMainImgErea" class="prt-imgupload" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="5" ng-model="ctrl.job.mainImg" data-max-file-length="1" name="mainImg" ng-required="true" data-init-subdir="uploaded/job/{{ctrl.job.jobToken}}/">
+										<label for="mainImg" class="">
+											<p class="prt-imgupload__text">ドラッグ＆ドロップで画像を追加<br />（W720px × H540px推奨）</p>
+											<p class="prt-imgupload__catch">画像をアップロード</p>
+										</label>
+									</div><!-- .prt-imgupload -->
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">画像タイトル</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input type="text" placeholder="画像タイトル" ng-model="ctrl.job.catchCopy" maxlength="50" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">50</span></div>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">オファーに追加する画像<span class="prt-formbox__hcaption">画像を追加入力します。（最大３つまで）</span></h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">追加画像１</p>
+									<p class="prt-formlist__hcaption">（JPG/GIF/PNG 5MB以下）</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-imgupload" id="jobImgErea1" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="5" ng-model="ctrl.job.img1" data-max-file-length="1" name="img1" data-init-subdir="uploaded/job/{{ctrl.job.jobToken}}/">
+										<label for="img1" class="">
+											<p class="prt-imgupload__text">ドラッグ＆ドロップで画像を追加<br />（W720px × H540px推奨）</p>
+											<p class="prt-imgupload__catch">画像をアップロード</p>
+										</label>
+									</div><!-- .prt-imgupload -->
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">追加画像１（タイトル）</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input type="text" name="img1Caption" ng-model="ctrl.job.img1Caption" placeholder="画像タイトル" maxlength="50" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">50</span></div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">追加画像２</p>
+									<p class="prt-formlist__hcaption">（JPG/GIF/PNG 5MB以下）</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-imgupload" id="jobImgErea2" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="5" ng-model="ctrl.job.img2" data-max-file-length="1" name="img2" data-init-subdir="uploaded/job/{{ctrl.job.jobToken}}/">
+										<label for="img2" class="">
+											<p class="prt-imgupload__text">ドラッグ＆ドロップで画像を追加<br />（W720px × H540px推奨）</p>
+											<p class="prt-imgupload__catch">画像をアップロード</p>
+										</label>
+									</div><!-- .prt-imgupload -->
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">追加画像２（タイトル）</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input type="text" name="img2Caption" ng-model="ctrl.job.img2Caption" placeholder="画像タイトル" maxlength="50" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">50</span></div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">追加画像３</p>
+									<p class="prt-formlist__hcaption">（JPG/GIF/PNG 5MB以下）</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-imgupload" id="jobImgErea3" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="5" ng-model="ctrl.job.img3" data-max-file-length="1" name="img3" data-init-subdir="uploaded/job/{{ctrl.job.jobToken}}/">
+										<label for="img3" class="">
+											<p class="prt-imgupload__text">ドラッグ＆ドロップで画像を追加<br />（W720px × H540px推奨）</p>
+											<p class="prt-imgupload__catch">画像をアップロード</p>
+										</label>
+									</div><!-- .prt-imgupload -->
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">追加画像３（タイトル）</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input type="text" name="img3Caption" ng-model="ctrl.job.img3Caption" placeholder="画像タイトル" maxlength="50" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">50</span></div>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">応募時にアップしてもらう画像<span class="prt-formbox__hcaption">応募者に登録してもらう動画や画像を指定します。</span></h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">応募時にアップしてほしい画像　１</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios prt-formradios--vertical">
+										<div class="prt-formradios__item">
+											<input type="radio" id="ouboimg1" ng-model="ctrl.job.picture1CaptionType" value="1" ng-checked="ctrl.job.picture1CaptionType == 1" />
+											<label for="ouboimg1">バストアップ写真を送ってください</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="ouboimg2" ng-model="ctrl.job.picture1CaptionType" value="2" ng-checked="ctrl.job.picture1CaptionType == 2" />
+											<label for="ouboimg2">全身写真を送ってください</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="ouboimg3" ng-model="ctrl.job.picture1CaptionType" value="3" ng-checked="ctrl.job.picture1CaptionType == 3" />
+											<label for="ouboimg3">髪型・髪色がわかる写真を送ってください</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="ouboimg4" ng-model="ctrl.job.picture1CaptionType" value="4" ng-checked="ctrl.job.picture1CaptionType == 4" />
+											<label for="ouboimg4">その他</label>
+										</div>
+									</div><!-- .prt-formradios -->
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext mt2rem" ng-if="ctrl.job.picture1CaptionType == 4">
+											<input type="text" ng-model="ctrl.job.picture1Caption" placeholder="その他　キャストに送ってほしい画像があれば追加してください。" maxlength="50" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">50</span></div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">応募時にアップしてほしい画像　２</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios prt-formradios--vertical">
+										<div class="prt-formradios__item">
+											<input type="radio" id="ouboimg5" ng-model="ctrl.job.picture2CaptionType" value="1" ng-checked="ctrl.job.picture2CaptionType == 1" />
+											<label for="ouboimg5">バストアップ写真を送ってください</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="ouboimg6" ng-model="ctrl.job.picture2CaptionType" value="2" ng-checked="ctrl.job.picture2CaptionType == 2" />
+											<label for="ouboimg6">全身写真を送ってください</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="ouboimg7" ng-model="ctrl.job.picture2CaptionType" value="3" ng-checked="ctrl.job.picture2CaptionType == 3" />
+											<label for="ouboimg7">髪型・髪色がわかる写真を送ってください</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="ouboimg8" ng-model="ctrl.job.picture2CaptionType" value="4" ng-checked="ctrl.job.picture2CaptionType == 4" />
+											<label for="ouboimg8">その他</label>
+										</div>
+									</div><!-- .prt-formradios -->
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext mt2rem" ng-if="ctrl.job.picture2CaptionType == 4">
+											<input type="text" ng-model="ctrl.job.picture2Caption" placeholder="その他　キャストに送ってほしい画像があれば追加してください。" maxlength="50" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">50</span></div>
+									</div>
+								</div>
+							</li>
+							<!--HBLAB 20210209 add video checked-->
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">動画の確認</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios prt-formradios--vertical">
+										<div class="prt-formradios__item">
+											<input type="radio" id="oubomov1" ng-model="ctrl.job.movieCaptionType" value="1" ng-checked="ctrl.job.movieCaptionType == 1"/>
+											<label for="oubomov1" class="recruit-offer-box__radio w100 mb16">自己紹介動画を送ってください</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="oubomov2" ng-model="ctrl.job.movieCaptionType" value="2" ng-checked="ctrl.job.movieCaptionType == 2"/>
+											<label for="oubomov2" class="recruit-offer-box__radio w100 mb16">声が分かる動画を送ってください</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="oubomov3" ng-model="ctrl.job.movieCaptionType" value="3" ng-checked="ctrl.job.movieCaptionType == 3"/>
+											<label for="oubomov3" class="recruit-offer-box__radio w100 mb16">その他</label>
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext mt2rem" ng-if="ctrl.job.picture2CaptionType == 4">
+											<input type="text" placeholder="その他　キャストに送ってほしい動画があれば追加してください。" ng-model="ctrl.job.movieCaption" ng-if="ctrl.job.movieCaptionType == 3" />
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">その他の設問<span class="prt-formbox__hcaption">応募者に回答してもらう設問を入力します。（最大５つまで）</span></h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">その他の設問１</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input type="text" name="freeQuestion1" ng-model="ctrl.job.freeQuestion1" maxlength="300" />  
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">300</span></div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">その他の設問２</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input type="text" name="freeQuestion2" ng-model="ctrl.job.freeQuestion2" maxlength="300" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">300</span></div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">その他の設問３</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input type="text" name="freeQuestion3" ng-model="ctrl.job.freeQuestion3" maxlength="300" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">300</span></div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">その他の設問４</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input type="text" name="freeQuestion4" ng-model="ctrl.job.freeQuestion4" maxlength="300" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">300</span></div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">その他の設問５</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input type="text" name="freeQuestion5" ng-model="ctrl.job.freeQuestion5" maxlength="300" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">文字数：<span class="prt-formlist__count__num">300</span></div>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-flexbox prt-flexbox--spacebetween prt-flexbox--mb3rem prt-flexbox--mt5rem">
+						<div class="prt-flexbox__col">
+							<div class="prt-createofferbnr prt-createofferbnr--white prt-createofferbnr--mw120">
+								<a href="javascript:void(0)" ng-click="ctrl.draftAnd('back')">戻る</a>
+							</div>
+							<p class="prt-flexbox__text">※このページで入力した内容は保存されます。</p>
+						</div>
+						<div class="prt-flexbox__col">
+							<ul class="prt-createofferbnrs">
+								<li class="prt-createofferbnrs__item">
+									<div class="prt-createofferbnr prt-createofferbnr--white">
+										<a href="javascript:void(0)" ng-click="ctrl.draftAnd('no')">下書き保存</a>
+									</div>
+								</li>
+								<li class="prt-createofferbnrs__item">
+									<div href="javascript:void(0)" class="prt-createofferbnr" ng-class="{'prt-createofferbnr--disabled': step3Form.$invalid, 'prt-createofferbnr--blue': !step3Form.$invalid}">
+										<a ng-click="ctrl.draftAnd('go')"><span>入力内容を確認する</span></a>
+									</div>
+								</li>
+							</ul><!-- .prt-createofferbnrs -->
+						</div>
+					</div><!-- .prt-flexbox -->
+				</form><!-- .area-form -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<script>
+
+		$(function(){
+			var btneach = $('.prt-tablist__item.each');
+			var btnbundle = $('.prt-tablist__item.bundle');
+			var areaeach = $('#each');
+			var areabundle = $('#bundle');
+
+			btneach.on('click', function(){
+				btneach.addClass('current');
+				btnbundle.removeClass('current');
+				areaeach.removeClass('area-form--none');
+				areabundle.addClass('area-form--none');
+			});
+			btnbundle.on('click', function(){
+				btnbundle.addClass('current');
+				btneach.removeClass('current');
+				areabundle.removeClass('area-form--none');
+				areaeach.addClass('area-form--none');
+			});
+		});
+
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

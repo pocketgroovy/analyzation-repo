@@ -1,0 +1,1016 @@
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+html, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, font, img, ins, kbd, q, s, samp,
+small, strike, sub, sup, tt, var,
+dl, dt, dd, ol, ul, li,
+fieldset, form, legend, caption,
+tbody, tfoot, thead, table, label, tr, th, td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: normal;
+  outline: 0;
+  vertical-align: baseline;
+  list-style: none;
+  font-family: 'Noto Sans JP','ヒラギノ角ゴシック','Hiragino Sans','Hiragino Kaku Gothic ProN','ヒラギノ角ゴ ProN W3','メイリオ', Meiryo,'Meiryo UI',YuGothic,'Yu Gothic','Yu Gothic UI',sans-serif;
+  font-weight: 300; }
+
+* {
+  box-sizing: border-box; }
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; }
+/* iOSでのデフォルトスタイルをリセット */
+input[type="submit"],
+input[type="button"] {
+  border-radius: 0;
+  -webkit-box-sizing: content-box;
+  -webkit-appearance: button;
+  appearance: button;
+  border: none;
+  box-sizing: border-box;
+  cursor: pointer; }
+input[type="submit"]::-webkit-search-decoration,
+input[type="button"]::-webkit-search-decoration {
+  display: none; }
+input[type="submit"]::focus,
+input[type="button"]::focus {
+  outline-offset: -2px; }
+
+html {
+  font-size: 62.5%; }
+
+body {
+  margin: 0;
+  border: 0;
+  color: #333;
+  font-family: 'Noto Sans JP','ヒラギノ角ゴシック','Hiragino Sans','Hiragino Kaku Gothic ProN','ヒラギノ角ゴ ProN W3','メイリオ', Meiryo,'Meiryo UI',YuGothic,'Yu Gothic','Yu Gothic UI',sans-serif;
+  font-weight: 300;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  outline: 0;
+  overflow-x: hidden; }
+
+a {
+  color: inherit;
+  text-decoration: none; }
+  a:hover {
+    color: inherit;
+    text-decoration: none; }
+
+p:empty {display: none;}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: top; }
+
+.miha-travel-header {
+  width: 100%;
+  background-color: #009900;
+  position: fixed;
+  height: 64px;
+  z-index: 100; }
+  .miha-travel-header__inner {
+    height: 100%;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; }
+  .miha-travel-header__logo {
+    width: 140px; }
+    .miha-travel-header__logo a {
+      display: block; }
+    .miha-travel-header__logo img {
+      vertical-align: top; }
+  .miha-travel-header__right {
+    display: flex;
+    align-items: center;
+    color: #fff; }
+  .miha-travel-header__login {
+    width: 120px; }
+    .miha-travel-header__login a {
+      display: block;
+      text-align: center;
+      padding: 1rem;
+      border: 1px solid #fff; 
+      border-radius: 50px;}
+      .miha-travel-header__login a:hover {
+        background-color: #fff;
+        color: #009900; }
+
+.miha-travel-mv {
+  background-color: #fafaf3; }
+  .miha-travel-mv__inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding-top: 8.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end; }
+  .miha-travel-mv__img-1 {
+    max-width: 510px;
+    margin: 0 2rem .5rem 0; }
+  .miha-travel-mv__img-2 {
+    max-width: 362px; }
+
+.miha-travel-menu {
+  max-width: 1120px;
+  margin: 0 auto; }
+  .miha-travel-menu__inner {
+    display: flex;
+    justify-content: center; }
+  .miha-travel-menu__list {
+    width: 373px; }
+    .miha-travel-menu__list a {
+      display: block;
+      text-align: center;
+      padding: 2.3rem;
+      font-size: 1.8rem;
+      color: #000; }
+    .miha-travel-menu__list a:hover {
+      background-color: #009900;
+      color: #fff; }
+      .miha-travel-menu__list a:hover span {
+        background: url("/images/logouttop/miha-travel/arrow-down_w@2x.png") no-repeat center right / 20px auto; }
+    .miha-travel-menu__list span {
+      background: url("/images/logouttop/miha-travel/arrow-down_b@2x.png") no-repeat center right / 20px auto;
+      padding-right: 3.1rem;
+      font-weight: bold; }
+
+.miha-travel-pr {
+  max-width: 1120px;
+  margin: 6.2rem auto 3.3rem; }
+  .miha-travel-pr__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 6.2rem;
+    position: relative;
+    color: #000; }
+    .miha-travel-pr__h:before {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #009900; }
+  .miha-travel-pr__title {
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1.4rem; }
+  .miha-travel-pr__text {
+    font-size: 1.8rem;
+    text-align: center;
+    line-height: 1.33;
+    margin-bottom: 12.4rem; }
+  .miha-travel-pr__chart {
+    text-align: center; }
+  .miha-travel-pr__point {
+    display: flex;
+    justify-content: space-between; }
+    .miha-travel-pr__point__img {
+      width: 360px; }
+      .miha-travel-pr__point__img + .miha-travel-pr__point__img {
+        margin-left: 1rem; }
+  .miha-travel-pr__notes {
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin: 7.2rem auto 5.8rem; }
+  .miha-travel-pr__memo {
+    display: flex;
+    justify-content: flex-end;
+    align-items: baseline;
+    margin: 2rem 4.6rem 0 0;
+    font-size: 1rem;
+    line-height: 1.3; }
+    .miha-travel-pr__memo__text + .miha-travel-pr__memo__text {
+      margin-left: 0rem; }
+    .miha-travel-pr__memo__text {
+      width: 180px;
+      display: flex;
+      flex-wrap: wrap; }
+      .miha-travel-pr__memo__text span {
+        width: 54px;
+        display: block; }
+
+.miha-travel-case {
+  background-color: #fafaf3;
+  padding: 6.2rem 0 6.7rem; }
+  .miha-travel-case__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10.8rem;
+    position: relative;
+    color: #000; }
+    .miha-travel-case__h:before {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #009900; }
+  .miha-travel-case__pic {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1000px;
+    margin: 0 auto; }
+    .miha-travel-case__pic__box {
+      width: 312px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center; }
+    .miha-travel-case__pic__box + .miha-travel-case__pic__box {
+      margin-left: 2.4rem; }
+    .miha-travel-case__pic__img {
+      width: 156px;
+      margin: 0 auto 1.7rem; }
+    .miha-travel-case__pic__text {
+      width: 260px;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #000;
+      text-align: center;
+      line-height: 1.33; }
+
+.miha-travel-function {
+  padding: 10rem 0 10rem; }
+  .miha-travel-function__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 9.4rem;
+    position: relative;
+    color: #000; }
+    .miha-travel-function__h:before {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #009900; }
+  .miha-travel-function__list {
+    max-width: 1128px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap; }
+  .miha-travel-function__icon {
+    width: 180px;
+    height: 180px;
+    border: 3px solid #009900;
+    border-radius: 20px;
+    padding: 2.1rem 0 3rem;
+    margin: .4rem; }
+    .miha-travel-function__icon--1 {
+      background: url("/images/logouttop/miha-travel/function_1@2x.png") no-repeat center top 83px / 30px auto; }
+    .miha-travel-function__icon--2 {
+      background: url("/images/logouttop/miha-travel/function_2@2x.png") no-repeat center top 84px / 30px auto; }
+    .miha-travel-function__icon--3 {
+      background: url("/images/logouttop/miha-travel/function_3@2x.png") no-repeat center top 83px / 30px auto; }
+    .miha-travel-function__icon--4 {
+      background: url("/images/logouttop/miha-travel/function_4@2x.png") no-repeat center top 84px / 30px auto; }
+    .miha-travel-function__icon--5 {
+      background: url("/images/logouttop/miha-travel/function_5@2x.png") no-repeat center top 83px / 26px auto; }
+    .miha-travel-function__icon--6 {
+      background: url("/images/logouttop/miha-travel/function_6@2x.png") no-repeat center top 86px / 24px auto; }
+    .miha-travel-function__icon__top {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #666;
+      line-height: 1.43;
+      text-align: center;
+      margin-bottom: 7rem; }
+    .miha-travel-function__icon__main {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #009900;
+      letter-spacing: 3px;
+      text-align: center; }
+      .miha-travel-function__icon__main--ls {
+        letter-spacing: -2px; }
+
+.miha-travel-influencer {
+  max-width: 1140px;
+  margin: 0 auto 6.3rem; }
+  .miha-travel-influencer__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 5.2rem;
+    position: relative;
+    color: #000; }
+    .miha-travel-influencer__h:before {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #009900; }
+  .miha-travel-influencer__flex {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; }
+  .miha-travel-influencer__box {
+    background-color: #fafaf3;
+    border-radius: 8px;
+    padding: 2.9rem 3.6rem 3.3rem;
+    margin: 1rem; }
+    .miha-travel-influencer__box + .miha-travel-influencer__box {
+      margin-top: 3.9rem; }
+  .miha-travel-influencer__title {
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin-bottom: 2.9rem;
+    text-align: center; }
+  .miha-travel-influencer__inner {
+    display: flex;
+    justify-content: center; }
+    .miha-travel-influencer__inner + .miha-travel-influencer__inner {
+      margin-top: 2rem; }
+  .miha-travel-influencer__link {
+    background-color: #fff;
+    line-height: 1; }
+    .miha-travel-influencer__link + .miha-travel-influencer__link {
+      margin-left: 2rem; }
+    .miha-travel-influencer__link a {
+      display: block;
+      padding: .6rem 0; }
+      .miha-travel-influencer__link a:hover {
+        border: 1px solid #009900;
+        margin: -.1rem; }
+  .miha-travel-influencer__link__name {
+    font-size: 1.2rem;
+    padding: 0 .6rem;
+    margin-bottom: .3rem;
+    font-weight: bold; }
+  .miha-travel-influencer__link__name2 {
+    font-size: 1.2rem;
+    padding: 0 .6rem .6rem;
+    margin-bottom: .6rem;
+    border-bottom: 1px solid #f6f6f6; }
+  .miha-travel-influencer__link__pic {
+    padding: 0 .6rem; }
+  .miha-travel-influencer__link__icon {
+    padding: 0 .6rem;
+    margin-top: .6rem; }
+
+.miha-travel-contact-link {
+  background-color: #009900; }
+  .miha-travel-contact-link__inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 4rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff; }
+  .miha-travel-contact-link__box {
+    margin-right: 1rem; }
+  .miha-travel-contact-link__title {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 2.4rem;
+    line-height: 1; }
+  .miha-travel-contact-link__text {
+    font-size: 2.2rem;
+    font-weight: bold; }
+  .miha-travel-contact-link__btn {
+    background: #fff;
+    width: 390px;
+    border-radius: 8px;
+    color: #009900;
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 2rem 2rem 2rem 2rem;
+    line-height: 1.14; }
+
+.miha-travel-feature {
+  padding-top: 0rem; }
+  .miha-travel-feature__text {
+    font-size: 3.8rem;
+    color: #000;
+    line-height: 1.37;
+    margin-bottom: 9.2rem;
+    text-align: center; }
+  .miha-travel-feature__box {
+    display: flex;
+    justify-content: center;
+    max-width: 1120px;
+    margin: 0 auto 7rem; }
+  .miha-travel-feature__img {
+    max-width: 520px;
+    order: 1;
+    margin: 0 5rem; }
+  .miha-travel-feature__explanation {
+    max-width: 540px;
+    order: 2;
+    margin: 0 5rem; }
+   .miha-travel-feature__box:nth-child(even) .miha-travel-feature__explanation {
+      order: 0; }
+    .miha-travel-feature__explanation__number {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 2.4rem;
+      background-color: #009900;
+      color: #fff;
+      border-radius: 50% 50% 0 50%;
+      font-size: 1.2rem;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1;
+      padding: 4rem 0 1rem; }
+      .miha-travel-feature__explanation__number.search {
+        background: #009900 url("/images/logouttop/miha-travel/shape@2x.png") no-repeat top 15px center / 21px auto; }
+      .miha-travel-feature__explanation__number.recruitment {
+        background: #009900 url("/images/logouttop/miha-travel/recruitment@2x.png") no-repeat top 15px center / 21px auto; }
+      .miha-travel-feature__explanation__number.examination {
+        background: #009900 url("/images/logouttop/miha-travel/examination@2x.png") no-repeat top 15px center / 21px auto; }
+      .miha-travel-feature__explanation__number.dm {
+        background: #009900 url("/images/logouttop/miha-travel/dm@2x.png") no-repeat top 15px center / 21px auto; }
+      .miha-travel-feature__explanation__number.payment {
+        background: #009900 url("/images/logouttop/miha-travel/payment@2x.png") no-repeat top 15px center / 18px auto; }
+    .miha-travel-feature__explanation__title {
+      color: #009900;
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-bottom: 2.4rem; }
+    .miha-travel-feature__explanation__text {
+      font-size: 1.8rem;
+      line-height: 1.67; }
+
+.miha-travel-green {
+  background-color: #fafaf3;
+  padding: 4.2rem 1rem 3rem;
+  margin-bottom: 12rem;
+  position: relative; }
+  .miha-travel-green:before {
+    content: '';
+    display: block;
+    position: absolute;
+    bottom: -52px;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 53px 90px 0 90px;
+    border-color: #fafaf3 transparent transparent transparent; }
+  .miha-travel-green__title {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 7rem;
+    position: relative;
+    color: #000; }
+    .miha-travel-green__title:before {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #009900; }
+  .miha-travel-green__pic {
+    text-align: center; }
+
+.miha-travel-price {
+  background-color: #f3f3f3;
+  padding: 7.6rem 0 5.1rem; }
+  .miha-travel-price__inner {
+    max-width: 1120px;
+    margin: 0 auto; }
+  .miha-travel-price__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 7.5rem;
+    position: relative;
+    color: #000; }
+    .miha-travel-price__h:before {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #009900; }
+  .miha-travel-price__top-text {
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1.4rem; }
+  .miha-travel-price__bottom-text {
+    font-size: 1.8rem;
+    text-align: center;
+    line-height: 1.33;
+    margin-bottom: 2.4rem; }
+  .miha-travel-price__wrap {
+    max-width: 680px;
+    margin: 0 auto 3.7rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; }
+  .miha-travel-price__green {
+    width: 300px;
+    background-color: #009900;
+    color: #fff;
+    border-radius: 7px;
+    text-align: center;
+    padding: 1.8rem 1rem 4rem; }
+    .miha-travel-price__green__top {
+      font-size: 1.9rem;
+      font-weight: bold;
+      margin-bottom: 1.1rem;
+      line-height: 1; }
+    .miha-travel-price__green__bottom {
+      font-size: 1.9rem;
+      font-weight: bold;
+      line-height: 1;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 6px; }
+      .miha-travel-price__green__bottom__big {
+        font-size: 3.3rem;
+        font-weight: bold; }
+  .miha-travel-price__plus {
+    font-size: 4rem;
+    font-weight: bold; }
+  .miha-travel-price__example-text {
+    text-align: center;
+    font-size: 1.8rem;
+    line-height: 1.33;
+    margin-bottom: 3.3rem; }
+    .miha-travel-price__example-text__bold {
+      font-weight: bold; }
+  .miha-travel-price__note {
+    background-color: #fff;
+    padding: 2.4rem 3.3rem;
+    font-size: 1.8rem; }
+    .miha-travel-price__note__title {
+      font-weight: bold;
+      margin-bottom: .5rem; }
+    .miha-travel-price__note__text {
+      position: relative;
+      margin: 0 0 .5rem 1.8rem;
+      font-weight: bold; }
+      .miha-travel-price__note__text:before {
+        content: "・";
+        position: absolute;
+        left: -1.8rem; }
+.miha-travel-price__note__text.hide-dot:before {
+  display: none;
+}
+
+.miha-travel-flow {
+  padding: 13.3rem 0 12.2rem; }
+  .miha-travel-flow__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 5.5rem;
+    position: relative;
+    color: #000; }
+    .miha-travel-flow__h:before {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #009900; }
+  .miha-travel-flow__text {
+    font-size: 2.2rem;
+    font-weight: bold;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 3.9rem; }
+  .miha-travel-flow__table {
+    max-width: 1120px;
+    margin: 0 auto; }
+  .miha-travel-flow__th {
+    background-color: #ebf2d7;
+    padding: .8rem 1.8rem;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin-bottom: 1.8rem; }
+  .miha-travel-flow__td {
+    margin: 0 0 3.8rem 1.8rem;
+    padding-bottom: 6.4rem;
+    font-size: 1.8rem;
+    background: url("/images/logouttop/miha-travel/arrow-down@2x.png") no-repeat bottom center / 40px auto; }
+    .miha-travel-flow__td:last-child {
+      background: none;
+      padding-bottom: 0;
+      margin-bottom: 0; }
+
+.miha-travel-cloudcasting {
+  background-color: #f6f4f4; }
+  .miha-travel-cloudcasting__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 4rem 0 3.2rem; }
+  .miha-travel-cloudcasting__title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 4rem; }
+  .miha-travel-cloudcasting__h {
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 1rem; }
+  .miha-travel-cloudcasting__top {
+    display: flex;
+    align-items: center;
+    padding: 3.5rem 0 4rem; }
+    .miha-travel-cloudcasting__top__pic {
+      width: 180px;
+      margin: 0 6rem 0 2rem; }
+    .miha-travel-cloudcasting__top__text {
+      font-size: 1.2rem;
+      line-height: 1.67; }
+  .miha-travel-cloudcasting__bottom {
+    margin: 1.8rem 2rem;
+    font-size: 1.2rem;
+    line-height: 1.67; }
+  .miha-travel-cloudcasting__box {
+    display: flex;
+    justify-content: space-between; }
+  .miha-travel-cloudcasting__list {
+    width: calc((100% / 3) - .8rem);
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 2rem; }
+    .miha-travel-cloudcasting__list__title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-bottom: 1rem; }
+    .miha-travel-cloudcasting__list__text {
+      font-size: 1.2rem;
+      line-height: 1.67; }
+
+.miha-travel-footer {
+  background-color: #333;
+  padding: 2.6rem 0 .9rem; }
+  .miha-travel-footer__link-wrap {
+    display: flex;
+    justify-content: center;
+    color: #fff;
+    margin-bottom: 2.1rem; }
+    .miha-travel-footer__link-wrap__link {
+      line-height: 1;
+      border-right: 1px solid #fff;
+      margin-right: 1rem;
+      padding-right: 1rem; }
+      .miha-travel-footer__link-wrap__link:last-child {
+        border-right: none;
+        margin-right: 0;
+        padding-right: 0; }
+  .miha-travel-footer__logo {
+    width: 180px;
+    margin: 0 auto .4rem; }
+  .miha-travel-footer small {
+    display: block;
+    font-size: 1rem;
+    text-align: center;
+    color: #fff; }
+
+.miha-travel-gototop {
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 50%;
+  background: #fff url("/images/logouttop/miha-travel/icon_pagetop@2x.png") no-repeat center/2rem auto;
+  opacity: 1;
+  position: fixed;
+  transition-property: opacity, pointer-events;
+  transition-duration: 0.4s;
+  bottom: 2.2rem;
+  right: 2.2rem;
+  z-index: 100;
+  box-shadow: 0 0 10px rgb(0 0 0 / 12%); }
+  .miha-travel-gototop.hidden {
+    opacity: 0;
+    pointer-events: none; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .miha-travel-header__login {
+    width: 95px; }
+    .miha-travel-header__login a {
+      padding: .5rem; }
+
+  .miha-travel-mv__inner {
+    display: block;
+    padding: 8.2rem 0 0; }
+  .miha-travel-mv__img-1 {
+    max-width: 540px;
+    margin: 0 auto 3.6rem;
+    padding: 0 1.5rem; }
+  .miha-travel-mv__img-2 {
+    max-width: 362px;
+    margin: 0 auto; }
+
+  .miha-travel-menu__inner {
+    display: block; }
+    .miha-travel-menu__list {
+      width: 100%; }
+      .miha-travel-menu__list a {
+        padding: 1.6rem; }
+
+  .miha-travel-pr {
+    padding: 0 1.2rem;
+    margin: 3rem auto 3.8rem; }
+    .miha-travel-pr__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem;
+      line-height: 1.2; }
+      .miha-travel-pr__h:before {
+        width: 66px;
+        bottom: -24px;
+        height: 2px;
+        left: calc(50% - 33px); }
+    .miha-travel-pr__title {
+      font-size: 1.8rem;
+      margin-bottom: 1rem; }
+    .miha-travel-pr__text {
+      font-size: 1.4rem;
+      margin-bottom: 8rem; }
+    .miha-travel-pr__point {
+      flex-wrap: wrap;
+      max-width: 548px;
+      margin: 0 auto;
+      justify-content: center; }
+      .miha-travel-pr__point__img {
+        max-width: 360px;
+        width: 100%;
+        margin: .6rem 0; }
+        .miha-travel-pr__point__img + .miha-travel-pr__point__img {
+          margin-left: 0; }
+    .miha-travel-pr__notes {
+      margin: 4rem auto 3rem; }
+    .miha-travel-pr__memo {
+      justify-content: center;
+      margin: 2rem 0 0 0;
+      line-height: 2.17; }
+      .miha-travel-pr__memo__text + .miha-travel-pr__memo__text {
+        margin-left: 0rem; }
+
+   .miha-travel-case {
+    padding: 4rem 1.2rem 6rem; }
+     .miha-travel-case__h {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 9rem; }
+      .miha-travel-case__h:before {
+        width: 66px;
+        bottom: -24px;
+        height: 2px;
+        left: calc(50% - 33px); }
+    .miha-travel-case__pic {
+      flex-wrap: wrap;
+      justify-content: center; }
+      .miha-travel-case__pic__box {
+        width: calc((100% / 3) - 2rem); }
+        .miha-travel-case__pic__box + .miha-travel-case__pic__box {
+          margin-left: 2rem; }
+      .miha-travel-case__pic__text {
+        width: 100%;
+        font-size: 1.5rem; }
+      .miha-travel-case__pic__img {
+        width: 100%;
+        text-align: center; }
+        .miha-travel-case__pic__img img {
+          width: 156px; }
+
+  .miha-travel-function {
+    padding: 4rem 1.2rem 0; }
+    .miha-travel-function__h {
+      font-size: 2.5rem;
+      line-height: 1.2;
+      margin-bottom: 8rem; }
+      .miha-travel-function__h:before {
+        width: 66px;
+        bottom: -24px;
+        height: 2px;
+        left: calc(50% - 33px); }
+    .miha-travel-function__list {
+      margin-bottom: 5.4rem; }
+      .miha-travel-function__icon {
+        width: 165px;
+        height: 165px; }
+        .miha-travel-function__icon--1 {
+          background-position: center top 78px; }
+        .miha-travel-function__icon--2 {
+          background-position: center top 78px; }
+        .miha-travel-function__icon--3 {
+          background-position: center top 78px; }
+        .miha-travel-function__icon--4 {
+          background-position: center top 79px; }
+        .miha-travel-function__icon--5 {
+          background-position: center top 78px; }
+        .miha-travel-function__icon--6 {
+          background-position: center top 79px; }
+      .miha-travel-function__icon__top {
+        margin-bottom: 6rem; }
+
+  .miha-travel-influencer {
+    margin: 6rem auto 3rem; }
+    .miha-travel-influencer__h {
+      font-size: 2.5rem;
+      margin-bottom: 8rem; }
+      .miha-travel-influencer__h:before {
+        width: 66px;
+        bottom: -24px;
+        height: 2px;
+        left: calc(50% - 33px); }
+    .miha-travel-influencer__flex {
+      margin: 0 1rem; }
+    .miha-travel-influencer__box {
+      padding: 2rem 0 1rem 2rem;
+      width: 100%;
+      margin: 0 0 2rem; }
+      .miha-travel-influencer__box + .miha-travel-influencer__box {
+        margin-top: 0; }
+    .miha-travel-influencer__title {
+      font-size: 1.8rem;
+      margin-bottom: 1rem; }
+    .miha-travel-influencer__inner {
+      flex-wrap: wrap; }
+      .miha-travel-influencer__inner + .miha-travel-influencer__inner {
+        margin-top: 0; }
+    .miha-travel-influencer__link {
+      width: calc((100% / 3) - 2rem );
+      max-width: 158px;
+      margin: 1rem 2rem; }
+      .miha-travel-influencer__link:first-child {
+        margin-left: 0; }
+      .miha-travel-influencer__link + .miha-travel-influencer__link {
+        margin-left: 0; }
+    .miha-travel-influencer__link__name,
+    .miha-travel-influencer__link__name2 {
+      font-size: 1rem; }
+
+  .miha-travel-contact-link__inner {
+    padding: 3rem 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center; }
+  .miha-travel-contact-link__title {
+    font-size: 2.2rem;
+    text-align: center;
+    line-height: 1.5; }
+  .miha-travel-contact-link__text {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 2.5rem; }
+  .miha-travel-contact-link__btn {
+    margin: 0 auto;
+    font-size: 2rem;
+    padding: 1.8rem;
+    background-image: none; }
+
+  .miha-travel-feature  {
+    position: relative; }
+    .miha-travel-feature__text {
+      font-size: 2.5rem;
+      margin-bottom: 4.7rem;
+      padding: 0 1.2rem; }
+    .miha-travel-feature__box {
+      max-width: 544px;
+      flex-wrap: wrap;
+      padding: 0 1.2rem;
+      margin: 0 auto 2.7rem; }
+      .miha-travel-feature__box .miha-travel-feature__explanation {
+        order: 0; }
+    .miha-travel-feature__explanation {
+      margin: 0; }
+
+  .miha-travel-green {
+    padding: 3.6rem 1.2rem 5rem;
+    margin-bottom: 10rem; }
+    .miha-travel-green__title {
+      font-size: 2.5rem;
+      line-height: 1; }
+    .miha-travel-green__pic img {
+      max-width: 520px;
+      width: 100%;
+      text-align: center; }
+
+  .miha-travel-price {
+    padding: 5rem 0 4rem; }
+    .miha-travel-price__inner {
+      padding: 0 1.2rem; }
+    .miha-travel-price__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem; }
+      .miha-travel-price__h:before {
+        width: 66px;
+        bottom: -15px;
+        height: 2px;
+        left: calc(50% - 33px); }
+    .miha-travel-price__top-text {
+      font-size: 1.8rem;
+      margin-bottom: 1rem; }
+    .miha-travel-price__bottom-text {
+      font-size: 1.4rem;
+      margin-bottom: 3.1rem; }
+    .miha-travel-price__wrap {
+      margin-bottom: 3.1rem; }
+    .miha-travel-price__green {
+      padding: 1.2rem .6rem 2rem; }
+      .miha-travel-price__green__top {
+        font-size: 1.2rem;
+        margin-bottom: .7rem; }
+      .miha-travel-price__green__bottom {
+        font-size: 1.2rem; }
+        .miha-travel-price__green__bottom__big {
+          font-size: 2.2rem; }
+    .miha-travel-price__plus {
+      font-size: 2.7rem;
+      margin: 0 1rem; }
+    .miha-travel-price__example-text {
+      font-size: 1.4rem;
+      margin-bottom: 3.1rem; }
+    .miha-travel-price__note {
+      padding: 1.5rem;
+      font-size: 1.4rem; }
+
+  .miha-travel-flow {
+    padding: 6rem 1.2rem 5.2rem; }
+    .miha-travel-flow__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem; }
+      .miha-travel-flow__h:before {
+        width: 66px;
+        bottom: -15px;
+        height: 2px;
+        left: calc(50% - 33px); }
+    .miha-travel-flow__text {
+      font-size: 1.8rem;
+      margin-bottom: 4.4rem; }
+    .miha-travel-flow__th {
+      font-size: 1.4rem;
+      padding: .7rem;
+      margin-bottom: .8rem; }
+    .miha-travel-flow__td {
+      font-size: 1.4rem;
+      padding-bottom: 2.7rem;
+      margin: 0 0 1.6rem .7rem;
+      background-size: 2.7rem auto; }
+
+  .miha-travel-cloudcasting__inner {
+    padding: 5.2rem 1.2rem 3rem; }
+  .miha-travel-cloudcasting__title {
+    margin-bottom: 3.1rem; }
+  .miha-travel-cloudcasting__h {
+    padding-bottom: .7rem; }
+  .miha-travel-cloudcasting__top {
+    padding: 2.4rem 0 4.1rem;
+    display: block; }
+    .miha-travel-cloudcasting__top__pic {
+      margin: 0 auto 2.4rem; }
+  .miha-travel-cloudcasting__bottom {
+    margin: 2rem 0; }
+  .miha-travel-cloudcasting__box {
+    flex-wrap: wrap; }
+  .miha-travel-cloudcasting__list {
+    width: 100%;
+    padding: 1.2rem; }
+    .miha-travel-cloudcasting__list + .miha-travel-cloudcasting__list {
+      border-top: none; }
+    .miha-travel-cloudcasting__list__title {
+      margin-bottom: .5rem; }
+
+  .miha-travel-footer {
+    padding: 1.7rem 0 .8rem; }
+    .miha-travel-footer__link-wrap {
+      flex-wrap: wrap;
+      margin-bottom: 1rem; }
+      .miha-travel-footer__link-wrap__link {
+        margin-bottom: 1rem;
+        font-size: 1.2rem; }
+
+  .miha-travel-gototop {
+    display: none; }
+
+}

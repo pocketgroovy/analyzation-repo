@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<!-- Google Tag Manager -->
+		<script>
+				/*<![CDATA[*/
+				(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+					new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+				'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+			})(window,document,'script','dataLayer','GTM-5VZL8HV');
+			/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" />
+		<link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/pre-top-main.css(v=${@environment.getProperty('content.version')})}" />
+
+		<th:block th:include="client/_renewal_201908/parts/index_js :: header-js"></th:block>
+
+		<!-- User Heat Tag -->
+		<script type="text/javascript">
+			(function(add, cla){window['UserHeatTag']=cla;window[cla]=window[cla]||function(){(window[cla].q=window[cla].q||[]).push(arguments)},window[cla].l=1*new Date();var ul=document.createElement('script');var tag = document.getElementsByTagName('script')[0];ul.async=1;ul.src=add;tag.parentNode.insertBefore(ul,tag);})('//uh.nakanohito.jp/uhj2/uh.js', '_uhtracker');_uhtracker({id:'uhG6Ruuqwi'});
+		</script>
+		<!-- End User Heat Tag -->
+	</head>
+	<body ng-controller="HomeIndexController as ctrl" ng-init="ctrl.init()" th:classappend="${isLogin} ? 'logouttop-body--login60' : 'logouttop-body--0'" ng-class="{'scroll-hidden' : ctrl.modalFlag}">
+
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+			height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+
+		<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/pre-top-header-pre-login.html :: header-pre-login"></th:block>
+		<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+		<div class="logouttop-mv">
+			<div class="logouttop-mv__inner">
+				<div class="logouttop-mv__l">
+					<p class="logouttop-mv__sub-text">検索から、発注・契約・支払までワンストップ</p>
+					<p class="logouttop-mv__main-text">キャスティングを、<br />圧倒的に、スマートに。</p>
+					<p class="logouttop-mv__l-img">
+						<img src="/images/logouttop/mv-sab@3x.png" alt="年間成立オファー10,000件超、登録キャスト35,000名超、ご利用事業者15,000社超" width="602" height="109" />
+					</p>
+				</div>
+				<div class="logouttop-mv__r-img">
+					<img src="/images/logouttop/mv-main@3x.png" alt="" width="542" height="366" />
+				</div>
+			</div>
+			<div class="logouttop-mv__flex">
+				<p class="logouttop-mv__btn"><a href="/client/public/register">新規登録</a></p>
+				<p class="logouttop-mv__link pc"><a href="/cast/" target="_blank">キャストとして登録する方はこちら</a></p>
+			</div>
+		</div>
+
+		<div class="logouttop-about">
+			<div class="logouttop-about__inner">
+				<p class="logouttop-about__h">ABOUT</p>
+				<p class="logouttop-about__h-bottom">クラウドキャスティングが選ばれる理由</p>
+				<ul class="logouttop-about__contents pc">
+					<li class="logouttop-about__box">
+						<p class="logouttop-about__num">1</p>
+						<p class="logouttop-about__about">圧倒的<br />キャスト登録数</p>
+						<p class="logouttop-about__img"><img src="/images/logouttop/about-1.svg" alt="" width="182" height="120" /></p>
+						<p class="logouttop-about__text">さまざまな才能を持つキャストが30,000名以上登録</p>
+					</li>
+					<li class="logouttop-about__box">
+						<p class="logouttop-about__num">2</p>
+						<p class="logouttop-about__about">業界最高水準の<br />コストパフォーマンス</p>
+						<p class="logouttop-about__img"><img src="/images/logouttop/about-2.svg" alt="" width="180" height="122" /></p>
+						<p class="logouttop-about__text">出演依頼（オファー登録）は一切無料<br />起用人数に応じたシンプルな料金設定</p>
+					</li>
+					<li class="logouttop-about__box">
+						<p class="logouttop-about__num">3</p>
+						<p class="logouttop-about__about">サイト上で<br />支払・契約を完結</p>
+						<p class="logouttop-about__img"><img src="/images/logouttop/about-3.svg" alt="" width="147" height="140" /></p>
+						<p class="logouttop-about__text">報酬の支払いは弊社が行いますので、源泉徴収などの面倒な事務処理も一切必要ありません。</p>
+					</li>
+				</ul>
+				<ul class="logouttop-about__contents logouttop-slider sp">
+					<li class="logouttop-about__box logouttop-slide-current">
+						<p class="logouttop-about__num">1</p>
+						<p class="logouttop-about__about">圧倒的<br />キャスト登録数</p>
+						<p class="logouttop-about__img"><img src="/images/logouttop/about-1.svg" alt="" width="182" height="120" /></p>
+						<p class="logouttop-about__text">さまざまな才能を持つキャストが30,000名以上登録</p>
+					</li>
+					<li class="logouttop-about__box">
+						<p class="logouttop-about__num">2</p>
+						<p class="logouttop-about__about">業界最高水準の<br />コストパフォーマンス</p>
+						<p class="logouttop-about__img"><img src="/images/logouttop/about-2.svg" alt="" width="180" height="122" /></p>
+						<p class="logouttop-about__text">出演依頼（オファー登録）は一切無料<br />起用人数に応じたシンプルな料金設定</p>
+					</li>
+					<li class="logouttop-about__box">
+						<p class="logouttop-about__num">3</p>
+						<p class="logouttop-about__about">サイト上で<br />支払・契約を完結</p>
+						<p class="logouttop-about__img"><img src="/images/logouttop/about-3.svg" alt="" width="147" height="140" /></p>
+						<p class="logouttop-about__text">報酬の支払いは弊社が行いますので、源泉徴収などの面倒な事務処理も一切必要ありません。</p>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="logouttop-registration">
+			<div class="logouttop-registration__inner">
+				<p class="logouttop-registration__h">REGISTRATION</p>
+				<p class="logouttop-registration__h-bottom">たった1分！今すぐご登録ください</p>
+				<p class="logouttop-registration__btn"><a href="/client/public/register">新規登録</a></p>
+			</div>
+			<p class="logouttop-registration__link"><a href="#logouttop-tel">お電話でもご相談いただけます</a></p>
+		</div>
+
+		<div class="logouttop-case">
+			<div class="logouttop-case__top">
+				<p class="logouttop-case__h">CASE</p>
+				<!--
+				<p class="logouttop-case__h-bottom">事例紹介</p>
+				-->
+			</div>
+
+			<!--
+			<div class="logouttop-case__green">
+				<p class="logouttop-case__h2">現在公開中のオファー</p>
+				<ul class="logouttop-case__category logouttop-slider">
+					<li class="logouttop-case__category__list logouttop-slide-current">
+						<img src="/images/logouttop/case-photographing.svg" alt="" width="148" height="90">
+						<p class="logouttop-case__category__h">撮影 / 収録</p>
+						<p class="logouttop-case__category__text">adminで設定する事例紹介。オファータイトルがここに出ます。リンクなし。縦幅はテキスト量により可変。最大文字数100文字</p>
+					</li>
+					<li class="logouttop-case__category__list">
+						<img src="/images/logouttop/case-sns.svg" alt="" width="148" height="90">
+						<p class="logouttop-case__category__h">SNS投稿</p>
+						<p class="logouttop-case__category__text">adminで設定する事例紹介。オファータイトルがここに出ます。リンクなし。縦幅はテキスト量により可変。最大文字数100文字</p>
+					</li>
+					<li class="logouttop-case__category__list">
+						<img src="/images/logouttop/case-cm.svg" alt="" width="148" height="90">
+						<p class="logouttop-case__category__h">CM契約</p>
+						<p class="logouttop-case__category__text">adminで設定する事例紹介。オファータイトルがここに出ます。リンクなし。縦幅はテキスト量により可変。最大文字数100文字</p>
+					</li>
+					<li class="logouttop-case__category__list">
+						<img src="/images/logouttop/case-writing.svg" alt="" width="148" height="90">
+						<p class="logouttop-case__category__h">ライティング</p>
+						<p class="logouttop-case__category__text">adminで設定する事例紹介。オファータイトルがここに出ます。リンクなし。縦幅はテキスト量により可変。最大文字数100文字</p>
+					</li>
+					<li class="logouttop-case__category__list">
+						<img src="/images/logouttop/case-event.svg" alt="" width="148" height="90">
+						<p class="logouttop-case__category__h">イベント出演/登壇</p>
+						<p class="logouttop-case__category__text">adminで設定する事例紹介。オファータイトルがここに出ます。リンクなし。縦幅はテキスト量により可変。最大文字数100文字</p>
+					</li>
+					<li class="logouttop-case__category__list">
+						<img src="/images/logouttop/case-music.svg" alt="" width="148" height="90">
+						<p class="logouttop-case__category__h">楽曲制作</p>
+						<p class="logouttop-case__category__text">adminで設定する事例紹介。オファータイトルがここに出ます。リンクなし。縦幅はテキスト量により可変。最大文字数100文字</p>
+					</li>
+					<li class="logouttop-case__category__list">
+						<img src="/images/logouttop/case-audition.svg" alt="" width="148" height="90">
+						<p class="logouttop-case__category__h">オーディション</p>
+						<p class="logouttop-case__category__text">adminで設定する事例紹介。オファータイトルがここに出ます。リンクなし。縦幅はテキスト量により可変。最大文字数100文字</p>
+					</li>
+					<li class="logouttop-case__category__list">
+						<img src="/images/logouttop/case-other.svg" alt="" width="148" height="90">
+						<p class="logouttop-case__category__h">その他</p>
+						<p class="logouttop-case__category__text">adminで設定する事例紹介。オファータイトルがここに出ます。リンクなし。縦幅はテキスト量により可変。最大文字数100文字</p>
+					</li>
+				</ul>
+			</div>
+			-->
+			<div class="logouttop-case__white">
+				<p class="logouttop-case__h2 logouttop-case__h2--black">取組事例</p>
+				<ul class="logouttop-case__contents pc">
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-01@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">SNSプロモーション</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">レノボ・ジャパン合同会社</p>
+						<p class="logouttop-case__contents__text">Z世代・学生・新社会人から人気の高い平成フラミンゴさんなどをキャスティング！TikTokでの製品紹介動画を投稿！</p>
+					</li>
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-02@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">イメージ契約</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">北海道別海町</p>
+						<p class="logouttop-case__contents__text">ふるさと納税・返礼品のイメージキャラクターに井戸田潤さんなど、複数のタレントやインフルエンサーをキャスティング！</p>
+					</li>
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-03@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">オウンドメディア</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">ネスレ日本株式会社</p>
+						<p class="logouttop-case__contents__text">プロモーションターゲットに近いタレントやインフルエンサーを多数キャスティング！マガジンコンテンツを制作＆更新！</p>
+					</li>
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-04@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">YouTubeタイアップ</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">株式会社ローソン</p>
+						<p class="logouttop-case__contents__text">“バズレシピ”でおなじみの料理研究家リュウジさんをキャスティングし、販売商品を使ったレシピをYouTubeで紹介！</p>
+					</li>
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-05@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">イベント出演</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">株式会社ジェイコム湘南・神奈川</p>
+						<p class="logouttop-case__contents__text">横浜DeNAベイスターズの試合の始球式に手越祐也さんをキャスティング！WEB企画とPRでメディアにも多数掲載！</p>
+					</li>
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-06@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">イベント出演</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">大阪ベイタワー合同会社</p>
+						<p class="logouttop-case__contents__text">大ブレイク中の人気お笑いコンビ「ミルクボーイ」をキャスティング！施設利用のお客さま限定のイベントを実施！</p>
+					</li>
+				</ul>
+				<ul class="logouttop-case__contents sp logouttop-slider">
+					<li class="logouttop-case__contents__list logouttop-slide-current">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-01@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">SNSプロモーション</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">レノボ・ジャパン合同会社</p>
+						<p class="logouttop-case__contents__text">Z世代・学生・新社会人から人気の高い平成フラミンゴさんなどをキャスティング！TikTokでの製品紹介動画を投稿！</p>
+					</li>
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-02@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">イメージ契約</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">北海道別海町</p>
+						<p class="logouttop-case__contents__text">ふるさと納税・返礼品のイメージキャラクターに井戸田潤さんなど、複数のタレントやインフルエンサーをキャスティング！</p>
+					</li>
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-03@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">オウンドメディア</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">ネスレ日本株式会社</p>
+						<p class="logouttop-case__contents__text">プロモーションターゲットに近いタレントやインフルエンサーを多数キャスティング！マガジンコンテンツを制作＆更新！</p>
+					</li>
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-04@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">YouTubeタイアップ</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">株式会社ローソン</p>
+						<p class="logouttop-case__contents__text">“バズレシピ”でおなじみの料理研究家リュウジさんをキャスティングし、販売商品を使ったレシピをYouTubeで紹介！</p>
+					</li>
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-05@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">イベント出演</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">株式会社ジェイコム湘南・神奈川</p>
+						<p class="logouttop-case__contents__text">横浜DeNAベイスターズの試合の始球式に手越祐也さんをキャスティング！WEB企画とPRでメディアにも多数掲載！</p>
+					</li>
+					<li class="logouttop-case__contents__list">
+						<div class="logouttop-case__contents__pic"><img src="/images/logouttop/case-06@2x.png" alt="" width="372" height="224"></div>
+						<p class="logouttop-case__contents__h">イベント出演</p>
+						<p th:if="${isLogin}" class="logouttop-case__contents__h-bottom">大阪ベイタワー合同会社</p>
+						<p class="logouttop-case__contents__text">大ブレイク中の人気お笑いコンビ「ミルクボーイ」をキャスティング！施設利用のお客さま限定のイベントを実施！</p>
+					</li>
+				</ul>
+				<p class="logouttop-case__btn"><a href="https://guide.cloudcasting.jp/category/case/" target="_blank">導入事例一覧を見る</a></p>
+			</div>
+		</div>
+
+		<div class="logouttop-cast">
+			<p class="logouttop-cast__h">CAST</p>
+			<p class="logouttop-cast__h-bottom">登録キャスト</p>
+			<p class="logouttop-cast__num">現在の登録キャスト数：<span th:text="${#numbers.formatInteger(allCastCount, 1, 'COMMA')}"></span>人</p>
+			<p class="logouttop-cast__notes pc">※プロフィール公開/非公開の登録者合計</p>
+			<div class="logouttop-cast__tab">
+				<input id="talent" type="radio" name="logouttop-cast__tab__item" autocomplete="off" checked>
+				<label class="logouttop-cast__tab__item" for="talent" ng-click="ctrl.getCast1()">タレント・芸能人</label>
+				<input id="instagramer" type="radio" name="logouttop-cast__tab__item" autocomplete="off">
+				<label class="logouttop-cast__tab__item" for="instagramer" ng-click="ctrl.getCast2()">インスタグラマー</label>
+				<input id="youtuber" type="radio" name="logouttop-cast__tab__item" autocomplete="off">
+				<label class="logouttop-cast__tab__item" for="youtuber" ng-click="ctrl.getCast3()">YouTuber</label>
+				<div class="logouttop-cast__contents" id="talent">
+					<ul class="logouttop-cast__list">
+						<li class="logouttop-cast__cast-info" ng-repeat="cast in ctrl.cast1">
+							<div class="logouttop-cast__cast-info__img"><div class="logouttop-cast__cast-info__img-bg" style="background-image: url('{{cast.bmsImageHash1}}')"><a ng-href="/profile/{{cast.profileCode}}"></a></div></div>
+							<p class="logouttop-cast__cast-info__name pc">{{cast.name}}</p>
+							<p class="logouttop-cast__cast-info__catch pc">{{cast.catchCopy}}</p>
+						</li>
+					</ul>
+				</div>
+				<div class="logouttop-cast__contents" id="instagramer">
+					<ul class="logouttop-cast__list">
+						<li class="logouttop-cast__cast-info" ng-repeat="cast in ctrl.cast2">
+							<div class="logouttop-cast__cast-info__img"><div class="logouttop-cast__cast-info__img-bg" style="background-image: url('{{cast.bmsImageHash1}}')"><a ng-href="/profile/{{cast.profileCode}}"></a></div></div>
+							<p class="logouttop-cast__cast-info__name pc">{{cast.name}}</p>
+							<p class="logouttop-cast__cast-info__catch pc">{{cast.catchCopy}}</p>
+						</li>
+					</ul>
+				</div>
+				<div class="logouttop-cast__contents" id="youtuber">
+					<ul class="logouttop-cast__list">
+						<li class="logouttop-cast__cast-info" ng-repeat="cast in ctrl.cast3">
+							<div class="logouttop-cast__cast-info__img"><div class="logouttop-cast__cast-info__img-bg" style="background-image: url('{{cast.bmsImageHash1}}')"><a ng-href="/profile/{{cast.profileCode}}"></a></div></div>
+							<p class="logouttop-cast__cast-info__name pc">{{cast.name}}</p>
+							<p class="logouttop-cast__cast-info__catch pc">{{cast.catchCopy}}</p>
+						</li>
+					</ul>
+				</div>
+			</div>
+			<p class="logouttop-cast__text">クラウドキャスティングには、さまざまなスキルを持つ<br class="sp" />タレント・キャストが登録しています。</p>
+			<p class="logouttop-cast__btn"><a href="/client/home/search">キャスト検索</a></p>
+		</div>
+
+		<div class="logouttop-function w1024">
+			<p class="logouttop-function__h">FUNCTIONS</p>
+			<p class="logouttop-function__h-bottom">機能紹介</p>
+			<div class="logouttop-function__inner">
+				<div class="logouttop-function__wrap">
+					<div class="logouttop-function__white logouttop-function__white--1">
+						<p class="logouttop-function__title">SUPPORT</p>
+						<div class="logouttop-function__contents">
+							<p class="logouttop-function__main-text">安心サポート</p>
+							<p class="logouttop-function__sub-text">お電話やメールフォームからお問い合わせいただくと、専門スタッフが丁寧にスピード対応いたします。<br />ご要望に合わせてご提案することも可能です。まずはお気軽にお問い合わせください。</p>
+						</div>
+					</div>
+					<div class="logouttop-function__bg"></div>
+				</div>
+				<div class="logouttop-function__wrap logouttop-function__wrap--r">
+					<div class="logouttop-function__white logouttop-function__white--2">
+						<p class="logouttop-function__title logouttop-function__title--l">TEMPLATE</p>
+						<div class="logouttop-function__contents logouttop-function__contents--l">
+							<p class="logouttop-function__main-text">テンプレート機能</p>
+							<p class="logouttop-function__sub-text">テンプレート機能とは定型の記載内容を文章の雛形としてかんたんにオファーを作成できる機能です。<br />用途に合わせて「SNSでのPR」や「撮影のご依頼」など多数のテンプレートをご用意しております。<br />テンプレート機能をぜひご利用ください。</p>
+						</div>
+					</div>
+					<div class="logouttop-function__bg logouttop-function__bg--r"></div>
+				</div>
+				<div class="logouttop-function__wrap">
+					<div class="logouttop-function__white logouttop-function__white--3">
+						<p class="logouttop-function__title">SEARCH</p>
+						<div class="logouttop-function__contents">
+							<p class="logouttop-function__main-text">充実の検索機能</p>
+							<p class="logouttop-function__sub-text">登録されてる多数のキャストの中から条件に合うキャストを探すことができます。性別に年齢・身長・出身地などのパーソナルな情報から<br />InstagramやYouTbeのフォロワー数などのSNS情報、<br />さらに、年間10,000件以上のオファー実積からオススメのキャストをお選びいただくことも可能です。</p>
+						</div>
+					</div>
+					<div class="logouttop-function__bg"></div>
+				</div>
+				<div class="logouttop-function__wrap logouttop-function__wrap--r">
+					<div class="logouttop-function__white logouttop-function__white--4">
+						<p class="logouttop-function__title logouttop-function__title--l">FAVORITES</p>
+						<div class="logouttop-function__contents logouttop-function__contents--l">
+							<p class="logouttop-function__main-text">お気に入りリスト</p>
+							<p class="logouttop-function__sub-text">クラウドキャスティングに登録されている気になるキャストは「お気に入りリスト」に追加（登録）することで、後からプロフィールの確認や、オファーをまとめて依頼する事もできます。<br />なお、お気に入りリストは他の人には公開されません。 <br /><span>※一括オファーは最大10名まで</span></p>
+						</div>
+					</div>
+					<div class="logouttop-function__bg logouttop-function__bg--r"></div>
+				</div>
+			</div>
+		</div>
+
+		<div class="logouttop-function w1025">
+			<p class="logouttop-function__h">FUNCTIONS</p>
+			<p class="logouttop-function__h-bottom">機能紹介</p>
+			<div class="logouttop-function__inner">
+				<div class="logouttop-function__img"><img src="/images/logouttop/sp-support.svg" width="500" height="179"></div>
+				<div class="logouttop-function__contents">
+					<p class="logouttop-function__main-text">安心サポート</p>
+					<p class="logouttop-function__sub-text">お電話やメールフォームからお問い合わせいただくと、専門スタッフが丁寧にスピード対応いたします。<br />ご要望に合わせてご提案することも可能です。まずはお気軽にお問い合わせください。</p>
+				</div>
+				<div class="logouttop-function__img"><img src="/images/logouttop/sp-template.svg" width="500" height="179"></div>
+				<div class="logouttop-function__contents logouttop-function__contents--l">
+					<p class="logouttop-function__main-text">テンプレート機能</p>
+					<p class="logouttop-function__sub-text">テンプレート機能とは定型の記載内容を文章の雛形としてかんたんにオファーを作成できる機能です。<br />用途に合わせて「SNSでのPR」や「撮影のご依頼」など多数のテンプレートをご用意しております。<br />テンプレート機能をぜひご利用ください。</p>
+				</div>
+				<div class="logouttop-function__img"><img src="/images/logouttop/sp-search.svg" width="500" height="179"></div>
+				<div class="logouttop-function__contents">
+					<p class="logouttop-function__main-text">充実の検索機能</p>
+					<p class="logouttop-function__sub-text">登録されてる多数のキャストの中から条件に合うキャストを探すことができます。性別に年齢・身長・出身地などのパーソナルな情報から<br />InstagramやYouTbeのフォロワー数などのSNS情報、<br />さらに、年間10,000件以上のオファー実積からオススメのキャストをお選びいただくことも可能です。</p>
+				</div>
+				<div class="logouttop-function__img"><img src="/images/logouttop/sp-favorites.svg" width="500" height="179"></div>
+				<div class="logouttop-function__contents logouttop-function__contents--l">
+					<p class="logouttop-function__main-text">お気に入りリスト</p>
+					<p class="logouttop-function__sub-text">クラウドキャスティングに登録されている気になるキャストは「お気に入りリスト」に追加（登録）することで、後からプロフィールの確認や、オファーをまとめて依頼する事もできます。<br />なお、お気に入りリストは他の人には公開されません。 <br /><span>※一括オファーは最大10名まで</span></p>
+				</div>
+			</div>
+		</div>
+
+		<div class="logouttop-voice">
+			<div class="logouttop-voice__inner">
+				<p class="logouttop-voice__h">VOICE</p>
+				<p class="logouttop-voice__h-bottom">ご利用者の声</p>
+				<div class="logouttop-voice__flex pc">
+					<div class="logouttop-voice__box">
+						<p class="logouttop-voice__text">Instagram PR投稿</p>
+						<p class="logouttop-voice__img"><img src="/images/logouttop/voice-1.svg" width="115" height="115"></p>
+						<p class="logouttop-voice__comment">商品についての説明を明確に記載いただいたり、イメージにあった可愛い写真を投稿いただけて満足です。</p>
+						<p class="logouttop-voice__detail">赤ちゃん向けの商品を紹介してくれるママインスタグラマーを募集。3日間で数十名の応募があり、4名のインスタグラマーを起用して商品をPRいただきました。</p>
+					</div>
+					<div class="logouttop-voice__box">
+						<p class="logouttop-voice__text">イメージ撮影/男女モデル募集</p>
+						<p class="logouttop-voice__img"><img src="/images/logouttop/voice-2.svg" width="115" height="115"></p>
+						<p class="logouttop-voice__comment">最高の笑顔と姿勢でとても素敵な写真を撮ることができました！ありがとうございました。</p>
+						<p class="logouttop-voice__detail">地方撮影のモデルを募集。交通費負担や近隣県からの応募を募るなどの工夫で数十名の応募を獲得。メッセージを使った細やかなやり取りでスムーズに撮影が完了しました。</p>
+					</div>
+					<div class="logouttop-voice__box">
+						<p class="logouttop-voice__text">コンテンツ作成</p>
+						<p class="logouttop-voice__img"><img src="/images/logouttop/voice-3.svg" width="115" height="115"></p>
+						<p class="logouttop-voice__comment">作成いただいたコンテンツはYouTubeの内容もきちんと作りこみがされており、見た職員から好評でした。</p>
+						<p class="logouttop-voice__detail">特定の職業従事者など、ニッチなターゲット層に商品をPRしてくれるYouTuberへ指名オファー。チャンネルでの紹介はもちろん、サイトコンテンツとしても紹介させていただきました。</p>
+					</div>
+				</div>
+				<div class="logouttop-voice__flex sp logouttop-slider">
+					<div class="logouttop-voice__box logouttop-slide-current">
+						<p class="logouttop-voice__text">Instagram PR投稿</p>
+						<p class="logouttop-voice__img"><img src="/images/logouttop/voice-1.svg" width="115" height="115"></p>
+						<p class="logouttop-voice__comment">商品についての説明を明確に記載いただいたり、イメージにあった可愛い写真を投稿いただけて満足です。</p>
+						<p class="logouttop-voice__detail">赤ちゃん向けの商品を紹介してくれるママインスタグラマーを募集。3日間で数十名の応募があり、4名のインスタグラマーを起用して商品をPRいただきました。</p>
+					</div>
+					<div class="logouttop-voice__box">
+						<p class="logouttop-voice__text">イメージ撮影/男女モデル募集</p>
+						<p class="logouttop-voice__img"><img src="/images/logouttop/voice-2.svg" width="115" height="115"></p>
+						<p class="logouttop-voice__comment">最高の笑顔と姿勢でとても素敵な写真を撮ることができました！ありがとうございました。</p>
+						<p class="logouttop-voice__detail">地方撮影のモデルを募集。交通費負担や近隣県からの応募を募るなどの工夫で数十名の応募を獲得。メッセージを使った細やかなやり取りでスムーズに撮影が完了しました。</p>
+					</div>
+					<div class="logouttop-voice__box">
+						<p class="logouttop-voice__text">コンテンツ作成</p>
+						<p class="logouttop-voice__img"><img src="/images/logouttop/voice-3.svg" width="115" height="115"></p>
+						<p class="logouttop-voice__comment">作成いただいたコンテンツはYouTubeの内容もきちんと作りこみがされており、見た職員から好評でした。</p>
+						<p class="logouttop-voice__detail">特定の職業従事者など、ニッチなターゲット層に商品をPRしてくれるYouTuberへ指名オファー。チャンネルでの紹介はもちろん、サイトコンテンツとしても紹介させていただきました。</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="logouttop-achievement">
+			<div class="logouttop-achievement__inner">
+				<p class="logouttop-achievement__h">CUSTOMERS</p>
+				<p class="logouttop-achievement__h-bottom">導入企業例</p>
+				<p class="logouttop-achievement__title"><span>CLIENT</span></p>
+				<p class="logouttop-achievement__img pc"><img src="/images/logouttop/logo_client_group.png" width="1046" height="126"></p>
+				<p class="logouttop-achievement__img sp"><img src="/images/logouttop/logo_client_group_SP.png" width="412" height="182"></p>
+				<p class="logouttop-achievement__title"><span>PRODUCTION</span></p>
+				<p class="logouttop-achievement__img pc"><img src="/images/logouttop/logo_production_group.png" width="931" height="146"></p>
+				<p class="logouttop-achievement__img sp"><img src="/images/logouttop/logo_production_group_SP.png" width="407" height="135"></p>
+				<p class="logouttop-achievement__link"><a href="/collaboration/productionform/productionlist">連携プロダクションを詳しく見る</a></p>
+				<p class="logouttop-achievement__btn"><a href="/collaboration/productionform/">提携プロダクションへのお問い合わせ</a></p>
+			</div>			
+		</div>
+
+		<div class="logouttop-flow">
+			<p class="logouttop-flow__h">FLOW</p>
+			<p class="logouttop-flow__h-bottom">出演依頼の流れ</p>
+			<div class="logouttop-flow__inner">
+				<ul class="logouttop-flow__flow">
+					<li class="logouttop-flow__list">
+						<p class="logouttop-flow__num"><span>01</span></p>
+						<div class="logouttop-flow__r">
+							<p class="logouttop-flow__title">新規登録・ログイン</p>
+							<p class="logouttop-flow__text">まずはクラウドキャスティングのアカウント登録、ログインをお願いします。<br />オファー登録までは一切無料、起用人数に応じたシンプルな料金設定です。</p>
+						</div>
+					</li>
+					<li class="logouttop-flow__list">
+						<p class="logouttop-flow__num logouttop-flow__num--02"><span>02</span></p>
+						<div class="logouttop-flow__r">
+							<p class="logouttop-flow__title">出演依頼（オファー作成）</p>
+							<p class="logouttop-flow__text">登録するさまざまなキャストに簡単にオファーを送ることができます。<br />多数の応募者から選考する募集オファー、または条件に合うキャストに直接依頼する指名オファーの形式で登録し、<br />申請します。</p>
+						</div>
+					</li>
+					<li class="logouttop-flow__list">
+						<p class="logouttop-flow__num logouttop-flow__num--03"><span>03</span></p>
+						<div class="logouttop-flow__r">
+							<p class="logouttop-flow__title">事務局審査</p>
+							<p class="logouttop-flow__text">オファーはクラウドキャスティング利用規約の審査基準に照らし、審査・承認されたもののみが公開されます。<br />オファー作成から運用まで事務局に全てご依頼いただくことも可能です。</p>
+						</div>
+					</li>
+					<li class="logouttop-flow__list">
+						<p class="logouttop-flow__num logouttop-flow__num--04"><span>04</span></p>
+						<div class="logouttop-flow__r">
+							<p class="logouttop-flow__title">キャストの選考</p>
+							<p class="logouttop-flow__text">オファーへの参加を希望するキャストの中から起用者を選定してください。<br />すべての支払はクラウドキャスティングにて一元管理、オファー内で契約を成立・更新することができます。</p>
+						</div>
+					</li>
+					<li class="logouttop-flow__list">
+						<p class="logouttop-flow__num logouttop-flow__num--05"><span>05</span></p>
+						<div class="logouttop-flow__r">
+							<p class="logouttop-flow__title">キャスティング成立</p>
+							<p class="logouttop-flow__text">決済後に、合格者にコンタクトを取ることが事ができます。細かな打ち合わせなどをメッセージで伝えましょう。</p>
+						</div>
+					</li>
+				</ul>
+				<p class="logouttop-flow__link pc"><a href="https://guide.cloudcasting.jp/howtouse/" target="_blank">詳しい「ご利用の流れ」について</a></p>
+				<p class="logouttop-flow__link pc"><a href="https://guide.cloudcasting.jp/charge/" target="_blank">詳しい「ご利用料金」について</a></p>
+			</div>			
+			<p class="logouttop-flow__link sp"><a href="https://guide.cloudcasting.jp/howtouse/" target="_blank">詳しい「ご利用の流れ」について</a></p>
+			<p class="logouttop-flow__link sp"><a href="https://guide.cloudcasting.jp/charge/" target="_blank">詳しい「ご利用料金」について</a></p>
+		</div>
+
+		<div class="logouttop-faq">
+			<p class="logouttop-faq__h">FAQ</p>
+			<p class="logouttop-faq__h-bottom">よくお寄せいただくご質問と<br class="sp" />回答をご紹介します。</p>
+			<div class="logouttop-faq__inner">
+				<div class="logouttop-faq__green">
+					<input id="faq-check1" class="logouttop-faq__check" type="checkbox">
+					<label class="logouttop-faq__label" for="faq-check1">使用できないメールアドレスはありますか？</label>
+					<div class="logouttop-faq__content">
+					  <p class="logouttop-faq__content-text">法人の事業者さまはフリーメールはご利用いただけません。法人アドレスでのご登録が必要です。ご注意ください。</p>
+					</div>
+				</div>
+				<div class="logouttop-faq__green">
+					<input id="faq-check2" class="logouttop-faq__check" type="checkbox">
+					<label class="logouttop-faq__label" for="faq-check2">支払い方法は何がありますか？</label>
+					<div class="logouttop-faq__content">
+					  <p class="logouttop-faq__content-text">クレジットカード決済、請求書払い（マネーフォワード）からご利用いただけます。<br />請求書払いのご利用には、所定の審査が必要となります。</p>
+					  <p class="logouttop-faq__content-link"><a href="https://guide.cloudcasting.jp/howtouse/settlement/" target="_blank">詳しい「お支払い方法」について</a></p>
+					</div>
+				</div>
+				<div class="logouttop-faq__green">
+					<input id="faq-check3" class="logouttop-faq__check" type="checkbox">
+					<label class="logouttop-faq__label" for="faq-check3">あまり詳しいことがわからないのですが大丈夫でしょうか？</label>
+					<div class="logouttop-faq__content">
+					  <p class="logouttop-faq__content-text">問題ございません。お問い合わせいただければ事務局が1からサポートいたします。<br />またインフルエンサーマーケティングにもご活用いただけるお得なパッケージプランなど、オファー作成から運用まで事務局に全てご依頼いただくことも可能です。ぜひご活用ください。</p>
+					  <p class="logouttop-faq__content-link"><a href="https://guide.cloudcasting.jp/document/" target="_blank">おすすめパッケージプラン</a></p>
+					</div>
+				</div>
+				<div class="logouttop-faq__green">
+					<input id="faq-check4" class="logouttop-faq__check" type="checkbox">
+					<label class="logouttop-faq__label" for="faq-check4">インフルエンサーとして登録したいです</label>
+					<div class="logouttop-faq__content">
+					  <p class="logouttop-faq__content-text">キャストとして仕事を受けたい方はこちらからご登録ください。</p>
+					  <p class="logouttop-faq__content-link"><a href="https://cloudcasting.jp/cast/" target="_blank">キャスト登録</a></p>
+					</div>
+				</div>
+				<p class="logouttop-faq__link"><a href="https://guide.cloudcasting.jp/faq/" target="_blank">よくある質問をもっと見る</a></p>
+			</div>
+			<div id="logouttop-tel" class="logouttop-faq__inner-02">
+				<p class="logouttop-faq__tel-h">＼お電話でもご相談いただけます／</p>
+				<div class="logouttop-faq__tel-flex">
+					<p class="logouttop-faq__tel-text">こちらに記載のない内容についてもお気軽にお問い合わせください。<br />ご登録を本格的にご検討の方から、情報収集段階の方まで、幅広くお問い合わせいただいております。<br />専門のスタッフが丁寧にスピード対応いたします。お客さまの要望に合わせてご提案することも可能です。<br />まずはお気軽にお問い合わせください。</p>
+					<div class="logouttop-faq__tel-r">
+						<p class="logouttop-faq__tel-num"><a href="tel:05038164240">050-3816-4240</a></p>
+						<p class="logouttop-faq__tel-bottom">受付時間：10:00-18:00（土日祝休み）</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="logouttop-registration">
+			<div class="logouttop-registration__inner">
+				<p class="logouttop-registration__h">REGISTRATION</p>
+				<p class="logouttop-registration__h-bottom">たった1分！今すぐご登録ください</p>
+				<p class="logouttop-registration__btn"><a href="/client/public/register">新規登録</a></p>
+			</div>
+		</div>
+
+
+		<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+
+		<dir class="logouttop-side-area hidden pc">
+			<div class="logouttop-r-banner">
+				<p class="logouttop-side-btn logouttop-side-btn--yellow"><a href="/client/public/register">新規登録</a></p>
+				<p class="logouttop-side-btn logouttop-side-btn--green"><a href="/contact/">お問い合わせ</a></p>
+			</div>
+			<p class="logouttop__gototop"><a href="#"></a></p>
+		</dir>
+
+		<dir class="logouttop-side-area hidden sp">
+			<p class="logouttop__gototop"><a href="#"></a></p>
+		</dir>
+		<div class="logouttop-r-banner foot_fix_btn sp">
+			<p class="logouttop-side-btn logouttop-side-btn--yellow"><a href="/client/public/register">新規登録</a></p>
+			<p class="logouttop-side-btn logouttop-side-btn--green"><a href="/contact/">お問い合わせ</a></p>
+		</div>
+
+		<th:block th:include="client/_renewal_201908/parts/analytics :: analytics"></th:block>
+
+		<!--    hblab add -->
+		<script th:src="@{/js/jquery/jquery.lazy.js}"></script>
+		<script th:src="@{/js/jquery/jquery.lazy.min.js}"></script>
+		<script>
+			$(function() {
+				$("img.lazy").Lazy({
+					threshold: 100
+				});
+			});
+		</script>
+
+		<script>
+			$(function() {
+			    var startPos = 0,winScrollTop = 0;
+			    $(window).on('scroll',function(){
+			        winScrollTop = $(this).scrollTop();
+			        if (winScrollTop >= startPos) {
+			            $('.foot_fix_btn').addClass('js_hide');
+			        } else {
+			            $('.foot_fix_btn').removeClass('js_hide');
+			        }
+			        startPos = winScrollTop;
+			    });
+			});
+		</script>
+
+		<script src="/js/jquery/lazysizes.min.js" async=""></script>
+		<script src="/webjars/github-com-aFarkas-lazysizes/2.0.7/plugins/unveilhooks/ls.unveilhooks.min.js"></script>
+
+		<script type="text/javascript">
+			$(function() {
+			  $('.logouttop-slider').slick({
+			    autoplay: false,
+			    dots: true,
+			    variableWidth: true,
+			    centerMode: true,
+			    centerPadding: '0',
+			    slidesToShow: 3,
+			    arrows: true,
+				prevArrow: '<div class="logouttop-slide-prev"></div>',
+				nextArrow: '<div class="logouttop-slide-next"></div>',
+				speed: 200,
+				responsive: [
+				{
+			  		breakpoint: 1000,
+			  		settings: {
+			  			slidesToShow: 1
+			  		}
+				}
+				]
+			  });
+			}).on('beforeChange', function(){
+				$('.slick-slide').removeClass('logouttop-slide-current');
+			}).on('afterChange', function(){
+				$('.slick-current').addClass('logouttop-slide-current');
+			});
+		</script>
+
+		<script type="text/javascript">
+		  // スライド
+		  $('.logouttop-slidelist').slick({
+		  	slidesToShow: 4,
+		  	arrow: true,
+		  	autoplay: true,
+		  	autoplaySpeed: 3500,
+		  	dots: true,
+		  	prevArrow: '<div class="slick-prev"></div>',
+		  	nextArrow: '<div class="slick-next"></div>',
+		  	responsive: [
+		  	{
+		  		breakpoint: 1000,
+		  		settings: {
+		  			centerMode: false,
+		  			slidesToShow: 3
+		  		}
+		  	},
+		  	{
+		  		breakpoint: 480,
+		  		settings: {
+		  			centerMode: false,
+		  			slidesToShow: 2
+		  		}
+		  	}
+		  	]
+		  });
+		</script>
+
+		<script type="text/javascript">
+		  $(window).scroll(function () {
+		  	var scrollTop = $(window).scrollTop();
+		  	var spscrollhead = $('.pre-login-top-whitebar--hidden');
+
+		  	if (60 <= scrollTop) {
+		  		spscrollhead.removeClass('pre-login-top-whitebar');
+		  	} else {
+		  		spscrollhead.addClass('pre-login-top-whitebar');
+		  	}
+		  });
+
+		  $(window).scroll(function () {
+		  	var scrollTop = $(window).scrollTop();
+		  	var spscrollhead = $('.pre-login-top-whitebarscroll');
+
+		  	if (60 <= scrollTop) {
+		  		spscrollhead.removeClass('pre-login-top-whitebarscroll--hidden');
+		  	} else {
+		  		spscrollhead.addClass('pre-login-top-whitebarscroll--hidden');
+		  	}
+		  });
+
+		  // スマホハンバーガーメニューボタン周り
+		  $(function(){
+		  	var hbgbtn = $('.pre-login-top-hbgmenu__btn');
+		  	var hbgbg = $('.pre-login-top-hbgmenu__bg');
+		  	var hbgmenu = $('.pre-login-top-hbgmenulist');
+
+		  	hbgbtn.on('click', function(){
+		  		hbgbtn.toggleClass('pre-login-top-hbgmenu__btn--pushed');
+		  		hbgbg.toggleClass('pre-login-top-hbgmenu__bg--on');
+		  		hbgmenu.toggleClass('pre-login-top-hbgmenulist--open');
+		  	});
+		  });
+		  /*]]>*/
+
+		  $(function(){
+		  	var s = $('.pre-login-top--60');
+		  	$(window).scroll(function () {
+		  		if ( $(this).scrollTop() > 1 ) {
+		  			s.addClass('pre-login-top--60--hidden');
+		  		} else {
+		  			s.removeClass('pre-login-top--60--hidden');
+		  		}
+		  	});
+		  });
+
+		  // ページ内スムーススクロール
+		  $('a[href^="#"]').click(function() {
+		  	var speed = 400;
+		  	var href= $(this).attr("href");
+		  	var target = $(href == "#" || href == "" ? 'html' : href);
+		  	var position = target.offset().top - 60;
+		  	$('body,html').animate({scrollTop:position}, speed, 'swing');
+		  	return false;
+		  });
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

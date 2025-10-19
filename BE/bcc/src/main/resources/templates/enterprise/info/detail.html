@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="pagenamejp='お知らせ',pagenameen='INFORMATION'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>お知らせ｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/info-detail.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/notification-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="NotificationController as ctrl" th:attr="ng-init='ctrl.notification='+${notification}">
+		<div class="area-all">
+
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+
+			<div class="area-main">
+				<div class="area-tabarea" style="padding: 3rem 2rem 0;">
+					<ul class="prt-tablist">
+						<li class="prt-tablist__item"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_UPDATE}">更新情報</a></li>
+						<li class="prt-tablist__item current"><a>CCからのお知らせ</a></li>
+					</ul><!-- .prt-tablist -->
+					<div class="notification-detail">
+						<h3 class="notification-detail__h" th:text="${notification.title}">AIによる適正価格が表示されるようになりました！</h3>
+						<div class="notification-detail__headrow">
+							<span class="notification-detail__date" th:text="${#dates.format(notification.startDisplayDatetime,'yyyy/M/d')}">2018/12/18</span>
+							<span class="notification-detail__label" th:text="${T(jp.cloudcasting.bijin.portal.Constants.Notification).GENRE.get(notification.genre)}" th:classappend="${notification.genre == 2 ? 'red' : ''}">お知らせ</span>
+						</div>
+						<div class="notification-detail__thumb">
+							<img th:src="@{/uploaded/notice/{id}/{image}(id=${notification.id},image=${notification.mainImg})}" alt="" />
+						</div>
+						<th:block th:if="${notification.detail}">
+							<th:block th:each="line: ${notification.detail.split('\r\n|\r|\n', -1)}">
+								<p class="notification-detail__text" th:utext="${line}"></p>
+							</th:block>
+						</th:block>
+						<p class="notification-detail__text" th:if="${notification.url != null}">
+							<a class="link" th:href="${notification.url}" target="_blank" th:if="${notification.url != null}" th:text="${notification.url}"></a>
+						</p>
+					</div>
+					<div class="path"></div>
+					<div class="link-container"><a class="info-link" th:href="@{~/enterprise/info}">CCからのお知らせ一覧を見る ≫</a></div>
+				</div><!-- .area-tabarea -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+		</div><!-- .area-all -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

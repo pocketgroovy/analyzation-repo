@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="modal_job_multiple_message_edit">
+<script type="text/ng-template" id="modal_job_multiple_message_edit">
+
+  <div class="area-modal">
+    <a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+
+    <h2 class="area-modal__h">一括メッセージへの編集</h2>
+    
+    <form class="area-groupstatusedit">
+      <div class="area-groupstatusedit__link area-groupstatusedit__link--arrow-rtl"><a href="javascript:void(0);" ng-click="ctrl.openSendMessageModal()">選択画面に戻る</a></div>
+      
+      <h3 class="area-groupstatusedit__h">選択中のキャスト：{{ctrl.selectedSubscribers.length}}名</h3>
+      <ul class="prt-groupstatuscastlist">
+        <li class="prt-groupstatuscastlist__item" id="subscriber_{{subscriber.id}}" ng-repeat="subscriber in ctrl.selectedSubscribers">
+          <div class="prt-groupstatuscastlist__thumb" ng-click="ctrl.removeSelect(subscriber.id)" style="background-image: url({{subscriber.imagePath}})"></div>
+        </li>
+      </ul><!-- .prt-groupstatuscastlist -->
+
+      <!--<div class="area-groupstatusedit__link area-groupstatusedit__link&#45;&#45;link">-->
+        <!--<a href="javascript:void(0);" class="">-->
+          <!--<input id="modalUrlArea" type="text" placeholder="リンクURLを入力" style="display: none;"-->
+              <!--ng-model="ctrl.messageUrl" ng-keypress="ctrl.addUrlMessage($event.keyCode)"/>-->
+        <!--</a>-->
+        <!--<a href="javascript:void(0);" ng-click="ctrl.displayUrlTextArea()">リンクを挿入</a>-->
+      <!--</div>-->
+      
+      <div class="area-groupstatusedit__select">
+        <p class="area-groupstatusedit__select__title">定型文を使用</p>
+        <label for="" class="prt-searchresultpulldown">
+          <select ng-model="ctrl.job.templateType" ng-options="key as value for (key, value) in ctrl.templateType" ng-change="ctrl.templateSelect()" ng-init="ctrl.job.templateType=null">
+            <option value="">-- 選択してください --</option>
+          </select>
+        </label>
+      </div>
+
+      <div>
+        <textarea class="area-groupstatusedit__templatetext" cols="30" rows="10" ng-model="ctrl.allSendMessage" eb-caret="ctrl.messageCaret"
+            th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" placeholder="メッセージを入力してください。">
+        </textarea>
+      </div>
+
+      <div class="prt-groupstatuseditbnr">
+        <div class="prt-groupstatuseditbnr__item">
+        </div>
+        <div class="prt-groupstatuseditbnr__item">
+          <div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--white">
+            <a href="javascript:void(0);" ng-click="ctrl.dismiss()">キャンセル</a>
+          </div>
+          <div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--blue prt-groupstatuseditbnr__bnr--ml2rem">
+            <a href="javascript:void(0);" bootstrap-confirm="ctrl.sendMessage()" confirm-message="メッセージを送信します。よろしいですか？">送信する</a>
+          </div>
+        </div>
+      </div><!-- .prt-groupstatuseditbnr -->
+    </form><!-- .area-groupstatusedit -->
+
+  </div><!-- .area-modal -->
+
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

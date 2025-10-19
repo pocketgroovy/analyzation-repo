@@ -1,0 +1,743 @@
+@charset "utf-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/cast/mypage/profile */
+
+.sidemenu {
+  width: 278px;
+  min-height: 100vh;
+  background-color: #48485a;
+  color: #fff;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 1000; }
+  .sidemenu__inner {
+    height: 100%;
+    padding-bottom: 3rem;
+    overflow: auto; }
+  .sidemenu__head {
+    padding: 1.5rem;
+    display: flex; }
+  .sidemenu__thumb {
+    width: 64px;
+    height: 64px;
+    margin-right: 1.5rem; }
+  .sidemenu__prof {
+    width: calc(100% - 120px);
+    padding-top: 0.5rem; }
+    .sidemenu__prof__name {
+      margin-bottom: 1rem;
+      font-size: 0.875rem; }
+    .sidemenu__prof__id {
+      font-size: 11px; }
+  .sidemenu__close {
+    width: 2rem;
+    padding-left: 1rem;
+    background: url("/images/model/sidemenu_close.png") no-repeat right top/1rem auto; }
+  .sidemenu__url {
+    padding: 0 1rem 1rem; }
+    .sidemenu__url > a {
+      padding: 0.875rem;
+      border: 1px solid #fff;
+      display: block;
+      font-size: 0.875rem;
+      line-height: 1;
+      text-align: center; }
+  .sidemenu__list {
+    border-top: 1px solid #232331; }
+    .sidemenu__list__item {
+      border-bottom: 1px solid #232331;
+      position: relative; }
+      .sidemenu__list__item > a {
+        padding: 1.25rem 6rem 1.25rem 1.5rem;
+        background: url("/images/model/sidemenu_arrow.png") no-repeat right 1.5rem center/1rem auto;
+        display: block;
+        line-height: 1; }
+  .sidemenu__badge {
+    width: 16px;
+    height: 16px;
+    background-color: #da2647;
+    border-radius: 50%;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 10px;
+    position: absolute;
+    top: 50%;
+    right: 4rem;
+    transform: translateY(-50%); }
+  .sidemenu__alert {
+    padding: 1rem;
+    color: #da2647; }
+    .sidemenu__alert > a {
+      padding: 0.8rem 1rem;
+      background-color: #f7d3da;
+      display: block;
+      text-align: center; }
+      .sidemenu__alert > a > span {
+        padding: 1px 0 1px 1.5rem;
+        background: url("/images/model/icon_alert.png") no-repeat left center/auto 1rem;
+        font-size: 0.875rem; }
+
+.mypage-castprof-container {
+  background-color: #fff; }
+  .mypage-castprof-container__inner {
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between; }
+
+.mypage-castprof-main {
+  width: calc(100% - 440px);
+  order: 2;
+  padding: 0 0 2.125rem 0; }
+
+.mypage-castprof-headtab {
+  background-color: #fafaf8;
+  color: #858b94;
+  font-size: 0.875rem;
+  text-align: center;
+  margin-bottom: .56rem;
+  padding-top: 2.625rem; }
+  .mypage-castprof-headtab__flex {
+    display: flex;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 2.25rem; }
+  .mypage-castprof-headtab__text {
+    text-align: center;
+    font-weight: bold;
+    color: #9b9b9b;
+    margin: 0;
+    line-height: 30px; }
+  .mypage-castprof-headtab__btn {
+    width: 240px;
+    padding-right: 1.75rem;
+    position: absolute;
+    right: 0; }
+    .mypage-castprof-headtab__btn a {
+      display: block;
+      padding: .5rem;
+      border: 1px solid #f28300;
+      color: #f28300;
+      background-color: #fff;
+      line-height: 1; }
+      .mypage-castprof-headtab__btn a:hover {
+        background-color: #f28300;
+        color: #fff; }
+  .mypage-castprof-headtab__list {
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    font-size: .875rem;
+    position: relative;
+    text-align: center; }
+    .mypage-castprof-headtab__list::before {
+      content: "";
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background-color: #fdb650; }
+    .mypage-castprof-headtab__list__item {
+      width: 100%;
+      max-width: 160px;
+      background-color: #fff;
+      border-top: 1px solid #f2f2f2;
+      border-left: 1px solid #f2f2f2;
+      border-right: 1px solid #f2f2f2;
+      border-radius: 4px 4px 0 0;
+      position: static;
+      background-color: #f2f2f2;
+      color: #4a4a4a; }
+      .mypage-castprof-headtab__list__item + .mypage-castprof-headtab__list__item {
+        margin-left: .625rem; }
+      .mypage-castprof-headtab__list__item.current {
+        border-width: 1.5px;
+        border-color: #fdb650;
+        background-color: #fff;
+        color: #fdb650;
+        position: relative; }
+      .mypage-castprof-headtab__list__item a {
+        padding: .75rem;
+        display: block;
+        font-weight: bold; }
+
+.mypage-castprof-wrap {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 1.25rem; }
+
+.mypage-castprof-upimg {
+  max-width: 880px;
+  margin: 0 auto 5.3rem;
+  display: flex;
+  flex-wrap: wrap; }
+  .mypage-castprof-upimg__item {
+    width: 50%;
+    position: relative; }
+    .mypage-castprof-upimg__item a {
+      display: block;
+      padding-top: 100%;
+      background: url("/images/model/img_offer_03.jpg") no-repeat center top/cover; }
+  .mypage-castprof-upimg__zoom {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    background: url("/images/client/pubprof/icon_zoom.png") no-repeat center/22px auto;
+    background-color: rgba(255, 255, 255, 0.8);
+    pointer-events: none; }
+
+.mypage-castprof-lv2h {
+  margin-bottom: 1.3rem;
+  padding: 0.5rem 1.5rem 0.5rem .75rem;
+  border-left: 2px solid #fdb650;
+  color: #000;
+  font-size: 1rem; }
+  .mypage-castprof-lv2h:first-child {
+    margin-top: 3.125rem; }
+
+.mypage-castprofile {
+  border: 1px solid #e1e1e9;
+  border-radius: 3px;
+  color: #000;
+  margin-bottom: 3.125rem; }
+  .mypage-castprofile__title {
+    background-color: #f9f9f9;
+    padding: .75rem .8rem; }
+  .mypage-castprofile__flex {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.5rem 1.875rem 2.5rem .8rem; }
+  .mypage-castprofile__text {
+    line-height: 1.71;
+    margin-right: 1rem; }
+    .mypage-castprofile__text p {
+      padding: 1.5rem .8rem 0 0; }
+      .mypage-castprofile__text p:first-child {
+        padding-top: 0; }
+
+.mypage-castprof-skillset {
+  margin: 1.825rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between; }
+  .mypage-castprof-skillset__item {
+    width: calc(50% - 10px);
+    margin-bottom: 1.5rem;
+    padding: 1.5rem 1rem 0.75rem;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    position: relative; }
+  .mypage-castprof-skillset__label {
+    margin-bottom: 0.5rem;
+    color: #fff;
+    font-size: 10px;
+    line-height: 1; }
+    .mypage-castprof-skillset__label span {
+      padding: 0.3rem 0.5rem;
+      background-color: #afb7c0;
+      border-radius: 2px;
+      display: inline-block; }
+  .mypage-castprof-skillset__title {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #e5e8ec;
+    color: #323140;
+    font-size: 0.75rem;
+    font-weight: bold; }
+
+.mypage-castprof-skillset-table {
+  font-size: 0.75rem; }
+  .mypage-castprof-skillset-table__row {
+    display: flex;
+    justify-content: space-between; }
+  .mypage-castprof-skillset-table__th {
+    width: 60px;
+    padding: 0.5rem 12px 0.5rem 0;
+    color: #a8a8a8;
+    position: relative;
+    text-align-last: justify;
+    text-justify: inter-ideograph; }
+    .mypage-castprof-skillset-table__th::before {
+      content: ":";
+      position: absolute;
+      top: 7px;
+      right: 0; }
+  .mypage-castprof-skillset-table__td {
+    width: calc(100% - 71px);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e5e8ec;
+    color: #000; }
+    .mypage-castprof-skillset-table__td.noborder {
+      border-bottom: none; }
+    .mypage-castprof-skillset-table__td a {
+      color: #fdb650; }
+
+.mypage-castprof-skillsetzero {
+  margin-top: 5rem; }
+  .mypage-castprof-skillsetzero__text {
+    font-size: 1.125rem;
+    color: #858b94;
+    font-weight: bold;
+    margin-bottom: 2.25rem;
+    text-align: center;
+    border-radius: 2px; }
+  .mypage-castprof-skillsetzero__comment {
+    background-color: #f9f9f9;
+    border: #ddd;
+    padding: 2rem 1.25rem; }
+    .mypage-castprof-skillsetzero__comment__title {
+      font-size: 1rem;
+      color: #371d0a;
+      margin-bottom: 1rem;
+      font-weight: bold; }
+    .mypage-castprof-skillsetzero__comment__text {
+      font-size: .875rem;
+      color: #000;
+      line-height: 2; }
+
+.mypage-skillset-more {
+  text-align: right;
+  margin-bottom: 5rem; }
+  .mypage-skillset-more a {
+    padding-right: 1.2rem;
+    background: url("/images/model/icon-more-right@2x.png") no-repeat center right / 17px auto;
+    color: #f5a623;
+    font-size: 0.8rem; }
+    .mypage-skillset-more a:hover {
+      color: #f5a623;
+      text-decoration: underline; }
+
+.mypage-castprof-exp2 {
+	position: relative; }
+  .mypage-castprof-exp2__text {
+    margin-bottom: 1.5rem;
+    color: #333340;
+    font-size: 0.8rem; }
+    .mypage-castprof-exp2__text.textclose {
+      max-height: 70px;
+      overflow: hidden;
+      position: relative; }
+      .mypage-castprof-exp2__text.textclose:before {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 50%;
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0), white); }
+  .mypage-castprof-exp2__more {
+    padding: 0 1.5rem 0 0;
+    background: url("/images/model/icon-more-down@2x.png") no-repeat top right / 17px auto;
+    color: #f5a623;
+    font-size: 0.8rem; }
+    .mypage-castprof-exp2__more:hover {
+      color: #f5a623;
+      text-decoration: underline; }
+  .mypage-castprof-exp2__more.linkopen {
+    background: url("/images/model/icon-close@2x.png") no-repeat center right / 17px auto; }
+
+.mypage-castprof-btnflex {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between; }
+
+.mypage-castprof-orange-btn {
+  width: 240px; }
+  .mypage-castprof-orange-btn a {
+    display: block;
+    width: 100%;
+    background: #fdb650;
+    color: #fff;
+    font-size: .875rem;
+    padding: .5rem;
+    border-radius: 25px;
+    text-align: center;
+    line-height: 1;
+    cursor: pointer; }
+    .mypage-castprof-orange-btn a:before {
+      content: "";
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      background: url("/images/model/lv-1-icon-pen@2x.png") no-repeat center / contain;
+      margin-right: .5rem;
+      vertical-align: middle; }
+    .mypage-castprof-orange-btn a:hover {
+      opacity: .8; }
+  .mypage-castprof-orange-btn--center {
+    margin: 0 auto 2.5rem; }
+
+.mypage-castprof-photolist {
+  width: 100%;
+  margin-top: 1.825rem;
+  display: flex;
+  flex-wrap: wrap; }
+  .mypage-castprof-photolist__item {
+    width: 25%;
+    position: relative; }
+    .mypage-castprof-photolist__item a {
+      padding-top: 100%;
+      display: block;
+      background: url(/images/model/img_offer_03.jpg) no-repeat center/cover; }
+  .mypage-castprof-photolist__zoom {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 36px;
+    height: 36px;
+    background: url("/images/client/pubprof/icon_zoom.png") no-repeat center/22px auto;
+    background-color: rgba(255, 255, 255, 0.8);
+    pointer-events: none; }
+
+.mypage-castprof-score {
+  margin-bottom: 3rem;
+  padding-left: 1.125rem; }
+  .mypage-castprof-score__text {
+    color: #000;
+    font-size: 0.8rem; }
+    .mypage-castprof-score__text .star {
+      color: #fdb650; }
+  .mypage-castprof-score__rate {
+    min-height: 40px;
+    margin-bottom: 1.2rem;
+    background: url("/images/client/lp_score.png") no-repeat left center;
+    display: flex;
+    align-items: center; }
+    .mypage-castprof-score__rate__star {
+      width: 100px;
+      height: 16px;
+      font-size: 16px;
+      display: inline-block;
+      letter-spacing: 3px;
+      overflow: hidden;
+      position: relative; }
+      .mypage-castprof-score__rate__star:before {
+        content: "★★★★★";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        color: #ddd;
+        height: 16px;
+        line-height: 16px; }
+      .mypage-castprof-score__rate__star:after {
+        content: "★★★★★";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        height: 16px;
+        color: #fdb650;
+        line-height: 16px;
+        overflow: hidden;
+        white-space: nowrap; }
+      .mypage-castprof-score__rate__star.rate00:after {
+        width: 0; }
+      .mypage-castprof-score__rate__star.rate05:after {
+        width: 10%; }
+      .mypage-castprof-score__rate__star.rate10:after {
+        width: 20%; }
+      .mypage-castprof-score__rate__star.rate15:after {
+        width: 30%; }
+      .mypage-castprof-score__rate__star.rate20:after {
+        width: 40%; }
+      .mypage-castprof-score__rate__star.rate25:after {
+        width: 50%; }
+      .mypage-castprof-score__rate__star.rate30:after {
+        width: 60%; }
+      .mypage-castprof-score__rate__star.rate35:after {
+        width: 70%; }
+      .mypage-castprof-score__rate__star.rate40:after {
+        width: 80%; }
+      .mypage-castprof-score__rate__star.rate45:after {
+        width: 90%; }
+      .mypage-castprof-score__rate__star.rate50:after {
+        width: 100%; }
+
+.mypage-castprof-limited {
+  margin-bottom: 6.5rem;
+  color: #000;
+  font-size: 0.75rem; }
+  .mypage-castprof-limited__text {
+    padding: .75rem 1.125rem; }
+  .mypage-castprof-limited__list__item {
+    border-top: 1px dashed #979797;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; }
+    .mypage-castprof-limited__list__item:last-child {
+      border-bottom: 1px dashed #979797; }
+  .mypage-castprof-limited__th {
+    width: 140px;
+    padding: 1.125rem .625rem; }
+  .mypage-castprof-limited__td {
+    width: calc(100% - 140px);
+    padding: 1.125rem .625rem 1.125rem 0; }
+
+.mypage-castprof-sub {
+  width: 440px;
+  order: 1;
+  border-right: 1px solid #d8d8d8;
+  padding: 3.125rem 1.25rem; }
+
+.mypage-castprof-castindex {
+  margin-bottom: 1.5rem;
+  text-align: center; }
+  .mypage-castprof-castindex__wrap {
+    position: relative;
+    width: 100px;
+    margin: 0 auto; }
+  .mypage-castprof-castindex__thumb {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative; }
+  .mypage-castprof-castindex__thumb-btn {
+    position: absolute;
+    bottom: 0;
+    right: 0; }  
+  .mypage-castprof-castindex__thumb-btn a {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: block;
+    background: #fdb650 url("/images/model/lv-1-icon-pen@2x.png") no-repeat center center / 14px auto; }
+    .mypage-castprof-castindex__thumb-btn a:hover {
+      opacity: .9; }
+  .mypage-castprof-castindex__name {
+    margin-bottom: 1.5rem;
+    color: #333;
+    font-size: 1.5rem; }
+  .mypage-castprof-castindex__detail__code {
+    margin-bottom: 2rem;
+    color: #333;
+    font-size: 0.68rem; }
+    .mypage-castprof-castindex__detail__cat {
+      margin-bottom: 2rem;
+      font-size: .8rem;
+      color: #858b94; }
+  .mypage-castprof-castindex__sns {
+    color: #48485a;
+    display: flex;
+    justify-content: center;
+    font-size: 0.8rem;
+    text-align: left; }
+    .mypage-castprof-castindex__sns__extend {
+      margin: 0 .5rem;
+      padding-left: 1.375rem;
+      background-repeat: no-repeat;
+      background-position: left center;
+      background-size: 14px;}
+    .mypage-castprof-castindex__sns + .mypage-castprof-castindex__sns {
+      margin-top: .5rem; }
+    .mypage-castprof-castindex__sns__twitter {
+      margin: 0 .5rem;
+      padding-left: 1.375rem;
+      background: url("/images/client/icon_twitter_off.png") no-repeat left center/14px auto; }
+      .mypage-castprof-castindex__sns__twitter.on {
+        background: url("/images/client/icon_twitter_on.png") no-repeat left center/14px auto; }
+    .mypage-castprof-castindex__sns__instagram {
+      margin: 0 .5rem;
+      padding-left: 1.375rem;
+      background: url("/images/client/icon_instagram_off.png") no-repeat left center/14px auto; }
+      .mypage-castprof-castindex__sns__instagram.on {
+        background: url("/images/client/icon_instagram_on.png") no-repeat left center/14px auto; }
+    .mypage-castprof-castindex__sns__youtube {
+      margin: 0 .5rem;
+      padding-left: 1.375rem;
+      background: url("/images/client/icon_youtube_off.png") no-repeat left center/14px auto; }
+      .mypage-castprof-castindex__sns__youtube.on {
+        background: url("/images/client/icon_youtube_on.png") no-repeat left center/14px auto; }
+    .mypage-castprof-castindex__sns__tiktok {
+      margin: 0 .5rem;
+      padding-left: 1.375rem;
+      background: url("/images/client/icon_tiktok_off.png") no-repeat left center/14px auto; }
+      .mypage-castprof-castindex__sns__tiktok.on {
+        background: url("/images/client/icon_tiktok_on.png") no-repeat left center/14px auto; }
+    .mypage-castprof-castindex__sns__blog {
+      margin: 0 .5rem;
+      padding-left: 1.375rem;
+      background: url("/images/client/icon_rss_off.png") no-repeat left center/14px auto; }
+      .mypage-castprof-castindex__sns__blog.on {
+        background: url("/images/client/icon_rss_on.png") no-repeat left center/14px auto; }
+    .mypage-castprof-castindex__sns .num {
+      color: #51b8b8;
+      text-decoration: underline; }
+
+  .mypage-castprof-castindex__orange-btn {
+    max-width: 240px;
+    margin: 1.5rem auto; }
+    .mypage-castprof-castindex__orange-btn a {
+      display: block;
+      background: #fdb650;
+      color: #fff;
+      font-size: .875rem;
+      padding: .5rem;
+      border-radius: 25px;
+      line-height: 1;
+      text-align: center; }
+      .mypage-castprof-castindex__orange-btn a:before {
+        content: "";
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        background: url("/images/model/lv-1-icon-pen@2x.png") no-repeat center / contain;
+        margin-right: .5rem;
+        vertical-align: middle; }
+      .mypage-castprof-castindex__orange-btn a:hover {
+        opacity: .8; }
+    .mypage-castprof-castindex__production_logo {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      justify-content: center;
+      margin: 1rem 0 0; }
+      .mypage-castprof-castindex__production_logo__image {
+        max-width: 94px;
+        max-height: 54px;
+        margin-right: 8px; }
+      .mypage-castprof-castindex__production_logo__link {
+        font-size: 12px;
+        color: #51b8b9; }
+
+.mypage-castprof-castbasic img {
+  width: 100%;
+  margin-top: 1.375rem; }
+.mypage-castprof-castbasic__table {
+  padding: 1.5rem 1.5rem 1rem;
+  border: 1px solid #dedede;
+  color: #000;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.8rem; }
+  .mypage-castprof-castbasic__table dt {
+    width: 47%;
+    padding: 0 1rem 0.5rem 0; }
+  .mypage-castprof-castbasic__table dd {
+    width: 53%; }
+
+
+@media screen and (max-width: 1200px) {
+  .mypage-castprof-headtab__flex {
+    flex-wrap: wrap;
+    margin-bottom: 0; }
+  .mypage-castprof-headtab__text {
+    width: 100%;
+    line-height: 1; }
+  .mypage-castprof-headtab__btn {
+    position: relative;
+    margin: 0 auto;
+    padding: 1.5rem 0; } }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .mypage-castprof-headtab__list__item {
+    max-width: 90px; }
+    .mypage-castprof-headtab__list__item a {
+      padding: .75rem .5rem; }
+    .mypage-castprof-headtab__list__item + .mypage-castprof-headtab__list__item {
+      margin-left: .125rem; }
+    .mypage-castprof-headtab__list__item.current {
+      border-bottom: 1.5px solid #fdb650; }
+
+  .mypage-castprof-upimg {
+    margin-bottom: 3rem; }
+
+  .mypage-castprof-lv2h {
+    margin: 0 1rem; }
+    .mypage-castprof-lv2h:first-child {
+      margin-top: 0; }
+
+  .mypage-castprof-btnflex .mypage-castprof-lv2h {
+    width: 100%; }
+
+  .mypage-castprofile {
+    margin: 1rem 1rem 3rem; }
+    .mypage-castprofile__flex {
+      flex-wrap: wrap;
+      padding: 1rem; }
+    .mypage-castprofile__text {
+      margin-bottom: 1rem; }
+      .mypage-castprofile__text p {
+        padding-right: 0; }
+
+  .mypage-castprof-skillset {
+    margin: 1.825rem 1rem 0; }
+    .mypage-castprof-skillset__item {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 1rem; }
+
+  .mypage-skillset-more {
+    margin: 0 1rem 3rem 0; }
+
+  .mypage-castprof-exp2 {
+    margin: 1rem; }
+
+  .mypage-castprof-btnflex {
+    flex-wrap: wrap; }
+  .mypage-castprof-btnflex .mypage-castprof-orange-btn {
+    margin-top: 1rem; }
+
+  .mypage-castprof-orange-btn a {
+    margin-left: 1rem;
+    line-height: 1; }
+  .mypage-castprof-orange-btn--center a {
+    margin-left: 0; }
+
+  .mypage-castprof-photolist__item {
+    width: 50%; }
+
+  .mypage-castprof-limited {
+    margin-bottom: 2rem; }
+    .mypage-castprof-limited__list {
+      margin: 1rem; }
+
+  .mypage-castprof-castindex__wrap {
+    padding-top: 3.125rem; }
+  .mypage-castprof-castindex__thumb {
+    margin-bottom: .373rem; }
+    .mypage-castprof-castindex__detail__code {
+      margin-bottom: 1.375rem; }
+
+  .mypage-castprof-castbasic {
+    margin-top: 1.375rem; }
+    .mypage-castprof-castbasic__table {
+      text-align: left; }
+
+  .mypage-castprof-spbox {
+    margin: -.5rem 0 0;
+    padding: 0 0 2.25rem;
+    background-color: #fff; }
+
+  .mypage-castprof-spdetail {
+    padding: 1rem 1rem 0;
+    text-align: center; }
+
+  .pubprof-bio__media {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; }
+    .pubprof-bio__media iframe {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%; }
+
+}

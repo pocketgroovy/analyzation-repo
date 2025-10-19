@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+    <th:block th:include="collaboration/parts/link :: link"></th:block>
+
+    <th:block th:include="collaboration/parts/required_collaboration :: required_collaboration"></th:block>
+  
+  <script src="/js/alliance/lightgallery-all.min.js"></script>
+  <script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+<body ng-controller="CollaborationController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\''+${prefix}+'\',\''+${code}+'\')'" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+<div class="area-all">
+
+  <th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+  <th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+  <!-- パンくずリスト -->
+    <th:block th:include="collaboration/parts/breadcrumb :: breadcrumb"></th:block>
+
+  <div class="alliance__mv unicode" ng-show="!ctrl.confirm">
+    <div class="alliance__mv__inner pc">
+    <div class="alliance__mv-l" style="padding: 37px 26px; width: 50%; margin-right: 0; margin-top: 6vw;">
+      <img style="margin-bottom: 40px" src="/images/alliance/KakaoTalk_20240322_172223539_01@2x.png" alt="unicode" width="290" height="155" />
+      <p class="alliance__mv-l__text alliance__mv-l__text--center" style="color: #fff; line-height: 1.33"><span style="font-size: 18px; font-weight: 600">K-POP史上初、全員日本人で構成されたガールズグループ
+        <br/>【UNICODE】への出演依頼は下記フォームよりお問い合わせください。
+        </span>
+        <br><span style="font-size: 12px; font-weight: 600">TV、ラジオ、WEB関連、ライブ、イベント、広告関連等々全てのお問い合わせをお待ちしております。</span></p>
+      <p class="alliance__mv__btn pc"><a style="background-color: #51b8b9; color: #FFFFFF" href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+    </div>
+    </div>
+    <div class="alliance__mv__inner sp">
+      <div class="alliance__mv-l">
+        <img src="/images/alliance/KakaoTalk_20240322_172223539_01@2x.png" alt="unicode" width="290" height="155" />
+        <p class="alliance__mv-l__text alliance__mv-l__text--center" style="color: #fff; line-height: 1.2;"><span style="font-size: 2.6vw; font-weight: 600">
+          K-POP史上初、全員日本人で構成されたガールズグループ<br/>
+          【UNICODE】への出演依頼は下記フォームよりお問い合わせください。
+        </span>
+          <br><span style="font-size: 1.8vw; font-weight: 600">TV、ラジオ、WEB関連、ライブ、イベント、広告関連等々全てのお問い合わせをお待ちしております。</span>
+        </p>
+        <p class="alliance__mv__btn" style="text-align: center"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="alliance__inner unicode-inner " ng-show="!ctrl.confirm">
+    <!-- 事例紹介 -->
+    <div class="alliance__brand2">
+      <h2 class="alliance__brand__h2 add_section" style="margin-bottom: 7rem">UNICODE<br class="small-sp"/>(ユニコード・ 유니코드)</h2>
+      <div class="alliance__brand__description">
+        <span style="font-weight: bold; line-height: 2">K-POP史上初、全員日本人で構成された５人のガールズグループ「UNICODE」2024年6月に韓国デビュー。<br/>
+                                K-POP新人アイドルランキング10位記録<br/><br/>
+
+              MIO（ミオ・미오）、HANA（ハナ・하나）、ERIN（エリン・에린）、<br class="small-sp"/>SOO-AH（スア・수아）、YURA（ユラ・유라）<br/>
+                                5人全員が日本人で構成されており、韓国を中心に活動中<br/><br/>
+
+                                2024年7月23日ついに日本デビュー予定<br/>
+              「振り向いて（Let me Live）」テレビ東京「超音波」　7月度エンディングテーマに決定！</span>
+      </div>
+      <div class="unicode-image-list">
+        <div class="cast-img-container">
+          <img src="/images/alliance/ユラ@2x.png" alt="unicode" width="196" height="261" />
+          <p>YURA（ユラ・유라）</p>
+        </div>
+        <div class="cast-img-container">
+          <img src="/images/alliance/ミオ@2x.png" alt="unicode" width="196" height="261" />
+          <p>MIO（ミオ・미오）</p>
+        </div>
+        <div class="cast-img-container no-margin-sp">
+          <img src="/images/alliance/ハナ@2x.png" alt="unicode" width="196" height="261" />
+          <p>HANA（ハナ・하나）</p>
+        </div>
+        <div class="cast-img-container top-margin-sp">
+          <img src="/images/alliance/スア@2x.png" alt="unicode" width="196" height="261" />
+          <p>SOO-AH（スア・수아）</p>
+        </div>
+        <div class="cast-img-container top-margin-sp">
+          <img src="/images/alliance/エリン@2x.png" alt="unicode" width="196" height="261" />
+          <p>ERIN（エリン・에린）</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<div class="alliance__inner" ng-show="!ctrl.confirm">
+  <!-- 事例紹介 -->
+  <div class="alliance__brand2">
+    <h2 class="alliance__brand__h2 add_section">話題の出演動画</h2>
+    <ul class="saraba_video-list">
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/zEQsmuascq0?si=ykAKk1svwc3_4j0k" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/bK3FZhzdtQA?si=wJA0zf1pTMpIc1Si" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/tP-pDJCVfi0?si=tLO3q0paO8x3m8oq" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/bzwByXwUg3I?si=ox9nq7xklPk3J406" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/FcmADcELqiQ?si=VBio0Hm_A1YN9jfs" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+      <li><iframe width="560" height="315" src="https://www.youtube.com/embed/S6E-CnrFqNI?si=AEi0ljo2Wrh8Wnk8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></li>
+    </ul>
+  </div>
+
+  <th:block th:include="collaboration/parts/contact :: contact"></th:block>
+
+</div>
+<div class="alliance__inner2">
+    <th:block th:include="collaboration/parts/form :: form"></th:block>
+</div>
+
+  <!--/* confirm */-->
+  <th:block th:include="collaboration/parts/confirm :: confirm"></th:block>
+
+  <th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+
+</div><!-- .area-all -->
+
+<th:block th:include="contact/parts/analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

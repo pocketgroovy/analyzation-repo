@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="jp" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <!--title-->
+  <title>インスタグラマーキャスティングレポート作成サービス｜モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING</title>
+  <!--メタディスクリプション-->
+  <meta name="Description" content="Instagramプロモーションのレポートを最短１営業日で作成して納品するサービスです。
+モデル、タレント、芸能人、講演会講師のキャスティングならCLOUDCASTING　14,500人超のキャストへ仕事依頼や出演依頼が無料で行えます。講演会講師、フリーモデル、インフルエンサー、専門家など、さまざまな分野の才能を持つキャストが登録しています。" />
+  <!--キーワード-->
+  <meta name="Keywords" th:if="${Keyword}" th:content="${Keyword}" />
+  <meta name="Keywords" th:unless="${Keyword}" content="モデル,タレント,芸能人,キャスティング,出演依頼,仕事依頼,講師,講演会" />
+  <!--OGPtag-->
+  <meta property="og:url" th:if="${url}" th:content="${url}" />
+  <meta property="og:url" th:unless="${url}" content="https://cloudcasting.jp/" />
+  <meta property="og:title" th:if="${titleValue}" th:content="${titleValue}" />
+  <meta property="og:title" th:unless="${titleValue}" content="モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING" />
+  <meta property="og:type" content="website"/>
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:image" content="https://cloudcasting.jp/images/ogp_cc.png" />
+  <meta property="og:site_name" content="CLOUDCASTING" />
+  <meta property="fb:app_id" content="1730180843936498" />
+  <meta property="og:description" th:if="${discriptionCommonValue}" th:content="${discriptionCommonValue}" />
+  <meta property="og:description" th:unless="${discriptionCommonValue}" content="モデル、タレント、芸能人、講演会講師のキャスティングならCLOUDCASTING　14,500人超のキャストへ仕事依頼や出演依頼が無料で行えます。講演会講師、フリーモデル、インフルエンサー、専門家など、さまざまな分野の才能を持つキャストが登録しています。" />
+  <!--URLの正規化-->
+  <link rel="canonical" th:if="${url}" th:href="${url}" />
+  <link rel="stylesheet" href="/css/client/after201909/beforelogin.css" />
+  <link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+  <!-- <th:block th:include="client/_renewal_201908/parts/js :: header-js"></th:block> -->
+  <!-- external.js -->
+  <script th:src="@{/webjars/underscorejs/1.8.3/underscore.js}"></script>
+  <script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+  <script th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"></script>
+  <script th:src="@{/webjars/angular-route/1.8.0/angular-route.js}"></script>
+  <script th:src="@{/webjars/angular-ui-bootstrap/0.13.3/ui-bootstrap-tpls.js}"></script>
+  <script th:src="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.js}"></script>
+  <script th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"></script>
+  <script th:src="@{/webjars/angular-animate/1.8.0/angular-animate.js}"></script>
+  <script th:src="@{/webjars/angular-sanitize/1.8.0/angular-sanitize.js}"></script>
+  <script th:src="@{/webjars/momentjs/2.10.6/moment.js}"></script>
+  <script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+  <script type="text/javascript" th:src="@{/js/angular-rateit/dist/ng-rateit.js}"></script>
+
+  <script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+  <script type="text/javascript" th:src="@{/js/client/plugins/bxslider/js/jquery.bxslider.js}"></script>
+  <script type="text/javascript" th:src="@{/js/client/plugins/imgliquid/imgLiquid-min.js}"></script>
+  <script type="text/javascript" th:src="@{/js/client/plugins/select2/select2.min.js}"></script>
+  <script type="text/javascript" th:src="@{/js/client/plugins/slick/slick.min.js}"></script>
+  <script type="text/javascript" th:src="@{/js/client/plugins/magnific-popup/jquery.magnific-popup.min.js}"></script>
+  <script th:src="@{/js/jquery/jquery-common.js}"></script>
+  <script th:src="@{/webjars/angular-slick/0.1.17/dist/slick.js}"></script>
+
+  <!--/* app */-->
+  <script th:src="@{/js/promotion/app.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/promotion/promotion-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/client/controller/common/client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/common/value/cast-category-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+
+  <!--/* resource */-->
+  <script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script type="text/javascript">
+
+      $(function(){
+
+          // ハンバーガーメニュー
+          var hbgbtn = $('.header-hbgbtn');
+          var hbgpanel = $('.menupanel');
+          var cover = $('.menucover');
+          hbgbtn.on('click', function(){
+              hbgbtn.toggleClass('pushed');
+              hbgpanel.toggleClass('open');
+              cover.toggleClass('on');
+          });
+
+      });
+
+  </script>
+
+  <!--/* for header */-->
+  <link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+  <script th:src="@{/js/client/controller/common/client-header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/common/value/cast-category-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+<body ng-controller="PromotionController as ctrl">
+<div class="area-all">
+  
+  <th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+  <th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+<div class="area-report-mv">
+  <p class="area-report-mv__catch">
+    Instagramプロモーションの<br />
+    レポート作成を格安・最短１営業日で！
+  </p>
+  <div class="area-report-mv__catch2">
+    <p class="area-report-mv__catch2__text">
+      インスタグラマーキャスティング
+      <span class="em">レポート作成サービス</span>
+    </p>
+  </div>
+  <div class="report-mvbox">
+    <p class="report-mvbox__h">こんなお悩みはありませんか？</p>
+    <p class="report-mvbox__caption">Instagramerを起用したプロモーション後、レポートの作成に時間を割いていませんか？</p>
+    <ul class="report-mvlist">
+      <li class="report-mvlist__item">一人一人の投稿URLをチェックする<br /><span>時間が割けない</span></li>
+      <li class="report-mvlist__item">数値や投稿内容資料作成に<br /><span>多大な労力がかかっている</span></li>
+    </ul><!-- .report-mvlist -->
+  </div><!-- .report-mvbox -->
+</div><!-- .area-report-mv -->
+
+<div class="area-report-overview">
+  <h2 class="area-report-overview__h">
+    CLOUDCASTINGなら、そんなお悩みを簡単解決！<br />
+    最短１営業日でレポートを作成して納品致します！
+  </h2>
+  <ul class="report-overview-list">
+    <li class="report-overview-list__item">起用したInstagramerの投稿に紐づくフォロワー数やいいね！数、コメント数等の数値面を投稿毎にリスト化できます。</li>
+    <li class="report-overview-list__item">投稿された画像やテキスト文を一つ一つを資料化できます。</li>
+    <li class="report-overview-list__item">レポート作成をする投稿URLの数について上限はありません。</li>
+    <li class="report-overview-list__item">完成した資料はパワーポイントで納品致しますので、クライアント様にて適宜編集していただく事が可能です。</li>
+  </ul><!-- .report-overview-list -->
+  <div class="report-tocontact">
+    <p class="report-tocontact__caption">費用は５万円（税別）<br />お気軽にお問い合わせください</p>
+    <a href="/contact/" class="report-tocontact__bnr">お問い合わせ</a>
+  </div><!-- .report-tocontact -->
+</div><!-- .area-report-overview -->
+
+<div class="area-report-example">
+  <h2 class="area-report-example__h">納品レポート例</h2>
+  <div class="report-tosample"><a href="/images/client/after201909/beforelogin/report/post_report_sample.pdf" target="_blank">レポートサンプルはこちら</a></div>
+  <ul class="report-example-list">
+    <li class="report-example-list__item">
+      <div class="report-example-list__content">
+        <h3 class="report-example-list__h">プロモーション概要</h3>
+        <h3 class="report-example-list__text">
+          「プロモーション商材名」や「目的」「期間」などの概要から獲得した「リーチ数」や「いいね！数」「コメント数」「エンゲージメント率」まで、おまとめ致します。
+        </h3>
+      </div>
+      <div class="report-example-list__img"><img src="/images/client/after201909/beforelogin/report/report-example-list01.png" alt="プロモーション概要" /></div>
+    </li>
+    <li class="report-example-list__item">
+      <div class="report-example-list__content">
+        <h3 class="report-example-list__h">投稿インフルエンサーリスト</h3>
+        <h3 class="report-example-list__text">
+          投稿URL毎に下記項目をリスト化します。<br />
+          <strong>
+            ・フォロワー数<br />
+            ・いいね！数<br />
+            ・コメント数<br />
+            ・エンゲージメント率
+          </strong><br />
+          またそれぞれの合計数値もおまとめ致します。
+        </h3>
+      </div>
+      <div class="report-example-list__img"><img src="/images/client/after201909/beforelogin/report/report-example-list02.png" alt="プロモーション概要" /></div>
+    </li>
+    <li class="report-example-list__item">
+      <div class="report-example-list__content">
+        <h3 class="report-example-list__h">投稿情報</h3>
+        <h3 class="report-example-list__text">
+          投稿URL毎に「投稿画像」「投稿テキスト」を貼り付け、さらにその投稿者の情報も合わせて、１枚ずつおまとめ致します。<br /><br />
+          おまとめする投稿URLの数に上限はありません。
+        </h3>
+      </div>
+      <div class="report-example-list__img"><img src="/images/client/after201909/beforelogin/report/report-example-list03.png" alt="プロモーション概要" /></div>
+    </li>
+  </ul><!-- .report-example-list -->
+  <div class="report-tocontact">
+    <p class="report-tocontact__caption">費用は５万円（税別）<br />お気軽にお問い合わせください</p>
+    <a href="/contact/" class="report-tocontact__bnr">お問い合わせ</a>
+  </div><!-- .report-tocontact -->
+</div><!-- .area-report-example -->
+
+<div class="area-report-flow">
+  <h2 class="area-report-flow__h">納品までの流れ</h2>
+  <div class="area-report-flow__img">
+    <img src="/images/client/after201909/beforelogin/report/img_flow_navi.png" alt="納品までの流れ" class="pc" />
+    <img src="/images/client/after201909/beforelogin/report/img_flow_navi_sp.png" alt="納品までの流れ" class="sp" />
+  </div>
+  <p class="area-report-flow__text">
+    お問い合わせの際は「その他お問い合わせ」を選択して<br />
+    【インスタグラマーキャスティングレポート作成サービス】と記載して頂くとスムーズです。
+  </p>
+  <div class="area-report-flow__img">
+    <img src="/images/client/after201909/beforelogin/report/img_howto.png" alt="お問い合わせの際は「その他お問い合わせ」を選択して【インスタグラマーキャスティングレポート作成サービス】と記載して頂くとスムーズです。" class="pc" />
+    <img src="/images/client/after201909/beforelogin/report/img_howto_sp.png" alt="お問い合わせの際は「その他お問い合わせ」を選択して【インスタグラマーキャスティングレポート作成サービス】と記載して頂くとスムーズです。" class="sp" />
+  </div>
+  <div class="report-tocontact">
+    <p class="report-tocontact__caption">費用は５万円（税別）<br />お気軽にお問い合わせください</p>
+    <a href="/contact/" class="report-tocontact__bnr">お問い合わせ</a>
+  </div><!-- .report-tocontact -->
+</div><!-- .area-report-flow -->
+
+<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+</div><!-- .area-all -->
+
+<th:block th:include="client/_renewal_201908/parts/analytics :: analytics"></th:block>
+
+<script type="text/javascript">
+   //headerスクロールで変化
+  $(window).on('load scroll', function(){
+      if ($(window).scrollTop() > 100 ) {
+          $('.area-footer-publish__gototop').removeClass("hidden2");
+      } else {
+          $('.area-footer-publish__gototop').addClass("hidden2");
+      }
+  });
+
+  // ページ内スムーススクロール
+  $('a[href^="#"]').click(function() {
+      var speed = 400;
+      var href= $(this).attr("href");
+      var target = $(href == "#" || href == "" ? 'html' : href);
+      var position = target.offset().top - 60;
+      $('body,html').animate({scrollTop:position}, speed, 'swing');
+      return false;
+   });
+</script>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>
+
+
+

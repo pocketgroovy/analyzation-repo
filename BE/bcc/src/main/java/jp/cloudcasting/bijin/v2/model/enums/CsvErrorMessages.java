@@ -1,0 +1,11 @@
+package jp.cloudcasting.bijin.v2.model.enums;
+
+public enum CsvErrorMessages {
+    LINE_HAS_WRONG_REQUIRED_NUMBER,
+    FIELD_IS_BLANK,
+    PROFILE_CODE_IS_NOT_EXIST,
+    FIELD_HAS_WRONG_FORMAT,
+    FIELD_HAS_WRONG_REQUIRED_LENGTH,
+    FIELD_IS_NOT_INTEGER,
+    PRODUCTION_CODE_IS_NOT_EXIST
+}

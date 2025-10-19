@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/layout}" th:with="usertype='client', active='message'">
+	<head>
+		<!--controllers-->
+		<link rel="stylesheet" th:href="@{/css/client/message.css(v=${@environment.getProperty('content.version')})}" />
+		<script th:src="@{/js/common/file-error-alert-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210525 Add alert controller-->
+	</head>
+	<body ng-controller='MessageDetailsController as ctrl' th:attr="ng-init='ctrl.page='+${page}" class="top-login-after">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="client/subscriber/subscriber_decision_modal :: decision_modal" />
+			<th:block th:include="client/subscriber/subscriber_detail_modal :: subscriber_detail_modal" />
+			<th:block th:include="client/subscriber/subscriber_decision_modal :: decision_modal" />
+			<th:block th:include="client/job_settlement/settlement_detail_modal :: settlement_detail_modal" />
+			<th:block th:include="client/job_settlement/settlement_input_modal :: settlement_input_modal" />
+			<th:block th:include="client/job_settlement/settlement_confirm_modal :: settlement_confirm_modal" />
+			<th:block th:include="client/job_settlement/settlement_finish_modal :: settlement_finish_modal" />
+			<th:block th:include="client/job_settlement/add_settlement_detail_modal :: add_detail_modal" />
+			<th:block th:include="client/job_settlement/add_settlement_confirm_modal :: add_confirm_modal" />
+			<th:block th:include="client/job_invoice/add_invoice_detail_modal :: add_invoice_detail_modal" />
+			<th:block th:include="client/message/add_fee_modal :: add_fee_modal" />
+			<th:block th:include="client/job/job_status_update_modal :: job_status_update_modal" />
+			<th:block th:include="client/job/job_prompt_payment_modal :: job_prompt_payment_modal" />
+			<th:block th:include="common/job_message_alert_modal :: job_message_alert_modal" /> <!--HBLAB 20210525 Add alert modal-->
+			<!-- モーダル END -->
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<div class="messages-block">
+
+				<div class="messages-move">
+					<div class="messages-move__prev"><a ng-href="/client/message">メッセージ一覧へ戻る</a></div>
+				</div>
+
+				<div class="messages-detail">
+
+					<div class="messages-detail__header">
+						<div class="messages-detail__header__body">
+							<div class="messages-detail__col1">
+								<div class="messages-detail__thumb usrimg_c" style="background-image: url('{{ctrl.changeUrlImageToIcon(ctrl.messageListData.imagePath)}}')"></div>
+								<div class="messages-detail__name">
+									<a ng-href="/profile/{{ctrl.messageListData.profileCode}}" class="messages-list__name" target="_brank">{{ctrl.messageListData.subscriberNickname}}</a>
+								</div>
+								<span class="messages-detail__status" ng-if="ctrl.castMessageCancel.length == 0 && ctrl.messageListData.job.jobType == 0">{{ctrl.getSubscriberStatusText(ctrl.messageListData.subscriberStatus, ctrl.messageListData.settlementStatus)}}</span>
+								<span class="messages-detail__status" ng-if="ctrl.castMessageCancel.length == 0 && ctrl.messageListData.job.jobType == 1">{{ctrl.offerStatusForClient[ctrl.messageListData.subscriberStatus]}}</span>
+								<span class="messages-detail__status" ng-if="ctrl.castMessageCancel.length > 0 && ctrl.castMessageCancel.at(0).cancelType == 0">キャスト都合キャンセル</span>
+								<span class="messages-detail__status" ng-if="ctrl.castMessageCancel.length > 0 && ctrl.castMessageCancel.at(0).cancelType == 1">クライアント都合キャンセル</span>
+							</div>
+							<div class="messages-detail__col2">
+								<div class="messages-detail__changestatus">
+									<label for="">
+										<select ng-model="ctrl.subscriberStatus" class="" ng-class="!(ctrl.messageListData.job.jobType == 0 &amp;&amp; ctrl.messageListData.subscriberStatus == 3) ? 'disabled' : ''">
+											<option value="">判定する</option>
+											<option value="2">合格候補</option>
+											<option value="4">不採用</option>
+										</select>
+									</label>
+									<a href="javascript:void(0);" class="messages-detail__changestatus__btn" ng-class="!(ctrl.messageListData.job.jobType == 0 &amp;&amp; ctrl.messageListData.subscriberStatus == 3) ? 'disabled' : ''" ng-click="ctrl.openUpdateStatusModal()">適用</a>
+								</div>
+							</div>
+						</div><!-- messages-detail__header__body -->
+						<div class="messages-detail__header__offer wanted" ng-if="ctrl.messageListData.job.jobType == 0">
+							<span class="messages-detail__header__offer__category">募集</span>
+							<a href="javascript:void(0);" class="messages-detail__header__offer__title" ng-click="ctrl.openDetailPage(0, ctrl.messageListData.job)">{{ctrl.messageListData.job.jobName}}</a>
+						</div><!-- messages-detail__header__offer -->
+						<div class="messages-detail__header__offer nominate" ng-if="ctrl.messageListData.job.jobType == 1">
+							<span class="messages-detail__header__offer__category">指名</span>
+							<a href="javascript:void(0);" class="messages-detail__header__offer__title" ng-click="ctrl.openDetailPage(0, ctrl.messageListData.job)">{{ctrl.messageListData.job.jobName}}</a>
+						</div><!-- messages-detail__header__offer -->
+					</div><!-- messages-detail__header -->
+
+					<div class="messages-detail__body" ng-if="ctrl.messageDetail.length == 0">
+						<div class="messages-detail__body__text">
+							<p class="messages-detail__body__text__main">メッセージはまだありません</p>
+							<p class="messages-detail__body__text__sub">
+								※メールアドレスや個人情報のやり取りはしないでください。<br />
+								※募集オファーの場合決済完了前のユーザーは、定型文のみの返信です。<br />
+								※決済完了後、フリーメッセージのやりとりが可能になります。
+							</p>
+						</div>
+					</div>
+
+					<div id="messageArea" class="messages-detail__body" ng-if="ctrl.messageDetail.length > 0">
+
+						<div class="messages-detail__body__inner">
+
+							<div class="messages-detail__body__repeat" ng-repeat="messageList in ctrl.messageDetail | orderBy: 'id'">
+
+								<div class="messages-detail__posttm" ng-if="messageList.senderType != 1 &amp;&amp; messageList.senderType != -1">
+									<div class="messages-detail__posttm__col1">
+										<div class="messages-detail__posttm__thumb">
+											<img ng-if="messageList.senderType != 0 &amp;&amp; messageList.senderType != 3" data-src="{{ctrl.changeUrlImageToIcon(ctrl.messageListData.imagePath)}}" alt="" class="lazyload" />
+											<img ng-if="messageList.senderType == 0" th:src="@{/images/icon_admin.png}" alt="事務局" />
+											<img ng-if="messageList.senderType == 3" th:src="@{/images/icon_production.png}" alt="" />
+										</div>
+									</div>
+									<div class="messages-detail__posttm__col2">
+										<div class="messages-detail__posttm__text">
+											<p ng-if="messageList.hasPicture">
+												<a href="/uploaded/message/{{messageList.id}}/{{messageList.img}}" target="_blank">
+													<img data-src = "/uploaded/message/{{messageList.id}}/{{messageList.img}}" class="img-block lazyload" alt="クラウドキャスティング プロダクション"/>
+												</a>
+											</p>
+											<p ng-if="messageList.hasPdf">
+												<a ng-click="ctrl.dowloadFile(messageList)"><img ng-src="/images/file_icon.png" class="img-block icon-file" alt="" /><span ng-if="messageList.fileName" class="title-file" >{{messageList.fileName}}</span></a>
+											</p>
+											<p class="pre-wrap" ng-if="messageList.message" ng-bind-html="messageList.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></p>
+											<p ng-if="messageList.castAcknowledgmentFlag == 0 &amp;&amp; messageList.adminApprovalFlag == 1"><br/>[ステータス]<br/>キャスト返答待ち</p>
+											<a href="javascript:void(0);" class="message-increase-btn" ng-if="messageList.adminApprovalFlag == 1 &amp;&amp; messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 0 &amp;&amp; messageList.clientAccountType == 1 &amp;&amp; messageList.clientPaymentType == 1 &amp;&amp; messageList.paymentTiming == 1 &amp;&amp; messageList.id == messageList.increaseRemunerationMessageId" ng-click="ctrl.openJobAddSettlementDetailModal(messageList.id)">
+												決済する
+											</a>
+											<a href="javascript:void(0);" class="message-increase-btn" ng-if="messageList.adminApprovalFlag == 1 &amp;&amp; messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 0 &amp;&amp; (messageList.clientAccountType != 1 || messageList.clientPaymentType != 1) &amp;&amp; messageList.paymentTiming == 1 &amp;&amp; messageList.id == messageList.increaseRemunerationMessageId" ng-click="ctrl.openJobAddInvoiceDetailModal(messageList.id)">
+												決済する
+											</a>
+											<p ng-if="messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.adminApprovalFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 1"><br/>[ステータス]<br/>決済済み</p>
+										</div>
+										<span class="messages-detail__posttm__date">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</span>
+									</div>
+								</div>
+
+								<!--/* システムからのメッセージ */-->
+								<div class="messages-detail__notimsg" ng-if="messageList.senderType == -1">
+									<p class="messages-detail__notimsg__text" ng-bind-html="messageList.message | nohtml | stringReplace:ctrl.messageReplaceValueWithAnchorTag | nl2br"></p>
+									<span class="messages-detail__notimsg__date">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</span>
+								</div>
+
+								<div class="messages-detail__postfm" ng-class="messageList.readFlg ? 'read' : ''"  ng-if="messageList.senderType == 1">
+									<div class="messages-detail__postfm__col1">
+										<div class="messages-detail__postfm__thumb" ng-if="messageList.clientIcon">
+											<img class="lazyload" data-src="/uploaded/client/{{messageList.clientId}}/{{messageList.clientToken}}/{{messageList.clientIcon}}" alt="" />
+										</div>
+										<div class="messages-detail__postfm__thumb" ng-if="!messageList.clientIcon">
+											<img th:src="@{/images/client/icon_noImage_register.png}" alt="NoImage" />
+										</div>
+									</div>
+									<div class="messages-detail__postfm__col2">
+										<div class="messages-detail__postfm__text">
+											<p ng-if="messageList.hasPicture">
+												<a href="/uploaded/message/{{messageList.id}}/{{messageList.img}}" target="_blank">
+													<img data-src="/uploaded/message/{{messageList.id}}/{{messageList.img}}" class="img-block lazyload" alt=""/>
+												</a>
+											</p>
+											<p ng-if="messageList.hasPdf">
+												<a ng-click="ctrl.dowloadFile(messageList)"><img ng-src="/images/file_icon.png" class="img-block icon-file" alt="" /><span ng-if="messageList.fileName" class="title-file" >{{messageList.fileName}}</span></a>
+											</p>
+											<p class="pre-wrap" ng-if="messageList.message" ng-bind-html="messageList.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></p>
+										</div>
+										<span class="messages-detail__postfm__date">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</span>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div><!-- messages-detail__body -->
+
+					<div class="messages-detail__input pc">
+						<div class="messages-detail__input__col1">
+							<ul class="messages-detail__input__menu">
+								<li class="messages-detail__input__menu__item file">
+									<bootstrap-file-field ng-model="ctrl.img" style="padding:0px !important;"
+									th:attr="max-size=5242880, content-types='jpeg,jpg,gif,png,pdf'" name="picture" preview="preview" for="picture" onclick=""
+														  ng-style="{'pointerEvents': (ctrl.message) ? 'none' : 'auto'}"
+									>
+										<!--HBLAB 20210525 Add menu tips-->
+										<a href="javascript:void(0);" class="message_upload_file" style="margin-left: 0"
+										   ng-class="{disabled: ctrl.disableSendMessage}"
+										   ng-style="{ 'color' : (ctrl.message) ? '#ccc' : '#56b8b8',
+										   'background-image': (ctrl.message) ? 'url(/images/client/icon_img_gray.png)' : 'url(/images/client/icon_img_green.png);'}"
+										>
+											<div class="menu_tips">
+												<p class="tip_content">送信できるファイル形式は、10MB以下の</p>
+												<p class="tip_content">jpg、gif、png、pdf、txt、doc、xls、ppt、zipです。</p>
+												<p class="tip_content">ファイルとメッセージは別々に送信してください。</p>
+											</div>
+											ファイルの挿入
+										</a>
+										<input type="file" id="picture" style="display:none;" accept=".png, .jpg, .jpeg, .gif, .doc, .docx, .xls, .xlsx, .ppt, .pptx, .pdf, .txt, .zip"
+											   ng-disabled="ctrl.message || ctrl.disableSendMessage"
+										onchange="$('#upload_img').text($(this).val())"/>
+									</bootstrap-file-field>
+								</li>
+								<li class="messages-detail__input__menu__item fee">
+									<a href="javascript:void(0);" ng-click="ctrl.isOpen &amp;&amp; ctrl.openAddFeeModal()" ng-class="{disabled: ctrl.disableSendMessage}" class="message_upload_file">
+										<span class="menutips">報酬の増額は決済後に可能になります。</span>
+										報酬の増額
+									</a>
+								</li>
+							</ul>
+							<p ng-show="ctrl.img" id="upload_img" style="display: inline-block; margin: 0;"></p>
+							<a ng-if="ctrl.img" ng-click="ctrl.removeImage()" style="cursor: pointer; color: #32BBB7; margin-left: 5px;">[×]</a>
+							<div class="messages-detail__input__format">
+								<label for="">
+									<span>定型文を使用</span>
+									<select ng-model="ctrl.job.templateType" ng-options="key as value for (key, value) in ctrl.templateType" ng-disabled="ctrl.img || ctrl.disableSendMessage"
+										ng-style="{ 'background-color' : (ctrl.img) ? '#efefef' : '' }"
+										ng-change="ctrl.templateSelect()" ng-init="ctrl.job.templateType=null">
+										<option value="">-- 選択してください --</option>
+									</select>
+								</label>
+								<textarea ng-model="ctrl.message" required="required" eb-caret="ctrl.messageCaret" cols="30" rows="10"
+								  ng-disabled="ctrl.img || ctrl.disableSendMessage"
+								  ng-readonly="ctrl.img"
+								  ng-style="{ 'background-color' : (ctrl.img) ? '#efefef' : '' }"
+								th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" placeholder="メッセージを入力してください。">
+								</textarea>
+							</div>
+							<p class="messages-detail__input__caption">※メールアドレスや個人情報のやり取りはしないでください。</p>
+							<p class="messages-detail__input__caption">※添付ファイルがある場合、メッセージとは別に添付ファイルのみで送信してください。</p>
+							<p class="messages-detail__input__caption">※送信できるファイル形式について<a class="message-guide--link" href="https://guide.cloudcasting.jp/faq/messagefile/" target="_blank">詳しくはこちら</a>をご覧ください。</p>
+						</div>
+						<div class="messages-detail__input__col2">
+							<a href="javascript:void(0);" class="messages-detail__input__btn" ng-class="!(ctrl.img || ctrl.message) ? 'disabled' : ''" ng-click="ctrl.send()">メッセージを送信</a>
+						</div>
+					</div>
+
+					<div class="messages-spinput sp">
+						<div class="messages-spinput__col1">
+							<textarea ng-model="ctrl.message" required="required" eb-caret="ctrl.messageCaret" cols="30" rows="10"
+									  ng-disabled="ctrl.img || ctrl.disableSendMessage"
+									  ng-readonly="ctrl.img || ctrl.disableSendMessage"
+									  ng-style="{ 'background-color' : (ctrl.img) ? '#efefef' : '' }"
+							th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" placeholder="メッセージを入力してください。">
+							</textarea>
+						</div>
+						<div class="messages-spinput__col2" ng-init="ctrl.attache = false">
+							<a href="javascript:void(0)" class="messages-spinput__send" ng-class="{'disabled' : !(ctrl.img || ctrl.message)}" ng-click="ctrl.send()"></a>
+							<a href="javascript:void(0)" class="messages-spinput__attach" ng-click="ctrl.attache = !ctrl.attache;"
+							   ng-style="{ 'pointer-events': (ctrl.message || ctrl.disableSendMessage) ? 'none': 'auto', 'background-color': (ctrl.message || ctrl.disableSendMessage) ? '#ccc': '#858b94'}"
+							></a>
+						</div>
+					</div>
+
+					<div class="messages-spattach sp" ng-show="ctrl.attache && !ctrl.message" ng-init="ctrl.link = false">
+						<div class="messages-spattach__prev"><a href="javascript:void(0)" ng-click="ctrl.attache = false">戻る</a></div>
+						<div class="messages-spattach__wrap" style="flex-direction: column">
+							<!--
+							<a href="javascript:void(0)" class="messages-spattach__file">
+							<img src="/images/client/icon_file_gray.png" alt="" />
+							<span>ファイルを追加<br />（JPG / GIF / PNG / PDF ）</span>
+							</a>
+							-->
+
+							<bootstrap-file-field ng-model="ctrl.img" style="padding:0px !important;"
+							th:attr="max-size=5242880, content-types='jpeg,jpg,gif,png,pdf'"
+							name="picture-sp" preview="preview" for="picture-sp" onclick="">
+								<a href="javascript:void(0)" class="messages-spattach__file">
+									<img src="/images/client/icon_file_gray.png" alt="" />
+									<span>ファイルを追加<br />（JPG / GIF / PNG / PDF ）</span>
+								</a>
+								<input type="file" id="picture-sp" style="display:none;" onchange="angular.element(this).scope().handleFileSP(this)" />
+							</bootstrap-file-field>
+							<div>
+								<p id="upload_imgSP" style="display: inline-block;font-size: 12px"></p>
+								<a ng-if="ctrl.img" ng-click="ctrl.removeImage()" style="cursor: pointer; color: #32BBB7; margin-left: 5px">[×]</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="messages-spadlink sp" ng-if="ctrl.link">
+						<div class="messages-spadlink__prev"><a href="javascript:void(0)" ng-click="ctrl.link = false">戻る</a></div>
+						<div class="messages-spadlink__wrap">
+							<!--<input href="#" class="messages-spadlink__input" />-->
+							<input id="urlArea-sp" type="text" class="messages-spadlink__input"  placeholder="リンクURLを入力"
+							ng-model="ctrl.messageUrl" />
+							<a href="javascript:void(0)" class="messages-spadlink__submit" ng-class="{disabled: !ctrl.messageUrl}" ng-click="ctrl.addUrl(); ctrl.link = false; ctrl.messageUrl = null">挿入する</a>
+						</div>
+					</div>
+				</div><!-- messages-detail -->
+			</div><!-- messages-block -->
+			<script src="/js/jquery/lazysizes.min.js"></script>
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

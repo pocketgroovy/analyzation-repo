@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{common/layout}"
+    th:with="usertype='client', active='cast'">
+<body ng-controller='TalentListController as ctrl' th:attr="ng-init='ctrl.init();'" ng-cloak="">
+    <article layout:fragment="contents" class="main" id="layout">
+
+      <th:block th:include="client/common/login-header"></th:block>
+
+      <th:block th:replace="client/cast/search/search_navi :: search_navi('talent')"></th:block>
+
+        <div class="search-box">
+          <div class="search-box_inner">
+          <form class="search-box__box" ng-submit="ctrl.searchByWord(ctrl.freeword)">
+            <input type="text" placeholder="タレント・著名人名など" ng-model="ctrl.freeword" class="search-box__box--input" />
+            <a href="javascript:void(0)" class="search-box__box--btn" ng-click="ctrl.searchByWord(ctrl.freeword)"></a>
+          </form>
+
+          <ul class="search-box__list">
+
+            <li class="search-box__list__item" ng-class="ctrl.searchAge || ctrl.searchParam.minAge || ctrl.searchParam.maxAge ? 'result' : ''">
+              <a href="javascript:void(0);" ng-click="ctrl.searchAge = !ctrl.searchAge">{{ctrl.searchAgeText}}</a>
+              <div class="search-box-fukidashi" ng-class="ctrl.searchAge ? 'open' : ''">
+                <div class="search-box-fukidashi__age">
+                  <input type="text" ng-model="ctrl.minAge" ng-pattern="ctrl.hintForId.num" maxlength="3" ng-init="ctrl.searchParam.minAge = null" />
+                  <span class="search-box-fukidashi__age__text">歳 〜</span>
+                  <input type="text" ng-model="ctrl.maxAge" ng-pattern="ctrl.hintForId.num" maxlength="3" ng-init="ctrl.searchParam.maxAge = null" />
+                  <span class="search-box-fukidashi__age__text">歳</span>
+                </div>
+                <div class="search-box-fukidashi__btn"><a href="javascript:void(0);" ng-click="ctrl.searchByCondition()">適用</a></div>
+              </div><!-- search-box-fukidashi -->
+            </li>
+
+            <!--/* メディア出現数（一時コメントアウト）
+            <li class="search-box__list__item" ng-class="ctrl.searchHeight || ctrl.searchParam.minHeight || ctrl.searchParam.maxHeight ? 'result' : ''">
+              <a href="javascript:void(0);" ng-click="ctrl.searchHeight = !ctrl.searchHeight">メディア出現数</a>
+              <div class="search-box-fukidashi" ng-class="ctrl.searchHeight ? 'open' : ''">
+                <div class="search-box-fukidashi__height">
+                  <input type="text" ng-model="ctrl.minMediaCount" ng-pattern="ctrl.hintForId.num" maxlength="3" ng-init="ctrl.searchParam.minHeight = null" />
+                  <span class="search-box-fukidashi__height__text">件 〜</span>
+                  <input type="text" ng-model="ctrl.maxMediaCount" ng-pattern="ctrl.hintForId.num" maxlength="3" ng-init="ctrl.searchParam.maxHeight = null" />
+                  <span class="search-box-fukidashi__height__text">件</span>
+                </div>
+                <div class="search-box-fukidashi__btn"><a href="javascript:void(0);" ng-click="ctrl.searchByCondition()">適用</a></div>
+              </div>
+            </li>
+            */-->
+
+          </ul>
+        </div>
+        </div><!-- search-box -->
+
+        <div class="search-block" th:if="${#lists.size(talents)} > 0">
+
+          <div class="search-result_search">
+            <div class="search-result_search__block">
+              <div class="search-result_search__num">
+                <span class="search-result__num--num" th:text="${search_information.total}"></span>
+                <span class="search-result__num--unit">人</span>
+                が該当しました
+              </div>
+
+              <div class="search-result__block-right">
+               <p class="search-result__list"><img src="/images/client/icon_sort_arrow.png" alt="" class="lp-search-purpose-r-list_icon"/>リストの並び替え</p>
+                <div class="search-result__icon pc">
+                  <ul class="search-sortlist">
+                    <li class="search-sortlist__item instagram" ng-class="ctrl.sort == 'instagram' ? 'active' : ''"><a href="javascript:void(0)" ng-click="ctrl.sort = 'instagram'; ctrl.searchByCondition()">Instagram順</a></li>
+                    <li class="search-sortlist__item twitter" ng-class="ctrl.sort == 'twitter' ? 'active' : ''"><a href="javascript:void(0)" ng-click="ctrl.sort = 'twitter'; ctrl.searchByCondition()">Twitter順</a></li>
+                    <li class="search-sortlist__item sortmedia" ng-class="ctrl.sort == 'media' ? 'active' : ''"><a href="javascript:void(0)" ng-click="ctrl.sort = 'media'; ctrl.searchByCondition()">メディア順</a></li>
+                    <li class="search-sortlist__item abc" ng-class="ctrl.sort == 'name' ? 'active' : ''"><a href="javascript:void(0)" ng-click="ctrl.sort = 'name'; ctrl.searchByCondition()">あいうえお順</a></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="search-result__regidate sp">
+                <select name="regidate" id="" ng-model="ctrl.sort" ng-change="ctrl.searchByCondition()">
+                  <option value="instagram">instagramフォロワーの多い順</option>
+                  <option value="twitter">twitterフォロワーの多い順</option>
+                  <option value="media">メディア出現数の多い順</option>
+                  <option value="name">あいうえお順</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+          <div class="search-result">
+            <div class="search-result__pn pc">
+              <pagination
+                th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}, total-items=${search_information.total}, items-per-page=${T(jp.cloudcasting.bijin.portal.Constants.View).SIZE_PER_PAGE}"
+                boundary-links="true"
+                class="pagination-sm"
+                ng-model="ctrl.page"
+                ng-change="ctrl.search()"
+                previous-text="&lsaquo;"
+                next-text="&rsaquo;"
+                first-text="&laquo;"
+                last-text="&raquo;"
+              ></pagination>
+              <p
+                      class="search-result__caption"
+                      th:if="${#lists.size(talents) lt T(jp.cloudcasting.bijin.portal.Constants.View).SIZE_PER_PAGE}"
+                      th:text="|${search_information.total}件中 ${#lists.size(talents)}件表示|"
+              />
+              <p
+                      class="search-result__caption"
+                      th:if="${#lists.size(talents) ge T(jp.cloudcasting.bijin.portal.Constants.View).SIZE_PER_PAGE}"
+                      th:text="|${search_information.total}件中 ${T(jp.cloudcasting.bijin.portal.Constants.View).SIZE_PER_PAGE}件表示|"
+              />
+            </div>
+          </div>
+
+          <div class="search-talentlist" ng-if="ctrl.device == 'pc'">
+
+            <!--/* list */-->
+            <ul class="search-talentlist__list">
+              <!--/* results */-->
+              <li class="search-talentlist__list__item" th:each="talent : ${talents}">
+                <a th:href="|/research/${talent.uuid}|" target="_blank">
+                  <div th:if="${!talent.hasSnsIcon()}" class="search-talentlist__thumb usrimg_c" style="background-image: url('/images/client/talentlist/noimage.png')"></div>
+                  <div th:if="${talent.hasSnsIcon() and talent.hasInstagramIcon()}" class="search-talentlist__thumb instagram usrimg_c" th:style="|background-image: url('${talent.instagram_icon}')|"></div>
+                  <div th:if="${talent.hasSnsIcon() and !talent.hasInstagramIcon() and talent.hasTwitterIcon()}" class="search-talentlist__thumb twitter usrimg_c" th:style="|background-image: url('${talent.twitter_icon}')|"></div>
+                </a>
+                <div class="search-talentlist__col1">
+                  <a th:href="|/research/${talent.uuid}|" target="_blank">
+                      <p class="search-talentlist__name" th:text="${talent.name}">名前</p>
+                  </a>
+                  <div class="search-talentlist__sns">
+                    <div class="search-talentlist__sns__twitter">
+                      <span class="search-talentlist__sns__twitter__item" th:if="${talent.twitter_follower == null}">-</span>
+                      <span class="search-talentlist__sns__twitter__item on" th:if="${talent.twitter_follower != null}">
+                        <a th:href="|https://twitter.com/${talent.twitter_id}|" target="_blank" th:text="${#numbers.formatInteger(talent.twitter_follower, 1, 'COMMA')}"></a>
+                      </span>
+                    </div>
+                    <div class="search-talentlist__sns__instagram">
+                      <span class="search-talentlist__sns__instagram__item" th:if="${talent.instagram_follower == null}">-</span>
+                      <span class="search-talentlist__sns__instagram__item on" th:if="${talent.instagram_follower != null}">
+                        <a th:href="|https://www.instagram.com/${talent.instagram_id}|" target="_blank" th:text="${#numbers.formatInteger(talent.instagram_follower, 1, 'COMMA')}"></a>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <div class="search-talentlist__col2">
+                  <div class="search-castlist__detail">
+                    <dl>
+                      <dt>年齢：</dt>
+                      <dd class="ng-binding" th:if="${talent.birthday}" th:text="${talent.age}">27歳</dd>
+                      <dd class="ng-binding" th:if="!${talent.birthday}">-</dd>
+                    </dl>
+                    <dl>
+                      <dt>ジャンル：</dt>
+                      <dd class="ng-binding" th:if="${talent.category != ''}" th:text="${talent.category}">ジャンル</dd>
+                      <dd class="ng-binding" th:if="${talent.category == null or talent.category == ''}">-</dd>
+                    </dl>
+                  </div>
+                  <ul class="search-talentmedia">
+                    <li class="search-talentmedia__item google">
+                      <a class="search__bnr google"
+                         th:href="'https://www.google.com/search?q=' + ${talent.name} + '&amp;tbm=isch'"
+                         target="_blank">Google画像検索</a>
+                    </li>
+                    <li class="search-talentmedia__item youtube">
+                      <a class="search__bnr youtube"
+                         th:href="'https://www.youtube.com/results?search_query=' + ${talent.name}" target="_blank">YouTube動画検索</a>
+                    </li>
+                  </ul>
+                </div>
+                <div class="search-talentlist__col3">
+                  <p class="search-talentmedia" th:text="|出演予定番組数：${talent.media_count}|">メディア出現数：10</p>
+                </div>
+                <div class="search-talentlist__col4">
+                  <ul class="search-talentbnrs">
+                    <li class="search-talentbnrs__item contact"><a href="/contact/" target="_blank">キャスティングのご相談</a></li>
+                    <li class="search-talentbnrs__item more"><a th:href="|/research/${talent.uuid}|" target="_blank">詳しくみる</a></li>
+                  </ul>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!--/* grid */-->
+          <div class="search-castgrid" ng-if="ctrl.device == 'sp'">
+            <ul class="search-castgrid__list">
+              <li id="cast_{{cast.userId}}" class="search-castgrid__list__item" th:each="talent : ${talents}">
+
+                <a th:href="|/research/${talent.uuid}|" target="_blank">
+                  <div class="search-talentlist__thumb usrimg_c" style="background-image: url('/images/client/talentlist/noimage.png')"></div>
+                </a>
+
+                <div class="search-castgrid__text">
+                  <div class="search-talentlist__name">
+                    <a th:href="|/research/${talent.uuid}|" class="search-talentlist__name__name" target="_blank" th:text="${talent.name}"></a>
+                  </div>
+
+                  <div class="search-talentlist__sns">
+                    <div class="search-talentlist__sns__twitter">
+                      <span class="search-talentlist__sns__twitter__item" th:if="${talent.twitter_follower == null}">-</span>
+                      <span class="search-talentlist__sns__twitter__item on" th:if="${talent.twitter_follower != null}">
+                        <a th:href="|https://twitter.com/${talent.twitter_id}|" target="_blank" th:text="${#numbers.formatInteger(talent.twitter_follower, 1, 'COMMA')}"></a>
+                      </span>
+                    </div>
+                    <div class="search-talentlist__sns__instagram">
+                      <span class="search-talentlist__sns__instagram__item" th:if="${talent.instagram_follower == null}">-</span>
+                      <span class="search-talentlist__sns__instagram__item on" th:if="${talent.instagram_follower != null}">
+                        <a th:href="|https://www.instagram.com/${talent.instagram_id}|" target="_blank" th:text="${#numbers.formatInteger(talent.instagram_follower, 1, 'COMMA')}"></a>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="search-talentlist__name">
+                    <span class="search-talentlist__name__caption" th:if="${talent.birthday}" th:text="|${talent.age}歳|"></span>
+                    <span class="search-talentlist__name__caption" th:if="!${talent.birthday}">-</span>
+                    <span class="search-talentlist__name__caption" th:if="${talent.category != ''}" th:text="${talent.category}"></span>
+                    <span class="search-talentlist__name__caption" th:if="${talent.category == null or talent.category == ''}">-</span>
+                    <span class="search-talentlist__name__caption" th:text="|出演予定番組数：${talent.media_count}|"></span>
+                  </div>
+
+                  <ul class="search-talentmedia">
+                    <li class="search-talentmedia__item google pc">
+                      <a class="search__bnr google"
+                         th:href="'https://www.google.com/search?q=' + ${talent.name} + '&amp;tbm=isch'"
+                         target="_blank"></a>
+                    </li>
+                    <li class="search-talentmedia__item youtube pc">
+                      <a class="search__bnr youtube"
+                         th:href="'https://www.youtube.com/results?search_query=' + ${talent.name}" target="_blank"></a>
+                    </li>
+                    <li class="search-talentmedia__item google sp">
+                      <a class="search__bnr google"
+                         th:href="'https://www.google.com/search?q=' + ${talent.name} + '&amp;tbm=isch'"
+                         target="_blank"></a>
+                    </li>
+                    <li class="search-talentmedia__item youtube sp">
+                      <a class="search__bnr youtube"
+                         th:href="'https://www.youtube.com/results?search_query=' + ${talent.name}" target="_blank"></a>
+                    </li>
+                  </ul>
+
+                  <div class="talentgrid__btn sp">
+                    <a class="talentgrid__btn__fav" href="/contact/" target="_blank">キャスティングのご相談</a>
+                    <a class="talentgrid__btn__offer" th:href="|/research/${talent.uuid}|" target="_blank">詳しくみる</a>
+                  </div>
+
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="search-result">
+            <div class="search-result__pn">
+              <pagination
+                      th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}, total-items=${search_information.total}, items-per-page=${T(jp.cloudcasting.bijin.portal.Constants.View).SIZE_PER_PAGE}"
+                      boundary-links="true"
+                      class="pagination-sm"
+                      ng-model="ctrl.page"
+                      ng-change="ctrl.search()"
+                      previous-text="&lsaquo;"
+                      next-text="&rsaquo;"
+                      first-text="&laquo;"
+                      last-text="&raquo;"
+              ></pagination>
+              <p
+                      class="search-result__caption"
+                      th:if="${#lists.size(talents) lt T(jp.cloudcasting.bijin.portal.Constants.View).SIZE_PER_PAGE}"
+                      th:text="|${search_information.total}件中 ${#lists.size(talents)}件表示|"
+              />
+              <p
+                      class="search-result__caption"
+                      th:if="${#lists.size(talents) ge T(jp.cloudcasting.bijin.portal.Constants.View).SIZE_PER_PAGE}"
+                      th:text="|${search_information.total}件中 ${T(jp.cloudcasting.bijin.portal.Constants.View).SIZE_PER_PAGE}件表示|"
+              />
+            </div>
+
+          </div>
+          
+          <div class="talent-about-link"><a href="https://forms.gle/bUFhQHfRfBGm7nQt5" target="_blank">タレント掲載に関するお問い合わせはこちら</a></div>
+
+        <!--/* 検索結果該当なし */-->
+        <div class="search-block" th:if="${#lists.size(talents)} == 0">
+          <div class="search-none">
+            <p class="search-none__catch">該当するキャストは０人です</p>
+            <p class="search-none__text">ジャンルなどから検索条件を変更してキャストを探しましょう。</p>
+            <a href="/client/cast/search" class="search-none__back">タレント・著名人検索ページTOPへ</a>
+            <ul class="search-none__list">
+              <li class="search-none__list__item" ng-repeat="g in ctrl.genres">
+                <a href="javascript:void(0)" ng-click="ctrl.searchByWord(g)">{{g}}</a>
+              </li>
+            </ul>
+            <a href="https://www.bijin-co.jp/cc-support/" class="search-none__support">
+              お探しのキャストが見つからない場合も、<br />
+              お気軽にお問い合わせください。
+            </a>
+          </div><!-- search-none -->
+        </div><!-- search-block -->
+
+    </article>
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

@@ -1,0 +1,412 @@
+@charset "UTF-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/enterprise/message-offer modal */
+
+.messages-detail {
+  width: 100%;
+  margin: 0 auto 4rem;
+  background-color: #fff;
+  border: 1px solid #e1e1e9; }
+  .messages-detail img {
+    max-width: 100%; }
+  .messages-detail__header {
+    padding: 2.4rem 2.4rem 1.6rem;
+    border-bottom: 1px solid #e1e1e9; }
+    .messages-detail__header__body {
+      display: flex;
+      justify-content: space-between;
+      align-items: center; }
+    .messages-detail__header__offer {
+      padding-top: 1.6rem; }
+      .messages-detail__header__offer__category {
+        width: 64px;
+        margin-right: 1.2rem;
+        padding: 1rem;
+        border-radius: 3px;
+        display: inline-block;
+        font-size: 1.2rem;
+        line-height: 1;
+        text-align: center; }
+      .messages-detail__header__offer__title {
+        font-size: 1.2rem; }
+      .messages-detail__header__offer.wanted {
+        color: #56b8b8; }
+        .messages-detail__header__offer.wanted .messages-detail__header__offer__category {
+          border: 1px solid #56b8b8; }
+      .messages-detail__header__offer.nominate {
+        color: #fdb650; }
+        .messages-detail__header__offer.nominate .messages-detail__header__offer__category {
+          border: 1px solid #fdb650; }
+  .messages-detail__col1 {
+    width: 50%;
+    display: flex;
+    align-items: center; }
+  .messages-detail__col2 {
+    width: 50%;
+    display: flex;
+    justify-content: flex-end; }
+  .messages-detail__changestatus {
+    display: flex; }
+    .messages-detail__changestatus label {
+      width: 120px;
+      position: relative; }
+      .messages-detail__changestatus label:before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        top: 50%;
+        right: 13px;
+        width: 16px;
+        height: 16px;
+        background: url("/images/client/icon_arrow_pulldown.png") no-repeat;
+        transform: translate(0, -50%); }
+    .messages-detail__changestatus select {
+      width: 100%;
+      height: 36px;
+      padding: 0 3.2rem 0 1.2rem;
+      border: 1px solid #d3d8dc;
+      border-radius: 2px;
+      line-height: 1; }
+      .messages-detail__changestatus select.disabled {
+        background-color: #e5e8ec;
+        border: 1px solid #e5e8ec;
+        color: #fff;
+        pointer-events: none; }
+    .messages-detail__changestatus__btn {
+      height: 36px;
+      margin-left: 1.2rem;
+      padding: 0 2.4rem;
+      background-color: #56b8b8;
+      border-radius: 2px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      font-size: 1.2rem;
+      line-height: 1;
+      text-align: center; }
+      .messages-detail__changestatus__btn.disabled {
+        background-color: #e5e8ec;
+        pointer-events: none; }
+  .messages-detail__thumb {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    margin-right: 1.6rem; }
+  .messages-detail__name {
+    margin-right: 3.2rem;
+    font-size: 1.6rem; }
+  .messages-detail__status {
+    min-width: 6.4rem;
+    padding: .9rem;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    color: #858b94;
+    display: inline-block;
+    font-size: 1.2rem;
+    line-height: 1;
+    text-align: center; }
+  .messages-detail__body {
+    height: 500px;
+    padding: 4rem 2.4rem;
+    overflow: auto;
+    position: relative; }
+    .messages-detail__body a {
+      color: #56b8b8; }
+    .messages-detail__body__text {
+      color: #a8a8a8;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      text-align: center;
+      transform: translate(-50%, -50%); }
+      .messages-detail__body__text__main {
+        margin-bottom: 1.6rem;
+        font-size: 1.7rem; }
+      .messages-detail__body__text__sub {
+        line-height: 1.54;
+        font-size: 1.2rem; }
+  .messages-detail__input {
+    padding: 2.4rem 2.4rem 1.6rem;
+    background-color: #f6f6f9;
+    color: #48485a;
+    display: flex;
+    justify-content: space-between; }
+    .messages-detail__input__col1 {
+      width: calc(100% - 10rem);
+      padding-right: 2.4rem; }
+    .messages-detail__input__menu {
+      margin-bottom: 1.6rem;
+      display: flex;
+      font-size: 1.2rem; }
+      .messages-detail__input__menu a {
+        padding-left: 2rem;
+        color: #56b8b8;
+        display: block; }
+      .messages-detail__input__menu .btn {
+        background-color: transparent;
+        box-shadow: none; }
+      .messages-detail__input__menu__item {
+        margin-right: 3.2rem; }
+        .messages-detail__input__menu__item:last-child {
+          margin-right: 0; }
+        .messages-detail__input__menu__item.link a {
+          background: url("/images/client/icon_link_green.png") no-repeat left center/12px 12px;
+          color: #56b8b8;
+          position: relative; }
+          .messages-detail__input__menu__item.link a input {
+            position: absolute;
+            bottom: calc(100% + 13px);
+            left: 50%;
+            width: 236px;
+            height: 36px;
+            padding: .9rem;
+            border: 1px solid #d3d8dc;
+            border-radius: 2px;
+            box-shadow: 0 3px 12px 1px #ddd;
+            transform: translateX(-50%); }
+        .messages-detail__input__menu__item.file a {
+          background: url("/images/client/icon_img_green.png") no-repeat left center/12px 12px;
+          color: #56b8b8;
+          font-size: 1.2rem; }
+        .messages-detail__input__menu__item.fee a {
+          padding-left: 2.4rem;
+          background: url("/images/client/icon_help_green.png") no-repeat left center/16px 16px;
+          color: #56b8b8;
+          position: relative; }
+          .messages-detail__input__menu__item.fee a .menutips {
+            position: absolute;
+            bottom: calc(100% + 20px);
+            left: 50%;
+            width: 317px;
+            padding: .8rem 1.6rem;
+            background-color: #48485a;
+            color: #fff;
+            font-size: 1.3rem;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-50%);
+            transition-property: opacity, pointer-events;
+            transition-duration: 0.4s; }
+          .messages-detail__input__menu__item.fee a:after {
+            content: "";
+            position: absolute;
+            bottom: calc(100% + 13px);
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-top: 7px solid #48485a;
+            border-right: 7px solid transparent;
+            border-left: 7px solid transparent;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateX(-50%);
+            transition-property: opacity, pointer-events;
+            transition-duration: 0.4s; }
+          .messages-detail__input__menu__item.fee a:hover {
+            text-decoration: none; }
+            .messages-detail__input__menu__item.fee a:hover .menutips, .messages-detail__input__menu__item.fee a:hover:after {
+              opacity: 1;
+              pointer-events: auto; }
+        .messages-detail__input__menu__item.disabled a {
+          opacity: 0.5; }
+    .messages-detail__input__format label {
+      margin-bottom: 1.6rem;
+      display: inline-block;
+      align-items: center;
+      position: relative; }
+      .messages-detail__input__format label:before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        top: 50%;
+        right: 1.4rem;
+        width: 16px;
+        height: 16px;
+        background: url("/images/client/icon_arrow_pulldown.png") no-repeat;
+        transform: translate(0, -50%); }
+    .messages-detail__input__format select {
+      width: 288px;
+      height: 36px;
+      margin-left: 2.5rem;
+      padding: 0 3.2rem 0 1.2rem;
+      border: 1px solid #d3d8dc; }
+    .messages-detail__input__format textarea {
+      width: 100%;
+      border: 1px solid #e1e1e9;
+      padding: 1.2rem; }
+    .messages-detail__input__col2 {
+      min-width: 16rem; }
+    .messages-detail__input__btn {
+      padding: 1.6rem 1.6rem 1.6rem 4rem;
+      background: url("/images/client/icon_air_white.png") no-repeat left 1.5rem center/16px 16px;
+      background-color: #56b8b8;
+      border-radius: 3px;
+      color: #fff;
+      display: inline-block;
+      font-size: 1.3rem;
+      line-height: 1;
+      text-align: center; }
+      .messages-detail__input__btn:hover {
+        color: #fff;
+        text-decoration: none;
+        opacity: 0.8; }
+      .messages-detail__input__btn.disabled {
+        background-color: #e5e8ec;
+        pointer-events: none; }
+    .messages-detail__input__caption {
+      margin-top: 1.6rem;
+      line-height: 1;
+      font-size: 1.2rem; }
+  .messages-detail__posttm {
+    margin-bottom: 3.2rem;
+    display: flex;
+    align-items: flex-end; }
+    .messages-detail__posttm__col1 {
+      margin-right: 1.6rem; }
+    .messages-detail__posttm__thumb {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 2.4rem;
+      line-height: 0; }
+      .messages-detail__posttm__thumb img {
+        width: 100%;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 50%; }
+    .messages-detail__posttm__col2 {
+      max-width: 414px; }
+    .messages-detail__posttm__text {
+      margin-bottom: 0.8rem;
+      padding: 1.3rem 1.6rem;
+      background-color: #f8f8f8;
+      border-radius: 8px;
+      font-size: 1.3rem; }
+    .messages-detail__posttm__date {
+      color: #858b94;
+      font-size: 0.9rem; }
+  .messages-detail__postfm {
+    margin-bottom: 3.2rem;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    flex-direction: row-reverse; }
+    .messages-detail__postfm__col1 {
+      margin-left: 1.6rem; }
+    .messages-detail__postfm__thumb {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 2.4rem;
+      line-height: 0; }
+      .messages-detail__postfm__thumb img {
+        width: 100%;
+        height: 44px;
+        object-fit: cover;
+        border-radius: 50%; }
+    .messages-detail__postfm__col2 {
+      max-width: 414px; }
+    .messages-detail__postfm__text {
+      margin: 0 0 0.8rem 2.8rem;
+      padding: 1.3rem 1.6rem;
+      background-color: rgba(50, 187, 183, 0.2);
+      border-radius: 8px;
+      font-size: 1.3rem;
+      position: relative; }
+    .messages-detail__postfm__date {
+      color: #858b94;
+      font-size: 0.9rem;
+      float: right; }
+    .messages-detail__postfm.read .messages-detail__postfm__text:before {
+      content: "既読";
+      position: absolute;
+      pointer-events: none;
+      bottom: 0;
+      right: 100%;
+      width: 3.2rem;
+      color: #32bbb7;
+      font-size: 0.9rem; }
+    .messages-detail__postfm.increase .messages-detail__postfm__text {
+      padding: 0;
+      background-color: #fff;
+      box-shadow: 0 1px 8px 0 #ddd;
+      font-size: 1.3rem; }
+      .messages-detail__postfm.increase .messages-detail__postfm__text dl {
+        padding: 1.6rem;
+        border-bottom: 1px solid #e1e1e9; }
+        .messages-detail__postfm.increase .messages-detail__postfm__text dl:last-child {
+          border-bottom: none; }
+      .messages-detail__postfm.increase .messages-detail__postfm__text dt {
+        font-weight: bold; }
+      .messages-detail__postfm.increase .messages-detail__postfm__text .price dt {
+        display: inline-block; }
+      .messages-detail__postfm.increase .messages-detail__postfm__text .price dd {
+        display: inline-block; }
+      .messages-detail__postfm.increase .messages-detail__postfm__text .notilink a {
+        color: #56b8b8; }
+        .messages-detail__postfm.increase .messages-detail__postfm__text .notilink a:hover {
+          color: #56b8b8;
+          text-decoration: none; }
+  .messages-detail__notimsg {
+    margin-bottom: 3.2rem;
+    padding: 0 9.6rem;
+    color: #858b94;
+    font-size: 1.3rem;
+    text-align: center; }
+    .messages-detail__notimsg__text {
+      position: relative; }
+      .messages-detail__notimsg__text:before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 69px;
+        height: 2px;
+        background-color: #ddd; }
+      .messages-detail__notimsg__text:after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        right: 0;
+        width: 69px;
+        height: 2px;
+        background-color: #ddd; }
+    .messages-detail__notimsg__date {
+      margin-top: 1.2rem;
+      display: block;
+      font-size: 0.9rem; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .messages-detail {
+    margin-bottom: 0; }
+    .messages-detail__header {
+      position: sticky;
+      z-index: 100;
+      top: 0;
+      background-color: #fff;
+      width: 100%;
+      box-shadow: 0 2px 7px rgb(0 0 0 / 10%);
+      padding: 1.6rem 2rem; }
+      .messages-detail__header__offer {
+        padding-top: 0; }
+      .messages-detail__header__body {
+        flex-wrap: wrap;
+        background-color: #f6f6f9;
+        padding: 2rem; }
+      .messages-detail__col1 {
+        width: 100%;
+        margin-bottom: 1rem; }
+      .messages-detail__col2 {
+        width: 100%;
+        justify-content: flex-start; }
+      .messages-detail__status {
+        background-color: #fff; }
+ 
+}

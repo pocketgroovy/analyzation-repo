@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='entry',pagenamejp='エントリー管理',pagenameen='ENTRY'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>エントリー管理｜プロダクション機能</title>
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/notification.css" />
+		<link rel="stylesheet" href="/css/enterprise/offer-nomination.css" />
+		
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer_nomination/offer-nomination-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer_nomination/offer-nomination-detail-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer/offer-multiple-message-list-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer/offer-multiple-message-edit-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer/offer-multiple-message-edit-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer/offer-add-fee-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer/offer-add-invoice-detail-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer/offer-reject-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/message/client/message-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<script th:src="@{/js/enterprise/resource/job-working-time-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/offer-nomination-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/job-subscriber-bulk-status-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/message-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/offer-message-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/message-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/settlement-order-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/message-client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/offer-message-client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/template-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/cast-acknowledgment-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/offer-recruitment-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/offer-reject-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-type-value.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/job-prefecture-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/check-file.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/edit-client-message-template.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/modal-resolver.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/edit-client-message-template.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/url-small-service.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/message-url-service.js(v=${@environment.getProperty('content.version')})}"></script>
+		
+		<script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-type.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/message-replace.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/job-status-guide-text-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-status-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/message-replace.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-type-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		
+		<script th:src="@{/js/common/filter/string-replace.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/filter/nohtml.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/filter/nl2br.js}"></script>
+		<script th:src="@{/js/common/filter/string-replace.js}"></script>
+		<script th:src="@{/js/common/filter/nohtml.js}"></script>
+		<script th:src="@{/js/common/file-error-alert-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210525 Add alert controller-->
+		
+		<script th:src="@{/js/common/directive/gcs-file-dropzone-for-enterprise.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/directive/caret.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/directive/bootstrap-confirm.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/directive/bootstrap-file-field.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller='offerNotificationController as ctrl' th:attr="ng-init='ctrl.init('+${page}+');ctrl.disableWarning = true;'">
+		<th:block th:include="enterprise/offer_nomination/modal_offer :: modal_offer" />
+		<th:block th:include="enterprise/offer/modal/modal_settlement_confirm :: modal_settlement_confirm" />
+		<th:block th:include="enterprise/offer/modal/modal_job_multiple_message_list :: modal_job_multiple_message_list" />
+		<th:block th:include="enterprise/offer/modal/modal_job_multiple_message_edit :: modal_job_multiple_message_edit" />
+		<th:block th:include="enterprise/offer/modal/modal_increase_invoice_detail :: modal_increase_invoice_detail" />
+		<th:block th:include="enterprise/offer/modal/modal_increase :: modal_increase" />
+		<th:block th:include="enterprise/message/modal_message_client :: modal_message_client" />
+		<th:block th:include="enterprise/offer/modal/modal_offer_reject :: modal_offer_reject" />
+		<th:block th:include="common/job_message_alert_modal :: job_message_alert_modal" /> <!--HBLAB 20210525 Add alert modal -->
+
+		<div class="area-all">
+
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+
+			<div class="area-main">
+				<div class="area-offernomination">
+					<ul class="prt-tablist">
+						<li class="prt-tablist__item taglist"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_ENTRY_OFFER}">エントリーできるオファー</a></li>
+						<li class="prt-tablist__item taglist"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_ENTRY_SUBSCRIBE}">エントリーしたオファー</a></li>
+						<li class="prt-tablist__item taglist"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_ENTRY_SUGGESTION}">提案したオファー</a></li>
+						<li class="prt-tablist__item castlist current"><a href="javascript:void(0)">指名されたオファー</a></li>
+<!--						<li class="prt-tablist__item castlist"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_OFFER_HISTORY}">オファー履歴</a></li>-->
+					</ul><!-- .prt-tablist -->
+
+					<p class="prt-aboutpagecaption prt-aboutpagecaption--mb20">
+						所属キャストに届いた指名オファーを代理で応諾することができます。<br />
+						オファー詳細から回答期限と出演予定⽇をご確認の上<br />「保留してメッセージで確認」または「受ける」「断わる」を選択して回答を⾏ってください。<br />
+						必ずいずれかの回答をお願いいたします。
+					</p><!-- .prt-aboutpagecaption -->
+
+					<p class="area-offernomination__cancel">契約確定後にキャンセルした場合、損害賠償が発生する可能性があります。<a href="/enterprise/cancel-policy">キャンセルポリシー</a>を必ずご確認ください。</p>
+
+					<div class="area-offernomination__head" ng-cloak="">
+						<p class="area-offernomination__hit"><span class="area-offernomination__hit__num">{{ ctrl.page.totalElements }}</span><span class="area-offernomination__hit__bold">件</span>が該当しました</p>
+						<div class="area-offernomination__head-inner">
+							<div class="area-offernomination__head-inner-pulldown">
+								<label class="prt-offernomination-pulldown">
+									<select name="" id="" ng-model="ctrl.sortColumn" ng-change="ctrl.sort(ctrl.sortColumn)">
+										<option value="registerDatetime">新着順</option>
+										<option value="recruitmentEndDatetime">締切日順</option>
+										<option value="workStartDatetime">出演予定日順</option>
+									</select>
+								</label><!-- .prt-searchpulldown -->
+								<label class="prt-offernomination-pulldown">
+									<select name="" id="refine" ng-model="ctrl.refineValue" ng-change="ctrl.refine(ctrl.refineValue)">
+										<option value="">すべて</option>
+										<option value="unanswered">未回答</option>
+										<option value="consideration">検討中</option>
+										<option value="establishment">成立</option>
+										<option value="unsuccessful">不成立</option>
+									</select>
+								</label><!-- .prt-searchpulldown -->
+							</div>
+							<div class="area-searchresult__foot pc">
+								<div class="area-searchresult__foot__col"></div>
+								<div class="area-searchresult__foot__col">
+									<div class="search-result spmt20">
+										<div class="search-result__pn">
+											<div class='tac'>
+												<pagination
+													th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" 
+													total-items="ctrl.page.totalElements" 
+													items-per-page="ctrl.page.size" 
+													boundary-links="true" 
+													class="pagination-sm" 
+													ng-model="ctrl.page.number" 
+													ng-change="ctrl.getOffeNominationListPage()" 
+													previous-text="&lsaquo;" 
+													next-text="&rsaquo;" 
+													first-text="&laquo;" 
+													last-text="&raquo;">
+												</pagination>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<ul class="prt-offernomination-searchresultlist-title">
+						<li class="prt-offernomination-searchresultlist-title__item1">オファー詳細</li>
+						<li class="prt-offernomination-searchresultlist-title__item2">指名されたキャスト</li>
+						<li class="prt-offernomination-searchresultlist-title__item3">アクション</li>
+					</ul><!-- .prt-searchresultlist -->
+					
+					<ul class="prt-offernomination-searchresultlist" ng-class="{'unanswered':ctrl.isUnAnswered(job), 'failure':ctrl.isExpiredAnswer(job.recruitmentEndDatetime) && job.status != 10}"  ng-repeat="job in ctrl.page.content">
+						<li class="prt-offernomination-searchresultlist__item1">
+							<div class="prt-offernomination__icon" style="background-image: url('/uploaded/job/{{job.jobToken}}/{{job.mainImg}}'); cursor: pointer;" ng-click="ctrl.openDetailPage(0, job)" ></div>
+								<div class="prt-offernomination-searchresultlist__item1-inner">
+									<p class="prt-offernomination__details-top">{{job.jobName}}</p>
+									<div class="prt-offernomination__details-bottom">
+										<div class="prt-offernomination__details-bottom1">
+											<p class="prt-offernomination__list-calendar">応募締め切り：<span class="red">{{job.recruitmentEndDatetime | date:'yyyy/MM/dd'}}</span></p>
+											<p class="prt-offernomination__list-date">出演予定日：<span class="red">{{job.workStartDatetime | date:'yyyy/MM/dd'}}</span></p>
+										</div>
+									<div class="prt-offernomination__details-bottom2">
+										<p class="prt-offernomination__list-genre">ジャンル：<span class="black">{{ctrl.getOfferTypeLabel(job.offerType)}}</span></p>
+										<p class="prt-offernomination__list-area"><span class="area-title">エリア：</span><span class="black">{{ctrl.getWorkPrefectures(job.workPrefectureId)}}</span></p>
+									</div>
+								</div>
+							</div>
+						</li>
+						<li class="prt-offernomination-searchresultlist__item2"><p class="prt-offernomination__reply" ng-bind="ctrl.offerStatusLabel(job.status, job.recruitmentEndDatetime)"></p><p class="prt-offernomination__reply-name">{{job.castName}}</p></li>
+						<li class="prt-offernomination-searchresultlist__item3">
+							<p class="prt-offernomination__btn" ng-if="!ctrl.isExpiredAnswer(job.recruitmentEndDatetime)  || job.status == 10">
+								<a ng-click="ctrl.openJobDetailModal(job)" ng-if="!ctrl.isExpiredAnswer(job.recruitmentEndDatetime) || job.status == 10">オファー詳細を確認</a>
+							</p>
+							<p class="prt-offernomination__btn" ng-if="ctrl.isExpiredAnswer(job.recruitmentEndDatetime)  && job.status != 10">
+								<a ng-click="ctrl.openJobDetailModal(job)">エントリー期限切れ</a>
+							</p>
+						</li>
+					</ul><!-- .prt-searchresultlist -->
+
+					<div class="area-searchresult__foot">
+						<div class="area-searchresult__foot__col"></div>
+						<div class="area-searchresult__foot__col">
+							<div class="search-result spmt20">
+								<div class="search-result__pn">
+									<div class='tac'>
+										<pagination
+											th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" 
+											total-items="ctrl.page.totalElements" 
+											items-per-page="ctrl.page.size" 
+											boundary-links="true" 
+											class="pagination-sm" 
+											ng-model="ctrl.page.number" 
+											ng-change="ctrl.getOffeNominationListPage()" 
+											previous-text="&lsaquo;" 
+											next-text="&rsaquo;" 
+											first-text="&laquo;" 
+											last-text="&raquo;">
+										</pagination>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div><!-- .area-offernomination -->
+			</div><!-- .area-main -->
+			<th:block th:include="enterprise/message/cast/modal :: warnning_modal"></th:block>
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<script type="text/javascript" src="//code.angularjs.org/1.4.4/i18n/angular-locale_ja-jp.js"></script>
+		<script type="text/javascript" src="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

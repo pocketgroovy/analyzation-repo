@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='home',pagenamejp='CLOUDCASTINGへようこそ',pagenameen='WELCOME'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>ホーム｜プロダクション機能</title>
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/home.css" />
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+		<!--/* controller */-->
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/index-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/summary-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* service */-->
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+
+	<body ng-controller="IndexController as ctrl" th:attr="ng-init='ctrl.init(\'' + ${urlToRegisterCast} + '\',\'' + ${urlToRegisterClient} + '\',' + ${summaryDate} + ',' + ${auth.user.id} + ',' + ${summaryYear} + ')'">
+
+		<div class="area-all">
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+			<div class="area-main">
+				<div class="prt-topnotify" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+					<div class="prt-topnotify__inner">
+						<div class="prt-topnotify__col">
+							<div class="prt-newsindex">
+								<h2 class="prt-newsindex__h">更新情報
+									<a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_UPDATE}" class="prt-newsindex__more">更新情報一覧を見る</a>
+								</h2>
+
+								<ul class="prt-newslist" th:if="${updateInformation.totalElements == 0}">
+									<li class="prt-newslist__item">
+										<a>
+											<div class="prt-newslist__th"></div>
+											<div class="prt-newslist__td prt-newslist__td--width">更新情報を取得中です</div>
+										</a>
+									</li>
+								</ul>
+
+								<ul class="prt-newslist" th:if="${updateInformation.totalElements > 0}">
+									<li class="prt-newslist__item" th:each="information : ${updateInformation}">
+										<th:block th:if="${information.canMakeLink(auth)}">
+											<a th:href="${information.makeLink()}">
+												<div class="prt-newslist__th" th:text="${#dates.format(information.createdAt, 'yyyy/MM/dd')}"></div>
+												<div class="prt-newslist__td" th:text="${information.makeLabel()}"></div>
+											</a>
+										</th:block>
+										<th:block th:if="${!information.canMakeLink(auth)}">
+											<a>
+												<div class="prt-newslist__th" th:text="${#dates.format(information.createdAt, 'yyyy/MM/dd')}"></div>
+												<div class="prt-newslist__td" th:text="${information.makeLabel()}"></div>
+											</a>
+										</th:block>
+									</li>
+								</ul><!-- .prt-newslist -->
+							</div><!-- .prt-newsindex -->
+						</div>
+						<div class="prt-topnotify__col">
+							<div class="prt-newsindex">
+								<h2 class="prt-newsindex__h">CCからのお知らせ<a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_INFO}" class="prt-newsindex__more">CCからのお知らせ一覧を見る</a></h2>
+								<ul class="prt-newslist" th:if="${notices.totalElements > 0}">
+									<li class="prt-newslist__item" th:each="notice : ${notices}">
+										<a th:href="@{'info/' + ${notice.id}}">
+											<div class="prt-newslist__th" th:text="${#dates.format(notice.startDisplayDatetime, 'yyyy/MM/dd')}" style="margin-right: 8px"></div>
+											<div class="notification-genre genre-blue" th:if="${notice.genre == 1}">お知らせ</div>
+											<div class="notification-genre genre-red" th:if="${notice.genre == 2}">重要</div>
+											<div class="notification-genre genre-blue" th:if="${notice.genre == 0}">ニュース</div>
+											<div class="prt-newslist__td" th:text="${notice.title}"></div>
+										</a>
+									</li>
+								</ul><!-- .prt-newslist -->
+							</div><!-- .prt-newsindex -->
+						</div>
+					</div>
+				</div><!-- .prt-topnotify -->
+
+				<div class="prt-maincontent" ng-cloak="">
+					<div class="prt-maincontent__box">
+						<h2 class="prt-maincontent__h">
+							登録したキャスト
+							<div class="prt-maincontent__total">TOTAL<span class="em" th:text="${activeCastCount}+'人'" ></span></div>
+						</h2>
+						<div class="prt-maincon2col">
+							<div class="prt-maincon2col__col">
+								<div class="prt-activity" ng-init="ctrl.getCastSummary()">
+									<div class="prt-activity__head">
+										キャストのアクティビティ
+										<label for="cast_summary">
+											<select id="cast_summary" ng-options="date for date in ctrl.summaryDate" ng-change="ctrl.getCastSummary()" ng-model="ctrl.castSummaryDate"></select>
+										</label>
+									</div>
+
+									<ul class="prt-activitylist">
+										<li class="prt-activitylist__item">
+											<div class="prt-activitylist__th">新規登録数</div>
+											<div class="prt-activitylist__td"><span class="num">{{ctrl.castSummary.newRegisteredCast}}</span>人</div>
+										</li>
+										<li class="prt-activitylist__item">
+											<div class="prt-activitylist__th">エントリー回数</div>
+											<div class="prt-activitylist__td"><span class="num">{{ctrl.castSummary.enteredCast}}</span>人</div>
+										</li>
+										<li class="prt-activitylist__item">
+											<div class="prt-activitylist__th">決済された案件数(決済完了)</div>
+											<div class="prt-activitylist__td"><span class="num">{{ctrl.castSummary.settledJob}}</span>件</div>
+										</li>
+										<li class="prt-activitylist__item">
+											<div class="prt-activitylist__th">出演予定の人数</div>
+											<div class="prt-activitylist__td"><span class="num">{{ctrl.castSummary.willWorkCast}}</span>人</div>
+										</li>
+									</ul><!-- .prt-activitylist -->
+
+								</div><!-- .prt-activity -->
+								<div class="prt-urlqr">
+									<h3 class="prt-urlqr__h">
+										専用キャスト登録フォーム
+										<!--/* 2020/4 では対応しない
+										<a href="#" class="prt-urlqr__formedit"><span>専用登録フォーム編集</span></a>
+										*/-->
+									</h3>
+									<ul class="prt-urlqrlist">
+										<li class="prt-urlqrlist__item">
+											<p class="prt-urlqrlist__th">URL</p>
+											<div class="prt-urlqrlist__td">
+												<span class="prt-urlqrlist__link"><a th:href="${urlToRegisterCast}" th:text="${urlToRegisterCast}">https://xxxxxxxxxxxxxxxxxxxxxxxxx.jp</a></span>
+											</div>
+										</li>
+										<li class="prt-urlqrlist__item">
+											<p class="prt-urlqrlist__th">QR</p>
+											<div class="prt-urlqrlist__td">
+												<a href="javascript:void(0)" class="prt-urlqrlist__btn" ng-click="ctrl.openCastQrModal()"><span>表示する</span></a>
+											</div>
+										</li>
+									</ul><!-- .prt-urlqrlist -->
+								</div><!-- .prt-urlqr -->
+							</div>
+
+							<div class="prt-maincon2col__col">
+								<div class="prt-topgraph">
+									<label for="" class="prt-topgraph__pulldown">
+										<select name="genre" ng-model="ctrl.castSummaryType" ng-change="ctrl.changeCastChart()" ng-options="id as label for (id, label) in ctrl.castSummaryTypes"></select>
+										<select class="summary_year" ng-options="date for date in ctrl.summaryYear" ng-change="ctrl.changeCastChart()" ng-model="ctrl.castSummaryYear"></select>
+									</label>
+									<!--/* draw chart */-->
+									<div class="prt-topgraph__graph">
+										<canvas id="castChart"></canvas>
+										<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.7.2/Chart.bundle.js"></script>
+									</div>
+								</div><!-- .prt-topgraph -->
+							</div>
+						</div><!-- .prt-maincon2col -->
+					</div>
+
+					<div class="prt-maincontent__box" th:if="${!user.isProduction()}" ng-cloak="">
+						<h2 class="prt-maincontent__h">
+							登録したクライアント
+							<div class="prt-maincontent__total">TOTAL<span class="em" th:text="${activeClientCount}+'社'"></span></div>
+						</h2>
+						<div class="prt-maincon2col">
+							<div class="prt-maincon2col__col">
+								<div class="prt-activity" ng-init="ctrl.getClientSummary()">
+									<div class="prt-activity__head">
+										クライアントのアクティビティ
+										<label for="client_summary">
+											<select id="client_summary" ng-options="date for date in ctrl.summaryDate" ng-change="ctrl.getClientSummary()" ng-model="ctrl.clientSummaryDate"></select>
+										</label>
+									</div>
+									<ul class="prt-activitylist">
+										<li class="prt-activitylist__item">
+											<div class="prt-activitylist__th">新規登録数</div>
+											<div class="prt-activitylist__td"><span class="num">{{ctrl.clientSummary.newRegisteredClient}}</span>社</div>
+										</li>
+										<li class="prt-activitylist__item">
+											<div class="prt-activitylist__th">募集オファー登録件数</div>
+											<div class="prt-activitylist__td"><span class="num">{{ctrl.clientSummary.createdJob}}</span>件</div>
+										</li>
+										<li class="prt-activitylist__item">
+											<div class="prt-activitylist__th">指名オファー登録件数</div>
+											<div class="prt-activitylist__td"><span class="num">{{ctrl.clientSummary.createdOffer}}</span>件</div>
+										</li>
+										<li class="prt-activitylist__item">
+											<div class="prt-activitylist__th">決済した人数</div>
+											<div class="prt-activitylist__td"><span class="num">{{ctrl.clientSummary.settledCast}}</span>人</div>
+										</li>
+										<li class="prt-activitylist__item">
+											<div class="prt-activitylist__th">出演予定の人数</div>
+											<div class="prt-activitylist__td"><span class="num">{{ctrl.clientSummary.willWorkCast}}</span>人</div>
+										</li>
+									</ul><!-- .prt-activitylist -->
+								</div><!-- .prt-activity -->
+								<div class="prt-urlqr">
+									<h3 class="prt-urlqr__h">
+										専用クライアント登録フォーム
+										<!--/* 2020/4 では対応しない
+										<a href="#" class="prt-urlqr__formedit"><span>専用登録フォーム編集</span></a>
+										*/-->
+									</h3>
+									<ul class="prt-urlqrlist">
+										<li class="prt-urlqrlist__item">
+											<p class="prt-urlqrlist__th">URL</p>
+											<div class="prt-urlqrlist__td">
+												<span class="prt-urlqrlist__link"><a th:href="${urlToRegisterClient}" th:text="${urlToRegisterClient}">https://xxxxxxxxxxxxxxxxxxxxxxxxx.jp</a></span>
+											</div>
+										</li>
+										<li class="prt-urlqrlist__item">
+											<p class="prt-urlqrlist__th">QR</p>
+											<div class="prt-urlqrlist__td">
+												<a href="javascript:void(0)" class="prt-urlqrlist__btn" ng-click="ctrl.openClientQrModal()"><span>表示する</span></a>
+											</div>
+										</li>
+									</ul><!-- .prt-urlqrlist -->
+								</div><!-- .prt-urlqr -->
+							</div>
+
+							<!--/* 2020/4時点は非表示 */-->
+							<div class="prt-maincon2col__col">
+								<div class="prt-topgraph">
+									<label for="" class="prt-topgraph__pulldown">
+										<select name="category" ng-model="ctrl.clientTargetType" ng-change="ctrl.changeClientChart()" ng-options="id as label for (id, label) in ctrl.clientTargetTypes"></select>
+										<select class="summary_year" ng-options="date for date in ctrl.summaryYear" ng-change="ctrl.changeClientChart()" ng-model="ctrl.clientSummaryYear"></select>
+									</label>
+									<div class="prt-topgraph__graph">
+										<canvas id="clientChart"></canvas>
+									</div>
+								</div><!-- .prt-topgraph -->
+							</div>
+
+							<div class="prt-maincon2col__col" th:if="false">
+								<div class="prt-topgraph">
+									<h3 class="prt-topgraph__h">登録したキャスト数推移</h3>
+									<div class="prt-topgraph__graph"></div>
+								</div><!-- .prt-topgraph -->
+								<div class="prt-topgraph">
+									<h3 class="prt-topgraph__h">出演予定の人数推移</h3>
+									<div class="prt-topgraph__graph"></div>
+								</div><!-- .prt-topgraph -->
+							</div>
+						</div><!-- .prt-maincon2col -->
+					</div>
+				</div><!-- .prt-maincontent -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

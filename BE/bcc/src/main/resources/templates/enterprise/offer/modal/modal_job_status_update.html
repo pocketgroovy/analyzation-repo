@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="modal_job_status_update">
+<script type="text/ng-template" id="modal_job_status_update">
+<div class="area-modal">
+  <a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+  <h2 class="area-modal__h">ステータス変更</h2>
+  <div class="area-jobstatusupdate">
+    <p class="area-jobstatusupdate__text" ng-if="ctrl.status == 2" style="font-weight: bold">合格候補に変更します。</p>
+    <p class="area-jobstatusupdate__text" ng-if="ctrl.status == 2" style="text-align: left; margin-left: 50px">
+      ◆「合格候補」に変更後は速やかにご決済にお進みください。<br />
+      ◆ご決済後に起用確定（個別契約の締結）となります。<br />
+      <label style="color: #da2647; margin-top: 10px">※「合格候補」に変更後はステータス変更はできませんのでご注意ください。</label>
+    </p>
+
+    <p class="area-jobstatusupdate__text" ng-if="ctrl.status == 3" style="font-weight: bold">検討中に変更します。</p>
+    <p class="area-jobstatusupdate__text" ng-if="ctrl.status == 3" style="text-align: left;">
+      ◆キャストとのフリーメッセージでのやりとりが可能になります。<br />
+      ◆14日後に自動的に「不採用」となりますので、お早めに最終選考をお願いいたします。<br />
+      ◆起用確定の場合は「合格候補」に変更しご決済をお願いいたします。<br />
+      <label style="color: #da2647; margin-top: 10px">※メールやDMなどの個人情報でやり取りは利用規約に基づき禁止されております。</label>
+    </p>
+
+    <p class="area-jobstatusupdate__text" ng-if="ctrl.status == 4">
+      <span style="font-weight: bold">不採用に変更します。</span>
+      <br />
+      <br />
+      <span>◆不採用にするとキャストとのメッセージができなくなり、応募詳細が閲覧できなくなります。</span><br />
+      <span style="color: red">※間違って不採用に変更してしまったなどの場合は、事務局までお問い合わせください。</span>
+    </p>
+
+    <div class="prt-groupstatuseditbnr prt-groupstatuseditbnr--center">
+      <div class="prt-groupstatuseditbnr__item">
+        <div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--white">
+          <a href="javascript:void(0);" ng-click="ctrl.dismiss()">キャンセル</a>
+        </div>
+      </div>
+      <div class="prt-groupstatuseditbnr__item">
+        <div class="prt-groupstatuseditbnr__bnr" ng-class="ctrl.disableSaveBtn ? 'prt-groupstatuseditbnr__bnr--gray' : 'prt-groupstatuseditbnr__bnr--blue'">
+          <a href="javascript:void(0);" ng-if="ctrl.subscriber" ng-click="ctrl.updateStatus()" ng-disabled="ctrl.disableSaveBtn">変更する</a>
+          <a href="javascript:void(0);" ng-if="ctrl.subscriberForm" ng-click="ctrl.checkSubscriberSave()" ng-disabled="ctrl.disableSaveBtn">変更する</a>
+        </div>
+      </div>
+    </div><!-- .prt-groupstatuseditbnr -->
+  </div><!-- .area-jobstatusupdate -->
+
+</div><!-- .area-modal -->
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

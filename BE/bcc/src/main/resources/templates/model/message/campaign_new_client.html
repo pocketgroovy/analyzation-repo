@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}" th:with="active='message'">
+  <body ng-controller='MessageListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.auth='+${auth}">
+    <article layout:fragment="contents" class="main" id="layout">
+    <ng-view data-autoscroll="true">
+      <script type="text/ng-template" id="message_list">
+
+<div class="area-all">
+
+  <header class="area-header">
+    <!-- ▼ログイン前に表示させる部分 -->
+    <div class="area-header__loginbefore">
+      <img src="/images/model/logo_black_small.png" alt="クラウドキャスティング" class="area-header__loginbefore__logo" />
+    </div><!-- area-header__loginbefore -->
+
+    <!-- ▼ログイン後に表示させる部分 -->
+    <div class="area-header__loginafter" style="display: none">
+      <img src="/images/model/logo_black_small.png" alt="クラウドキャスティング" class="area-header__loginafter__logo" />
+      <ul class="area-header__loginafter__list">
+        <li class="area-header__loginafter__list__item mypage">
+          <a href="#"><span>MYPAGE</span></a>
+        </li>
+        <li class="area-header__loginafter__list__item message">
+          <a href="#"><span>MESSAGE</span></a>
+        </li>
+        <li class="area-header__loginafter__list__item menu">
+          <a href="#"><span>MENU</span></a>
+        </li>
+      </ul>
+    </div><!-- area-header__loginafter -->
+  </header><!-- area-header -->
+
+  <div class="campaign-container">
+    <div class="campaign-container__inner">
+      
+      <div class="campaign-logo"><img src="/images/model/logo_gray_342x34.png" alt="" /></div>
+      <p class="campaign-caption">あなた専用の”オファー受付ページ”活用法<br />【キャンペーン実施中！】</p>
+      <div class="campaign-billboard"><img src="/images/model/billboard_campaign.png" alt="" /></div>
+      <a href="#" class="campaign-todetail">
+        【期間限定】<br />
+        <strong>新規クライアントからのオファー受付キャンペーン</strong><br />
+        実施中！くわしくはこちら
+      </a>
+      <h2 class="campaign-container__h">こんなお悩みありませんか？</h2>
+      <div class="campaign-fullwidthimg"><img src="/images/model/campaign_onayami.jpg" alt="" /></div>
+      <h2 class="campaign-container__h orange">
+        マネージャーさんに代わり<br />
+        オファーの審査を行い、<br />
+        あなたをリスクから守ります
+      </h2>
+      <div class="campaign-merits"><img src="/images/model/campaign_merits.png" alt="" /></div>
+      <div class="campaign-bnr"><a href="#" class="btn_orange">ログイン</a></div>
+
+    </div><!-- campaign-container__inner -->
+  </div><!-- campaign-container -->
+
+  <div class="campaign-container bg_f7f7fb">
+    <div class="campaign-container__inner">
+
+      <h2 class="campaign-container__h">あなた専用の<br />”オファー受付ページ”とは？</h2>
+
+      <div class="campaign-share">
+        <h3 class="campaign-share__h">
+          URLを送るだけで<br />
+          簡単に受付できる！
+        </h3>
+        <p class="campaign-share__caption">
+          あなたにオファーしたいクライアントへ<br />
+          「お仕事はこちらからお願いします」と紹介できるあなた専用の”オファー受付ページ”です。
+        </p>
+        <div class="campaign-share__capture">
+          <p class="campaign-share__capture__h">マイページ</p>
+          <img src="/images/model/campaign_share_capture1.png" alt="" class="campaign-share__capture__img" />
+          <p class="campaign-share__capture__h">オファ受付ページ</p>
+          <img src="/images/model/campaign_share_capture2.png" alt="" class="campaign-share__capture__img" />
+        </div>
+      </div><!-- campaign-share -->
+      <a href="#" class="campaign-todetail">
+        【期間限定】<br />
+        <strong>新規クライアントからのオファー受付キャンペーン</strong><br />
+        実施中！くわしくはこちら
+      </a>
+      <div class="campaign-howto">
+        <h3 class="campaign-howto__h">活用方法</h3>
+        <img src="/images/model/campaign-howto.png" alt="" />
+      </div><!-- campaign-howto -->
+      <div class="campaign-bnr"><a href="#" class="btn_orange">ログイン</a></div>
+
+    </div><!-- campaign-container__inner -->
+  </div><!-- campaign-container -->
+
+  <div class="campaign-container">
+    <div class="campaign-container__inner">
+
+      <h2 class="campaign-container__h">新規クライアントからの<br />オファー受付キャンペーン</h2>
+      <div class="campaign-limitedicon"><img src="/images/model/campaign_limited.png" alt="" /></div>
+      <div class="campaign-description">
+        <p class="campaign-description__h">キャンペーン概要</p>
+        <p class="campaign-description__text">
+          今なら！あなた専用の”オファー受付ページ”からご登録頂いた新規クライアントと、あなたへのオファーが成立すると報酬（ギャラ）＋紹介料１万円を追加してお支払い（※）する新規クライアント紹介キャンペーンを実施中！
+        </p>
+        <p class="campaign-description__note">※キャンペーン参加時の注意事項をご精読ください。</p>
+      </div><!-- campaign-description -->
+
+      <div class="campaign-flow">
+        <h2 class="campaign-flow__h">キャンペーン方法</h2>
+        <img src="/images/model/campaign_flow.png" alt="" />
+      </div>
+
+ 
+    </div><!-- campaign-container__inner -->
+  </div><!-- campaign-container -->
+
+  <div class="campaign-container bg_f7f7fb">
+    <div class="campaign-container__inner">
+
+      <div class="campaign-detailnote">
+        <p class="campaign-detailnote__h">対象</p>
+        <p class="campaign-detailnote__text">
+          ＜ご紹介いただく方（あなた）＞<br />
+          SNSや、DM・メッセージなどであなたの受付ページを紹介<br /><br />
+
+          ＜ご紹介された方（クライアント）＞<br />
+          これまでにCLOUDCASTINGに登録したことがなく、<br />
+          あなたの受付ページより新規登録された企業<br /><br />
+
+          また、下記にあてはまる方は、キャンペーン対象外となります。<br />
+          ●すでにCCアカウントを持つ登録済み企業。<br />
+          ●指定の紹介URL以外から新規登録された場合。<br />
+          ●オファーが不成立だった場合。<br />
+          ●オファー成立後、出演しなかった場合。
+        </p>
+      </div><!-- campaign-detailnote -->
+
+      <div class="campaign-detailnote">
+        <p class="campaign-detailnote__h">適用条件</p>
+        <p class="campaign-detailnote__text">
+          期間中にSNSや、DM・メッセージなどであなたの受付ページをご紹介いただき、CLOUDCASTINGに新規登録された企業（クライアント）とオファーが成立した場合、報酬（ギャラ）とは別に、あなたに紹介料１万円を追加してお支払い致します。
+        </p>
+      </div><!-- campaign-detailnote -->
+
+      <div class="campaign-detailnote">
+        <p class="campaign-detailnote__h">紹介料受取り方法</p>
+        <p class="campaign-detailnote__text">
+          紹介料は、オファー報酬（ギャラ）と共にCLOUDCASTINGに登録された振込口座にてお受け取りください。<br /><br />
+
+          <span class="red">振込先銀行の変更には対応まで２か月程度時間がかかります。予めご了承ください。</span><br /><br />
+
+          ※振込口座情報の誤りを原因として報酬の振込が失敗した場合、次回振込の際に振込手数料相当額をご負担いただくことになりますのでお間違いのないよう十分お確かめの上ご入力ください。
+        </p>
+      </div><!-- campaign-detailnote -->
+
+      <div class="campaign-detailnote">
+        <p class="campaign-detailnote__h">適用条件</p>
+        <p class="campaign-detailnote__text">
+          すでにCCアカウントを持つ登録済み企業は本キャンペーン対象に該当しません。<br />
+          指定のURL以外のルートから登録された場合はキャンペーン対象に該当しません。<br />
+          １万円の追加報酬のお支払いは初回オファー成立時のみとなります。<br />
+          ２回目以降のオファーは追加報酬の対象外となります。<br />
+          クライアントはあなたへの報酬に加えてシステム利用料をお支払いいただきます。<br />
+          本キャンペーンでお支払いする追加報酬との総額から税法に基づく源泉徴収を行います。
+        </p>
+      </div><!-- campaign-detailnote -->
+ 
+    </div><!-- campaign-container__inner -->
+  </div><!-- campaign-container -->
+
+
+  <div class="campaign-footer">
+    <div class="campaign-footer__logo"><img src="/images/model/logo_gray_342x34.png" alt="" /></div>
+    <p class="campaign-footer__text">
+      CLOUDCASTINGは、エンタメ業界で活動する<br />
+      キャストの皆さまが、より自由に、安全に、<br />
+      さらなるステージで活躍することを応援します。
+    </p>
+    <div class="campaign-bnr"><a href="#" class="btn_orange">ログイン</a></div>
+  </div><!-- campaign-footer -->
+
+
+  <footer class="area-footer">
+    <div class="area-footer__purple" style="display: none">
+    </div>
+
+    <div class="area-footer__transparent" style="display: none">
+      <!-- ここにログイン前のLPのフッターの内容を書く -->
+    </div>
+
+    <div class="area-footer__gray">© BIJIN&amp;Co.</div>
+  </footer>
+
+</div><!-- area-all -->
+
+      </script>
+    </ng-view>
+    </article>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+        (function () {
+            var tagjs = document.createElement("script");
+            var s = document.getElementsByTagName("script")[0];
+            tagjs.async = true;
+            tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+            s.parentNode.insertBefore(tagjs, s);
+        }());
+    </script>
+    <noscript>
+      <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

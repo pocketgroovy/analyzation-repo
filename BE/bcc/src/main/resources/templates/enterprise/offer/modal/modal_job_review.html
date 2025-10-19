@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="modal_job_review">
+<script type="text/ng-template" id="modal_job_review">
+<div class="area-modal">
+  <a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+  <h2 class="area-modal__h">キャストへの評価</h2>
+  <div class="prt-reviewtocast">
+
+    <div class="prt-sharesbscoffer prt-sharesbscoffer--boshu" ng-if="ctrl.job.jobType == 0">
+      <p class="prt-sharesbscoffer__label">募集</p>
+      <p class="prt-sharesbscoffer__title">{{ctrl.job.jobName}}</p>
+    </div><!-- .prt-sharesbscoffer -->
+
+    <div class="prt-sharesbscoffer prt-sharesbscoffer--shimei" ng-if="ctrl.job.jobType == 1">
+      <p class="prt-sharesbscoffer__label">指名</p>
+      <p class="prt-sharesbscoffer__title">{{ctrl.job.jobName}}</p>
+    </div><!-- .prt-sharesbscoffer -->
+
+
+    <div class="prt-modalcastthumb prt-modalcastthumb--mb2p4rem">
+      <div class="prt-modalcastthumb__thumb usrimg_c" style="background-image: url('{{ctrl.report.model.bmsImageHash1}}')"></div>
+      <p class="prt-modalcastthumb__name">{{ctrl.report.model.name}}</p>
+    </div><!-- .prt-modalcastthumb -->
+
+    <ul class="prt-formcheckboxs prt-formcheckboxs--default">
+      <li class="prt-formcheckboxs__item" ng-repeat="checkBoxNumber in ctrl.checkBox">
+        <input type="checkbox" id="{{checkBoxNumber}}" ng-click="ctrl.clickCheckBox(checkBoxNumber)" ng-disabled="ctrl.report.review.length > 0" />
+        <label for="{{checkBoxNumber}}">{{checkBoxNumber}}</label>
+      </li>
+    </ul><!-- .prt-formcheckboxs -->
+    
+    <form name="plus" class="area-modalform">
+      <div class="area-modalform__textarea">
+        <textarea name="othertext" ng-disabled="ctrl.report.review.length > 0" placeholder="コメントを入力"></textarea>
+      </div>
+      <div class="prt-groupstatuseditbnr prt-groupstatuseditbnr--center">
+        <div class="prt-groupstatuseditbnr__item">
+          <div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--white">
+            <a href="javascript:void(0);" ng-click="ctrl.dismiss()">戻る</a>
+          </div>
+        </div>
+        <div class="prt-groupstatuseditbnr__item">
+          <div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--blue">
+            <a href="javascript:void(0);" ng-click="ctrl.sendToButton();" ng-disabled="ctrl.report.review.length > 0">保存する</a>
+          </div>
+        </div>
+      </div><!-- .prt-groupstatuseditbnr -->
+    </form><!-- .area-modalform -->
+  </div><!-- .prt-reviewtocast -->
+</div><!-- .area-modal -->
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

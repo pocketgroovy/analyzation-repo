@@ -1,0 +1,33 @@
+<div class="pubprof-headertab" id="header_links_pc" th:fragment="active(active_name)">
+    <link rel="stylesheet" th:href="@{/css/client/profile-header-links.css(v=${@environment.getProperty('content.version')})}" />
+    <!--/* task request */-->
+    <div th:replace="profile/parts/task_request"></div>
+
+    <ul class="pubprof-headertab__list">
+        <li class="pubprof-headertab__list__item" th:classappend="${active_name == 'top'} ? active"><a th:href="@{profile/{code}(code=${model.profileCode})}"><span>TOP</span></a></li>
+        <li class="pubprof-headertab__list__item" th:classappend="${active_name == 'skill'} ? active"><a th:href="@{profile/{code}/skill(code=${model.profileCode})}"><span>SKILL</span></a></li>
+        <li class="pubprof-headertab__list__item" th:classappend="${active_name == 'photo'} ? active"><a th:href="@{profile/{code}/photo(code=${model.profileCode})}"><span>PHOTO</span></a></li>
+
+        <!--/* ログイン後 */-->
+        <th:block th:if="${role}">
+            <!--/*
+            <li class="pubprof-headertab__list__item" th:classappend="${active_name == 'sns'} ? active"><a
+                    th:href="@{profile/{code}/sns(code=${model.profileCode})}"><span>SNS</span></a></li>
+                    */-->
+            <li class="pubprof-headertab__list__item" th:classappend="${active_name == 'limited'} ? active"><a
+                    th:href="@{profile/{code}/limited(code=${model.profileCode})}"><span>LIMITED</span></a></li>
+        </th:block>
+
+        <!--/* ログイン前 */-->
+        <th:block th:if="${!role}">
+            <!--/*
+            <li class="pubprof-headertab__list__item lock" th:classappend="${active_name == 'sns'} ? active">
+                <a href="" ng-click="ctrl.loginModal()"><span>SNS</span></a>
+            </li>
+            */-->
+            <li class="pubprof-headertab__list__item lock" th:classappend="${active_name == 'limited'} ? active">
+                <a href="" th:attr="ng-click='ctrl.loginModal(\'limited\', \'' +${model.profileCode}+ '\',' +${model.userId}+')'"><span>LIMITED</span></a>
+            </li>
+        </th:block>
+    </ul>
+</div><!-- .pubprof-headertab -->

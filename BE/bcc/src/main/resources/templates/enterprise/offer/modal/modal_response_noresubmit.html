@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <div th:fragment="modal_response_noresubmit">
+      <script type="text/ng-template" id="modal_response_noresubmit">
+        <link rel="stylesheet" href="/css/enterprise/modal_response_resubmit.css" />
+        <div class='response-container'>
+            <div class='response-header'>クライアント確認</div>
+            <div class='response-body'>
+                <div style='margin-bottom: 16px'><span class='response-status'>修正依頼（再提出不要）</span></div>
+                <div class='response-content'>修正依頼内容</div>
+                <textarea ng-model="ctrl.contentEditRequest" placeholder='〇〇を〇〇に変更してください。
+#〇〇を消してください。'></textarea>
+                <div class='response-time'>投稿期日</div>
+                <div class="recruit-offer-dateinfo">
+                    <label for="calendar" class="recruit-offer-dateinfo__calendar">
+                        <input
+                        name="workStartDate"
+                        type="text"
+                        class="form-control"
+                        ng-class="(resubmitForm.workStartDate.$touched &amp;&amp; resubmitForm.workStartDate.$error.required || resubmitForm.workStartDate.$touched &amp;&amp; resubmitForm.workStartDate.$error.maxlength || resubmitForm.workStartDate.$error.pattern) ? 'error' : (ctrl.workStartDate) ? 'ok' : '' "
+                        datepicker-popup="yyyy/MM/dd"
+                        is-open="ctrl.workStartDateOpen"
+                        ng-model="ctrl.workStartDate"
+                        ng-required="true"
+                        ng-change="ctrl.workDateAutoInput()" 
+                        min-date="ctrl.workStartMinDate"
+                        max-date="ctrl.workStartMaxDate"
+                        valid-date=""
+                        />
+                        <button
+                        type="button"
+                        class="recruit-offer-dateinfo__calendar__btn"
+                        ng-class="(resubmitForm.workStartDate.$touched &amp;&amp; resubmitForm.workStartDate.$error.required || resubmitForm.workStartDate.$touched &amp;&amp; resubmitForm.workStartDate.$error.maxlength || resubmitForm.workStartDate.$error.pattern) ? 'error' : (ctrl.workStartDate) ? 'ok' : '' "
+                        ng-click="ctrl.datePicker($event, 'workStartDateOpen')">
+                        </button>
+                    </label>
+                    <label for="workStartTimeHour" class="recruit-offer-dateinfo__hour">
+                        <select
+                        id="workStartTimeHour"
+                        name="workStartTimeHour"
+                        class="form-control"
+                        ng-model="ctrl.workStartTimeHour"
+                        ng-options="key as value for (key, value) in ctrl.hour"
+                        ng-init="ctrl.workStartTimeHour"
+                        ng-required="true">
+                        </select>
+                    </label>
+                    <span class="recruit-offer-dateinfo__colon">：</span>
+                    <label for="workStartTimeMin" class="recruit-offer-dateinfo__minute">
+                        <select
+                        id="workStartTimeMin"
+                        name="workStartTimeMin"
+                        class="form-control"
+                        ng-model="ctrl.workStartTimeMin"
+                        ng-options="key as value for (key, value) in ctrl.min"
+                        ng-init="ctrl.workStartTimeMin"
+                        ng-required="true">
+                        </select>
+                    </label>
+                    <span class="recruit-offer-dateinfo__colon">から</span>
+                </div><!-- recruit-offer-dateinfo -->
+
+                <div class="recruit-offer-dateinfo">
+                    <label for="calendar2" class="recruit-offer-dateinfo__calendar">
+                        <input
+                        name="workEndDate"
+                        type="text"
+                        class="form-control"
+                        ng-class="(resubmitForm.workEndDate.$touched &amp;&amp; resubmitForm.workEndDate.$error.required || resubmitForm.workEndDate.$error.pattern) ? 'error' : (ctrl.workEndDate) ? 'ok' : '' "
+                        datepicker-popup="yyyy/MM/dd"
+                        is-open="ctrl.workEndDateOpen"
+                        ng-model="ctrl.workEndDate"
+                        ng-required="true"
+                        ng-change="ctrl.workDateAutoInput()"
+                        min-date="ctrl.workEndMinDate"
+                        max-date="ctrl.workEndMaxDate"
+                        valid-date=""
+                        />
+                        <button
+                        type="button"
+                        class="recruit-offer-dateinfo__calendar__btn"
+                        ng-class="(resubmitForm.workEndDate.$touched &amp;&amp; resubmitForm.workEndDate.$error.required || resubmitForm.workEndDate.$error.pattern) ? 'error' : (ctrl.workEndDate) ? 'ok' : '' "
+                        ng-click="ctrl.datePicker($event, 'workEndDateOpen')">
+                        </button>
+                    </label>
+                    <label for="hour2" class="recruit-offer-dateinfo__hour">
+                        <select
+                        ng-model="ctrl.workEndTimeHour"
+                        class="form-control"
+                        name="workEndTimeHour"
+                        ng-options="key as value for (key, value) in ctrl.hour"
+                        ng-required="true"
+                        ng-init="ctrl.workEndTimeHour">
+                        </select>
+                    </label>
+                    <span class="recruit-offer-dateinfo__colon">：</span>
+                    <label for="minute2" class="recruit-offer-dateinfo__minute">
+                        <select
+                        ng-model="ctrl.workEndTimeMin"
+                        class="form-control"
+                        name="workEndTimeMin"
+                        ng-options="key as value for (key, value) in ctrl.min"
+                        ng-required="true"
+                        ng-init="ctrl.workEndTimeMin">
+                        </select>
+                    </label>
+                    <span class="recruit-offer-dateinfo__colon">まで</span>
+                </div><!-- recruit-offer-dateinfo -->
+                <div class='response-note'>※投稿期日を選択してください。</div>
+            </div>
+            <div class='response-footer'>
+                <div class='btn-cancle_response' ng-click='ctrl.dismiss()'>キャンセル</div>
+                <div class='btn-submit_response' ng-class="ctrl.checkDisable() || !ctrl.contentEditRequest || !ctrl.workStartDate || !ctrl.workEndDate ? 'disabled' : '' " ng-click='ctrl.submit()'>送信</div>
+            </div>
+        </div>
+      </script>
+    </div>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

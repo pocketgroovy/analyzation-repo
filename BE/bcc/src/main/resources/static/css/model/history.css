@@ -1,0 +1,294 @@
+@charset "utf-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/cast/history/ */
+
+.btn_single_orange {
+  background: #fdb650;
+  color: #fff;
+  border: 1px solid #fdb650; }
+
+.history-head-paymentrecord {
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  border-bottom: #e1e1e9 solid 1px;
+  box-sizing: border-box;
+  padding: 10px 16px;
+  color: #48485a; }
+  .history-head-paymentrecord__period span {
+    display: block;
+    font-size: 12px; }
+  .history-head-paymentrecord__link a {
+    background: #e5e8ec;
+    box-sizing: border-box;
+    padding: 10px 16px;
+    display: inline-block;
+    font-size: 14px; }
+
+.history-head-menu .history-menu {
+  background-color: #fff;
+  padding: 0 1.25rem;
+  display: flex;
+  align-items: center;
+  position: relative; }
+  .history-head-menu .history-menu:before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: #e1e1e9; }
+.history-head-menu .history-menu_item {
+  padding: 1.5rem 0;
+  color: #858b94;
+  font-size: 0.875rem;
+  line-height: 1;
+  position: relative;
+  width: 33%;
+  text-align: center;
+  /*「.menu__item」に"今どこにいるか"用のクラス「.current」がついたときのみ変化させる */ }
+  .history-head-menu .history-menu_item:before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    bottom: 8px;
+    background-color: transparent; }
+  .history-head-menu .history-menu_item.current {
+    color: #fdb650; }
+    .history-head-menu .history-menu_item.current:before {
+      background-color: #fdb650;
+      width: 83px;
+      margin: auto; }
+
+.history-head {
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap; }
+  .history-head ul {
+    display: flex;
+    width: 100%; }
+  .history-head__item1 {
+    width: 25%;
+    margin-right: 0.5rem; }
+  .history-head__item2 {
+    width: 50%; }
+
+.history-resultcount {
+  color: #6b6b6b;
+  font-size: 0.68rem;
+  width: 100%;
+  padding: 1rem 0; }
+  .history-resultcount__num {
+    margin: 0 0.5rem;
+    color: #fdb650;
+    display: inline-block;
+    font-size: 1.5rem; }
+
+.history-pulldown {
+  width: 100%;
+  color: #48485a;
+  font-size: 0.875rem;
+  position: relative; }
+  .history-pulldown:before {
+    color: #48485a;
+    font-size: 10px;
+    content: "▼";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%) scale(0.8); }
+  .history-pulldown select {
+    width: 100%;
+    height: 40px;
+    padding: 0 0.75rem;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    font-size: 14px; }
+
+.history-resultlist {
+  padding: 0 1rem; }
+  .history-resultlist__item {
+    margin-bottom: 1rem; }
+    .history-resultlist__item.disabled .history-resulthistory {
+      background-color: unset; }
+      .history-resultlist__item.disabled .history-resulthistory__row2 {
+        height: 77px; }
+      .history-resultlist__item.disabled .history-resulthistory__btn {
+        display: none; }
+
+.history-resulthistory {
+  background-color: #fff; }
+  .history-resulthistory__row1 {
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    line-height: 1.64; }
+    .history-resulthistory__row1__box {
+      width: calc(100% - 110px);
+      padding: 0.75rem 1rem; }
+    .history-resulthistory__row1__item1 {
+      display: flex; }
+    .history-resulthistory__row1__details {
+      color: #fff;
+      background: #da2647;
+      font-size: 10px;
+      position: absolute;
+      width: 110px;
+      text-align: center;
+      padding: 0.35rem;
+      opacity: 0.8; }
+  .history-resulthistory__row2 {
+    line-height: 1.5;
+    font-size: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    }
+  .history-resulthistory__row3 {
+    display: flex;
+    align-items: center;
+    line-height: 1.64; }
+  .history-resulthistory__img {
+    width: 110px;
+    height: 110px; }
+  .history-resulthistory__title {
+    padding-top: 0.5rem; }
+  .history-resulthistory__status {
+    padding: 0.25rem 0.35rem;
+    display: table;
+    font-size: 11px;
+    margin-right: 0.5rem; }
+  .history-resulthistory__btn {
+    border-radius: 2px;
+    display: inline-block;
+    width: auto;
+    margin: 1rem 0.625rem;
+    text-align: center;
+    font-size: 16px; }
+    .history-resulthistory__btn a {
+      padding: 0.75rem;
+      display: block; }
+    .history-resulthistory__btn--detail {
+      margin-left: 4.6rem; }
+.history-resulthistory__btn.cancel-btn {
+    width: auto;
+}
+.bosyu-label {
+  background-color: #fff;
+  border: 1px solid #56b8b8;
+  border-radius: 4px;
+  color: #56b8b8; }
+
+.shimei-label {
+  background-color: #fff;
+  border: 1px solid #fdb650;
+  border-radius: 4px;
+  color: #fdb650; }
+
+.cancel-label {
+  background-color: #fff;
+  border: 1px solid #858b94;
+  border-radius: 4px;
+  color: #858b94; }
+
+.cancel-btn {
+  background-color: #fff;
+  color: #858b94;
+  }
+
+.history-projerct-non {
+  text-align: center;
+  padding-bottom: 2.25rem; }
+  .history-projerct-non p {
+    font-size: 18px;
+    color: #858b94;
+    padding-top: 1.5rem; }
+
+.history-search {
+  padding: 0 1rem;
+  width: 100%;
+  box-shadow: 0 0 4px 0 rgba(0, 0, 0, 0.02), 0 0 4px 0 rgba(0, 0, 0, 0.02);
+  margin-bottom: 7rem; }
+  .history-search__label {
+    padding: 1rem;
+    background: #fff;
+    border-bottom: 1px solid #fdb650; }
+    .history-search__label span {
+      padding-left: 2rem;
+      font-size: 1rem;
+      color: #fdb650;
+      background: url("/images/model/serch_orange_16.png") no-repeat left center/14px auto; }
+  .history-search__btn {
+    color: #48485a;
+    width: 100%;
+    display: flex;
+    text-align: center;
+    background-color: #fff; }
+    .history-search__btn__item1 {
+      width: 50%;
+      padding: 1rem 0;
+      border-right: 1px solid #dddddd; }
+      .history-search__btn__item1 span:before {
+        content: "";
+        background: url("/images/model/job_navi_16.png");
+        position: relative;
+        margin-right: 0.5rem;
+        display: inline-block;
+        vertical-align: middle;
+        width: 16px;
+        height: 16px;
+        background-size: 16px; }
+      .history-search__btn__item1 span:after {
+        content: "";
+        background: url("/images/model/more_blue_black.png") no-repeat;
+        position: relative;
+        margin-left: 0.5rem;
+        display: inline-block;
+        vertical-align: middle;
+        width: 16px;
+        height: 16px;
+        background-size: 8px; }
+    .history-search__btn__item2 {
+      width: 50%;
+      padding: 1rem 0; }
+      .history-search__btn__item2 span:before {
+        content: "";
+        background: url("/images/model/map_navi_16.png") no-repeat;
+        position: relative;
+        margin-right: 0.5rem;
+        display: inline-block;
+        vertical-align: middle;
+        width: 16px;
+        height: 16px;
+        background-size: 16px; }
+      .history-search__btn__item2 span:after {
+        content: "";
+        background: url("/images/model/more_blue_black.png") no-repeat;
+        position: relative;
+        margin-left: 0.5rem;
+        display: inline-block;
+        vertical-align: middle;
+        width: 16px;
+        height: 16px;
+        background-size: 8px; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .history-resulthistory__btn--detail {
+    margin-left: 1.6rem; }
+
+}

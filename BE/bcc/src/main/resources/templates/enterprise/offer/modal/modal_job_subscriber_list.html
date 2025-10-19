@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="modal_job_subscriber_list">
+<link rel="stylesheet" href="/css/enterprise/modal_job_subscriber_list.css" />
+<script type="text/ng-template" id="modal_job_subscriber_list">  
+  <div class="area-modal area-modal--sp-nopadding">
+    <div class="area-modal__head">
+      <a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+      <h2 class="area-modal__h">他のユーザーと共有</h2>
+    </div>
+
+    <div class="area-sharesbsc">
+      
+      <div class="prt-sharesbscoffer prt-sharesbscoffer--boshu" ng-if="ctrl.job.jobType == 0">
+        <p class="prt-sharesbscoffer__label">募集</p>
+        <p class="prt-sharesbscoffer__title">{{ctrl.job.jobName}}</p>
+      </div><!-- .prt-sharesbscoffer -->
+
+      <div class="prt-sharesbscoffer prt-sharesbscoffer--shimei" ng-if="ctrl.job.jobType == 1">
+        <p class="prt-sharesbscoffer__label">指名</p>
+        <p class="prt-sharesbscoffer__title">{{ctrl.job.jobName}}</p>
+      </div><!-- .prt-sharesbscoffer -->
+
+      <h3 class="area-sharesbsc__h">候補一覧のURL</h3>
+
+      <div class="prt-sharesbscurl">
+        <p class="prt-sharesbscurl__url">{{ctrl.subscriberUrl}}</p>
+        <a href="javascript:void(0);" class="prt-sharesbscurl__copy" ng-click="ctrl.copyToClipboard(ctrl.subscriberUrl)">コピー<span class="pc">する</span></a>
+      </div><!-- .prt-sharesbscurl -->
+
+      <div class="prt-sharesbscurl2col">
+        <div class="prt-sharesbscurl2col__col">
+          <p class="prt-sharesbscurl2col__h">パスワード</p>
+          <p class="prt-sharesbscurl2col__password">{{ctrl.job.token}}</p>
+        </div>
+        <div class="prt-sharesbscurl2col__col">
+          <p class="prt-sharesbscurl2col__h">有効期限</p>
+          <p class="prt-sharesbscurl2col__dead"><span class="prt-sharesbscurl2col__dead__num">{{ctrl.displayEndDatetime | date:'yyyy年M月d日'}}</span>まで</p>
+        </div>
+      </div><!-- .prt-sharesbscurl2col -->
+
+      <p class="area-sharesbsc__text area-sharesbsc__text--red">
+        このURLから関係者に共有することができます。関係者以外への共有は利用規約違反となり罰則対象となります。取扱注意ください。
+      </p>
+      <p class="area-sharesbsc__text">期限を過ぎるとこのページは自動的に削除されます。</p>
+
+      <div class="prt-groupstatuseditbnr">
+        <div class="prt-groupstatuseditbnr__item">
+        </div>
+        <div class="prt-groupstatuseditbnr__item">
+          <div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--white">
+            <a href="javascript:void(0)" ng-click="ctrl.dismiss()">閉じる</a>
+          </div>
+        </div>
+      </div><!-- .prt-groupstatuseditbnr -->
+
+    </div><!-- .area-sharesbsc -->
+
+  </div><!-- .area-modal -->
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

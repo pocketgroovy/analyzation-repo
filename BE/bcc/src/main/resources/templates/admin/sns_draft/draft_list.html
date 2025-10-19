@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='sns-draft'" ng-app="BijinApp">
+<head>
+    <meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width" />
+
+    <!-- <th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block> -->
+	<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+    <script type="text/javascript" th:src="@{/js/client/plugins/bxslider/js/jquery.bxslider.js}"></script>
+    <script type="text/javascript" th:src="@{/js/client/plugins/imgliquid/imgLiquid-min.js}"></script>
+    <script type="text/javascript" th:src="@{/js/client/plugins/select2/select2.min.js}"></script>
+    <script type="text/javascript" th:src="@{/js/client/plugins/slick/slick.min.js}"></script>
+    <script type="text/javascript" th:src="@{/js/client/plugins/magnific-popup/jquery.magnific-popup.min.js}"></script>
+    <script th:src="@{/webjars/angular-slick/0.1.17/dist/slick.js}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.1/js/lightbox.min.js"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.1/css/lightbox.min.css" rel="stylesheet">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" />
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css" />
+    <link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+    <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.10.0/js/lightbox.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="/css/alliance/lightgallery.min.css" />
+    <link rel="stylesheet" href="/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css">
+    <link rel="stylesheet" type="text/css" href="/css/alliance/lightgallery.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.10.0/css/lightbox.min.css">
+    <script src="/js/alliance/lightgallery-all.min.js"></script>
+	<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/draft-status-display-value.js(v=${@environment.getProperty('content.version')})}"></script>
+</head>
+<body ng-controller='SnsDraftListController as ctrl' th:attr="ng-init='ctrl.init('+${page}+', '+${draftTotal}+ ', '+${agency}+ ','+${auth.adminRole}+')'">
+<article layout:fragment="contents" class="main" id="layout">
+    <!-- モーダル START -->
+
+    <th:block th:include="admin/job/job_detail_modal :: detail_modal" />
+    <th:block th:include="admin/client/client_detail_modal :: detail_modal" />
+    <th:block th:include="admin/client/client_edit_modal :: edit_modal" />
+    <th:block th:include="admin/client/client_cast_favorite :: client_cast_favorite" />
+    <th:block th:include="admin/modal/user_memo_modal :: user_memo_modal" />
+    <th:block th:include="admin/sns_draft/draft_detail_modal:: detail_modal" />
+    <th:block th:include="admin/sns_draft/draft_edit_modal:: edit_modal" />
+    <th:block th:include="admin/job/job_decision_modal :: decision_modal" />
+    <th:block th:include="admin/job/job_denial_modal :: denial_modal" />
+    <th:block th:include="admin/job/job_edit_modal :: edit_modal" />
+    <th:block th:include="admin/job/job_edit_settlement_complete_auto_message_modal :: job_edit_settlement_complete_auto_message_modal" />
+    <th:block th:include="admin/job/job_cancel_modal :: cancel_modal" />
+    <th:block th:include="admin/job/job_subscriber_modal :: subscriber_modal" />
+
+    <!-- モーダル END -->
+
+    <header style="font-family: HiraginoSans-W3;">
+        <span class="entypo-mail icon-ll"></span> 投稿下書き管理
+    </header>
+
+    <!-- ジャンルタグ画面メイン -->
+    <div class="block">
+        <form name="myForm" ng-submit="!ctrl.client.keyword || !myForm.$valid || ctrl.search()">
+            <div class="block">
+                <section class="form search draft-list">
+                    <table>
+                        <tr>
+                            <td class="narrow">
+                                <div class="number-draft">投稿下書き数：</div>
+                                <div class="count-draft">{{ctrl.draftTotal}} <span class="text-person">人</span></div>
+                                <h4 class="admin-wrap2col__h" style="font-family: HiraginoSans-W3;">オファーIDでCSV出力</h4>
+                                <input type="text" class="form-control draft-list" style="width: 30%;" ng-model="ctrl.csvOfferId" placeholder="オファーIDを入力"></input>
+                                <a class="btn btn-pink export-csv" ng-click="ctrl.getCsv()">CSV出力</a>&nbsp;&nbsp;
+
+                            </td>
+                            <td class="narrow">
+                                <div class="search-type-condition">
+                                    <span class="search">検索</span>
+                                    <input class="input-area" type="checkbox" ng-model="ctrl.check.offerIdSelected" />
+                                    <label class="condition-type">オファーID</label>
+                                    <input class="input-area" type="checkbox" ng-model="ctrl.check.offerNameSelected" />
+                                    <label class="condition-type">オファー名</label>
+                                    <input class="input-area" type="checkbox" ng-model="ctrl.check.castNameSelected" />
+                                    <label class="condition-type">キャスト名</label>
+                                    <input class="input-area" type="checkbox" ng-model="ctrl.check.profileCodeSelected" />
+                                    <label class="condition-type">プロフィールコード</label>
+                                    <input class="input-area" type="checkbox" ng-model="ctrl.check.clientNameSelected" />
+                                    <label class="condition-type">社名</label>
+                                </div>
+                                <div>
+                                    <input class="form-control draft-list" type="text" name="searchText" value="" placeholder="オファーIDを入力" ng-model="ctrl.searchText" style="width:60%;float:left;margin-right:16px;" />
+                                    <a class="btn btn-pink" style="font-weight: bold;" type="submit" ng-click="ctrl.search()">SEARCH</a>&nbsp;
+                                </div>
+                                <div class="admin-wrap2col">
+                                    <div class="admin-wrap2col__col">
+                                        <h4 class="admin-wrap2col__h">ステータス</h4>
+                                        <div>
+											<bootstrap-select class="btn-white admin-select-custom" ng-init="ctrl.statusSearchValue = ''" ng-model="ctrl.statusSearchValue" bootstrap-select-options="ctrl.sarchPublication" bootstrap-select-change="ctrl.search()" />
+										</div>
+                                    </div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </section>
+                <br />
+            </div>
+        </form>
+            <table class="table table-striped">
+                <tbody>
+                <tr>
+                    <th class="text-left draft-list">オファーID</th>
+                    <th class="text-left draft-list">オファー名</th>
+                    <th class="text-left draft-list">社名</th>
+                    <th class="text-left draft-list">キャスト名</th>
+                    <th class="text-left draft-list">提出日時</th>
+                    <th class="text-left draft-list">返信日時</th>
+                    <th class="text-left draft-list">詳細</th>
+                    <th class="text-left draft-list">ステータス</th>
+                </tr>
+                <tr ng-repeat="draft in ctrl.page.content">
+                    <td class="content-draft">{{ctrl.generateJobId(draft.offerId, draft.jobType, draft.userType)}}</a></td>
+                    <td class="content-draft"><a href="javascript:void(0);" ng-click="ctrl.openOfferDetailModal(draft.offerId)">{{draft.offerName}}</a></td>
+                    <td class="content-draft"><a href="javascript:void(0);" ng-click="ctrl.openClientDetailModal(draft.clientId)">{{draft.clientName}}</a></td>
+                    <td class="content-draft">{{draft.castName}}<br>{{draft.profileCode}}</td>
+                    <td class="content-draft">{{draft.submittedAt}}</td>
+                    <td class="content-draft">{{draft.repliedAt}}</td>
+                    <td class="content-draft"><a class="btn btn-green btn-detail-draft"  href="javascript:void(0);" ng-click="ctrl.openDraftDetailModal(draft)">詳細</a></td>
+                    <td class="content-draft">{{ctrl.mapValueStatus(draft.status)}}</td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div class='tac'>
+                <pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-init="ctrl.page.number=0" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+            </div>
+        </div>
+    </div>
+</article>
+</body>
+</html>

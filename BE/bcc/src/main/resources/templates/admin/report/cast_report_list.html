@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{common/layout}" th:with="active='report'">
+    <div class="block" th:fragment="castreportlist">
+        <form name="myForm">
+            <section class="form search disflex">
+                <div class="block-left"><!-- 報告件数 -->
+                    <table>
+                        <tr>
+                            <td class="r-border">
+                                <div class="txt18">報告件数　</div>
+                                <div class="totalcount">{{ctrl.castReportPage.totalElements}}件</div>
+                            </td>
+                        </tr>
+                    </table>
+                    <a ng-if="(ctrl.role == 1 || ctrl.role == 2)" href="/admin/api/cast/reportCsv">CSVをDL</a>
+                </div>
+
+                <div class="block-right"><!-- 検索 -->
+                    <table>
+                        <tr>
+                            <td rowspan="2">
+                                <div>
+                                    <div class="txt18">検索　</div>
+                                </div>
+                            </td>
+                            <td colspan="2">
+                                <div class="disflex">
+                                    <input type="checkbox" ng-model="ctrl.castReport.jobName" ng-init="ctrl.castReport.jobName=false" /><span>オファー名　</span>
+                                    <input type="checkbox" ng-model="ctrl.castReport.profileCode" ng-init="ctrl.castReport.profileCode=false" /><span>プロフィールコード　</span>
+                                    <input type="checkbox" ng-model="ctrl.castReport.jobId" ng-init="ctrl.castReport.jobId=false" /><span>オファーID　</span>
+                                    <input type="checkbox" ng-model="ctrl.castReport.clientId" ng-init="ctrl.castReport.clientId=false" /><span>クライアントID　</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="text" ng-pattern="ctrl.castReport.jobName==true || ctrl.castReport.profileCode==true || ctrl.castReport.jobId==true || ctrl.castReport.clientId==true ? false : ctrl.hintForId.num"
+                                       placeholder="{{ctrl.hintForId.place}}" ng-model="ctrl.castReport.keyword"  style="width: 200px;" />
+                            </td>
+                            <td>
+                                <a class="btn btn-pink" type="submit" ng-click="ctrl.castReportSearch()"
+                                   ng-disabled="!ctrl.castReport.keyword || !myForm.$valid">検索</a>&nbsp;
+                                <a class="btn btn-white" ng-click="ctrl.clear()">クリア</a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+        </form>
+        <br />
+
+        <div class="search-block-wrap">
+            <div class="sort-block-head">
+                <table>
+                    <tr>
+                        <td>並び替え：</td>
+                        <td>
+                            登録日時&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.castReportSortDo('registerDatetime','desc')" class="icon-forward"></a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.castReportSortDo('registerDatetime','asc')" class="icon-reverse"></a>
+                        </td>
+                        <td>
+                            オファー名&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.castReportSortDo('jobName','desc')" class="icon-forward"></a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.castReportSortDo('jobName','asc')" class="icon-reverse"></a>&nbsp;
+                        </td>
+                        <td>
+                            出演完了日&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.castReportSortDo('operatedDatetime','desc')" class="icon-forward"></a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.castReportSortDo('operatedDatetime','asc')" class="icon-reverse"></a>&nbsp;
+                        </td>
+                        <td>
+                            評価&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.castReportSortDo('evaluation','DESC')" class="icon-forward"></a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.castReportSortDo('evaluation','ASC')" class="icon-reverse"></a>&nbsp;
+                        </td>
+                    </tr>
+                </table>
+            </div><!-- /.sort-block-head -->
+        </div><!-- /.search-block-wrap -->
+
+        <div>
+            <table class="table table-striped">
+                <tbody>
+                    <tr>
+                        <th class="text-left">登録日</th>
+                        <th class="text-left">キャスト名</th>
+                        <th class="text-left">オファーID</th>
+                        <th class="text-left">オファー名</th>
+                        <th class="text-left">出演完了日</th>
+                        <th class="text-left">評価</th>
+                        <th class="text-left">詳細</th>
+                        <th class="text-left">明細</th>
+                    </tr>
+                    <tr ng-repeat="report in ctrl.castReportPage.content">
+                        <!-- <td>{{notice.registerDatetime | date:'yy/MM/dd'}}</td> -->
+                        <td>{{report.registerDatetime | date:'yy/MM/dd'}}</td>
+                        <td>{{report.castName}}<br /><span style="color:#036eb7;">{{report.profileCode}}</span></td>
+                        <td>
+                            <span ng-bind="ctrl.checkNameClient(report.jobId, report.jobType, report.clientTypeId)"></span>
+                        </td>
+                        <td><a href="javascript:void(0);" ng-click="ctrl.openJobDetailModal(report.jobId)" ng-bind="report.jobName"></a></td>
+                        <td>{{report.operatedDatetime | date:'yy/MM/dd'}}</td>
+                        <td>
+                            <style>
+                                .ngrateit-star{
+                                    background-size: 32px;
+                                }
+                            </style>
+                            <ng-rate-it read-only="true" step="1" ng-model="report.evaluation" star-width="32" star-height="32" resetable="false" class="custom">
+                            </ng-rate-it>
+                        </td>
+                        <td><div ng-click="ctrl.openDetailCast(report, ctrl.role)" class="btn-detail">詳細</div></td>
+                        <td><div ng-if="report.isStartCCInvoice" ng-click="ctrl.viewCastPaymentDetail(report)" class="btn-detail">明細</div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class='tac'>
+                <pagination
+                        th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                        total-items="ctrl.castReportPage.totalElements" items-per-page="ctrl.castReportPage.size"
+                        boundary-links="true" class="pagination-sm" ng-model="ctrl.castReportPage.number"
+                        ng-change="ctrl.castReportLoad()" ng-show="ctrl.castReportPage.totalPages > 1"
+                        previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+                </pagination>
+            </div>
+        </div>
+    </div>
+</html>

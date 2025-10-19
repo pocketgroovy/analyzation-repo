@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>トップ｜プロダクション機能</title>
+		<link rel="stylesheet" href="/css/enterprise/style.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+	</head>
+	<body>
+		<th:block th:fragment="cast_work_history">
+			<link rel="stylesheet" href="/css/enterprise/modal_personal-history.css" />
+			<script type="text/ng-template" id="cast_work_history">
+				<div class="area-modal area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+						<h2 class="area-modal__h">出演履歴</h2>
+					</div>
+					<div class="area-personal-history">
+						<ul class="prt-personal-historytag">
+							<li class="prt-personal-historytag__item prt-personal-historytag__item--publish" ng-if="ctrl.cast.isOpenProfile">公開</li>
+							<li class="prt-personal-historytag__item prt-personal-historytag__item--line" ng-if="ctrl.cast.lineAccessToken">LINE連携済み</li>
+						</ul><!-- .prt-personal-historytag -->
+						<p class="prt-personal-history__castname">{{ctrl.cast.name}}</p>
+						<p class="prt-personal-history__note">合格となったお仕事の一覧が表示されます</p>
+						<div class="prt-personal-history__sort">
+							<label for="sort">
+								<select name="" id="sort" ng-model="ctrl.sort" ng-change="ctrl.sortSearch()">
+									<option value="0">新着順</option>
+									<option value="1">締切日順</option>
+									<option value="2">報酬が高い順</option>
+									<option value="3">完了報告待ち</option>
+								</select>
+							</label>
+						</div>
+						<div class="prt-personal-history__list-card" ng-repeat="job in ctrl.page.content" >
+							<a href="javascript:void(0)" class="prt-personal-history__list-link" ng-click="ctrl.openJobDetailModal(job)">
+								<div class="prt-personal-history__thumb usrimg_s" style="background-image: url('/uploaded/job/{{job.jobToken}}/{{job.mainImg}}')"></div>
+								<div class="prt-personal-history__list-card-inner">
+									<p class="prt-personal-history__list-card-title">{{job.jobName}}</p>
+									<ul class="prt-personal-history__list-card-content">
+										<li>
+											<ul class="prt-personal-history__list-card-content-top">
+												<li class="prt-personal-history__list-card-genre">ジャンル：{{ctrl.offerTypeValue[job.offerType]}}</li>
+												<li class="prt-personal-history__list-card-area"><span class="prt-personal-history__list-card-area--title">エリア：</span>{{ctrl.getWorkPrefectures(job.workPrefectureId)}}</li>
+											</ul>
+										</li>
+										<li>
+											<ul class="prt-personal-history__list-card-content-bottom">
+												<li class="prt-personal-history__list-card-time">エントリー締切：{{job.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</li>
+												<li class="prt-personal-history__list-card-calendar">出演予定日：{{job.workStartDatetime | date:'yyyy/MM/dd HH:mm'}}</li>
+											</ul>
+										</li>
+									</ul>
+								</div>
+							</a>
+						</div>
+						<div class="prt-personal-history__bottom">
+							<ul class="prt-breadcrumb"><th:block th:include="enterprise/parts/pagination :: pagination" /></ul><!-- .prt-breadcrumb -->
+						</div>
+					</div><!-- .area-personal-history -->
+				</div><!-- .area-modal -->
+			</script>
+		</th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="create_modal">
+			<script type="text/ng-template" id="genre_create_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">{{ctrl.confirmHeader}}</div>
+					<section class="modal-body form">
+						<section>
+							<div>ジャンルタグ名
+								<span class="inputRequired" ng-show="forms.form.name.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="name" ng-model="ctrl.genre.name" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Genretag).GENRETAG_NAME_MAX_LENGTH}" />
+							</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save(ctrl.genre)" confirm-header="{{ctrl.confirmHeader}}" confirm-message="ジャンルタグを{{ctrl.action}}します。よろしいですか？" >
+							<span class="add-on entypo-upload-cloud icon-l"></span>{{ctrl.action}}
+						</a>
+						<a class="btn btn-white" ng-click="ctrl.dismiss()">キャンセル</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

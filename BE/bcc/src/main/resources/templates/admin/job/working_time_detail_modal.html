@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<div th:fragment="working_time_detail_modal">
+  <style>
+    .modal-header {
+      font-size: 16px;
+      font-weight: 500;
+      padding: 25px 20px;
+    }
+
+    .modal-title {
+      margin-top: 23px;
+      padding: 9px 25px;
+      background-color: #f5f5f5;
+    }
+
+    .modal-title-text {
+      color: #48485a;
+      padding-left: 10px;
+      border-left: 4px solid #333;
+      font-size: 20px;
+      font-weight: bold;
+      line-height: 28px;
+      font-family: 'Noto Sans JP', 'ヒラギノ角ゴシック', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+        'ヒラギノ角ゴ ProN W3', 'メイリオ', Meiryo, 'Meiryo UI', YuGothic, 'Yu Gothic', 'Yu Gothic UI', sans-serif;
+    }
+
+    .detail-modal-content {
+      font-family: 'Noto Sans JP', 'ヒラギノ角ゴシック', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+        'ヒラギノ角ゴ ProN W3', 'メイリオ', Meiryo, 'Meiryo UI', YuGothic, 'Yu Gothic', 'Yu Gothic UI', sans-serif;
+      padding: 23px 35px;
+    }
+
+    .collumn {
+      font-size: 13px;
+      width: 33%;
+    }
+
+    .content-header {
+      color: #000;
+      border-top: 1px solid #d8d8d8;
+      font-size: 12px;
+      font-weight: bold;
+      display: flex;
+      padding: 14px 25px;
+      font-family: 'Noto Sans JP', 'ヒラギノ角ゴシック', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN',
+        'ヒラギノ角ゴ ProN W3', 'メイリオ', Meiryo, 'Meiryo UI', YuGothic, 'Yu Gothic', 'Yu Gothic UI', sans-serif;
+    }
+
+    .content-row {
+      display: flex;
+      padding: 24px 25px;
+    }
+
+    .odd-row {
+      border-top: 1px solid #d8d8d8;
+      background-color: #fcfcfc;
+      border-bottom: 1px solid #d8d8d8;
+    }
+
+    .row-title {
+      color: #48485a;
+      font-weight: bold;
+    }
+
+    .date-time-value {
+      color: #48485a;
+    }
+  </style>
+  <script type="text/ng-template" id="working_time_detail_modal">
+      <form class="block" name="forms.form" novalidate="">
+      	<div class="modal-header">出演詳細</div>
+          <div class="modal-title">
+            <div class="modal-title-text">出演について</div>
+          </div>
+          <div class="detail-modal-content">
+            <div class="content-header">
+              <div class="collumn">出演区分</div>
+              <div class="collumn">オファー</div>
+              <div class="collumn">個別</div>
+            </div>
+            <div class="content-row odd-row">
+              <div class="collumn row-title">出演開始日時</div>
+              <div class="collumn date-time-value">{{ctrl.workStartDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+              <div class="collumn date-time-value">{{ctrl.operationStartDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+            </div>
+            <div class="content-row even-row">
+              <div class="collumn row-title">出演終了日時</div>
+              <div class="collumn date-time-value">{{ctrl.workEndDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+              <div class="collumn date-time-value">{{ctrl.operationEndDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+            </div>
+            <div class="content-row odd-row">
+              <div class="collumn row-title">集合時間</div>
+              <div class="collumn date-time-value">{{ctrl.workMeetingDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+              <div class="collumn date-time-value">{{ctrl.meetingDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+            </div>
+          </div>
+      	<div class="modal-footer">
+      		<a class="btn btn-pink" ng-click="ctrl.openWorkingTimeEditModal()">
+      			<span class="add-on icon-l"></span> 編集
+      		</a>
+      		<a class="btn btn-white" ng-click="ctrl.dismiss(ctrl.job)">戻る</a>
+      	</div>
+      </form>
+    </script>
+</div>
+
+</html>

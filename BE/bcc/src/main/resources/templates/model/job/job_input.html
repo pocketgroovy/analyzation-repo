@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{model/common/layout}" th:with="active='job_input'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/job-input.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='JobFormController as ctrl'
+	th:attr="ng-init='ctrl.job='+${job}+'; ctrl.auth='+${auth}+'; ctrl.client='+${client}">
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+			<th:block th:include="model/modal :: cast_modal" />
+			<th:block th:include="common/modal/cancel_policy_modal :: cancel_policy_modal" />
+
+			<div class="area-all">
+				<div class="area-wrap" ng-if="!ctrl.confirmFlg">
+					<h2 class="offer-entryhead">エントリーシート</h2>
+					<ul class="offer-entrylist">
+						<li class="offer-entrylist__item">
+							<a href="javascript:void(0);" ng-click="ctrl.changeJobDetail(ctrl.job)">
+								<div class="offer-entry__offer">
+									<div class="offer-entryoffer__row1">
+										<div class="offer-entryoffer__img usrimg_s" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}')"></div>
+										<p class="offer-entryoffer__title">{{ctrl.job.jobName}}</p>
+									</div>
+									<div class="offer-entryoffer__row2">
+										<span class="offer-entryoffer__offertype">{{ctrl.offerTypeValues[ctrl.job.offerType]}}</span>
+										<span class="offer-entryoffer__area">{{ctrl.job.workPrefectureIdList}}</span>
+										<div class="offer-entryoffer__deadend">応募締め切り<span class="offer-entryoffer__deadend__date">{{ctrl.job.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</span></div>
+									</div>
+								</div>
+							</a>
+						</li>
+					</ul>
+
+					<p class="offer-entrycaption">この案件に応募するために情報を入力してください。</p>
+
+					<form novalidate="novalidate" method="post" name="forms.form">
+					<div class="offer-box">
+						<h2 class="offer-box__h">応募者プロフィール</h2>
+						<ul class="offer-entrytable">
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">プロフィール画像</div>
+								<div class="offer-entrytable__td">
+									<div class="offer-entrytable__img usrimg_s" style="background-image: url('{{ctrl.auth.imagePath}}')"></div>
+								</div>
+							</li>
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">キャスト名</div>
+								<div class="offer-entrytable__td">{{ctrl.auth.nickname}}</div>
+							</li>
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">年齢</div>
+								<div class="offer-entrytable__td">{{ctrl.auth.age > 0 ? ctrl.auth.age : "--- "}}歳</div>
+							</li>
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">身長</div>
+								<div class="offer-entrytable__td">{{ctrl.auth.height > 0 ? ctrl.auth.height : "--- "}}cm</div>
+							</li>
+							<div class="offer-entrytable__link"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/profile/profile')">プロフィール編集</a></div>
+						</ul>
+					</div><!-- offer-box -->
+					<input type="hidden" name="mLastName" ng-model="ctrl.subscriber.lastName" ng-init="ctrl.subscriber.lastName = ctrl.auth.lastname" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).SHORT_NAME_MAX_LENGTH}" />
+					<input type="hidden" name="mFirstName" ng-model="ctrl.subscriber.firstName" ng-init="ctrl.subscriber.firstName = ctrl.auth.firstname" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).SHORT_NAME_MAX_LENGTH}" />
+					<input type="hidden" name="mNickName" ng-model="ctrl.subscriber.nickname" ng-init="ctrl.subscriber.nickname = ctrl.auth.nickname" required="" readonly="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).NAME_MAX_LENGTH}" />
+					<input type="hidden" name="mProfileCode" ng-model="ctrl.subscriber.profileCode" ng-init="ctrl.subscriber.profileCode = ctrl.auth.profileCode" required="" />
+					<input type="hidden" name="mJob" ng-model="ctrl.subscriber.zip" ng-init="ctrl.subscriber.zip = ctrl.auth.zipcode"/>
+					<input type="hidden" name="mAddress" ng-model="ctrl.subscriber.address" ng-init="ctrl.subscriber.address = ctrl.auth.address" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).ADDRESS_MAX_LENGTH}" />
+					<input type="hidden" name="mEmail" ng-model="ctrl.subscriber.email" value="{{ctrl.auth.email}}" ng-init="ctrl.subscriber.email = ctrl.auth.email" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).EMAIL_MAX_LENGTH}" />
+					<input type="hidden" name="mHeight" ng-model="ctrl.subscriber.height" ng-init="ctrl.subscriber.height = ctrl.auth.height" required=""/>
+					<input type="hidden" name="mAge" ng-model="ctrl.subscriber.age" ng-init="ctrl.subscriber.age = ctrl.auth.age"/>
+
+					<div class="offer-box">
+						<h2 class="offer-box__h">緊急連絡先<span style="color:#da2647;">（※必須）</span></h2>
+						<div class="offer-tel">
+							<p class="offer-tel__h">電話番号（ハイフンなし、半角数字）</p>
+							<input type="tel" placeholder="09011112222" name="mTel" ng-model="ctrl.subscriber.tel" value="{{ctrl.auth.tel}}" ng-init="ctrl.subscriber.tel = ctrl.auth.tel" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).TEL_FAX_MAX_LENGTH}" />
+							<p class="offer-tel__text">出演に関して、CLOUDCASTING運営事務局から確認連絡のためお電話することがあります。（050-3816-4240）</p>
+						</div>
+					</div><!-- offer-box -->
+
+					<div class="offer-box" ng-if="ctrl.job.picture1Caption || ctrl.job.picture2Caption || ctrl.job.movieCaption || ctrl.job.freeQuestion1 || ctrl.job.freeQuestion2 || ctrl.job.freeQuestion3 || ctrl.job.freeQuestion4 || ctrl.job.freeQuestion5">
+						<h2 class="offer-box__h">エントリー必須項目<span style="color:#da2647;">（※必須）</span></h2>
+
+						<div class="offer-entry">
+							<div class="offer-pr" ng-if="ctrl.job.picture1Caption">
+								<p class="offer-pr__h">{{ctrl.job.picture1Caption}} </p>
+								<ul class="offer-answertable">
+									<li class="offer-answertable__row">
+										<bootstrap-file-field class=" usrimg_s offer-answertable__row__item" ng-model="ctrl.subscriber.case1img" th:attr="max-size=5242880, content-types='jpeg,jpg,gif,png'" name="picture1" preview="preview" for="case1img_input" onclick="" required="">
+											<div class="usrimg_s offer-answertable__row__th">
+												<a href="javascript:void(0);" >
+													<label for="case1img_input">
+														<input name="picture1" type="file" id="case1img_input" style="display: none;" />
+														<img ng-src="{{ctrl.subscriber.case1img.preview}}" err-src="/images/model/image+_2x.png" src="/images/model/image+_2x.png" id="case1img" style="display:block !important; " alt="写真を追加" />
+													</label>
+												</a>
+											</div>
+											<div class="offer-answertable__row__td">
+												<div class="offer-answertable__row__text">
+													<span class="offer-answertable__row__item">{{ctrl.subscriber.case1img.name}}</span>
+													<p class="offer-answertable__row__item">(5MB以下)</p>
+												</div>
+											</div>
+										</bootstrap-file-field>
+									</li>
+								</ul>
+							</div>
+
+							<div class="offer-pr" ng-if="ctrl.job.picture2Caption">
+								<p class="offer-pr__h">{{ctrl.job.picture2Caption}} </p>
+								<ul class="offer-answertable">
+									<li class="offer-answertable__row">
+										<bootstrap-file-field class="offer-answertable__row__item usrimg_s" ng-model="ctrl.subscriber.case2img"	th:attr="max-size=5242880, content-types='jpeg,jpg,gif,png'" name="picture2" preview="preview" for="case2img_input" onclick="" required="">
+											<div class="offer-answertable__row__th usrimg_s">
+												<a href="javascript:void(0);" >
+													<label for="case2img_input">
+														<input name="picture2" type="file" id="case2img_input" style="display: none;" />
+														<img ng-src="{{ctrl.subscriber.case2img.preview}}" err-src="/images/model/image+_2x.png" src="/images/model/image+_2x.png" id="case2img" style="display:block !important;" alt="写真を追加" />
+													</label>
+												</a>
+											</div>
+											<div class="offer-answertable__row__td">
+												<div class="offer-answertable__row__text">
+													<span class="offer-answertable__row__item">{{ctrl.subscriber.case2img.name}}</span>
+													<p class="offer-answertable__row__item">(5MB以下)</p>
+												</div>
+											</div>
+										</bootstrap-file-field>
+									</li>
+								</ul>
+							</div>
+
+							<div class="offer-pr offer-pr--flex" ng-if="ctrl.job.movieCaption">
+								<ul class="offer-answertable offer-answertable--35">
+									<li class="offer-answertable__row">
+										<p class="offer-pr__h">{{ctrl.job.movieCaption}} </p>
+										<!--<div class="offer-answertable__row__th">-->
+											<!--HBLAB max size upload video <=50Mb-->
+										<div ng-class="(ctrl.movie.name)?'video-upload-name':''" class="offer-answertable__row__th offer-answertable__row__th--movie">
+											<bootstrap-file-field class="offer-answertable__upload-label" ng-model="ctrl.movie"	th:attr="max-size=52428800, content-types='video/quicktime,video/mp4'" name="movie" preview="preview" for="movie_input" onclick="" >
+												<!--<img ng-show="ctrl.movie" src="/images/model/movie_thumb.png" alt="" class="offer-answertable__upload-thumb" />-->
+												<!--Hblab 20210208 clear image when uploaded video-->
+												<a ng-show="!ctrl.movie.name" href="javascript:void(0);" class="offer-answertable__upload-btn">
+													<label for="movie_input">
+														<input name="movie" type="file" id="movie_input" style="display: none;" />
+														<span class="offer-answertable__row__item">動画アップロード</span>
+													</label>
+												</a>
+												<span ng-show="ctrl.movie.name" class="offer-answertable__videoname">{{ctrl.movie.name}}</span>
+											</bootstrap-file-field>
+										</div>
+									</li>
+								</ul>
+
+								<div class="offer-answertable__row__td offer-answertable__row__td--bottom">
+									<div class="offer-answertable__row__text">
+										<div class="offer-answertable__row__item offer-answertable__row__item--line-h">
+											■動画の長さ：30秒程度<br/>
+											■拡張子　　：mov、mp4<br/>
+											■容量　　　：50MB<br/>
+											■期限　　　：出演終了予定日から30日で削除<br/>
+										</div>
+										<div class="offer-answertable__row__item offer-answertable__row__item--line-h">
+											※動画の容量を変更するにはスマホの「設定」から変更してください<br/>
+											・iPhone：設定＞カメラ＞ビデオ設定＞720pを選択<br/>
+											・Android：設定＞写真とカメラ＞ビデオ撮影＞720pを選択<br/>
+											※動画を撮影するときはアプリなど使用せずデフォルトの「カメラ」を使用してください。<br/>
+											※アップロードできる動画には容量に制限があります<br/>
+											※動画反映には時間がかかる場合があります
+										</div>
+									</div>
+									<p class="offer-answertable__row__item--red">アップロードに時間がかかる場合はデバイスをWi-Fiネットワークに接続してアップロードを行ってください。</p>
+								</div>
+							</div>
+
+							<div class="offer-pr" ng-if="ctrl.job.freeQuestion1">
+								<p class="offer-pr__h">{{ctrl.job.freeQuestion1}}</p>
+								<textarea name="mFreeAnswer1" cols="30" rows="10" ng-model="ctrl.subscriber.freeAnswer1" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).FREEQUESTION_MAX_LENGTH}"></textarea>
+								<p class="offer-pr__caution">機種依存文字や絵文字は使用できません。</p>
+							</div>
+							<div class="offer-pr" ng-if="ctrl.job.freeQuestion2">
+								<p class="offer-pr__h">{{ctrl.job.freeQuestion2}}</p>
+								<textarea name="mFreeAnswer2" cols="30" rows="10" ng-model="ctrl.subscriber.freeAnswer2" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).FREEQUESTION_MAX_LENGTH}"></textarea>
+								<p class="offer-pr__caution">機種依存文字や絵文字は使用できません。</p>
+							</div>
+							<div class="offer-pr" ng-if="ctrl.job.freeQuestion3">
+								<p class="offer-pr__h">{{ctrl.job.freeQuestion3}}</p>
+								<textarea name="mFreeAnswer3" cols="30" rows="10" ng-model="ctrl.subscriber.freeAnswer3" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).FREEQUESTION_MAX_LENGTH}"></textarea>
+								<p class="offer-pr__caution">機種依存文字や絵文字は使用できません。</p>
+							</div>
+							<div class="offer-pr" ng-if="ctrl.job.freeQuestion4">
+								<p class="offer-pr__h">{{ctrl.job.freeQuestion4}}</p>
+								<textarea name="mFreeAnswer4" cols="30" rows="10" ng-model="ctrl.subscriber.freeAnswer4" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).FREEQUESTION_MAX_LENGTH}"></textarea>
+								<p class="offer-pr__caution">機種依存文字や絵文字は使用できません。</p>
+							</div>
+							<div class="offer-pr" ng-if="ctrl.job.freeQuestion5">
+								<p class="offer-pr__h">{{ctrl.job.freeQuestion5}}</p>
+								<textarea name="mFreeAnswer5" cols="30" rows="10" ng-model="ctrl.subscriber.freeAnswer5" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).FREEQUESTION_MAX_LENGTH}"></textarea>
+								<p class="offer-pr__caution">機種依存文字や絵文字は使用できません。</p>
+							</div>
+						</div>
+					</div><!-- offer-box -->
+
+					<!-- <div class="offer-box">
+						<h2 class="offer-box__h">自己PR（任意）</h2>
+						<div class="offer-pr">
+							<p class="offer-pr__h">この案件に応募する意気込みなどひとことメッセージ</p>
+							<textarea cols="30" rows="10" name="myAppeal" ng-model="ctrl.subscriber.myAppeal" th:maxlength="500" ></textarea>
+							<p class="offer-pr__caution">機種依存文字や絵文字は使用できません。</p>
+						</div>
+					</div> -->
+					<!-- offer-box -->
+
+					<div class="entry-checklist">
+						<div class="entry-checklist__top">
+							<p class="entry-checklist__h">≪重要≫ 確認事項<span>（※必須）</span></p>
+							<p class="entry-checklist__caution">必ず確認事項を精読の上、チェックを入れてください</p>
+						</div>
+						<ul class="entry-checklist__item">
+							<label for="check1">
+								<li class="entry-checklist__check" ng-class="{active: ctrl.subscriber.check1}">
+									<input type="checkbox" name="check1" ng-model="ctrl.subscriber.check1" class="check__required" id="check1" value="checked" />
+									<span class="entry-checklist__check__bold">出演場所は問題ありませんか？</span>
+									<span class="entry-checklist__check__gray">{{ctrl.job.workPrefectureIdList}}<br />{{ctrl.job.workPlace}}</span>
+								</li>
+							</label>
+							<label for="check2">
+								<li class="entry-checklist__check" ng-class="{active: ctrl.subscriber.check2}">
+									<input type="checkbox" name="check2" ng-model="ctrl.subscriber.check2" class="check__required" id="check2" value="checked" />
+									<span class="entry-checklist__check__bold">稼動日時スケジュールは確保できますか？</span>
+									<span class="entry-checklist__check__gray">{{ctrl.job.workStartDatetime | date:'yyyy年MM月dd日（EEE） HH:mm'}}<br />
+										〜<br />
+										{{ctrl.job.workEndDatetime | date:'yyyy年MM月dd日（EEE） HH:mm'}}</span>
+								</li>
+							</label>
+							<label for="check3">
+								<li class="entry-checklist__check" ng-class="{active: ctrl.subscriber.check3}">
+									<input type="checkbox" name="check3" ng-model="ctrl.subscriber.check3" class="check__required" id="check3" value="checked" />
+									<span class="entry-checklist__check__bold">応募資格年齢に該当していますか？</span>
+										<span ng-if="(ctrl.job.recruitmentAgeMin &amp;&amp; ctrl.job.recruitmentAgeMax)" class="pl20 entry-checklist__check__gray">{{ctrl.job.recruitmentAgeMin}}歳 ～ {{ctrl.job.recruitmentAgeMax}}歳</span>
+										<span ng-if="(!ctrl.job.recruitmentAgeMin &amp;&amp; ctrl.job.recruitmentAgeMax)" class="pl20 entry-checklist__check__gray">下限なし ～ {{ctrl.job.recruitmentAgeMax}}歳</span>
+										<span ng-if="(ctrl.job.recruitmentAgeMin &amp;&amp; !ctrl.job.recruitmentAgeMax)" class="pl20 entry-checklist__check__gray">{{ctrl.job.recruitmentAgeMin}}歳 ～ 上限なし</span>
+										<span ng-if="!(ctrl.job.recruitmentAgeMin || ctrl.job.recruitmentAgeMax)" class="entry-checklist__check__gray">年齢不問</span>
+								</li>
+							</label>
+							<label for="check4">
+								<li class="entry-checklist__check" ng-class="{active: ctrl.subscriber.check4}">
+									<input type="checkbox" name="check4" ng-model="ctrl.subscriber.check4" class="check__required" id="check4" value="checked" />
+									<span class="entry-checklist__check__bold">その他応募資格を確認</span>
+									<span class="entry-checklist__check__gray" ng-if="ctrl.job.recruitmentNotes" ng-bind-html="ctrl.job.recruitmentNotes | nl2br"></span>
+									<span class="entry-checklist__check__gray" ng-if="!ctrl.job.recruitmentNotes">記載なし</span>
+								</li>
+							</label>
+							<label for="check5">
+								<li class="entry-checklist__check" ng-class="{active: ctrl.subscriber.check5}">
+									<input name="check5" ng-model="ctrl.subscriber.check5" class="check__required" id="check5" value="checked" ng-click="ctrl.cancelPolicy()" />
+									<span class="entry-checklist__check__bold">キャンセルポリシーに同意する</span>
+									<span class="entry-checklist__check__red">契約確定後にキャンセルした場合、<br class="sp" />損害賠償が発生する可能性があります。<br />キャンセルポリシーを必ずご確認ください。</span>
+									<span class="entry-checklist__check__link"><a href="/cast/cancel-policy" target="_blank">キャンセルポリシー</a></span>
+								</li>
+							</label>
+						</ul>
+					</div>
+
+					<div class="offer-bnr">
+						<button type="submit" class="btn_orange offer-btn" ng-click="ctrl.jobFormModalToggle(forms.form.picture1.$error.maxSize, forms.form.picture2.$error.maxSize, forms.form.movie.$error.maxSize, forms.form.$invalid, ctrl.subscriber)">確認画面へ</button>
+					</div>
+					</form>
+
+					<div class="offer-box">
+						<div class="offer-box__alert">
+							<p class="offer-box__alert__h"><span>注意事項</span></p>
+							<p class="offer-box__alert__text">
+								※ 掲載されているオファー情報を断り無くSNSなどで紹介することは厳禁です。<br /><br />
+								※ オファー内容の不履行や違反行為など、事務局が悪質と判断した場合、アカウントを削除させて頂きます。ご注意ください。
+							</p>
+						</div>
+					</div>
+				</div><!-- area-wrap -->
+
+				<div class="area-wrap" ng-if="ctrl.confirmFlg">
+					<h2 class="offer-entryhead">エントリーシート</h2>
+					<p class="offer-entryalert">まだ応募は完了していません。<br />この内容でオファーに応募します。よろしいですか？</p>
+					<ul class="offer-entrylist">
+						<li class="offer-entrylist__item">
+							<a href="#">
+								<div class="offer-entry__offer">
+									<div class="offer-entryoffer__row1">
+										<div class="offer-entryoffer__img usrimg_s" style="background-image: url('/uploaded/job/{{ctrl.job.jobId}}/{{ctrl.job.mainImg}}')"></div>
+										<p class="offer-entryoffer__title">{{ctrl.job.jobName}}</p>
+									</div>
+									<div class="offer-entryoffer__row2">
+										<span class="offer-entryoffer__offertype">{{ctrl.offerTypeValues[ctrl.job.offerType]}}</span>
+										<span class="offer-entryoffer__area">{{ctrl.job.workPrefectureIdList}}</span>
+										<div class="offer-entryoffer__deadend">応募締め切り
+											<span class="offer-entryoffer__deadend__date">{{ctrl.job.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</span>
+										</div>
+									</div>
+								</div>
+							</a>
+						</li>
+					</ul>
+
+					<div class="offer-box">
+						<h2 class="offer-box__h">応募者プロフィール</h2>
+						<ul class="offer-entrytable">
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">プロフィール画像</div>
+								<div class="offer-entrytable__td">
+									<div class="offer-entrytable__img usrimg_s" style="background-image: url('{{ctrl.subscriber.previewImagePath}}')"></div>
+								</div>
+							</li>
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">キャスト名</div>
+								<div class="offer-entrytable__td">{{ctrl.subscriber.nickname}}</div>
+							</li>
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">年齢</div>
+								<div class="offer-entrytable__td">{{ctrl.subscriber.age > 0 ? ctrl.subscriber.age : "--- "}}歳</div>
+							</li>
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">身長</div>
+								<div class="offer-entrytable__td">{{ctrl.subscriber.height > 0 ? ctrl.subscriber.height : "--- "}}cm</div>
+							</li>
+
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">緊急連絡先</div>
+								<div class="offer-entrytable__td">{{ctrl.subscriber.tel}}</div>
+							</li>
+							<li class="offer-entrytable__row" ng-show="ctrl.job.picture1Caption">
+								<div class="offer-entrytable__th">{{ctrl.job.picture1Caption}}</div>
+								<div class="offer-entrytable__td"><div class="offer-entrytable__td__img">
+									<img ng-show="ctrl.subscriber.preview1" ng-src="{{ctrl.subscriber.preview1}}" alt="" /></div></div>
+							</li>
+							<li class="offer-entrytable__row" ng-show="ctrl.job.picture2Caption">
+								<div class="offer-entrytable__th">{{ctrl.job.picture2Caption}}</div>
+								<div class="offer-entrytable__td"><div class="offer-entrytable__td__img">
+									<img ng-show="ctrl.subscriber.preview2" ng-src="{{ctrl.subscriber.preview2}}" alt="" /></div></div>
+							</li>
+							<li class="offer-entrytable__row" ng-show="ctrl.job.movieCaption">
+								<div class="offer-entrytable__th">{{ctrl.job.movieCaption}}</div>
+								<!--<div class="offer-entrytable__td"><div class="offer-entrytable__td__img">-->
+								<!--Hblab 20210208 clear image when uploaded video-->
+								<div ng-show="!ctrl.movie.name" class="offer-entrytable__td"><div class="offer-entrytable__td__img">
+									<img ng-show="ctrl.movie" ng-src="/images/model/movie_thumb.png" alt="" class="offer-entrytable__movie-thumb" /></div></div>
+								<div ng-show="ctrl.movie.name" class="offer-entrytable__th ng-binding">{{ctrl.movie.name}}</div>
+							</li>
+							<li class="offer-entrytable__row" ng-show="ctrl.subscriber.freeAnswer1">
+								<div class="offer-entrytable__th">{{ctrl.job.freeQuestion1}}</div>
+								<div class="offer-entrytable__td">{{ctrl.subscriber.freeAnswer1}}</div>
+							</li>
+							<li class="offer-entrytable__row" ng-show="ctrl.subscriber.freeAnswer2">
+								<div class="offer-entrytable__th">{{ctrl.job.freeQuestion2}}</div>
+								<div class="offer-entrytable__td">{{ctrl.subscriber.freeAnswer2}}</div>
+							</li>
+							<li class="offer-entrytable__row" ng-show="ctrl.subscriber.freeAnswer3">
+								<div class="offer-entrytable__th">{{ctrl.job.freeQuestion3}}</div>
+								<div class="offer-entrytable__td">{{ctrl.subscriber.freeAnswer3}}</div>
+							</li>
+							<li class="offer-entrytable__row" ng-show="ctrl.subscriber.freeAnswer4">
+								<div class="offer-entrytable__th">{{ctrl.job.freeQuestion4}}</div>
+								<div class="offer-entrytable__td">{{ctrl.subscriber.freeAnswer4}}</div>
+							</li>
+							<li class="offer-entrytable__row" ng-show="ctrl.subscriber.freeAnswer5">
+								<div class="offer-entrytable__th">{{ctrl.job.freeQuestion5}}</div>
+								<div class="offer-entrytable__td">{{ctrl.subscriber.freeAnswer5}}</div>
+							</li>
+							<!-- <li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">自己PR</div>
+								<div class="offer-entrytable__td">{{ctrl.subscriber.myAppeal ? ctrl.subscriber.myAppeal : "---"}}</div>
+							</li> -->
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">出演場所</div>
+								<div class="offer-entrytable__td" ng-if="ctrl.subscriber.check1">了解済み</div>
+							</li>
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">出演日時</div>
+								<div class="offer-entrytable__td" ng-if="ctrl.subscriber.check2">了解済み</div>
+							</li>
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">応募資格年齢</div>
+								<div class="offer-entrytable__td" ng-if="ctrl.subscriber.check3">了解済み</div>
+							</li>
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">その他注意事項</div>
+								<div class="offer-entrytable__td" ng-if="ctrl.subscriber.check4">了解済み</div>
+							</li>
+							<li class="offer-entrytable__row">
+								<div class="offer-entrytable__th">キャンセルポリシー</div>
+								<div class="offer-entrytable__td" ng-if="ctrl.subscriber.check5">了解済み</div>
+							</li>
+						</ul>
+					</div><!-- offer-box -->
+
+					<div id="uploading-popup" class="uploading-popup mfp-hide">
+						<p class="uploading-popup-header1">動画をサーバーにアップロードしています</p>
+						<p class="uploading-popup-header2">しばらくお待ちください。</p>
+						<div class="cloud-upload"></div>
+						<div class="uploading-gif"></div>
+						<p class="uploading-popup-bottom">アップロードに時間がかかりすぎている場合はデバイスをWi-Fiネットワークに接続して再度アップロードを行ってください。</p>
+					</div>
+
+					<div class="offer-bnr"><a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.save(ctrl.subscriber)">応募する</a></div>
+					<div class="offer-entryedit toleft"><a href="javascript:void(0);" class="offer-entryedit__link" ng-click="ctrl.return()">修正する</a></div>
+
+					<div class="offer-box">
+						<div class="offer-box__alert">
+							<p class="offer-box__alert__h"><span>注意事項</span></p>
+							<p class="offer-box__alert__text">
+								※ 掲載されているオファー情報を断り無くSNSなどで紹介することは厳禁です。<br /><br />
+								※ オファー内容の不履行や違反行為など、事務局が悪質と判断した場合、アカウントを削除させて頂きます。ご注意ください。
+							</p>
+						</div>
+					</div>
+
+				</div><!-- area-wrap -->
+
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+				(function () {
+						var tagjs = document.createElement("script");
+						var s = document.getElementsByTagName("script")[0];
+						tagjs.async = true;
+						tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+						s.parentNode.insertBefore(tagjs, s);
+				}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

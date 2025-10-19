@@ -1,0 +1,229 @@
+.bill {
+  min-height: 100vh;
+  background-color: #f6f6f9;
+  width: 60vw;
+  margin: 0 auto;
+  border: 1px solid #f6f6f9;
+  margin-top: 2rem;
+}
+
+.bill__header {
+  padding: 30px 26px;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+.header__title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+.header__title span {
+  font-size: 18px;
+  color: #333333;
+  font-weight: 600;
+  line-height: 19px;
+}
+.header__logo {
+  width: 118px;
+  height: 12px;
+}
+.bill__header button {
+  height: 34px;
+  font-weight: 600;
+  margin: 0 0 5px 219px;
+  padding: 10px 23px;
+  border-radius: 2px;
+  background-color: #56b8b8;
+  font-size: 13px;
+  color: #ffffff;
+  position: absolute;
+  top: 50%;
+  right: 26px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+}
+.bill__detail__header {
+  padding: 26px 41px 26px 50px;
+  font-size: 12px;
+  line-height: 12px;
+  font-weight: 300;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.bill__detail__stack {
+  display: flex;
+  border-bottom: 1px solid #eff2f2;
+  background: #fff;
+  padding: 20px 50px 25px 50px;
+}
+.bill__detail__title {
+  width: 28%;
+  font-size: 12px;
+  line-height: 21px;
+}
+.bill__detail__value {
+  font-size: 12px;
+  line-height: 21px;
+}
+
+.bill__detail__value__column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bill__detail__footer {
+  display: flex;
+  background: #fff;
+  padding: 27px 60px 26px 50px;
+  justify-content: space-between;
+}
+
+.bill__footer__title {
+  font-size: 14px;
+  line-height: 14px;
+  font-weight: 600;
+}
+
+.bill__footer__value {
+  font-size: 14px;
+  line-height: 14px;
+  font-weight: 600;
+  color: #51b8b9;
+}
+
+.bill__detail__head__link {
+  background: #56b8b8;
+  color: #fff;
+  padding: 10px 14px;
+  height: 34px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: end;
+}
+.bill__detail__head__link:hover {
+  opacity: 0.8;
+  color: #fff !important;
+}
+.bill__detail__head__link:focus {
+  opacity: 0.8;
+  color: #fff !important;
+  outline: none !important;
+}
+.bill__detail__head__link__icon {
+  width: 12px;
+  height: 12px;
+  margin-left: 6px;
+  background: url(/images/client/icon_copy_white.png) no-repeat center/12px auto;
+}
+
+.mb24 {
+  margin-bottom: 24px;
+}
+
+.mb81 {
+  margin-bottom: 81px;
+}
+.p82 {
+  padding-top: 82px !important;
+}
+
+.bill__href, .bill__href:hover {
+  color: #428bca;
+  text-decoration: underline;
+}
+
+@media print {
+  .bill {
+    -webkit-print-color-adjust: exact !important; /*Chrome, Safari */
+    print-color-adjust: exact !important; /*Firefox*/
+  }
+  @page {
+    size: JIS-B4 !important;
+    margin: 0 !important;
+  }
+  .no__print {
+    display: none !important;
+  }
+  .bill {
+    width: 100vw !important;
+    margin-top: 0rem !important;
+  }
+  @page :footer {
+    display: none;
+  }
+  @page :header {
+    display: none;
+  }
+}
+@media only screen and (max-width: 1500px) {
+  .bill {
+    width: 70vw;
+  }
+  .bill__detail__title {
+    width: 38%;
+  }
+}
+@media only screen and (max-width: 1280px) {
+  .bill {
+    width: 80vw;
+  }
+}
+@media only screen and (max-width: 1100px) {
+  .bill {
+    width: 90vw;
+  }
+  .bill__detail__header {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+  }
+}
+@media only screen and (max-width: 720px) {
+  .bill {
+    width: 100vw;
+  }
+  .bill__header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .bill__detail__title {
+    width: 100%;
+  }
+  .bill__detail__value {
+    width: 100%;
+  }
+  .bill__detail__header {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+  }
+  .bill__detail__stack {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+  }
+  .bill__detail__footer {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem 1rem;
+  }
+  .bill__header button {
+    position: relative;
+    margin: 0;
+    top: auto;
+    right: auto;
+    transform: none;
+    display: flex;
+    align-items: center;
+  }
+}

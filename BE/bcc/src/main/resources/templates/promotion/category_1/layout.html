@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" ng-app="BijinApp">
+<head>
+
+<!-- Google Tag Manager -->
+  <script>
+    /*<![CDATA[*/
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5VZL8HV');
+    /*]]>*/
+  </script>
+<!-- End Google Tag Manager -->
+
+    <th:block th:include="common/google-analytics :: google-analytics"></th:block>
+    <meta charset="UTF-8" />
+    <title th:content="${titleValue}+'｜モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING'" th:text="${titleValue}+'｜モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING'" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.1.1/css/bootstrap.min.css}" />
+    <link rel="stylesheet" href="/css/DeditalPromotion/default.css"  />
+    <link rel="canonical" th:href="@{'https://cloudcasting.jp/promotion/' + ${code}}" />
+    <meta property="fb:app_id" content="1730180843936498" />
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" th:content="${titleValue}+'｜モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING'" />
+    <meta property="og:site_name" content="CLOUDCASTING" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content="https://cloudcasting.jp/images/ogp_cc.png" />
+    <meta property="og:description" th:content="${discriptionValue}" />
+    <meta name="Description" th:content="${discriptionValue}" />
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+    <script th:src="@{/webjars/underscorejs/1.8.3/underscore.js}"></script>
+    <script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+    <script th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"></script>
+    <script th:src="@{/webjars/angular-route/1.8.0/angular-route.js}"></script>
+    <script th:src="@{/webjars/angular-ui-bootstrap/0.13.3/ui-bootstrap-tpls.js}"></script>
+    <script th:src="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.js}"></script>
+    <script th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"></script>
+    <script th:src="@{/webjars/angular-animate/1.8.0/angular-animate.js}"></script>
+    <script th:src="@{/webjars/angular-sanitize/1.8.0/angular-sanitize.js}"></script>
+    <script th:src="@{/webjars/momentjs/2.10.6/moment.js}"></script>
+    <script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+    <script type="text/javascript" th:src="@{/js/angular-rateit/dist/ng-rateit.js}"></script>
+
+    <script th:src="@{/js/promotion/app.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/promotion/promotion-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/promotion/promotion-modal-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* for header */-->
+    <link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+    <!--/*<link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />*/-->
+    <script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/client/controller/common/client-header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/cast-category-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+    <script type="text/javascript" th:src="@{/js/client/plugins/slick/slick.min.js}"></script>
+    <script th:src="@{/js/common/client-header.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+<body ng-controller="PromotionController as ctrl" th:attr="ng-init='ctrl.init('+${agencyCode}+', '+${profileCode}+', '+${cast}+', '+${role}+');'">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<th:block th:include="promotion/lp_modal :: promotion_modal" />
+
+<th:block th:include="client/common/login-header"></th:block>
+
+<!-- area-main -->
+<div class="main-frame" id="gototop">
+
+    <div layout:fragment="contents"></div>
+
+    <!-- about CloudCasting -->
+    <div th:replace="promotion/category_1/aboutcc :: aboutcc"></div>
+    <a href="" ng-click="gotoAnchor('gototop')" class="lp-gototop" style="display: inline-block;"></a>
+
+</div>
+
+<!-- area-footer -->
+<div th:replace="promotion/category_1/footer :: footer"></div>
+
+
+<!--/* ワンタグ */-->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

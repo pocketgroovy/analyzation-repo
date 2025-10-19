@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="client_report_detail_modal">
+    <script type="text/ng-template" id="client_report_detail_modal">
+        <form class="block" name="forms.form" novalidate="">
+            <div class="modal-header">クライアント完了報告
+            </div>
+            <section class="modal-body form">
+                <section>
+                    <div>
+                        <img class="detail-image" ng-if="ctrl.report.subscriber.imagePath" ng-src="{{ctrl.report.subscriber.imagePath}}" /><img class="detail-image" ng-if="!ctrl.report.subscriber.imagePath" src="/images/no-image.png" />
+                    </div>
+
+                    <div>
+                        {{ctrl.report.subscriber.nickname}}
+                    </div>
+
+                    <div ng-if="(ctrl.role == 1 || ctrl.role == 2)">
+                        <style>
+                            .ngrateit-star{
+                                background-size: 32px;
+                            }
+                        </style>
+                        <ng-rate-it step="1" ng-model="ctrl.report.evaluation" star-width="32" star-height="32" resetable="false" class="custom">
+                        </ng-rate-it>
+                    </div>
+                    <div ng-if="(ctrl.role == 0)">
+                        <style>
+                            .ngrateit-star{
+                                background-size: 32px;
+                            }
+                        </style>
+                        <ng-rate-it read-only="true" step="1" ng-model="ctrl.report.evaluation" star-width="32" star-height="32" resetable="false" class="custom">
+                        </ng-rate-it>
+                    </div>
+                </section>
+                <section>
+                    <div>参加・不参加</div>
+                    <div>
+                        <bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.report.status" bootstrap-select-options="ctrl.reportStatusValue" name="reportStatusValue" ng-init="ctrl.reportStatusValue[ctrl.report.status]" />
+                    </div>
+                    <div></div>
+                </section>
+                <section>
+                    <div>ご意見・ご感想・コメント</div>
+                    <div>{{ctrl.report.review}}</div>
+                </section>
+            </section>
+            <div class="modal-footer">
+                <a class="btn btn-warning" ng-if="(ctrl.role == 1 || ctrl.role == 2)" ng-click="ctrl.edit(ctrl.report)">編集</a>
+                <a class="btn btn-warning" ng-click="ctrl.dismiss()">戻る</a>
+            </div>
+        </form>
+    </script>
+</div>
+</body>
+</html>

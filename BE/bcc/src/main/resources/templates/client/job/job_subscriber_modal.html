@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="subscriber_modal" >
+    <style>
+        .workthrough-close{
+            position: absolute;
+            top:0;
+            right: 0;
+            padding: 1.5rem 1rem;}
+        .modal-close{
+            position: absolute;
+            top: -35px;
+            right: 0;
+        }
+        .seach-modal{
+            width: 459px;
+            margin: 0 auto;  }
+        .seach-modal__item{
+            color: #48485a;
+            font-size: 20px;
+            padding: 3rem;
+            text-align: center;  }
+        .seach-modal-button{
+            margin-bottom: 3rem;  }
+        .seach-modal-button__login{
+            text-align: center;
+            width: 350px;
+            height: 63px;
+            color: #fff;
+            background: #fff;
+            margin: 0rem auto 1rem;
+            border-radius: 2px;
+            border:1px solid #56b8b8;}
+        .seach-modal-button__login--item{
+            color: #56b8b8;
+            line-height: 63px;
+            display: block;
+            font-size: 18px;}
+        .seach-modal-button__new{
+            text-align: center;
+            width: 350px;
+            height: 63px;
+            color: #fff;
+            background: #56b8b8;
+            margin: 0rem auto 1rem;
+            border-radius: 2px;  }
+        .seach-modal-button__new--item{
+            color: #fff;
+            line-height: 63px;
+            display: block;
+            font-size: 18px;}
+    </style>
+    <script type="text/ng-template" id="job_subscriber_modal">
+        <form>
+            <div class="block">
+               <div class="seach-modal">
+                   <div class="modal-close">
+                       <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" width="24" height="24">
+                           <defs>
+                               <path id="a" d="M 19.501 3 l -7.508 7.494 L 4.499 3 L 3 4.499 l 7.494 7.494 L 3 19.5 L 4.499 21 l 7.494 -7.508 L 19.5 21 L 21 19.501 l -7.508 -7.508 L 21 4.499 Z" />
+                           </defs>
+                           <g fill="none" fill-rule="evenodd">
+                               <mask id="b" fill="#fff">
+                                   <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#a" />
+                               </mask>
+                               <use fill="#fff" fill-rule="nonzero" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#a" />
+                               <g fill="#fff" mask="url(&quot;#b&quot;)">
+                                   <path d="M -33 -33 h 90 v 90 h -90 Z" />
+                               </g>
+                           </g>
+                       </svg>
+                   </div>
+                   <div class="seach-modal__item" >新規登録・ログインが必要です。</div>
+                    <div class="seach-modal-button">
+                        <div class="seach-modal-button__new">
+                            <a class="seach-modal-button__new--item">クライアント（企業）新規登録</a>
+                        </div>
+                        <div class="seach-modal-button__login">
+                            <a class="seach-modal-button__login--item">ログイン</a>
+                        </div>
+                    </div>
+                </div>
+
+
+            </div><!-- /.block -->
+        </form>
+    </script>
+</div><!-- /th:fragment="subscriber_modal -->
+
+<script>
+
+</script>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

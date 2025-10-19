@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <th:block th:include="common/head :: head" />
+</head>
+<body id="change">
+<div class="main">
+      <h1 class="main-title"><img th:src="@{/images/admin/logo_black.png}" /></h1>
+  <div class="container">
+    <div class="container-inner">
+      <h2 class="container-inner-title">お問い合わせ</h2>
+      <p>CLOUDCASTINGのお問い合わせはこちらから</p>
+      <p><a href="http://www.bijin-co.jp/cc-model/">[ お問い合わせ ]</a></p>
+    </div>
+    <div class="container-inner mt10">
+      <p>ログアウトはこちらから</p>
+      <p><a th:href="@{/cast/logout}" th:classappend="${active == 'logout'} ? 'current' : ''">ログアウト</a></p>
+    </div>
+    <div class="container-inner mt10">
+        <p>LINE認証はこちらから</p>
+        <p><a th:href="@{/cast/api/line}">LINE認証</a></p>
+    </div>
+  </div>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<th:block th:include="model/common/head :: head" />
+		<script type="text/javascript" src="https://www.googleadservices.com/pagead/conversion_async.js"></script>
+		<link rel="stylesheet" th:href="@{/css/model/cast_signup.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='CastSignUp01Controller as ctrl' th:attr="ng-init='ctrl.cast.id='+${id}+ ';ctrl.cast.token='+${token}+ ';ctrl.cast.sysId='+${sysId}+ ';ctrl.agencyType='+${agencyType}">
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+
+		<!-- Yahoo Code  -->
+		<script type="text/javascript">
+			yahoo_snippet_vars = function() {
+				var w = window;
+				w.yahoo_conversion_id = 1000400808;
+				w.yahoo_conversion_label = "gchoCOHV3HMQkfjHkQM";
+				w.yahoo_conversion_value = 0;
+				w.yahoo_remarketing_only = false;
+			}
+			yahoo_report_conversion = function() {
+				yahoo_snippet_vars();
+				window.yahoo_conversion_format = "3";
+				window.yahoo_is_call = true;
+				var opt = new Object();
+				var conv_handler = window['yahoo_trackConversion'];
+				if (typeof(conv_handler) == 'function') {
+					conv_handler(opt);
+				}
+			}
+		</script>
+		<script type="text/javascript" src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js"></script>
+
+		<div class="area-all" style="padding: 64px 0 0 0px">
+			<header class="area-header">
+				<!-- ▼ログイン前に表示させる部分 -->
+				<div class="area-header__loginbefore">
+					<img src="/images/model/logo_black_small.png" alt="クラウドキャスティング" class="area-header__loginbefore__logo" />
+				</div><!-- area-header__loginbefore -->
+			</header><!-- area-header -->
+
+			<div class="area-wrap">
+				<div class="regi-pro-flow">
+					<img src="/images/model/flow01.png" alt="" />
+				</div><!-- regi-pro-flow -->
+
+				<p class="regi-pro-text">希望するお仕事のジャンル</p>
+
+				<ul class="regi-pro-list">
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[1] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(1)">モデル
+						<span class="regi-pro-list__caption">広告モデルやファッションモデルなど</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[2] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(2)">インフルエンサー
+						<span class="regi-pro-list__caption">SNSを使用しPRのお手伝い</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[3] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(3)">タレント・著名人
+						<span class="regi-pro-list__caption">トークや知名度を活かしたCM・イベント出演など</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[4] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(4)">専門家・スペシャリスト
+						<span class="regi-pro-list__caption">専門技能を活かしたお仕事など</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[5] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(5)">キャンペーンモデル
+						<span class="regi-pro-list__caption">フェスやショー、企業イベントへの出演など</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[6] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(6)">アーティスト
+						<span class="regi-pro-list__caption">編曲、作詞作曲やイベントパフォーマンスなど</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[7] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(7)">芸人
+						<span class="regi-pro-list__caption">番組出演やイベント出演など</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[8] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(8)">アスリート
+						<span class="regi-pro-list__caption">特別講師、イベント出演など</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[9] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(9)">ライター
+						<span class="regi-pro-list__caption">取材レポートやコラム執筆など</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[10] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(10)">声優
+						<span class="regi-pro-list__caption">アニメ収録やイベントMCなど</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[11] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(11)">クリエイター
+						<span class="regi-pro-list__caption">カメラマン、小説家など制作者全般</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[12] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(12)">俳優・女優
+						<span class="regi-pro-list__caption">映画出演やドラマの出演など</span>
+						</a>
+					</li>
+					<li class="regi-pro-list__item" ng-class="ctrl.castGenreIds[13] ? 'active' : ''">
+						<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre(13)">DJ
+						<span class="regi-pro-list__caption">ラジオ出演やイベントMCなど</span>
+						</a>
+					</li>
+				</ul><!-- regi-pro-list -->
+
+				<div class="regi-pro-alert" ng-show="ctrl.invalid"><p class="regi-pro-alert__text">１つ以上選択してください</p></div>
+				<div class="regi-pro-submit"><input class="btn_orange" type="button" value="基本情報の入力へ" ng-click="ctrl.save(ctrl.cast)" /></div>
+			</div><!-- area-wrap -->
+
+			<footer class="area-footer">
+				<div class="area-footer__purple" style="display: none"></div>
+				<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+				<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+			</footer>
+		</div><!-- area-all -->
+
+		<script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+		<script type="text/javascript">
+			// <![CDATA[
+			//画面読み込み時のローディング画像
+			$(window).load(function() {
+			$('#loading-block').fadeOut(200);
+			});
+			// ]]>
+		</script>
+
+		<script id="tagjs" type="text/javascript" ng-if="ctrl.registed">
+			 (function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=xsYkJM1";
+				s.parentNode.insertBefore(tagjs, s);
+			 }());
+		</script>
+
+		<noscript  ng-if="ctrl.registed">
+			 <iframe src="//b.yjtag.jp/iframe?c=xsYkJM1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

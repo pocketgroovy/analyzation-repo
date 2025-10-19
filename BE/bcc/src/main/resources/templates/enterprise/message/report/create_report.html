@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp"
+    th:with="active='report',pagenamejp='レポート管理',pagenameen='MESSAGE',message='message',clientMess='クライアントとのメッセージ'">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>投稿の報告｜プロダクション機能</title>
+    <th:block th:include="enterprise/parts/css :: common"></th:block>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" href="/css/enterprise/draft_detail.css" />
+    <link rel="stylesheet" href="/css/enterprise/add.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick-theme.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick.css" />
+    <th:block th:include="enterprise/parts/js :: base"></th:block>
+    <script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/controller/message/report/create-report-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/controller/message/report/report-confirm-modal-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* resource */-->
+    <script th:src="@{/js/enterprise/resource/enterprise-sns-draft-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/enterprise/resource/template-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* service */-->
+    
+    <script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/service/modal-resolver.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <script th:src="@{/js/common/directive/gcs-file-dropzone-for-report.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+
+<body ng-controller="ReportCreateController as ctrl" th:attr="ng-init='ctrl.init(' + ${jobId} + ',' + ${modelId} + ',' + ${snsPostReportId} + ')'">
+    <div th:fragment="draft_detail">
+        <div class="draft-detail" th:attr="ng-init='ctrl.tax='+${T(jp.cloudcasting.bijin.portal.Constants.Common).TAX}">
+            <th:block th:include="enterprise/parts/header :: header"></th:block>
+            <th:block th:include="enterprise/message/report/report_confirm_modal :: report_confirm_modal"></th:block>
+            <th:block th:include="enterprise/message/report/modal_finish :: modal_finish"></th:block>
+            <div class="header-message_job pc">
+                <div class="header-message_job--content">
+                    <a href="/enterprise/message-client" class="btnBack"></a>
+                    <p class="header-message_job--boshu" ng-if="ctrl.jobType == 0">募集</p>
+                    <p class="header-message_job--shimei" ng-if="ctrl.jobType == 1">指名</p>
+                    <p class="header-message_job__title">{{ctrl.adjustMessageText(ctrl.jobName)}}</a>
+                </div>
+            </div><!-- .prt-messageoffer -->
+            <div class="content-detail" style="height: unset;">
+                <th:block th:include="enterprise/parts/sidebar :: sidebar"></th:block>
+                <div class="draft-detail_area">
+                    <div class='header-draftdetail'>
+                        <div class='header-content draft-name report-detail'>
+                            <div class='btn-header'>
+                                <img ng-click="goBack()" src="/images/model/icon_back_toleft_black.png"
+                                    class='btn-image' />
+                                <span ng-click="goBack()" class='btn-back'>
+                                    戻る
+                                </span>
+                            </div>
+                            <div class='btn-text' style="font-family: HiraginoSans-W4">
+                                投稿の報告
+                            </div>
+                        </div>
+                        <div style="width: 50%;" class='sp'></div>
+                    </div>
+                    <div class='container-draftdetail'>
+                        <div class='body' style="padding-bottom: 30px;">
+                            <div class='title'>
+                                <p>投稿の報告</p>
+                            </div>
+                            <div class='image-area'>
+                                <div style="margin-top: 33px;" class='video__radio'>
+                                    <div style="margin-bottom: 32px;">
+                                        <input 
+                                        id="urlYes" 
+                                        type="radio" 
+                                        name="settingReport" 
+                                        value="2" 
+                                        ng-model="ctrl.settingReport"
+                                        ng-click="ctrl.selectedImage = []"
+                                        ng-checked="ctrl.settingReport == 2" 
+                                        />
+                                        <label for="urlYes" class='video__radio__label report-select'>
+                                            URLで報告
+                                        </label>
+                                        <div ng-if="ctrl.settingReport == 2">
+                                            <input 
+                                            class='input-link' 
+                                            type="text" 
+                                            value="ctrl.reportDetail.postUrl"
+                                            ng-model="ctrl.reportDetail.postUrl"
+                                            placeholder="https://www.instagram.com/p/〇〇" 
+                                            />
+                                        </div>
+
+                                        <p class='error-url' ng-if="ctrl.checkShowErrorUrl()">※有効なURLを入力してください。</p>
+                                        <div class='url-note ml'>
+                                            投稿した記事のURLを貼り付けてください。
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <input 
+                                        id="urlNo"
+                                        type="radio" 
+                                        name="settingReport" 
+                                        value="1" 
+                                        ng-click="ctrl.reportDetail.postUrl = ''"
+                                        ng-model="ctrl.settingReport"
+                                        ng-checked="ctrl.settingReport == 1" 
+                                        />
+                                        <label for="urlNo" class='video__radio__label report-select'>
+                                            画像で報告（最大１枚）
+                                        </label>
+                                        <div class='url-note ml'>
+                                            ストーリーズなど、時間で投稿が見えなくなってしまう場合は、スクリーンショットなどを撮り1枚ずつ投稿の報告をしましょう。
+                                        </div>
+                                        <div class='image-area' style="margin-left: 16px;" ng-if="ctrl.settingReport == 1">
+                                            <div
+                                                class="upload report"
+                                                style="margin-top: 10px; display: block;"
+                                                gcs-file-dropzone="[image/png, image/jpeg, image/jpg]"
+                                                ng-model="ctrl.selectedImage" 
+                                                data-max-file-length="1" name="imgupload"
+                                                required=""
+                                                data-init-subdir="/uploaded/postreport/{{ctrl.reportDetail.snsPostReportId}}/{{ctrl.selectedImage[0].name}}">
+                                                <label style="height: 120px; width: 80px;" for="imgupload" class='icon-select_file'>
+                                                    <img src="/images/client/camera.png" />
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class='btn-buttom' ng-style="{'margin-bottom': ctrl.settingReport == 1 ? '190px' : '268px'}" style="background-color: #f7f7fb;">
+                            <div ng-class="ctrl.checkDisabled() ? 'disabled' : ''" class='btn-add' ng-click="ctrl.openModalConfirm()">
+                                報告
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/* sidemenu */-->
+            <th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+        </div><!-- .area-modal -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    </div>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

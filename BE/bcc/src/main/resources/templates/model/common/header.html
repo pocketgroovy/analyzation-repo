@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <link rel="stylesheet" th:href="@{/css/model/header.css(v=${@environment.getProperty('content.version')})}" />
+</head>
+<body>
+<th:block th:fragment="header">
+
+  <!--/* header */-->
+  <div ng-controller='NavigationController as header' ng-init="header.init(ctrl.auth)">
+    <th:block th:include="model/cast/cast_mypage_modal :: share_modal" />
+    <th:block th:include="model/parts/side-menu :: side-menu" />
+    <header class="area-header" ng-cloak="">
+      <!-- ▼ログイン前に表示させる部分 -->
+      <div class="area-header__loginbefore" ng-if="!header.auth">
+        <img src="/images/model/logo_black_small.png" alt="クラウドキャスティング" class="area-header__loginbefore__logo"
+          ng-click="header.pageChange('/cast/login-form/')" />
+      </div><!-- area-header__loginbefore -->
+
+      <!-- ▼ログイン後に表示させる部分 -->
+      <div class="area-header__loginafter max-width" ng-if="header.auth">
+        <img src="/images/model/logo_black_small.png" alt="クラウドキャスティング" class="area-header__loginafter__logo"
+          ng-click="header.pageChange('/cast/top/')" />
+        <ul class="area-header__loginafter__list">
+          <li class="area-header__loginafter__list__item todo">
+            <a href="javascript:void(0)" ng-click="header.changePage('cast/todo')"><span>TODO</span></a>
+          </li>
+          <li class="area-header__loginafter__list__item mypage">
+            <a href="javascript:void(0);" ng-click="header.pageChange('/cast/mypage/')"><span>MYPAGE</span></a>
+          </li>
+          <li class="area-header__loginafter__list__item message">
+            <a href="javascript:void(0);" ng-click="header.pageChange('/cast/message/')"><span>MESSAGE</span>
+              <!--Hblab 20210113 start : Check and display the number of unread messages on the message icon-->
+              <span class="header-badge ng-binding ng-scope" ng-if="(header.auth.itemCount.unreadMessages + header.auth.itemCount.unreadOfferMessage + header.auth.itemCount.unreadMessagesFromProduct) &gt; 0">{{header.auth.itemCount.unreadMessages + header.auth.itemCount.unreadOfferMessage + header.auth.itemCount.unreadMessagesFromProduct}}</span>
+              <!--Hblab 20210113 end-->                
+            </a>
+          </li>
+          <li class="area-header__loginafter__list__item menu sp">
+            <a href="javascript:void(0);" ng-click="header.toggleMenu()"><span>MENU</span></a>
+          </li>
+        </ul>
+      </div><!-- area-header__loginafter -->
+    </header><!-- area-header -->
+    <!-- /.header -->
+
+    <div class="area-black" ng-show="header.sideNavFlag" ng-init="header.initBankAccount(header.auth.profileCode)"
+      ng-cloak="">
+      <div class="cast-sidebar">
+        <div class="cast-sidebar-castindex">
+          <div class="cast-sidebar-castindex__pic">
+            <div class="cast-sidebar-castindex__thumb usrimg_c" style="background-image: url('{{header.auth.imagePath}}');"></div>
+            <div class="cast-sidebar-castindex__thumb-btn" ng-if="header.auth.productionId != null" style="background-image: url('{{header.productionIconUrl}}');"></div>
+            <div class="cast-sidebar-castindex__thumb-btn" ng-if="!header.auth.productionId == null"></div>    
+          </div>
+          <div class="cast-sidebar-castindex__mydate">
+            <h4 class="cast-sidebar-castindex__name">{{header.auth.nickname}}</h4>
+            <p class="cast-sidebar-castindex__code">プロフィールコード：<br />{{header.auth.profileCode}}</p>
+          </div>
+        </div><!-- cast-sidebar-castindex -->
+        <div class="cast-sidebar-orangebtn"><a href="javascript:void(0);"
+            ng-click="header.changePage('cast/mypage/profile')">プロフィールを見る</a></div>
+        <ul class="cast-sidebar-link">
+          <li class="cast-sidebar-link__list"><a href="javascript:void(0)"
+              ng-click="header.changePage('cast/top')">トップ</a></li>
+          <li class="cast-sidebar-link__list"><a href="javascript:void(0)"
+              ng-click="header.changePage('cast/mypage')">マイページ</a></li>
+          <li class="cast-sidebar-link__list"><a href="javascript:void(0)"
+              ng-click="header.changePage('cast/todo')">ToDo</a></li>
+          <li class="cast-sidebar-link__list"><a href="javascript:void(0)"
+              ng-click="header.changePage('cast/message')">メッセージ</a></li>
+          <li class="cast-sidebar-link__list"><a href="javascript:void(0)"
+              ng-click="header.changePage('cast/history')">出演履歴</a></li>
+          <li class="cast-sidebar-link__list"><a href="javascript:void(0)"
+              ng-click="header.changePage('cast/notice')">お知らせ一覧</a></li>
+          <li class="cast-sidebar-link__list"><a href="javascript:void(0)"
+              ng-click="header.changePage('cast/setting')">各種設定</a></li>
+          <li class="cast-sidebar-link__list" ng-show="header.isDisplayPaymentRecord" ng-init="header.initDisplayPaymentRecord()"><a href="/cast/payment/receipt" target="_blank">支払通知書</a></li>
+          <li class="cast-sidebar-link__list"><a href="https://cast-guide.cloudcasting.jp/"
+              target="_blank">ヘルプ・ご利用ガイド</a></li>
+          <li class="cast-sidebar-link__list"><a href="javascript:void(0)"
+              ng-click="header.changePage('cast/cancel-policy')">キャンセルポリシー</a></li>
+        </ul>
+<!--        <div class="cast-sidebar-btn"><a href="javascript:void(0)"-->
+<!--            ng-click="header.openShareModal(header.auth.profileCode)">オファー受付URLの発行</a></div>-->
+        <div class="cast-sidebar-logout"><a href="javascript:void(0);" ng-click="header.changePage('cast/logout')">ログアウト</a></div>
+        <div class="cast-sidebar-close"><a href="javascript:void(0);" ng-click="header.toggleMenu()"></a></div>
+      </div>
+    </div>
+  </div>
+</th:block>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

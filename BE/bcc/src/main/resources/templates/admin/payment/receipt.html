@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no" />
+  <title></title>
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="stylesheet" th:href="@{/css/admin/payment/receipt.css(v=${@environment.getProperty('content.version')})}" />
+  <meta name="Description" content="" />
+  <meta name="Keywords" content="" />
+</head>
+<body>
+
+<div class="receipt-wrapper">
+  <div class="inner">
+    
+
+    <header class="header no-print">
+      <div class="logo"><img th:src="@{/images/admin/payment/logo_bijin.png}" alt="" /></div>
+      <div class="date-id-block">
+        <table class="w100per">
+          <tr>
+            <td class="w70">発行日</td>
+            <td th:text="${#dates.format(#dates.createToday(), 'yyyy年M月d日')}">2017年７月19日</td>
+          </tr>
+        </table>
+        <!-- /.w100per -->
+      </div>
+      <!-- /.date-id-block -->
+    </header>
+    <!-- /.header -->
+
+
+
+
+    <section class="payment-detail">
+      <div class="title" style="font-weight: bold;" th:text="${record.eraName} + ' ' + ${record.paymentYear} + '年分 報酬、料金、契約金及び賞金の支払調書'">平成 29年分　報酬、料金、契約金及び賞金の支払調書</div>
+      <table style="margin-bottom: -1px;">
+        <tr>
+          <th rowspan="3" class="w10per">支払いを<br />受ける者</th>
+          <th class="w15per">住所（居所）<br />又は所在地</th>
+          <td colspan="2" class="w75per" th:text="${record.address}">東京都千代田区千代田1-2-3　千代田マンション401</td>
+        </tr>
+        <tr>
+          <th rowspan="2" class="w15per">氏名<br />又は名称</th>
+          <td rowspan="2" class="w40per" th:text="${record.name}">山田花子</td>
+          <th class="w35per">個人番号又は法人番号</th>
+        </tr>
+        <tr th:inline="text">
+          <td class="txt-center" th:if="${record.myNumber != null &amp;&amp; record.myNumber != ''}">0[[${record.myNumber}]]</td>
+          <td class="txt-center" th:if="${record.myNumber == null || record.myNumber == ''}">&nbsp;</td>
+        </tr>
+      </table>
+      <table style="margin-bottom: -1px;">
+        <tr>
+          <th class="w25per" colspan="2">区&nbsp;&nbsp;&nbsp;分</th>
+          <th class="w25per">細&nbsp;&nbsp;&nbsp;目</th>
+          <th class="w25per">支払金額</th>
+          <th class="w25per">源泉徴収税額</th>
+        </tr>
+        
+        <!-- 1 -->
+        <tr>
+          <!-- 区分 -->
+          <td colspan="2" th:if="${record.part1 == null || record.part1 == ''}">&nbsp;<br />&nbsp;</td>
+          <td colspan="2" th:if="${record.part1 != null &amp;&amp; record.part1 != ''}" th:text="${record.part1}"></td>
+          
+          <!-- 細目 -->
+          <td th:text="${record.detail1}"></td>
+          
+          <!-- 支払金額 -->
+          <td class="txt-right relative" th:if="${record.payment2 == null || record.payment2 == ''}"></td>
+          <td class="txt-right relative" th:if="${record.payment2 != null &amp;&amp; record.payment2 != ''}" th:inline="text">
+            <div class="inside">内</div>
+            <div class="small" th:if="${record.payment1 != null &amp;&amp; record.payment1 != ''}">[[${#numbers.formatInteger(record.payment1, 1, 'DEFAULT')}]] <span>円</span></div>
+            <div class="small" th:if="${record.payment1 == null || record.payment1 == ''}"> <span>円</span></div>
+            <div class="big">[[${#numbers.formatInteger(record.payment2, 1, 'DEFAULT')}]] <span>円</span></div>
+          </td>
+          
+          <!-- 源泉徴収税額 -->
+          <td class="txt-right relative" th:if="${record.source2 == null || record.source2 == ''}"></td>
+          <td class="txt-right relative" th:if="${record.source2 != null &amp;&amp; record.source2 != ''}" th:inline="text">
+            <div class="inside">内</div>
+            <div class="small" th:if="${record.source1 != null &amp;&amp; record.source1 != ''}">[[${#numbers.formatInteger(record.source1, 1, 'DEFAULT')}]] <span>円</span></div>
+            <div class="small" th:if="${record.source1 == null || record.source1 == ''}"> <span>円</span></div>
+            <div class="big">[[${#numbers.formatInteger(record.source2, 1, 'DEFAULT')}]] <span>円</span></div>
+          </td>
+        </tr>
+        
+        <!-- 2 -->
+        <tr>
+          <!-- 区分 -->
+          <td colspan="2" th:if="${record.part2 == null || record.part2 == ''}">&nbsp;<br />&nbsp;</td>
+          <td colspan="2" th:if="${record.part2 != null &amp;&amp; record.part2 != ''}" th:text="${record.part2}"></td>
+          
+          <!-- 細目 -->
+          <td th:text="${record.detail2}"></td>
+          
+          <!-- 支払金額 -->
+          <td class="txt-right relative" th:if="${record.payment4 == null || record.payment4 == ''}"></td>
+          <td class="txt-right relative" th:if="${record.payment4 != null &amp;&amp; record.payment4 != ''}" th:inline="text">
+            <div class="inside">内</div>
+            <div class="small" th:if="${record.payment3 != null &amp;&amp; record.payment3 != ''}">[[${#numbers.formatInteger(record.payment3, 1, 'DEFAULT')}]] <span>円</span></div>
+            <div class="small" th:if="${record.payment3 == null || record.payment3 == ''}"> <span>円</span></div>
+            <div class="big">[[${#numbers.formatInteger(record.payment4, 1, 'DEFAULT')}]] <span>円</span></div>
+          </td>
+          
+          <!-- 源泉徴収税額 -->
+          <td class="txt-right relative" th:if="${record.source4 == null || record.source4 == ''}"></td>
+          <td class="txt-right relative" th:if="${record.source4 != null &amp;&amp; record.source4 != ''}" th:inline="text">
+            <div class="inside">内</div>
+            <div class="small" th:if="${record.source3 != null &amp;&amp; record.source3 != ''}">[[${#numbers.formatInteger(record.source3, 1, 'DEFAULT')}]] <span>円</span></div>
+            <div class="small" th:if="${record.source3 == null || record.source3 == ''}"> <span>円</span></div>
+            <div class="big">[[${#numbers.formatInteger(record.source4, 1, 'DEFAULT')}]] <span>円</span></div>
+          </td>
+        </tr>
+        
+        <!-- 3 -->
+        <tr>
+          <!-- 区分 -->
+          <td colspan="2" th:if="${record.part3 == null || record.part3 == ''}">&nbsp;<br />&nbsp;</td>
+          <td colspan="2" th:if="${record.part3 != null &amp;&amp; record.part3 != ''}" th:text="${record.part3}"></td>
+          
+          <!-- 細目 -->
+          <td th:text="${record.detail3}"></td>
+          
+          <!-- 支払金額 -->
+          <td class="txt-right relative" th:if="${record.payment6 == null || record.payment6 == ''}"></td>
+          <td class="txt-right relative" th:if="${record.payment6 != null &amp;&amp; record.payment6 != ''}" th:inline="text">
+            <div class="inside">内</div>
+            <div class="small" th:if="${record.payment5 != null &amp;&amp; record.payment5 != ''}">[[${#numbers.formatInteger(record.payment5, 1, 'DEFAULT')}]] <span>円</span></div>
+            <div class="small" th:if="${record.payment5 == null || record.payment5 == ''}"> <span>円</span></div>
+            <div class="big">[[${#numbers.formatInteger(record.payment6, 1, 'DEFAULT')}]] <span>円</span></div>
+          </td>
+          
+          <!-- 源泉徴収税額 -->
+          <td class="txt-right relative" th:if="${record.source6 == null || record.source6 == ''}"></td>
+          <td class="txt-right relative" th:if="${record.source6 != null &amp;&amp; record.source6 != ''}" th:inline="text">
+            <div class="inside">内</div>
+            <div class="small" th:if="${record.source5 != null &amp;&amp; record.source5 != ''}">[[${#numbers.formatInteger(record.source5, 1, 'DEFAULT')}]] <span>円</span></div>
+            <div class="small" th:if="${record.source5 == null || record.source5 == ''}"> <span>円</span></div>
+            <div class="big">[[${#numbers.formatInteger(record.source6, 1, 'DEFAULT')}]] <span>円</span></div>
+          </td>
+        </tr>
+        
+        <!-- 4 -->
+        <tr>
+          <!-- 区分 -->
+          <td colspan="2" th:if="${record.part4 == null || record.part4 == ''}">&nbsp;<br />&nbsp;</td>
+          <td colspan="2" th:if="${record.part4 != null &amp;&amp; record.part4 != ''}" th:text="${record.part4}"></td>
+          
+          <!-- 細目 -->
+          <td th:text="${record.detail4}"></td>
+          
+          <!-- 支払金額 -->
+          <td class="txt-right relative" th:if="${record.payment8 == null || record.payment8 == ''}"></td>
+          <td class="txt-right relative" th:if="${record.payment8 != null &amp;&amp; record.payment8 != ''}" th:inline="text">
+            <div class="inside">内</div>
+            <div class="small" th:if="${record.payment7 != null &amp;&amp; record.payment7 != ''}">[[${#numbers.formatInteger(record.payment7, 1, 'DEFAULT')}]] <span>円</span></div>
+            <div class="small" th:if="${record.payment7 == null || record.payment7 == ''}"> <span>円</span></div>
+            <div class="big">[[${#numbers.formatInteger(record.payment8, 1, 'DEFAULT')}]] <span>円</span></div>
+          </td>
+          
+          <!-- 源泉徴収税額 -->
+          <td class="txt-right relative" th:if="${record.source8 == null || record.source8 == ''}"></td>
+          <td class="txt-right relative" th:if="${record.source8 != null &amp;&amp; record.source8 != ''}" th:inline="text">
+            <div class="inside">内</div>
+            <div class="small" th:if="${record.source7 != null &amp;&amp; record.source7 != ''}">[[${#numbers.formatInteger(record.source7, 1, 'DEFAULT')}]] <span>円</span></div>
+            <div class="small" th:if="${record.source7 == null || record.source7 == ''}"> <span>円</span></div>
+            <div class="big">[[${#numbers.formatInteger(record.source8, 1, 'DEFAULT')}]] <span>円</span></div>
+          </td>
+        </tr>
+        
+        <!-- 5 -->
+        <tr>
+          <!-- 区分 -->
+          <td colspan="2" th:if="${record.part5 == null || record.part5 == ''}">&nbsp;<br />&nbsp;</td>
+          <td colspan="2" th:if="${record.part5 != null &amp;&amp; record.part5 != ''}" th:text="${record.part5}"></td>
+          
+          <!-- 細目 -->
+          <td th:text="${record.detail5}"></td>
+          
+          <!-- 支払金額 -->
+          <td class="txt-right relative" th:if="${record.payment10 == null || record.payment10 == ''}"></td>
+          <td class="txt-right relative" th:if="${record.payment10 != null &amp;&amp; record.payment10 != ''}" th:inline="text">
+            <div class="inside">内</div>
+            <div class="small" th:if="${record.payment9 != null &amp;&amp; record.payment9 != ''}">[[${#numbers.formatInteger(record.payment9, 1, 'DEFAULT')}]] <span>円</span></div>
+            <div class="small" th:if="${record.payment9 == null || record.payment9 == ''}"> <span>円</span></div>
+            <div class="big">[[${#numbers.formatInteger(record.payment10, 1, 'DEFAULT')}]] <span>円</span></div>
+          </td>
+          
+          <!-- 源泉徴収税額 -->
+          <td class="txt-right relative" th:if="${record.source10 == null || record.source10 == ''}"></td>
+          <td class="txt-right relative" th:if="${record.source10 != null &amp;&amp; record.source10 != ''}" th:inline="text">
+            <div class="inside">内</div>
+            <div class="small" th:if="${record.source9 != null &amp;&amp; record.source9 != ''}">[[${#numbers.formatInteger(record.source9, 1, 'DEFAULT')}]] <span>円</span></div>
+            <div class="small" th:if="${record.source9 == null || record.source9 == ''}"> <span>円</span></div>
+            <div class="big">[[${#numbers.formatInteger(record.source10, 1, 'DEFAULT')}]] <span>円</span></div>
+          </td>
+        </tr>
+        
+        <tr>
+          <td colspan="5" th:if="${record.summary == null}">（摘要）</td>
+          <td colspan="5" th:if="${record.summary != null}" th:text="'（摘要） ' + ${record.summary}"></td>
+        </tr>
+      </table>
+      <table class="mb20">
+        <tr>
+          <th rowspan="3" class="w10per">支払者</th>
+          <th class="w15per">住所（居所）<br />又は所在地</th>
+          <td colspan="3" class="w75per" th:text="${record.adminAddress}">東京都港区芝公園四丁目６番８号</td>
+        </tr>
+        <tr>
+          <th rowspan="2" class="w15per">氏名<br />又は名称</th>
+          <td rowspan="2">
+            <p th:text="${record.adminName}">ＢＩＪＩＮ＆Ｃｏ．株式会社</p>
+            <p class="small txt-right" th:text="'（電話）' + ${record.adminTel}">（電話）050-3816-4240</p>
+          </td>
+          <th class="w35per">個人番号又は法人番号</th>
+        </tr>
+        <tr>
+          <td class="txt-center" th:text="${record.adminCorporateNumber}">1234567890123</td>
+        </tr>
+      </table>
+
+      <table>
+        <tr>
+          <th class="w30per">整　　理　　欄</th>
+          <td class="txt-center w35per" th:text="'①&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + ${record.taxOfficeNumber}">①&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;01109</td>
+          <td class="txt-center w35per" th:text="'②&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;' + ${record.referenceNumber}">②&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;00528247</td>
+        </tr>
+      </table>
+    </section>
+    <!-- /.payment-detail -->
+
+
+    <p class="mt20 txt-right" th:text="${record.documentType}">309</p>
+
+
+    <p class="txt-center mb20 mt20 no-print"><img th:src="@{/images/admin/payment/logo_cc.png}" alt="" /></p>
+
+
+
+    <div class="no-print">
+      <a href="#" onclick="window.print(); return false;">印刷する</a>
+    </div>
+
+
+
+  </div>
+  <!-- /.inner -->
+</div>
+<!-- /.receipt-wrapper -->
+
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+
+<script type="text/javascript" src="js/common.js"></script>
+
+
+<script>
+$(function() {
+
+  
+
+});
+</script>
+
+</body>
+</html>

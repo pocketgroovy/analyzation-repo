@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:th="http://www.thymeleaf.org"
+      layout:decorate="~{/promotion/common/layout}" ng-app="BijinApp">
+<div layout:fragment="contents">
+    <!-- 各プロモーション -->
+    <div class="head-box">
+      <img src="/images/client/degital/header-henzin.png" class="pc" />
+      <img src="/images/client/degital/group-3_2x.png" class="sp" />
+      <div class="head-box__text" >
+        <h2>人気ものまね芸人が夢のコラボ！</h2>
+        <p class="head-box__text__item1">チケット即完必須のスペシャルライブを地元に招致しませんか？<br/>
+          CLOUDCASTINGから、話題の『変人』へ開催オファーいただけます！</p>
+        <p class="head-box__text__item2">テレビではみられない、ものまねコラボの数々。<br />
+          「変人」でしか観ることができない、抱腹絶倒必須のライブステージ！<br/>
+          老若男女問わず楽しんでいただける、こんなものまねライブは他にありません！</p>
+      </div>
+    </div>
+    <!-- 各プロモーション -->
+    <!-- CLOUDCASTING登録リンク -->
+    <div class="convertion-box">
+      <h2>CLOUDCASTINGにアカウント登録の上、出演オファーを登録ください</h2>
+      <div class="convertion-box__bnr">
+        <a class="convertion-box__bnr__item regist" href="/contact/" target="_blank"><span>お問い合わせ</span></a>
+        <a class="convertion-box__bnr__item offer" href="javascript:void(0);" ng-click="ctrl.checkOffer()"><span>出演オファー</span></a>
+      </div>
+      <div class="convertion-box__linkb"><a class="convertion-box__link" href="#aboutcloudcasting"><span>CLOUDCASTINGとは？</span></a></div>
+    </div>
+    <!-- CLOUDCASTING登録リンク -->
+    <!-- 各プロモーション詳細 -->
+    <div class="promotion-detail-box">
+
+      <!-- SNSリンク -->
+      <div th:replace="promotion/common/sns :: sns"></div>
+
+      <div class="promotion-detail-box__f">
+        <h2>ものまねライブ『変人』とは？</h2>
+        <p class="promotion-detail-box__sub">ABOUT HENJIN</p>
+        <div class="promotion-detail-box__detail">
+          <img src="/images/client/degital/image-3_2x.png" />
+          <div class="promotion-detail-box__detail__text">
+            <p >次世代を担うものまね芸人、原口あきまさ＆ホリが、さらなるものまねの可能性を求めて、２０１２年よりスタートしたプロジェクト！！</p>
+            <p >翌年、ものまねライブ「変人」の拡大化を視野に入れ大改革。それまで交えることのなかった日本テレビ系ものまねとフジテレビ系ものまね。その垣根を超えるため、山本高広＆ミラクルひかるが参加（※以降、全作品に参加）。番組出演上、暗黙のルールして交わることがなかったものまね芸人たちにより、これまで実現できずにいた、様々なものまねコラボでステージを盛り上げます。
+            </p>
+            <p >２０１４年から、テレビ界でも新たな動きが！日本テレビ系ものまねとフジテレビ系ものまねの交流戦がスタート。ものまね界の歴史を変えたこの出来事は、このライブがきっかけとも言われています。ライブならではのテレビではできないことをテーマに毎年、新たなものまねにもチャレンジ！このライブをきっかけに、テレビや営業でやり始めるものまねも少なくありません。</p>
+            <p >現実では叶えることのできない様々な有名人たち（※ものまねですが）が、見せたことのない組み合わせで、まるでそこにいるかのように動き出す夢の空間・・・それがものまねライブ「変人」なのです！！この世界観は、ライブという現場でしか味わえません！！</p>
+          </div>
+        </div>
+      </div>
+      <div class="promotion-detail-box__f">
+        <h2>『変人』出演者</h2>
+        <p class="promotion-detail-box__sub">PERFORMER</p>
+        <div class="promotion-detail-box__detail">
+          <div class="promotion-detail-box__detail__imglist">
+            <div class="promotion-detail-box__detail__imglist__item">
+              <img src="/images/client/degital/invalid-name_1_2x.png" />
+              <p>原口あきまさ</p></div>
+            <div class="promotion-detail-box__detail__imglist__item"><img src="/images/client/degital/invalid-name_2_2x.png" />
+              <p>ホリ</p></div>
+            <div class="promotion-detail-box__detail__imglist__item"><img src="/images/client/degital/invalid-name_3_2x.png" />
+              <p>山本高広</p></div>
+            <div class="promotion-detail-box__detail__imglist__item"><img src="/images/client/degital/invalid-name_4_2x.png" />
+              <p>ミラクルひかる</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="promotion-detail-box__f">
+        <h2>ライブ実績</h2>
+        <p class="promotion-detail-box__sub">PERFORMANCE</p>
+        <div class="promotion-detail-box__detail ">
+          <div class="promotion-detail-box__detail__contact ">
+            <p>実施予定ライブへの協賛も可能です、詳しくはお問い合わせフォームよりご連絡ください。</p>
+            <div class="promotion-detail-box__bnr">
+              <a class="promotion-detail-box__bnr__item contact" href="/contact/" target="_blank"><span>お問い合わせフォーム</span></a>
+            </div>
+          </div>
+
+        </div>
+        <div class="promotion-detail-box__detail" ng-init="ctrl.more = false" ng-class="{'textclose' : !ctrl.more}">
+          <img src="/images/client/degital/group_2x.png" class="promotion-detail-img" />
+          <div class="promotion-detail-frame visible">
+            <div class="promotion-detail-b">■原口あきまさ＆ホリスペシャルライブ『変人』
+              <p class="promotion-detail-b__item">【日時】2012年4月18日(水)</p>
+              <p class="promotion-detail-b__item">【会場】渋谷区文化総合センター大和田伝承ホール(※339席)</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人』Vol.2
+              <p class="promotion-detail-b__item">【日時】2013年6月13日(木)・14日(金) ※2回公演</p>
+              <p class="promotion-detail-b__item">【会場】渋谷区文化総合センター大和田伝承ホール(※339席)</p>
+            </div>
+            <div class="promotion-detail-b">■トークライブ『ものまねライブ変人 企画会議』
+              <p class="promotion-detail-b__item">【日時】2014年8月27日(水)</p>
+              <p class="promotion-detail-b__item">【会場】新宿ロフトプラスワン(※約150席)</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人2014』
+              <p class="promotion-detail-b__item">【日時】2015年4月8日(水)</p>
+              <p class="promotion-detail-b__item">【会場】渋谷区文化総合センター大和田伝承ホール(※339席)</p>
+            </div>
+            <div class="promotion-detail-b">■トークライブ『ものまねライブ変人 企画会議Vol.2』
+              <p class="promotion-detail-b__item">【日時】2014年12月9日(火)・10日(水) ※2回公演</p>
+              <p class="promotion-detail-b__item">【会場】新宿ロフトプラスワン(※約150席)</p>
+            </div>
+            <div class="promotion-detail-b">■トークライブ『ものまねライブ変人 企画会議Vol.3』
+              <p class="promotion-detail-b__item">【日時】2015年10月13日(火)</p>
+              <p class="promotion-detail-b__item">【会場】新宿ロフトプラスワン(※約150席)</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人４』
+              <p class="promotion-detail-b__item">【日時】2016年1月18日(月)・19日(火) ※2回公演</p>
+              <p class="promotion-detail-b__item">【会場】渋谷区文化総合センター大和田伝承ホール(※339席)</p>
+            </div>
+            <div class="promotion-detail-b">■トークライブ『ものまねライブ変人 企画会議Vol.4』
+              <p class="promotion-detail-b__item">【日時】2016年5月12日(木)</p>
+              <p class="promotion-detail-b__item">【会場】新宿ロフトプラスワン(※約150席)</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人』in福岡
+              <p class="promotion-detail-b__item">【日時】2016年8月26日(金)・27日(土) ※3回公演</p>
+              <p class="promotion-detail-b__item">【会場】福岡県・天神イムズホール</p>
+            </div>
+            <div class="promotion-detail-b">■トークライブ『ものまねライブ変人 企画会議Vol.5』
+              <p class="promotion-detail-b__item">【日時】2017年3月10日(火) OPEN18：30／START19：30</p>
+              <p class="promotion-detail-b__item">【会場】新宿ロフトプラスワン(※約150席)</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人５』
+              <p class="promotion-detail-b__item">【日時】2017年7月13日(火)・14日(水) ※2回公演</p>
+              <p class="promotion-detail-b__item">【会場】渋谷区文化総合センター大和田伝承ホール(※339席)</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人』in福岡
+              <p class="promotion-detail-b__item">【日時】2017年8月25日(土)・26日(日) ※3回公演</p>
+              <p class="promotion-detail-b__item">【会場】福岡県・天神イムズホール</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人』in名古屋
+              <p class="promotion-detail-b__item">【日時】2017年11月12日(日) ※2回公演</p>
+              <p class="promotion-detail-b__item">【会場】愛知県・名古屋 東別院ホール</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人』in大阪
+              <p class="promotion-detail-b__item">【日時】2018年1月13日(土)・14日(日) ※2回公演</p>
+              <p class="promotion-detail-b__item">【会場】大阪府・松下ＩＭＰホール</p>
+            </div>
+            <div class="promotion-detail-b">■トークライブ『ものまねライブ 「変人 企画会議Vol.７」』
+              <p class="promotion-detail-b__item">【日時】2018年４月２日(月)</p>
+              <p class="promotion-detail-b__item">【会場】新宿ロフトプラスワン 約150席</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人６』東京公演
+              <p class="promotion-detail-b__item">【日時】2018年7月7日(土)・7月7日(日) ※計３回公演)</p>
+              <p class="promotion-detail-b__item">【会場】イイノホール　　約500席</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人』福岡公演
+              <p class="promotion-detail-b__item">【日時】2018年8月11日(土)　8月12日(日) ※計３回公演</p>
+              <p class="promotion-detail-b__item">【会場】イムズホール 約３６０席</p>
+            </div>
+            <div class="promotion-detail-b">■トークライブ『ものまねライブ 「変人 企画会議Vol.８」』
+              <p class="promotion-detail-b__item">【日時】2018年10月1日(月)</p>
+              <p class="promotion-detail-b__item">【会場】新宿ロフトプラスワン 約１５０席</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人』名古屋公演
+              <p class="promotion-detail-b__item">【日時】2018年11月17日(土)・11月18日(日) ※計３回公演</p>
+              <p class="promotion-detail-b__item">【会場】東別院ホール 約400席</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人』仙台公演
+              <p class="promotion-detail-b__item">【日時】2018年12月14日(金)・12月15日(土) ※公演数未定</p>
+              <p class="promotion-detail-b__item">【会場】電力ホール</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人』大阪公演
+              <p class="promotion-detail-b__item">【日時】2019年1月12日(土)・1月13日(日) ※公演数未定</p>
+              <p class="promotion-detail-b__item">【会場】松下ＩＭＰホール 約750席</p>
+            </div>
+            <div class="promotion-detail-b">■スペシャルものまねライブ『変人』新潟公演
+              <p class="promotion-detail-b__item">【日時】2019年2月2日(土) ※公演数未定</p>
+              <p class="promotion-detail-b__item">【会場】新潟市音楽文化会館 約500席</p>
+            </div>
+          </div>
+        </div>
+        <div class="more-b"><a href="javascript:void(0);" class="more-bnr" ng-if="!ctrl.more" ng-click="ctrl.more = !ctrl.more"><span>もっと見る</span></a></div>
+        <div class="more-b"><a href="javascript:void(0);" class="more-bnr close" ng-if="ctrl.more" ng-click="ctrl.more = !ctrl.more"><span>閉じる</span></a></div>
+      </div>
+      <div class="convertion-box">
+        <div class="convertion-box__f">
+          <h2>チケット即完必須のスペシャルライブを地元に招致しませんか？</h2>
+          <p class="promotion-detail-box__sub">CLOUDCASTINGにアカウント登録の上、出演オファーを登録ください</p>
+          <div class="convertion-box__bnr">
+            <a class="convertion-box__bnr__item regist" href="/contact/" target="_blank"><span>お問い合わせ</span></a>
+            <a class="convertion-box__bnr__item offer" href="javascript:void(0);" ng-click="ctrl.checkOffer()"><span>出演オファー</span></a>
+          </div>
+          <a class="convertion-box__link" href="#aboutcloudcasting"><span>CLOUDCASTINGとは？</span></a>
+        </div>
+      </div>
+
+      <!-- SNSリンク -->
+      <div th:replace="promotion/common/sns :: sns"></div>
+
+    </div><!-- test0605 -->
+</div>
+</html>

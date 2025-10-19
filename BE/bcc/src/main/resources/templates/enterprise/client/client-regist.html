@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='client-regist',pagenamejp='クライアント管理',pagenameen='CLIENT'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>クライアント管理｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/client-regist.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/client/client-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller='ClientController as ctrl' th:attr="ng-init='ctrl.init('+${registedClientListPage}+','+${isShowClientList}+','+${registedClientOfferPage}+','+${isShowClientOffer}+');'" ng-cloak="">
+		<div class="area-all">
+
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+
+			<div class="area-main">
+				<div class="area-tabarea">
+					<ul class="prt-tablist">
+						<li class="prt-tablist__item castlist" ng-class="{current: ctrl.isShowClientList}"><a href="/enterprise/client-regist">登録したクライアント</a></li>
+						<li class="prt-tablist__item taglist" ng-class="{current: ctrl.isShowClientOffer}"><a href="/enterprise/client-offer" >登録したクライアントのオファー</a></li>
+					</ul><!-- .prt-tablist -->
+
+					<div class="area-castmanage" ng-if="ctrl.isShowClientList">
+						<div class="prt-castmanagehead" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+							<div class="prt-flexbox prt-flexbox--spacebetween">
+								<div class="prt-flexbox__item">
+									<form class="prt-searchbyword"><input type="text" placeholder="クライアント名で検索" ng-model="ctrl.clientList.search.freeword" /><a ng-click="ctrl.clientList.search()"></a></form>
+								</div>
+								<div class="prt-flexbox__item"></div>
+							</div><!-- .prt-flexbox -->
+						</div><!-- .prt-castmanagehead -->
+
+						<div class="area-searchresult">
+							<p class="area-searchresult__hit">
+								<span class="area-searchresult__hit__num">{{ ctrl.clientList.page.totalElements || 0 }}</span>
+								<span class="area-searchresult__hit__unit">件</span>
+								が該当しました
+							</p>
+							<div class="area-searchresult__head">
+								<div class="area-searchresult__head__col">
+									<label for="option" class="prt-searchresultpulldown">
+										<select name="" id="option" ng-model="ctrl.clientList.sortColumn" ng-change="ctrl.clientList.sort(ctrl.clientList.sortColumn, 'desc')">
+											<option value="name">あいうえお</option>
+											<option value="created">登録日</option>
+											<option value="lastlogin">最終ログイン日</option>
+											<option value="recruitmentCount">募集オファー登録数</option>
+											<option value="recruitmentEstablishmentCount">募集オファー成立数</option>
+											<option value="designationCount">指名オファー登録数</option>
+											<option value="designationEstablishmentCount">指名オファー成立数</option>
+										</select>
+									</label><!-- .prt-searchpulldown -->
+								</div>
+								<div class="area-searchresult__foot">
+									<div class="area-searchresult__foot__col"></div>
+									<div class="area-searchresult__foot__col">
+										<div class="search-result spmt20">
+											<div class="search-result__pn">
+												<div class='tac'>
+													<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.clientList.page.totalElements" items-per-page="ctrl.clientList.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.clientList.page.number" ng-change="ctrl.clientList.clientListPage()" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+												</div>
+												<p class="search-result__caption">{{ctrl.clientList.page.totalElements}}件中{{ctrl.clientList.page.numberOfElements}}件表示</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<ul class="prt-clientresultlist">
+								<li class="prt-clientresultlist__item prt-clientresultlist__item--head pc">
+									<div class="prt-clientlist">
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per28 prt-clientlist__col--title">クライアント名</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12 prt-clientlist__col--title">登録日</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12 prt-clientlist__col--title">最終ログイン日</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12 prt-clientlist__col--title">募集オファー<br />登録数</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12 prt-clientlist__col--title">募集オファー<br />成立数</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12 prt-clientlist__col--title">指名オファー<br />登録数</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12 prt-clientlist__col--title">指名オファー<br />成立数</div>
+									</div><!-- .prt-clientlist -->
+								</li>
+								<li class="prt-clientresultlist__item" ng-repeat="client in ctrl.clientList.page.content track by $index">
+									<div class="prt-clientlist">
+										<div class="prt-clientlist__col prt-clientlist__col--per28"><span class="sp">クライアント社名：</span>{{client.name}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12"><span class="sp">登録日：</span>{{client.created | date:'yyyy/MM/dd' }}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12"><span class="sp">最終ログイン日：</span>{{client.lastLogin | date:'yyyy/MM/dd'}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12"><span class="sp">募集オファー登録数：</span>{{client.recruitmentCount}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12"><span class="sp">募集オファー成立数：</span>{{client.recruitmentEstablishmentCount}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12"><span class="sp">指名オファー登録数：</span>{{client.designationCount}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per12"><span class="sp">指名オファー成立数：</span>{{client.designationEstablishmentCount}}</div>
+									</div><!-- .prt-clientlist -->
+								</li>
+							</ul><!-- .prt-clientresultlist -->
+
+							<div class="area-searchresult__foot">
+								<div class="area-searchresult__foot__col"></div>
+								<div class="area-searchresult__foot__col">
+									<div class="search-result spmt20">
+										<div class="search-result__pn">
+											<div class='tac'>
+												<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.clientList.page.totalElements" items-per-page="ctrl.clientList.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.clientList.page.number" ng-change="ctrl.clientList.clientListPage('pageing')" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+											</div>
+											<p class="search-result__caption">{{ctrl.clientList.page.totalElements}}件中{{ctrl.clientList.page.numberOfElements}}件表示</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div><!-- .area-searchresult -->
+					</div><!-- .area-castmanage -->
+
+					<div class="area-castmanage"  ng-if="ctrl.isShowClientOffer">
+						<div class="prt-castmanagehead">
+							<div class="prt-flexbox prt-flexbox--spacebetween">
+								<div class="prt-flexbox__item">
+									<form class="prt-searchbyword">
+										<input type="text" placeholder="オファー名またはクライアント名で検索" ng-model="ctrl.clientOffer.search.searchValue" />
+										<a ng-click="ctrl.clientOffer.search()"></a>
+									</form>
+								</div>
+								<div class="prt-flexbox__item"></div>
+							</div><!-- .prt-flexbox -->
+						</div><!-- .prt-castmanagehead -->
+
+						<div class="area-searchresult">
+							<p class="area-searchresult__hit">
+								<span class="area-searchresult__hit__num">{{ ctrl.clientOffer.page.totalElements || 0}}</span>
+								<span class="area-searchresult__hit__unit">件</span>
+								が該当しました
+							</p>
+							<div class="area-searchresult__head">
+								<div class="area-searchresult__head__col">
+									<label for="" class="prt-searchresultpulldown">
+										<select name="" id="optionOffer" ng-model="ctrl.clientOffer.sortColumn" ng-change="ctrl.clientOffer.sort(ctrl.clientOffer.sortColumn, 'desc')">
+											<option value="jobName">あいうえお</option>
+											<option value="registerDatetime">登録日</option>
+											<option value="workEndDatetime">出演終了日</option>
+											<option value="establishmentCount">成立数</option>
+										</select>
+									</label><!-- .prt-searchpulldown -->
+								</div>
+								<div class="area-searchresult__foot">
+									<div class="area-searchresult__foot__col"></div>
+									<div class="area-searchresult__foot__col">
+										<div class="search-result spmt20">
+											<div class="search-result__pn">
+												<div class='tac'>
+													<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.clientOffer.page.totalElements" items-per-page="ctrl.clientOffer.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.clientOffer.page.number" ng-change="ctrl.clientOffer.clientOfferPage('pageing')" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+												</div>
+												<p class="search-result__caption">{{ctrl.clientOffer.page.totalElements}}件中{{ctrl.clientOffer.page.numberOfElements}}件表示</p>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<ul class="prt-clientresultlist" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+								<li class="prt-clientresultlist__item prt-clientresultlist__item--head pc">
+									<div class="prt-clientlist">
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per25 prt-clientlist__col--title">オファー名</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per25 prt-clientlist__col--title">クライアント名</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10 prt-clientlist__col--title">オファー開始</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10 prt-clientlist__col--title">オファー終了</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10 prt-clientlist__col--title">出演開始</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10 prt-clientlist__col--title">候補者数</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10 prt-clientlist__col--title">成立人数</div>
+									</div><!-- .prt-clientlist -->
+								</li>
+								<li class="prt-clientresultlist__item" ng-repeat="cast in ctrl.clientOffer.page.content">
+									<div class="prt-clientlist">
+										<div class="prt-clientlist__col prt-clientlist__col--per25"><span class="sp">オファー名：</span>{{cast.jobName}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per25"><span class="sp">クライアント社名：</span>{{cast.clientName}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10"><span class="sp">オファー開始：</span>{{cast.recruitmentStartDatetime | date:'yyyy/MM/dd'}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10"><span class="sp">オファー終了：</span>{{cast.recruitmentEndDatetime | date:'yyyy/MM/dd'}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10"><span class="sp">出演開始：</span>{{cast.workStartDatetime | date:'yyyy/MM/dd'}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10"><span class="sp">候補者数：</span>{{cast.subscriberCount}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10"><span class="sp">成立人数：</span>{{cast.establishmentCount}}</div>
+									</div><!-- .prt-clientlist -->
+								</li>
+							</ul><!-- .prt-clientresultlist -->
+
+							<ul class="prt-clientresultlist" th:if="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+								<li class="prt-clientresultlist__item prt-clientresultlist__item--head">
+									<div class="prt-clientlist">
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per45 prt-clientlist__col--title">オファー名</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per25 prt-clientlist__col--title">クライアント社名</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10 prt-clientlist__col--title">オファー開始</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10 prt-clientlist__col--title">オファー終了</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10 prt-clientlist__col--title">出演開始</div>
+									</div><!-- .prt-clientlist -->
+								</li>
+								<li class="prt-clientresultlist__item" ng-repeat="cast in ctrl.clientOffer.page.content">
+									<div class="prt-clientlist">
+										<div class="prt-clientlist__col prt-clientlist__col--per45">{{cast.jobName}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per25">{{cast.clientName}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10">{{cast.recruitmentStartDatetime | date:'yyyy/MM/dd'}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10">{{cast.recruitmentEndDatetime | date:'yyyy/MM/dd'}}</div>
+										<div class="prt-clientlist__col prt-clientlist__col--center prt-clientlist__col--per10">{{cast.workStartDatetime | date:'yyyy/MM/dd'}}</div>
+									</div><!-- .prt-clientlist -->
+								</li>
+							</ul><!-- .prt-clientresultlist -->
+
+							<div class="area-searchresult__foot">
+								<div class="area-searchresult__foot__col"></div>
+								<div class="area-searchresult__foot__col">
+									<div class="search-result spmt20">
+										<div class="search-result__pn">
+											<div class='tac'>
+												<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.clientOffer.page.totalElements" items-per-page="ctrl.clientOffer.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.clientOffer.page.number" ng-change="ctrl.clientOffer.clientOfferPage('pageing')" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+											</div>
+											<p class="search-result__caption">{{ctrl.clientOffer.page.totalElements}}件中{{ctrl.clientOffer.page.numberOfElements}}件表示</p>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div><!-- .area-searchresult -->
+					</div><!-- .area-castmanage -->
+				</div><!-- .area-tabarea -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<script>
+			$(function(){
+				var btneach = $('.prt-tablist__item.each');
+				var btnbundle = $('.prt-tablist__item.bundle');
+				var areaeach = $('#each');
+				var areabundle = $('#bundle');
+
+				btneach.on('click', function(){
+					btneach.addClass('current');
+					btnbundle.removeClass('current');
+					areaeach.removeClass('area-form--none');
+					areabundle.addClass('area-form--none');
+				});
+				btnbundle.on('click', function(){
+					btnbundle.addClass('current');
+					btneach.removeClass('current');
+					areabundle.removeClass('area-form--none');
+					areaeach.addClass('area-form--none');
+				});
+			});
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,832 @@
+@charset "utf-8";
+@import "setting/index";
+@import "mixin/index";
+
+/* =======================================
+
+PC用設定
+
+======================================= */
+
+.sp {
+  display: none !important;
+}
+
+.wrap_out a:not(.no_hover):hover, .wrap_in a:not(.no_hover):hover {
+  //opacity: 0.8;
+  //filter: alpha(opacity = 80);
+  //-ms-filter: "alpha( opacity=80 )";
+
+  img {
+    opacity: 0.8;
+    filter: alpha(opacity = 80);
+    -ms-filter: "alpha( opacity=80 )";
+  }
+}
+
+
+
+/* header
+------------------------------- */
+
+.header_wrap{
+    width: 100%;
+    height: 38rem;
+    background-color: $bgcol;
+    padding: 0 3rem;
+}
+
+.header{
+    @include fxb_s_c;
+    padding-top: 5.1rem;
+    padding-left: 0;
+    padding-right: 0;
+    
+    &--item{
+        width: 50%;
+        
+        &--img{
+            display: block;
+            width: 41.3rem;
+            margin-right: auto;
+            margin-left: -0.7rem;
+        }
+        
+        &--logo{
+            width: 48rem;
+            max-width: 100%;
+            margin: 0 auto 3.9rem -1rem;
+            padding-top: 8.4rem;
+            img{
+                display: block;
+                width: 100%;
+            }
+        }
+        
+        .btn_wrap{
+            margin-left: -1rem;
+        }
+    }
+}
+
+.btn_wrap{
+    display: block;
+    width: 48rem;
+    max-width: 100%;
+    margin: 0 auto 0 0 ;
+    padding: 0;
+    &--caption{
+        font-size: 1rem;
+        line-height: 1.5;
+        text-align: right;
+        margin-top: 0.5rem;
+    }
+}
+
+.btn_more{
+    @include fxb;
+    width: 48rem;
+    max-width: 100%;
+    min-height: 6.8rem;
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff!important;
+    -webkit-border-radius: 5px;
+    border-radius: .4rem;
+    background-color: $keycol;
+    background-image: url( "../img/path-2@2x.png.webp");
+    background-size: 1.5rem auto;
+    background-position: right 2.9rem center;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+    padding: 1rem 5rem 1rem;
+    
+    .no-webp{
+        background-image: url("path-2@2x.png");
+    }
+    
+    &::after{
+        content: '';
+        display: block;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        z-index: 1;
+        background-color: rgba(255, 255, 255, 0.0);
+        pointer-events: none;
+        -webkit-transition:background-color 0.4s ;
+        transition:background-color 0.4s ;
+    }
+    
+    &:hover{
+        opacity: 1!important;
+        &::after{
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+    }
+}
+
+
+/* footer
+------------------------------- */
+
+.footer{
+    padding: 2.9rem 0 1.5rem;
+    background-color: #333333;
+    color: #fff;
+    
+    &--nav{
+        @include fxb;
+        margin-bottom: 2.2rem;
+        
+        &--item{
+            padding: 0 .6em;
+            
+            +li{
+                border-left: 1px solid #fff;
+            }
+            
+            a{
+                display: block;
+                font-size: 1.2rem;
+                font-weight: 400;
+                line-height: 1;
+                color: #fff!important;
+            }
+        }
+    }
+}
+
+.copy{
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1;
+    color: #fff;
+    text-align: center;
+}
+
+
+/* intro
+------------------------------- */
+
+.ttl_h2{
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: calc(34 / 24);
+    text-align: center;
+    color: $keycol;
+    margin-bottom: 6.2rem;
+}
+
+.link_wrap{
+    text-align: right;
+}
+
+.intro{
+    padding: 6.1rem 0 6.9rem;
+    
+    &--in{
+        &--desc{
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: calc(24 / 16);
+            margin-bottom: 4.7rem;
+        }
+        
+        .link_wrap{
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .btn_wrap{
+            margin: 9rem auto 0;
+        }
+    }
+}
+
+
+/* do
+------------------------------- */
+
+.do{
+    background-color: $bgcol;
+    padding: 7.2rem 0 8.4rem;
+    
+    .ttl_h2{
+        margin-bottom: 5.2rem;
+    }
+    
+    &--fx{
+        @include fxb_s_c;
+        gap:1.4rem;
+        
+        &--item{
+            @include fxb;
+            width: 30.4rem;
+            height: 12rem;
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.6;
+            text-align: center;
+            background-color: #fff;
+            box-shadow: inset 0 0 0 .2rem #fff, inset 0 0 0 .3rem #fc85c1, 0 0 0 .2rem $keycol;
+            position: relative;
+        }
+    }
+}
+
+
+/* cta
+------------------------------- */
+
+.ttl_h3{
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.ttl_h4{
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: left;
+    margin-top: 4.4rem;
+    margin-bottom: .5rem;
+}
+
+.cta{
+    padding: 8.9rem 0 3.8rem;
+    
+    .ttl_h2{
+        margin-bottom: 4.3rem;
+    }
+    .btn_wrap{
+        margin: 0 auto 6rem;
+    }
+    
+    &--desc{
+        font-size: 1.4rem;
+        font-weight: 400;
+        line-height: 2.15;
+        margin-top: 1rem;
+    }
+    
+    &--in{
+        padding-left: 5rem;
+        padding-right: 5rem;
+    }
+    
+    &--action{
+        @include fxb_st_s;
+        width: 100rem;
+        max-width: 100%;
+        border: solid 1px $bdrcol;
+        margin: 0 auto 0;
+        
+        &--item{
+            min-height: calc(14rem - 2px);
+            padding: 1.9rem 3rem 2rem;
+            
+            &--ttl{
+                font-size: 1.8rem;
+                font-weight: 700;
+                color: $keycol;
+                line-height: 1.4;
+                @include mdTB {
+                    text-align: center;
+                }
+            }
+            
+            &--copy{
+                @include fxb;
+                margin-top: .6rem;
+                height: 3.6rem;
+                //overflow: hidden;
+                
+                &--block{
+                    @include fxb_c_s;
+                    width: calc(100% - 10.8rem);
+                    height: 100%;
+                    border: 1px solid $bdrcol;
+                    border-right: 0;
+                    border-top-left-radius:.2rem;
+                    border-bottom-left-radius:.2rem;
+                    padding-left: 1.3rem;
+                    font-size: 1.2rem;
+                    font-weight: 400;
+                    line-height: 1.2;
+                    text-align: left;
+                    color: $keycol;
+                }
+                
+                &--btn{
+                    @include fxb;
+                    width: 10.8rem;
+                    height: 100%;
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    line-height: 1.2; 
+                    color: #fff;
+                    border-top-right-radius:.2rem;
+                    border-bottom-right-radius:.2rem;
+                    background-color: $keycol;
+                    background-image: url( "../img/copy@2x.png.webp");
+                    background-size: 1.6rem auto;
+                    background-position: 1.2rem center;
+                    background-repeat: no-repeat;
+                    padding-left: 1.9rem;
+                    cursor: pointer;
+                }
+                
+                &--desc{
+                    font-size: 1.2rem;
+                    font-weight: 400;
+                    line-height: 1.2;
+                    color: #464646;
+                    margin-top: .8rem;
+                    margin-right: -2em;
+                    @include mdTB {
+                        text-align: center;
+                    }
+                }
+            }
+            
+            &--rq{
+                @include fxb_s_s;
+                margin-top: 1.4rem;
+                @include mdTB {
+                    width: 36rem;
+                    margin-left: auto;
+                    margin-right: auto;
+                }
+                
+                &--desc{
+                    width: calc(100% - 7.8rem);
+                    font-size: 1.2rem;
+                    line-height: 1.42;
+                    color: #464646;
+                }
+                
+                &--img{
+                    display: block;
+                    width: 7.8rem;
+                    img{
+                        display: block;
+                        width: 100%;
+                        margin-top: -2.8rem;
+                    }
+                }
+            }
+            
+            &._blockA{
+                width: 59rem;
+                border-right: 1px solid $bdrcol;
+                @include mdTB {
+                    width: 100%;
+                    border-right:0;
+                    border-bottom: 1px solid $bdrcol;
+                }
+            }
+            
+            &._blockB{
+                width: calc(100% - 59rem);
+                padding-right: 2rem;
+                @include mdTB {
+                    width: 100%;
+                    min-height: 0;
+                    padding-right: 3rem;
+                }
+            }
+        }
+    } 
+}
+
+.list_num{
+    font-size: 1.4rem;
+    font-weight: 400;
+    line-height: 1.4;
+    padding-left: 1.2em;
+    
+    +.ttl_h4{
+        margin-top: 6.5rem;
+    }
+    
+    li{
+        text-indent: -1.2em;
+        
+        +li{
+            margin-top: 1.5rem;
+        }
+        
+        strong{
+            font-weight: 700;
+        }
+        
+        .link_wrap{
+            text-align: right;
+            margin-top: 1rem;
+            padding-bottom: 0.9rem;
+        }
+    }
+}
+
+
+/* about
+------------------------------- */
+
+.hr_arrow{
+    display: block;
+    width: 60rem;
+    margin: 0 auto 3.8rem;
+}
+.about{
+    background-color: $bgcol;
+    padding: 8.6rem 0 8rem;
+    
+    .ttl_h2{
+        margin-bottom: 4.1rem;
+    }
+    
+    &--in{
+        
+        &--desc{
+            font-size: 2.4rem;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: center;
+            color: $keycol;
+            margin: 0 0 4.2rem;
+        }        
+        
+        &--caption{
+            font-size: 1.6rem;
+            font-weight: 700;
+            line-height: 1.9;
+            margin-top: 3rem;
+        }
+    }
+    
+    &--fx{
+        @include fxb_s_c;
+        gap:3rem;
+
+        &--item{
+            width: 33rem;
+            aspect-ratio: 33 / 30;
+            background-color: #fff;
+            padding-top: 4.1rem;
+
+            img{
+                display: block;
+                width: 25.5rem;
+                margin: 0 auto 2.2rem;
+            }
+
+            &--desc{
+                font-size: 1.4rem;
+                font-weight: 700;
+                line-height: 1.75;
+                text-align: center;
+
+                &::after{
+                    content: '';
+                    display: block;
+                    width: 16rem;
+                    height: .4rem;
+                    background-color: $keycol;
+                    margin: .6rem auto 0;
+                }
+            }
+            
+            &:nth-child(3){
+                img{
+                    position: relative;
+                    left: -1rem;
+                }
+            }
+        }
+    }
+}
+
+
+/* additionally
+------------------------------- */
+
+.additionally{
+    padding: 6.6rem 0 7.5rem;
+    
+    .ttl_h2{
+        margin-bottom: 2.7rem;
+    }
+    
+    &--in{
+        
+        &--desc{
+            font-size: 2.4rem;
+            font-weight: 400;
+            color: $keycol;
+            line-height: calc(34 / 24);
+            text-align: center;
+            margin-bottom: 4.1rem;
+        }
+    }
+    
+    &--table{
+        table-layout: fixed;
+        width: 106rem;
+        max-width: 100%;
+        border: solid 1px #979797;
+        margin: 0 auto 2.4rem;
+        
+        th,td{
+            height: 7.5rem;
+            font-size: 1.4rem;
+            line-height: 1.7;
+            text-align: center;
+            vertical-align: middle;
+            border-bottom: 1px solid #d3d8dc;
+            border-left: 1px solid #d3d8dc;
+        }
+        
+        th{
+            font-weight: 700;
+            
+            &:first-child{
+                //width: 53rem;
+                width: calc((530 / 1060) * 100%);
+                border-left: 0;
+            }
+        }
+        
+        td{
+
+        }
+        
+        >tbody >tr{
+            &:last-child{
+                th,td{
+                    border-bottom: 0;
+                }
+            }
+            
+            &.additionally--table--ttl{
+                th{
+                    font-size: 1.8rem;
+                    
+                    &:nth-child(1){
+                        color: $keycol;
+                    }
+                    
+                    &:nth-child(2){
+                        background-color: #e8e8e8;
+                        border-left-color: #e8e8e8;
+                        border-bottom-color: #e8e8e8;
+                    }
+                    
+                    &:nth-child(3){
+                        background-color: $keycol;
+                        border-left-color: $keycol;
+                        border-bottom-color: $keycol;
+                        color: #fff;
+                    }
+                }
+            }
+        }
+    }
+    
+    &--caption{
+        font-size: 1.4rem;
+        font-weight: 400;
+        line-height: calc(20 / 14);
+        margin-top: 2.8rem;
+    }
+}
+
+.oval{
+    display: block;
+    width: 2.4rem;
+    aspect-ratio: 1 / 1;
+    border: solid .4rem $keycol;
+    -webkit-border-radius: 100%;
+    border-radius: 100%;
+    margin: 0 auto;
+}
+
+.ico_batu{
+    width: 2rem;
+    aspect-ratio: 1 / 1;
+}
+
+
+/* method
+------------------------------- */
+
+.method{
+    background-color: $bgcol;
+    padding: 13.7rem 0 12.1rem;
+    
+    .ttl_h2{
+        margin-bottom: 2.7rem;
+    }
+    
+    &--desc{
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: center;
+        margin-bottom: 3.8rem;
+    }
+    
+    &--img{
+        display: block;
+        width: 45.4rem;
+        margin: 0 auto 7.6rem;
+    }
+    
+    .btn_wrap{
+        margin: 0 auto;
+    }
+}
+
+
+/* function
+------------------------------- */
+
+.function{
+    padding: 11.9rem 0 13rem;
+    
+    .ttl_h2{
+        margin-bottom: 4.6rem;
+    }
+    
+    &--desc{
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 1.87;
+        margin-bottom: 5.0rem;
+    }
+    
+    &--fx{
+        @include fxb_s_c;
+        gap:4.2rem;
+        
+        &--item{
+            width: 20.4rem;
+            
+            &--img{
+                display: block;
+                width: 100%;
+            }
+            
+            &--desc{
+                font-size: 1.4rem;
+                font-weight: 700;
+                line-height: 1.4;
+                text-align: center;
+                margin-top: 2.4rem;
+            }
+        }
+    }
+}
+
+
+/* trick
+------------------------------- */
+
+.trick{
+    padding: 11.7rem 0 10.8rem;
+    background-color: $bgcol;
+    
+    .ttl_h2{
+        margin-bottom: 5.4rem;
+    }
+    
+    &--desc{
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 1.87;
+        margin-bottom: 8.1rem;
+    }
+    
+    &--fx{
+        @include fxb_s_c;
+        gap:1.4rem;
+        
+        &--item{
+            width: 46.3rem;
+            min-height: 34rem;
+            background-color: #fff;
+            padding: 3.2rem 2rem 0;
+            border: 1px solid #979797;
+            
+            &--ttl{
+                font-size: 1.8rem;
+                font-weight: 700;
+                line-height: calc(22 / 18);
+                color: $keycol;
+                text-align: center;
+                margin-bottom: 2.0rem;
+            }
+            
+            &--img{
+                display: block;
+                width: 14.6rem;
+                margin: 0 auto 2.3rem;
+            }
+            
+            &--desc{
+                font-size: 1.4rem;
+                font-weight: 400;
+                line-height: calc( 20 / 14);
+            }
+        }
+    }
+}
+
+
+/* corporate_use
+------------------------------- */
+
+.corporate_use{
+    padding: 6.5rem 0 12.5rem;
+    
+    .ttl_h2{
+        margin-bottom: 7.9rem;
+    }
+    
+    &--desc{
+        font-size: 1.8rem;
+        font-weight: 700;
+        line-height: calc(24 / 17);
+        text-align: center;
+        margin-bottom: 5.9rem;
+        
+        small{
+            display: block;
+            font-size: 1.2rem;
+            font-weight: 400;
+            line-height: calc(24 / 12);            
+        }
+    }
+    
+    &--ttl{
+        font-size: 2.4rem;
+        font-weight: 400;
+        line-height: 1.5;
+        text-align: center;
+        color: $keycol;
+        margin-bottom: 4.0rem;
+    }
+    
+    &--img_01{
+        display: block;
+        width: 104.6rem;
+        margin: 0 auto 8.8rem;
+    }
+    
+    &--img_02{
+        display: block;
+        width: 72.5rem;
+        margin: 8.2rem auto 0;
+    }
+}
+
+
+.info{
+    padding: 10.2rem 0 4.7rem;
+    background-color: $bgcol;
+    
+    .btn_wrap{
+        margin: 0 auto 7.8rem;
+    }
+    
+    &--fx{
+        @include fxb_s_b;
+        width: 48rem;
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 auto 5.5rem;
+    }
+    
+    &--logo{
+        display: block;
+        width: 15rem;
+        margin: 0 auto;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+

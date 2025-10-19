@@ -1,0 +1,98 @@
+<th:block th:fragment="genre-list-min1025">
+<div class="area-side min1025" ng-cloak="">
+  <h3 class="sideheading" th:classappend="${#httpServletRequest.requestURI == '/category'} ? 'current'"><a href="/category">ジャンルから探す</a></h3>
+
+  <ul class="sidemenu">
+    <li class="sidemenu__item" ng-class="{'current' : ctrl.currentGenre[id]}" ng-repeat="(id, category) in ctrl.castCategoryGenre">
+      <a href="/genre/{{category.code}}">{{category.label}}</a>
+      <ul class="sidemenu__child">
+        <li class="sidemenu__child__item" ng-repeat="genre in category.hasGenre"><a ng-href="/castlist/{{genre.code}}">{{genre.label}}</a></li>
+      </ul>
+    </li>
+  </ul><!-- .sidemenu -->
+  <div class="sidetextlink text-right"><a href="/category">ジャンル一覧</a></div>
+
+  <h3 class="sideheading" th:classappend="${#httpServletRequest.requestURI == '/collaboration/' or #httpServletRequest.requestURI == '/collaboration'} ? 'current' : ''"><a href="/collaboration">注目のコラボ</a></h3>
+  <ul class="sidemenu">
+    <li class="sidemenu__item flexbox"><a href="/collaboration/benesse">
+      <img src="/images/client/alliance/logo_39.png" alt="ベネッセ サンキュ！" width="55" height="15" />
+      <span class="sidemenu__item__text">30代主婦支持率No.1<br />生活情報誌</span>
+    </a></li>
+    <li class="sidemenu__item flexbox"><a href="/collaboration/with">
+      <img src="/images/client/alliance/logo_with.png" alt="with girls" width="50" height="15" />
+      <span class="sidemenu__item__text">オシゴト女子の為の<br />ファッション誌</span>
+    </a></li>
+    <li class="sidemenu__item flexbox"><a href="/collaboration/vivigirl">
+      <img src="/images/client/alliance/logo_vivi.png" alt="ViVigirl" width="36" height="20" />
+      <span class="sidemenu__item__text">最新トレンド満載の<br />ファッション誌</span>
+    </a></li>
+    <!--/*
+    <li class="sidemenu__item flexbox"><a href="/collaboration/voce">
+      <img src="/images/client/alliance/logo_voce.png" alt="VoCE" />
+      <span class="sidemenu__item__text">最旬コスメ情報満載の<br />人気美容雑誌</span>
+    </a></li>
+    */-->
+    <li class="sidemenu__item flexbox"><a href="/collaboration/album">
+      <img src="/images/client/alliance/logo_album.png" alt="ALBUM" width="60" height="10" />
+      <span class="sidemenu__item__text">フォロワー48万超！<br />超人気サロン</span>
+    </a></li>
+    <!--/*
+    <li class="sidemenu__item flexbox"><a href="/collaboration/elle">
+      <img src="/images/client/alliance/logo_elle.png" alt="ELLEgirl" />
+      <span class="sidemenu__item__text">世界45ヶ国で人気の<br />ファッション誌</span>
+    </a></li>
+    */-->
+    <li class="sidemenu__item flexbox"><a href="/collaboration/sarabaseisyunnohikari">
+      <img src="/images/client/alliance/logo_saraba.png" alt="saraba" width="65" height="17" />
+      <span class="sidemenu__item__text">登録者120万人超<br/>お笑いコンビ</span>
+    </a></li>
+    <li class="sidemenu__item flexbox"><a href="/collaboration/hyourox">
+      <img src="/images/client/alliance/logo_hyourox.png" alt="hyourox" width="65" height="17" />
+      <span class="sidemenu__item__text">独特なキャラで<br/>ブレイク必至</span>
+    </a></li>
+    <li class="sidemenu__item flexbox"><a href="/collaboration/unicode">
+      <img style="max-height: 30px" src="/images/client/alliance/unicode.png" alt="unicode" width="55" height="30" />
+      <span class="sidemenu__item__text">日本人で構成された<br/>K-POPグループ</span>
+    </a></li>
+  </ul><!-- .sidemenu -->
+  <div class="sidetextlink text-right"><a href="/collaboration/">注目のコラボ一覧</a></div>
+
+  <div class="sidebnr">
+    <a href="/simulator">
+      <img src="/images/client/simulator/bnr-simulator-genre@3x.png"
+        srcset="/images/client/simulator/bnr-simulator-genre@3x.png 1x,/images/client/simulator/bnr-simulator-genre@3x.png 3x" width="230" height="180"
+        alt="キャスティング報酬シミュレーターのご依頼はこちら" />
+    </a>
+  </div>
+  <div class="sidebnr">
+    <a href="/collaboration/anehime">
+      <img src="/images/alliance/bnr-anehime.png" srcset="/images/alliance/bnr-anehime.png 1x,/images/alliance/bnr-anehime.png 2x" width="230" height="120" alt="キッズモデルキャスティングAneひめタイアップ取材のご依頼はこちら" />
+    </a>
+  </div>
+  <div class="sidebnr">
+    <a href="/promotion/report-service/">
+      <img src="/images/client/home/top_bnr/bnr_reportservice.png" srcset="/images/client/home/top_bnr/bnr_reportservice.png 1x,/images/client/home/top_bnr/bnr_reportservice_2x.png 2x" width="230" height="120" alt="" />
+    </a>
+  </div>
+  <div class="sidebnr">
+    <a href="/collaboration/productionform/">
+      <img src="/images/client/home/top_bnr/productionform_bnr.png" srcset="/images/client/home/top_bnr/productionform_bnr.png 1x,/images/client/home/top_bnr/productionform_bnr_2x.png 2x" width="230" height="120" alt="提携プロダクションへお問い合わせ" />
+    </a>
+  </div>
+  <div class="sidebnr green signup">
+    <a href="/client/public/register">無料で新規登録</a>
+    <div class="side-signup">
+      <ul class="side-signup__list">
+        <li class="side-signup__client"><a href="/client/public/register">企業の方はこちら</a></li>
+        <li class="side-signup__cast"><a href="/cast/" target="_blank">キャストの方はこちら</a></li>
+      </ul>
+    </div><!-- .header-signup -->
+  </div>
+  <div class="sidehelplink"><a href="https://guide.cloudcasting.jp/">ヘルプ・ご利用ガイド</a></div>
+  <div class="sidetel">
+    <p class="sidetel__tel">050-3816-4240</p>
+    <p class="sidetel__caption">受付時間 10:00 - 18:00（土日祝休み）</p>
+  </div><!-- .sidetel -->
+  <div class="sidebnr white"><a href="/contact/">メールでのお問い合わせ</a></div>
+</div><!-- .area-side -->
+</th:block>

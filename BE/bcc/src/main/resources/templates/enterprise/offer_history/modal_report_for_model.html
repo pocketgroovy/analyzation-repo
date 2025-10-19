@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>オファー詳細｜プロダクション機能</title>
+  <link rel="stylesheet" href="/css/enterprise/style.css" />
+  <link rel="stylesheet" href="/css/enterprise/add.css" />
+  <link rel="stylesheet" href="js/angular-rateit/dist/ng-rateit.css" />
+  <script type="text/javascript" th:src="@{/js/angular-rateit/dist/ng-rateit.js}"></script>
+</head>
+<body>
+<style>
+  .modal-dialog {
+    max-width: 780px !important;
+  }
+</style>
+<div th:fragment="modal_report_for_model">
+  <link rel="stylesheet" href="/css/enterprise/report_for_model.css" />
+  <script type="text/ng-template" id="modal_report_for_model">
+    <div class="area-wrap">
+      <div class="modal-head">
+        <p class="head-text">完了報告</p>
+      </div>
+      <div class="history-project-name">
+        <p class="history-project-link" ng-bind="ctrl.job.jobName"></p>
+      </div>
+      <div class="history-report-frame">
+        <div class="history-report-box">
+          <div class="history-report-box__item">
+            <p class="history-report-box__text">実際に出演した日</p>
+            <div class="required-text"><p style="margin-left: 1px;">必須</p></div>
+          </div>
+          <div class="history-report-box__select">
+            <ul style="display: flex; margin-left: 31px; margin-right: 32px">
+              <li >
+                <label for="" class="prt-offernomination-pulldown" style="width: 233px; margin-right: 10px">
+                  <select name="operatedYear" ng-model="ctrl.operatedYear" ng-options="year for year in ctrl.year">
+                  </select>
+                </label>
+              </li>
+              <li>
+                <label for="" class="prt-offernomination-pulldown" style="width: 233px; margin-right: 10px">
+                  <select name="operatedMonth" ng-model="ctrl.operatedMonth" ng-options="month for month in ctrl.month">
+                  </select>
+                </label>
+              </li>
+              <li>
+                <label for="" class="prt-offernomination-pulldown" style="width: 233px; margin-right: 10px">
+                  <select name="operatedDay" ng-model="ctrl.operatedDay" ng-options="day for day in ctrl.day">
+                  </select>
+                </label>
+              </li>
+            </ul>
+            <div>
+              <p class="text-notice">複数日出演した場合は、最終日を選択してください。</p>
+            </div>
+          </div>
+        </div>
+        <div class="history-report-box">
+          <div class="history-report-box__item">
+            <p class="history-report-box__text">案件に対する評価</p>
+            <div class="required-text"><p style="margin-left: 1px;">必須</p></div>
+          </div>
+          <div class="history-report-box__rating" id="star">
+            <table class="history-report-rating">
+              <tr class="history-report-rating__item">
+                <td class="history-report-rating__item__left">不満</td>
+                <td class="history-report-rating__item__star">
+                  <ng-rate-it step="1" name="evaluation" ng-model="ctrl.report.evaluation" required="" star-width="13" star-height="13" resetable="false" class="custom"></ng-rate-it>
+                </td>
+                <td class="history-report-rating__item__right">満足</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+        <div class="history-report-box">
+          <p class="history-report-box__text">レビューを書く</p>
+          <div class="history-report-box__textarea" >
+                        <textarea placeholder="オファーに参加した感想を教えてください。もし当日に問題があった場合はこちらでご報告をお願いします。"
+                                  name="review" ng-model="ctrl.report.review" ></textarea>
+            <p style="text-align-last: end; font-size: 10px; color: #646464">入力文字数：<span>{{ctrl.report.review.length == null ? 0 : ctrl.report.review.length}}</span>文字</p>
+            <span class="caution-message-under">※氏名・メールアドレスなど個人情報は記載しないでください。</span><br>
+            <span class="caution-message-under">※完了報告を後から編集することはできません日付をご確認のうえ送信してください。</span><br>
+            <span class="caution-message-under">※利用規約等に違反の可能性がある場合は 担当者まで報告をお願いします。</span>
+          </div>
+        </div>
+        <div class="history-report-bnr">
+          <div class="history-report-bnr__btn-invalid" ng-show="!ctrl.report.evaluation">
+            <span style="font-size: 16px; font-weight: 600">送信</span>
+          </div></div>
+        <div class="history-report-bnr__btn" ng-show="ctrl.report.evaluation" ng-click="ctrl.reportPost(ctrl.report)">
+          <span style="font-size: 16px; font-weight: 600">送信</span>
+        </div></div>
+      </div>
+      <div style="height: 26px"></div>
+
+
+    </div><!-- area-wrap -->
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>
+
+

@@ -1,0 +1,157 @@
+@charset "utf-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/client/cast/ */
+
+.search-tablelist {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto 32px;
+  color: #48485a;
+  font-size: 12px; }
+  .search-tablelist__item {
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    align-items: center; }
+  .search-tablelist__th {
+    width: 180px;
+    padding: 8px 14px 8px 0;
+    font-weight: bold; }
+  .search-tablelist__td {
+    width: calc(100% - 180px);
+    padding: 8px 0;
+    display: flex;
+    align-items: flex-start; }
+  .search-tablelist__alllink {
+    padding-right: 5px; }
+    .search-tablelist__alllink a {
+      padding: 5px 8px;
+      border-radius: 2px;
+      text-decoration: none;
+      color: #48485a; }
+    .search-tablelist__alllink.checked a {
+      background-color: #51b8b9;
+      color: #fff; }
+
+.search-taglist {
+  margin-bottom: -10px;
+  display: flex;
+  flex-wrap: wrap; }
+  .search-taglist__item {
+    margin-bottom: 10px;
+    padding: 0 5px;
+    border-left: 1px solid #48485a; }
+    .search-taglist__item:last-child {
+      border-right: 1px solid #48485a; }
+    .search-taglist__item a {
+      padding: 5px 8px;
+      border-radius: 2px; }
+    .search-taglist__item a:link,
+    .search-taglist__item a:visited {
+      text-decoration: none; 
+      color: #48485a; }
+
+    .search-taglist__item.checked a {
+      background-color: #51b8b9;
+      color: #fff; }
+    .search-taglist__item.checked a:link,
+    .search-taglist__item.checked a:visited {
+      text-decoration: none; }
+
+.search-box-fukidashi__production {
+  min-width: 220px;
+  padding-right: 0.5rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.search-box-fukidashi__production__item {
+  margin-right: 1rem;
+  font-size: 0.75rem;
+  list-style: none;
+}
+
+.search-box-fukidashi__production__item:last-child {
+  margin-right: 0;
+}
+
+.search-box-fukidashi__production__item > a {
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #56b8b8;
+  border-radius: 20px;
+  color: #56b8b8;
+  display: block;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.search-box-fukidashi__production__item > a:hover {
+  background: #56b8b8;
+  color: #fff;
+}
+
+.search-box-fukidashi__production__item.result > a {
+  background-color: #56b8b8;
+  border: 1px solid #56b8b8;
+  color: #fff;
+}
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .search-tablelist {
+    max-width: 320px;
+    margin: 0 auto; }
+    .search-tablelist__item {
+      max-height: 60px;
+      flex-wrap: wrap;
+      overflow: hidden;
+      transition: max-height .4s; }
+      .search-tablelist__item.open {
+        max-height: 400px; }
+        .search-tablelist__item.open .search-tablelist__th {
+          background-image: url('/images/client/search/icon_arrow_up_gray.png'); }
+      .search-tablelist__th {
+        width: 100%;
+        height: 60px;
+        padding: 0 10px;
+        background: url('/images/client/search/icon_arrow_down_gray.png') no-repeat right center/10px auto;
+        display: flex;
+        align-items: center; }
+      .search-tablelist__td {
+        width: 100%;
+        padding-bottom: 20px; }
+    .search-tablelist__alllink {
+      padding-right: 8px; }
+      .search-tablelist__alllink a {
+        padding: 6px;
+        border: 1px solid #56b8b8;
+        border-radius: 20px;
+        color: #56b8b8;
+        display: inline-block; }
+
+  .search-taglist {
+    color: #56b8b8;
+    font-size: 12px; }
+    .search-taglist__item {
+      margin-bottom: 8px;
+      padding: 0;
+      border: none; }
+      .search-taglist__item + .search-taglist__item {
+        margin-left: 8px;
+        border: none; }
+      .search-taglist__item a {
+        padding: 6px;
+        border: 1px solid #56b8b8;
+        border-radius: 20px;
+        display: inline-block; }
+      .search-taglist__item.active a {
+        background-color: #56b8b8;
+        color: #fff; }
+}

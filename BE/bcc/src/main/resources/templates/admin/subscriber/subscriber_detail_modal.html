@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="subscriber_detail_modal">
+			<script type="text/ng-template" id="subscriber_detail_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">応募者詳細</div>
+					<section class="modal-body form">
+						<section>
+							<div>オファー名</div>
+							<div class="preLine">{{ctrl.subscriber.jobName}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>プロフィールコード</div>
+							<div><a ng-click="ctrl.pageChange('/profile/',ctrl.subscriber.profileCode)" style="cursor: pointer">{{ctrl.subscriber.profileCode}}</a></div>
+							<div></div>
+						</section>
+						<section>
+							<div>応募者ステータス</div>
+							<div ng-if="ctrl.subscriber.subscriberId != null">
+								<span ng-if="ctrl.subscriber.subscriberStatus == 0" class="subscriber-status-type0">応募中</span>
+								<span ng-if="ctrl.subscriber.subscriberStatus == 2 &amp;&amp; ctrl.subscriber.settlementStatus == 0" class="subscriber-status-type3">検討中 合格候補</span>
+								<span ng-if="ctrl.subscriber.subscriberStatus == 2 &amp;&amp; ctrl.subscriber.settlementStatus > 0" class="subscriber-status-type2">合格</span>
+								<span ng-if="ctrl.subscriber.subscriberStatus == 3" class="subscriber-status-type3">検討中</span>
+								<span ng-if="ctrl.subscriber.subscriberStatus == 4" class="subscriber-status-type4">不合格</span>
+							</div>
+							<div ng-if="ctrl.subscriber.subscriberId == null">
+								<span ng-if="ctrl.subscriber.subscriberStatus == 8" class="subscriber-status-type3">検討中 合格候補</span>
+								<span ng-if="ctrl.subscriber.subscriberStatus == 10" class="subscriber-status-type2">合格</span>
+								<span ng-if="ctrl.subscriber.subscriberStatus == 6 || ctrl.subscriber.subscriberStatus == 7" class="subscriber-status-type3">検討中</span>
+								<span ng-if="ctrl.subscriber.subscriberStatus >= 2 &amp;&amp; 5 >= ctrl.subscriber.subscriberStatus" class="subscriber-status-type4">不合格</span>
+								<img ng-if="ctrl.subscriber.subscriberStatus == 1" src="/images/label/label_torisage.png" />
+							</div>
+						</section>
+						<section>
+							<div>氏</div>
+							<div>{{ctrl.subscriber.lastName}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>名</div>
+							<div>{{ctrl.subscriber.firstName}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>キャスト名</div>
+							<div>{{ctrl.subscriber.nickname}}</div>
+							<div></div>
+						</section>
+						<section ng-if="ctrl.subscriber.genretags.length != 0" ng-show="ctrl.subscriber.genretags != null">
+							<div>ジャンルタグ</div>
+							<div id="genreTagErea">
+							<ul>
+								<li ng-repeat="modelGenreTags in ctrl.subscriber.genretags">{{modelGenreTags.name}}</li>
+							</ul>
+							</div>
+						</section>
+						<section>
+							<div>年齢</div>
+							<div >{{(ctrl.subscriber.age &amp;&amp; ctrl.subscriber.age > 0) ? ctrl.subscriber.age : '---'}} 歳</div>
+							<div></div>
+						</section>
+						<section ng-show="ctrl.subscriber.height">
+							<div>身長</div>
+							<div>{{ctrl.subscriber.height ? ctrl.subscriber.height : '---'}} cm</div>
+							<div></div>
+						</section>
+						<section>
+							<div>居住地国</div>
+							<div>{{ctrl.countryValue[ctrl.subscriber.country]}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>住所</div>
+							<div>{{ctrl.subscriber.address ? ctrl.subscriber.address : '---'}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>所属エリア</div>
+							<div>{{ctrl.subscriber.areaLabel ? ctrl.subscriber.areaLabel : '---'}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>自由質問項目1回答</div>
+							<div>{{ctrl.subscriber.freeAnswer1 ? ctrl.subscriber.freeAnswer1 : '---'}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>自由質問項目2回答</div>
+							<div>{{ctrl.subscriber.freeAnswer2 ? ctrl.subscriber.freeAnswer2 : '---'}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>自由質問項目3回答</div>
+							<div>{{ctrl.subscriber.freeAnswer3 ? ctrl.subscriber.freeAnswer3 : '---'}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>自由質問項目4回答</div>
+							<div>{{ctrl.subscriber.freeAnswer4 ? ctrl.subscriber.freeAnswer4 : '---'}}</div>
+							<div></div>
+						</section>
+						<section>
+							<div>自由質問項目5回答</div>
+							<div>{{ctrl.subscriber.freeAnswer5 ? ctrl.subscriber.freeAnswer5 : '---'}}</div>
+							<div></div>
+						</section>
+						<section ng-show="ctrl.subscriber.picture1">
+							<div>写真1</div>
+							<div><img ng-src="/uploaded/subscriber/{{ctrl.subscriber.id}}/{{ctrl.subscriber.picture1}}" class="detail-image" /></div>
+							<div></div>
+						</section>
+						<section ng-show="ctrl.subscriber.picture2">
+							<div>写真2</div>
+							<div><img ng-src="/uploaded/subscriber/{{ctrl.subscriber.id}}/{{ctrl.subscriber.picture2}}" class="detail-image" /></div>
+							<div></div>
+						</section>
+						<section ng-show="ctrl.subscriber.job.movieCaption">
+							<div>動画</div>
+							<div ng-show="ctrl.subscriber.movie">
+								<video class="entry-video" controls="controls" playsinline="playsinline" preload="auto">
+									<source ng-src="{{ctrl.moviePass}}" />
+								</video>
+								<!--HBLAB 20210323 add link download video-->
+								<div style="font-size: 11px" class="entry-video">
+									<a>動画が見られない場合は</a>
+									<a target="_self" href="{{ctrl.moviePass}}" download="movie" style="color: #00cccb ; text-decoration:revert">こちらからダウンロード</a>
+									<a>してご確認ください</a>
+								</div>
+								<div style="font-size: 11px" class="entry-video">
+									<a ng-if="ctrl.browserDevice() == 1" style="color: #d55555">Androidで動画をダウンロードするには「Android標準ブラウザ」「Chrome」をご利用ください</a>
+									<a ng-if="ctrl.browserDevice() == 2" style="color: #d55555">iOSで動画をダウンロードするには「Safari」をご利用ください</a>
+								</div>
+							</div>
+							<div ng-show="ctrl.subscriber.videoUrl">
+									<a class="entry-video" style="text-decoration: underline" href="javascript:void(0)" ng-click="ctrl.redirect(ctrl.subscriber.videoUrl)">{{ctrl.subscriber.videoUrl}}</a>
+							</div>
+							<div></div>
+						</section>
+
+						<div ng-repeat="addFee in ctrl.addFee">
+							<section style="display: table;margin: 0;padding: 0;table-layout: fixed;width: 100%;border-bottom: dotted 1px #ddd;">
+								<div style="display: table-cell;vertical-align: middle;position: relative;padding: 20px;">増額報酬{{$index + 1}}</div>
+								<div style="display: table-cell;vertical-align: middle;position: relative;padding: 20px;" ng-if="addFee.increaseFlag">{{addFee.addFee | number}}円</div>
+								<div style="display: table-cell;vertical-align: middle;position: relative;padding: 20px;" ng-if="!addFee.increaseFlag">{{addFee.addFee * -1 | number}}円</div>
+								<div></div>
+							</section>
+							<section style="display: table;margin: 0;padding: 0;table-layout: fixed;width: 100%;border-bottom: dotted 1px #ddd;">
+								<div style="display: table-cell;vertical-align: middle;position: relative;padding: 20px;">増額条件{{$index + 1}}</div>
+								<div style="display: table-cell;vertical-align: middle;position: relative;padding: 20px;white-space:pre-wrap;">{{addFee.increaseCondition}}</div>
+								<div></div>
+							</section>
+						</div>
+						<section>
+							<div><p>ステータスコメント</p></div>
+							<div>{{ctrl.subscriber.subscriberStatusText}}</div>
+						</section>
+						<form class="block" name="forms.form" novalidate="">
+							<section>
+								<div>確定:出演終了日時</div>
+								<div style="width: 210px;">
+									<p class="input-group">
+										<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.workEndDate" is-open="ctrl.workEndDateOpen" name="workEndDate" min-date="" valid-date="" required="" />
+										<span class="input-group-btn">
+											<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'workEndDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+										</span>
+									</p>
+								</div>
+								<div class="timeHour">
+									<select ng-model="ctrl.workEndTimeHour" class="form-control" name="workEndTimeHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+								</div>
+								<div class="smallCell">:</div>
+								<div class="timeMin">
+									<select ng-model="ctrl.workEndTimeMin" class="form-control" name="workEndTimeMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+								</div>
+							</section>
+							<section>
+								<div>メモ</div>
+								<div>
+									<textarea class="form-control textarea-large" style="outline: none;" name="remarks" ng-model="ctrl.subscriber.remarks"></textarea>
+								</div>
+							</section>
+						</form>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-pink" ng-disabled="forms.form.$invalid" ng-click="ctrl.save()" >
+							<span class="add-on entypo-upload-cloud icon-l"></span> 保存する
+						</a>
+						<a class="btn btn-warning" ng-click="ctrl.dismiss()">戻る</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

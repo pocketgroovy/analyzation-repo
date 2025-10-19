@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+            xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+
+<head th:replace="profile/parts/header"></head>
+
+<body class="pro-pro" ng-controller='ProfileController as ctrl'>
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<th:block th:include="client/profile/profile_profile_share_modal :: profile_profile_share_modal" />
+<th:block th:include="client/profile/profile_profile_qrcode_modal :: profile_profile_qrcode_modal" />
+<th:block th:include="client/common/blacklist :: blacklist" />
+<th:block th:include="client/profile/profile_limited_info_alert :: profile_limited_info_alert" />
+<th:block th:include="profile/parts/login_modal :: login_modal"></th:block>
+`
+<!--/* body直後のコンテンツ */-->
+<th:block th:replace="profile/parts/content_body_start"></th:block>
+
+<div class="area-pubprof">
+    
+    <div class="area-pubprof-pc pc">
+        <div class="area-pubprof-main">
+
+            <th:block th:include="client/common/login-header"></th:block>
+
+
+            <div class="area-pubprof-top">
+
+                <div class="area-undefined">
+
+                    <div class="lp-prof-undefined">
+                        <div class="lp-prof-undefined__wrap">
+                            <p class="lp-prof-undefined__text"></p>
+                            <p class="lp-prof-undefined__catch">このアカウントは非公開です</p>
+                        </div>
+                    </div><!-- .lp-prof-undefined -->
+
+                </div><!-- .area-undefined -->
+
+
+            </div><!-- .area-pubprof-top -->
+
+        </div><!-- .area-pubprof-main -->
+
+    </div><!-- .area-pubprof-pc -->
+
+    <div class="area-pubprof-sp sp">
+
+        <th:block th:include="client/common/login-header"></th:block>
+
+
+        <div class="area-pubprof-top">
+
+            <div class="area-undefined">
+
+                <div class="lp-prof-undefined">
+                    <div class="lp-prof-undefined__wrap">
+                        <p class="lp-prof-undefined__text"></p>
+                        <p class="lp-prof-undefined__catch">このアカウントは非公開です</p>
+                    </div>
+                </div><!-- .lp-prof-undefined -->
+
+            </div><!-- .area-undefined -->
+
+
+        </div><!-- .area-pubprof-top -->
+
+    </div><!-- .area-pubprof-sp -->
+
+</div><!-- .area-pubprof -->
+
+
+<footer th:substituteby="client/home/common/footer :: footer"></footer>
+
+<!--/* body終了直前のコンテンツ */-->
+<th:block th:replace="profile/parts/content_body_end"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <script th:src="@{/js/common/value/draft-status-display-value.js(v=${@environment.getProperty('content.version')})}"></script>
+</head>
+<body>
+<div th:fragment="job_detail">
+  <script type="text/ng-template" id="job_detail">
+    <div class="block">
+      <div class="modal-header">案件詳細</div>
+
+      <!--/* === 稼働日について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">オファー概要</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* オファーID */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>オファーID</div>
+          <div>{{ctrl.jobDetail.jobId}}</div>
+        </section>
+
+        <!-- ClientId -->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>クライアントID</div>
+          <div class="insertBreakLine" ng-bind="'CC' + (ctrl.jobDetail.clientId | zeropad:6)"></div>
+        </section>
+
+        <!--/* オファー名 [job.job_name] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>オファー名</div>
+          <div class="insertBreakLine">{{ctrl.jobDetail.jobName}}</div>
+        </section>
+
+        <!--/* 対象サービス・商品・番組 [job.main] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>対象サービス・商品・番組</div>
+          <div class="insertBreakLine">{{ctrl.jobDetail.main}}</div>
+        </section>
+
+        <!--/* 参考URL [job.url] */-->
+        <section ng-show="ctrl.jobDetail.url" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>参考URL</div>
+          <div><a ng-href="{{ctrl.jobDetail.url}}" target="_blank">{{ctrl.jobDetail.url}}</a></div>
+        </section>
+
+        <!--/* 依頼したいこと [job.offer_type] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>依頼したい事</div>
+          <div class="insertBreakLine">{{ctrl.offerTypes[ctrl.jobDetail.offerType]}}</div>
+        </section>
+      </section>
+
+      <!--/* === 稼働日について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">稼働日について</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* 開始日 [job.work_start_datetime] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>稼働開始日時</div>
+          <div>{{ctrl.jobDetail.workStartDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+        </section>
+
+        <!--/* 終了日 [job.work_end_datetime] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>稼働終了日時</div>
+          <div>{{ctrl.jobDetail.workEndDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+        </section>
+
+        <!--/* 集合時間 [job.work_meeting_datetime] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>集合時間</div>
+          <div>{{ctrl.jobDetail.workMeetingDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+        </section>
+
+        <!--/* */-->
+        <section ng-show="ctrl.jobDetail.workDetails" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>稼働日に関する補足</div>
+          <div ng-bind-html="ctrl.jobDetail.workDetails | nl2br"></div>
+        </section>
+
+        <!--/* 悪天候の場合 [job.weather_condition] :*/-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>悪天候の場合</div>
+          <div ng-if="ctrl.jobDetail.weatherCondition == 1">雨天決行</div>
+          <div ng-if="ctrl.jobDetail.weatherCondition == 2">雨天調整</div>
+        </section>
+
+        <!--/* 雨天調整 [job.in_bad_condition] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;" ng-if="ctrl.jobDetail.weatherCondition == 2">
+          <div>悪天候の場合について</div>
+          <div>{{ctrl.jobDetail.inBadCondition}}</div>
+        </section>
+      </section>
+
+      <!--/* === 場所について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">場所について</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* 稼働場所 [job.work_prefecture_id] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>稼働都道府県</div>
+          <div class="section-separate" ng-if="ctrl.jobDetail.workPrefectureId1">
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId1">北海道</div>
+          </div>
+          <div class="section-separate" ng-if="ctrl.jobDetail.workPrefectureTohoku">
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId2">青森県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId3">岩手県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId4">宮城県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId5">秋田県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId6">山形県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId7">福島県</div>
+          </div>
+          <div class="section-separate" ng-if="ctrl.jobDetail.workPrefectureKantou">
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId8">茨城県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId9">栃木県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId10">群馬県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId11">埼玉県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId12">千葉県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId13">東京都</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId14">神奈川県</div>
+          </div>
+          <div class="section-separate" ng-if="ctrl.jobDetail.workPrefectureCyubu">
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId15">新潟県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId16">富山県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId17">石川県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId18">福井県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId19">山梨県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId20">長野県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId21">岐阜県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId22">静岡県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId23">愛知県</div>
+          </div>
+          <div class="section-separate" ng-if="ctrl.jobDetail.workPrefectureKansai">
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId24">三重県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId25">滋賀県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId26">京都府</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId27">大阪府</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId28">兵庫県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId29">奈良県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId30">和歌山県</div>
+          </div>
+          <div class="section-separate" ng-if="ctrl.jobDetail.workPrefectureCyugoku">
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId31">鳥取県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId32">島根県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId33">岡山県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId34">広島県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId35">山口県</div>
+          </div>
+          <div class="section-separate" ng-if="ctrl.jobDetail.workPrefectureShikoku">
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId36">徳島県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId37">香川県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId38">愛媛県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId39">高知県</div>
+          </div>
+          <div class="section-separate" ng-if="ctrl.jobDetail.workPrefectureKyusyu">
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId40">福岡県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId41">佐賀県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId42">長崎県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId43">熊本県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId44">大分県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId45">宮崎県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId46">鹿児島県</div>
+            <div class="section-separate-innerInline" ng-if="ctrl.jobDetail.workPrefectureId47">沖縄県</div>
+          </div>
+        </section>
+
+        <!--/* 場所・施設名 [job.work_place] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>場所・施設名</div>
+          <div>{{ctrl.jobDetail.workPlace}}</div>
+        </section>
+
+        <!--/* 住所 [job.work_address] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>住所</div>
+          <div>{{ctrl.jobDetail.workAddress}}</div>
+        </section>
+      </section>
+
+      <!--/* === 準備物について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">準備物について</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* 依頼主で用意するもの [job.client_preparation] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>依頼主で用意するもの</div>
+          <div>{{ctrl.displayClientPreparation(ctrl.jobDetail.clientPreparation)}}</div>
+        </section>
+
+        <!--/* その他を選択 [job.client_preparation_detail] */-->
+        <section ng-if="ctrl.includeEtc(ctrl.jobDetail.clientPreparation)" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>依頼主で用意するもの(その他)</div>
+          <div ng-bind-html="ctrl.jobDetail.clientPreparationDetail | nl2br"></div>
+        </section>
+
+        <!--/* ご持参いただきたいもの [job.cast_preparation] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>ご持参いただきたいもの</div>
+          <div ng-if="ctrl.jobDetail.castPreparation == 1">あり</div>
+          <div ng-if="ctrl.jobDetail.castPreparation == 0">なし</div>
+        </section>
+
+        <!--/* 持参物 [job.cast_preparation_detail] */-->
+        <section ng-if="ctrl.jobDetail.castPreparation == 1" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>ご持参いただきたいもの(その他)</div>
+          <div ng-bind-html="ctrl.jobDetail.castPreparationDetail | nl2br"></div>
+        </section>
+      </section>
+
+      <!--/* === SNSについて === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">SNSについて</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* SNS投稿 [offer_item.sns_usage] */-->
+        <section ng-show="ctrl.jobDetail.snsUsage != null" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>SNS投稿</div>
+          <div ng-if="ctrl.jobDetail.snsUsage == 1">あり</div>
+          <div ng-if="ctrl.jobDetail.snsUsage == 0">任意</div>
+          <div ng-if="ctrl.jobDetail.snsUsage == 2">なし</div>
+        </section>
+
+        <!--/* 投稿回数 [offer_item.sns_post_count] */-->
+        <section ng-show="ctrl.jobDetail.snsUsage == 1 || ctrl.jobDetail.snsUsage == 0" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>投稿回数</div>
+          <div>{{ctrl.jobDetail.snsPostCount}}</div>
+        </section>
+
+        <!--/* 投稿時必須項目 [offer_item.sns_post_condition] */-->
+        <section ng-show="ctrl.jobDetail.snsUsage == 1 || ctrl.jobDetail.snsUsage == 0" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>投稿時必須項目</div>
+          <div ng-if="ctrl.jobDetail.snsPostCondition == 1">あり</div>
+          <div ng-if="ctrl.jobDetail.snsPostCondition == 0">なし</div>
+        </section>
+
+        <!--/* ハッシュタグ [offer_item.sns_url] */-->
+        <section ng-show="ctrl.jobDetail.snsPostCondition == 1 && ctrl.jobDetail.snsUsage != 2" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>ハッシュタグ</div>
+          <div>{{ctrl.jobDetail.snsUrl}}</div>
+        </section>
+
+        <!--/* 必須文言 / URLなど [offer_item.sns_post_condition_detail] */-->
+        <section ng-show="ctrl.jobDetail.snsPostCondition == 1 && ctrl.jobDetail.snsUsage != 2" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>必須文言/URLなど</div>
+          <div ng-bind-html="ctrl.jobDetail.snsPostConditionDetail | nl2br"></div>
+        </section>
+
+        <section ng-show="ctrl.jobDetail.snsUsage == 1 || ctrl.jobDetail.snsUsage == 0" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>投稿前の事前チェック</div>
+          <div ng-if="ctrl.jobDetail.snsCheckOptionBeforePosting">あり</div>
+          <div ng-if="!ctrl.jobDetail.snsCheckOptionBeforePosting">なし</div>
+        </section>
+
+        <section ng-show="ctrl.jobDetail.snsUsage == 1 || ctrl.jobDetail.snsUsage == 0" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>インサイト提出</div>
+          <div ng-if="ctrl.jobDetail.snsReport">あり</div>
+          <div ng-if="!ctrl.jobDetail.snsReport">なし</div>
+        </section>
+      </section>
+
+      <!--/* === 利用期間について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">利用期間について</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* 著作物の利用期間 */-->
+        <section ng-show="ctrl.jobDetail.copyrightedMatterialLimit != null" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>著作物の利用期間</div>
+          <div ng-if="ctrl.jobDetail.copyrightedMatterialLimit == 1">あり</div>
+          <div ng-if="ctrl.jobDetail.copyrightedMatterialLimit == 0">なし</div>
+        </section>
+
+        <!--/* 期限 */-->
+        <section ng-show="ctrl.jobDetail.imageUsageStart || ctrl.jobDetail.imageUsageNoLimit" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>肖像利用期間</div>
+          <div ng-if="ctrl.jobDetail.copyrightedMatterialLimit == 1 && ctrl.jobDetail.imageUsageStart && ctrl.jobDetail.imageUsageNoLimit != 1">{{ctrl.jobDetail.imageUsageStart | date:'yyyy/MM/dd'}} 〜 {{ctrl.jobDetail.imageUsageEnd | date:'yyyy/MM/dd'}}</div>
+          <div ng-if="ctrl.jobDetail.imageUsageNoLimit == 1">無期限</div>
+        </section>
+      </section>
+
+      <!--/* === 利用場所について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">利用場所について</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* 著作物の利用場所 [offer_item.information_place] */-->
+        <section ng-show="ctrl.jobDetail.informationPlace && ctrl.jobDetail.copyrightedMatterialLimit == 1" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>著作物の利用場所</div>
+          <div>{{ctrl.jobDetail.informationPlace}}</div>
+        </section>
+
+        <!--/* 著作物の利用場所（その他） [offer_item.copyrighted_matterial_place_detail] */-->
+        <section ng-show="ctrl.jobDetail.copyrightedMatterialPlaceDetail == 1" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>著作物の利用場所（その他）</div>
+          <div ng-bind-html="ctrl.jobDetail.copyrightedMatterialPlaceDetail | nl2br"></div>
+        </section>
+
+        <!--/* 競合排他有無 [offer_item.accepts_suggestions] */-->
+        <section ng-show="ctrl.jobDetail.acceptSuggestion != null" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>競合排他</div>
+          <div ng-if="ctrl.jobDetail.acceptSuggestion">あり</div>
+          <div ng-if="ctrl.jobDetail.acceptSuggestion">{{ctrl.jobDetail.contentionScope}}</div>
+          <div ng-if="!ctrl.jobDetail.acceptSuggestion">なし</div>
+        </section>
+
+        <!--/* 競合指定範囲 [offer_item.contention_scope] */-->
+        <section ng-show="ctrl.jobDetail.contentionScope" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>競合範囲</div>
+          <div>{{ctrl.jobDetail.contentionScope}}</div>
+        </section>
+
+        <!--/* 競合排他期間 [offer_item.contention_start - end] */-->
+        <section ng-show="ctrl.jobDetail.contentionStart" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>競合排他期間</div>
+          <div>{{ctrl.jobDetail.contentionStart | date:'yyyy/MM/dd'}} 〜 {{ctrl.jobDetail.contentionEnd | date:'yyyy/MM/dd'}}</div>
+        </section>
+
+        <!--/* 情報解禁日 [offer_item.information_release] */-->
+        <section ng-show="ctrl.jobDetail.informationRelease" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>情報公開日</div>
+          <div>{{ctrl.jobDetail.informationRelease | date:'yyyy/MM/dd'}}</div>
+        </section>
+      </section>
+
+      <!--/* === 起用予定者について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">起用予定者について</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* キャスト報酬 [job.appearance_fee] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>一人あたりの報酬（ギャラ）</div>
+          <div>{{ctrl.jobDetail.appearanceFee| currency:'':0}}円</div>
+        </section>
+
+        <!--/* キャスト人数 [job.applicant_count] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;" ng-if="ctrl.jobDetail.jobType == 0">
+          <div>募集人数</div>
+          <div>{{ctrl.jobDetail.applicantCount}}人</div>
+        </section>
+
+        <!--/* 性別 [job.gender] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>性別</div>
+          <div ng-if="ctrl.jobDetail.gender == 1">女性</div>
+          <div ng-if="ctrl.jobDetail.gender == 2">男性</div>
+          <div ng-if="ctrl.jobDetail.gender == 3">性別不問</div>
+        </section>
+
+        <!--/* 年齢 [job.recruitment_age_min - max] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;" ng-if="ctrl.jobDetail.jobType == 0">
+          <div>応募資格年齢</div>
+          <div ng-if="ctrl.jobDetail.recruitmentAgeMin || ctrl.jobDetail.recruitmentAgeMax">{{ctrl.jobDetail.recruitmentAgeMin ? ctrl.jobDetail.recruitmentAgeMin : "下限なし"}} ～ {{ctrl.jobDetail.recruitmentAgeMax ? ctrl.jobDetail.recruitmentAgeMax : "上限なし"}}</div>
+          <div ng-if="!(ctrl.jobDetail.recruitmentAgeMin || ctrl.jobDetail.recruitmentAgeMax)">年齢不問</div>
+        </section>
+
+        <!--/* その他応募資格 [job.recruitment_notes] */-->
+        <section ng-show="ctrl.jobDetail.recruitmentNotes" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>応募資格その他</div>
+          <div ng-bind-html="ctrl.jobDetail.recruitmentNotes | nl2br"></div>
+        </section>
+      </section>
+
+      <!--/* === 募集 / 選考期間について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">募集 / 選考期間について</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* 公開日時 [job.recruitment_start_datetime] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div ng-if="ctrl.jobDetail.jobType == 0">募集開始日時</div>
+          <div ng-if="ctrl.jobDetail.jobType == 1">回答開始日時</div>
+          <div>{{ctrl.jobDetail.recruitmentStartDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+        </section>
+
+        <!--/* 締切日時 [job.recruitment_end_datetime] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div ng-if="ctrl.jobDetail.jobType == 0">募集締切日時</div>
+          <div ng-if="ctrl.jobDetail.jobType == 1">回答締切日時</div>
+          <div>{{ctrl.jobDetail.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+        </section>
+
+        <!--/* 選考方法 [job.selection_method] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;" ng-if="ctrl.jobDetail.jobType == 0">
+          <div>選考方法</div>
+          <div>{{ctrl.jobDetail.selectionMethod}}</div>
+        </section>
+
+        <!--/* 選考結果発表日 [job.selection_announcement_date] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;" ng-if="ctrl.jobDetail.jobType == 0">
+          <div>選考結果発表日時</div>
+          <div>{{ctrl.jobDetail.selectionAnnouncement | date:'yyyy/MM/dd HH:mm'}}</div>
+        </section>
+      </section>
+
+      <!--/* === 原稿について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">原稿について</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* オファーに関する詳細原稿 [job.job_details] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>オファーに関する詳細原稿</div>
+          <div style="white-space:pre-wrap;">{{ctrl.jobDetail.jobDetails}}</div>
+        </section>
+
+        <!--/* オファーに掲載するメイン画像 [job.main_img] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>オファーに掲載するメイン画像</div>
+          <div ng-if="ctrl.jobDetail.mainImg != null"><img ng-src="/uploaded/job/{{ctrl.jobDetail.jobToken}}/{{ctrl.jobDetail.mainImg}}" class="detail-image" /></div>
+          <div ng-if="ctrl.jobDetail.mainImg == null"><img ng-src="/images/no-image.png" class="detail-image" /></div>
+        </section>
+
+        <!--/* 画像タイトル [job.job_catch_copy] */-->
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>画像タイトル</div>
+          <div>{{ctrl.jobDetail.catchCopy}}</div>
+        </section>
+      </section>
+
+      <!--/* === オファーに追加する画像について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">オファーに関する画像について</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* 追加画像1 [job.img1] */-->
+        <section ng-show="ctrl.jobDetail.img1" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>案件追加画像１</div>
+          <div><img ng-src="/uploaded/job/{{ctrl.jobDetail.jobToken}}/{{ctrl.jobDetail.img1}}" class="detail-image" /></div>
+        </section>
+
+        <!--/* 追加画像タイトル1 [job.img1_caption] */-->
+        <section ng-show="ctrl.jobDetail.img1Caption" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>追加画像説明１</div>
+          <div>{{ctrl.jobDetail.img1Caption}}</div>
+        </section>
+
+        <!--/* 追加画像2 [job.img2] */-->
+        <section ng-show="ctrl.jobDetail.img2" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>案件追加画像２</div>
+          <div><img ng-src="/uploaded/job/{{ctrl.jobDetail.jobToken}}/{{ctrl.jobDetail.img2}}" class="detail-image" /></div>
+        </section>
+
+        <!--/* 追加画像2キャプション [job.img2_caption] */-->
+        <section ng-show="ctrl.jobDetail.img2Caption" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>追加画像説明２</div>
+          <div>{{ctrl.jobDetail.img2Caption}}</div>
+        </section>
+
+        <!--/* 追加画像3 [job.img3] */-->
+        <section ng-show="ctrl.jobDetail.img3" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>案件追加画像３</div>
+          <div><img ng-src="/uploaded/job/{{ctrl.jobDetail.jobToken}}/{{ctrl.jobDetail.img3}}" class="detail-image" /></div>
+        </section>
+
+        <!--/* 追加画像3キャプション [job.img3_caption] */-->
+        <section ng-show="ctrl.jobDetail.img3Caption" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>追加画像説明３</div>
+          <div>{{ctrl.jobDetail.img3Caption}}</div>
+        </section>
+      </section>
+
+      <!--/* === オファーに追加する設問について === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">オファーに関する設問について</div>
+      </div>
+
+      <section class="modal-body form">
+        <!--/* 応募時に確認したい画像1 [job.picture1_caption] */-->
+        <section ng-show="ctrl.jobDetail.picture1Caption" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>応募時に確認したい画像1</div>
+          <div>{{ctrl.jobDetail.picture1Caption}}</div>
+        </section>
+
+        <!--/* 応募時に確認したい画像2 [job.picture2_caption] */-->
+        <section ng-show="ctrl.jobDetail.picture2Caption" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>応募時に確認したい画像2</div>
+          <div>{{ctrl.jobDetail.picture2Caption}}</div>
+        </section>
+
+        <!-- HBLab 20210303 Add video caption-->
+        <section ng-show="ctrl.jobDetail.movieCaption" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>応募時に確認したい動画</div>
+          <div>{{ctrl.jobDetail.movieCaption}}</div>
+        </section>
+        <!-- HBLab 20210303 End-->
+      </section>
+
+      <!--/* === その他の追加事項 === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;" ng-if="ctrl.jobDetail.jobType == 0">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">その他の追加事項</div>
+      </div>
+
+      <section class="modal-body form" ng-if="ctrl.jobDetail.jobType == 0">
+        <!--/* その他設問1 [job.free_question1] */-->
+        <section ng-show="ctrl.jobDetail.freeQuestion1" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>自由質問項目１</div>
+          <div>{{ctrl.jobDetail.freeQuestion1}}</div>
+        </section>
+
+        <!--/* その他設問2 [job.free_question2] */-->
+        <section ng-show="ctrl.jobDetail.freeQuestion2" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>自由質問項目２</div>
+          <div>{{ctrl.jobDetail.freeQuestion2}}</div>
+        </section>
+
+        <!--/* その他設問3 [job.free_question3] */-->
+        <section ng-show="ctrl.jobDetail.freeQuestion3" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>自由質問項目３</div>
+          <div>{{ctrl.jobDetail.freeQuestion3}}</div>
+        </section>
+
+        <!--/* その他設問4 [job.free_question4] */-->
+        <section ng-show="ctrl.jobDetail.freeQuestion4" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>自由質問項目４</div>
+          <div>{{ctrl.jobDetail.freeQuestion4}}</div>
+        </section>
+
+        <!--/* その他設問1 [job.free_question5] */-->
+        <section ng-show="ctrl.jobDetail.freeQuestion5" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>自由質問項目５</div>
+          <div>{{ctrl.jobDetail.freeQuestion5}}</div>
+        </section>
+      </section>
+
+      <!--/* === 公開範囲選択 === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;" ng-if="ctrl.jobDetail.jobType == 0">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">公開範囲選択</div>
+      </div>
+
+      <section class="modal-body form" ng-if="ctrl.jobDetail.jobType == 0">
+        <!--/* 公開範囲設定 [job.open_flag] */-->
+        <section ng-show="ctrl.jobDetail.openFlag" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>公開範囲</div>
+          <div ng-if="ctrl.jobDetail.openFlag == 1">キャスト以外にも公開</div>
+          <div ng-if="ctrl.jobDetail.openFlag == 0">キャストにのみ公開</div>
+        </section>
+      </section>
+
+      <!--/* === 公開範囲選択 === */-->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;" ng-if="ctrl.jobDetail.jobType == 0">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">その他設定</div>
+      </div>
+
+      <section class="modal-body form">
+        <section ng-show="ctrl.jobDetail.passLevel >= 0" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>システム利用料無料人数</div>
+          <div>{{ctrl.jobDetail.passLevel}}人</div>
+        </section>
+
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>承認ステータス</div>
+          <div>
+            <img ng-if="ctrl.jobDetail.approvalStatus == 0" th:src="@{/images/label/label_shitagaki.png}" alt="下書き" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 1" th:src="@{/images/label/label_shinsei.png}" alt="申請中" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 2 &amp;&amp; ctrl.jobDetail.jobType == 0 &amp;&amp; ctrl.publicationCheck(ctrl.jobDetail) == 0 &amp;&amp; !ctrl.jobDetail.reportFlag" th:src="@{/images/label/label_syounin.png}" alt="承認済" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 2 &amp;&amp; ctrl.jobDetail.jobType == 0 &amp;&amp; ctrl.publicationCheck(ctrl.jobDetail) == 1 &amp;&amp; !ctrl.jobDetail.reportFlag" th:src="@{/images/label/label_release.png}" alt="掲載中" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 2 &amp;&amp; ctrl.jobDetail.jobType == 0 &amp;&amp; ctrl.publicationCheck(ctrl.jobDetail) == 2 &amp;&amp; !ctrl.jobDetail.reportFlag &amp;&amp; !(ctrl.operationExit(ctrl.jobDetail.workEndDatetime) &amp;&amp; ctrl.jobDetail.unratedFlag)" th:src="@{/images/label/label_closed.png}" alt="掲載終了" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 2 &amp;&amp; ctrl.jobDetail.jobType == 0 &amp;&amp; ctrl.publicationCheck(ctrl.jobDetail) == 2 &amp;&amp; !ctrl.jobDetail.reportFlag &amp;&amp; (ctrl.operationExit(ctrl.jobDetail.workEndDatetime) &amp;&amp; ctrl.jobDetail.unratedFlag)" th:src="@{/images/label/label_unrated.png}" alt="キャスト未評価" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 2 &amp;&amp; ctrl.jobDetail.jobType == 0 &amp;&amp; ctrl.jobDetail.reportFlag" th:src="@{/images/label/label_complete.png}" alt="案件終了" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 2 &amp;&amp; ctrl.jobDetail.jobType == 1 &amp;&amp; !ctrl.jobDetail.reportFlag &amp;&amp; !(ctrl.operationExit(ctrl.jobDetail.workEndDatetime) &amp;&amp; ctrl.jobDetail.unratedFlag)" th:src="@{/images/label/label_syounin.png}" alt="承認済" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 2 &amp;&amp; ctrl.jobDetail.jobType == 1 &amp;&amp; !ctrl.jobDetail.reportFlag &amp;&amp; (ctrl.operationExit(ctrl.jobDetail.workEndDatetime) &amp;&amp; ctrl.jobDetail.unratedFlag)" th:src="@{/images/label/label_unrated.png}" alt="キャスト未評価" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 2 &amp;&amp; ctrl.jobDetail.jobType == 1 &amp;&amp; ctrl.jobDetail.reportFlag" th:src="@{/images/label/label_complete.png}" alt="案件終了" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 3" th:src="@{/images/label/label_hinin.png}" alt="否認" />
+            <img ng-if="ctrl.jobDetail.approvalStatus == 4" th:src="@{/images/label/label_torisage.png}" alt="取り下げ" />
+          </div>
+        </section>
+        <section ng-show="ctrl.jobDetail.approvalNotes" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>承認メモ</div>
+          <div class="preLine">{{ctrl.jobDetail.approvalNotes}}</div>
+        </section>
+
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>オファートークン</div>
+          <div>{{ctrl.jobDetail.jobToken}}</div>
+        </section>
+
+        <section ng-show="ctrl.jobDetail.clientName" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>募集企業名</div>
+          <div>{{ctrl.jobDetail.clientName}}</div>
+        </section>
+
+        <section ng-show="ctrl.jobDetail.clientDetails" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>クライアント名</div>
+          <div>{{ctrl.jobDetail.clientDetails}}</div>
+        </section>
+
+        <section ng-show="ctrl.jobDetail.transportationFee" ng-hide="true" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>交通費（金額）</div>
+          <div>{{ctrl.jobDetail.transportationFee| currency:'':0}}<span ng-show="ctrl.jobDetail.transportationFee">円</span><span ng-show="ctrl.jobDetail.transportationFeeType == 2">まで実費支給</span></div>
+        </section>
+        <section ng-show="ctrl.jobDetail.transportationFeeType" ng-hide="true" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>交通費種別</div>
+          <div>{{ctrl.transportationFeeType[ctrl.jobDetail.transportationFeeType]}}</div>
+        </section>
+
+        <section ng-show="ctrl.jobDetail.notes" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>その他注意事項</div>
+          <div class="insertBreakLine">{{ctrl.jobDetail.notes}}</div>
+        </section>
+      </section>
+
+      <!-- キャスト確認 -->
+      <div style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">キャスト確認</div>
+      </div>
+
+      <section class="modal-body form">
+        <!-- <section ng-show="ctrl.job.notes2">
+            <div>その他備考</div>
+            <div class="preLine">{{ctrl.job.notes2}}</div>
+        </section> -->
+        <section>
+          <div>応募者</div>
+          <div>{{ctrl.jobDetail.totalSubscriber}}人</div>
+        </section>
+      </section>
+
+      <!-- 一押し編集 -->
+      <div ng-show="ctrl.jobDetail.jobType != 1" style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">一押し設定</div>
+      </div>
+
+      <section class="modal-body form" ng-show="ctrl.jobDetail.jobType != 1">
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>設定</div>
+          <div>{{ctrl.getReccomendLevelString(ctrl.jobDetail.recommendLevel)}}</div>
+        </section>
+        <section ng-if="ctrl.jobDetail.recommendLevel == 2" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>一押し画像</div>
+          <div ng-if="ctrl.jobDetail.recommendImg != null"><img ng-src="/uploaded/job/{{ctrl.jobDetail.jobToken}}/{{ctrl.jobDetail.recommendImg}}" class="recommend-image" /></div>
+          <div ng-if="ctrl.jobDetail.recommendImg == null"><img ng-src="/images/no-image.png" class="recommend-image" /></div>
+        </section>
+      </section>
+
+      <!-- 公開範囲 -->
+      <div ng-show="ctrl.jobDetail.jobType != 1" style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">公開範囲</div>
+      </div>
+
+      <section class="modal-body form" ng-show="ctrl.jobDetail.jobType != 1">
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>公開範囲設定</div>
+          <div>{{ctrl.displayRange[ctrl.jobDetail.setLimit]}}</div>
+        </section>
+        <section ng-if="ctrl.agencyList.length != 0" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>公開範囲制限対象(エージェント)</div>
+          <div ng-repeat="agency in ctrl.agencyList" style="display: block; padding: 10px 0;">{{agency}}</div>
+        </section>
+        <section ng-if="ctrl.productionList.length != 0" style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>公開範囲制限対象(プロダクション)</div>
+          <div ng-repeat="production in ctrl.productionList" style="display: block; padding: 10px 0;">{{production}}</div>
+        </section>
+      </section>
+
+      <!-- 公開除外ユーザータグ -->
+      <div ng-show="ctrl.jobDetail.jobType != 1" style="margin-top: 10px; padding: 10px 10px; font-size: 20px; font-weight: bold; background-color: #f5f5f5;">
+        <div style="margin-left: 15px; padding: 5px 10px; border-left: solid 4px #000000;">公開除外ユーザータグ</div>
+      </div>
+      <section class="modal-body form" ng-show="ctrl.jobDetail.jobType != 1">
+        <section style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+          <div>公開除外ユーザータグ</div>
+          <div ng-bind="ctrl.jobDetail.tagNotPublicList.toString()"></div>
+        </section>
+      </section>
+
+      <div class="modal-footer">
+        <a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+      </div>
+    </div>
+  </script>
+</div>
+</body>
+</html>

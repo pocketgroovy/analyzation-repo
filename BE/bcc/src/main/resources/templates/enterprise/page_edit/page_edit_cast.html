@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='landingpage',pagenamejp='専用登録ページ編集',pagenameen='REGISTER PAGE'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>専用登録ページ編集｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/regist-page.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+
+		<!--/* controller */-->
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/page_edit/page-edit-cast-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* service */-->
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* resource */-->
+		<script th:src="@{/js/enterprise/resource/page-edit-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* directive */-->
+		<script th:src="@{/js/common/directive/gcs-file-dropzone-for-enterprise.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* value */-->
+	</head>
+
+	<body ng-controller='PageEditCastController as ctrl' th:attr="ng-init='ctrl.init(' + ${registPage} + ',\'' + ${agencyCode} + '\')'">
+		<div class="area-all">
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+
+			<div class="area-main">
+				<div class="area-tabarea">
+					<ul class="prt-tablist">
+						<li class="prt-tablist__item registered-client current"><a>キャスト専用登録ページを編集</a></li>
+						<li class="prt-tablist__item registered-client"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_REGIST_PAGE_CLIENT}">クライアント専用登録ページを編集</a></li>
+					</ul><!-- .prt-tablist -->
+
+					<div class="prt-infoedit__confirm">
+						<a ng-href="/cast/public/register/agency?code={{ctrl.agencyCode}}" target="_blank">キャスト登録ページを確認</a>
+					</div>
+
+					<form action="" class="area-infoedit">
+						<ul class="prt-infoeditlist">
+							<li class="prt-infoeditlist__item" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+								<div class="prt-infoeditlist__th"><p class="prt-infoeditlist__h">キャスト登録時の非公開設定</p></div>
+								<div class="prt-infoeditlist__td">
+									<ul class="prt-formcheckboxs">
+										<li class="prt-formcheckboxs__item"><input type="checkbox" id="castpublish" ng-model="ctrl.registPage.castRegistPrivateFlg" /><label for="castpublish">非公開にする</label></li>
+									</ul><!-- .prt-formcheckboxs -->
+									<p class="prt-infoeditlist__tdcaption">
+										設定を有効にすると専用URLからキャスト登録をした場合の、キャストの初期設定を「非公開」にすることができます。<br />
+										非公開に設定した場合、登録したキャストはビジネスアカウントからのオファーのみ閲覧することができます。<br />
+										キャストは自身の設定でプロフィールを「公開」に設定することで、CLOUDCASTINGのすべてのオファーに参加することができるようになります。
+									</p>
+								</div>
+							</li>
+							<li class="prt-infoeditlist__item">
+								<div class="prt-infoeditlist__th"><p class="prt-infoeditlist__h">キャスト登録ページのパネル表示</p></div>
+								<div class="prt-infoeditlist__td">
+									<ul class="prt-formradios">
+										<li class="prt-formradios__item"><input type="radio" name="castpanel" id="castpanel_on" ng-checked="ctrl.registPage.displayCastPanelFlg" ng-click="ctrl.clickDisplayCastPanelFlg()" /><label for="castpanel_on">表示する</label></li>
+										<li class="prt-formradios__item"><input type="radio" name="castpanel" id="castpanel_off" ng-checked="!ctrl.registPage.displayCastPanelFlg" ng-click="ctrl.clickDisplayCastPanelFlg()" /><label for="castpanel_off">表示しない</label></li>
+									</ul><!-- .prt-formradios -->
+								</div>
+							</li>
+							<li class="prt-infoeditlist__item">
+								<div class="prt-infoeditlist__th">
+									<div class="prt-infoeditlist__imgselect"><label for="">画像を選択する</label></div>
+									<p class="prt-infoeditlist__hcaption">（推奨サイズ　w752×h340）</p>
+								</div>
+								<div class="prt-infoeditlist__td">
+									<ul class="prt-imgselect">
+										<li class="prt-imgselect__item">
+											<div id="castPanelImg" name="castPanelImg01" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="5" data-max-file-length="1" ng-required="true" ng-model="ctrl.registPage.castPanelImg" data-init-subdir="/uploaded/castlist/{{ctrl.agencyCode}}/">
+												<label for="castPanelImg01" class="img-label prt-imgselect__label">
+													<p class="prt-imgselect__text">ドラッグ＆ドロップで画像を追加</p>
+													<p class="prt-imgselect__btn">ファイルを選択</p>
+												</label>
+											</div>
+										</li>
+									</ul>
+								</div>
+							</li>
+						</ul><!-- .prt-infoeditlist -->
+						<div class="area-infoedit__save"><a href="javascript:void(0)" ng-click="ctrl.save()">保存する</a></div>
+					</form><!-- .area-infoedit -->
+				</div><!-- .area-tabarea -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

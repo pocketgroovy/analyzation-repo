@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="modal_accountedit_messagetemplate">
+			<link rel="stylesheet" href="/css/enterprise/modal_accountedit_messagetemplate.css" />
+			<script type="text/ng-template" id="modal_accountedit_messagetemplate">
+				<div class="area-modal area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+						<h2 class="area-modal__h">メッセージテンプレート編集</h2>
+					</div>
+					<div class="area-messagetemplate">
+						<div class="area-messagetemplateinput">
+							<div class="area-messagetemplateinput__row">
+								<h3 class="area-messagetemplateinput__h">タイトル</h3>
+								<div class="area-messagetemplateinput__input">
+									<input type="text" ng-model="ctrl.template.title" placeholder="タイトル" maxlength="100" />
+								</div>
+							</div>
+							<div class="area-messagetemplateinput__row">
+								<h3 class="area-messagetemplateinput__h">テンプレート内容</h3>
+								<div class="area-messagetemplateinput__input">
+									<textarea ng-model="ctrl.template.template" maxlength="2000"></textarea>
+								</div>
+							</div>
+							<ul class="prt-messagetemplatelinks">
+								<li class="prt-messagetemplatelinks__item">
+									<div class="prt-messagetemplatebnr"><input type="button" value="保存" ng-click="ctrl.edit()" /></div>
+								</li>
+								<li class="prt-messagetemplatelinks__item">
+									<div class="prt-messagetemplatelink"><a href="javascript:void(0)" ng-click="ctrl.delete()">このテンプレートを削除する</a></div>
+								</li>
+							</ul><!-- .prt-messagetemplatelinks -->
+						</div><!-- .area-messagetemplateinput -->
+					</div><!-- .area-messagetemplate -->
+				</div><!-- .area-modal -->
+			</script>
+		</div>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

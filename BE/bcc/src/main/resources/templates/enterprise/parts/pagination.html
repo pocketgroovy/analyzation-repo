@@ -1,0 +1,17 @@
+<th:block th:fragment="pagination">
+    <pagination
+            th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+            total-items="ctrl.page.totalElements"
+            items-per-page="ctrl.page.size"
+            boundary-links="true"
+            class="pagination-sm"
+            ng-model="ctrl.page.number"
+            ng-change="ctrl.changePagination()"
+            previous-text="&lsaquo;"
+            next-text="&rsaquo;"
+            first-text="&laquo;"
+            last-text="&raquo;"
+    >
+    </pagination>
+    <!-- <p class="search-result__caption">{{ctrl.page.totalElements}}件中 {{ctrl.page.numberOfElements}}件表示</p> -->
+</th:block>

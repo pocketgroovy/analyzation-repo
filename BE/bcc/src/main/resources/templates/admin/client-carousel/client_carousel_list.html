@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{common/layout}" th:with="active='client-carousel'">
+<head>
+    <style>
+        /* Styles for drag-and-drop functionality */
+        .drag-item {
+            cursor: move;
+            transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+            padding: 10px; /* Add padding */
+            margin: 5px 0; /* Add margin */
+            border-radius: 5px; /* Add border radius */
+            background-color: #fff; /* Default background color */
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+        }
+
+        .dragging {
+            cursor: grabbing;
+            opacity: 0.9; /* Slightly less transparent */
+            background-color: #e0f7fa; /* Softer background color */
+            border: 1px solid #32bbb7;
+            transform: scale(1.02);
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+
+        }
+
+        .dragging-over {
+            border: 2px dashed #32bbb7;
+            background-color: #f7f7f7;; /* Light background for drop area */
+            transition: background-color 0.2s ease;
+        }
+
+        tbody.drag-drop-list {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            /*background-color: #f9f9f9;*/
+            padding: 10px;
+        }
+        .status-active-important {
+            background-color: #f7f7f7 !important;
+        }
+    </style>
+</head>
+<script th:src="@{/js/common/directive/gcs-file-dropzone-for-client-carousel.js(v=${@environment.getProperty('content.version')})}"></script>
+<body ng-controller='ClientCarouselListController as ctrl' th:attr="ng-init='ctrl.carouselData='+${data}">
+<article layout:fragment="contents" class="main" id="layout">
+    <!-- モーダル START -->
+    <th:block th:include="admin/client-carousel/client_carousel_create_modal :: create_modal" />
+    <th:block th:include="admin/client-carousel/client_carousel_edit_modal :: edit_modal" />
+    <!-- モーダル END -->
+
+    <header>
+        <span class="entypo-folder icon-ll"></span> クライアント｜カルーセル管理
+    </header>
+
+    <div class="block">
+        <div style="background-color: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2); margin-bottom: 50px; padding: 20px; display: flex; align-items: center;">
+            <a class="btn btn-green" style="margin-right: 20px;" href="javascript:void(0);" ng-disabled="ctrl.carouselData.length > 19" ng-click="ctrl.create()">新規登録</a>
+            <span>このページではクライアントログイン後のカルーセルを設定する事ができます</br>最大登録数20件</span>
+            <span class="btn btn-white" disabled="true" style="margin-left: auto; padding: 10px 20px;">プレビュー</span>
+        </div>
+        <div class="content-erea-all">
+            <table class="table">
+                <thead>
+                <tr style="background-color: #ddd;">
+                    <th class="text-center" style="font-weight:bold;">表示順</th>
+                    <th class="text-center" style="font-weight:bold;">バナー画像</th>
+                    <th  style="font-weight:bold;">リンク先URL</th>
+                    <th class="text-center" style="font-weight:bold;">target</th>
+                    <th class="text-center" style="font-weight:bold;">alt</th>
+                    <th class="text-center" style="font-weight:bold;">ステータス</th>
+                    <th class="text-center" style="font-weight:bold;">編集</th>
+                    <th class="text-center" style="font-weight:bold;">削除</th>
+                </tr>
+                </thead>
+                <tbody drag-drop-list class="drag-drop-list" >
+                <tr ng-repeat="clientCarousel in ctrl.carouselData" drag-drop-item  class="drag-item" style="height: 90px"  ng-class="{'status-active-important': clientCarousel.status == 1}" >
+                    <td class="text-center">{{clientCarousel.displayOrder}}</td>
+                    <td class="text-center"><img style="width: 200px; height: 50px" src="/uploaded/clientCarousel/{{clientCarousel.id}}/{{clientCarousel.bannerImg}}" alt="{{clientCarousel.alt}}" /></td>
+                    <td class="preLine">{{clientCarousel.destinationUrl}}</td>
+                    <td class="text-center">{{clientCarousel.target == 0 ? 'self' : 'blank' }}</td>
+                    <td class="text-center">{{clientCarousel.alt}}</td>
+                    <td class="text-center"  >{{clientCarousel.status == 0 ? '公開' : '非表示' }}</td>
+                    <td class="text-center">
+                        <a class="btn btn-white"  ng-click="ctrl.edit(clientCarousel.id)" style="cursor:pointer; border-color: #32bbb7; color:#32bbb7; display: inline-block; padding: 5px 10px; border-radius: 3px">編集</a>
+                    </td>
+                    <td class="text-center" bootstrap-confirm="ctrl.delete(clientCarousel.id)" confirm-header="<b>本当に削除しますか？</b>" confirm-message="一度削除すると元に戻すことはできません。よろしいですか？" style="cursor: pointer">
+                        <span class="add-on entypo-trash icon-l"></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+</article>
+
+</body>
+
+</html>
+

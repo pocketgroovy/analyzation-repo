@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<body>
+<div th:fragment="modal_memo">
+    <script type="text/ng-template" id="modal_memo">
+        <form class="block" name="forms.form" novalidate="">
+            <div class="modal-header" style="font-weight: bold" ng-if="ctrl.cadidateMemo.create">新しいメモを作成</div>
+            <div class="modal-header" style="font-weight: bold" ng-if="ctrl.cadidateMemo.update">メモを編集</div>
+            <div class="modal-header" style="font-weight: bold" ng-if="ctrl.cadidateMemo.delete">メモを削除</div>
+
+            <section class="modal-body form">
+                <section>
+                    <span style="color: #333333; font-weight: bold">{{ctrl.cadidateMemo.delete ? 'メモを削除してもよろしいですか？' : 'テキスト'}}</span>
+                    <div style="display: block; padding: 14px 0 0 0" ng-if="!ctrl.cadidateMemo.delete">
+                        <textarea ng-if="!ctrl.checkButtonDelete &amp;&amp; !ctrl.cadidateMemo.delete" class="form-control" style="height: 233px;"
+                                  name="memo"
+                                  cols="30"
+                                  rows="10"
+                                  ng-model="ctrl.cadidateMemo.memo"
+                                  th:attr="maxlength=500"
+                                  ng-required="true"
+                        >
+                        </textarea>
+                        <textarea ng-if="ctrl.checkButtonDelete &amp;&amp; !ctrl.cadidateMemo.delete" class="form-control" style="height: 233px;"
+                                  name="memo"
+                                  cols="30"
+                                  rows="10"
+                                  ng-model="ctrl.cadidateMemo.memo"
+                                  readonly = "true"
+                        >
+                        </textarea>
+                        <span ng-if="!ctrl.cadidateMemo.delete" style="color: #9a9a9a;">{{ctrl.cadidateMemo.memo.length > 0 ? ctrl.cadidateMemo.memo.length: 0}}/500</span>
+                    </div>
+                    <div style="display: flex; padding: 14px 0 0 0" ng-if="ctrl.cadidateMemo.delete">
+                        <div style="height: 233px; padding-left: 10px; width: 100%; padding-top: 10px; display: flex">
+                            <div style="white-space: pre-wrap;">{{ctrl.cadidateMemo.memo}}</div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+
+
+            <div class="modal-footer" style="display: flex">
+                <div style="width: 50%">
+                <button style="width: 97px; height: 36px; margin: 1px 355px 1px 0; border-radius: 2px; border: solid 1px #DDDDDD; background-color: #ffffff;" ng-click="ctrl.dismiss()">キャンセル</button>
+                </div>
+                <div style="width: 50%">
+                <button ng-if="ctrl.checkButtonAdd" ng-disabled="forms.form.$invalid" class="memo-save-change" ng-click="ctrl.save()"><img style="margin-right: 9px; margin-bottom: -3px;" th:src="@{/images/subscriber/memo-white.png}" />メモを作成</button>
+                <button ng-if="ctrl.checkButtonUpdate" ng-disabled="forms.form.$invalid" class="memo-save-change" ng-click="ctrl.edit()">メモを保存</button>
+                <button ng-if="ctrl.checkButtonDelete" class="memo-save-change" ng-click="ctrl.delete()">メモを削除</button>
+                </div>
+            </div>
+        </form>
+    </script>
+</div>
+</body>
+
+</html>

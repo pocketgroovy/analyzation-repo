@@ -1,0 +1,122 @@
+html,
+body {
+  padding: 0;
+  margin: 0;
+  line-height: 1.42857143;
+  font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans,
+    Helvetica Neue, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* cast layout */
+  --cast-header-height: 64px;
+  --cast-sidebar-width: 240px;
+  --black: #363636;
+  --yellow: #fdb650;
+  --body-cast-bg: #f7f7fb;
+}
+button {
+  border: none;
+  outline: none;
+}
+
+body {
+  overflow-x: hidden;
+}
+.container {
+  padding-top: 64px;
+  padding-left: calc(var(--cast-sidebar-width) + (10px * 2));
+}
+
+.main {
+  min-height: calc(100vh - var(--cast-header-height) - 66px);
+  /* min-height: 100vh; */
+  background-color: var(--body-cast-bg);
+}
+
+.area-all {
+  max-width: 750px;
+  margin: 0 auto;
+  padding-inline: 30px;
+}
+
+.wrap-top {
+  max-width: 750px;
+  margin: 0 auto;
+}
+
+.control-dots {
+  display: flex !important;
+  justify-content: center !important;
+  background-color: #f7f7fb;
+  margin: 0 !important;
+}
+
+.carousel.carousel-slider {
+  padding-bottom: 26px;
+}
+.carousel-slider::after {
+  position: absolute;
+  content: '';
+  display: block;
+  width: 100%;
+  height: 6px;
+  background-color: #fff;
+}
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  overflow: auto;
+  visibility: hidden;
+  opacity: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  transition: all 0.5s linear;
+  bottom: 0;
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.footer-gray {
+  padding: 1.5rem 0;
+  background-color: #f7f7fb;
+  color: #a8a8a8;
+  font-size: 0.625rem;
+  text-align: center;
+}
+
+.chat__link::after {
+  content: attr(href);
+  color: #fdb650;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding-left: 0;
+  }
+  .area-all {
+    width: calc(100% - 2rem);
+    padding-inline: 0;
+  }
+  .message-footer {
+    display: none;
+  }
+  .control-dots.sp {
+    width: 85% !important;
+    left: 8% !important;
+  }
+}

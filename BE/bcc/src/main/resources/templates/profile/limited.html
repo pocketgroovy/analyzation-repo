@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+            xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+
+<head th:replace="profile/parts/header"></head>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" th:href="@{/css/alliance/common.css(v=${@environment.getProperty('content.version')})}" />
+<link rel="stylesheet" href="/css/client/after201909/common.css" />
+<link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+<link rel="stylesheet" th:href="@{/css/client/cast-profile.css(v=${@environment.getProperty('content.version')})}" />
+<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+<script th:src="@{/js/client/controller/alliance/common/alliance-client-header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+<script th:src="@{/js/client/controller/alliance/common/alliance-client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+<script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+<body class="pro-pro" th:classappend="|${isAlliance == true ? 'alliance-cast-profile' : ''} ${isAlliance != true and isLogin == true ? 'profile-body--login60' : ''}|" ng-controller='ProfileController as ctrl' th:attr="ng-init='ctrl.init(' + ${model.userId} + ',' + ${role} + ',' + ${isLikeModel} + ',' + ${isEnableForLikeAlert} + ');ctrl.setModel({name:\'' + ${model.name} + '\', profileCode:\'' + ${model.profileCode} + '\', country:\'' + ${model.country} + '\', currentPrefecturesId:\'' + ${model.currentPrefecturesId} + '\'});'">
+
+<th:block th:include="client/profile/profile_profile_share_modal :: profile_profile_share_modal" />
+<th:block th:include="client/profile/profile_profile_qrcode_modal :: profile_profile_qrcode_modal" />
+<th:block th:include="client/common/blacklist :: blacklist" />
+<th:block th:include="client/profile/profile_limited_info_alert :: profile_limited_info_alert" />
+
+<!--/* body直後のコンテンツ */-->
+<th:block th:replace="profile/parts/content_body_start"></th:block>
+
+<div class="area-pubprof">
+    
+    <div class="area-pubprof-pc pc">
+        <div class="area-pubprof-main">
+
+            <th:block th:if="${isLogin} and !${isAlliance}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+            <th:block th:if="${isAlliance}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+            
+            <!--/* header links */-->
+            <div th:replace="profile/parts/header_links :: active('limited')"></div>
+
+            <div class="area-pubprof-top">
+
+                <!--/* topic path */-->
+                <div th:replace="profile/parts/topic_path"></div>
+
+                <p class="pubprof-topcaption" th:text="|${model.name}さんの限定公開情報です。|">castnameさんの限定公開情報です。</p>
+
+                <div class="pubprof-wrap">
+
+                    <div class="pubprof-box" th:if="${negativeTagSize gt 0}">
+                        <h2 class="pubprof-box__h">注意事項<a href="javascript:void(0)" class="pubprof-box__h__help" ng-click="ctrl.openBlacklistModal()">アイコン説明</a></h2>
+                        <ul class="pubprof-negatags">
+                            <th:block th:each="tag : ${negativeTags}">
+                                <!--/*<img th:src="@{/uploaded/genre/${tag.id}/${tag.mainImg}}" />*/-->
+                                <li class="pubprof-negatags__item pubprof-negatags__item--ng">
+                                    <img th:src="|/uploaded/genre/${tag.id}/${tag.mainImg}|" alt="" />
+                                </li>
+                            </th:block>
+                        </ul><!-- .pubprof-negatags -->
+                    </div><!-- .pubprof-box -->
+
+                    <div class="pubprof-box">
+<!--                        <h2 class="pubprof-box__h">AI算出による参考報酬と限定情報</h2>-->
+                        <ul class="pubprof-aiinfo">
+<!--                            <li class="pubprof-aiinfo__item">-->
+<!--                                <ul class="pubprof-aiprice">-->
+<!--                                    <li class="pubprof-aiprice__item">-->
+<!--                                        <p class="pubprof-aiprice__th">インフルエンサー</p>-->
+<!--                                        <p class="pubprof-aiprice__td" th:if="${model.organizerId != null} ">ASK</p>-->
+<!--                                        <p class="pubprof-aiprice__td" th:if="${model.influencerPrice != null} and ${model.organizerId == null}" th:text="|¥${#numbers.formatInteger(model.influencerPrice, 1, 'COMMA')}|">￥50,000</p>-->
+<!--                                        <p class="pubprof-aiprice__td" th:if="${model.influencerPrice == null} and ${model.organizerId == null}">-</p>-->
+<!--                                    </li>-->
+<!--                                    <li class="pubprof-aiprice__item">-->
+<!--                                        <p class="pubprof-aiprice__th">モデル</p>-->
+<!--                                        <p class="pubprof-aiprice__td" th:if="${model.organizerId != null}">ASK</p>-->
+<!--                                        <p class="pubprof-aiprice__td" th:if="${model.modelPrice != null} and ${model.organizerId == null}" th:text="|¥${#numbers.formatInteger(model.modelPrice, 1, 'COMMA')}|">￥50,000</p>-->
+<!--                                        <p class="pubprof-aiprice__td" th:if="${model.modelPrice == null} and ${model.organizerId == null}">-</p>-->
+<!--                                    </li>-->
+<!--                                </ul>--><!-- .pubprof-aiprice -->
+<!--                            </li>-->
+
+                            <li class="pubprof-aiinfo__item">
+                                <ul class="pubprof-aiprof">
+                                    <li class="pubprof-aiprof__item">
+                                        <p class="pubprof-aiprof__th">未婚・既婚</p>
+                                        <th:block th:if="${model.hasMarriage == null}">
+                                            <p class="pubprof-aiprof__td">---</p>
+                                        </th:block>
+                                        <th:block th:if="${model.hasMarriage != null}">
+                                            <p class="pubprof-aiprof__td" th:if="${model.hasMarriage}">既婚</p>
+                                            <p class="pubprof-aiprof__td" th:if="${!model.hasMarriage}">未婚</p>
+                                        </th:block>
+                                    </li>
+                                    <li class="pubprof-aiprof__item">
+                                        <p class="pubprof-aiprof__th">子供</p>
+                                        <th:block th:if="${model.hasChild == null}">
+                                            <p class="pubprof-aiprof__td">---</p>
+                                        </th:block>
+                                        <th:block th:if="${model.hasChild != null}">
+                                            <p class="pubprof-aiprof__td" th:if="${model.hasChild}">あり</p>
+                                            <p class="pubprof-aiprof__td" th:if="${!model.hasChild}">なし</p>
+                                        </th:block>
+                                    </li>
+                                    <li class="pubprof-aiprof__item">
+                                        <p class="pubprof-aiprof__th">体重</p>
+                                        <p class="pubprof-aiprof__td" th:text="${model.weight > 0}? ${model.weight}+'kg' : '--- kg'"></p>
+                                    </li>
+                                    <li class="pubprof-aiprof__item">
+                                        <p class="pubprof-aiprof__th">スリーサイズ</p>
+                                        <p class="pubprof-aiprof__td">
+                                            <span th:text="${model.bust > 0}? |B ${model.bust}cm | : 'B --- cm '"></span>
+                                            <span th:text="${model.waist > 0}? |W ${model.waist}cm | : 'W --- cm '"></span>
+                                            <span th:text="${model.hip > 0}? |H ${model.hip}cm| : 'H --- cm'"></span>
+                                        </p>
+                                    </li>
+                                    <li class="pubprof-aiprof__item">
+                                        <p class="pubprof-aiprof__th">靴のサイズ（半角）</p>
+                                        <p class="pubprof-aiprof__td" th:text="${model.shoeSize != null and model.shoeSize != ''}? |${model.shoeSize}cm| : '--- cm'"></p>
+                                    </li>
+                                    <li class="pubprof-aiprof__item">
+                                        <p class="pubprof-aiprof__th">所属プロダクション</p>
+                                        <p class="pubprof-aiprof__td" th:if="!${model.productionAffiliation}">---</p>
+                                        <p class="pubprof-aiprof__td" th:if="${model.productionAffiliation} and ${model.productionAffiliation == true}" th:text="${(model.productionName == null or model.productionName == '') ? '---' : model.productionName}"></p>
+                                        <p class="pubprof-aiprof__td" th:if="${model.productionAffiliation} and ${model.productionAffiliation == false}">なし</p>
+                                    </li>
+                                </ul><!-- .pubprof-aiprof -->
+                            </li>
+                        </ul><!-- .pubprof-aiinfo -->
+                    </div><!-- .pubprof-box -->
+
+                    <div class="pubprof-box" th:if="${offerSize gt 0}">
+                        <h2 class="pubprof-box__h">クライアントからの評価 / レビュー</h2>
+                        <ul class="pubprof-review">
+
+                            <li class="pubprof-review__item" th:each="offer, iter : ${offers}" th:if="${iter.index lt 10}">
+                                <div class="pubprof-review__head">
+                                    <div class="pubprof-rate">
+                                        <p class="pubprof-rate__star" th:classappend="|rate${offer.evaluation}0|">☆☆☆☆☆</p>
+                                        <p class="pubprof-rate__num" th:text="${#numbers.formatDecimal(offer.evaluation, 1, 'COMMA', 1, 'POINT')}"></p>
+                                    </div><!-- .pubprof-rate -->
+                                </div>
+                                <p class="pubprof-review__text" th:text="${offer.name}"></p>
+                            </li>
+
+                        </ul><!-- .pubprof-review -->
+                        <!--/*<div class="pubprof-morelink"><a th:href="@{profile/{code}/limited(code=${model.profileCode})}">もっと見る</a></div>*/-->
+                    </div><!-- .pubprof-box -->
+
+                </div><!-- .pubprof-wrap -->
+
+                <!--/* task request */-->
+                <div th:replace="profile/parts/task_request"></div>
+
+            </div><!-- .area-pubprof-top -->
+
+        </div><!-- .area-pubprof-main -->
+
+        <!--/* side profile */-->
+        <div th:replace="profile/parts/pc/profile_pc"></div>
+
+    </div><!-- .area-pubprof-pc -->
+
+    <div class="area-pubprof-sp sp">
+
+        <th:block th:if="${isLogin} and !${isAlliance}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+        <th:block th:if="${isAlliance}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+            
+        <!--/* header links */-->
+        <div th:replace="profile/parts/header_links :: active('limited')"></div>
+
+        <div class="area-pubprof-limited">
+            
+            <div class="pubprof-wrap">
+
+                <div class="pubprof-box" th:if="${negativeTagSize gt 0}">
+                    <h2 class="pubprof-box__h">注意事項<a href="javascript:void(0)" class="pubprof-box__h__help" ng-click="ctrl.openBlacklistModal()">アイコン説明</a></h2>
+                    <ul class="pubprof-negatags">
+                        <th:block th:each="tag : ${negativeTags}">
+                            <!--/*<img th:src="@{/uploaded/genre/${tag.id}/${tag.mainImg}}" />*/-->
+                            <li class="pubprof-negatags__item pubprof-negatags__item--ng">
+                                <img th:src="|/uploaded/genre/${tag.id}/${tag.mainImg}|" alt="" />
+                            </li>
+                        </th:block>
+                    </ul><!-- .pubprof-negatags -->
+                </div><!-- .pubprof-box -->
+
+                <div class="pubprof-box">
+<!--                    <h2 class="pubprof-box__h">AI算出による参考報酬と限定情報</h2>-->
+                    <ul class="pubprof-aiinfo">
+<!--                        <li class="pubprof-aiinfo__item">-->
+<!--                            <ul class="pubprof-aiprice">-->
+<!--                                <li class="pubprof-aiprice__item">-->
+<!--                                    <p class="pubprof-aiprice__th">インフルエンサー</p>-->
+<!--                                    <p class="pubprof-aiprice__td" th:if="${model.organizerId != null} ">ASK</p>-->
+<!--                                    <p class="pubprof-aiprice__td" th:if="${model.influencerPrice != null} and ${model.organizerId == null}" th:text="|¥${#numbers.formatInteger(model.influencerPrice, 1, 'COMMA')}|">￥50,000</p>-->
+<!--                                    <p class="pubprof-aiprice__td" th:if="${model.influencerPrice == null} and ${model.organizerId == null}">-</p>-->
+<!--                                </li>-->
+<!--                                <li class="pubprof-aiprice__item">-->
+<!--                                    <p class="pubprof-aiprice__th">モデル</p>-->
+<!--                                    <p class="pubprof-aiprice__td" th:if="${model.organizerId != null}">ASK</p>-->
+<!--                                    <p class="pubprof-aiprice__td" th:if="${model.modelPrice != null} and ${model.organizerId == null}" th:text="|¥${#numbers.formatInteger(model.modelPrice, 1, 'COMMA')}|">￥50,000</p>-->
+<!--                                    <p class="pubprof-aiprice__td" th:if="${model.modelPrice == null} and ${model.organizerId == null}">-</p>-->
+<!--                                </li>-->
+<!--                            </ul>-->
+<!--                        </li>-->
+
+                        <li class="pubprof-aiinfo__item">
+                            <ul class="pubprof-aiprof">
+                                <li class="pubprof-aiprof__item">
+                                    <p class="pubprof-aiprof__th">未婚・既婚</p>
+                                    <th:block th:if="${model.hasMarriage == null}">
+                                        <p class="pubprof-aiprof__td">---</p>
+                                    </th:block>
+                                    <th:block th:if="${model.hasMarriage != null}">
+                                        <p class="pubprof-aiprof__td" th:if="${model.hasMarriage}">既婚</p>
+                                        <p class="pubprof-aiprof__td" th:if="${!model.hasMarriage}">未婚</p>
+                                    </th:block>
+                                </li>
+                                <li class="pubprof-aiprof__item">
+                                    <p class="pubprof-aiprof__th">子供</p>
+                                    <th:block th:if="${model.hasChild == null}">
+                                        <p class="pubprof-aiprof__td">---</p>
+                                    </th:block>
+                                    <th:block th:if="${model.hasChild != null}">
+                                        <p class="pubprof-aiprof__td" th:if="${model.hasChild}">あり</p>
+                                        <p class="pubprof-aiprof__td" th:if="${!model.hasChild}">なし</p>
+                                    </th:block>
+                                </li>
+                                <li class="pubprof-aiprof__item">
+                                    <p class="pubprof-aiprof__th">体重</p>
+                                    <p class="pubprof-aiprof__td" th:text="${model.weight > 0}? ${model.weight}+'kg' : '--- kg'"></p>
+                                </li>
+                                <li class="pubprof-aiprof__item">
+                                    <p class="pubprof-aiprof__th">スリーサイズ</p>
+                                    <p class="pubprof-aiprof__td">
+                                        <span th:text="${model.bust > 0}? |B ${model.bust}cm | : 'B --- cm '"></span>
+                                        <span th:text="${model.waist > 0}? |W ${model.waist}cm | : 'W --- cm '"></span>
+                                        <span th:text="${model.hip > 0}? |H ${model.hip}cm| : 'H --- cm'"></span>
+                                    </p>
+                                </li>
+                                <li class="pubprof-aiprof__item">
+                                    <p class="pubprof-aiprof__th">靴のサイズ（半角）</p>
+                                    <p class="pubprof-aiprof__td" th:text="${model.shoeSize != null and model.shoeSize != ''}? |${model.shoeSize}cm| : '--- cm'"></p>
+                                </li>
+                                <li class="pubprof-aiprof__item">
+                                    <p class="pubprof-aiprof__th">所属プロダクション</p>
+                                    <p class="pubprof-aiprof__td" th:if="!${model.productionAffiliation}">---</p>
+                                    <p class="pubprof-aiprof__td" th:if="${model.productionAffiliation} and ${model.productionAffiliation == true}" th:text="${(model.productionName == null or model.productionName == '') ? '---' : model.productionName}"></p>
+                                    <p class="pubprof-aiprof__td" th:if="${model.productionAffiliation} and ${model.productionAffiliation == false}">なし</p>
+                                </li>
+                            </ul><!-- .pubprof-aiprof -->
+                        </li>
+                    </ul><!-- .pubprof-aiinfo -->
+                </div><!-- .pubprof-box -->
+
+                <div class="pubprof-box" th:if="${offerSize gt 0}">
+                    <h2 class="pubprof-box__h">クライアントからの評価 / レビュー</h2>
+                    <ul class="pubprof-review">
+
+                        <li class="pubprof-review__item" th:each="offer, iter : ${offers}" th:if="${iter.index lt 10}">
+                            <div class="pubprof-review__head">
+                                <div class="pubprof-rate">
+                                    <p class="pubprof-rate__star" th:classappend="|rate${offer.evaluation}0|">☆☆☆☆☆</p>
+                                    <p class="pubprof-rate__num" th:text="${#numbers.formatDecimal(offer.evaluation, 1, 'COMMA', 1, 'POINT')}"></p>
+                                </div><!-- .pubprof-rate -->
+                            </div>
+                            <p class="pubprof-review__text" th:text="${offer.name}"></p>
+                        </li>
+
+                    </ul><!-- .pubprof-review -->
+                    <!--/*<div class="pubprof-morelink"><a th:href="@{profile/{code}/limited(code=${model.profileCode})}">もっと見る</a></div>*/-->
+                </div><!-- .pubprof-box -->
+
+            </div><!-- .pubprof-wrap -->
+
+            <!--/* task request */-->
+            <div th:replace="profile/parts/task_request"></div>
+
+        </div><!-- .area-pubprof-limited -->
+
+    </div><!-- .area-pubprof-sp -->
+
+</div><!-- .area-pubprof -->
+
+<!--/* footer */-->
+<th:block th:if="!${isAlliance}" th:include="client/home/common/footer :: footer"></th:block>            
+<th:block th:if="${isAlliance}" th:include="client/alliance/common/footer-post-login :: footer-post-login"></th:block>
+<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+<!--/* body終了直前のコンテンツ */-->
+<th:block th:replace="profile/parts/content_body_end"></th:block>
+
+<script type="text/javascript">
+  // ページ内スムーススクロール
+  $('a[href^="#"]').click(function() {
+      var speed = 400;
+      var href= $(this).attr("href");
+      var target = $(href == "#" || href == "" ? 'html' : href);
+      var position = target.offset().top - 60;
+      $('body,html').animate({scrollTop:position}, speed, 'swing');
+      return false;
+   });
+</script>
+
+<script type="text/javascript">
+// スマホハンバーガーメニューボタン
+    $(function(){
+      var s = $('.alliance-hbgmenu--60');
+      $(window).scroll(function () {
+        if ( $(this).scrollTop() > 1 ) {
+          s.addClass('alliance-hbgmenu--60--hidden');
+        } else {
+          s.removeClass('alliance-hbgmenu--60--hidden');
+        }
+      });
+    });
+    $(function () {
+      var hbgbtn = $('.alliance-hbgmenu__btn');
+      var hbgbg = $('.alliance-hbgmenu__bg');
+      var hbgmenu = $('.alliance-hbgmenulist');
+
+      hbgbtn.on('click', function () {
+        hbgbtn.toggleClass('alliance-hbgmenu__btn--pushed');
+        hbgbg.toggleClass('alliance-hbgmenu__bg--on');
+        hbgmenu.toggleClass('alliance-hbgmenulist--open');
+      });
+    });
+</script>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

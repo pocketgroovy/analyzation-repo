@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}"
+th:with="usertype='client', active='job'">
+	<head>
+		<script type="text/javascript" src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js"></script>
+		<link rel="stylesheet" th:href="@{/css/client/offer-5.css(v=${@environment.getProperty('content.version')})}" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/job/job-register-step5-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/client/resource/job-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<script type="text/javascript" th:src="@{/js/client/plugins/imgliquid/imgLiquid-min.js}"></script>
+		<script type="text/javascript" th:src="@{/js/client/plugins/select2/select2.min.js}"></script>
+	</head>
+	<body ng-controller='JobRegisterStep5Controller as ctrl' th:attr="ng-init='ctrl.client='+${client}" class="top-login-after">
+		<!-- Google Code for &#12458;&#12501;&#12449;&#12540;&#24773;&#22577;&#20837;&#21147;&#23436;&#20102; Conversion Page
+		In your html page, add the snippet and call
+		goog_report_conversion when someone clicks on the
+		chosen link or button. -->
+		<script type="text/javascript">
+			/* <![CDATA[ */
+			goog_snippet_vars = function() {
+				var w = window;
+				w.google_conversion_id = 857868329;
+				w.google_conversion_label = "wSEcCP7UmW8QqZCImQM";
+				w.google_remarketing_only = false;
+			}
+			 // DO NOT CHANGE THE CODE BELOW.
+			 goog_report_conversion = function(url) {
+				goog_snippet_vars();
+				window.google_conversion_format = "3";
+				var opt = new Object();
+				opt.onload_callback = function() {
+					if (typeof(url) != 'undefined') {
+						window.location = url;
+					}
+				}
+				var conv_handler = window['google_trackConversion'];
+				if (typeof(conv_handler) == 'function') {
+					conv_handler(opt);
+				}
+			}
+			/* ]]> */
+		</script>
+		<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion_async.js"></script>
+
+		<article layout:fragment="contents" class="main" id="layout" ng-init="ctrl.init()">
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<div id="my-breadcrumbs" class="client-breadcrumb">
+				<ul class="client-breadcrumb__list">
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item basic">
+							<span><span class="client-breadcrumb__list__item-number">1</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title center1">オファー原稿</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item date">
+							<span><span class="client-breadcrumb__list__item-number">2</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title">契約条件</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item index">
+							<span><span class="client-breadcrumb__list__item-number">3</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title center2">エントリー方法</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item preview">
+							<span><span class="client-breadcrumb__list__item-number">4</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title">内容確認</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item current apply">
+							<span><span class="client-breadcrumb__list__item-number">5</span></span>
+						</li>
+						<span class="client-breadcrumb__list__item-title current">申請完了</span>
+					</div>
+				</ul>
+			</div><!-- my-breadcrumbs -->
+
+
+			<div class="recruit-offer-complete">
+				<p class="recruit-offer-complete__catch">オファー申請が完了しました。</p>
+				<p class="recruit-offer-complete__text">
+					オファー承認には最大３営業日程度かかることがございます。<br />
+					内容確認のため事務局からお電話させていただくことがございます。予めご了承ください。
+				</p>
+				<div class="recruit-offer-complete__link">
+					<!--/*<a href="/client/job/{{ctrl.jobToken}}">申請したオファーの内容を確認する</a>*/-->
+					<a href="/client/job?tab=0">オファー管理へ</a>
+				</div>
+			</div><!-- recruit-offer-complete -->
+
+			<div class="recruit-offer-complete_offer">
+				<div class="recruit-offer-complete_offer-area">
+					<p class="recruit-offer-complete_offer__text">併せて「指名」オファーも作成しませんか？</p>
+					<p class="recruit-offer-complete_offer__text1">
+						• 	条件に合うキャストに直接オファーができます。<br />
+						• 	知名度のある有名人にもオファーができます。<br />
+						• 	指名オファー後も選考可、気軽にオファーできます。<br />
+					</p>
+					<div class="recruit-offer-complete_offer__link">
+						<!--/*<a href="/client/job/{{ctrl.jobToken}}">申請したオファーの内容を確認する</a>*/-->
+						<a class="recruit-offer-search__link" href="/client/cast/search">キャストを探す</a>
+					</div>
+					<p class="recruit-offer-complete_offer__note">過去に作成したオファーをコピーして同じ内容でオファーを作る事もできます。</p>
+				</div>
+			</div><!-- recruit-offer-complete -->
+
+			<div class="recruit-offer-complete castRadom">
+				<th:block th:unless="${auth.allianceCustomCommon}">
+					<p class="recruit-offer-complete__catch">たくさんのキャストが登録しています</p>
+					<ul class="recruit-offer_cast">
+						<li class="recruit-offer_cast-item" ng-repeat="cast in ctrl.castRandomList">
+							<a href="/profile/{{cast.profileCode}}" target="_blank">
+								<img src={{cast.bmsImageHash1}} />
+								<p>{{cast.name}}</p>
+							</a>
+						</li>
+					</ul>
+				</th:block>
+			</div><!-- recruit-offer-complete -->
+
+			
+
+			<!--/* 201807 CV tag */-->
+			<!-- Google Code for &#12458;&#12501;&#12449;&#12540;&#30331;&#37682;&#65288;180705&#65289; Conversion Page -->
+			<script type="text/javascript">
+				/* <![CDATA[ */
+				var google_conversion_id = 857868329;
+				var google_conversion_label = "NpMDCJ-_qoUBEKmQiJkD";
+				var google_remarketing_only = false;
+				/* ]]> */
+			</script>
+			<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js"></script>
+			<noscript>
+				<div style="display:inline;">
+					<img height="1" width="1" style="border-style:none;" alt="" src="//www.googleadservices.com/pagead/conversion/857868329/?label=NpMDCJ-_qoUBEKmQiJkD&amp;guid=ON&amp;script=0"/>
+				</div>s
+			</noscript>
+			<!--/* 201807 CV tag */-->
+
+			<!--/* 201807 CV tag */-->
+			<!-- Yahoo Code for your Conversion Page -->
+			<script type="text/javascript">
+				/* <![CDATA[ */
+				var yahoo_conversion_id = 1000400808;
+				var yahoo_conversion_label = "g63MCI7coYUBEJH4x5ED";
+				var yahoo_conversion_value = 0;
+				/* ]]> */
+			</script>
+			<script type="text/javascript" src="https://s.yimg.jp/images/listing/tool/cv/conversion.js"></script>
+			<noscript>
+				<div style="display:inline;">
+					<img height="1" width="1" style="border-style:none;" alt="" src="https://b91.yahoo.co.jp/pagead/conversion/1000400808/?value=0&amp;label=g63MCI7coYUBEJH4x5ED&amp;guid=ON&amp;script=0&amp;disvt=true"/>
+				</div>
+			</noscript>
+			<!--/* 201807 CV tag */-->
+		</article>
+	</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="add_confirm_modal">
+<script type="text/ng-template" id="add_settlement_confirm_modal">
+<div class="block">
+    <div class="modal-header">決済内容の確認</div>
+    <section class="modal-body form">
+  <div class="settlement-modal-top-wrap">
+    <div class="title">{{ctrl.job.jobName}}</div>
+    <div class="id"><span>案件ID：</span>{{ctrl.job.jobToken}}</div>
+  </div>
+  <!-- /.settlement-modal-top-wrap -->
+
+  <div class="settlement-modal-cast-data no-cast-img">
+    <div class="data">
+      <div class="name"><span>キャスト名：</span>{{ctrl.subscriber.nickname}}</div>
+      <div class="code"><span>プロフィールコード：</span>{{ctrl.subscriber.profileCode}}</div>
+    </div>
+  </div>
+  <!-- /.settlement-modal-cast-data -->
+
+  <table class="table-modal-increase" style="margin-left: 10px;">
+    <tr>
+      <th style="text-align: left;" ng-show="ctrl.settlement.increaseType != 2">増額報酬</th>
+      <th style="text-align: left;" ng-show="ctrl.settlement.increaseType == 2">増額報酬（税込）</th>
+      <td>{{ctrl.settlement.remuneration | number}} 円</td>
+    </tr>
+    <tr>
+      <th style="text-align: left;">増額条件</th>
+      <td style="white-space:pre-wrap; text-align:left;">{{ctrl.settlement.increaseCondition}}</td>
+    </tr>
+    <tr>
+      <th style="text-align: left;" ng-show="ctrl.settlement.increaseType != 2">システム利用料　<a href="https://guide.cloudcasting.jp/charge/" class="icon-link" target="_blank"><span class="icon-quest"></span></a></th>
+      <th style="text-align: left;" ng-show="ctrl.settlement.increaseType == 2">システム利用料（税込）<a href="https://guide.cloudcasting.jp/charge/" class="icon-link" target="_blank"><span class="icon-quest"></span></a></th>
+      <td>{{ctrl.settlement.matchingCommissionCost * (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount) + ctrl.settlement.overMatchingCommissionCost | number}} 円</td>
+    </tr>
+    <tr ng-show="ctrl.settlement.increaseType != 2">
+      <th style="text-align: left;">消費税</th>
+      <td>{{ctrl.settlement.consumptionTaxCost | number}} 円</td>
+    </tr>
+    <tr>
+      <th class="th-goukei" style="text-align: left;">合計（税込）</th>
+      <td class="td-goukei">{{ctrl.settlement.invoiceAmount | number}} 円</td>
+    </tr>
+  </table>
+
+  <table class="table-modal-increase">
+    <tr>
+      <th style="text-align: left;">お支払い方法　</th>
+      <td>カード決済</td>
+    </tr>
+    <tr>
+      <th style="text-align: left;">お支払いカード情報　</th>
+      <td>
+        カード番号{{ctrl.replaceCardNumber(ctrl.credit.number)}}<br/>
+        有効期限 {{ctrl.credit.limitMonth}}月 20{{ctrl.credit.limitYear}}年<br/>
+        カード会社 {{ctrl.credit.creditCompanyName}}
+      </td>
+    </tr>
+  </table>
+
+    </section>
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-click="ctrl.openJobSettlementFinishModal()">この内容で決済する</a>
+        <a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+    </div>
+</div>
+</script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

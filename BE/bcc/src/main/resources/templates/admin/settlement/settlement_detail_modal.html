@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="settlement_detail_modal">
+			<script type="text/ng-template" id="settlement_detail_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">決済情報詳細</div>
+					<section class="modal-body form" style="border-radius:0 0 5px 5px;">
+						<section>
+							<div>会社名</div>
+							<div>{{ctrl.settlement.companyName}}</div>
+						</section>
+						<section>
+							<div>案件・オファー名</div>
+							<div>
+								<span ng-if="!ctrl.settlement.offer">{{ctrl.settlement.job.jobName}}</span>
+								<span ng-if="!ctrl.settlement.job">{{ctrl.settlement.offer.name}}</span>
+							</div>
+						</section>
+						<section ng-if="!ctrl.settlement.offer">
+							<div>募集人数</div>
+							<div>{{ctrl.settlement.job.applicantCount}} 人</div>
+						</section>
+						<section ng-if="!ctrl.settlement.offer">
+							<div>起用人数</div>
+							<div>{{ctrl.settlement.count}} 人</div>
+						</section>
+						<section ng-show="ctrl.settlement.increaseType == 2">
+							<div>キャスト報酬総額（税込）</div>
+							<div>{{(ctrl.settlement.remuneration * ctrl.settlement.count) + ctrl.settlement.addFeeTotal | number}} 円</div>
+						</section>
+						<section ng-show="ctrl.settlement.increaseType != 2">
+							<div>報酬（ギャラ）総額</div>
+							<div>{{(ctrl.settlement.remuneration * ctrl.settlement.count) + ctrl.settlement.addFeeTotal | number}} 円</div>
+						</section>
+						<section ng-show="ctrl.settlement.increaseType == 2">
+							<div>システム利用料総額（税込）</div>
+							<div>{{ctrl.settlement.matchingCommissionCost * (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount) + ctrl.settlement.overMatchingCommissionCost | number}} 円</div>
+						</section>
+						<section ng-show="ctrl.settlement.increaseType != 2">
+							<div>マッチング手数料総額</div>
+							<div>{{ctrl.settlement.matchingCommissionCost * (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount) + ctrl.settlement.overMatchingCommissionCost | number}} 円</div>
+						</section>
+						<section ng-show="ctrl.settlement.increaseType == 2">
+							<div>決済金額（税込）</div>
+							<div>{{(ctrl.settlement.remuneration * ctrl.settlement.count) + (ctrl.settlement.matchingCommissionCost * (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount)) + ctrl.settlement.addFeeTotal + ctrl.settlement.overMatchingCommissionCost | number}} 円</div>
+						</section>
+						<section ng-show="ctrl.settlement.increaseType != 2">
+							<div>合計金額(税別)</div>
+							<div>{{(ctrl.settlement.remuneration * ctrl.settlement.count) + (ctrl.settlement.matchingCommissionCost * (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount)) + ctrl.settlement.addFeeTotal + ctrl.settlement.overMatchingCommissionCost | number}} 円</div>
+						</section>
+						<section ng-show="ctrl.settlement.increaseType != 2">
+							<div>消費税総額</div>
+							<div>{{ctrl.settlement.consumptionTaxCost | number}} 円</div>
+						</section>
+						<section ng-show="ctrl.settlement.increaseType != 2">
+							<div>決済金額(税込)</div>
+							<div>{{ctrl.settlement.invoiceAmount | number}} 円</div>
+						</section>
+						<section>
+							<div>決済方法</div>
+							<div>
+								<span ng-if="ctrl.settlement.creditCompanyName">カード決済</span>
+								<span ng-if="!ctrl.settlement.creditCompanyName &amp;&amp; !(ctrl.settlement.accountType == 0 &amp;&amp; ctrl.settlement.paymentType == 0)">請求書発行</span>
+								<span ng-if="!ctrl.settlement.creditCompanyName &amp;&amp; (ctrl.settlement.accountType == 0 &amp;&amp; ctrl.settlement.paymentType == 0)" style="color: #ff0000;">請求対象外</span>
+							</div>
+						</section>
+						<section ng-if="ctrl.settlement.creditCompanyName">
+							<div>決済クレジットカード</div>
+							<div>{{ctrl.settlement.creditCompanyName}}</div>
+						</section>
+						<section>
+							<div>決済情報メモ</div>
+							<div>
+								<textarea class="form-control textarea-large" style="outline: none;" name="remarks" ng-model="ctrl.settlement.remarks"></textarea>
+							</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" ng-click="ctrl.save()">
+							<span class="add-on entypo-upload-cloud icon-l"></span> 保存する
+						</a>
+						<a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

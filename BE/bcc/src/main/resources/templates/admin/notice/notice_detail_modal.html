@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="notice_detail_modal">
+			<script type="text/ng-template" id="notice_detail_modal">
+				<div class="block">
+					<div class="modal-header">通知詳細</div>
+					<section class="modal-body form">
+						<section>
+							<div>タイトル</div>
+							<div>{{ctrl.notice.title}}</div>
+						</section>
+						<section>
+							<div>画像</div>
+							<div><img ng-src="/uploaded/notice/{{ctrl.notice.id}}/{{ctrl.notice.mainImg}}" class="detail-image" /></div>
+						</section>
+						<section>
+							<div>分類</div>
+							<div ng-if="ctrl.notice.genre == 1">サービスに関するお知らせ</div>
+							<div ng-if="ctrl.notice.genre == 2">重要アナウンス</div>
+							<div ng-if="ctrl.notice.genre == 0">サイトに関するニュース</div>
+						</section>
+						<section>
+							<div>メッセージ本文</div>
+							<div class="preLine">{{ctrl.notice.detail}}</div>
+						</section>
+						<section>
+							<div>URL設定</div>
+							<div><a ng-if="ctrl.notice.url !== null" href="{{ctrl.notice.url}}" target="_blank">{{ctrl.notice.url}}</a></div>
+						</section>
+						<section>
+							<div>対象ユーザー</div>
+							<div>
+								<bootstrap-select class="btn-white admin-select-custom" ng-model="ctrl.notice.targetUserType" ng-init="" bootstrap-select-options="ctrl.userTypeValue" bootstrap-select-change=""  />
+							</div>
+						</section>
+						<section>
+							<div>配信対象設定</div>
+							<div>{{ctrl.notice.targetPrefectures === null ? '全国' : ctrl.notice.targetPrefectures.join('・')}}</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-pink" ng-disabled="forms.form.$invalid" ng-click="ctrl.openEditModal(ctrl.notice)">
+							<span class="add-on entypo-cog icon-l"></span>編集
+						</a>
+						<a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save(ctrl.notice)" confirm-header="保存" confirm-message="メッセージを保存します。よろしいですか？" >
+							<span class="add-on entypo-upload-cloud icon-l"></span>保存
+						</a>
+						<a class="btn btn-pink" bootstrap-confirm="ctrl.delete(ctrl.notice.id)" confirm-header="お知らせ削除" confirm-message="このお知らせを削除します。よろしいですか？" >
+							<span class="add-on entypo-trash icon-l"></span>削除
+						</a>
+						<a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+					</div>
+				</div>
+			</script>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,173 @@
+.wrap {
+  background-color: #fff;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+}
+/* .wrap.unread {
+  background-color: rgba(218, 38, 71, 0.04);
+} */
+
+.heading {
+  color: #fff;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 10px 1rem;
+}
+.heading:hover {
+  color: #fff;
+}
+
+.wrap.recruitment .heading {
+  background-color: #56b8b8;
+}
+.wrap.nominate .heading {
+  background-color: #fdb650;
+}
+
+.label {
+  height: 24px;
+  margin-right: 0.5rem;
+  padding: 0 calc(0.5rem - 1px);
+  background-color: #fff;
+  border: 1px solid;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  line-height: 1;
+}
+.wrap.recruitment .label {
+  color: #56b8b8;
+  border-color: #56b8b8;
+}
+.wrap.nominate .label {
+  color: #fdb650;
+  border-color: #fdb650;
+}
+.jobName {
+  font-size: 0.875rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80%;
+}
+
+.contentContainer {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+}
+.messageImage {
+  width: 133px;
+  height: 133px;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+
+.textContainer {
+  width: calc(100% - 133px);
+}
+
+.textBlock {
+  padding: 10px 10px 10px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.messageItemHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.messageItemLabel {
+  height: 24px;
+  padding: 0 0.5rem;
+  border: 1px solid #858b94;
+  border-radius: 4px;
+  color: #858b94;
+  background-color: #fff;
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  line-height: 1;
+}
+.messageItemDate {
+  padding-left: 1.25rem;
+  color: #6b6b6b;
+  display: inline-block;
+  font-size: 0.75rem;
+  line-height: 1;
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  pointer-events: none;
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  width: 11px;
+  height: 11px;
+  background-color: #da2647;
+  border-radius: 50%;
+  visibility: hidden;
+}
+.unread .dot {
+  visibility: visible;
+}
+
+.unread {
+  background-color: rgba(218, 38, 71, 0.04);
+}
+
+.messageText {
+  color: #a8a8a8;
+  font-size: 0.8rem;
+}
+
+.detail {
+  margin-left: auto;
+  padding: 0 10px 10px 0;
+}
+
+.detailBtn {
+  color: #f28300;
+  border: 1px solid #f28300;
+  border-radius: 3px;
+  display: inline-block;
+  margin-left: auto;
+  padding: 5px 7px;
+  font-size: 12px;
+}
+
+.orange {
+  color: #fff;
+  background-color: #fdb650;
+  border-color: #fdb650;
+}
+
+.green {
+  background-color: #56b8b8;
+  border-color: #56b8b8;
+  color: #fff;
+}
+
+.gray {
+  background-color: #e5e8ec;
+  border-color: #e5e8ec;
+  color: #fff;
+}
+
+@media (max-width: 768px) {
+  .messageImage {
+    width: 64px;
+    height: 64px;
+  }
+  .textContainer {
+    width: calc(100% - 64px);
+  }
+}

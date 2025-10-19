@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{model/common/layout}" th:with="active='setting'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/setting-invalid.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='SettingInvalidController as ctrl' th:attr="ng-init='ctrl.auth='+${auth}+';ctrl.exit='+${exit}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+			<th:block th:include="model/setting/invalid_confirm_modal :: invalid_confirm_modal" />
+			<th:block th:include="model/modal :: cast_modal" />
+			<div class="area-all invalid">
+
+				<header class="area-header-invalid">
+					<div class="area-header-invalid__inner" ng-controller="NavigationController as nav">
+						<a href="javascript:void(0);" class="area-header-invalid__back" ng-click="nav.back()">退会申請</a>
+					</div>
+				</header><!-- area-header-invalid -->
+
+				<div class="area-wrap">
+					<p class="invalid-alert">退会申請の前に必ずご確認ください</p>
+					<div class="invalid-box">
+						<div class="invalid-box__inner" style="font-size: 12.8px">
+							<p class="invalid-box__text">
+								合格した全てのオファーの出演終了予定日を過ぎており、</br>
+								合格した全てのオファーに対して、完了報告をした時点で、退会が可能となります。</br></br>
+								<strong>出演履歴のすべてのオファーに対し「完了報告」を行ってください。</strong><br />
+								<div class="invalid-help">
+									<a href="/cast/history/" class="invalid-help__link" target="_blank">出演履歴はこちら</a>
+								</div>
+								<br />報酬のお支払いをご希望される場合は、報酬振込口座を正しく設定してください。<br /><br />
+								<strong>＜報酬のお支払いについて＞</strong><br />
+								※本名と口座名義が異なる場合はお振込ができません<br />※ご住所のご登録・不備がない場合はお振込ができません<br />※その他口座情報に不備がある場合はお振込ができません
+							</p>
+						</div>
+					</div><!-- invalid-box -->
+
+					<div class="invalid-bnr"><a href="javascript:void(0);" class="invalid-bnr__btn btn_orange" ng-class="{disabled : !ctrl.exit}" ng-click="ctrl.openInvalidConfirmModal(ctrl.auth)">退会申請</a></div>
+					<div class="invalid-help"><a href="https://cast-guide.cloudcasting.jp/" class="invalid-help__link" target="_blank">お困りの場合はこちら</a></div>
+				</div><!-- area-wrap -->
+
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

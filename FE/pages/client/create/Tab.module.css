@@ -1,0 +1,83 @@
+.tabList {
+  width: 100%;
+  margin: 0 auto;
+  color: #48485a;
+  display: flex;
+  font-size: 16px;
+  text-align: center;
+  flex-direction: row;
+  justify-content: space-between;
+  background-color: #f6f6f9;
+}
+
+.tabItem {
+  background-color: #e5e8ec;
+  width: 23%;
+  position: relative;
+  border-bottom-right-radius: 0px;
+  border-bottom-left-radius: 0px;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+.tabItem.active {
+  border: solid 2px #51b8b9;
+  color: #48485a;
+  background-color: #fff;
+  font-weight: bold;
+  box-shadow: 1px -3px 10px 0px rgba(0, 0, 0, 0.1);;
+}
+
+.tabItem.active::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  bottom: -10px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-color: #fff;
+}
+
+.tabButton {
+  cursor: pointer;
+  width: 100%;
+  display: inline-block;
+}
+
+.tabButtonText {
+  margin-top: 11px;
+}
+
+.label {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: #48485a;
+}
+
+.subLabel {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: center;
+  color: #48485a;
+}
+
+@media (max-width: 425px) {
+  .subLabel {
+    font-size: 11px;
+  }
+  .label {
+    font-size: 14px;
+  }
+}

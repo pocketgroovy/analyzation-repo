@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>モーダル　一括送信メッセージ｜プロダクション機能</title>
+		<link rel="stylesheet" href="/css/enterprise/style.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+	</head>
+	<body>
+		<th:block th:fragment="message-send-group">
+			<link rel="stylesheet" href="/css/enterprise/modal_message_groupsend.css" />
+			<script type="text/ng-template" id="message-send-group">
+				<div class="area-modal area-modal--nopadding">
+					<div class="area-modalmessage">
+						<div class="area-modal__head">      
+							<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+							<h2 class="area-messagearea__h">一括送信メッセージ</h2>
+						</div>
+						<div class="prt-groupsendoption">
+							<div class="prt-groupsendoption__row" ng-init="ctrl.init()">
+								<h3 class="prt-groupsendoption__h">対象者の選定</h3>
+								<div class="prt-groupsendoption__content">
+									<ul class="prt-formcheckboxs prt-formcheckboxs--default">
+										<li class="prt-formcheckboxs__item">
+											<input id="tag_all" type="checkbox" ng-click="ctrl.selectAll()" ng-model="ctrl.selectedAll" />
+											<label for="tag_all">全員</label>
+										</li>
+									</ul><!-- .prt-formcheckboxs -->
+									<ul class="prt-formcheckboxs prt-formcheckboxs--default">
+										<li class="prt-formcheckboxs__item" ng-repeat="tag in ctrl.tags">
+											<input id="tag_{{tag.id}}" type="checkbox" ng-click="ctrl.selectTag()" ng-model="ctrl.selectedTags[tag.id]" />
+											<label for="tag_{{tag.id}}">{{tag.label}}</label>
+										</li>
+									</ul><!-- .prt-formcheckboxs -->
+								</div>
+							</div>
+							<div class="prt-groupsendoption__row">
+								<h3 class="prt-groupsendoption__h">プロフィールコード</h3>
+								<div class="prt-groupsendoption__content">
+									<textarea class="prt-groupsendoption__code" placeholder="ABCDEFGHIJK,LMNOPQR,STUVWXYZ" ng-model="ctrl.profileCodes" ></textarea>
+								</div>
+							</div>
+						</div><!-- .prt-groupsendoption -->
+
+						<form class="area-messageinput modal_message area-messageinput--message" name="mesForm">
+							<div class="prt-messageinputbnrs prt-messageinputbnrs__flex">
+								<ul class="prt-messageinputbnrs prt-messageinputbnrs--message">
+									<p class="area-messageinput__caption area-messageinput__caption--top">最大ファイルサイズは{{ctrl.maxFileSize}}MBです</p>
+									<li class="prt-messageinputbnrs__item prt-messageinputbnrs__item--file">
+										<bootstrap-file-field ng-model="ctrl.tmp.img" style="padding:0px !important;" max-size="{{ctrl.maxFileSize * 1024 * 1024}}" content-types="jpeg,jpg,gif,png,pdf,application/pdf" name="picture" preview="preview" for="picture" onclick="">
+											<a href="javascript:void(0);" class="prt-messageinputbnrs__bnr prt-messageinputbnrs__bnr--w150">
+												<span class="prt-messageinputbnrs__btn">ファイルを送る</span>
+											</a>
+											<input type="file" id="picture" style="display:none;" onchange="$('#upload_img').text($(this).val())" />
+										</bootstrap-file-field>
+										<!--/* ファイルパス表示 */-->
+										<div class="prt-messageinputbnrs__uppedimg--message" ng-class="{'prt-messageinputbnrs__uppedimg' : ctrl.tmp.img != null}">
+											<p ng-show="ctrl.tmp.img" id="upload_img" style="display: inline-block; margin: 0;"></p>
+											<a ng-if="ctrl.tmp.img" ng-click="ctrl.removeImage()" class="prt-messageinputbnrs__uppedimg__close"></a>
+											<p class="prt-messageinputbnrs__uppedimg--alert" ng-if="mesForm.picture.$error.maxSize &amp;&amp; ctrl.tmp.img">※最大ファイルサイズを超えています</p>
+											<p class="prt-messageinputbnrs__uppedimg--alert" ng-if="mesForm.picture.$error.contentTypes &amp;&amp; ctrl.tmp.img">※許可されていないファイルタイプです</p>
+										</div>
+									</li>
+									<li class="prt-messageinputbnrs__item">
+										<a href="javascript:void(0);" class="message-input__item1__input aiueo message-input__item1__input--relative">
+											<input id="urlArea" type="text" placeholder="リンクURLを入力" style="display: none;" ng-model="ctrl.tmp.messageUrl" ng-keypress="ctrl.addUrlMessage($event.keyCode)" />
+										</a>
+										<a id="urlAreaInsert" style="display: none;" href="javascript:void(0);" class="message-input__item1__input--btn" ng-click="ctrl.addUrlMessage(13)">挿入</a>
+									</li>
+								</ul><!-- .prt-messageinputbnrs -->
+
+								<div class="area-messageinput__template area-messageinput__template--message">
+									<div class="area-messageinput__template__link">
+										<a href="/enterprise/setting#link-message" class="area-messageinput__template__link__setting">テンプレートの編集はこちら</a>
+									</div>
+									<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w340 pc">
+										<select id="" name="" ng-model="ctrl.tmp.template" ng-options="template.template as template.title for template in ctrl.templates" ng-change="ctrl.selectTemplate()" ng-init="ctrl.template = null" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" tabindex="1" >
+											<option value="">メッセージテンプレートを選択してください</option>
+										</select>
+									</label>
+									<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w100 sp">
+										<select id="" name="" ng-model="ctrl.tmp.template" ng-options="template.template as template.title for template in ctrl.templates" ng-change="ctrl.selectTemplate()" ng-init="ctrl.template = null" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" tabindex="1" >
+											<option value="">メッセージテンプレートを選択</option>
+										</select>
+									</label>
+								</div>
+							</div>
+
+							<div class="area-messageinput__textarea">
+								<textarea ng-model="ctrl.sendMessage" required="required" eb-caret="ctrl.messageCaret" placeholder="メッセージを入力してください"></textarea>
+							</div>
+							<div class="area-messageinput__submit" ng-class="{'area-messageinput__submit--disabled' : !((ctrl.sendMessage.length > 0 || (ctrl.tmp.img != null &amp;&amp; !mesForm.picture.$error.maxSize &amp;&amp; !mesForm.picture.$error.contentTypes)) &amp;&amp; (ctrl.selectedAll || ctrl.hasTag() || ctrl.profileCodes.length > 0))}">
+								<input type="button" value="送信する" ng-click="ctrl.send()" />
+							</div>
+						</form><!-- .area-messageinput -->
+					</div><!-- .area-modalmessage -->
+				</div><!-- .area-modal -->
+			<!--/*</div>*/-->
+			</script>
+		</th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{common/layout}"
+  th:with="active='popupNotification'"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1.0,user-scalable=no"
+    />
+    <title>CLOUDCASTING</title>
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link
+      rel="stylesheet"
+      th:href="@{/css/admin/popup/list_popup.css(v=${@environment.getProperty('content.version')})}"
+    />
+    <link
+      rel="stylesheet"
+      th:href="@{/css/admin/popup/create_popup.css(v=${@environment.getProperty('content.version')})}"
+    />
+    <meta name="Description" content="" />
+    <meta name="Keywords" content="" />
+  </head>
+
+  <body
+    ng-controller="PopupNotificationListController as ctrl"
+    th:attr="ng-init='ctrl.page='+${page}"
+  >
+    <article layout:fragment="contents" class="main" id="layout">
+      <th:block
+        th:include="admin/popup_notification/popup_notification_create_modal :: create_modal"
+      />
+      <th:block
+        th:include="admin/popup_notification/popup_notification_edit_modal :: edit_modal"
+      />
+
+      <header>
+        <span class="entypo-folder icon-ll"></span> キャストポップアップ告知
+      </header>
+
+      <div class="block">
+        <form name="myForm" ng-submit="ctrl.search()">
+          <div class="block">
+            <section class="form page-header">
+              <a class="btn btn-pink create-button" ng-click="ctrl.create()"
+                >新規登録</a
+              >
+              <div class="total-count">
+                登録数：{{ctrl.page.totalElements}} <span>件</span>
+              </div>
+            </section>
+          </div>
+        </form>
+        <div class="content-erea-all">
+          <table class="table table-striped">
+            <tbody>
+              <tr>
+                <th class="text-left title" style="padding-left: 30px !important;">タイトル</th>
+                <th class="text-left status" style="text-align: center;">ステータス</th>
+                <th class="text-left edit">編集</th>
+              </tr>
+              <tr
+                ng-repeat="popupNotification in ctrl.page.content"
+                class="row-item"
+              >
+                <td ng-class="{bgjob:count(popupNotification)}" class="title" style="padding-left: 30px !important;">
+                  {{popupNotification.title}}
+                </td>
+                <td ng-class="{bgjob:count(popupNotification)}" class="status" style="text-align: center;">
+                  {{popupNotification.publicState == 1 ? "公開中" : ""}}
+                </td>
+                <td ng-class="{bgjob:count(popupNotification)}" class="edit">
+                  <div
+                    class="btn btn-pink btn-edit"
+                    ng-click="ctrl.edit(popupNotification.id)"
+                    >編集</div
+                  >
+                </td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="tac">
+            <pagination
+              th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+              total-items="ctrl.page.totalElements"
+              items-per-page="ctrl.page.size"
+              boundary-links="true"
+              class="pagination-sm"
+              ng-model="ctrl.page.number"
+              ng-change="ctrl.load()"
+              ng-show="ctrl.page.totalPages >= 1"
+              previous-text="&lsaquo;"
+              next-text="&rsaquo;"
+              first-text="&laquo;"
+              last-text="&raquo;"
+            ></pagination>
+          </div>
+        </div>
+      </div>
+    </article>
+  </body>
+</html>

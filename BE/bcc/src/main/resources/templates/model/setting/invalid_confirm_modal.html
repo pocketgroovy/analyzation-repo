@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <link rel="stylesheet" href="/Users/nagano/try/my_settings/data/CloudCasting/bcc/src/main/resources/static/css/model/default.css" />
+    <div th:fragment="invalid_confirm_modal">
+      <script type="text/ng-template" id="invalid_confirm_modal">
+        <div class="modal-bg">
+          <div class="modal-box">
+            <a href="javascript:void(0);" class="modal-box__close" ng-click="ctrl.dismiss()"></a>
+            <p class="modal-box__catch">退会します。<br />
+                本当によろしいですか？
+            </p>
+            <p class="modal-box__text">全てのデータが削除され、ログイン出来なくなります</p>
+            <div class="modal-box__yorn">
+              <a href="javascript:void(0);" class="modal-box__yorn__y" ng-click="ctrl.invalid()">はい</a>
+              <a href="javascript:void(0);" class="modal-box__yorn__n" ng-click="ctrl.dismiss()">いいえ</a>
+            </div>
+          </div>
+        </div>
+      </script>
+    </div>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+        (function () {
+            var tagjs = document.createElement("script");
+            var s = document.getElementsByTagName("script")[0];
+            tagjs.async = true;
+            tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+            s.parentNode.insertBefore(tagjs, s);
+        }());
+    </script>
+    <noscript>
+      <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

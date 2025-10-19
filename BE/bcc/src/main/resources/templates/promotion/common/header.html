@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+<header class="area-header" th:fragment="header">
+    <div class="area-header__frame pc" >
+        <a href="javascript:void(0);" ng-click="ctrl.changePage('/')"><img src="/images/client/degital/logo_2x.png" alt="" class="area-header__frame__logo" /></a>
+        <ul class="area-header__frame__list">
+            <li class="area-header__frame__list__item">
+                <p class="area-header__frame__list_t">このサイトを<br/>シェアする</p>
+            </li>
+            <li class="area-header__frame__list__item">
+                <div class="fb-share-button" data-href="https://cloudcasting.jp/promotion/{{ctrl.code}}" data-layout="button"></div>
+                <a ng-click="ctrl.sharefacebook()"><img src="/images/client/degital/icon-sns-fb_2x.png" /></a>
+            </li>
+            <li class="area-header__frame__list__item ">
+                <a href="https://twitter.com/share" data-url="" target="_blank"><img src="/images/client/degital/icon-sns-tw_2x.png" /></a>
+            </li>
+            <li class="area-header__frame__list__item">
+                <a href="https://social-plugins.line.me/lineit/share?url=https://cloudcasting.jp/promotion/{{ctrl.code}}" target="_blank"><img src="/images/client/degital/icon-sns-line_2x.png" /></a>
+            </li>
+            <li class="area-header__frame__list__item login">
+                <a href="javascript:void(0);" ng-click="ctrl.checkOfferToScroll();"><span>ログイン/新規登録</span></a>
+            </li>
+            <li class="area-header__frame__list__item contact">
+                <a href="/contact/" target="_blank"><span>お問い合わせ</span></a>
+            </li>
+        </ul>
+    </div>
+    <div class="area-header__frame sp" >
+        <a href="javascript:void(0);" ng-click="ctrl.changePage('/')"><img src="/images/client/degital/logo_2x.png" alt="" class="area-header__logo"  /></a>
+        <a class="area-header__login" href="javascript:void(0);" ng-click="ctrl.changePage('/client/login-form')">ログイン</a>
+    </div>
+</header><!-- area-header -->
+
+</html>

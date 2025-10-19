@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="subscriber_detail_modal">
+<script type="text/ng-template" id="subscriber_detail_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header" ng-if="ctrl.subscriber.subscriberId">応募者詳細</div>
+    <div class="modal-header" ng-if="!ctrl.subscriber.subscriberId">オファー詳細</div>
+    <section class="modal-body form">
+        <section>
+            <div>案件名</div>
+            <div class="insertBreakLine">{{ctrl.subscriber.jobName}}</div>
+            <div></div>
+        </section>
+        <section>
+            <div>プロフィールコード</div>
+            <div><a href="javascript:void(0);" ng-click="ctrl.changeProfilePage(ctrl.subscriber.profileCode)" target="_blank">{{ctrl.subscriber.profileCode}}</a></div>
+            <div></div>
+        </section>
+        <section>
+            <div ng-if="ctrl.subscriber.subscriberId">応募者ステータス</div>
+            <div ng-if="!ctrl.subscriber.subscriberId">オファーステータス</div>
+            <div ng-if="ctrl.subscriber.subscriberId">{{ctrl.subscriberStatus[ctrl.subscriber.subscriberStatus]}}</div>
+            <div ng-if="!ctrl.subscriber.subscriberId">{{ctrl.offerStatus[ctrl.subscriber.subscriberStatus]}}</div>
+            <div></div>
+        </section>
+        <section>
+            <div>キャスト名</div>
+            <div>{{ctrl.subscriber.nickname}}</div>
+            <div></div>
+        </section>
+        <section ng-if="ctrl.subscriber.genretags.length != 0" ng-show="ctrl.subscriber.genretags != null">
+			<div>ジャンルタグ</div>
+			<div id="genreTagErea">
+            <ul>
+                <li ng-repeat="modelGenreTags in ctrl.subscriber.genretags">{{modelGenreTags.name}}</li>
+            </ul>
+			</div>
+        </section>
+        <section>
+            <div>年齢</div>
+            <div ng-if="ctrl.subscriber.age">{{ctrl.subscriber.age}} 歳</div>
+			<div ng-if="!ctrl.subscriber.age">--- </div>
+            <div></div>
+        </section>
+        <section ng-show="ctrl.subscriber.height">
+            <div>身長</div>
+            <div>{{ctrl.subscriber.height}} cm</div>
+            <div></div>
+        </section>
+        <section>
+            <div>プロフィール写真</div>
+            <div><img ng-show="ctrl.subscriber.imagePath" ng-src="{{ctrl.subscriber.imagePath}}" class="detail-image" />
+            <img ng-show="!ctrl.subscriber.imagePath" src="/images/no-image.png" class="detail-image" /></div>
+            <div></div>
+        </section>
+        <section ng-show="ctrl.subscriber.picture1">
+            <div>写真1</div>
+            <div><img ng-src="/uploaded/subscriber/{{ctrl.subscriber.id}}/{{ctrl.subscriber.picture1}}" class="detail-image" /></div>
+            <div></div>
+        </section>
+        <section ng-show="ctrl.subscriber.picture2">
+            <div>写真2</div>
+            <div><img ng-src="/uploaded/subscriber/{{ctrl.subscriber.id}}/{{ctrl.subscriber.picture2}}" class="detail-image" /></div>
+            <div></div>
+        </section>
+        <section ng-if="ctrl.subscriber.subscriberId">
+            <div>自由質問項目1回答</div>
+            <div>{{ctrl.subscriber.freeAnswer1}}</div>
+            <div></div>
+        </section>
+        <section ng-if="ctrl.subscriber.subscriberId">
+            <div>自由質問項目2回答</div>
+            <div>{{ctrl.subscriber.freeAnswer2}}</div>
+            <div></div>
+        </section>
+        <section ng-if="ctrl.subscriber.subscriberId">
+            <div>自由質問項目3回答</div>
+            <div>{{ctrl.subscriber.freeAnswer3}}</div>
+            <div></div>
+        </section>
+        <section ng-if="ctrl.subscriber.subscriberId">
+            <div>自由質問項目4回答</div>
+            <div>{{ctrl.subscriber.freeAnswer4}}</div>
+            <div></div>
+        </section>
+        <section ng-if="ctrl.subscriber.subscriberId">
+            <div>自由質問項目5回答</div>
+            <div>{{ctrl.subscriber.freeAnswer5}}</div>
+            <div></div>
+        </section>
+        <section ng-if="ctrl.subscriber.myAppeal">
+            <div>自己PR</div>
+            <div>{{ctrl.subscriber.myAppeal}}</div>
+            <div></div>
+        </section>
+        <div ng-repeat="addFee in ctrl.addFee">
+            <section style="display: table;margin: 0;padding: 0;table-layout: fixed;width: 100%;border-bottom: dotted 1px #ddd;">
+                <div style="display: table-cell;vertical-align: middle;position: relative;padding: 20px;">増額報酬{{$index + 1}}</div>
+                <div style="display: table-cell;vertical-align: middle;position: relative;padding: 20px;" ng-if="addFee.increaseFlag">{{addFee.addFee | number}}円</div>
+                <div style="display: table-cell;vertical-align: middle;position: relative;padding: 20px;" ng-if="!addFee.increaseFlag">{{addFee.addFee * -1 | number}}円</div>
+                <div></div>
+            </section>
+            <section style="display: table;margin: 0;padding: 0;table-layout: fixed;width: 100%;border-bottom: dotted 1px #ddd;">
+                <div style="display: table-cell;vertical-align: middle;position: relative;padding: 20px;">増額条件{{$index + 1}}</div>
+                <div style="display: table-cell;vertical-align: middle;position: relative;padding: 20px;white-space:pre-wrap;">{{addFee.increaseCondition}}</div>
+                <div></div>
+            </section>
+        </div>
+        <section ng-if="ctrl.subscriber.subscriberId">
+            <div><p>メモ</p></div>
+            <div>
+                <p>選考ステータスの状況等をメモしておけます。モデルからは見えません</p>
+            <textarea ng-model="ctrl.subscriber.subscriberStatusText" style="width: 100%; height: 100%;"
+                       th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Subscriber).STATUS_TEXT_MAX_LENGTH}"></textarea>
+            </div>
+        </section>
+        <section ng-if="ctrl.subscriber.subscriberId">
+            <div>合否ステータス</div>
+            <div ng-if="ctrl.subscriber.subscriberStatus == 0">
+              <a href="javascript:void(0);" ng-click="ctrl.openDecisionModal(ctrl.subscriber)"><img th:src="@{/images/client/btn_judge.png}" alt="応募者を判定する" /></a>
+            </div>
+            <div class="c" ng-if="ctrl.subscriber.subscriberStatus == 3">
+              <a href="javascript:void(0);" ng-click="ctrl.openDecisionModal(ctrl.subscriber)"><img th:src="@{/images/client/btn_again.png}" alt="検討中時の判定をする" /></a>
+            </div>
+            <div ng-if="ctrl.subscriber.subscriberStatus != 0  &amp;&amp; ctrl.subscriber.subscriberStatus != 3" class="ssStatusCheckText" style="text-align: left;">
+              <span ng-if="ctrl.subscriber.subscriberStatus == 2" class="subscriber-status-type2">合格</span>
+              <!--<span ng-if="ctrl.subscriber.subscriberStatus == 3" class="subscriber-status-type3">検討中</span>-->
+              <span ng-if="ctrl.subscriber.subscriberStatus == 4" class="subscriber-status-type4">不合格</span>
+              <span ng-if="ctrl.subscriber.subscriberStatus == 2 &amp;&amp; ctrl.subscriber.job.clientAccountType != 1 &amp;&amp; ctrl.subscriber.settlementStatus == 0" class="subscriber-status-type3">合否確定待ち</span>
+              <span ng-if="ctrl.subscriber.subscriberStatus == 2 &amp;&amp; ctrl.subscriber.job.clientAccountType == 1 &amp;&amp; ctrl.subscriber.settlementStatus == 0" class="subscriber-settlement-type0">決済待ち</span>
+              <span ng-if="ctrl.subscriber.subscriberStatus == 2 &amp;&amp; ctrl.subscriber.settlementStatus == 1" class="subscriber-status-type3">決済完了</span>
+              <span ng-if="ctrl.subscriber.subscriberStatus == 2 &amp;&amp; ctrl.subscriber.settlementStatus == 2" class="subscriber-settlement-type1">合否確定完了</span>
+            </div>
+        </section>
+    </section>
+    <div class="modal-footer">
+        <a class="btn btn-green" ng-if="ctrl.subscriber.subscriberId" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()"
+                confirm-header="ステータスコメント変更"
+                confirm-message="「{{ctrl.subscriber.subscriberStatusText}}」に設定します。よろしいですか？" >
+            <span class="add-on entypo-upload-cloud icon-l"></span> 変更
+        </a>
+        <a class="btn btn-white" ng-if="ctrl.subscriber.subscriberId" bootstrap-confirm="ctrl.dismiss()"
+                confirm-header="ステータスコメント変更"
+                confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+        </a>
+        <a class="btn btn-white" ng-if="!ctrl.subscriber.subscriberId" ng-click="ctrl.close()"  >戻る
+        </a>
+    </div>
+</form>
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

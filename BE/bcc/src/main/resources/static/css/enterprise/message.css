@@ -1,0 +1,296 @@
+@charset "UTF-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/enterprise/message-client
+   https://cloudcasting.jp/enterprise/message-cast
+   https://cloudcasting.jp/enterprise/message-offer */
+
+.prt-castmessageresultlist {
+  border: 1px solid #d0dadb; }
+  .prt-castmessageresultlist__item--unread {
+    background-color: #eef5f7; }
+  .prt-castmessageresultlist__item + .prt-castmessageresultlist__item {
+    border-top: 1px solid #d0dadb; }
+
+.prt-castmessagelist {
+  display: flex;
+  justify-content: space-between; }
+  .prt-castmessagelist__col1 {
+    padding: 1rem 1.6rem;
+    display: flex;
+    align-items: center;
+    flex-grow: 1; }
+  .prt-castmessagelist__col2 {
+    padding: 1rem 1.6rem;
+    display: flex;
+    align-items: center; }
+  .prt-castmessagelist__thumb {
+    width: 84px;
+    height: 84px;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    border-radius: 50%; }
+  .prt-castmessagelist__content {
+    width: calc(100% - 84px);
+    padding-left: 2.4rem; }
+  .prt-castmessagelist__title {
+    margin-bottom: 2rem;
+    font-size: 1.2rem; }
+  .prt-castmessagelist__name {
+    margin-right: .5rem;
+    display: inline-block;
+    font-size: 1.6rem;
+    font-weight: bold;
+    word-break: break-all; }
+  .prt-castmessagelist__date {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1; }
+  .prt-castmessagelist__indextext {
+    padding-left: 2.8rem;
+    background: url('/images/enterprise/icon_message_blue.png') no-repeat left center;
+    color: #1faede;
+    font-size: 1.2rem;
+    line-height: 20px; }
+
+.prt-messageresultlist {
+  border-bottom: 1px solid #d0dadb;
+  border-left: 1px solid #d0dadb;
+  border-right: 1px solid #d0dadb;
+  font-size: 1.2rem; }
+  .prt-messageresultlist__item {
+    position: relative; }
+    .prt-messageresultlist__item--select {
+      background-color: #eef5f7; }
+    .prt-messageresultlist__item--unread {
+      background-color: #eef5f7; }
+    .prt-messageresultlist__item--head {
+      background-color: #f5f3ef !important;
+      text-align: center;
+      border-top: 1px solid #d0dadb; }
+      .prt-messageresultlist__item--head * {font-weight: bold; }
+      .prt-messageresultlist__item--head .prt-messagelist__col1,
+      .prt-messageresultlist__item--head .prt-messagelist__col2 {
+        display: block; }
+    .prt-messageresultlist__item + .prt-messageresultlist__item {
+      border-top: 1px solid #d0dadb; }
+
+.prt-messagelist {
+  display: flex; }
+  .prt-messagelist__col1 {
+    width: 50%;
+    padding: 1rem 1.4rem;
+    display: flex;
+    align-items: center; }
+  .prt-messagelist__col2 {
+    width: 50%;
+    padding: 1rem 1.4rem;
+    border-left: 1px solid #d0dadb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; }
+  .prt-messagelist__inner {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; }
+  .prt-messagelist__thumb {
+    width: 42px;
+    height: 42px;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    border-radius: 50%; }
+  .prt-messagelist__content {
+    width: calc(100% - 42px);
+    padding-left: 1rem; }
+  .prt-messagelist__status {
+    margin-bottom: .6rem;
+    padding: .4rem .8rem;
+    display: inline-block;
+    font-size: 1rem;
+    line-height: 1;
+    text-align: center;
+    border-radius: 2px; }
+    .prt-messagelist__status--red {
+      background-color: #fce5cd;
+      color: #555; }
+    .prt-messagelist__status--green {
+      background-color: #d4eeb8;
+      color: #555;
+      font-weight: bold; }
+    .prt-messagelist__status--gray {
+      background-color: #d3d8dc;
+      color: #fff;
+      font-weight: bold; }
+  .prt-messagelist__title {
+    margin-bottom: .6rem;
+    font-size: 1.2rem; }
+  .prt-messagelist__name {
+    margin-right: .5rem;
+    display: inline-block;
+    font-size: 1.6rem;
+    font-weight: bold;
+    word-break: break-all; }
+
+.prt-messageoffer {
+  padding: 1rem 0 1rem 1rem;
+  background-color: #fff;
+  border: 1px solid #d0dadb;
+  display: flex;
+  align-items: center;
+  position: relative; }
+  .prt-messageoffer::before {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; right: 0;
+    width: 40px;
+    z-index: 1;
+    background: linear-gradient(to right, rgba(255,255,255,0), rgba(255,255,255,1)); }
+  .prt-messageoffer__label {
+    min-width: 40px;
+    padding: .4rem .8rem;
+    border-radius: 2px;
+    color: #fff;
+    font-size: 1rem;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap; }
+    .prt-messageoffer__label--boshu {
+      background-color: #56b8b8; }
+    .prt-messageoffer__label--shimei {
+      background-color: #fdb650; }
+  .prt-messageoffer__title {
+    max-width: calc(100% - 40px);
+    padding-left: .8rem;
+    overflow: hidden;
+    position: relative;
+    text-decoration: underline;
+    white-space: nowrap; }
+
+.prt-messageindex {
+  position: relative; }
+  .prt-messageindex__date {
+    margin: 0 0 .7rem 3rem;
+    color: #333;
+    font-size: 1rem;
+    line-height: 1; }
+  .prt-messageindex__title {
+    padding: .5rem 1rem .5rem 3rem;
+    background: url('/images/enterprise/icon_message_blue.png') no-repeat left center/2rem auto;
+    color: #1faede; }
+
+.prt-messagehead {
+  max-width: 1100px;
+  margin: 0 auto 3rem; }
+  .prt-messagehead__caption {
+    margin-bottom: 2.4rem;
+    font-size: 1.2rem;
+    line-height: 1.67;
+    text-align: center; }
+    .prt-messagehead__caption__link {
+      color: #1faede;
+      text-decoration: underline; }
+      .prt-messagehead__caption__link:hover {
+        color: #1faede;
+        opacity: .8; }
+
+.prt-messagebtn {
+  color: #fff;
+  font-size: 1.2rem;
+  line-height: 1;
+  text-align: center;
+  position: relative; }
+  .prt-messagebtn__btn {
+    min-width: 96px;
+    padding: 1.2rem;
+    background-color: #1faede;
+    border-radius: 3px;
+    display: block;
+    position: relative; }
+    .prt-messagebtn__btn:hover {opacity: .8; }
+  .prt-messagebtn__num {
+    position: absolute;
+    top: 0; right: 0;
+    transform: translate(50%, -50%);
+    width: 18px;
+    height: 18px;
+    background-color: #d0021b;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .prt-castmessageresultlist {
+    margin-top: 2rem;
+    border: none; }
+    .prt-castmessageresultlist__item {
+      border: 1px solid #d0dadb; }
+    .prt-castmessageresultlist__item + .prt-castmessageresultlist__item {
+      margin-top: 1rem; }
+
+  .prt-castmessagelist {
+    flex-wrap: wrap; }
+    .prt-castmessagelist__col1 {
+      padding: 1rem 1.4rem; }
+    .prt-castmessagelist__col2 {
+      width: 100%;
+      justify-content: center; }
+    .prt-castmessagelist__col2__l {
+      width: calc(100% - 106px);
+      margin-right: 1rem;
+      padding: 0; }
+    .prt-castmessagelist__content {
+      padding-left: 1.4rem; }
+    .prt-castmessagelist__inner {
+      border-top: 1px solid #d0dadb;
+      display: flex;
+      width: 100%;
+      padding-top: 1.4rem; }
+
+  .prt-messageresultlist {
+    border-top: 1px solid #d0dadb;
+    margin-top: 1rem; }
+    .prt-messageresultlist__item--head {
+      border-top: none; }
+
+  .prt-messagelist {
+    flex-wrap: wrap; }
+    .prt-messagelist__col1,
+    .prt-messagelist__col2 {
+      width: 100%; }
+    .prt-messagelist__col2 {
+      flex-wrap: wrap;
+      border-left: none; }
+    .prt-messagelist__inner {
+      border-top: 1px solid #d0dadb;
+      padding-top: 1rem;
+      align-items: flex-end; }
+
+  .prt-messageindex {
+    width: calc(100% - 106px);
+    margin-right: 1rem; }
+    .prt-messageindex__title {
+      padding: .5rem 0 .5rem 2.8rem; }
+    .prt-messageindex__date {
+      margin: 0 0 .5rem 0; }
+
+  .prt-messagehead__caption {
+    font-size: 1.4rem; }
+
+  .prt-messagebtn {
+    width: 96px;
+    margin: 1rem auto 0; }
+
+}

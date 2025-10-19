@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+  <title>マイナンバー申請フォーム</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="robots" content="noindex" />
+  <meta name="googlebot" content="noindex" />
+
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/3.1.1/css/bootstrap.min.css}" />
+  <link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+  <link rel="stylesheet" th:href="@{/css/common/entypo.css(v=${@environment.getProperty('content.version')})}" />
+  <link rel="stylesheet" th:href="@{/css/my_number/style.css}" />
+
+  <!-- external.js -->
+  <script th:src="@{/webjars/underscorejs/1.8.3/underscore.js}"></script>
+  <script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+  <script th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"></script>
+  <script th:src="@{/webjars/angular-route/1.8.0/angular-route.js}"></script>
+  <script th:src="@{/webjars/angular-ui-bootstrap/0.13.3/ui-bootstrap-tpls.js}"></script>
+  <script th:src="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.js}"></script>
+  <script th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"></script>
+  <script th:src="@{/webjars/angular-animate/1.8.0/angular-animate.js}"></script>
+  <script th:src="@{/webjars/angular-sanitize/1.8.0/angular-sanitize.js}"></script>
+  <script th:src="@{/webjars/momentjs/2.10.6/moment.js}"></script>
+  <script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+  <script type="text/javascript" th:src="@{/js/angular-rateit/dist/ng-rateit.js}"></script>
+
+  <script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+  <script type="text/javascript" th:src="@{/js/client/plugins/bxslider/js/jquery.bxslider.js}"></script>
+  <script type="text/javascript" th:src="@{/js/client/plugins/imgliquid/imgLiquid-min.js}"></script>
+  <script type="text/javascript" th:src="@{/js/client/plugins/select2/select2.min.js}"></script>
+  <script type="text/javascript" th:src="@{/js/client/plugins/slick/slick.min.js}"></script>
+  <script type="text/javascript" th:src="@{/js/client/plugins/magnific-popup/jquery.magnific-popup.min.js}"></script>
+  <script th:src="@{/js/jquery/jquery-common.js}"></script>
+  <script th:src="@{/webjars/angular-slick/0.1.17/dist/slick.js}"></script>
+
+  <!--/* controller */-->
+  <script th:src="@{/js/my-number/app.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/my-number/controller/my-number-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/my-number/resource/my-number-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+  <!--/* service */-->
+  <script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/common/service/modal-resolver.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/common/service/resize-image.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/common/service/check-file.js(v=${@environment.getProperty('content.version')})}"></script>
+
+  <script th:src="@{/js/common/directive/gcs-file-dropzone-my-number.js(v=${@environment.getProperty('content.version')})}"></script>
+
+  <style>
+  </style>
+
+</head>
+<body ng-controller="MynumberController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\')'">
+
+<div class="area-input" ng-show="!ctrl.isConfirm &amp;&amp; !ctrl.isComplete">
+  <div class="area-input__headnote">
+    <a class="modaldesc" href="javascript:void(0)"><span>マイナンバー確認書類及び<br />本人確認書類の組み合わせについて</span></a>
+    <a class="modaldoc" href="javascript:void(0)"><span>本人確認書類とは？</span></a>
+  </div>
+  <div class="area-desc none">
+    <span class="area-desc__close"></span>
+    <div class="area-desc__box">
+      <img src="/images/mynumber/form_menu.png" alt="" class="area-desc__img" />
+      <img src="/images/mynumber/form_a.png" alt="" class="area-desc__img" />
+      <img src="/images/mynumber/form_b.png" alt="" class="area-desc__img" />
+      <img src="/images/mynumber/form_c.png" alt="" class="area-desc__img" />
+    </div>
+  </div><!-- .area-desc -->
+
+  <div class="area-doc none">
+    <span class="area-doc__close"></span>
+    <div class="area-doc__box">
+      <img src="/images/mynumber/form_doc.png" alt="" class="area-doc__img" />
+    </div>
+  </div><!-- .area-desc -->
+
+  <form action="" class="area-form" name="mynumberForm" ng-submit="ctrl.submit(mynumberForm)" novalidate="" ng-cloak="">
+    <ul class="prt-form">
+
+      <li class="prt-form__item">
+        <div class="prt-form__th">本名<span class="required">※必須</span></div>
+        <div class="prt-form__td">
+          <input
+                  name="name"
+                  class="w480"
+                  type="text"
+                  placeholder="本名"
+                  ng-model="ctrl.data.name"
+                  ng-class="{error : (mynumberForm.name.$touched || mynumberForm.$submitted) &amp;&amp; mynumberForm.name.$error.required}"
+                  ng-required="true"
+                  ng-maxlength="100"
+          />
+        </div>
+      </li>
+
+      <li class="prt-form__item">
+        <div class="prt-form__th">
+          プロフィールコード
+          <p class="prt-form__caption">CLOUDCASTING登録キャストの方はご入力ください</p>
+        </div>
+        <div class="prt-form__td">
+          <input
+                  name="profileCode"
+                  type="text"
+                  class="w750"
+                  placeholder="プロフィールコード"
+                  ng-model="ctrl.data.profileCode"
+                  ng-maxlength="50"
+          />
+        </div>
+      </li>
+
+      <li class="prt-form__item">
+        <div class="prt-form__th">
+          マイナンバー確認書類<span class="required">※必須</span>
+          <p class="prt-form__caption">JPG/PNG/PDFのみアップロードいただけます</p>
+        </div>
+        <div class="prt-form__td">
+
+          <!--/* image1 */-->
+          <div class="prt-form__row prt-form__file" id="image_1">
+            <label for="image1" class="lp-register-up"><span>ファイル１</span></label>
+            <span
+                    id="span_image1"
+                    name="image1"
+                    gcs-file-dropzone="[image/png, image/jpeg, application/pdf]"
+                    ng-model="ctrl.data.image1"
+                    data-max-file-size="15"
+                    data-max-file-length="1"
+                    data-init-subdir=""
+                    ng-required="true"
+
+            ></span>
+          </div>
+
+          <!--/* image2 */-->
+          <div class="prt-form__row prt-form__file" id="image_2">
+            <label for="image2" class="lp-register-up"><span>ファイル２</span></label>
+            <span
+                    id="span_image2"
+                    name="image2"
+                    gcs-file-dropzone="[image/png, image/jpeg, application/pdf]"
+                    ng-model="ctrl.data.image2"
+                    data-max-file-size="15"
+                    data-max-file-length="1"
+                    data-init-subdir=""
+            ></span>
+          </div>
+
+          <!--/* image3 */-->
+          <div class="prt-form__row prt-form__file" id="image_3">
+            <label for="image3" class="lp-register-up"><span>ファイル３</span></label>
+            <span
+                    id="span_image3"
+                    name="image3"
+                    gcs-file-dropzone="[image/png, image/jpeg, application/pdf]"
+                    ng-model="ctrl.data.image3"
+                    data-max-file-size="15"
+                    data-max-file-length="1"
+                    data-init-subdir=""
+            ></span>
+          </div>
+
+          <!--/* image4 */-->
+          <div class="prt-form__row prt-form__file" id="image_4">
+            <label for="image4" class="lp-register-up"><span>ファイル４</span></label>
+            <span
+                    id="span_image4"
+                    name="image4"
+                    gcs-file-dropzone="[image/png, image/jpeg, application/pdf]"
+                    ng-model="ctrl.data.image4"
+                    data-max-file-size="15"
+                    data-max-file-length="1"
+                    data-init-subdir=""
+            ></span>
+          </div>
+          <p class="prt-form__note">ファイル数が多い場合は、1回目のアップロード完了後に、<br />追加分を改めてアップロード願います。</p>
+        </div>
+      </li>
+    </ul><!-- .prt-form -->
+
+    <div class="area-form__submit">
+      <input
+              type="button"
+              value="送信"
+              ng-class="{disabled: mynumberForm.$invalid}"
+              ng-disabled="mynumberForm.$invalid"
+              ng-click="ctrl.toConfirm()"
+      />
+    </div>
+  </form><!-- .area-form -->
+</div><!-- .area-input -->
+
+<div class="area-confirm" ng-if="ctrl.isConfirm">
+  <ul class="prt-confirmhead">
+    <li class="prt-confirmhead__item">
+      <div class="prt-confirmhead__th">本名</div>
+      <div class="prt-confirmhead__td">{{ctrl.data.name}}</div>
+    </li>
+    <li class="prt-confirmhead__item">
+      <div class="prt-confirmhead__th">プロフィールコード</div>
+      <div class="prt-confirmhead__td">{{ctrl.data.profileCode}}</div>
+    </li>
+  </ul><!-- .prt-confirmhead -->
+  <div class="prt-confirmfile">
+    <h3 class="prt-confirmfile__h">送信ファイル</h3>
+    <ul class="prt-filelist">
+      <li class="prt-filelist__item"><img ng-src="{{ctrl.previewImage_1}}" alt="" /></li>
+      <li class="prt-filelist__item"><img ng-src="{{ctrl.previewImage_2}}" alt="" /></li>
+      <li class="prt-filelist__item"><img ng-src="{{ctrl.previewImage_3}}" alt="" /></li>
+      <li class="prt-filelist__item"><img ng-src="{{ctrl.previewImage_4}}" alt="" /></li>
+    </ul><!-- .prt-filelist -->
+  </div><!-- .prt-confirmfile -->
+  <div class="area-confirm__btn">
+    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+    <label for="confirmback" class="area-confirm__back">
+      <span>戻る</span><input type="button" value="戻る" id="confirmback" ng-click="ctrl.back()" />
+    </label>
+    <label for="confirmsend" class="area-confirm__send">
+      <span>送信</span><input type="button" value="送信" id="confirmsend" ng-click="ctrl.submit()" />
+    </label>
+  </div>
+</div><!-- .area-confirm -->
+
+<div class="area-thanks" ng-if="ctrl.isComplete">
+  <h2 class="area-thanks__h">送信完了</h2>
+  <img src="/images/client/icon_thanks.png" alt="" class="area-thanks__img" />
+  <div class="area-thanks__wrap">
+    <p class="area-thanks__text">
+      送信が完了しました。<br />
+      ご対応ありがとうございました。
+    </p>
+    <p class="area-thanks__text">
+      万一不備などがありましたら<br />
+      ご連絡させていただきます。
+    </p>
+    <a href="/cast/support" class="area-thanks__bnr" target="_blank" >お問い合わせはこちら</a>
+
+  </div>
+</div><!-- .area-thanks -->
+<script type="text/javascript">
+$(function(){
+
+  // モーダル「書類の組み合わせについて」の表示切り替え
+  var modaldesc = $('.area-desc');
+  $('.modaldesc').on('click', function(){
+    modaldesc.removeClass('none');
+  });
+  $('.area-desc__close').on('click', function(){
+    modaldesc.addClass('none');
+  });
+
+  // モーダル「本人確認書類（貼付画像の内容）」の表示切り替え
+  var modaldoc = $('.area-doc');
+  $('.modaldoc').on('click', function(){
+    modaldoc.removeClass('none');
+  });
+  $('.area-doc__close').on('click', function(){
+    modaldoc.addClass('none');
+  });
+
+
+});
+
+</script>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

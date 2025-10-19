@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="create_modal">
+			<script type="text/ng-template" id="create_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">オファーテンプレート作成</div>
+
+					<section class="modal-body form">
+						<section>
+							<div>テンプレート名
+								<span class="inputRequired" ng-show="forms.form.template.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="template" ng-model="ctrl.template.templateName" required="" placeholder="全角100文字まで" ng-required="true" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).JOB_NAME}" />
+							</div>
+						</section>
+
+						<!--/* オファー名 [job.job_name] */-->
+						<section>
+							<div>オファー名
+								<span class="inputRequired" ng-show="forms.form.jobName.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="jobName" ng-model="ctrl.template.jobName" required="" placeholder="全角100文字まで" ng-required="true" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).JOB_NAME}" />
+							</div>
+						</section>
+
+						<!--/* 対象サービス・商品・番組 [job.main] */-->
+						<section>
+							<div>対象サービス・商品・番組</div>
+							<div>
+								<input class="form-control" name="main" type="text" style="outline: none;" placeholder="全角100文字まで" ng-model="ctrl.template.main" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).JOB_NAME}" />
+							</div>
+						</section>
+
+						<!--/* 参考URL [job.url] */-->
+						<section>
+							<div>参考URL</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" placeholder="半角254文字まで" name="url" ng-model="ctrl.template.url" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).URL}" />
+							</div>
+						</section>
+
+						<!--/* 依頼したいこと [job.offer_type] */-->
+						<section>
+							<div>依頼したいこと
+								<span class="inputRequired" ng-show="ctrl.template.offerType == null" >（必須）</span>
+							</div>
+							<div>
+								<div ng-repeat="(key,value) in ctrl.offerTypes">
+									<!-- HBLAB 20210201 add require and change id input-->
+									<input id="offerType{{key}}" name="offerType" type="radio" ng-value="{{key}}" ng-required="!ctrl.template.offerType" ng-model="ctrl.template.offerType" />
+									<label for="offerType{{key}}">{{value}}</label>
+								</div>
+							</div>
+						</section>
+
+						<!--/* === 稼働日について === */-->
+						<!--/* 開始日 [job.work_start_datetime] */-->
+						<section>
+							<div>出演開始日時
+								<span class="inputRequired" ng-show="forms.form.workStartDate.$error.oldDate" >（過去の日付エラー）</span>
+							</div>
+							<div style="width: 210px;">
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.workStartDate" is-open="ctrl.workStartDateOpen" ng-change="ctrl.workDateAutoInput()" name="workStartDate" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'workStartDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+									</span>
+								</p>
+							</div>
+							<div class="timeHour">
+								<select ng-model="ctrl.workStartTimeHour" class="form-control" name="workStartTimeHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+							</div>
+							<div class="smallCell">:</div>
+							<div class="timeMin">
+								<select ng-model="ctrl.workStartTimeMin" class="form-control" name="workStartTimeMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+							</div>
+						</section>
+
+						<!--/* 終了日 [job.work_end_datetime] */-->
+						<section>
+							<div>出演終了日時
+								<span class="inputRequired" ng-show="forms.form.workEndDate.$error.oldDate" >（過去の日付エラー）</span>
+							</div>
+							<div style="width: 210px;">
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.workEndDate" is-open="ctrl.workEndDateOpen" name="workEndDate" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'workEndDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+									</span>
+								</p>
+							</div>
+							<div class="timeHour">
+								<select ng-model="ctrl.workEndTimeHour" class="form-control" name="workEndTimeHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+							</div>
+							<div class="smallCell">:</div>
+							<div class="timeMin">
+								<select ng-model="ctrl.workEndTimeMin" class="form-control" name="workEndTimeMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+							</div>
+						</section>
+
+						<!--/* 集合時間 [job.work_meeting_datetime] */-->
+						<section>
+							<div>集合時間
+								<span class="inputRequired" ng-show="forms.form.workMeetingDate.$error.oldDate" >（過去の日付エラー）</span>
+							</div>
+							<div style="width: 210px;">
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.workMeetingDate" is-open="ctrl.workMeetingDateOpen" name="workMeetingDate" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'workMeetingDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+									</span>
+								</p>
+							</div>
+							<div class="timeHour">
+								<select ng-model="ctrl.workMeetingTimeHour" class="form-control" name="workMeetingTimeHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+							</div>
+							<div class="smallCell">:</div>
+							<div class="timeMin">
+								<select ng-model="ctrl.workMeetingTimeMin" class="form-control" name="workMeetingTimeMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+							</div>
+						</section>        
+
+						<!--/* 稼働日当日に関する補足 [job.work_details] */-->
+						<section>
+							<div>出演日当日に関する補足</div>
+							<div>
+								<textarea class="form-control" name="workDetails" cols="30" rows="10" placeholder="全角500文字まで" ng-model="ctrl.template.workDetails" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).WORK_DETAILS}" ></textarea>
+							</div>
+						</section>
+
+						<!--/* 悪天候の場合 [job.weather_condition] :*/-->
+						<section>
+							<div>悪天候の場合</div>
+							<div>
+								<input type="radio" name="weatherCondition" id="weatherConditionOn" value="1" ng-model="ctrl.template.weatherCondition" ng-checked="ctrl.template.weatherCondition == 1" />
+								<label for="weatherConditionOn" style="margin-right: 15px;">雨天決行</label>
+								<input type="radio" name="weatherCondition" id="weatherConditionOff" value="2" ng-model="ctrl.template.weatherCondition" ng-checked="ctrl.template.weatherCondition == 2" />
+								<label for="weatherConditionOff">雨天調整</label>
+							</div>
+						</section>
+
+						<!--/* 雨天調整 [job.in_bad_condition] */-->
+						<section ng-if="ctrl.template.weatherCondition == 2">
+							<div>悪天候の場合について</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="inBadCondition" ng-model="ctrl.template.inBadCondition" placeholder="例）　雨天の場合は屋内撮影となる予定です。" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).PLACE}" />
+							</div>
+						</section>
+
+						<!--/* === 稼働日について === */-->
+						<!--/* 稼働場所 [job.work_prefecture_id] */-->
+						<section>
+							<div>出演都道府県</div>
+							<div class="section-separate">
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture0" ng-model="ctrl.template.workPrefectureId0" ng-change="ctrl.prefectureSelectAll(ctrl.template.workPrefectureId0)" custom-checkbox="" />
+									<label for="prefecture0"> 全国</label>
+								</div>
+							</div>
+							<div class="section-separate">
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture1" ng-model="ctrl.template.workPrefectureId1" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture1"> 北海道</label>
+								</div>
+							</div>
+							<div class="section-separate">
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture2" ng-model="ctrl.template.workPrefectureId2" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture2"> 青森県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture3" ng-model="ctrl.template.workPrefectureId3" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture3"> 岩手県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture4" ng-model="ctrl.template.workPrefectureId4" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture4"> 宮城県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture5" ng-model="ctrl.template.workPrefectureId5" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture5"> 秋田県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture6" ng-model="ctrl.template.workPrefectureId6" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture6"> 山形県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture7" ng-model="ctrl.template.workPrefectureId7" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture7"> 福島県</label>
+								</div>
+							</div>
+							<div class="section-separate">
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture8" ng-model="ctrl.template.workPrefectureId8" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture8"> 茨城県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture9" ng-model="ctrl.template.workPrefectureId9" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture9"> 栃木県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture10" ng-model="ctrl.template.workPrefectureId10" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture10"> 群馬県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture11" ng-model="ctrl.template.workPrefectureId11" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture11"> 埼玉県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture12" ng-model="ctrl.template.workPrefectureId12" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture12"> 千葉県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture13" ng-model="ctrl.template.workPrefectureId13" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture13"> 東京都</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture14" ng-model="ctrl.template.workPrefectureId14" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture14"> 神奈川県</label>
+								</div>
+							</div>
+							<div class="section-separate">
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture15" ng-model="ctrl.template.workPrefectureId15" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture15"> 新潟県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture16" ng-model="ctrl.template.workPrefectureId16" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture16"> 富山県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture17" ng-model="ctrl.template.workPrefectureId17" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture17"> 石川県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture18" ng-model="ctrl.template.workPrefectureId18" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture18"> 福井県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture19" ng-model="ctrl.template.workPrefectureId19" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture19"> 山梨県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture20" ng-model="ctrl.template.workPrefectureId20" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture20"> 長野県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture21" ng-model="ctrl.template.workPrefectureId21" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture21"> 岐阜県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture22" ng-model="ctrl.template.workPrefectureId22" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture22"> 静岡県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture23" ng-model="ctrl.template.workPrefectureId23" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture23"> 愛知県</label>
+								</div>
+							</div>
+							<div class="section-separate">
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture24" ng-model="ctrl.template.workPrefectureId24" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture24"> 三重県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture25" ng-model="ctrl.template.workPrefectureId25" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture25"> 滋賀県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture26" ng-model="ctrl.template.workPrefectureId26" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture26"> 京都府</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture27" ng-model="ctrl.template.workPrefectureId27" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture27"> 大阪府</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture28" ng-model="ctrl.template.workPrefectureId28" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture28"> 兵庫県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture29" ng-model="ctrl.template.workPrefectureId29" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture29"> 奈良県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture30" ng-model="ctrl.template.workPrefectureId30" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture30"> 和歌山県</label>
+								</div>
+							</div>
+							<div class="section-separate">
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture31" ng-model="ctrl.template.workPrefectureId31" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture31"> 鳥取県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture32" ng-model="ctrl.template.workPrefectureId32" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture32"> 島根県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture33" ng-model="ctrl.template.workPrefectureId33" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture33"> 岡山県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture34" ng-model="ctrl.template.workPrefectureId34" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture34"> 広島県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture35" ng-model="ctrl.template.workPrefectureId35" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture35"> 山口県</label>
+								</div>
+							</div>
+							<div class="section-separate">
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture36" ng-model="ctrl.template.workPrefectureId36" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture36"> 徳島県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture37" ng-model="ctrl.template.workPrefectureId37" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture37"> 香川県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture38" ng-model="ctrl.template.workPrefectureId38" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture38"> 愛媛県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture39" ng-model="ctrl.template.workPrefectureId39" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture39"> 高知県</label>
+								</div>
+							</div>
+							<div class="section-separate">
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture40" ng-model="ctrl.template.workPrefectureId40" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture40"> 福岡県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture41" ng-model="ctrl.template.workPrefectureId41" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture41"> 佐賀県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture42" ng-model="ctrl.template.workPrefectureId42" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture42"> 長崎県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture43" ng-model="ctrl.template.workPrefectureId43" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture43"> 熊本県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture44" ng-model="ctrl.template.workPrefectureId44" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture44"> 大分県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture45" ng-model="ctrl.template.workPrefectureId45" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture45"> 宮崎県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture46" ng-model="ctrl.template.workPrefectureId46" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture46"> 鹿児島県</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="prefecture47" ng-model="ctrl.template.workPrefectureId47" ng-change="ctrl.prefectureSelect()" custom-checkbox="" />
+									<label for="prefecture47"> 沖縄県</label>
+								</div>
+							</div>
+						</section>
+
+						<!--/* 場所・施設名 [job.work_place] */-->
+						<section>
+							<div>出演場所</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="workPlace" ng-model="ctrl.template.workPlace" placeholder="全角500文字まで　施設名や住所など具体的に" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).PLACE}" />
+							</div>
+						</section>
+
+						<!--/* 住所 [job.work_address] */-->
+						<section>
+							<div>住所</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="workAddress" ng-model="ctrl.template.workAddress" placeholder="住所" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).PLACE}" />
+							</div>
+						</section>
+
+						<!--/* === 準備物について === */-->
+						<!--/* 依頼主で用意するもの [job.client_preparation] */-->
+						<section>
+							<div>依頼主で用意するもの</div>
+							<div>
+								<input type="checkbox" name="clientPreparation" id="preparation0" ng-model="ctrl.template.clientPreparation[1]" ng-click="ctrl.changePreparation(1)" /><label for="preparation0" class="recruit-offer-radiosq__row__item">なし</label>
+								<input type='checkbox' name="clientPreparation" id='preparation1' ng-model="ctrl.template.clientPreparation[2]" ng-click="ctrl.changePreparation(2)" /><label for='preparation1' class='recruit-offer-radiosq__row__item'>衣装</label>
+								<input type='checkbox' name="clientPreparation" id='preparation2' ng-model="ctrl.template.clientPreparation[3]" ng-click="ctrl.changePreparation(3)" /><label for='preparation2' class='recruit-offer-radiosq__row__item'>ヘアメイク</label>
+								<input type='checkbox' name="clientPreparation" id='preparation3' ng-model="ctrl.template.clientPreparation[4]" ng-click="ctrl.changePreparation(4)" /><label for='preparation3' class='recruit-offer-radiosq__row__item'>昼食</label>
+								<input type='checkbox' name="clientPreparation" id='preparation4' ng-model="ctrl.template.clientPreparation[5]" ng-click="ctrl.changePreparation(5)" /><label for='preparation4' class='recruit-offer-radiosq__row__item'>宿泊施設</label>
+								<input type='checkbox' name="clientPreparation" id='preparation5' ng-model="ctrl.template.clientPreparation[6]" ng-click="ctrl.changePreparation(6)" /><label for='preparation5' class='recruit-offer-radiosq__row__item'>機材</label>
+								<input type='checkbox' name="clientPreparation" id='preparation6' ng-model="ctrl.template.clientPreparation[7]" ng-click="ctrl.changePreparation(7)" /><label for='preparation6' class='recruit-offer-radiosq__row__item'>PA エンジニア</label>
+								<input type='checkbox' name="clientPreparation" id='preparation7' ng-model="ctrl.template.clientPreparation[8]" ng-click="ctrl.changePreparation(8)" /><label for='preparation7' class='recruit-offer-radiosq__row__item'>マイク</label>
+								<input type='checkbox' name="clientPreparation" id='preparation8' ng-model="ctrl.template.clientPreparation[0]" ng-click="ctrl.changePreparation(0)" /><label for='preparation8' class='recruit-offer-radiosq__row__item'>その他</label>
+							</div>
+						</section>
+
+						<!--/* その他を選択 [job.client_preparation_detail] */-->
+						<section ng-if="ctrl.template.clientPreparation[0]">
+							<div>その他を選択</div>
+							<div>
+								<textarea class="form-control" name="clientPreparationDetail" cols="30" rows="10" placeholder="例） 撮影用の小物は当社スタイリストにて用意をいたします。" ng-model="ctrl.template.clientPreparationDetail"></textarea>
+							</div>
+						</section>
+
+						<!--/* ご持参いただきたいもの [job.cast_preparation] */-->
+						<section>
+							<div>ご持参いただきたいもの</div>
+							<div>
+								<input type="radio" name="castPreparation" id="castPreparationOn" value="1" ng-model="ctrl.template.castPreparation" ng-checked="ctrl.template.castPreparation == 1" />
+								<label for="castPreparationOn" style="margin-right: 15px;">あり</label>
+								<input type="radio" name="castPreparation" id="castPreparationOff" value="0" ng-model="ctrl.template.castPreparation" ng-checked="ctrl.template.castPreparation == 0" />
+								<label for="castPreparationOff">なし</label>
+							</div>
+						</section>
+
+						<!--/* 持参物 [job.cast_preparation_detail] */-->
+						<section ng-if="ctrl.template.castPreparation == 1">
+							<div>持参物</div>
+							<div>
+								<textarea name="castPreparationDetail" class="form-control" type="text" style="outline: none; height: 250px" placeholder="例） 衣装はご自身の私服でお願いします。&#13;&#10;　　明るめの衣装が望ましいです。清潔感がある衣装でお願いします。&#13;&#10;　　キャラクターやブランドロゴが大きく入った服装はNGです。&#13;&#10;  " maxlength="500" ng-model="ctrl.template.castPreparationDetail" ></textarea>
+							</div>
+						</section>
+
+						<!--/* === SNSについて === */-->
+
+						<!--/* SNS投稿 [offer_item.sns_usage] */-->
+						<section>
+							<div>SNS投稿</div>
+							<div>
+								<input type="radio" id="contribution1" name="snsUsage" value="1" ng-model="ctrl.template.snsUsage" ng-checked="ctrl.template.snsUsage == 1" /> <label for="contribution1" name="contribution" class="recruit-offer-box__radio w30" style="margin-right: 15px;"> あり</label>
+								<input type="radio" id="contribution0" name="snsUsage" value="0" ng-model="ctrl.template.snsUsage" ng-checked="ctrl.template.snsUsage == 0" /> <label for="contribution0" name="contribution" class="recruit-offer-box__radio w30" style="margin-right: 15px;"> 任意</label>
+								<input type="radio" id="contribution2" name="snsUsage" value="2" ng-model="ctrl.template.snsUsage" ng-checked="ctrl.template.snsUsage == 2" /> <label for="contribution2" name="contribution" class="recruit-offer-box__radio w30"> なし</label>
+							</div>
+						</section>
+
+						<!--/* 投稿回数 [offer_item.sns_post_count] */-->
+						<section ng-if="ctrl.template.snsUsage == 1 || ctrl.template.snsUsage == 0">
+							<div>投稿回数</div>
+							<div>
+								<label for="snscount" class="recruit-offer-snscount">
+									<select id="snscount" class="form-control" type="text" style="outline: none;" name="snsPostCount" placeholder="投稿回数" ng-model="ctrl.template.snsPostCount">
+										<option value="1" ng-selected="ctrl.template.snsPostCount == 1">1</option>
+										<option value="2" ng-selected="ctrl.template.snsPostCount == 2">2</option>
+										<option value="3" ng-selected="ctrl.template.snsPostCount == 3">3</option>
+										<option value="4" ng-selected="ctrl.template.snsPostCount == 4">4</option>
+										<option value="5" ng-selected="ctrl.template.snsPostCount == 5">5</option>
+										<option value="6" ng-selected="ctrl.template.snsPostCount == 6">6</option>
+										<option value="7" ng-selected="ctrl.template.snsPostCount == 7">7</option>
+										<option value="8" ng-selected="ctrl.template.snsPostCount == 8">8</option>
+										<option value="9" ng-selected="ctrl.template.snsPostCount == 9">9</option>
+										<option value="10" ng-selected="ctrl.template.snsPostCount == 10">10</option>
+									</select>
+								</label>
+							</div>
+						</section>
+
+						<!--/* 投稿時必須項目 [offer_item.sns_post_condition] */-->
+						<section ng-show="ctrl.template.snsUsage == 1 || ctrl.template.snsUsage == 0">
+							<div>投稿時必須項目</div>
+							<div>
+								<input type="radio" id="snsUsageOn" name="snsPostCondition" value="1" ng-model="ctrl.template.snsPostCondition" ng-checked="ctrl.template.snsPostCondition == 1" />
+								<label for="snsUsageOn" class="recruit-offer-box__radio w30" style="margin-right: 15px;"> あり</label>
+								<input type="radio" id="snsUsageOff" name="snsPostCondition" value="0" ng-model="ctrl.template.snsPostCondition" ng-checked="ctrl.template.snsPostCondition == 0" />
+								<label for="snsUsageOff" cclass="recruit-offer-box__radio w30"> なし</label>
+							</div>
+						</section>
+
+						<!--/* ハッシュタグ [offer_item.sns_url] */-->
+						<section ng-if="ctrl.template.snsPostCondition == 1 && ctrl.template.snsUsage != 2">
+							<div>ハッシュタグ</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="snsUrl" ng-model="ctrl.template.snsUrl" placeholder="半角254文字まで" maxlength="254" />
+							</div>
+						</section>
+
+						<!--/* 必須文言 / URLなど [offer_item.sns_post_condition_detail] */-->
+						<section ng-if="ctrl.template.snsPostCondition == 1 && ctrl.template.snsUsage != 2">
+							<div>必須文言 / URLなど</div>
+							<div>
+								<textarea name="snsPostConditionDetail" class="form-control" cols="30" rows="10" type="text" style="outline: none; height: 200px" ng-model="ctrl.template.snsPostConditionDetail" placeholder="例） SNS投稿の際には必ず「〇〇〇〇」と記載ください。&#13;&#10;　　商品名がわかる画角での撮影をお願いします。" maxlength="500" ></textarea>
+							</div>
+						</section>
+
+						<!--/* === 利用期間について === */-->
+						<!--/* 著作物の利用期間 */-->
+						<section>
+							<div>著作物の利用期間</div>
+							<div>
+								<input type="radio" name="copyrightedMatterialLimit" id="copyrightedMatterialLimitOn" value="1" ng-model="ctrl.template.copyrightedMatterialLimit" ng-checked="ctrl.template.copyrightedMatterialLimit == 1" />
+								<label for="copyrightedMatterialLimitOn" style="margin-right: 15px;"> あり</label>
+								<input type="radio" name="copyrightedMatterialLimit" id="copyrightedMatterialLimitOff" value="0" ng-model="ctrl.template.copyrightedMatterialLimit" ng-checked="ctrl.template.copyrightedMatterialLimit == 0" />
+								<label for="copyrightedMatterialLimitOff"> なし</label>
+							</div>
+						</section>
+
+						<section ng-if="ctrl.template.copyrightedMatterialLimit == 1">
+							<div>期限</div>
+							<div style="width: 200px;">
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.template.imageUsageStart" ng-change="ctrl.imageUsageStartOn()" is-open="ctrl.imageUsageStartOpen" name="imageUsageStart" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'imageUsageStartOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+										</button>
+									</span>
+								</p>
+							</div>
+							<div>〜</div>
+							<div style="width: 200px;">
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.template.imageUsageEnd" ng-change="ctrl.imageUsageStartOn()" is-open="ctrl.imageUsageEndOpen" name="imageUsageEnd" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'imageUsageEndOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+										</button>
+									</span>
+								</p>
+							</div>
+							<div class="custom-checkbox">
+								<input type="checkbox" id="imageUsageNoLimitOn" ng-model="ctrl.imageUsageNoLimitOn" ng-change="ctrl.imageUsageNoLimitSelectOn()" custom-checkbox="" />
+								<label for="imageUsageNoLimitOn"> 無期限</label>
+							</div>
+						</section>
+
+						<!--/* === 利用場所について === */-->
+						<!--/* 著作物の利用場所 [offer_item.information_place] */-->
+						<section>
+							<div>著作物の利用場所</div>
+							<div>
+								<div ng-repeat="(key, value) in ctrl.informationPlaceValue" class="custom-checkbox" style="width:auto;">
+									<input type="checkbox" id="{{key}}" ng-model="ctrl.informationPlace[key]" ng-init="ctrl.informationPlace[key] = ctrl.isMatchInformationPlace(ctrl.template.informationPlace,value)" ng-change="ctrl.informationPlaceSelect()" custom-checkbox="" />
+									<label for="{{key}}"> {{value}}</label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+								</div>
+							</div>
+						</section>
+
+						<!--/* 著作物の利用場所（その他） [offer_item.copyrighted_matterial_place_detail] */-->
+						<section ng-if="ctrl.informationPlace[8]">
+							<div>著作物の利用場所（その他）</div>
+							<div>
+								<textarea class="form-control textarea-large" style="outline: none;" name="copyrightedMatterialPlaceDetail" ng-model="ctrl.template.copyrightedMatterialPlaceDetail" placeholder="全角2000文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).JOB_DETAILS}"></textarea>
+							</div>
+						</section>
+
+						<!--/* 競合排他有無 [offer_item.accepts_suggestions] */-->
+						<section>
+							<div>競合排他有無</div>
+							<div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="acceptSuggestionOn" ng-model="ctrl.acceptSuggestionOn" ng-change="ctrl.acceptSuggestionSelectOn()" custom-checkbox="" />
+									<label for="acceptSuggestionOn"> あり</label>
+								</div>
+								<div class="custom-checkbox">
+									<input type="checkbox" id="acceptSuggestionOff" ng-model="ctrl.acceptSuggestionOff" ng-change="ctrl.acceptSuggestionSelectOff()" custom-checkbox="" />
+									<label for="acceptSuggestionOff"> なし</label>
+								</div>
+							</div>
+						</section>
+
+						<!--/* 競合指定範囲 [offer_item.contention_scope] */-->
+						<section>
+							<div>競合範囲</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="contentionScope" ng-model="ctrl.template.contentionScope" placeholder="全角500文字まで" />
+							</div>
+						</section>
+
+						<!--/* 競合排他期間 [offer_item.contention_start - end] */-->
+						<section>
+							<div>競合排他期間</div>
+							<div style="width: 200px;">
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.template.contentionStart" is-open="ctrl.contentionStartOpen" name="contentionStart" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'contentionStartOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+										</button>
+									</span>
+								</p>
+							</div>
+							<div>〜</div>
+							<div style="width: 200px;">
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.template.contentionEnd" is-open="ctrl.contentionEndOpen" name="contentionEnd" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'contentionEndOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+										</button>
+									</span>
+								</p>
+							</div>
+							<div></div>
+						</section>
+
+						<!--/* 情報解禁日 [offer_item.information_release] */-->
+						<section>
+							<div>情報公開日</div>
+							<div>
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.template.informationRelease" is-open="ctrl.informationReleaseOpen" name="informationRelease" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'informationReleaseOpen')">
+											<i class="glyphicon glyphicon-calendar"></i>
+										</button>
+									</span>
+								</p>
+							</div>
+							<div></div>
+						</section>
+
+						<!--/* === 起用予定者について === */-->
+						<!--/* キャスト報酬 [job.appearance_fee] */-->
+						<section>
+							<div>キャスト報酬（1人あたり）
+								<span class="inputRequired" ng-show="forms.form.appearanceFee.$error.pattern" >（半角数字のみ）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" placeholder="半角7桁まで、無しの場合は空欄" name="appearanceFee" ng-model="ctrl.template.appearanceFee" th:attr="ng-pattern='/^[0-9]+$/', maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).APPEARANCE_FEE}" />
+							</div>
+							<div class="smallCell">円</div>
+							<div></div>
+						</section>
+
+						<!--/* キャスト人数 [job.applicant_count] */-->
+						<section>
+							<div>募集人数
+								<span class="inputRequired" ng-show="forms.form.applicantCount.$error.pattern" >（半角数字のみ）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" placeholder="半角3桁まで" name="applicantCount" ng-model="ctrl.template.applicantCount" th:attr="ng-pattern='/^[0-9]+$/', maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).APPLICANT_COUNT}" />
+							</div>
+							<div class="smallCell">人</div>
+							<div></div>
+						</section>
+
+						<!--/* 性別 [job.gender] */-->
+						<section>
+							<div>性別</div>
+							<div>
+								<input type="radio" name="gender" id="gender1" ng-model="ctrl.template.gender" ng-checked="ctrl.template.gender == 1" value="1" /><label for="gender1" class="recruit-offer-box__radio w30" style="margin-right: 15px;">女性</label>
+								<input type="radio" name="gender" id="gender2" ng-model="ctrl.template.gender" ng-checked="ctrl.template.gender == 2" value="2" /><label for="gender2" class="recruit-offer-box__radio w30" style="margin-right: 15px;">男性</label>
+								<input type="radio" name="gender" id="gender3" ng-model="ctrl.template.gender" ng-checked="ctrl.template.gender == 3" value="3" /><label for="gender3" class="recruit-offer-box__radio w30">性別不問</label>
+							</div>
+						</section>
+
+						<!--/* 年齢 [job.recruitment_age_min - max] */-->
+						<section>
+							<div>応募資格年齢
+								<span class="inputRequired" ng-show="forms.form.recruitmentAgeMin.$error.pattern || forms.form.recruitmentAgeMax.$error.pattern" >（半角数字のみ）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="recruitmentAgeMin" ng-model="ctrl.template.recruitmentAgeMin" placeholder="下限のみ設定も可" th:attr="ng-pattern='/^[0-9]+$/', maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).AGE}" />
+							</div>
+							<div class="smallCell">～</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="recruitmentAgeMax" ng-model="ctrl.template.recruitmentAgeMax" placeholder="上限のみ設定も可" th:attr="ng-pattern='/^[0-9]+$/', maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).AGE}" />
+							</div>
+						</section>
+
+						<!--/* その他応募資格 [job.recruitment_notes] */-->
+						<section>
+							<div>応募資格その他</div>
+							<div>
+								<textarea class="form-control" type="text" style="outline: none;" name="recruitmentNotes" ng-model="ctrl.template.recruitmentNotes" placeholder="全角300文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).NOTES}"></textarea>
+							</div>
+						</section>
+
+						<!--/* === 募集 / 選考期間について === */-->
+						<!--/* 公開日時 [job.recruitment_start_datetime] */-->
+						<section>
+							<div>
+								<div>募集開始日時 OR オファー開始日時</div>
+								<span class="inputRequired" ng-show="forms.form.recruitmentStartDate.$error.oldDate" >（過去の日付エラー）</span>
+							</div>
+							<div style="width: 210px;">
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.recruitmentStartDate" is-open="ctrl.recruitmentStartDateOpen" name="recruitmentStartDate" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'recruitmentStartDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+									</span>
+								</p>
+							</div>
+							<div class="timeHour">
+								<select ng-model="ctrl.recruitmentStartTimeHour" class="form-control" name="recruitmentStartTimeHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+							</div>
+							<div class="smallCell">:</div>
+							<div class="timeMin">
+								<select ng-model="ctrl.recruitmentStartTimeMin" class="form-control" name="recruitmentStartTimeMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+							</div>
+						</section>
+
+						<!--/* 締切日時 [job.recruitment_end_datetime] */-->
+						<section>
+							<div>
+								<div>募集締切日時 OR 回答締め切り日時</div>
+								<span class="inputRequired" ng-show="forms.form.recruitmentEndDate.$error.oldDate" >（過去の日付エラー）</span>
+							</div>
+							<div style="width: 210px;">
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.recruitmentEndDate" is-open="ctrl.recruitmentEndDateOpen" name="recruitmentEndDate" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'recruitmentEndDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+									</span>
+								</p>
+							</div>
+							<div class="timeHour">
+								<select ng-model="ctrl.recruitmentEndTimeHour" class="form-control" name="recruitmentEndTimeHour" ng-options="key as value for (key, value) in ctrl.hour"></select>
+							</div>
+							<div class="smallCell">:</div>
+							<div class="timeMin">
+								<select ng-model="ctrl.recruitmentEndTimeMin" class="form-control" name="recruitmentEndTimeMin" ng-options="key as value for (key, value) in ctrl.min"></select>
+							</div>
+						</section>
+
+						<!--/* 選考方法 [job.selection_method] */-->
+						<section>
+							<div>選考方法</div>
+							<div>
+								<textarea class="form-control" style="outline: none;" name="selectionMethod" ng-model="ctrl.template.selectionMethod" placeholder="全角300文字まで　書類選考・オーディション・ビデオオーディションなど具体的に" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).SELECTION_METHOD}"></textarea>
+							</div>
+						</section>
+
+						<!--/* 選考結果発表日 [job.selection_announcement_date] */-->
+						<section>
+							<div>選考結果発表日
+								<span class="inputRequired" ng-show="forms.form.selectionAnnouncementDate.$error.oldDate" >（過去の日付エラー）</span>
+							</div>
+							<div style="width: 210px;">
+								<p class="input-group">
+									<input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.selectionAnnouncementDate" is-open="ctrl.selectionAnnouncementDateOpen" name="selectionAnnouncementDate" min-date="ctrl.nowDate" valid-date="" />
+									<span class="input-group-btn">
+										<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'selectionAnnouncementDateOpen')"><i class="glyphicon glyphicon-calendar"></i></button>
+									</span>
+								</p>
+							</div>
+							<div class="timeHour"></div>
+							<div class="smallCell"></div>
+							<div class="timeMin"></div>
+						</section>
+
+						<!--/* === 原稿について === */-->
+						<!--/* オファーに関する詳細原稿 [job.job_details] */-->
+						<section>
+							<div>案件詳細</div>
+							<div>
+								<textarea class="form-control textarea-large" style="outline: none;" name="jobDetails" ng-model="ctrl.template.jobDetails" placeholder="全角2000文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).JOB_DETAILS}"></textarea>
+							</div>
+						</section>
+
+						<!--/* メイン画像 [job.mainImg] */-->
+						<section></section>
+						<section>
+							<div>メイン画像</div>
+							<div>
+								<div class="recruit-offer-upload" id="jobMainImgArea" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="5" ng-model="ctrl.template.mainImg" data-max-file-length="1" name="mainImg" data-init-subdir="/uploaded/job_template/{{ctrl.template.id}}/">
+									<p class="recruit-offer-upload__text">ドラッグ＆ドロップで画像を追加（W720px × H540px推奨）</p>
+									<label for="mainImg" class="account-edit-up"><span>画像をアップロード</span></label>
+								</div>
+							</div>
+						</section>
+						
+						<!--/* メイン画像 [job.catchCopy] */-->
+						<section>
+							<div>メイン画像タイトル</div>
+							<div>
+								<input class="form-control" name="catchCopy" type="text" style="outline: none;" placeholder="全角50文字まで" ng-model="ctrl.template.catchCopy" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).CATCH_COPY}" />
+							</div>
+						</section>
+
+						<!--/* === オファーに追加する設問について === */-->
+						<section>
+							<div>応募時に確認したい画像1</div>
+							<div>
+								<p>プロフィール画像以外の写真を応募フォームに追加してもらう場合の説明文。</p>
+								<input class="form-control" type="text" style="outline: none;" name="picture1Caption" ng-model="ctrl.template.picture1Caption" placeholder="例：今の髪型がわかる写真を送ってください。 全角100文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).PICTURE_CAPTION}" />
+							</div>
+						</section>
+
+						<section>
+							<div>応募時に確認したい画像2</div>
+							<div>
+								<p>プロフィール画像以外の写真を応募フォームに追加してもらう場合の説明文。</p>
+								<input class="form-control" type="text" style="outline: none;" name="picture2Caption" ng-model="ctrl.template.picture2Caption" placeholder="例：今の髪型がわかる写真を送ってください。 全角100文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).PICTURE_CAPTION}" />
+							</div>
+						</section>
+
+						<section>
+							<div>動画の確認</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="movieCaption" ng-model="ctrl.template.movieCaption" placeholder="キャストに送ってほしい動画があれば追加してください。" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).MOVIE_CAPTION}" />
+							</div>
+						</section>
+
+						<section>
+							<div>その他の設問１</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="freeQuestion1" ng-model="ctrl.template.freeQuestion1" placeholder="全角300文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).FREE_QUESTION}" />
+							</div>
+						</section>
+
+						<section>
+							<div>その他の設問2</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="freeQuestion2" ng-model="ctrl.template.freeQuestion2" placeholder="全角300文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).FREE_QUESTION}" />
+							</div>
+						</section>
+
+						<section>
+							<div>その他の設問3</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="freeQuestion3" ng-model="ctrl.template.freeQuestion3" placeholder="全角300文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).FREE_QUESTION}" />
+							</div>
+						</section>
+
+						<section>
+							<div>その他の設問4</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="freeQuestion4" ng-model="ctrl.template.freeQuestion4" placeholder="全角300文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).FREE_QUESTION}" />
+							</div>
+						</section>
+
+						<section>
+							<div>その他の設問5</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" name="freeQuestion5" ng-model="ctrl.template.freeQuestion5" placeholder="全角300文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).FREE_QUESTION}" />
+							</div>
+						</section>
+
+						<!--HBLAB 20210311 Add checkboxes to choose showing template environment -->
+						<section>
+							<div>表示するサービス</div>
+							<div class="section-separate">
+								<div class="custom-checkbox" style="width: auto; margin: 10px 5px;">
+									<input type="checkbox" id="ccTemplateChecked" ng-model="ctrl.ccTemplateChecked" ng-change="ctrl.changeShowEnvironmentCC()" custom-checkbox="" />
+									<label for="ccTemplateChecked"> CC</label>
+								</div>
+								<div class="custom-checkbox" ng-repeat="alliance in ctrl.alliances" style="width: auto; margin: 10px 5px;">
+									<input type="checkbox" ng-model="alliance.status" id="changeShowEnvironment{{alliance.id}}" ng-change="ctrl.changeShowEnvironment(alliance)" custom-checkbox="" />
+									<label for="changeShowEnvironment{{alliance.id}}"> {{alliance.name}}</label>
+								</div>
+							</div>
+						</section>
+						<!--HBLAB showing checkboxes End -->
+
+						<section>
+							<div>通常/特別
+								<span class="inputRequired" ng-show="ctrl.template.special == null" >（必須）</span>
+							</div>
+							<div>
+								<input type="radio" name="normal" id="normal" value="false" ng-model="ctrl.template.special" ng-checked="ctrl.template.special == 0" />
+								<label for="normal" style="margin-right: 15px;">通常</label>
+								<input type="radio" name="special" id="special" value="true" ng-model="ctrl.template.special" ng-checked="ctrl.template.special == 1" />
+								<label for="special">特別</label>
+							</div>
+						</section>
+
+						<section>
+							<div>順序
+								<span class="inputRequired" ng-show="forms.form.order.$error.required" >（必須）</span>
+							</div>
+							<div>
+								<input class="form-control" type="text" style="outline: none;" placeholder="半角3桁まで" ng-required="true" name="order" ng-model="ctrl.template.orderNum" required="" th:attr="ng-pattern='/^[0-9]+$/'" />
+							</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()" confirm-header="オファーテンプレート登録" confirm-message="オファーテンプレートを保存します。よろしいですか？" >
+							<span class="add-on entypo-upload-cloud icon-l"></span>　登録
+						</a>
+						<a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()" confirm-header="オファーテンプレート登録" confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル</a>
+					</div>
+				</form>
+			</script>
+		</div>
+		<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+	</body>
+</html>

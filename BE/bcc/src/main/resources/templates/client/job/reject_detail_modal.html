@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="reject_detail_modal">
+
+<link rel="stylesheet" th:href="@{/css/client/reject-detail-modal.css(v=${@environment.getProperty('content.version')})}" />
+
+<script type="text/ng-template" id="reject_detail_modal">
+
+<div class="block" ng-init="ctrl.init()">
+    <div class="modal-share-frame">
+        <div class="modal_offer_top">
+	        <p class="modal_offer_top__title">オファー不成立のご連絡</p>
+	        <a href="javascript:void(0);" class="modal-box__close" ng-click="ctrl.dismiss()"></a>
+	    </div>
+        <div class="modal_offer_cast">
+	        <div class="modal_offer_cast__pic usrimg_c" style="background-image: url('{{ctrl.cast.imagePath}}')">
+	        </div>
+	        <p class="modal_offer_cast__name">{{ctrl.cast.nickname}}</p>
+	    </div>
+        <div class="modal_offer_main">
+	        <ul class="modal_offer_main__contents">
+	        	<li class="modal_offer_main__list modal_offer_main__list--gray">主なオファー不成立の理由</li>
+	        	<li class="modal_offer_main__list modal_offer_main__list--white">{{ctrl.offerReject.rejectTypeDisplayText}}</li>
+	        	<li class="modal_offer_main__list modal_offer_main__list--gray" ng-if="ctrl.offerReject.rejectType == 1">日程変更希望（調整可能な日時）</li>
+	        	<li class="modal_offer_main__list modal_offer_main__list--white" ng-if="ctrl.offerReject.rejectType == 1">
+					<p ng-if="ctrl.offerReject.scheduleUndecidedFlg == 1">予定が不透明で回答できない</p>
+					<ul ng-if="ctrl.offerReject.scheduleUndecidedFlg == 0" class="modal_offer_main__list__schedule">
+						<li class="modal_offer_main__list__schedule__list">第一希望</li>
+						<li class="modal_offer_main__list__schedule__list">{{ctrl.offerReject.preferredDate1 | date:'yyyy/MM/dd'}}</li>
+						<li class="modal_offer_main__list__schedule__list">{{ctrl.offerReject.preferredTimeTypeText1}}</li>
+	        		</ul>
+	        		<ul ng-if="ctrl.offerReject.scheduleUndecidedFlg == 0" class="modal_offer_main__list__schedule">
+						<li class="modal_offer_main__list__schedule__list">第二希望</li>
+						<li class="modal_offer_main__list__schedule__list">{{ctrl.offerReject.preferredDate2 | date:'yyyy/MM/dd'}}</li>
+						<li class="modal_offer_main__list__schedule__list">{{ctrl.offerReject.preferredTimeTypeText2}}</li>
+	        		</ul>
+	        	</li>
+	        	<li class="modal_offer_main__list modal_offer_main__list--gray" ng-if="ctrl.offerReject.rejectType == 2">検討可能な金額</li>
+	        	<li class="modal_offer_main__list modal_offer_main__list--white" ng-if="ctrl.offerReject.rejectType == 2">
+	        		<span class="modal_offer_main__list__price">{{ctrl.offerReject.lowestAmount | number: 0}}</span><span class="modal_offer_main__list__yen">円〜</span>
+	        	</li>
+	        	<li class="modal_offer_main__list modal_offer_main__list--gray" ng-if="ctrl.offerReject.rejectType == 3">断る理由</li>
+	        	<li class="modal_offer_main__list modal_offer_main__list--white" ng-if="ctrl.offerReject.rejectType == 3">
+	        		<span class="modal_offer_main__list__period">{{ctrl.offerReject.contractContentDisplayText}}</span>
+	        	</li>
+	        	<li class="modal_offer_main__list modal_offer_main__list--gray" ng-if="ctrl.offerReject.rejectType == 4">契約期間</li>
+	        	<li class="modal_offer_main__list modal_offer_main__list--white" ng-if="ctrl.offerReject.rejectType == 4">
+	        		<span class="modal_offer_main__list__day">{{ctrl.offerReject.contractExpirationDate | date:'yyyy/MM/dd'}}</span><span class="modal_offer_main__list__contract">頃までの契約</span>
+	        	</li>
+
+
+	        	<li class="modal_offer_main__list modal_offer_main__list--gray">【備考】補足や要望など</li>
+	        	<li class="modal_offer_main__list modal_offer_main__list--white" style="white-space: pre-line;">{{ctrl.offerReject.freeText}}</li>
+	        </ul>
+	    </div>
+        <div class="modal_offer_bottom">
+			<input type="checkbox" id="schedule-offer"  name="checkbox" ng-true-value="1" ng-false-value="0" ng-model="ctrl.notificationDisableFlg" />
+            <label for="schedule-offer">次回以降このメッセージを表示しない</label>
+        	<p class="modal_offer_bottom__alert" ng-if="ctrl.offerReject.reOfferRejectFlg == 1">このキャストは「オファーの再提案を受けない」を選択しています。</p>
+        	<p class="modal_offer_bottom__btn" ng-class="{'modal_offer_bottom__btn--on':(ctrl.offerReject.reOfferRejectFlg == 0), 'modal_offer_bottom__btn--off':(ctrl.offerReject.reOfferRejectFlg == 1)}" ><a href="javascript:void(0)" ng-click="ctrl.offerClick()">条件を変更して再度オファーする</a></p>
+        	<p class="modal_offer_bottom__re">「過去オファーをコピーする」機能で簡単に再オファーいただけます。<a href="https://guide.cloudcasting.jp/howtouse/regist-offer/#i-9" target="_blank">詳しい使い方はこちら</a></p>
+	    </div>
+    </div>
+
+</div><!-- /.block -->
+</script>
+</div><!-- /th:fragment="subscriber_modal -->
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

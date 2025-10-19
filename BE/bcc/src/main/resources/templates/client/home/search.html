@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  layout:decorate="~{client/common/layout}" ng-app="BijinApp">
+<head>
+	<link rel="canonical" href="https://cloudcasting.jp/client/home/search" />
+	<meta property="og:url" content="https://cloudcasting.jp/client/home/search" />
+	<link rel="stylesheet" th:href="@{/css/client/home-search.css }"/>
+	<link rel="stylesheet" th:href="@{/css/client/search.css(v=${@environment.getProperty('content.version')})}" />
+	<script th:src="@{/js/client/controller/home/client-search-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/client/resource/model-like-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/prefecture-group-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/cast-birthplace-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/country-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/gender-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/cast-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/search-cast-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/search-cast-genre-for-select-label.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/client/controller/common/client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/client/resource/home-search-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/client/controller/home/login-modal-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/url-small-service.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	<!-- controller -->
+	<script th:src="@{/js/client/controller/alliance/common/alliance-pre-login-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210416 Add controller -->
+	<script th:src="@{/js/client/controller/modal/search-conditions-modal-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<!-- resorce -->
+	<script th:src="@{/js/client/resource/alliance-resource.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210416 Add resource -->
+</head>
+<div layout:fragment="css">
+	<style>
+		/* Google Chrome, Safari, Opera 15+, Android, iOS */
+		::-webkit-input-placeholder {
+			color: #ccc; }
+
+		/* Firefox 18- */
+		:-moz-placeholder {
+			color: #ccc; opacity: 1; }
+
+		/* Firefox 19+ */
+		::-moz-placeholder {
+			color: #ccc; opacity: 1; }
+
+		/* IE 10+ */
+		:-ms-input-placeholder {
+			color: #ccc; }
+	</style>
+</div>
+<body ng-controller='ClientSearchController as ctrl'
+	  th:attr="ng-init='ctrl.page='+${page}+';ctrl.role='+${role}+';ctrl.searchParam.keyword='+${keyword}+';ctrl.searchParam.minAge='+${minAge}+';ctrl.searchParam.maxAge='+${maxAge}+';ctrl.searchParam.minHeight='+${minHeight}+';ctrl.searchParam.maxHeight='+${maxHeight}+';ctrl.searchParam.minInstagramFollower='+${minInstagramFollower}+';ctrl.searchParam.maxInstagramFollower='+${maxInstagramFollower}+';ctrl.searchParam.minTwitterFollower='+${minTwitterFollower}+';ctrl.searchParam.maxTwitterFollower='+${maxTwitterFollower}+';ctrl.searchParam.minTiktokFollower='+${minTiktokFollower}+';ctrl.searchParam.maxTiktokFollower='+${maxTiktokFollower}+';ctrl.searchParam.minYoutubeFollower='+${minYoutubeFollower}+';ctrl.searchParam.maxYoutubeFollower='+${maxYoutubeFollower}+';ctrl.genderList='+${gender}+';ctrl.prefectureList='+${currentPrefectureId}+';ctrl.bornPrefectureList='+${bornPrefectureId}+';ctrl.countryList='+${countryList}+';ctrl.sort.column='+${sortColumn}+';ctrl.order='+${order}+';ctrl.searchParam.regionIds='+${regionIds}+';ctrl.tags='+${tags}+';ctrl.regectTag='+${regectTag}+';ctrl.searchType='+${search}+';ctrl.isAlliancePage='+${isAlliancePage}+';ctrl.genreTagsByRecommendTag='+${genreTagsByRecommendTag}+';ctrl.genreTagsBySubdomain='+${genreTagsBySubdomain}+';ctrl.subDomain='+${subDomain}" class="" th:classappend="|${subDomain != null ? 'padding-alliance' : ''} ${isLogin == true and subDomain == null ? 'logouttop-body--login60' : ''}|">
+
+<div layout:fragment="contents">
+
+	<th:block th:include="client/login/login_modal :: login_modal"></th:block>
+	<th:block th:include="client/modal/search_conditions_modal :: search_conditions_modal"></th:block>
+
+	<div id="fb-root"></div>
+	<div class="area-all">
+
+		<th:block th:unless="${subDomain}">
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+		</th:block>
+		<th:block th:if="${subDomain}">
+			<th:block th:if="${isAllianceLogin}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+			<th:block th:unless="${isAllianceLogin}" th:include="client/alliance/common/header-pre-login :: header-pre-login"></th:block>
+		</th:block>
+
+		<div class="lp-search-details" th:if="${isLogin == false} and ${isAllianceLogin == false}">
+			<p class="lp-search-details-text">ログインすることでより詳しい検索機能をご利用いただけます。<br class="sp" /><span class="lp-search-details-link"><a href="" ng-click="ctrl.loginModal()">詳しくはこちら</a></span></p>
+		</div>
+		<div class="lb-breadcrumb">
+			<ul class="lb-breadcrumb__list">
+				<li class="lb-breadcrumb__list__item home"><a class="lb-breadcrumb__list__item__pc" href="/">トップページ<span class="pc">（どんなタレント・キャスティングも、カンタン、スマートに発注）</span></a></li>
+				<li class="lb-breadcrumb__list__item">キャスト検索</li>
+			</ul>
+		</div>
+
+		<div class="cast-search" ng-init="ctrl.init()">
+			<div class="cast-search__l-inner pc">
+				<div class="cast-search-area">
+					<div class="cast-search-area__inner">
+						<p class="cast-search-area__search"><span>ジャンル</span>からさがす</p></p>
+						<div class="cast-search-area__search-result">
+							<p class="cast-search-area__search-result__text">
+								<span style="font-weight: bold;" ng-repeat="i in ctrl.genreSearchValue track by $index">{{i}}<span ng-if="!$last">　</span></span>
+								<span ng-if="!$last">　</span>
+							</p>
+							<th:block th:unless="${subDomain}">
+								<div class="cast-search-area__fukidashi cast-search-area__fukidashi--resident">
+									<div style="height: 503px; overflow-y: scroll">
+										<p class="cast-search-area__fukidashi__h">ジャンルからさがす</p>
+										<div ng-repeat="(genreId, genre) in ctrl.searchCastGenreValue">
+											<p class="cast-search-area__fukidashi__title">{{genre.label}}</p>
+											<div class="cast-search-area__checkbox" style="display: flex; flex-flow: row wrap;">
+												<input type='checkbox' id="{{genreId}}" ng-click="ctrl.clickAllGenre(genreId)" ng-checked="ctrl.checkAllGenre(genreId)" /><label for="{{genreId}}" class='search-refine__radiosq__item'>すべて</label>
+												<div class="search-taglist__item" ng-repeat="tag in genre.hasGenre">
+													<input type='checkbox' id="{{tag.id}}" ng-click="ctrl.checkGenre(tag)" ng-checked="ctrl.tags.includes(tag.id)" /><label for="{{tag.id}}" class='search-refine__radiosq__item'>{{tag.label}}</label>
+												</div>
+											</div>
+										</div>
+										<ul style="display: flex; justify-content: center">
+											<li class="search-option__item"><input type="radio" id="search-option01" name="search-option" ng-model="ctrl.searchType" ng-value="1" ng-change="ctrl.selectSearchType()" /><label for="search-option01">OR検索</label></li>
+											<li class="search-option__item"><input type="radio" id="search-option02" name="search-option" ng-model="ctrl.searchType" ng-value="2" ng-change="ctrl.selectSearchType()" /><label for="search-option02">AND検索</label></li>
+										</ul>
+										<p class="search-box__btn"><a href="javascript:void(0);" ng-click="ctrl.search()">絞り込む</a></p>
+									</div>
+								</div>
+							</th:block>
+
+							<th:block th:if="${subDomain}">
+								<div class="cast-search-area__fukidashi cast-search-area__fukidashi--resident triangle-before-alliance" style="top: -64px">
+									<p class="cast-search-area__fukidashi__h">ジャンルからさがす</p>
+									<p class="cast-search-area__fukidashi__title">おすすめ</p>
+									<div class="cast-search-area__checkbox" style="display: flex; flex-flow: row wrap;">
+										<input type='checkbox' id="tagRecommend" ng-click="ctrl.clickAllGenreForAlliance(ctrl.genreTagsByRecommendTag)" ng-checked="ctrl.checkAllGenreForAlliance(ctrl.genreTagsByRecommendTag)" /><label for="tagRecommend" class='search-refine__radiosq__item'>すべて</label>
+										<div class="search-taglist__item" ng-repeat="tagRecommend in ctrl.genreTagsByRecommendTag">
+											<input type='checkbox' id="{{tagRecommend.id}}" ng-click="ctrl.checkGenre(tagRecommend)" ng-checked="ctrl.tags.includes(tagRecommend.id)" /><label for="{{tagRecommend.id}}" class='search-refine__radiosq__item'>{{tagRecommend.name}}</label>
+										</div>
+									</div>
+									<p class="cast-search-area__fukidashi__title">関連するタグ</p>
+									<div class="cast-search-area__checkbox" style="display: flex; flex-flow: row wrap;">
+										<input type='checkbox' id="tagSubdomain" ng-click="ctrl.clickAllGenreForAlliance(ctrl.genreTagsBySubdomain)" ng-checked="ctrl.checkAllGenreForAlliance(ctrl.genreTagsBySubdomain)" /><label for="tagSubdomain" class='search-refine__radiosq__item'>すべて</label>
+										<div class="search-taglist__item" ng-repeat="tagSubdomain in ctrl.genreTagsBySubdomain">
+											<input type='checkbox' id="{{tagSubdomain.id}}" ng-click="ctrl.checkGenre(tagSubdomain)" ng-checked="ctrl.tags.includes(tagSubdomain.id)" /><label for="{{tagSubdomain.id}}" class='search-refine__radiosq__item'>{{tagSubdomain.name}}</label>
+										</div>
+									</div>
+									<ul style="display: flex; justify-content: center">
+										<li class="search-option__item"><input type="radio" id="search-option01-alliance" name="search-option" ng-model="ctrl.searchType" ng-value="1" ng-change="ctrl.selectSearchType()" /><label for="search-option01-alliance">OR検索</label></li>
+										<li class="search-option__item"><input type="radio" id="search-option02-alliance" name="search-option" ng-model="ctrl.searchType" ng-value="2" ng-change="ctrl.selectSearchType()" /><label for="search-option02-alliance">AND検索</label></li>
+									</ul>
+									<p class="search-box__btn"><a href="javascript:void(0);" ng-click="ctrl.search()">絞り込む</a></p>
+								</div>
+							</th:block>
+						</div>
+					</div>
+				</div>
+
+				<div class="search-box">
+					<p class="search-box__h">年齢</p>
+					<div class="search-box__inner">
+						<input type="text" ng-model="ctrl.searchParam.minAge" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+						<span class="search-box__span">歳　〜</span>
+						<input type="text" ng-model="ctrl.searchParam.maxAge" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+						<span class="search-box__span">歳</span>
+					</div>
+					<p class="search-box__h">身長</p>
+					<div class="search-box__inner">
+						<input type="text" ng-model="ctrl.searchParam.minHeight" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+						<span class="search-box__span">cm　〜</span>
+						<input type="text" ng-model="ctrl.searchParam.maxHeight" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+						<span class="search-box__span">cm</span>
+					</div>
+					<p class="search-box__h">性別</p>
+					<div class="search-box__inner search-box__inner--bp0">
+						<input type="checkbox" id="male" ng-checked="ctrl.genderList.includes('male')" ng-click="ctrl.clickCheckBoxGender('male')">
+						<label for="male" class="search-refine__radiosq__item">男性</label>
+						<input type="checkbox" id="female" ng-checked="ctrl.genderList.includes('female')" ng-click="ctrl.clickCheckBoxGender('female')">
+						<label for="female" class="search-refine__radiosq__item">女性</label>
+						<input type="checkbox" id="extra" ng-checked="ctrl.genderList.includes('extra')" ng-click="ctrl.clickCheckBoxGender('extra')">
+						<label for="extra" class="search-refine__radiosq__item">その他</label>
+					</div>
+					<p class="search-box__h">Instagramフォロワー数</p>
+					<div class="search-box__inner">
+						<input type="text" ng-model="ctrl.searchParam.minInstagramFollower" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+						<span class="search-box__span">人　〜</span>
+						<input type="text" ng-model="ctrl.searchParam.maxInstagramFollower" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+						<span class="search-box__span">人</span>
+					</div>
+					<p class="search-box__h">Twitterフォロワー数</p>
+					<div class="search-box__inner">
+						<input type="text" ng-model="ctrl.searchParam.minTwitterFollower" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+						<span class="search-box__span">人　〜</span>
+						<input type="text" ng-model="ctrl.searchParam.maxTwitterFollower" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+						<span class="search-box__span">人</span>
+					</div>
+					<p class="search-box__h">TikTokフォロワー数</p>
+					<div class="search-box__inner">
+						<input type="text" ng-model="ctrl.searchParam.minTiktokFollower" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+						<span class="search-box__span">人　〜</span>
+						<input type="text" ng-model="ctrl.searchParam.maxTiktokFollower" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+						<span class="search-box__span">人</span>
+					</div>
+					<p class="search-box__h">YouTubeチャンネル登録者数</p>
+					<div class="search-box__inner">
+						<input type="text" ng-model="ctrl.searchParam.minYoutubeFollower" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+						<span class="search-box__span">人　〜</span>
+						<input type="text" ng-model="ctrl.searchParam.maxYoutubeFollower" class="search-box__input" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+						<span class="search-box__span">人</span>
+					</div>
+					<p class="search-box__btn"><a href="javascript:void(0);" ng-click="ctrl.search()">絞り込む</a></p>
+					<div style="width: 100%; height: 35px; display: flex; justify-content: center">
+						<a ng-click="ctrl.clear()" style="font-size: 12px; color: #51b8b9; text-decoration: underline; cursor: pointer">検索条件をクリア</a>
+					</div>
+				</div>
+
+				<div class="cast-search-area">
+					<p class="cast-search-area__h">さらに絞り込む</p>
+					<div class="cast-search-area__inner">
+						<p class="cast-search-area__search"><span>在住エリア</span>からさがす</p>
+						<div class="cast-search-area__search-result">
+							<p class="cast-search-area__search-result__text">
+								<span style="font-weight: bold;" ng-repeat="i in ctrl.countrySearchValue">{{i}}<span ng-if="!$last">　</span></span>
+								<span ng-if="!$last">　</span>
+								<span style="font-weight: bold;" ng-repeat="i in ctrl.currentPrefectureSearchValue">{{i}}<span ng-if="!$last">　</span></span>
+							</p>
+							<div class="cast-search-area__fukidashi cast-search-area__fukidashi--resident" ng-class="ctrl.checkPageContentLessThanFive && ctrl.isAlliancePage && !ctrl.isAllianceUserLogin ? 'current-prefecture-less-than-5' : ''">
+								<p class="cast-search-area__fukidashi__h">在住エリアからさがす</p>
+								<p class="cast-search-area__fukidashi__title">居住地国</p>
+								<div class="cast-search-area__checkbox" style="display: flex; flex-flow: row wrap;">
+									<div ng-repeat="(key, value) in ctrl.countryValue">
+										<input type='checkbox' id="{{key}}" ng-click="ctrl.checkCountry(key)" ng-checked="ctrl.setCurrentCountryList(key)" /><label for="{{key}}" class='search-refine__radiosq__item'>{{value}}</label>
+									</div>
+								</div>
+								<div ng-class="!ctrl.isJapan ? 'disabled-li' : ''">
+									<p class="cast-search-area__fukidashi__title">在住都道府県</p>
+									<div class="cast-search-area__checkbox">
+										<input type='checkbox' id='hokkaido' ng-checked="ctrl.prefectureList.includes(1)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 1)" /><label for='hokkaido' class='search-refine__radiosq__item'>北海道</label>
+										<br />
+										<input type='checkbox' id='aomori' ng-checked="ctrl.prefectureList.includes(2)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 2)" /><label for='aomori' class='search-refine__radiosq__item'>青森県</label>
+										<input type='checkbox' id='iwate' ng-checked="ctrl.prefectureList.includes(3)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 3)" /><label for='iwate' class='search-refine__radiosq__item'>岩手県</label>
+										<input type='checkbox' id='miyagi' ng-checked="ctrl.prefectureList.includes(4)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 4)" /><label for='miyagi' class='search-refine__radiosq__item'>宮城県</label>
+										<input type='checkbox' id='akita' ng-checked="ctrl.prefectureList.includes(5)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 5)" /><label for='akita' class='search-refine__radiosq__item'>秋田県</label>
+										<input type='checkbox' id='yamagata' ng-checked="ctrl.prefectureList.includes(6)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 6)" /><label for='yamagata' class='search-refine__radiosq__item'>山形県</label>
+										<input type='checkbox' id='fukushima' ng-checked="ctrl.prefectureList.includes(7)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 7)" /><label for='fukushima' class='search-refine__radiosq__item'>福島県</label>
+										<br />
+										<input type='checkbox' id='ibaraki' ng-checked="ctrl.prefectureList.includes(8)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 8)" /><label for='ibaraki' class='search-refine__radiosq__item'>茨城県</label>
+										<input type='checkbox' id='tochigi' ng-checked="ctrl.prefectureList.includes(9)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 9)" /><label for='tochigi' class='search-refine__radiosq__item'>栃木県</label>
+										<input type='checkbox' id='gunma' ng-checked="ctrl.prefectureList.includes(10)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 10)" /><label for='gunma' class='search-refine__radiosq__item'>群馬県</label>
+										<input type='checkbox' id='saitama' ng-checked="ctrl.prefectureList.includes(11)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 11)" /><label for='saitama' class='search-refine__radiosq__item'>埼玉県</label>
+										<input type='checkbox' id='chiba' ng-checked="ctrl.prefectureList.includes(12)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 12)" /><label for='chiba' class='search-refine__radiosq__item'>千葉県</label>
+										<input type='checkbox' id='tokyo' ng-checked="ctrl.prefectureList.includes(13)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 13)" /><label for='tokyo' class='search-refine__radiosq__item'>東京都</label>
+										<input type='checkbox' id='kanagawa' ng-checked="ctrl.prefectureList.includes(14)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 14)" /><label for='kanagawa' class='search-refine__radiosq__item'>神奈川県</label>
+										<br />
+										<input type='checkbox' id='nigata' ng-checked="ctrl.prefectureList.includes(15)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 15)" /><label for='nigata' class='search-refine__radiosq__item'>新潟県</label>
+										<input type='checkbox' id='toyama' ng-checked="ctrl.prefectureList.includes(16)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 16)" /><label for='toyama' class='search-refine__radiosq__item'>富山県</label>
+										<input type='checkbox' id='ishikawa' ng-checked="ctrl.prefectureList.includes(17)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 17)" /><label for='ishikawa' class='search-refine__radiosq__item'>石川県</label>
+										<input type='checkbox' id='fukui' ng-checked="ctrl.prefectureList.includes(18)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 18)" /><label for='fukui' class='search-refine__radiosq__item'>福井県</label>
+										<input type='checkbox' id='yamanashi' ng-checked="ctrl.prefectureList.includes(19)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 19)" /><label for='yamanashi' class='search-refine__radiosq__item'>山梨県</label>
+										<input type='checkbox' id='nagano' ng-checked="ctrl.prefectureList.includes(20)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 20)" /><label for='nagano' class='search-refine__radiosq__item'>長野県</label>
+										<input type='checkbox' id='gifu' ng-checked="ctrl.prefectureList.includes(21)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 21)" /><label for='gifu' class='search-refine__radiosq__item'>岐阜県</label>
+										<input type='checkbox' id='shizuoka' ng-checked="ctrl.prefectureList.includes(22)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 22)" /><label for='shizuoka' class='search-refine__radiosq__item'>静岡県</label>
+										<input type='checkbox' id='aichi' ng-checked="ctrl.prefectureList.includes(23)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 23)" /><label for='aichi' class='search-refine__radiosq__item'>愛知県</label>
+										<br />
+										<input type='checkbox' id='mie' ng-checked="ctrl.prefectureList.includes(24)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 24)" /><label for='mie' class='search-refine__radiosq__item'>三重県</label>
+										<input type='checkbox' id='shiga' ng-checked="ctrl.prefectureList.includes(25)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 25)" /><label for='shiga' class='search-refine__radiosq__item'>滋賀県</label>
+										<input type='checkbox' id='kyoto' ng-checked="ctrl.prefectureList.includes(26)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 26)" /><label for='kyoto' class='search-refine__radiosq__item'>京都府</label>
+										<input type='checkbox' id='ohsaka' ng-checked="ctrl.prefectureList.includes(27)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 27)" /><label for='ohsaka' class='search-refine__radiosq__item'>大阪府</label>
+										<input type='checkbox' id='hyogo' ng-checked="ctrl.prefectureList.includes(28)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 28)" /><label for='hyogo' class='search-refine__radiosq__item'>兵庫県</label>
+										<input type='checkbox' id='nara' ng-checked="ctrl.prefectureList.includes(29)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 29)" /><label for='nara' class='search-refine__radiosq__item'>奈良県</label>
+										<input type='checkbox' id='wakayama' ng-checked="ctrl.prefectureList.includes(30)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 30)" /><label for='wakayama' class='search-refine__radiosq__item'>和歌山県</label>
+										<br />
+										<input type='checkbox' id='tottori' ng-checked="ctrl.prefectureList.includes(31)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 31)" /><label for='tottori' class='search-refine__radiosq__item'>鳥取県</label>
+										<input type='checkbox' id='shimane' ng-checked="ctrl.prefectureList.includes(32)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 32)" /><label for='shimane' class='search-refine__radiosq__item'>島根県</label>
+										<input type='checkbox' id='okayama' ng-checked="ctrl.prefectureList.includes(33)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 33)" /><label for='okayama' class='search-refine__radiosq__item'>岡山県</label>
+										<input type='checkbox' id='hiroshima' ng-checked="ctrl.prefectureList.includes(34)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 34)" /><label for='hiroshima' class='search-refine__radiosq__item'>広島県</label>
+										<input type='checkbox' id='yamaguchi' ng-checked="ctrl.prefectureList.includes(35)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 35)" /><label for='yamaguchi' class='search-refine__radiosq__item'>山口県</label>
+										<br />
+										<input type='checkbox' id='tokushima' ng-checked="ctrl.prefectureList.includes(36)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 36)" /><label for='tokushima' class='search-refine__radiosq__item'>徳島県</label>
+										<input type='checkbox' id='kagawa' ng-checked="ctrl.prefectureList.includes(37)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 37)" /><label for='kagawa' class='search-refine__radiosq__item'>香川県</label>
+										<input type='checkbox' id='ehime' ng-checked="ctrl.prefectureList.includes(38)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 38)" /><label for='ehime' class='search-refine__radiosq__item'>愛媛県</label>
+										<input type='checkbox' id='kohchi' ng-checked="ctrl.prefectureList.includes(39)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 39)" /><label for='kohchi' class='search-refine__radiosq__item'>高知県</label>
+										<br />
+										<input type='checkbox' id='fukuoka' ng-checked="ctrl.prefectureList.includes(40)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 40)" /><label for='fukuoka' class='search-refine__radiosq__item'>福岡県</label>
+										<input type='checkbox' id='saga' ng-checked="ctrl.prefectureList.includes(41)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 41)" /><label for='saga' class='search-refine__radiosq__item'>佐賀県</label>
+										<input type='checkbox' id='nagasaki' ng-checked="ctrl.prefectureList.includes(42)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 42)" /><label for='nagasaki' class='search-refine__radiosq__item'>長崎県</label>
+										<input type='checkbox' id='kumamoto' ng-checked="ctrl.prefectureList.includes(43)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 43)" /><label for='kumamoto' class='search-refine__radiosq__item'>熊本県</label>
+										<input type='checkbox' id='ohita' ng-checked="ctrl.prefectureList.includes(44)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 44)" /><label for='ohita' class='search-refine__radiosq__item'>大分県</label>
+										<input type='checkbox' id='miyazaki' ng-checked="ctrl.prefectureList.includes(45)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 45)" /><label for='miyazaki' class='search-refine__radiosq__item'>宮崎県</label>
+										<input type='checkbox' id='kagoshima' ng-checked="ctrl.prefectureList.includes(46)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 46)" /><label for='kagoshima' class='search-refine__radiosq__item'>鹿児島県</label>
+										<br />
+										<input type='checkbox' id='okinawa' ng-checked="ctrl.prefectureList.includes(47)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 47)" /><label for='okinawa' class='search-refine__radiosq__item'>沖縄県</label>
+										<br />
+									</div>
+								</div>
+
+								<p class="search-box__btn"><a href="javascript:void(0);" ng-click="ctrl.search()">絞り込む</a></p>
+							</div>
+						</div>
+					</div>
+					<div class="cast-search-area__inner">
+						<p class="cast-search-area__search"><span>出身エリア</span>からさがす</p>
+						<div class="cast-search-area__search-result">
+							<p class="cast-search-area__search-result__text">
+								<span style="font-weight: bold;" ng-repeat="i in ctrl.bornPrefectureSearchValue">{{i}}<span ng-if="!$last">　</span></span><span ng-if="!$last">　</span>
+							</p>
+							<div class="cast-search-area__fukidashi cast-search-area__fukidashi--resident" ng-class="ctrl.checkPageContentLessThanFive && ctrl.isAlliancePage && !ctrl.isAllianceUserLogin ? 'born-prefecture-less-than-5' : ''">
+								<p class="cast-search-area__fukidashi__h">出身エリアからさがす</p>
+								<p class="cast-search-area__fukidashi__title">出身都道府県</p>
+								<div class="cast-search-area__checkbox">
+									<input type='checkbox' id='hokkaido2' ng-checked="ctrl.bornPrefectureList.includes(1)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 1)" /><label for='hokkaido2' class='search-refine__radiosq__item'>北海道</label>
+									<br />
+									<input type='checkbox' id='aomori2' ng-checked="ctrl.bornPrefectureList.includes(2)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 2)" /><label for='aomori2' class='search-refine__radiosq__item'>青森県</label>
+									<input type='checkbox' id='iwate2' ng-checked="ctrl.bornPrefectureList.includes(3)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 3)" /><label for='iwate2' class='search-refine__radiosq__item'>岩手県</label>
+									<input type='checkbox' id='miyagi2' ng-checked="ctrl.bornPrefectureList.includes(4)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 4)" /><label for='miyagi2' class='search-refine__radiosq__item'>宮城県</label>
+									<input type='checkbox' id='akita2' ng-checked="ctrl.bornPrefectureList.includes(5)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 5)" /><label for='akita2' class='search-refine__radiosq__item'>秋田県</label>
+									<input type='checkbox' id='yamagata2' ng-checked="ctrl.bornPrefectureList.includes(6)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 6)" /><label for='yamagata2' class='search-refine__radiosq__item'>山形県</label>
+									<input type='checkbox' id='fukushima2' ng-checked="ctrl.bornPrefectureList.includes(7)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 7)" /><label for='fukushima2' class='search-refine__radiosq__item'>福島県</label>
+									<br />
+									<input type='checkbox' id='ibaraki2' ng-checked="ctrl.bornPrefectureList.includes(8)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 8)" /><label for='ibaraki2' class='search-refine__radiosq__item'>茨城県</label>
+									<input type='checkbox' id='tochigi2' ng-checked="ctrl.bornPrefectureList.includes(9)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 9)" /><label for='tochigi2' class='search-refine__radiosq__item'>栃木県</label>
+									<input type='checkbox' id='gunma2' ng-checked="ctrl.bornPrefectureList.includes(10)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 10)" /><label for='gunma2' class='search-refine__radiosq__item'>群馬県</label>
+									<input type='checkbox' id='saitama2' ng-checked="ctrl.bornPrefectureList.includes(11)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 11)" /><label for='saitama2' class='search-refine__radiosq__item'>埼玉県</label>
+									<input type='checkbox' id='chiba2' ng-checked="ctrl.bornPrefectureList.includes(12)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 12)" /><label for='chiba2' class='search-refine__radiosq__item'>千葉県</label>
+									<input type='checkbox' id='tokyo2' ng-checked="ctrl.bornPrefectureList.includes(13)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 13)" /><label for='tokyo2' class='search-refine__radiosq__item'>東京都</label>
+									<input type='checkbox' id='kanagawa2' ng-checked="ctrl.bornPrefectureList.includes(14)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 14)" /><label for='kanagawa2' class='search-refine__radiosq__item'>神奈川県</label>
+									<br />
+									<input type='checkbox' id='nigata2' ng-checked="ctrl.bornPrefectureList.includes(15)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 15)" /><label for='nigata2' class='search-refine__radiosq__item'>新潟県</label>
+									<input type='checkbox' id='toyama2' ng-checked="ctrl.bornPrefectureList.includes(16)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 16)" /><label for='toyama2' class='search-refine__radiosq__item'>富山県</label>
+									<input type='checkbox' id='ishikawa2' ng-checked="ctrl.bornPrefectureList.includes(17)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 17)" /><label for='ishikawa2' class='search-refine__radiosq__item'>石川県</label>
+									<input type='checkbox' id='fukui2' ng-checked="ctrl.bornPrefectureList.includes(18)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 18)" /><label for='fukui2' class='search-refine__radiosq__item'>福井県</label>
+									<input type='checkbox' id='yamanashi2' ng-checked="ctrl.bornPrefectureList.includes(19)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 19)" /><label for='yamanashi2' class='search-refine__radiosq__item'>山梨県</label>
+									<input type='checkbox' id='nagano2' ng-checked="ctrl.bornPrefectureList.includes(20)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 20)" /><label for='nagano2' class='search-refine__radiosq__item'>長野県</label>
+									<input type='checkbox' id='gifu2' ng-checked="ctrl.bornPrefectureList.includes(21)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 21)" /><label for='gifu2' class='search-refine__radiosq__item'>岐阜県</label>
+									<input type='checkbox' id='shizuoka2' ng-checked="ctrl.bornPrefectureList.includes(22)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 22)" /><label for='shizuoka2' class='search-refine__radiosq__item'>静岡県</label>
+									<input type='checkbox' id='aichi2' ng-checked="ctrl.bornPrefectureList.includes(23)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 23)" /><label for='aichi2' class='search-refine__radiosq__item'>愛知県</label>
+									<br />
+									<input type='checkbox' id='mie2' ng-checked="ctrl.bornPrefectureList.includes(24)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 24)" /><label for='mie2' class='search-refine__radiosq__item'>三重県</label>
+									<input type='checkbox' id='shiga2' ng-checked="ctrl.bornPrefectureList.includes(25)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 25)" /><label for='shiga2' class='search-refine__radiosq__item'>滋賀県</label>
+									<input type='checkbox' id='kyoto2' ng-checked="ctrl.bornPrefectureList.includes(26)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 26)" /><label for='kyoto2' class='search-refine__radiosq__item'>京都府</label>
+									<input type='checkbox' id='ohsaka2' ng-checked="ctrl.bornPrefectureList.includes(27)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 27)" /><label for='ohsaka2' class='search-refine__radiosq__item'>大阪府</label>
+									<input type='checkbox' id='hyogo2' ng-checked="ctrl.bornPrefectureList.includes(28)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 28)" /><label for='hyogo2' class='search-refine__radiosq__item'>兵庫県</label>
+									<input type='checkbox' id='nara2' ng-checked="ctrl.bornPrefectureList.includes(29)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 29)" /><label for='nara2' class='search-refine__radiosq__item'>奈良県</label>
+									<input type='checkbox' id='wakayama2' ng-checked="ctrl.bornPrefectureList.includes(30)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 30)" /><label for='wakayama2' class='search-refine__radiosq__item'>和歌山県</label>
+									<br />
+									<input type='checkbox' id='tottori2' ng-checked="ctrl.bornPrefectureList.includes(31)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 31)" /><label for='tottori2' class='search-refine__radiosq__item'>鳥取県</label>
+									<input type='checkbox' id='shimane2' ng-checked="ctrl.bornPrefectureList.includes(32)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 32)" /><label for='shimane2' class='search-refine__radiosq__item'>島根県</label>
+									<input type='checkbox' id='okayama2' ng-checked="ctrl.bornPrefectureList.includes(33)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 33)" /><label for='okayama2' class='search-refine__radiosq__item'>岡山県</label>
+									<input type='checkbox' id='hiroshima2' ng-checked="ctrl.bornPrefectureList.includes(34)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 34)" /><label for='hiroshima2' class='search-refine__radiosq__item'>広島県</label>
+									<input type='checkbox' id='yamaguchi2' ng-checked="ctrl.bornPrefectureList.includes(35)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 35)" /><label for='yamaguchi2' class='search-refine__radiosq__item'>山口県</label>
+									<br />
+									<input type='checkbox' id='tokushima2' ng-checked="ctrl.bornPrefectureList.includes(36)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 36)" /><label for='tokushima2' class='search-refine__radiosq__item'>徳島県</label>
+									<input type='checkbox' id='kagawa2' ng-checked="ctrl.bornPrefectureList.includes(37)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 37)" /><label for='kagawa2' class='search-refine__radiosq__item'>香川県</label>
+									<input type='checkbox' id='ehime2' ng-checked="ctrl.bornPrefectureList.includes(38)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 38)" /><label for='ehime2' class='search-refine__radiosq__item'>愛媛県</label>
+									<input type='checkbox' id='kohchi2' ng-checked="ctrl.bornPrefectureList.includes(39)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 39)" /><label for='kohchi2' class='search-refine__radiosq__item'>高知県</label>
+									<br />
+									<input type='checkbox' id='fukuoka2' ng-checked="ctrl.bornPrefectureList.includes(40)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 40)" /><label for='fukuoka2' class='search-refine__radiosq__item'>福岡県</label>
+									<input type='checkbox' id='saga2' ng-checked="ctrl.bornPrefectureList.includes(41)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 41)" /><label for='saga2' class='search-refine__radiosq__item'>佐賀県</label>
+									<input type='checkbox' id='nagasaki2' ng-checked="ctrl.bornPrefectureList.includes(42)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 42)" /><label for='nagasaki2' class='search-refine__radiosq__item'>長崎県</label>
+									<input type='checkbox' id='kumamoto2' ng-checked="ctrl.bornPrefectureList.includes(43)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 43)" /><label for='kumamoto2' class='search-refine__radiosq__item'>熊本県</label>
+									<input type='checkbox' id='ohita2' ng-checked="ctrl.bornPrefectureList.includes(44)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 44)" /><label for='ohita2' class='search-refine__radiosq__item'>大分県</label>
+									<input type='checkbox' id='miyazaki2' ng-checked="ctrl.bornPrefectureList.includes(45)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 45)" /><label for='miyazaki2' class='search-refine__radiosq__item'>宮崎県</label>
+									<input type='checkbox' id='kagoshima2' ng-checked="ctrl.bornPrefectureList.includes(46)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 46)" /><label for='kagoshima2' class='search-refine__radiosq__item'>鹿児島県</label>
+									<br />
+									<input type='checkbox' id='okinawa2' ng-checked="ctrl.bornPrefectureList.includes(47)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 47)" /><label for='okinawa2' class='search-refine__radiosq__item'>沖縄県</label>
+									<br />
+								</div>
+								<p class="search-box__btn"><a href="javascript:void(0);" ng-click="ctrl.search()">絞り込む</a></p>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<th:block th:unless="${subDomain}">
+					<div class="cast-search-link">
+						<span class="cast-search-link__header">こだわり検索</span>
+						<a class="cast-search-link__button" ng-click="ctrl.searchCastByTagId(553)">タレント・有名人から探す</a>
+						<a class="cast-search-link__button" href="/collaboration/productionform/productionlist">提携プロダクション一覧</a>
+						<a class="cast-search-link__button" href="/category">キャストジャンル一覧</a>
+						<a class="cast-search-link__button" href="/client/home/search-top">キャスト検索方法一覧</a>
+					</div>
+
+					<div class="cast-search-link">
+						<span class="cast-search-link__header">お気軽にお問合せください</span>
+						<div style="margin-top: 20px;">
+							<a class="cast-search-refer-link__button" href="/client/advertisement">CM・広告</a><span> ｜</span>
+							<a class="cast-search-refer-link__button" href="/client/media">テレビ・ラジオ番組</a><span> ｜</span>
+							<a class="cast-search-refer-link__button" href="/client/lecture">講演会・特別講師</a><span> ｜</span>
+							<a class="cast-search-refer-link__button" href="/client/event">イベント・催事</a><span> ｜</span>
+							<a class="cast-search-refer-link__button" href="/client/sns-marketing">SNSマーケティング</a><span> ｜</span>
+							<a class="cast-search-refer-link__button" href="/client/youtuber">ユーチューバータイアップ</a><span> ｜</span>
+							<a class="cast-search-refer-link__button" href="/client/audition">オーディション</a><span> ｜</span>
+							<a class="cast-search-refer-link__button" href="/client/gather-people"> 集客・動員</a>
+						</div>
+					</div>
+
+					<div class="cast-search-link" style="padding-left: 20px">
+						<a href="/simulator"><div style="background: url(/images/client/simulator/bnr-simulator-search@3x.png) no-repeat; background-size: contain; height: 106px; cursor: pointer"></div></a>
+						<br>
+						<a href="/promotion/lecture/"><div style="background: url(/images/client/search/bnr_lecture_106.png) no-repeat; background-size: contain; height: 106px; cursor: pointer"></div></a>
+						<br>
+						<a target="_blank" href="https://guide.cloudcasting.jp/document/"><div style="background: url(/images/client/search/bnr_package_106.png) no-repeat; background-size: contain; height: 106px; cursor: pointer"></div></a>
+					</div>
+				</th:block>
+			</div>
+			<!--SP screen-->
+			<div class="cast-search__r-inner">
+				<div class="search-box">
+					<div class="search-box__inner" style="background-color: #eeece4; padding: 17px 29px;">
+						<div class="search-box__free">
+							<input type="text" ng-model="ctrl.searchParam.keyword" class="search-box__input search-box__input--100" style="width: 780px" placeholder="フリーワード検索・キャスト名・プロフィールコード・SNSユーザー名など" />
+							<button class="search-box__input__btn" ng-click="ctrl.search()"></button>
+						</div>
+					</div>
+				</div>
+				<div class="cast-search-result">
+					<div class="cast-search-result__flex">
+						<p class="cast-search-result__h">キャスト検索</p>
+						<p class="cast-search-result__number">
+							<span class="cast-search-result__number__big" ng-cloak="">{{ctrl.page.totalElements}}<span class="cast-search-result__number__green">人</span></span>
+							が該当しました</p>
+					</div>
+					<div>
+						<div class="cast-search-result__footer" ng-if="ctrl.useSearchValue.length > 0">
+							<p class="cast-search-result__footer__h">検索結果：</p>
+							<p class="cast-search-result__footer__text">
+								<span ng-repeat="searchvalue in ctrl.useSearchValue track by $index" ng-cloak="">{{searchvalue}}<span ng-if="!$last">、</span></span></p>
+							</p>
+						</div>
+					</div>
+
+					<div class="lp-search-box_inner sp">
+						<div class="lp-search-box__box">
+							<input type="text" ng-model="ctrl.searchParam.keyword" class="lp-search-box__box--input" placeholder="フリーワード検索・キャスト名・プロフィールコード・SNSユーザー名など" />
+							<button class="lp-search-box__box--btn" ng-click="ctrl.search()"></button>
+						</div>
+
+						<div class="search-item-btn">
+							<input type="checkbox" class="search-item-btn__input" id="check_input_modal_genre" ng-click="ctrl.openModalGenreSearch()">
+							<label id="check_btn_modal_genre" class="search-item-btn__label" style="margin-bottom: 30px" for="check_input_modal_genre">ジャンルからさがす</label>
+							<div id="modal_search_genre_sp" class="search-item-btn__main">
+								<p class="search_conditions_modal__close">
+									<input type="checkbox" class="search-item-btn__input" id="check_search_genre_input">
+									<label ng-click="ctrl.closeModalSearch()" id="check_genre_search_btn_sp" for="check_search_genre_input"><span>＜</span>閉じる</label>
+								</p>
+
+								<div class="search-item">
+									<p class="cast-search-area__fukidashi__h">ジャンルからさがす</p>
+									<th:block th:unless="${subDomain}">
+										<div ng-repeat="(genreIdSp, genre) in ctrl.searchCastGenreValue" style="border-bottom: 1px solid #eeece5; margin-bottom: 7px;">
+											<label class="cast-search-genre__fukidashi__title">{{genre.label}}</label>
+											<div class="cast-search-genre__checkbox" style="display: flex; flex-flow: row wrap;">
+												<input type='checkbox' id="{{genreIdSp}}" ng-click="ctrl.clickAllGenre(genreIdSp)" ng-checked="ctrl.checkAllGenre(genreIdSp)" /><label style="padding: 5px 3px 6px 35px;" for="{{genreIdSp}}">すべて</label>
+												<div class="search-taglist__item" ng-repeat="tagIdSp in genre.hasGenre">
+													<input type='checkbox' id="{{tagIdSp.id}}" ng-click="ctrl.checkGenre(tag)" ng-checked="ctrl.tags.includes(tagIdSp.id)" /><label style="padding: 5px 3px 6px 35px;" for="{{tagIdSp.id}}">{{tagIdSp.label}}</label>
+												</div>
+											</div>
+										</div>
+									</th:block>
+									<th:block th:if="${subDomain}">
+										<div style="border-bottom: 1px solid #eeece5; margin-bottom: 7px;">
+											<label class="cast-search-genre__fukidashi__title">おすすめ</label>
+											<div class="cast-search-genre__checkbox" style="display: flex; flex-flow: row wrap;">
+												<input type='checkbox' id="tagRecommendSp" ng-click="ctrl.clickAllGenreForAlliance(ctrl.genreTagsByRecommendTag)" ng-checked="ctrl.checkAllGenreForAlliance(ctrl.genreTagsByRecommendTag)" />
+												<label for="tagRecommendSp" style="padding: 5px 3px 6px 35px;">すべて</label>
+												<div class="search-taglist__item" ng-repeat="tagRecommendSp in ctrl.genreTagsByRecommendTag">
+													<input type='checkbox' id="{{tagRecommendSp.id}}" ng-click="ctrl.checkGenre(tagRecommendSp)" ng-checked="ctrl.tags.includes(tagRecommendSp.id)" />
+													<label style="padding: 5px 3px 6px 35px;" for="{{tagRecommendSp.id}}">{{tagRecommendSp.name}}</label>
+												</div>
+											</div>
+											<label class="cast-search-genre__fukidashi__title">関連するタグ</label>
+											<div class="cast-search-genre__checkbox" style="display: flex; flex-flow: row wrap;">
+												<input type='checkbox' id="tagSubdomainSp" ng-click="ctrl.clickAllGenreForAlliance(ctrl.genreTagsBySubdomain)" ng-checked="ctrl.checkAllGenreForAlliance(ctrl.genreTagsBySubdomain)" />
+												<label for="tagSubdomainSp" style="padding: 5px 3px 6px 35px;">すべて</label>
+												<div class="search-taglist__item" ng-repeat="tagSubdomainSp in ctrl.genreTagsBySubdomain">
+													<input type='checkbox' id="{{tagSubdomainSp.id}}" ng-click="ctrl.checkGenre(tagSubdomainSp)" ng-checked="ctrl.tags.includes(tagSubdomainSp.id)" />
+													<label style="padding: 5px 3px 6px 35px;" for="{{tagSubdomainSp.id}}">{{tagSubdomainSp.name}}</label>
+												</div>
+											</div>
+										</div>
+									</th:block>
+								</div>
+							</div>
+							<div id="button_search_genre_sp" class="search-genre-box__btn">
+								<div style="display: flex; align-items: center; justify-content: space-between; height: 100%; padding-left: 36px; width: 93.7%;">
+									<ul style="display: flex; justify-content: center">
+										<li class="search-option__item"><input type="radio" id="search-option01-sp" name="search-option-sp" ng-model="ctrl.searchType" ng-value="1" ng-change="ctrl.selectSearchType()" /><label for="search-option01-sp">OR検索</label></li>
+										<li class="search-option__item"><input type="radio" id="search-option02-sp" name="search-option-sp" ng-model="ctrl.searchType" ng-value="2" ng-change="ctrl.selectSearchType()" /><label for="search-option02-sp">AND検索</label></li>
+									</ul>
+									<div ng-click="ctrl.search()">
+										<a href="javascript:void(0);">絞り込む</a>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="search-item-btn">
+							<input type="checkbox" class="search-item-btn__input" id="check_input_modal" ng-click="ctrl.openModalSearch()">
+							<label id="check_btn_modal" class="search-item-btn__label" for="check_input_modal">さらに絞り込む</label>
+							<div id="modal_search_sp" class="search-item-btn__main">
+								<p class="search_conditions_modal__close">
+									<input type="checkbox" class="search-item-btn__input" id="check_input">
+									<label ng-click="ctrl.closeModalSearch()" id="check_btn" for="check_input"><span>＜</span>閉じる</label>
+								</p>
+
+								<div class="search-item">
+									<p class="cast-search-area__fukidashi__h">年齢</p>
+									<div class="search-item__age">
+										<input type="text" ng-model="ctrl.searchParam.minAge" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+										<span class="search-item__age__text">歳 〜</span>
+										<input type="text" ng-model="ctrl.searchParam.maxAge" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+										<span class="search-item__age__text">歳</span>
+									</div>
+
+									<p class="cast-search-area__fukidashi__h">身長</p>
+									<div class="search-item__height">
+										<input type="text" ng-model="ctrl.searchParam.minHeight" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+										<span class="search-item__height__text">cm 〜</span>
+										<input type="text" ng-model="ctrl.searchParam.maxHeight" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+										<span class="search-item__height__text">cm</span>
+									</div>
+
+									<p class="cast-search-area__fukidashi__h">性別</p>
+									<div class="search-item__gender">
+										<input type="checkbox" id="male-sp" ng-checked="ctrl.genderList.includes('male')" ng-click="ctrl.clickCheckBoxGender('male')">
+										<label for="male-sp" class="search-refine__radiosq__item">男性</label>
+										<input type="checkbox" id="female-sp" ng-checked="ctrl.genderList.includes('female')" ng-click="ctrl.clickCheckBoxGender('female')">
+										<label for="female-sp" class="search-refine__radiosq__item">女性</label>
+										<input type="checkbox" id="extra-sp" ng-checked="ctrl.genderList.includes('extra')" ng-click="ctrl.clickCheckBoxGender('extra')">
+										<label for="extra-sp" class="search-refine__radiosq__item">その他</label>
+									</div>
+
+									<p class="cast-search-area__fukidashi__h">Instagramフォロワー数</p>
+									<div class="search-item__social">
+										<input type="text" ng-model="ctrl.searchParam.minInstagramFollower" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+										<span class="search-item__social__text">人　〜</span>
+										<input type="text" ng-model="ctrl.searchParam.maxInstagramFollower" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+										<span class="search-item__social__text">人</span>
+									</div>
+
+									<p class="cast-search-area__fukidashi__h">Twitterフォロワー数</p>
+									<div class="search-item__social">
+										<input type="text" ng-model="ctrl.searchParam.minTwitterFollower" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+										<span class="search-item__social__text">人　〜</span>
+										<input type="text" ng-model="ctrl.searchParam.maxTwitterFollower" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+										<span class="search-item__social__text">人</span>
+									</div>
+
+									<p class="cast-search-area__fukidashi__h">Tiktokフォロワー数</p>
+									<div class="search-item__social">
+										<input type="text" ng-model="ctrl.searchParam.minTiktokFollower" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+										<span class="search-item__social__text">人　〜</span>
+										<input type="text" ng-model="ctrl.searchParam.maxTiktokFollower" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+										<span class="search-item__social__text">人</span>
+									</div>
+
+									<p class="cast-search-area__fukidashi__h">Youtubeフォロワー数</p>
+									<div class="search-item__social">
+										<input type="text" ng-model="ctrl.searchParam.minYoutubeFollower" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+										<span class="search-item__social__text">人　〜</span>
+										<input type="text" ng-model="ctrl.searchParam.maxYoutubeFollower" ng-pattern="ctrl.hintForId.num" maxlength="9" />
+										<span class="search-item__social__text">人</span>
+									</div>
+
+									<p class="cast-search-area__fukidashi__h no-margin">在住エリアからさがす</p>
+
+									<input id="more-check1" class="cast-search-area__fukidashi__more" type="checkbox" />
+									<label class="cast-search-area__fukidashi__title" for="more-check1">居住地国</label>
+									<div class="cast-search-area__fukidashi__content">
+										<div class="cast-search-area__checkbox">
+											<input type='checkbox' id='japan' ng-click="ctrl.checkCountry('JP')" ng-checked="ctrl.setCurrentCountryList('JP')"/><label for='japan' class=''>日本</label>
+											<input type='checkbox' id='america' ng-click="ctrl.checkCountry('US')" ng-checked="ctrl.setCurrentCountryList('US')"/><label for='america' class=''>アメリア</label>
+											<input type='checkbox' id='china' ng-click="ctrl.checkCountry('CN')" ng-checked="ctrl.setCurrentCountryList('CN')"/><label for='china' class='search-refine__radiosq__item'>中国</label>
+											<input type='checkbox' id='taiwan' ng-click="ctrl.checkCountry('TW')" ng-checked="ctrl.setCurrentCountryList('TW')"/><label for='taiwan' class='search-refine__radiosq__item'>台湾</label>
+											<input type='checkbox' id='korea' ng-click="ctrl.checkCountry('KR')" ng-checked="ctrl.setCurrentCountryList('KR')"/><label for='korea' class='search-refine__radiosq__item'>韓国</label>
+											<input type='checkbox' id='overseas' ng-click="ctrl.checkCountry('XX')" ng-checked="ctrl.setCurrentCountryList('XX')"/><label for='overseas' class='search-refine__radiosq__item'>その他 海外</label>
+										</div>
+									</div>
+
+									<div ng-class="!ctrl.isJapan ? 'disabled-li' : ''">
+										<input id="more-check2" class="cast-search-area__fukidashi__more" type="checkbox" />
+
+										<label class="cast-search-area__fukidashi__title" for="more-check2">在住都道府県</label>
+										<div class="cast-search-area__fukidashi__content">
+											<div class="cast-search-area__checkbox">
+												<input type='checkbox' id='hokkaido-sp' ng-checked="ctrl.prefectureList.includes(1)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 1)" /><label for='hokkaido-sp' class='search-refine__radiosq__item'>北海道</label>
+												<br />
+												<input type='checkbox' id='aomori-sp' ng-checked="ctrl.prefectureList.includes(2)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 2)" /><label for='aomori-sp' class='search-refine__radiosq__item'>青森県</label>
+												<input type='checkbox' id='iwate-sp' ng-checked="ctrl.prefectureList.includes(3)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 3)" /><label for='iwate-sp' class='search-refine__radiosq__item'>岩手県</label>
+												<input type='checkbox' id='miyagi-sp' ng-checked="ctrl.prefectureList.includes(4)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 4)" /><label for='miyagi-sp' class='search-refine__radiosq__item'>宮城県</label>
+												<input type='checkbox' id='akita-sp' ng-checked="ctrl.prefectureList.includes(5)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 5)" /><label for='akita-sp' class='search-refine__radiosq__item'>秋田県</label>
+												<input type='checkbox' id='yamagata-sp' ng-checked="ctrl.prefectureList.includes(6)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 6)" /><label for='yamagata-sp' class='search-refine__radiosq__item'>山形県</label>
+												<input type='checkbox' id='fukushima-sp' ng-checked="ctrl.prefectureList.includes(7)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 7)" /><label for='fukushima-sp' class='search-refine__radiosq__item'>福島県</label>
+												<br />
+												<input type='checkbox' id='ibaraki-sp' ng-checked="ctrl.prefectureList.includes(8)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 8)" /><label for='ibaraki-sp' class='search-refine__radiosq__item'>茨城県</label>
+												<input type='checkbox' id='tochigi-sp' ng-checked="ctrl.prefectureList.includes(9)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 9)" /><label for='tochigi-sp' class='search-refine__radiosq__item'>栃木県</label>
+												<input type='checkbox' id='gunma-sp' ng-checked="ctrl.prefectureList.includes(10)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 10)" /><label for='gunma-sp' class='search-refine__radiosq__item'>群馬県</label>
+												<input type='checkbox' id='saitama-sp' ng-checked="ctrl.prefectureList.includes(11)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 11)" /><label for='saitama-sp' class='search-refine__radiosq__item'>埼玉県</label>
+												<input type='checkbox' id='chiba-sp' ng-checked="ctrl.prefectureList.includes(12)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 12)" /><label for='chiba-sp' class='search-refine__radiosq__item'>千葉県</label>
+												<input type='checkbox' id='tokyo-sp' ng-checked="ctrl.prefectureList.includes(13)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 13)" /><label for='tokyo-sp' class='search-refine__radiosq__item'>東京都</label>
+												<input type='checkbox' id='kanagawa-sp' ng-checked="ctrl.prefectureList.includes(14)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 14)" /><label for='kanagawa-sp' class='search-refine__radiosq__item'>神奈川県</label>
+												<br />
+												<input type='checkbox' id='nigata-sp' ng-checked="ctrl.prefectureList.includes(15)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 15)" /><label for='nigata-sp' class='search-refine__radiosq__item'>新潟県</label>
+												<input type='checkbox' id='toyama-sp' ng-checked="ctrl.prefectureList.includes(16)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 16)" /><label for='toyama-sp' class='search-refine__radiosq__item'>富山県</label>
+												<input type='checkbox' id='ishikawa-sp' ng-checked="ctrl.prefectureList.includes(17)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 17)" /><label for='ishikawa-sp' class='search-refine__radiosq__item'>石川県</label>
+												<input type='checkbox' id='fukui-sp' ng-checked="ctrl.prefectureList.includes(18)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 18)" /><label for='fukui-sp' class='search-refine__radiosq__item'>福井県</label>
+												<input type='checkbox' id='yamanashi-sp' ng-checked="ctrl.prefectureList.includes(19)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 19)" /><label for='yamanashi-sp' class='search-refine__radiosq__item'>山梨県</label>
+												<input type='checkbox' id='nagano-sp' ng-checked="ctrl.prefectureList.includes(20)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 20)" /><label for='nagano-sp' class='search-refine__radiosq__item'>長野県</label>
+												<input type='checkbox' id='gifu-sp' ng-checked="ctrl.prefectureList.includes(21)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 21)" /><label for='gifu-sp' class='search-refine__radiosq__item'>岐阜県</label>
+												<input type='checkbox' id='shizuoka-sp' ng-checked="ctrl.prefectureList.includes(22)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 22)" /><label for='shizuoka-sp' class='search-refine__radiosq__item'>静岡県</label>
+												<input type='checkbox' id='aichi-sp' ng-checked="ctrl.prefectureList.includes(23)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 23)" /><label for='aichi-sp' class='search-refine__radiosq__item'>愛知県</label>
+												<br />
+												<input type='checkbox' id='mie-sp' ng-checked="ctrl.prefectureList.includes(24)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 24)" /><label for='mie-sp' class='search-refine__radiosq__item'>三重県</label>
+												<input type='checkbox' id='shiga-sp' ng-checked="ctrl.prefectureList.includes(25)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 25)" /><label for='shiga-sp' class='search-refine__radiosq__item'>滋賀県</label>
+												<input type='checkbox' id='kyoto-sp' ng-checked="ctrl.prefectureList.includes(26)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 26)" /><label for='kyoto-sp' class='search-refine__radiosq__item'>京都府</label>
+												<input type='checkbox' id='ohsaka-sp' ng-checked="ctrl.prefectureList.includes(27)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 27)" /><label for='ohsaka-sp' class='search-refine__radiosq__item'>大阪府</label>
+												<input type='checkbox' id='hyogo-sp' ng-checked="ctrl.prefectureList.includes(28)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 28)" /><label for='hyogo-sp' class='search-refine__radiosq__item'>兵庫県</label>
+												<input type='checkbox' id='nara-sp' ng-checked="ctrl.prefectureList.includes(29)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 29)" /><label for='nara-sp' class='search-refine__radiosq__item'>奈良県</label>
+												<input type='checkbox' id='wakayama-sp' ng-checked="ctrl.prefectureList.includes(30)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 30)" /><label for='wakayama-sp' class='search-refine__radiosq__item'>和歌山県</label>
+												<br />
+												<input type='checkbox' id='tottori-sp' ng-checked="ctrl.prefectureList.includes(31)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 31)" /><label for='tottori-sp' class='search-refine__radiosq__item'>鳥取県</label>
+												<input type='checkbox' id='shimane-sp' ng-checked="ctrl.prefectureList.includes(32)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 32)" /><label for='shimane-sp' class='search-refine__radiosq__item'>島根県</label>
+												<input type='checkbox' id='okayama-sp' ng-checked="ctrl.prefectureList.includes(33)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 33)" /><label for='okayama-sp' class='search-refine__radiosq__item'>岡山県</label>
+												<input type='checkbox' id='hiroshima-sp' ng-checked="ctrl.prefectureList.includes(34)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 34)" /><label for='hiroshima-sp' class='search-refine__radiosq__item'>広島県</label>
+												<input type='checkbox' id='yamaguchi-sp' ng-checked="ctrl.prefectureList.includes(35)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 35)" /><label for='yamaguchi-sp' class='search-refine__radiosq__item'>山口県</label>
+												<br />
+												<input type='checkbox' id='tokushima-sp' ng-checked="ctrl.prefectureList.includes(36)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 36)" /><label for='tokushima-sp' class='search-refine__radiosq__item'>徳島県</label>
+												<input type='checkbox' id='kagawa-sp' ng-checked="ctrl.prefectureList.includes(37)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 37)" /><label for='kagawa-sp' class='search-refine__radiosq__item'>香川県</label>
+												<input type='checkbox' id='ehime-sp' ng-checked="ctrl.prefectureList.includes(38)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 38)" /><label for='ehime-sp' class='search-refine__radiosq__item'>愛媛県</label>
+												<input type='checkbox' id='kohchi-sp' ng-checked="ctrl.prefectureList.includes(39)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 39)" /><label for='kohchi-sp' class='search-refine__radiosq__item'>高知県</label>
+												<br />
+												<input type='checkbox' id='fukuoka-sp' ng-checked="ctrl.prefectureList.includes(40)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 40)" /><label for='fukuoka-sp' class='search-refine__radiosq__item'>福岡県</label>
+												<input type='checkbox' id='saga-sp' ng-checked="ctrl.prefectureList.includes(41)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 41)" /><label for='saga-sp' class='search-refine__radiosq__item'>佐賀県</label>
+												<input type='checkbox' id='nagasaki-sp' ng-checked="ctrl.prefectureList.includes(42)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 42)" /><label for='nagasaki-sp' class='search-refine__radiosq__item'>長崎県</label>
+												<input type='checkbox' id='kumamoto-sp' ng-checked="ctrl.prefectureList.includes(43)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 43)" /><label for='kumamoto-sp' class='search-refine__radiosq__item'>熊本県</label>
+												<input type='checkbox' id='ohita-sp' ng-checked="ctrl.prefectureList.includes(44)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 44)" /><label for='ohita-sp' class='search-refine__radiosq__item'>大分県</label>
+												<input type='checkbox' id='miyazaki-sp' ng-checked="ctrl.prefectureList.includes(45)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 45)" /><label for='miyazaki-sp' class='search-refine__radiosq__item'>宮崎県</label>
+												<input type='checkbox' id='kagoshima-sp' ng-checked="ctrl.prefectureList.includes(46)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 46)" /><label for='kagoshima-sp' class='search-refine__radiosq__item'>鹿児島県</label>
+												<br />
+												<input type='checkbox' id='okinawa-sp' ng-checked="ctrl.prefectureList.includes(47)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 47)" /><label for='okinawa-sp' class='search-refine__radiosq__item'>沖縄県</label>
+												<br />
+											</div>
+										</div>
+									</div>
+
+									<p class="cast-search-area__fukidashi__h no-margin">出身エリアからさがす</p>
+
+									<input id="more-check3" class="cast-search-area__fukidashi__more" type="checkbox" />
+									<label class="cast-search-area__fukidashi__title" for="more-check3">出身都道府県</label>
+									<div class="cast-search-area__fukidashi__content">
+										<div class="cast-search-area__checkbox">
+											<input type='checkbox' id='hokkaido2-sp' ng-checked="ctrl.bornPrefectureList.includes(1)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 1)" /><label for='hokkaido2-sp' class='search-refine__radiosq__item'>北海道</label>
+											<br />
+											<input type='checkbox' id='aomori2-sp' ng-checked="ctrl.bornPrefectureList.includes(2)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 2)" /><label for='aomori2-sp' class='search-refine__radiosq__item'>青森県</label>
+											<input type='checkbox' id='iwate2-sp' ng-checked="ctrl.bornPrefectureList.includes(3)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 3)" /><label for='iwate2-sp' class='search-refine__radiosq__item'>岩手県</label>
+											<input type='checkbox' id='miyagi2-sp' ng-checked="ctrl.bornPrefectureList.includes(4)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 4)" /><label for='miyagi2-sp' class='search-refine__radiosq__item'>宮城県</label>
+											<input type='checkbox' id='akita2-sp' ng-checked="ctrl.bornPrefectureList.includes(5)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 5)" /><label for='akita2-sp' class='search-refine__radiosq__item'>秋田県</label>
+											<input type='checkbox' id='yamagata2-sp' ng-checked="ctrl.bornPrefectureList.includes(6)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 6)" /><label for='yamagata2-sp' class='search-refine__radiosq__item'>山形県</label>
+											<input type='checkbox' id='fukushima2-sp' ng-checked="ctrl.bornPrefectureList.includes(7)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 7)" /><label for='fukushima2-sp' class='search-refine__radiosq__item'>福島県</label>
+											<br />
+											<input type='checkbox' id='ibaraki2-sp' ng-checked="ctrl.bornPrefectureList.includes(8)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 8)" /><label for='ibaraki2-sp' class='search-refine__radiosq__item'>茨城県</label>
+											<input type='checkbox' id='tochigi2-sp' ng-checked="ctrl.bornPrefectureList.includes(9)" ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 9)" /><label for='tochigi2-sp' class='search-refine__radiosq__item'>栃木県</label>
+											<input type='checkbox' id='gunma2-sp' ng-checked="ctrl.bornPrefectureList.includes(10)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 10)" /><label for='gunma2-sp' class='search-refine__radiosq__item'>群馬県</label>
+											<input type='checkbox' id='saitama2-sp' ng-checked="ctrl.bornPrefectureList.includes(11)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 11)" /><label for='saitama2-sp' class='search-refine__radiosq__item'>埼玉県</label>
+											<input type='checkbox' id='chiba2-sp' ng-checked="ctrl.bornPrefectureList.includes(12)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 12)" /><label for='chiba2-sp' class='search-refine__radiosq__item'>千葉県</label>
+											<input type='checkbox' id='tokyo2-sp' ng-checked="ctrl.bornPrefectureList.includes(13)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 13)" /><label for='tokyo2-sp' class='search-refine__radiosq__item'>東京都</label>
+											<input type='checkbox' id='kanagawa2-sp' ng-checked="ctrl.bornPrefectureList.includes(14)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 14)" /><label for='kanagawa2-sp' class='search-refine__radiosq__item'>神奈川県</label>
+											<br />
+											<input type='checkbox' id='nigata2-sp' ng-checked="ctrl.bornPrefectureList.includes(15)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 15)" /><label for='nigata2-sp' class='search-refine__radiosq__item'>新潟県</label>
+											<input type='checkbox' id='toyama2-sp' ng-checked="ctrl.bornPrefectureList.includes(16)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 16)" /><label for='toyama2-sp' class='search-refine__radiosq__item'>富山県</label>
+											<input type='checkbox' id='ishikawa2-sp' ng-checked="ctrl.bornPrefectureList.includes(17)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 17)" /><label for='ishikawa2-sp' class='search-refine__radiosq__item'>石川県</label>
+											<input type='checkbox' id='fukui2-sp' ng-checked="ctrl.bornPrefectureList.includes(18)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 18)" /><label for='fukui2-sp' class='search-refine__radiosq__item'>福井県</label>
+											<input type='checkbox' id='yamanashi2-sp' ng-checked="ctrl.bornPrefectureList.includes(19)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 19)" /><label for='yamanashi2-sp' class='search-refine__radiosq__item'>山梨県</label>
+											<input type='checkbox' id='nagano2-sp' ng-checked="ctrl.bornPrefectureList.includes(20)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 20)" /><label for='nagano2-sp' class='search-refine__radiosq__item'>長野県</label>
+											<input type='checkbox' id='gifu2-sp' ng-checked="ctrl.bornPrefectureList.includes(21)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 21)" /><label for='gifu2-sp' class='search-refine__radiosq__item'>岐阜県</label>
+											<input type='checkbox' id='shizuoka2-sp' ng-checked="ctrl.bornPrefectureList.includes(22)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 22)" /><label for='shizuoka2-sp' class='search-refine__radiosq__item'>静岡県</label>
+											<input type='checkbox' id='aichi2-sp' ng-checked="ctrl.bornPrefectureList.includes(23)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 23)" /><label for='aichi2-sp' class='search-refine__radiosq__item'>愛知県</label>
+											<br />
+											<input type='checkbox' id='mie2-sp' ng-checked="ctrl.bornPrefectureList.includes(24)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 24)" /><label for='mie2-sp' class='search-refine__radiosq__item'>三重県</label>
+											<input type='checkbox' id='shiga2-sp' ng-checked="ctrl.bornPrefectureList.includes(25)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 25)" /><label for='shiga2-sp' class='search-refine__radiosq__item'>滋賀県</label>
+											<input type='checkbox' id='kyoto2-sp' ng-checked="ctrl.bornPrefectureList.includes(26)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 26)" /><label for='kyoto2-sp' class='search-refine__radiosq__item'>京都府</label>
+											<input type='checkbox' id='ohsaka2-sp' ng-checked="ctrl.bornPrefectureList.includes(27)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 27)" /><label for='ohsaka2-sp' class='search-refine__radiosq__item'>大阪府</label>
+											<input type='checkbox' id='hyogo2-sp' ng-checked="ctrl.bornPrefectureList.includes(28)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 28)" /><label for='hyogo2-sp' class='search-refine__radiosq__item'>兵庫県</label>
+											<input type='checkbox' id='nara2-sp' ng-checked="ctrl.bornPrefectureList.includes(29)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 29)" /><label for='nara2-sp' class='search-refine__radiosq__item'>奈良県</label>
+											<input type='checkbox' id='wakayama2-sp' ng-checked="ctrl.bornPrefectureList.includes(30)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 30)" /><label for='wakayama2-sp' class='search-refine__radiosq__item'>和歌山県</label>
+											<br />
+											<input type='checkbox' id='tottori2-sp' ng-checked="ctrl.bornPrefectureList.includes(31)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 31)" /><label for='tottori2-sp' class='search-refine__radiosq__item'>鳥取県</label>
+											<input type='checkbox' id='shimane2-sp' ng-checked="ctrl.bornPrefectureList.includes(32)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 32)" /><label for='shimane2-sp' class='search-refine__radiosq__item'>島根県</label>
+											<input type='checkbox' id='okayama2-sp' ng-checked="ctrl.bornPrefectureList.includes(33)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 33)" /><label for='okayama2-sp' class='search-refine__radiosq__item'>岡山県</label>
+											<input type='checkbox' id='hiroshima2-sp' ng-checked="ctrl.bornPrefectureList.includes(34)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 34)" /><label for='hiroshima2-sp' class='search-refine__radiosq__item'>広島県</label>
+											<input type='checkbox' id='yamaguchi2-sp' ng-checked="ctrl.bornPrefectureList.includes(35)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 35)" /><label for='yamaguchi2-sp' class='search-refine__radiosq__item'>山口県</label>
+											<br />
+											<input type='checkbox' id='tokushima2-sp' ng-checked="ctrl.bornPrefectureList.includes(36)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 36)" /><label for='tokushima2-sp' class='search-refine__radiosq__item'>徳島県</label>
+											<input type='checkbox' id='kagawa2-sp' ng-checked="ctrl.bornPrefectureList.includes(37)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 37)" /><label for='kagawa2-sp' class='search-refine__radiosq__item'>香川県</label>
+											<input type='checkbox' id='ehime2-sp' ng-checked="ctrl.bornPrefectureList.includes(38)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 38)" /><label for='ehime2-sp' class='search-refine__radiosq__item'>愛媛県</label>
+											<input type='checkbox' id='kohchi2-sp' ng-checked="ctrl.bornPrefectureList.includes(39)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 39)" /><label for='kohchi2-sp' class='search-refine__radiosq__item'>高知県</label>
+											<br />
+											<input type='checkbox' id='fukuoka2-sp' ng-checked="ctrl.bornPrefectureList.includes(40)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 40)" /><label for='fukuoka2-sp' class='search-refine__radiosq__item'>福岡県</label>
+											<input type='checkbox' id='saga2-sp' ng-checked="ctrl.bornPrefectureList.includes(41)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 41)" /><label for='saga2-sp' class='search-refine__radiosq__item'>佐賀県</label>
+											<input type='checkbox' id='nagasaki2-sp' ng-checked="ctrl.bornPrefectureList.includes(42)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 42)" /><label for='nagasaki2-sp' class='search-refine__radiosq__item'>長崎県</label>
+											<input type='checkbox' id='kumamoto2-sp' ng-checked="ctrl.bornPrefectureList.includes(43)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 43)" /><label for='kumamoto2-sp' class='search-refine__radiosq__item'>熊本県</label>
+											<input type='checkbox' id='ohita2-sp' ng-checked="ctrl.bornPrefectureList.includes(44)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 44)" /><label for='ohita2-sp' class='search-refine__radiosq__item'>大分県</label>
+											<input type='checkbox' id='miyazaki2-sp' ng-checked="ctrl.bornPrefectureList.includes(45)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 45)" /><label for='miyazaki2-sp' class='search-refine__radiosq__item'>宮崎県</label>
+											<input type='checkbox' id='kagoshima2-sp' ng-checked="ctrl.bornPrefectureList.includes(46)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 46)" /><label for='kagoshima2-sp' class='search-refine__radiosq__item'>鹿児島県</label>
+											<br />
+											<input type='checkbox' id='okinawa2-sp' ng-checked="ctrl.bornPrefectureList.includes(47)" ng-click="ctrl.clickCheckBoxSearch(ctrl.bornPrefectureList, 47)" /><label for='okinawa2-sp' class='search-refine__radiosq__item'>沖縄県</label>
+											<br />
+										</div>
+									</div>
+								</div>
+							</div>
+							<div id="button_search_sp" ng-click="ctrl.search()" class="search-box__btn">
+								<a href="javascript:void(0);">絞り込む</a>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<ul class="cast-search-sort pc">
+					<li class="cast-search-sort__list">
+						<a href="javascript:void(0)" ng-class="ctrl.sort.column == 'priority' ? 'cast-search-sort__link recommend active' : 'cast-search-sort__link recommend'" ng-click="ctrl.sort.column = 'priority'; ctrl.sortSearch('desc')"><span>おすすめ順</span></a>
+					</li>
+					<li class="cast-search-sort__list">
+						<a href="javascript:void(0)" class="cast-search-sort__link abc" ng-class="ctrl.sort.column == 'name' ? 'cast-search-sort__link name active' : 'cast-search-sort__link name'" ng-click="ctrl.sort.column = 'name'; ctrl.sortSearch('desc')"><span>あいうえお順</span></a>
+					</li>
+					<li class="cast-search-sort__list">
+						<a href="javascript:void(0)" class="cast-search-sort__link instagram" ng-class="ctrl.sort.column == 'instagram' ? 'cast-search-sort__link instagram active' : 'cast-search-sort__link instagram'" ng-click="ctrl.sort.column = 'instagram'; ctrl.sortSearch('desc')"><span>Instagram<br />フォロワー数順</span></a>
+					</li>
+					<li class="cast-search-sort__list">
+						<a href="javascript:void(0)" class="cast-search-sort__link twitter" ng-class="ctrl.sort.column == 'twitter' ? 'cast-search-sort__link twitter active' : 'cast-search-sort__link twitter'" ng-click="ctrl.sort.column = 'twitter'; ctrl.sortSearch('desc')"><span>Twitter<br />フォロワー数順</span></a>
+					</li>
+					<li class="cast-search-sort__list">
+						<a href="javascript:void(0)" class="cast-search-sort__link tiktok" ng-class="ctrl.sort.column == 'tiktok' ? 'cast-search-sort__link tiktok active' : 'cast-search-sort__link tiktok'" ng-click="ctrl.sort.column = 'tiktok'; ctrl.sortSearch('desc')"><span>TikTok<br />フォロワー数順</span></a>
+					</li>
+					<li class="cast-search-sort__list">
+						<a href="javascript:void(0)" class="cast-search-sort__link youtube" ng-class="ctrl.sort.column == 'youtube' ? 'cast-search-sort__link youtube active' : 'cast-search-sort__link youtube'" ng-click="ctrl.sort.column = 'youtube'; ctrl.sortSearch('desc')"><span>You Tube<br />フォロワー数順</span></a>
+					</li>
+					<li class="cast-search-sort__list">
+						<a href="javascript:void(0)" class="cast-search-sort__link otherwebsite" ng-class="ctrl.sort.column == 'otherwebsite' ? 'cast-search-sort__link otherwebsite active' : 'cast-search-sort__link otherwebsite'" ng-click="ctrl.sort.column = 'otherwebsite'; ctrl.sortSearch('desc')"><span>その他Webサイト</span></a>
+					</li>
+				</ul>
+
+				<div class="lp-search-purpose-list-pd list-pulldown sp">
+					<select ng-model="ctrl.sort.column" ng-change="ctrl.sortSearch('desc')">
+						<option value="priority">おすすめ</option>
+						<option value="name">あいうえお</option>
+						<option value="instagram">Instagram</option>
+						<option value="twitter">Twitter</option>
+						<option value="tiktok">TikTok</option>
+						<option value="youtube">YouTube</option>
+						<option value="otherwebsite">その他 ウェブサイト</option>
+					</select>
+				</div>
+
+				<ul class="cast-search-list" ng-if="ctrl.page.totalElements > 0">
+					<li class="cast-search-list__card" ng-repeat="cast in ctrl.page.content">
+						<div class="cast-search-list__card__pic">
+							<div class="cast-search-list__card__icon usrimg_c" style="cursor: pointer; background-image: url('{{ctrl.changeUrlImageToIcon(cast.bmsImageHash1)}}')" ng-click="ctrl.pageChange('/profile/', cast.profileCode)">
+								<div class="cast-search-list__card__production" ng-if="cast.logo != null &amp;&amp; cast.logo.castGenreImage == null" style="background-image: url('/images/enterprise/prod-noimage.png')"></div>
+								<div class="cast-search-list__card__production" ng-if="cast.logo != null &amp;&amp; cast.logo.castGenreImage != null" style="background-image: url('/uploaded/castlist/{{cast.logo.tagCastListId}}/{{cast.logo.castGenreImage}}')"></div>
+							</div>
+						</div>
+						<div class="cast-search-list__card__main">
+							<a ng-href="/profile/{{cast.profileCode}}" class="cast-search-list__card__name" target="_brank" ng-bind="cast.name"></a>
+							<p ng-if="cast.catchCopy != null" class="cast-search-list__card__catch" ng-bind="cast.catchCopy"></p>
+							<p class="cast-search-list__card__genre" ng-cloak="">{{ctrl.prefectureValue[cast.currentPrefecturesId]}} / {{ctrl.displayCastGenre(cast)}}</p>
+							<p class="cast-search-list__card__profile">
+								<span ng-if="cast.currentPrefecturesId" ng-bind="ctrl.prefectureValue[cast.currentPrefecturesId]"></span>
+								<span ng-if="cast.country" ng-bind="ctrl.countryValue[cast.country]"></span>
+								<span ng-if="cast.birthdate" ng-bind="ctrl.calcAge(cast.birthdate)"></span>
+								<span ng-if="!cast.birthdate" ng-bind="'---'"></span>
+								<span ng-if="cast.height" ng-bind="cast.height+'cm'"></span>
+								<span ng-if="!cast.height" ng-bind="'---'"></span>
+								<span ng-if="cast.gender" ng-bind="ctrl.genderJa(cast.gender)"></span>
+								<span ng-if="!cast.gender" ng-bind="'---'"></span>
+							</p>
+							<p class="cast-search-list__card__birthplace">出身：
+								<span ng-if="cast.prefectureId">{{ctrl.getBirthplace(cast.prefectureId)}}</span>
+							</p>
+							<ul class="cast-search-list__sidesns">
+								<li class="cast-search-list__sidesns__item on twitter" ng-if="cast.twitterFollowerCount != null &amp;&amp; cast.twitterName != null &amp;&amp; cast.twitterName != ''"><a ng-href="https://twitter.com/{{cast.twitterName}}" target="_blank" ng-bind="cast.twitterFollowerCount | number"></a></li>
+								<li class="cast-search-list__sidesns__item twitter" ng-if="cast.twitterFollowerCount == null || cast.twitterName == null || cast.twitterName == ''" ng-bind="'なし'"></li>
+
+								<li class="cast-search-list__sidesns__item on instagram" ng-if="cast.instagramFollowerCount != null &amp;&amp; cast.instagramAccount != null &amp;&amp; cast.instagramAccount != ''"><a href="https://www.instagram.com/{{cast.instagramAccount}}" target="_blank" ng-bind="cast.instagramFollowerCount | number"></a></li>
+								<li class="cast-search-list__sidesns__item instagram"  ng-if="cast.instagramFollowerCount == null || cast.instagramAccount == null ||  cast.instagramAccount == ''" ng-bind="'なし'"></li>
+
+								<li class="cast-search-list__sidesns__item on youtube"
+									ng-if="cast.youtubeChannelUrl != null &amp;&amp; cast.youtubeChannelUrl != '' &amp;&amp; cast.youtubeChannelRegisteredCount != null">
+									<a ng-href="{{cast.youtubeChannelUrl}}" target="_blank"
+									   ng-bind="cast.youtubeChannelRegisteredCount | number"></a></li>
+								<li class="cast-search-list__sidesns__item youtube" ng-if="cast.youtubeChannelRegisteredCount == null || cast.youtubeChannelUrl == null || cast.youtubeChannelUrl == ''" ng-bind="'なし'"></li>
+
+								<li class="cast-search-list__sidesns__item on tiktok"
+									ng-if="cast.tiktokUserId != null &amp;&amp; cast.tiktokUserId != '' &amp;&amp; cast.tiktokFollowerCount  != null">
+									<a ng-href="https://www.tiktok.com/@{{cast.tiktokUserId}}" target="_blank"
+									   ng-bind="cast.tiktokFollowerCount | number"></a></li>
+								<li class="cast-search-list__sidesns__item tiktok" ng-if="cast.tiktokFollowerCount == null || cast.tiktokUserId == null || cast.tiktokUserId == ''" ng-bind="'なし'"></li>
+							</ul>
+							<ul class="cast-search-list__sidesns">
+								<li ng-style="{'background': 'url(https://www.google.com/s2/favicons?domain=' + cast.extendWebsiteUrls.split(',')[0] + ') no-repeat left 1px center/16px auto'}" class="cast-search-list__sidesns__item on">
+									<a href="{{cast.extendWebsiteUrls.split(',')[0]}}" target="_blank">
+										{{cast.extendWebsiteFollowerCounts.split(',')[0] | number}}
+									</a>
+								</li>
+								<li ng-style="{'background': 'url(https://www.google.com/s2/favicons?domain=' + cast.extendWebsiteUrls.split(',')[1] + ') no-repeat left 1px center/16px auto'}" class="cast-search-list__sidesns__item on">
+									<a href="{{cast.extendWebsiteUrls.split(',')[1]}}" target="_blank">
+										{{cast.extendWebsiteFollowerCounts.split(',')[1] | number}}
+									</a>
+								</li>
+								<li ng-style="{'background': 'url(https://www.google.com/s2/favicons?domain=' + cast.extendWebsiteUrls.split(',')[2] + ') no-repeat left 1px center/16px auto'}" class="cast-search-list__sidesns__item on">
+									<a href="{{cast.extendWebsiteUrls.split(',')[2]}}" target="_blank">
+										{{cast.extendWebsiteFollowerCounts.split(',')[2] | number}}
+									</a>
+								</li>
+								<li ng-style="{'background': 'url(https://www.google.com/s2/favicons?domain=' + cast.extendWebsiteUrls.split(',')[3] + ') no-repeat left 1px center/16px auto'}" class="cast-search-list__sidesns__item on">
+									<a href="{{cast.extendWebsiteUrls.split(',')[3]}}" target="_blank">
+										{{cast.extendWebsiteFollowerCounts.split(',')[3] | number}}
+									</a>
+								</li>
+								<li ng-style="{'background': 'url(https://www.google.com/s2/favicons?domain=' + cast.extendWebsiteUrls.split(',')[4] + ') no-repeat left 1px center/16px auto'}" class="cast-search-list__sidesns__item on">
+									<a href="{{cast.extendWebsiteUrls.split(',')[4]}}" target="_blank">
+										{{cast.extendWebsiteFollowerCounts.split(',')[4] | number}}
+									</a>
+								</li>
+							</ul>
+						</div>
+						<div class="cast-search-list__card__btn-area">
+							<div class="cast-search-list__card__btn cast-search-list__card__btn--green"><a href="javascript:void(0);" ng-click="ctrl.offerClick(cast.profileCode, ctrl.role)">仕事を依頼する</a></div>
+							<div class="cast-search-list__card__btn cast-search-list__card__btn--white"><a href="javascript:void(0);" ng-click="ctrl.modelLikeClick(cast.userId, ctrl.role)">お気に入りに追加</a></div>
+						</div>
+					</li>
+				</ul>
+				<div class="search-result" ng-if="ctrl.page.totalElements > 0">
+					<div class="search-result__pn">
+						<pagination
+								th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+								total-items="ctrl.page.totalElements"
+								items-per-page="ctrl.page.size" boundary-links="true"
+								class="pagination-sm" ng-model="ctrl.page.number"
+								ng-change="ctrl.changePagination()" previous-text="&lsaquo;"
+								next-text="&rsaquo;" first-text="&laquo;"
+								last-text="&raquo;"> </pagination>
+						<p class="search-result__caption">{{ctrl.page.totalElements}}件中 {{ctrl.page.numberOfElements}}件表示</p>
+					</div>
+				</div>
+				<th:block th:unless="${subDomain}">
+					<div style="background-color: #fafafa;">
+						<div style="padding-top: 35px; margin-top: 17px; margin-left: 31px;">
+							<div class="cast-search-link sp">
+								<span class="cast-search-link__header">こだわり検索</span>
+								<a class="cast-search-link__button" ng-click="ctrl.searchCastByTagId(553)">タレント・有名人から探す</a>
+								<a class="cast-search-link__button" href="/collaboration/productionform/productionlist">提携プロダクション一覧</a>
+								<a class="cast-search-link__button" href="/category">キャストジャンル一覧</a>
+								<a class="cast-search-link__button" href="/client/home/search-top">キャスト検索方法一覧</a>
+							</div>
+
+							<div class="cast-search-link sp">
+								<span class="cast-search-link__header">お気軽にお問合せください</span>
+								<div style="margin-top: 20px; padding-right: 38px;">
+									<a class="cast-search-refer-link__button" href="/client/advertisement">CM・広告</a><span> ｜</span>
+									<a class="cast-search-refer-link__button" href="/client/media">テレビ・ラジオ番組</a><span> ｜</span>
+									<a class="cast-search-refer-link__button" href="/client/lecture">講演会・特別講師</a><span> ｜</span>
+									<a class="cast-search-refer-link__button" href="/client/event">イベント・催事</a><span> ｜</span>
+									<a class="cast-search-refer-link__button" href="/client/sns-marketing">SNSマーケティング</a><span> ｜</span>
+									<a class="cast-search-refer-link__button" href="/client/youtuber">ユーチューバータイアップ</a><span> ｜</span>
+									<a class="cast-search-refer-link__button" href="/client/audition">オーディション</a><span> ｜</span>
+									<a class="cast-search-refer-link__button" href="/client/gather-people"> 集客・動員</a>
+								</div>
+							</div>
+
+							<div class="cast-search-link sp">
+								<div style="margin: 0 auto; width: 279px;">
+									<a href="/simulator">
+										<div
+											style="background: url(/images/client/simulator/bnr-simulator-search@3x.png) no-repeat; background-size: contain; height: 106px; cursor: pointer">
+										</div>
+									</a>
+									<br>
+									<a href="/promotion/lecture/">
+										<div style="background: url(/images/client/search/bnr_lecture_106.png) no-repeat; background-size: contain; height: 106px; cursor: pointer"></div>
+									</a>
+									<br>
+									<a target="_blank" href="https://guide.cloudcasting.jp/document/">
+										<div style="background: url(/images/client/search/bnr_package_106.png) no-repeat; background-size: contain; height: 106px; cursor: pointer"></div>
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</th:block>
+
+				<div class="lp-search-none" ng-if="ctrl.page.totalElements == 0">
+					<img src="/images/client/icon_search_none.png" width="53" height="53" alt=""
+						 class="lp-search-none__icon"/>
+					<p class="lp-search-none__catch">該当するキャストは０人です</p>
+					<p class="lp-search-none__text">検索条件を指定し直して、再度検索をしてください。</p>
+					<a href="/contact/" class="lp-search-none__back" target="_blank">
+						お探しのキャストが見つからない場合も、<br/>
+						お気軽にお問い合わせください。
+					</a>
+				</div><!-- .lp-search-none -->
+			</div>
+
+
+		</div>
+
+		<th:block th:unless="${subDomain}">
+			<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+		</th:block>
+		<th:block th:if="${subDomain}">
+			<th:block th:if="${isAllianceLogin}" th:include="client/alliance/common/footer-post-login :: footer-post-login"></th:block>
+			<th:block th:unless="${isAllianceLogin}" th:include="client/alliance/common/footer-pre-login :: footer-pre-login"></th:block>
+		</th:block>
+
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+
+
+
+
+	</div><!-- area-all -->
+	<!--    hblab add 16/04/2021-->
+	<script th:src="@{/js/jquery/jquery.lazy.js}"></script>
+	<script th:src="@{/js/jquery/jquery.lazy.min.js}"></script>
+	<script th:src="@{/js/jquery/lazy-load-background-image.js}"></script>
+
+	<script type="text/javascript">
+		$(function(){
+			//headerスクロールで変化
+			$(window).on('load scroll', function(){
+				if ($(window).scrollTop() > 100 ) {
+					$('.login-header').removeClass('transparent', 1000, "easeOutBounce");
+					$('.area-footer-publish__gototop').removeClass("hidden2");
+				} else {
+					$('.login-header').addClass('transparent', 1000, "easeOutBounce");
+					$('.area-footer-publish__gototop').addClass("hidden2");
+				}
+			});
+
+			var headerHight = 44;
+			// #で始まるアンカーをクリックした場合に処理
+			jQuery('a[href^=#]').click(function() {
+				// スクロールの速度
+				var speed = 400; // ミリ秒
+				// アンカーの値取得
+				var href= jQuery(this).attr("href");
+				// 移動先を取得
+				var target = jQuery(href == "#" || href == "" ? 'html' : href);
+				// 移動先を数値で取得
+				var position = target.offset().top-headerHight; // ※　-headerHightでズレの処理
+				// スムーズスクロール
+				jQuery('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+			});
+		});
+	</script>
+	<script type="text/javascript">
+		// スマホハンバーガーメニューボタン
+		$(function(){
+			var s = $('.alliance-hbgmenu--60');
+			$(window).scroll(function () {
+				if ( $(this).scrollTop() > 1 ) {
+					s.addClass('alliance-hbgmenu--60--hidden');
+				} else {
+					s.removeClass('alliance-hbgmenu--60--hidden');
+				}
+			});
+		});
+		$(function () {
+			var hbgbtn = $('.alliance-hbgmenu__btn');
+			var hbgbg = $('.alliance-hbgmenu__bg');
+			var hbgmenu = $('.alliance-hbgmenulist');
+
+			hbgbtn.on('click', function () {
+				hbgbtn.toggleClass('alliance-hbgmenu__btn--pushed');
+				hbgbg.toggleClass('alliance-hbgmenu__bg--on');
+				hbgmenu.toggleClass('alliance-hbgmenulist--open');
+			});
+		});
+	</script>
+
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

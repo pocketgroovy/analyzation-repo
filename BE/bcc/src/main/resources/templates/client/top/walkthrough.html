@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="walkthrough" >
+    <style>
+        .modal-content{
+            margin: 200px auto 0;
+            width: 640px;
+            border-radius: 2px;  }
+        .increase-head {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e7ebeb;
+            color: #48485a;
+            font-size: 1rem; }
+        .workthrough-close{
+            position: absolute;
+            top: 24px;
+            right: 16px;
+            width: 12px;
+            height: 12px; }
+        .workthrough-close img{
+            width: 12px;
+            height: 12px;  }
+        .workthrough-frame{
+            width: 640px;
+            margin: 0 auto;}
+        .workthrough-frame-box-01{
+            background: linear-gradient(254deg, rgba(253,182,80,.1), rgba(86,184,184,.1));
+            padding: 1rem 0;
+            width: 640px;
+            height: 220px;}
+        .workthrough-imgBox-01{
+            width: 506px;
+            margin: 0 auto;}
+        .workthrough-text-01{
+            color: #48485a;
+            font-size: 13px;
+            text-align: center;
+            padding: 1.5rem;}
+        .workthrough-frame-box-02{
+            background: linear-gradient(254deg, rgba(253,182,80,.1), rgba(86,184,184,.1));
+            padding: 1rem 0;
+            width: 640px;
+            height: 220px;}
+        .workthrough-imgBox-02{
+            width: 608px;
+            margin: 0 auto;}
+        .workthrough-text-02{
+            color: #48485a;
+            font-size: 13px;
+            text-align: center;
+            padding: 1.5rem;}
+        .workthrough-frame-box-03{
+            background: linear-gradient(254deg, rgba(253,182,80,.1), rgba(86,184,184,.1));
+            padding: 1rem .5rem;
+            width: 640px;
+            height: 220px;  }
+        .workthrough-imgBox-03{
+            width: 571px;
+            margin: 0 auto;  }
+        .workthrough-text-03{
+            color: #48485a;
+            font-size: 13px;
+            text-align: center;
+            padding: 1.5rem;}
+        .workthrough-frame-box-04{
+            background: linear-gradient(254deg, rgba(253,182,80,.1), rgba(86,184,184,.1));
+            padding: 1rem .5rem;
+            width: 640px;
+            height: 220px;  }
+        .workthrough-text-04{
+            color: #48485a;
+            font-size: 13px;
+            text-align: center;
+            padding: 1.5rem;}
+        .workthrough-frame-box-05{
+            background: linear-gradient(254deg, rgba(253,182,80,.1), rgba(86,184,184,.1));
+            padding: 1rem 2.5rem 1rem 7.5rem;
+            width: 640px;
+            height: 220px;  }
+        .workthrough-text-05{
+            color: #48485a;
+            font-size: 13px;
+            text-align: center;
+            padding: 1.5rem;}
+        .workthrough-frame-box-06{
+            background: linear-gradient(254deg, rgba(253,182,80,.1), rgba(86,184,184,.1));
+            padding: .2rem 2.5rem 1rem 1rem;
+            width: 640px;
+            height: 220px;  }
+        .workthrough-text-06{
+            color: #48485a;
+            font-size: 13px;
+            text-align: center;
+            padding: 1.5rem;}
+        .workthrough-frame-box-07{
+            background: linear-gradient(254deg, rgba(253,182,80,.1), rgba(86,184,184,.1));
+            padding: 0rem 1rem 0 7.5rem;
+            width: 640px;
+            height: 220px;  }
+        .workthrough-text-07{
+            color: #48485a;
+            font-size: 13px;
+            text-align: center;
+            padding: 1.5rem;}
+        .slick-dots__frame{
+            width: 100%;
+            padding: 0;
+            list-style: none;
+            text-align: center;
+            display: block;  }
+        .slick-dots__frame--item{
+            position: relative;
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            margin: 0 5px;
+            padding: 0;
+            cursor: pointer;  }
+        .slick-dots__frame--button{
+            font-size: 0;
+            line-height: 0;
+            display: block;
+            width: 6px;
+            height: 6px;
+            padding: 5px;
+            cursor: pointer;
+            color: transparent;
+            border: 0;
+            outline: none;
+            background: transparent;  }
+        .slick-dots__frame--button:before{
+            font-family: slick;
+            font-size: 6px;
+            line-height: 6px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            content: '●';
+            text-align: center;
+            opacity: .25;
+            color: black;
+            -webkit-font-smoothing: antialiased;  }
+        .slick-active:before{
+            opacity: .75;
+            color: #14bbb9;  }
+        .workthrough-next{
+            text-align: center;
+            width: 240px;
+            height: 42px;
+            color: #fff;
+            background: #56b8b8;
+            margin: 1.5rem auto;
+            border-radius: 2px;  }
+        .workthrough-next__item{
+            color: #fff;
+            line-height: 42px;
+            display: block;}
+        .workthrough-next:hover{
+            opacity: .8;}
+        .workthrough-button{
+            display: flex;
+            padding: 0 4rem;  }
+        .workthrough-more{
+            text-align: center;
+            width: 205px;
+            height: 42px;
+            color: #fff;
+            background: #fff;
+            margin: 1.5rem auto;
+            border-radius: 2px;
+            border:1px solid #56b8b8;}
+        .workthrough-more__item:hover{
+            background: #56b8b8;
+            color: #fff !important;}
+        .workthrough-more__item{
+            color: #56b8b8;
+            line-height: 42px;
+            display: block;
+            font-size: 13px;}
+        .workthrough-more__item:visited{
+            color: #56b8b8;  }
+        .workthrough-crete{
+            text-align: center;
+            width: 205px;
+            height: 42px;
+            color: #fff;
+            background: #56b8b8;
+            margin: 1.5rem auto;
+            border-radius: 2px;  }
+        .workthrough-crete__item{
+            color: #fff;
+            line-height: 42px;
+            display: block;
+            font-size: 13px;
+            background: url("../images/client/icon_plius_white.png") no-repeat left center;
+            background-size: 13px;
+            background-position-x: 16px;
+            padding: 0 1rem 0 1.5rem;}
+        .workthrough-crete:hover{
+            opacity: .8;
+        }
+        @media screen and (min-width: 769px) {
+            .sp {
+                display: none !important; } }
+        @media screen and (max-width: 768px) {
+            .pc {
+                display: none !important; }
+            .modal-dialog{
+                margin: 0;  }
+            .modal-content{
+                margin: 0;
+                width: 100%;
+                height: 100vh; }
+            .increase-head{
+                padding: 1.5rem 3rem 1.5rem 2rem; }
+            .workthrough-frame{
+                width: 100%; }
+            .workthrough-frame-box-01, .workthrough-frame-box-02, .workthrough-frame-box-03,
+            .workthrough-frame-box-04, .workthrough-frame-box-05, .workthrough-frame-box-06,
+            .workthrough-frame-box-07{
+                height: 280px;
+                width: 100%;
+                text-align: center;
+                padding: 0;  }
+            .workthrough-imgBox-01, .workthrough-imgBox-02, .workthrough-imgBox-03,
+            .workthrough-imgBox-04, .workthrough-imgBox-05, .workthrough-imgBox-06, .workthrough-imgBox-07{
+                width: 100%;
+                height: 100%;
+                padding-top: .5rem; }
+            .workthrough-imgBox-01 .sp{
+                width: 150px;
+                height: 100%; }
+            .workthrough-imgBox-02 .sp, .workthrough-imgBox-03 .sp, .workthrough-imgBox-07 .sp{
+                width: 100%;
+                height: 100%;
+                max-width: 254px;  }
+            .workthrough-imgBox-04 .sp,
+            .workthrough-imgBox-05 .sp ,
+            .workthrough-imgBox-06 .sp{
+                width: 100%;
+                height: 100%;
+                max-width: 230px;
+            }
+            .workthrough-text-01 p, .workthrough-text-02 p, .workthrough-text-03 p, .workthrough-text-04 p,
+            .workthrough-text-05 p, .workthrough-text-06 p, .workthrough-text-07 p{
+                height: 2.5rem;
+            }
+            .workthrough-button{
+                padding: 0 1rem;
+                max-width: 375px;
+                margin: 0 auto; }
+            .workthrough-button .workthrough-more{
+                width: 40%;
+                margin-right: 1rem;  }
+            .workthrough-button .workthrough-crete{
+                width: 60%;  }
+            .workthrough-button .workthrough-crete .workthrough-crete__item{
+                background-position-x: 13px;
+                padding: 0 0 0 1rem; }
+            .slick-dots__frame--button:before{
+                font-family: slick;
+                font-size: 12px;
+                line-height: 12px;
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 12px;
+                height: 12px;
+                content: '●';
+                text-align: center;
+                opacity: .25;
+                color: black;
+                -webkit-font-smoothing: antialiased;  }
+            .slick-active:before{
+                opacity: .75;
+                color: #14bbb9;
+            }
+        }
+        @media screen and (max-width: 320px) {
+            .workthrough-frame-box-01, .workthrough-frame-box-02, .workthrough-frame-box-03,
+            .workthrough-frame-box-04, .workthrough-frame-box-05, .workthrough-frame-box-06,
+            .workthrough-frame-box-07{
+                height: 220px;
+                width: 100%;
+                text-align: center;
+                padding: 0;  }
+            .workthrough-imgBox-01, .workthrough-imgBox-02, .workthrough-imgBox-03,
+            .workthrough-imgBox-04, .workthrough-imgBox-05, .workthrough-imgBox-06, .workthrough-imgBox-07{
+                width: 100%;
+                height: 100%;
+                padding-top: .5rem; }
+            .workthrough-imgBox-01 .sp{
+                width: 115px;
+                height: 100%; }
+            .workthrough-imgBox-02 .sp, .workthrough-imgBox-03 .sp, .workthrough-imgBox-04 .sp,
+            .workthrough-imgBox-05 .sp, .workthrough-imgBox-06 .sp, .workthrough-imgBox-07 .sp{
+                width: 100%;
+                height: 100%;
+                max-width: 215px;  }
+        }
+    </style>
+<script type="text/ng-template" id="walkthrough">
+<form>
+<div class="block">
+    <div class="workthrough-close" ng-click="ctrl.dismiss()">
+        <img src="../images/client/icon_close_blue_black.png" alt="" />
+    </div>
+    <div class="increase-head">クラウドキャスティングご利用の流れ</div>
+    <div class="workthrough-frame">
+        <div class="workthrough-frame-box-01" ng-show="ctrl.currentPage == 1">
+            <div class="workthrough-imgBox-01">
+                <img class="pc" src="../images/client/workthrough/img-step-1.png" alt="" />
+                <img class="sp" src="../images/client/workthrough/img_sp_step1.png" alt="" />
+            </div>
+        </div>
+        <div class="workthrough-text-01" ng-show="ctrl.currentPage == 1">
+            <p>キャストへのオファー形式を「募集」または「指名」から選択しましょう。</p>
+        </div>
+        <div class="workthrough-frame-box-02" ng-show="ctrl.currentPage == 2">
+            <div class="workthrough-imgBox-02">
+                <img class="pc" src="../images/client/workthrough/img-step-2.png" alt="" />
+                <img class="sp" src="../images/client/workthrough/img_sp_step2.png" alt="" />
+            </div>
+        </div>
+        <div class="workthrough-text-02" ng-show="ctrl.currentPage == 2">
+            <p>オファーとして、依頼内容・契約条件、原稿を作成します。</p>
+        </div>
+        <div class="workthrough-frame-box-03" ng-show="ctrl.currentPage == 3">
+            <div class="workthrough-imgBox-03">
+                <img class="pc" src="../images/client/workthrough/img-step-3.png" alt="" />
+                <img class="sp" src="../images/client/workthrough/img_sp_step3.png" alt="" />
+            </div>
+        </div>
+        <div class="workthrough-text-03" ng-show="ctrl.currentPage == 3">
+            <p>指名の場合、キャスト検索から指名するキャストを選びましょう。</p>
+        </div>
+        <div class="workthrough-frame-box-04" ng-show="ctrl.currentPage == 4">
+            <div class="workthrough-imgBox-04">
+                <img class="pc" src="../images/client/workthrough/img-step-4.png" alt="" />
+                <img class="sp" src="../images/client/workthrough/img_sp_step4.png" alt="" />
+            </div>
+        </div>
+        <div class="workthrough-text-04" ng-show="ctrl.currentPage == 4">
+            <p>オファーが承認されると、キャストから反応が返ってきます。</p>
+        </div>
+        <div class="workthrough-frame-box-05" ng-show="ctrl.currentPage == 5">
+            <div class="workthrough-imgBox-05">
+                <img class="pc" src="../images/client/workthrough/img-step-5.png" alt="" />
+                <img class="sp" src="../images/client/workthrough/img_sp_step5.png" alt="" />
+            </div>
+        </div>
+        <div class="workthrough-text-05" ng-show="ctrl.currentPage == 5">
+            <p>キャストの中から条件に合った起用者を確定し、決済を完了してください。</p>
+        </div>
+        <div class="workthrough-frame-box-06" ng-show="ctrl.currentPage == 6">
+            <div class="workthrough-imgBox-06">
+                <img class="pc" src="../images/client/workthrough/img-step-6.png" alt="" />
+                <img class="sp" src="../images/client/workthrough/img_sp_step6.png" alt="" />
+            </div>
+        </div>
+        <div class="workthrough-text-06" ng-show="ctrl.currentPage == 6">
+            <p>選考に必要な追加情報はメッセージで確認。</p>
+        </div>
+        <div class="workthrough-frame-box-07" ng-show="ctrl.currentPage == 7">
+            <div class="workthrough-imgBox-07">
+                <img class="pc" src="../images/client/workthrough/img-step-7.png" alt="" />
+                <img class="sp" src="../images/client/workthrough/img_sp_step7.png" alt="" />
+            </div>
+        </div>
+        <div class="workthrough-text-07" ng-show="ctrl.currentPage == 7">
+            <p>出演が終わったら、キャストへの評価を入力し完了になります。</p>
+        </div>
+
+        <div class="workthrough-dots">
+            <ul class="slick-dots__frame" style="display: block;" role="tablist">
+                <li class="slick-dots__frame--item" aria-hidden="true" role="presentation" aria-selected="true" aria-controls="navigation00" id="slick-slide00">
+                    <button class="slick-dots__frame--button" ng-class="ctrl.currentPage == 1 ? 'slick-active' : ''" type="button" data-role="none" role="button" tabindex="0" ng-click="ctrl.pageMove(1)">1</button>
+                </li>
+                <li class="slick-dots__frame--item" aria-hidden="false" role="presentation" aria-selected="false" aria-controls="navigation01" id="slick-slide01" >
+                    <button class="slick-dots__frame--button" ng-class="ctrl.currentPage == 2 ? 'slick-active' : ''" type="button" data-role="none" role="button" tabindex="0" ng-click="ctrl.pageMove(2)">2</button>
+                </li>
+                <li class="slick-dots__frame--item" aria-hidden="true" role="presentation" aria-selected="false" aria-controls="navigation02" id="slick-slide02">
+                    <button class="slick-dots__frame--button" ng-class="ctrl.currentPage == 3 ? 'slick-active' : ''" type="button" data-role="none" role="button" tabindex="0" ng-click="ctrl.pageMove(3)">3</button>
+                </li>
+                <li class="slick-dots__frame--item" aria-hidden="true" role="presentation" aria-selected="false" aria-controls="navigation03" id="slick-slide03">
+                    <button class="slick-dots__frame--button" ng-class="ctrl.currentPage == 4 ? 'slick-active' : ''" type="button" data-role="none" role="button" tabindex="0" ng-click="ctrl.pageMove(4)">4</button>
+                </li>
+                <li class="slick-dots__frame--item" aria-hidden="true" role="presentation" aria-selected="false" aria-controls="navigation04" id="slick-slide04">
+                    <button class="slick-dots__frame--button" ng-class="ctrl.currentPage == 5 ? 'slick-active' : ''" type="button" data-role="none" role="button" tabindex="0" ng-click="ctrl.pageMove(5)">5</button>
+                </li>
+                <li class="slick-dots__frame--item" aria-hidden="true" role="presentation" aria-selected="false" aria-controls="navigation05" id="slick-slide05">
+                    <button class="slick-dots__frame--button" ng-class="ctrl.currentPage == 6 ? 'slick-active' : ''" type="button" data-role="none" role="button" tabindex="0" ng-click="ctrl.pageMove(6)">6</button>
+                </li>
+                <li class="slick-dots__frame--item" aria-hidden="true" role="presentation" aria-selected="false" aria-controls="navigation05" id="slick-slide06">
+                    <button class="slick-dots__frame--button" ng-class="ctrl.currentPage == 7 ? 'slick-active' : ''" type="button" data-role="none" role="button" tabindex="0" ng-click="ctrl.pageMove(7)">7</button>
+                </li>
+            </ul>
+        </div>
+        <div class="workthrough-next" ng-show="ctrl.currentPage != 7">
+            <a href="javascript:vaid(0);" class="workthrough-next__item" ng-click="ctrl.pageMove(ctrl.currentPage + 1)">次へ</a>
+        </div>
+        <div class="workthrough-button" ng-show="ctrl.currentPage == 7">
+            <div class="workthrough-more">
+                <a href="https://guide.cloudcasting.jp/howtouse/" target="_blank" class="workthrough-more__item pc">使い方をさらに詳しく</a>
+                <a href="https://guide.cloudcasting.jp/howtouse/" target="_blank" class="workthrough-more__item sp">さらに詳しく</a>
+            </div>
+            <div class="workthrough-crete">
+                <a ng-href="/client/create/job" class="workthrough-crete__item">オファーを作成する</a>
+            </div>
+        </div>
+    </div>
+
+
+</div><!-- /.block -->
+</form>
+</script>
+</div><!-- /th:fragment="subscriber_modal -->
+
+<script>
+
+</script>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

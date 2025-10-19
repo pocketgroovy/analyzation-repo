@@ -1,0 +1,351 @@
+<th:block th:fragment="confirm">
+<div class="area-contacthead" ng-if="ctrl.confirm" id="confirm_position">
+    <h2 class="area-contacthead__h">お問い合わせ 確認画面</h2>
+    <p class="area-contacthead__text">
+        下記情報を送信いたします。<br />
+        内容をご確認いただき、間違いがなければ【送信する】ボタンをクリックしてください。<br />
+        修正する場合は【修正する】ボタンをクリックして、前の画面で修正を行ってください。
+    </p>
+</div><!-- .area-contacthead -->
+
+<form class="area-contactform" ng-if="ctrl.confirm" name="contactForm">
+    <!--/*
+    <input
+            type="hidden"
+            th:name="${__csrf.parameterName}"
+            th:value="${__csrf.token}" />
+            */-->
+    <div class="contact-formbox">
+        <ul class="contact-formlist">
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">お名前</div>
+                <div class="contact-formlist__td">{{ctrl.contact.name}}</div>
+                <input type="hidden" name="name" value="{{ctrl.contact.name}}" />
+            </li>
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">お名前（ふりがな）</div>
+                <div class="contact-formlist__td">{{ctrl.contact.kana}}</div>
+                <input type="hidden" name="kana" value="{{ctrl.contact.kana}}" />
+            </li>
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">メールアドレス</div>
+                <div class="contact-formlist__td">{{ctrl.contact.email}}</div>
+                <input type="hidden" name="email" value="{{ctrl.contact.email}}" />
+            </li>
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">電話番号</div>
+                <div class="contact-formlist__td">{{ctrl.contact.tel}}</div>
+                <input type="hidden" name="tel" value="{{ctrl.contact.tel}}" />
+            </li>
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">会社名・屋号名</div>
+                <div class="contact-formlist__td">{{ctrl.contact.businessName}}</div>
+                <input type="hidden" name="businessName" value="{{ctrl.contact.businessName}}" />
+            </li>
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">お問い合わせ種別</div>
+                <div class="contact-formlist__td">{{ctrl.label.contactType}}</div>
+                <input type="hidden" name="contactType" value="{{ctrl.contact.contactType}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([4, 9])">
+                <div class="contact-formlist__th required">お問い合わせ種別の詳細</div>
+                <div class="contact-formlist__td">{{ctrl.contact.contactTypeDetail}}</div>
+                <input type="hidden" name="contactType" value="{{ctrl.contact.contactTypeDetail}}" />
+            </li>
+            <span ng-show="ctrl.contact.contactType != 3 ">
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7]) || (ctrl.contact.contactType == 8 && ctrl.contact.serviceName)">
+                <div class="contact-formlist__th">対象サービス・商品・番組</div>
+                <div class="contact-formlist__td">{{ctrl.contact.serviceName}}</div>
+                <input type="hidden" name="serviceName" value="{{ctrl.contact.serviceName}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7, 8])">
+                <div class="contact-formlist__th required">キャスティングの目的</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.purpose}}</div>
+                <input type="hidden" name="purpose" value="{{ctrl.contact.purpose}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType == 8 && ctrl.contact.castType">
+                <div class="contact-formlist__th required">起用予定キャストのジャンル</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.castType}}</div>
+                <input type="hidden" name="castType" ng-value="ctrl.contact.castType" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7])">
+                <div class="contact-formlist__th">顧客ターゲット</div>
+                <div class="contact-formlist__td">{{ctrl.contact.target}}</div>
+                <input type="hidden" name="target" value="{{ctrl.contact.target}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.checkDisplayDetail(ctrl.contact.contactType)">
+                <div class="contact-formlist__th">内容詳細</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.detail}}</div>
+                <input type="hidden" name="detail" value="{{ctrl.contact.detail}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 4 && ctrl.contact.contactTypeDetailOption === 2">
+                <div class="contact-formlist__th required">説明方法</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.explain}}</div>
+                <input type="hidden" name="explain" value="{{ctrl.contact.explain}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 4 && ctrl.contact.contactTypeDetailOption === 2">
+                <div class="contact-formlist__th">希望日程</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.desiredDate}}</div>
+                <input type="hidden" name="desiredDate" value="{{ctrl.contact.desiredDate}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 4">
+                <div class="contact-formlist__th required">オファーの状態</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.offerStatus}}</div>
+                <input type="hidden" name="offerStatus" value="{{ctrl.contact.offerStatus}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5">
+                <div class="contact-formlist__th required">決済状況</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.paymentStatus}}</div>
+                <input type="hidden" name="paymentStatus" value="{{ctrl.contact.paymentStatus}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 9 && (ctrl.contact.contactTypeDetailOption === 4 || ctrl.contact.contactTypeDetailOption === 5)">
+                <div class="contact-formlist__th required">オファーID</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.offerId}}</div>
+                <input type="hidden" name="offerId" value="{{ctrl.contact.offerId}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5">
+                <div class="contact-formlist__th required">対象キャスト名</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.targetCastName}}</div>
+                <input type="hidden" name="targetCastName" value="{{ctrl.contact.targetCastName}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5">
+                <div class="contact-formlist__th required">プロフィールコード</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.profileCode}}</div>
+                <input type="hidden" name="profileCode" value="{{ctrl.contact.profileCode}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5">
+                <div class="contact-formlist__th required">キャンセル理由</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.cancellationReason}}</div>
+                <input type="hidden" name="cancellationReason" value="{{ctrl.contact.cancellationReason}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 10">
+                <div class="contact-formlist__th required">会員種別</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.membershipType}}</div>
+                <input type="hidden" name="membershipType" value="{{ctrl.contact.membershipType}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 10">
+                <div class="contact-formlist__th required">アカウント登録している <br/>メールアドレス</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.emailAddress}}</div>
+                <input type="hidden" name="emailAddress" value="{{ctrl.contact.emailAddress}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 10">
+                <div class="contact-formlist__th">不具合発生日時</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.timeOfBugOccurrence}}</div>
+                <input type="hidden" name="timeOfBugOccurrence" value="{{ctrl.contact.timeOfBugOccurrence}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 10">
+                <div class="contact-formlist__th">ご利用端末</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.deviceUsed}}</div>
+                <input type="hidden" name="deviceUsed" value="{{ctrl.contact.deviceUsed}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 10">
+                <div class="contact-formlist__th">ご利用OS</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.operatingSystem}}</div>
+                <input type="hidden" name="operatingSystem" value="{{ctrl.contact.operatingSystem}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 10">
+                <div class="contact-formlist__th">ご利用ブラウザ</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.browser}}</div>
+                <input type="hidden" name="browser" value="{{ctrl.contact.browser}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 10">
+                <div class="contact-formlist__th">URL</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.url}}</div>
+                <input type="hidden" name="url" value="{{ctrl.contact.url}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 10">
+                <div class="contact-formlist__th">再現手順</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.steps}}</div>
+                <input type="hidden" name="steps" value="{{ctrl.contact.steps}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType === 10">
+                <div class="contact-formlist__th">画像ファイル添付</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.img.name}}</div>
+                <input type="hidden" name="steps" value="{{ctrl.contact.img}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="(ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 4) || ctrl.contact.contactType == 10">
+                <div class="contact-formlist__th required">お問い合わせ内容</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.contentOfInquiry}}</div>
+                <input type="hidden" name="contentOfInquiry" value="{{ctrl.contact.contentOfInquiry}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7]) || (ctrl.contact.contactType === 8 && ctrl.contact.cast)">
+                <div class="contact-formlist__th">起用予定キャスト</div>
+                <div class="contact-formlist__td">{{ctrl.contact.cast}}</div>
+                <input type="hidden" name="cast" value="{{ctrl.contact.cast}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7, 8])">
+                <div class="contact-formlist__th required">起用予定人数</div>
+                <div class="contact-formlist__td">{{ctrl.contact.castCount}}</div>
+                <input type="hidden" name="castCount" value="{{ctrl.contact.castCount}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7]) || (ctrl.contact.contactType == 8 && ctrl.contact.castDate)">
+                <div class="contact-formlist__th">起用予定日</div>
+                <div class="contact-formlist__td">{{ctrl.contact.castDate}}</div>
+                <input type="hidden" name="castDate" value="{{ctrl.contact.castDate}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType == 8 && ctrl.contact.sns">
+                <div class="contact-formlist__th">投稿メディア</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.sns}}</div>
+                <input type="hidden" name="sns" ng-value="ctrl.contact.sns" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType == 8 && ctrl.contact.numberOfPosts">
+                <div class="contact-formlist__th">投稿回数</div>
+                <div class="contact-formlist__td">{{ctrl.contact.numberOfPosts}}</div>
+                <input type="hidden" name="numberOfPosts" value="{{ctrl.contact.numberOfPosts}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7]) || (ctrl.contact.contactType == 8 && ctrl.contact.place)">
+                <div class="contact-formlist__th">場所</div>
+                <div class="contact-formlist__td">{{ctrl.contact.place}}</div>
+                <input type="hidden" name="place" value="{{ctrl.contact.place}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 7]) || (ctrl.contact.contactType == 8 && ctrl.contact.portraitDate)">
+                <div class="contact-formlist__th">肖像利用期間</div>
+                <div class="contact-formlist__td">{{ctrl.contact.portraitDate}}</div>
+                <input type="hidden" name="portraitDate" value="{{ctrl.contact.portraitDate}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 7]) || (ctrl.contact.contactType == 8 && ctrl.contact.rivalryExclusion)">
+                <div class="contact-formlist__th">競合排他の有無</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.rivalryExclusion}}</div>
+                <input type="hidden" name="rivalryExclusion" value="{{ctrl.contact.rivalryExclusion}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2]) || (ctrl.contact.contactType == 8 && ctrl.contact.budget)">
+                <div class="contact-formlist__th required">ご予算（消費税・交通費除く）</div>
+                <div class="contact-formlist__td">{{ctrl.contact.budget}}</div>
+                <input type="hidden" name="budget" value="{{ctrl.contact.budget}}" />
+            </li>
+            <li class="contact-formlist__item" ng-show="ctrl.contact.contactType == 1 || ctrl.contact.contactType == 2 || (ctrl.contact.contactType == 4 && ctrl.contact.contactTypeDetailOption == 1)">
+                <div class="contact-formlist__th">その他</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.etc}}</div>
+                <input type="hidden" name="etc" value="{{ctrl.contact.etc}}" />
+            </li>
+            </span>
+            
+            <span ng-show="ctrl.contact.contactType == 3 ">
+                <li class="contact-formlist__item">
+                   <div class="contact-formlist__th required">主催者名</div>
+                   <div class="contact-formlist__td">{{ctrl.contact.type3.organizerName}}</div>
+                   <input type="hidden" name="organizerName" value="{{ctrl.contact.type3.organizerName}}" />
+                </li>
+                <li class="contact-formlist__item">
+                   <div class="contact-formlist__th required">実施日時（年/月/日）</div>
+                   <div class="contact-formlist__td">{{ctrl.contact.type3.implementation}}</div>
+                   <input type="hidden" name="implementation" value="{{ctrl.contact.type3.implementation}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">イベント名</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.type3.eventName}}</div>
+                    <input type="hidden" name="eventName" value="{{ctrl.contact.type3.eventName}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">講演（出演）時間</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.type3.talkTime}}</div>
+                    <input type="hidden" name="talkTime" value="{{ctrl.contact.type3.talkTime}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">会場名</div>
+                    <div class="contact-formlist__td"><span class="formlist__tdrow">{{ctrl.contact.type3.facilitie}} {{ctrl.contact.type3.address}} {{ctrl.contact.type3.access}}</span></div>
+                    <input type="hidden" name="facilitie" value="{{ctrl.contact.type3.facilitie}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">聴講対象者</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.type3.targetAudience}}</div>
+                    <input type="hidden" name="targetAudience" value="{{ctrl.contact.type3.targetAudience}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">来場予定人数</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.type3.customerCount}}</div>
+                    <input type="hidden" name="customerCount" value="{{ctrl.contact.type3.customerCount}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">年齢層/男女比（構成比）</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.type3.ageGroupAndGenderRatio}}</div>
+                    <input type="hidden" name="ageGroupAndGenderRatio" value="{{ctrl.contact.type3.ageGroupAndGenderRatio}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">希望講師 or 出演者</div>
+                    <div class="contact-formlist__td pre-wrap">{{ctrl.contact.type3.performer}}</div>
+                    <input type="hidden" name="performer" value="{{ctrl.contact.type3.performer}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">ご予算（消費税・交通費除く）</div>
+                    <div class="contact-formlist__td">{{ctrl.contact.type3.budget}}</div>
+                    <input type="hidden" name="budget" value="{{ctrl.contact.type3.budget}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">その他</div>
+                    <div class="contact-formlist__td pre-wrap">{{ctrl.contact.type3.etc}}</div>
+                    <input type="hidden" name="etc" value="{{ctrl.contact.type3.etc}}" />
+                </li>
+            </span>
+
+            <span ng-show="ctrl.contact.contactType == 7 ">
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th required">
+                        <span class="contact-formlist-label">キャスティングのご予算</span> <br/>
+                        <span class="contact-formlist-label-below">（消費税・交通費除く）</span>
+                    </div>
+                    <div class="contact-formlist__td">{{ctrl.contact.typeShooting.castBudget}}</div>
+                    <input type="hidden" name="castBudget" value="{{ctrl.contact.typeShooting.castBudget}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">
+                        <span class="contact-formlist-label">撮影・映像編集など</span> <br/>
+                        <span class="contact-formlist-label-below">関連業務の依頼</span>
+                    </div>
+                    <div class="contact-formlist__td">{{ctrl.contact.typeShooting.shootingAndRelatedOption}}</div>
+                    <input type="hidden" name="shootingAndRelatedOption" value="{{ctrl.shootingAndRelatedOption}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">
+                        <span class="contact-formlist-label">依頼したい</span> <br/>
+                        <span class="contact-formlist-label-below">関連業務ジャンル</span>
+                    </div>
+                    <div class="contact-formlist__td">{{ctrl.contact.typeShooting.relatedBusinessQuestion}}</div>
+                    <input type="hidden" name="relatedBusinessQuestion" value="{{ctrl.relatedBusinessQuestion}}" />
+                    <input type="hidden" name="relatedBusinessQuestionEtc" value="{{ctrl.relatedBusinessQuestionText.etc}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">
+                        <span class="contact-formlist-label">依頼したい</span> <br/>
+                        <span class="contact-formlist-label-below">スタッフジャンル</span>
+                    </div>
+                    <div class="contact-formlist__td">{{ctrl.contact.typeShooting.staffQuestion}}</div>
+                    <input type="hidden" name="staffQuestion" value="{{ctrl.staffQuestion}}" />
+                    <input type="hidden" name="staffQuestionEtc" value="{{ctrl.staffQuestionText.etc}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">
+                        <span class="contact-formlist-label">撮影物の利用用途</span>
+                    </div>
+                    <div class="contact-formlist__td">{{ctrl.contact.typeShooting.usageOfObject}}</div>
+                    <input type="hidden" name="usageOfObject" value="{{ctrl.contact.typeShooting.usageOfObject}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">
+                        <span class="contact-formlist-label">制作のご予算</span>
+                    </div>
+                    <div class="contact-formlist__td">{{ctrl.contact.typeShooting.productionBudget}}</div>
+                    <input type="hidden" name="productionBudget" value="{{ctrl.contact.typeShooting.productionBudget}}" />
+                </li>
+                <li class="contact-formlist__item">
+                    <div class="contact-formlist__th">その他</div>
+                    <div class="contact-formlist__td pre-wrap">{{ctrl.contact.typeShooting.shootingRelatedEtc}}</div>
+                    <input type="hidden" name="shootingRelatedEtc" value="{{ctrl.contact.typeShooting.shootingRelatedEtc}}" />
+                </li>
+            </span>
+
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+        </ul><!-- .contact-formlist -->
+    </div><!-- .contact-formbox -->
+
+    <div class="contact-formedit"><a href="javascript:void(0)" ng-click="ctrl.back()">修正する</a></div>
+
+    <div class="contact-formsubmit">
+        <div class="contact-formsubmit__submit">
+            <input type="submit" value="送信する" ng-click="ctrl.click()" />
+        </div>
+    </div><!-- .contact-formsubmit -->
+
+</form><!-- .area-contactform -->
+</th:block>

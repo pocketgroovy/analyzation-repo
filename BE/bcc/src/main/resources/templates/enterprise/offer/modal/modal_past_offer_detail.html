@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="modal_past_offer_detail">
+<script type="text/ng-template" id="modal_past_offer_detail">
+
+  <div class="area-modal">
+    <a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.close()"></a>
+    <h2 class="area-modal__h">内容確認</h2>
+    
+    <div class="prt-pastofferdetail">
+      <p class="prt-pastofferdetail__id">{{ctrl.detail.jobToken}}</p>
+      <ul class="prt-pastofferdetailcat">
+        <li class="prt-pastofferdetailcat__item">{{ctrl.getOfferTypeLabel(ctrl.detail.offerType)}}</li>
+      </ul><!-- .prt-pastofferdetailcat -->
+      <p class="prt-pastofferdetail__title">{{ctrl.detail.jobName}}</p>
+      <div class="prt-pastofferdetail__content">
+        <p class="prt-pastofferdetail__text" ng-bind-html="ctrl.detail.jobDetails | nl2br">
+        </p>
+      </div>
+    </div><!-- .prt-pastofferdetail -->
+  </div>
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

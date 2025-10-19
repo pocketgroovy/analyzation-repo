@@ -1,0 +1,166 @@
+<th:block th:fragment="confirm">
+    <form class="area-contactform" name="contactFormConfirm" ng-submit="ctrl.recaptcha()" novalidate="" ng-cloak="" ng-if="ctrl.confirm">
+        <div class="inquiry">
+            お問い合わせ-確認
+        </div>
+
+        <div class="confirm-notice">
+            <div class="normal-text">下記情報を送信いたします。</div>
+            <div class="normal-text">内容をご確認いただき、間違いがなければ【送信する】ボタンをクリックしてください。</div>
+            <div class="normal-text">修正する場合は【修正する】ボタンをクリックして、前の画面で修正を行ってください。</div>
+        </div>
+
+        <div class="contact-detail-showing" style="padding-top: 12px">
+            <div class="confirm-element" ng-if="ctrl.contact.profileCode">
+                <div class="confirm-element-label">プロフィールコード</div>
+                <div class="confirm-element-detail">{{ctrl.contact.profileCode}}</div>
+            </div>
+        </div>
+        <div class="contact-detail-showing">
+            <div class="confirm-element">
+                <div class="confirm-element-label">本名</div>
+                <div class="confirm-element-detail">{{ctrl.contact.realName}}</div>
+            </div>
+        </div>
+        <div class="contact-detail-showing">
+            <div class="confirm-element">
+                <div class="confirm-element-label">登録ニックネーム</div>
+                <div class="confirm-element-detail">{{ctrl.contact.nickName}}</div>
+            </div>
+        </div>
+        <div class="contact-detail-showing">
+            <div class="confirm-element">
+                <div class="confirm-element-label">生年月日</div>
+                <div class="confirm-element-detail">{{ctrl.contact.birthYear + '/' + ctrl.contact.birthMonth + '/' + ctrl.contact.birthDate}}</div>
+            </div>
+        </div>
+        <div class="contact-detail-showing">
+            <div class="confirm-element">
+                <div class="confirm-element-label">メールアドレス</div>
+                <div class="confirm-element-detail">{{ctrl.contact.email}}</div>
+            </div>
+        </div>
+        <div class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">お問い合わせ種別</div>
+                <div class="confirm-element-detail">{{ctrl.contactOptions[ctrl.contact.contactOption]}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 1 &amp;&amp; ctrl.contact.receivableEmail)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">受け取り可能なメールアドレス</div>
+                <div class="confirm-element-detail">{{ctrl.contact.receivableEmail}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 2 &amp;&amp; ctrl.contact.device)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">お使いの端末</div>
+                <div class="confirm-element-detail">{{ctrl.contact.device}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 2 &amp;&amp; ctrl.contact.osVersion)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">お使いの端末のOSバージョン</div>
+                <div class="confirm-element-detail">{{ctrl.contact.osVersion}}</div>
+            </div>
+        </div>
+        <!--Option2 Images -->
+        <div ng-if="(ctrl.contact.contactOption == 2 &amp;&amp; ctrl.preImage1)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">
+                    <div class="normal-text">メイン【顔アップ】画像</div>
+                    <div style="padding-top: 20px;"><img style="width: 180px" src="{{ctrl.preImage1}}" alt="" /></div>
+                </div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 2 &amp;&amp; ctrl.preImage2)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">
+                    <div class="normal-text">【全身】画像</div>
+                    <div style="padding-top: 20px;"><img style="width: 180px" src="{{ctrl.preImage2}}" alt="" /></div>
+                </div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 2 &amp;&amp; ctrl.preImage3)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">
+                    <div class="normal-text">【出演実績1】画像</div>
+                    <div style="padding-top: 20px;"><img style="width: 180px" src="{{ctrl.preImage3}}" alt="" /></div>
+                </div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 2 &amp;&amp; ctrl.preImage4)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">
+                    <div class="normal-text">【出演実績2】画像</div>
+                    <div style="padding-top: 20px;"><img style="width: 180px" src="{{ctrl.preImage4}}" alt="" /></div>
+                </div>
+            </div>
+        </div>
+        <!--Option2 Images -->
+        <div ng-if="(ctrl.contact.contactOption == 3 &amp;&amp; ctrl.contact.offerId)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">オファーID</div>
+                <div class="confirm-element-detail">{{ctrl.contact.offerId}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 4 &amp;&amp; ctrl.contact.offerId)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">オファーID</div>
+                <div class="confirm-element-detail">{{ctrl.contact.offerId}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 5 &amp;&amp; ctrl.contact.device)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">お使いの端末</div>
+                <div class="confirm-element-detail">{{ctrl.contact.device}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 5 &amp;&amp; ctrl.contact.osVersion)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">お使いの端末のOSバージョン</div>
+                <div class="confirm-element-detail">{{ctrl.contact.osVersion}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 6 &amp;&amp; ctrl.contact.offerId)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">オファーID</div>
+                <div class="confirm-element-detail">{{ctrl.contact.offerId}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 7 &amp;&amp; ctrl.contact.offerId)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">オファーID</div>
+                <div class="confirm-element-detail">{{ctrl.contact.offerId}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 7 &amp;&amp; ctrl.contact.offerName)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">オファー名</div>
+                <div class="confirm-element-detail">{{ctrl.contact.offerName}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 7 &amp;&amp; ctrl.contact.clientName)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">クライアント名</div>
+                <div class="confirm-element-detail">{{ctrl.contact.clientName}}</div>
+            </div>
+        </div>
+        <div ng-if="(ctrl.contact.contactOption == 7 &amp;&amp; ctrl.preScreenShot)" class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element">
+                <div class="confirm-element-label">スクリーンショット</div>
+                <div style="padding-top: 20px;"><img style="width: 180px" src="{{ctrl.preScreenShot}}" alt="" /></div>
+            </div>
+        </div>
+        <div class="contact-detail-showing" style="padding-bottom: 20px">
+            <div class="confirm-element" ng-if="ctrl.contact.message">
+                <div class="confirm-element-label">内容</div>
+                <div class="confirm-element-detail" style="white-space: pre-wrap;">{{ctrl.contact.message}}</div>
+            </div>
+        </div>
+        <div class="back-btn-container">
+            <button class="back-btn" ng-click="ctrl.back()">修正する</button>
+        </div>
+        <input class="form-submit" type="submit" value="送信する" style="margin-bottom: 50px"/>
+    </form>
+</th:block>

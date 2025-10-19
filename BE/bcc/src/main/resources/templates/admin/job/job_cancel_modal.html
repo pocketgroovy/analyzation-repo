@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="cancel_modal">
+			<script type="text/ng-template" id="job_cancel_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">取下げます</div>
+					<section class="modal-body form">
+						<section>
+							<div><p>案件を取下げます<br />コメントを入力してください</p></div>
+							<div>
+								<textarea ng-model="ctrl.job.approvalNotes" style="width: 100%; height: 100%;" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).COMMON_STR_MAX_LENGTH}" ></textarea>
+							</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()" confirm-header="取下げます" confirm-message="取下げます。よろしいですか？" >
+							<span class="add-on entypo-upload-cloud icon-l"></span> 保存
+						</a>
+						<a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()" confirm-header="合否判定" confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

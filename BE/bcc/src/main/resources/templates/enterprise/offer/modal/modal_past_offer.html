@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="modal_past_offer">
+			<script type="text/ng-template" id="modal_past_offer">
+				<link rel="stylesheet" href="/css/enterprise/modal_past_offer.css" />
+				<div class="area-modal area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.close()"></a>
+						<h2 class="area-modal__h">コピーする過去オファーを探す</h2>
+					</div>
+					<div class="prt-offercopy">
+						<div class="prt-note2col">
+							<p class="prt-note2col__label">コピーに関するご注意</p>
+							<p class="prt-note2col__text">過去に作成したオファーをコピーして同じ内容でオファーを作る事ができます。<br />オファーの開始日・終了日・集合時間など、日時に関する情報はコピーされません。ご注意ください。</p>
+						</div><!-- .prt-note2col -->
+						<div class="prt-offercopysearch">
+							<div class="prt-formradios">
+								<div class="prt-formradios__item" ng-repeat="(key, value) in ctrl.searchType">
+									<input id="radio_{{$index}}" type="radio" ng-model="ctrl.search.column" ng-value="{{value}}" />
+									<label for="radio_{{$index}}">{{key}}</label>
+								</div>
+							</div><!-- .prt-formradios -->
+							<form class="prt-searchbyword" ng-if="ctrl.search.column==1">
+								<input type="text" ng-model="ctrl.search.value1"  placeholder="オファー名" />
+								<a href="javascript:void(0)" class="" ng-click="ctrl.searched()"></a>
+							</form>
+							<form class="prt-offercopypulldownrow" ng-if="ctrl.search.column==2">
+								<div class="prt-offercopypulldownrow__item">
+									<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w120">
+										<select ng-model="ctrl.search.value2" class="" name="year" ng-options="year for year in ctrl.year">
+											<option value="" style="display:none;">▼年</option>
+										</select>
+									</label>
+								</div>
+								<div class="prt-offercopypulldownrow__item">
+									<label for="" class="prt-searchresultpulldown prt-searchresultpulldown--w120">
+										<select ng-model="ctrl.search.value3" class="" name="month" ng-options="month for month in ctrl.month">
+											<option value="" style="display:none;">▼月</option>
+										</select>
+									</label>
+								</div>
+								<div class="prt-offercopypulldownrow__item">
+									<a href="javascript:void(0)" class="prt-offercopysearch__btn" ng-click="ctrl.searched()"></a>
+								</div>
+							</form>
+						</div><!-- .prt-offercopysearch -->
+						<div class="prt-offercopysearchresult" ng-if="ctrl.searchCondition!=null">
+							<div class="prt-offercopysearchresult__head">
+								<p class="prt-offercopysearchresult__order">検索条件：<span class="prt-offercopysearchresult__order__text">{{ctrl.searchCondition}}</span></p>
+								<p class="prt-offercopysearchresult__hitnum">{{ctrl.page.totalElements}}件</p>
+							</div>
+						</div><!-- .prt-offercopysearchresult -->
+						<ul class="prt-offercopyresultlist">
+							<li class="prt-offercopyresultlist__item" ng-repeat="job in ctrl.page.content track by $index">
+								<div class="prt-offercopyresultlist__col">
+									<ul class="prt-offercopyresult-detaillist">
+										<li class="prt-offercopyresult-detaillist__item">
+											<p class="prt-offercopyresult-detaillist__label">登録日</p>
+											<p class="prt-offercopyresult-detaillist__text">{{job.recruitmentStartDatetime | date:"yyyy/MM/dd"}}</p>
+										</li>
+										<li class="prt-offercopyresult-detaillist__item">
+											<p class="prt-offercopyresult-detaillist__label">ステータス</p>
+											<p class="prt-offercopyresult-detaillist__text">{{ctrl.getApprovalStatusLabel(job.approvalStatus)}}</p>
+										</li>
+									</ul><!-- .prt-offercopyresult-detaillist -->
+									<p class="prt-offercopyresultlist__name"><a href="javascript:void(0)" ng-click="ctrl.detailModal(job)">{{job.jobName}}</a></p>
+									<ul class="prt-offercopyresult-detaillist">
+										<li class="prt-offercopyresult-detaillist__item">
+											<p class="prt-offercopyresult-detaillist__label">依頼したいこと</p>
+											<p class="prt-offercopyresult-detaillist__text">{{ctrl.getOfferTypeLabel(job.offerType)}}</p>
+										</li>
+										<li class="prt-offercopyresult-detaillist__item">
+											<p class="prt-offercopyresult-detaillist__label">一人あたりの報酬(ギャラ)</p>
+											<p class="prt-offercopyresult-detaillist__text">{{ job.appearanceFee | number }}円（税込）</p>
+										</li>
+									</ul><!-- .prt-offercopyresult-detaillist -->
+									
+								</div>
+								<div class="prt-offercopyresultlist__col">
+									<p class="prt-offercopyresultlist__id">{{job.jobToken}}</p>
+									<div class="prt-offercopyresultlist__bnr">
+										<a href="javascript:void(0)" ng-click="ctrl.copy(job)">コピーする</a>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-offercopyresultlist -->
+
+						<div class="prt-flexbox prt-flexbox--spacebetween prt-flexbox--mt3rem prt-flexbox--padding" ng-if="ctrl.page.totalElements &gt; 0">
+							<div class="prt-flexbox__item"></div>
+							<div class="prt-flexbox__item">
+								<pagination
+									th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+									total-items="ctrl.page.totalElements"
+									items-per-page="ctrl.page.size" boundary-links="true"
+									class="" ng-model="ctrl.page.number" ng-change="ctrl.load()"
+									previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+								</pagination>
+							</div>
+							<p class="">{{ctrl.page.totalElements}}件中{{ctrl.page.numberOfElements}}件表示</p>
+						</div><!-- .prt-flexbox -->
+					</div><!-- .prt-offercopy -->
+				</div><!-- .area-modal -->
+			</script>
+		</div>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

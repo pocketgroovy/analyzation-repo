@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="profile_profile_share_modal">
+    <style>
+        .modal-content{
+            width: 307px;
+            border-radius: 2px;
+            margin: auto;
+            max-height: 380px;  }
+        #profile_share_modal.modal-content{
+            width: 307px;
+            border-radius: 2px;
+            margin: 0 auto;
+            position: absolute;
+            top: 0;
+        }
+        .workthrough-close{
+            position: absolute;
+            top:0;
+            right: 0;
+            padding: 1.5rem 1rem;}
+        .modal-close{
+            position: absolute;
+            top: 0px;
+            right: 0;
+            padding: 18px;
+            background: url("/images/client/icon_close_blue_black.png") no-repeat center;
+            opacity: .6;
+            background-size: 12px;  }
+        .profile-modal{
+            width: 305px;
+            margin: 0 auto;  }
+        .profile-modal__item{
+            width: 53px;
+            height: 16px;
+            font-family: Avenir;
+            font-size: 16px;
+            font-weight: 900;
+            font-style: normal;
+            font-stretch: normal;
+            line-height: 1;
+            letter-spacing: normal;
+            text-align: center;
+            color: #48485a;
+            margin: 45px auto;}
+        .profile-modal-sns{
+            text-align: left;
+            margin: 0 auto;
+            width: 170px;  }
+        .profile-modal-sns img{
+            margin: 0 .5rem;
+        }
+        .profile-modal-sns__twitter,
+        .profile-modal-sns__facebook,
+        .profile-modal-sns__line,
+        .profile-modal-sns__QR{
+            margin-bottom: 36px;
+            display: flex;
+            align-items: center;
+            height: 20px;}
+        .profile-modal-sns__twitter--item,
+        .profile-modal-sns__facebook--item,
+        .profile-modal-sns__line--item,
+        .profile-modal-sns__QR--item{
+            height: 20px;
+            font-family: HiraginoSans-W3;
+            font-size: 14px;
+            font-weight: normal;
+            font-style: normal;
+            font-stretch: normal;
+            line-height: normal;
+            letter-spacing: normal;
+            text-align: left;
+            color: #48485a;  }
+        .profile-modal__bottom{
+            width: 303px;
+            height: 48px;
+            background-color: #f6f6f9;
+            text-align: center;}
+        .profile-modal__bottom--close{
+            font-family: HiraginoSans-W3;
+            font-size: 13px;
+            font-weight: normal;
+            font-style: normal;
+            font-stretch: normal;
+            letter-spacing: normal;
+            text-align: center;
+            color: #48485a;
+            display: block;
+            padding: 1rem;  }
+    </style>
+    <script type="text/ng-template" id="profile_profile_share_modal">
+        <div class="modal-content" id="profile_share_modal">
+        <div class="block" >
+            <div class="profile-modal" id="modal-main">
+                <a href="javascript:void(0);" class="modal-close" ng-click="ctrl.dismiss()"></a>
+                <div class="profile-modal__item" >SHARE</div>
+                <div class="profile-modal-sns">
+                    <div class="profile-modal-sns__twitter">
+                        <img src="../images/client/sns/twitter.png" />
+                        <a ng-href="https://twitter.com/share?url=https://cloudcasting.jp/profile/{{ctrl.model.profileCode}}" class="profile-modal-sns__twitter--item" target="_blank">Twitterでシェア</a>
+                    </div>
+                    <div class="profile-modal-sns__facebook">
+                        <img src="../images/client/sns/fb.png" />
+                        <a href="javascript:void(0);" class="profile-modal-sns__facebook--item" ng-click="ctrl.shareFacebook(ctrl.model.profileCode)">Facebookでシェア</a>
+                    </div>
+                    <div class="profile-modal-sns__line">
+                        <img src="../images/client/sns/line.png" />
+                        <a href="http://line.me/R/msg/text/?{{ctrl.model.name}}%20%2d%20CLOUDCASTING%0d%0ahttps://cloudcasting.jp/profile/{{ctrl.model.profileCode}}" class="profile-modal-sns__line--item">Lineでシェア</a>
+                    </div>
+                    <div class="profile-modal-sns__QR">
+                        <img src="../images/client/sns/qr.png" />
+                        <a href="javascript:void(0);" class="profile-modal-sns__QR--item" ng-click="ctrl.showQRCode(ctrl.model.profileCode)">QRコードを表示</a>
+                    </div>
+                </div>
+                <div class="profile-modal__bottom">
+                    <a href="javascript:void(0);" class="profile-modal__bottom--close" ng-click="ctrl.dismiss()">閉じる</a>
+                </div>
+            </div>
+        </div><!-- /.block -->
+        </div>
+    </script>
+</div><!-- /th:fragment="subscriber_modal -->
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

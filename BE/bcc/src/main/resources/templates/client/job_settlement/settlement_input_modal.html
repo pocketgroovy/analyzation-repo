@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="settlement_input_modal">
+  <style>
+    .modal-content{
+      width: 640px;
+      border-radius: 2px;
+      margin: 0 auto; }
+    .increase-head {
+      padding: 1.5rem;
+      border-bottom: 1px solid #e7ebeb;
+      color: #48485a;
+      font-size: 1rem; }
+    .offer-modal {
+      max-width: 640px;
+      margin: 0 auto;  }
+    .offer-modal__header {
+      background: #fff;
+      padding: 15px 30px;
+      border-bottom: 1px solid #e5e5e5;
+      min-height: 16.42857143px;
+      color: #48485a;
+      font-size: 16px; }
+    .offer-modal__settlement {
+      padding: 1.5rem; }
+    .settlement-input-list {
+      padding: 0 1rem; }
+    .settlement-input-list__list {
+      display: flex;
+      margin: 0;
+      padding: 0 0 0 1.5rem;
+      width: 100%;
+      border-bottom: solid 1px #ddd;
+      justify-content: space-between;
+      color: #48485a;
+      font-size: 12px;
+      align-items: center; }
+    .settlement-input-list__list:last-child{
+      border-bottom: none;
+    }
+    .settlement-input-list__list--item1 {
+      width: 30%;
+      padding: 1.5rem 0;
+      font-weight: normal; }
+    .settlement-input-list__list--item2 {
+      width: 70%;
+      padding: 1.5rem 0; }
+    .settlement-input-list__regidate--creditCard {
+      display: table;
+      position: relative; }
+    .settlement-input-list__regidate--creditCard select {
+      min-width: 376px;
+      padding: 0.75rem;
+      background: #fff;
+      border: 1px solid #d3d8dc;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      line-height: 1;
+      width: 50%; }
+    .settlement-input-list__regidate--creditCard:after {
+      content: "▼";
+      position: absolute;
+      pointer-events: none;
+      top: 50%;
+      right: 0.75rem;
+      color: #d3d8dc;
+      font-size: 0.5rem;
+      transform: translateY(-50%); }
+    .settlement-input-list__input--cardNumber input {
+      min-width: 376px;
+      padding: 0.75rem;
+      background-color: #fff;
+      border: 1px solid #d3d8dc;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      line-height: 1;
+      width: 50%; }
+    .settlement-input-list__input--cardNumber input::placeholder {
+      color: #dddddd; }
+    .settlement-input-list__input--cardCode input {
+      max-width: 60px;
+      padding: 0.75rem;
+      background-color: #fff;
+      border: 1px solid #d3d8dc;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      line-height: 1;
+      width: 50%; }
+    .settlement-input-list__input--cardCode input::placeholder {
+      color: #dddddd; }
+    .settlement-input-list__regidate{
+      display: flex;
+    }
+    .settlement-input-list__regidate--cardDeadline {
+      display: flex;
+      align-items: center;
+      position: relative; }
+    .settlement-input-list__regidate--cardDeadline select{
+      min-width: 152px;
+      padding: 0.75rem;
+      background: #fff;
+      border: 1px solid #d3d8dc;
+      border-radius: 2px;
+      font-size: 0.8rem;
+      line-height: 1;
+      width: 50%; }
+    .settlement-input-list__regidate--cardDeadline:after{
+      content: "▼";
+      position: absolute;
+      pointer-events: none;
+      top: 50%;
+      right: 3.75rem;
+      color: #d3d8dc;
+      font-size: 0.5rem;
+      transform: translateY(-50%);
+    }
+    .settlement-input-list__regidate--cardDeadline p {
+      font-size: 12px;
+      color: #48485a;
+      margin: 0 1rem; }
+    .modal_bottom_offer {
+      background: #f6f6f6;
+      padding: 1rem 1.5rem;
+    }
+    .modal_bottom_offer .increase-btn {
+      padding: 1.5rem 0;
+      text-align: right; }
+    .increase-btn__cancel {
+      margin-right: 1.5rem;
+      padding: 1rem 2.25rem;
+      border: solid 1px #e1e1e9;
+      border-radius: 2px;
+      color: #858b94;
+      font-size: 0.8rem;
+      background: #fff;}
+    .increase-btn .increase-btn__input{
+      max-width: 159px;
+      padding: 1rem 2.2rem;
+      background-color: #56b8b8;
+      border: 1px solid #56b8b8;
+      border-radius: 2px;
+      color: #fff;
+      font-size: 0.8rem;
+      line-height: 1;
+      text-align: center;
+    }
+    .increase-btn__input-next {
+      max-width: 159px;
+      padding: 1rem 2.2rem;
+      background-color: #56b8b8;
+      border: 1px solid #56b8b8;
+      border-radius: 2px;
+      color: #fff;
+      font-size: 0.8rem;
+      line-height: 1;
+      text-align: center; }
+    .increase-btn__input-next:hover{
+      color: #fff;
+      opacity: .8;  }
+    @media screen and (max-width: 768px){
+      .settlement-input-list__list{
+        flex-wrap: wrap;
+        padding-left: 0; }
+      .settlement-input-list__list--item1{
+        width: 100%;
+        padding: 1rem 0 0; }
+      .settlement-input-list__list--item2{
+        width: 100%;
+        padding: 1rem 0 ; }
+      .settlement-input-list__regidate--creditCard,
+      .settlement-input-list__input--cardNumber{
+        width: 100%;  }
+      .settlement-input-list__regidate--creditCard select,
+      .settlement-input-list__input--cardNumber input{
+        width: 100%;
+        min-width: unset;  }
+      .modal_bottom_offer .increase-btn .increase-btn__input{
+        width: 50%;
+        padding: 1rem .25rem;
+        max-width: unset; }
+      .settlement-input-list__regidate--cardDeadline,
+      .settlement-input-list__regidate--cardDeadline{
+        width: 50%;
+      }
+      .settlement-input-list__regidate--cardDeadline select,
+      .settlement-input-list__regidate--cardDeadline select{
+        width: 100%;
+        min-width: unset;
+      }
+    }
+  </style>
+  <script type="text/ng-template" id="settlement_input_modal">
+    <form class="block" name="forms.form" novalidate="">
+      <div class="increase-head">カード情報入力</div>
+      <div class="offer-modal">
+        <div class="settlement-input">
+          <div class="settlement-input-list">
+            <dl class="settlement-input-list__list">
+              <dt class="settlement-input-list__list--item1">カード番号</dt>
+              <dd class="settlement-input-list__list--item2">
+                <div class="settlement-input-list__input--cardNumber">
+                  <input type="text" name="number" ng-model="ctrl.credit.number" required="" placeholder="0000000000000000" th:attr="ng-pattern='/^[0-9]+$/'"></input>
+                </div>
+              </dd>
+            </dl>
+            <dl class="settlement-input-list__list">
+              <dt class="settlement-input-list__list--item1">セキュリティコード</dt>
+              <dd class="settlement-input-list__list--item2">
+                <div class="settlement-input-list__input--cardCode">
+                  <input name="securityCode" ng-model="ctrl.credit.securityCode" required="" placeholder="0000" th:attr="ng-pattern='/^[0-9]+$/'"></input>
+                </div>
+              </dd>
+            </dl>
+            <dl class="settlement-input-list__list">
+              <dt class="settlement-input-list__list--item1">有効期限</dt>
+              <dd class="settlement-input-list__list--item2">
+                <div class="settlement-input-list__regidate">
+                  <div class="settlement-input-list__regidate--cardDeadline">
+                    <select name="limitMonth" ng-model="ctrl.credit.limitMonth" required="" ng-options="value for value in ctrl.limitMonth">
+                    </select>
+                    <p>月</p>
+                  </div>
+                  <div class="settlement-input-list__regidate--cardDeadline">
+                    <select name="limitYear" ng-model="ctrl.credit.limitYear" required="" ng-options="value for value in ctrl.limitYear">
+                    </select>
+                    <p>年</p>
+                  </div>
+                </div>
+              </dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div class="modal_bottom_offer">
+        <div class="increase-btn">
+          <a href="javascript:void(0);" class="increase-btn__cancel" ng-click="ctrl.dismiss()">戻る</a>
+          <a href="javascript:void(0);" class="increase-btn__input" ng-disabled="forms.form.$invalid" id="tokenButton" ng-click="ctrl.openJobSettlementConfirmModalByToken()">決済を確定する</a>
+
+          <input type="hidden" name="token" ng-model="vm.token" />
+          <input type="hidden" name="token" id="Token" ng-controller="SetTokenController" ng-model="vm.token" />
+        </div>
+      </div>
+    </form>
+  </script>
+  <script type="text/javascript">
+    var app = angular.module('BijinApp');
+      app.controller('SetTokenController', ['$scope', function($scope) {
+    }]);
+
+    function setToken (token,card) {
+      // データ送信フォーム内の要素へトークンとカード番号を設定
+      var element = document.getElementById('Token');
+      var $scope = angular.element(element).scope();
+      $scope.vm.token = token;
+      $scope.$apply();
+    }
+  </script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>
+

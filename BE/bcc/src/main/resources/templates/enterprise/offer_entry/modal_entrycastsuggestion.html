@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>トップ｜プロダクション機能</title>
+		<link rel="stylesheet" href="/css/enterprise/style.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+	</head>
+	<body>
+		<th:block th:fragment="modal_entrycastsuggestion">
+			<link rel="stylesheet" href="/css/enterprise/modal_entrycastsuggestion.css" />
+			<script type="text/ng-template" id="modal_entrycastsuggestion" >
+
+			<!-- ここから提案シート -->
+				<div class="area-modal" ng-if="!ctrl.isConfirming">
+					<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+
+					<div class="prt-entrysheet" >
+						<h2 class="prt-entrysheet__h">提案シート</h2>
+						<div class="prt-entrysheet__head">
+							<div class="prt-entrysheet__thumb usrimg_s" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}')"></div>
+							<div class="prt-entrysheet__content">
+								<p class="prt-entrysheet__offername">{{ctrl.jobDetail.jobName}}</p>
+								<ul class="prt-entrysheet__selectlist">
+									<li class="prt-entrysheet__selectlist__item">
+										ジャンル：<span>{{ctrl.offerTypeValues[ctrl.jobDetail.offerType]}}</span>
+									</li>
+									<li class="prt-entrysheet__selectlist__item">
+										エリア：<span>{{ctrl.getWorkPrefectures(ctrl.jobDetail.workPrefectureId)}}</span>
+									</li>
+									<li class="prt-entrysheet__selectlist__item">
+										締め切り：<span>{{ctrl.jobDetail.recruitmentEndDatetime}}</span>
+									</li>
+								</ul>
+							</div>
+						</div>
+
+						<div class="prt-entrysheet__production-profile pc">
+							<div class="prt-entrysheet__production-profile__l">
+								<p class="prt-entrysheet__production-profile__pic" style="background-image: url('{{ctrl.changeUrlImageToIcon(ctrl.castDetail.bmsImageHash1)}}')"></p>
+								<p class="prt-entrysheet__production-profile__link"><a ng-href="/profile/{{ctrl.castDetail.profileCode}}" target="_blank">プロフィールを見る</a></p>
+							</div>
+							<div class="prt-entrysheet__production-profile__r">
+								<p class="prt-entrysheet__production-profile__name">{{ctrl.castDetail.name}}</p>
+								<p class="prt-entrysheet__production-profile__text">{{ctrl.castDetail.catchCopy}}</p>
+								<div class="prt-entrysheet__production-profile__prod">
+									<div ng-if="ctrl.logo.castGenreImage != null">
+										<!--<p style="width: 60px;height: 60px;margin-right: .8rem; background-image: url('{{ctrl.clientDetail.icon}}')"></p>-->
+										<img ng-if="ctrl.logo.castGenreImage != null" src="/uploaded/castlist/{{ctrl.logo.tagCastListId}}/{{ctrl.logo.castGenreImage}}" style="width: 60px;height: 60px;margin-right: .8rem;" alt="" />
+									</div>
+									<div ng-if="ctrl.logo.castGenreImage == null">
+										<p class="prt-entrysheet__production-profile__prod-img"></p>
+									</div>
+									<p class="prt-entrysheet__production-profile__prod-text" ng-if="ctrl.logo.castGenreImage" >
+										<a href="javascript:void(0)" ng-click="ctrl.profile(ctrl.logo.urlCode)" >{{ctrl.castDetail.productionName}}</a>
+									</p>
+									<p ng-if="!ctrl.logo.castGenreImage" class="prt-entrysheet__production-profile__prod-text">
+										<a style="font-size: 14px;">{{ctrl.castDetail.productionName}}</a>
+									</p>
+								</div>
+							</div>
+						</div>
+
+						<div class="prt-entrysheet__production-profile sp">
+							<p class="prt-entrysheet__production-profile__pic" style="background-image: url('{{ctrl.changeUrlImageToIcon(ctrl.castDetail.bmsImageHash1)}}')"></p>
+							<p class="prt-entrysheet__production-profile__name">{{ctrl.castDetail.name}}</p>
+							<p class="prt-entrysheet__production-profile__text">{{ctrl.castDetail.catchCopy}}</p>
+							<div class="prt-entrysheet__production-profile__prod">
+								<div ng-if="ctrl.logo.castGenreImage != null">
+									<!--<p style="width: 60px;height: 60px;margin-right: .8rem; background-image: url('{{ctrl.clientDetail.icon}}')"></p>-->
+									<img ng-if="ctrl.logo.castGenreImage != null" src="/uploaded/castlist/{{ctrl.logo.tagCastListId}}/{{ctrl.logo.castGenreImage}}" style="width: 60px;height: 60px;margin-right: .8rem;" alt="" />
+								</div>
+								<div ng-if="ctrl.logo.castGenreImage == null">
+									<p class="prt-entrysheet__production-profile__prod-img"></p>
+								</div>
+								<p class="prt-entrysheet__production-profile__prod-text" ng-if="ctrl.logo.castGenreImage" >
+									<a href="javascript:void(0)" ng-click="ctrl.profile(ctrl.logo.urlCode)" >{{ctrl.castDetail.productionName}}</a>
+								</p>
+								<p ng-if="!ctrl.logo.castGenreImage" class="prt-entrysheet__production-profile__prod-text">
+									<a style="font-size: 14px;">{{ctrl.castDetail.productionName}}</a>
+								</p>
+							</div>
+							<p class="prt-entrysheet__production-profile__link"><a ng-href="/profile/{{ctrl.castDetail.profileCode}}" target="_blank">プロフィールを見る</a></p>
+						</div>
+
+						<div class="prt-entrysheet__title-box">
+							<h3 class="prt-entrysheet__title-box__title">キャスト紹介文</h3>
+							<p class="prt-entrysheet__title-box__text">紹介例文を書き換えてご利用ください</p>
+						</div>
+						<p ng-if = "ctrl.isEmptyIntroduction" class="prt-entrysheet__alert">紹介文を入力してください</p>
+
+						<div class="prt-entrysheet_introduction">
+							<textarea ng-model="ctrl.recommend.introduction" name="introduction" rows="6" maxlength="2000" ng-blur="ctrl.validate()"></textarea>
+						</div>
+
+						<div class="prt-entrysheet__title-box">
+							<h3 class="prt-entrysheet__title-box__title">条件を提案する</h3>
+							<p class="prt-entrysheet__title-box__text">参加出来る条件をご入力ください</p>
+						</div>
+						<p ng-if = "ctrl.isEmptyRequireRecommend" class="prt-entrysheet__alert">提案条件の「出演日」「契約期間」「希望報酬」「その他（留意事項）」いずれか一つ以上の項目を入力してください</p>
+
+						<div class="prt-entrysheet__conditions">
+							<input id="prt-entrysheet__conditions-check1" class="prt-entrysheet__conditions-check" type="checkbox" />
+							<label class="prt-entrysheet__conditions-label" for="prt-entrysheet__conditions-check1">出演日</label>
+							<div class="prt-entrysheet__conditions-content">
+								<div class="prt-entrysheet__conditions-table">
+									<p class="prt-entrysheet__conditions-th">開始日</p>
+									<div class="prt-entrysheet__conditions-td">
+										<div class="prt-formlistflexbox">
+											<div class="prt-formlistflexbox__item">
+												<div class="prt-setcalendar">
+													<label for="calendar">
+														<input name="workStartDate" type="text" class="" datepicker-popup="yyyy/MM/dd" is-open="ctrl.workStartDateOpen" ng-model="ctrl.recommend.workStartDate" ng-required="true" min-date="ctrl.nowDate" valid-date="" ng-blur="ctrl.validate()" />
+														<button type="button" class="" ng-click="ctrl.datePicker($event, 'workStartDateOpen')">
+															<i class="glyphicon glyphicon-calendar"></i>
+														</button>
+													</label>
+												</div><!-- .prt-setcalendar -->
+											</div>
+											<div class="prt-formlistflexbox__item">
+												<div class="prt-settimespulldown">
+													<label for="workStartHour">
+														<select id="workStartTimeHour" name="workStartTimeHour" class="" ng-model="ctrl.recommend.workStartTimeHour" ng-options="key as value for (key, value) in ctrl.hour" ng-init="ctrl.recommend.workStartTimeHour = ctrl.hour[10]" ng-required="true"></select>
+													</label>
+													<span class="">：</span>
+													<label for="workStartTimeMin" class="">
+														<select id="workStartTimeMin" name="workStartTimeMin" class="" ng-model="ctrl.recommend.workStartTimeMin" ng-options="key as value for (key, value) in ctrl.min" ng-init="ctrl.recommend.workStartTimeMin" ng-required="true"></select>
+													</label>
+													<span class="prt-formlistflexbox__alert" ng-show="step2Form.workStartDate.$touched &amp;&amp; step2Form.workStartDate.$error.required">開始日は必須項目です。</span>
+												</div><!-- .prt-settimespulldown -->
+											</div>
+										</div><!-- .prt-formlistflexbox -->
+										<span ng-if="ctrl.isPastWorkStartDate" class="prt-entrysheet__formlist__td__row--alert">※選択中の日付は過去の日付です。</span>
+									</div>
+								</div>
+								<div class="prt-entrysheet__conditions-table">
+									<p class="prt-entrysheet__conditions-th">終了日</p>
+									<div class="prt-entrysheet__conditions-td">
+										<div class="prt-formlistflexbox prt-formlistflexbox--aligncenter">
+											<div class="prt-formlistflexbox__item">
+												<div class="prt-setcalendar">
+													<label for="calendar">
+														<input name="workEndDate" type="text" class="" datepicker-popup="yyyy/MM/dd" is-open="ctrl.workEndDateOpen" ng-model="ctrl.recommend.workEndDate" ng-required="true" ng-change="ctrl.workDateAutoInput()" min-date="ctrl.nowDate" valid-date="" ng-blur="ctrl.validate()" />
+														<button type="button" class="" ng-click="ctrl.datePicker($event, 'workEndDateOpen')">
+															<i class="glyphicon glyphicon-calendar"></i>
+														</button>
+													</label>
+												</div><!-- .prt-setcalendar -->
+											</div>
+											<div class="prt-formlistflexbox__item">
+												<div class="prt-settimespulldown">
+													<label for="workEndTimeHour">
+														<select id="workEndTimeHour" name="workEndTimeHour" class="" ng-model="ctrl.recommend.workEndTimeHour" ng-options="key as value for (key, value) in ctrl.hour" ng-init="ctrl.recommend.workEndTimeHour = ctrl.hour[10]" ng-required="true"></select>
+													</label>
+													<span class="">：</span>
+													<label for="workEndTimeMin" class="">
+														<select id="workEndTimeMin" name="workEndTimeMin" class="" ng-model="ctrl.recommend.workEndTimeMin" ng-options="key as value for (key, value) in ctrl.min" ng-init="ctrl.recommend.workEndTimeMin" ng-required="true"></select>
+													</label>
+													<span class="prt-formlistflexbox__alert" ng-show="step2Form.workStartDate.$touched &amp;&amp; step2Form.workStartDate.$error.required">開始日は必須項目です。</span>
+												</div><!-- .prt-settimespulldown -->
+											</div>
+										</div><!-- .prt-formlistflexbox -->
+										 <div ng-if="ctrl.isSwapWorkDate"><span  class="prt-entrysheet__formlist__td__row--alert">※終了日が開始日より前です</span></div>
+										<span ng-if="ctrl.isPastWorkEndDate" class="prt-entrysheet__formlist__td__row--alert">※選択中の日付は過去の日付です。</span>
+									</div>
+								</div>
+								<div class="prt-entrysheet__conditions-table">
+									<p class="prt-entrysheet__conditions-th">コメント</p>
+									<div class="prt-entrysheet__conditions-td">
+										<div class="prt-entrysheet__formlist__inputtext">
+											<textarea class="prt-entrysheet__formlist__inputtext__2" ng-blur="ctrl.validate()" ng-model="ctrl.recommend.workTimeComment" name="other1" cols="30" maxlength="1000" placeholder="◯日の◯時〜◯時であれば参加させていただくことが可能です。&#13;&#10;時間調整可能な場合、一度ご検討頂ければと思います。"></textarea>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="ctrl.workTimeCommentIsEmpty">
+											<span class="prt-entrysheet__formlist__td__row--alert">※提案日程に関する詳細を入力してください</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="prt-entrysheet__conditions">
+							<input id="prt-entrysheet__conditions-check2" class="prt-entrysheet__conditions-check" type="checkbox" />
+							<label class="prt-entrysheet__conditions-label" for="prt-entrysheet__conditions-check2">契約期間</label>
+							<div class="prt-entrysheet__conditions-content">
+								<div class="prt-entrysheet__conditions-table">
+									<p class="prt-entrysheet__conditions-th">開始日</p>
+									<div class="prt-entrysheet__conditions-td">
+										<div class="prt-setcalendar">
+											<label for="calendar_imgs2" class="">
+												<input id="contractStartTime" name="contractStartTime" type="text" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.recommend.contractStartTime" is-open="ctrl.contractStartTimeOpenStart" min-date="ctrl.nowDate" ng-blur="ctrl.validate()" valid-date=""/>
+												<button type="button" ng-click="ctrl.datePicker($event, 'contractStartTimeOpenStart')">
+													<i class="glyphicon glyphicon-calendar"></i>
+												</button>
+											</label>
+											<div><span ng-if="ctrl.isPastContractStartDate" class="prt-entrysheet__formlist__td__row--alert">※選択中の日付は過去の日付です。</span></div>
+										</div>
+									</div>
+								</div>
+								<div class="prt-entrysheet__conditions-table">
+									<p class="prt-entrysheet__conditions-th">終了日</p>
+									<div class="prt-entrysheet__conditions-td">
+										<div class="prt-setcalendar">
+											<label for="calendar_imgs2" class="">
+												<input type="text" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.recommend.contractEndTime" is-open="ctrl.contractEndTimeOpenEnd" name="contractEndTime" min-date="ctrl.nowDate" ng-blur="ctrl.validate()" valid-date="" />
+												<button type="button" ng-click="ctrl.datePicker($event, 'contractEndTimeOpenEnd')">
+													<i class="glyphicon glyphicon-calendar"></i>
+												</button>
+											</label>
+											<div ng-if="ctrl.isSwapContractDate"><span class="prt-entrysheet__formlist__td__row--alert">※終了日が開始日より前です</span></div>
+											<span ng-if="ctrl.isPastContractEndDate" class="prt-entrysheet__formlist__td__row--alert">※選択中の日付は過去の日付です。</span>
+										</div>
+									</div>
+								</div>
+								<div class="prt-entrysheet__conditions-table">
+									<p class="prt-entrysheet__conditions-th">コメント</p>
+									<div class="prt-entrysheet__conditions-td">
+										<div class="prt-entrysheet__formlist__inputtext">
+											<textarea class="prt-entrysheet__formlist__inputtext__2" ng-blur="ctrl.validate()" ng-model = "ctrl.recommend.contractComment" name="other1" cols="30" maxlength="1000" placeholder="コスメブランドとの契約が◯月に終了予定ですので、◯月以降であれば参加させていただくことが可能です。"></textarea>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="ctrl.contractTimeCommentIsEmpty">
+											<span class="prt-entrysheet__formlist__td__row--alert">※提案日程に関する詳細を入力してください</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="prt-entrysheet__conditions">
+							<input id="prt-entrysheet__conditions-check3" class="prt-entrysheet__conditions-check" type="checkbox" />
+							<label class="prt-entrysheet__conditions-label" for="prt-entrysheet__conditions-check3">希望報酬</label>
+							<div class="prt-entrysheet__conditions-content">
+								<div class="prt-entrysheet__conditions-table">
+									<p class="prt-entrysheet__conditions-th">金額</p>
+									<div class="prt-entrysheet__conditions-td">
+										<div class="prt-formnum">
+											<input type="number" name="appearanceFee" ng-model="ctrl.recommend.appearanceFee" min="0" ng-change="ctrl.maxlengthInputFee()" ng-blur="ctrl.validate()"/>
+											<span class="prt-formnum__unit">円～</span>
+										</div><!-- .prt-formnum -->
+										<!--<div class="prt-entrysheet__formlist__td__row">-->
+											<!--<span class="prt-entrysheet__formlist__td__row&#45;&#45;alert">※希望報酬（金額）は半角数字を入力してください</span>-->
+										<!--</div>-->
+									</div>
+								</div>
+								<div class="prt-entrysheet__conditions-table">
+									<p class="prt-entrysheet__conditions-th">コメント</p>
+									<div class="prt-entrysheet__conditions-td">
+										<div class="prt-entrysheet__formlist__inputtext">
+											<textarea class="prt-entrysheet__formlist__inputtext__2" ng-blur="ctrl.validate()" ng-model = "ctrl.recommend.appearanceFeeComment"  name="other1" cols="30" maxlength="1000" placeholder="スチール撮影のみであれば記載の金額で承ることが可能です。&#13;&#10;遠方撮影の場合、東京都内からの交通費を報酬に追加お願いいたします。"></textarea>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="ctrl.appearanceFeeCommentIsEmpty">
+											<span class="prt-entrysheet__formlist__td__row--alert">※提案金額に関する詳細を入力してください</span>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="prt-entrysheet__conditions">
+							<input id="prt-entrysheet__conditions-check4" class="prt-entrysheet__conditions-check" type="checkbox" />
+							<label class="prt-entrysheet__conditions-label" for="prt-entrysheet__conditions-check4">その他（留意事項など）</label>
+							<div class="prt-entrysheet__conditions-content">
+								<div class="prt-entrysheet__conditions-table">
+									<p class="prt-entrysheet__conditions-th">コメント</p>
+									<div class="prt-entrysheet__conditions-td">
+										<div class="prt-entrysheet__formlist__inputtext">
+											<textarea  class="prt-entrysheet__formlist__inputtext__8" ng-blur="ctrl.validate()" ng-model = "ctrl.recommend.otherComment" name="other1" cols="30" maxlength="1000"
+											placeholder="・無期限でのオファーはお受けすることができません。&#13;&#10; ・同業他社の提案も頂いており、決定優先となるため、&#13;&#10; 　ご発注タイミングによりお受けできないことがございます。&#13;&#10; ・弊社指定のヘアメイクをご用意いただく必要がございます。&#13;&#10; ・肖像利用の際は必ず事前に当社まで確認をお願いいたします。"></textarea>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+
+						<div class="prt-entrysheet__required" ng-if="ctrl.jobDetail.picture1Caption || ctrl.jobDetail.picture2Caption || ctrl.jobDetail.movieCaption ||
+						 ctrl.jobDetail.freeQuestion1 || ctrl.jobDetail.freeQuestion2 || ctrl.jobDetail.freeQuestion3 || ctrl.jobDetail.freeQuestion4 || ctrl.jobDetail.freeQuestion5">
+							<div class="prt-entrysheet__title-box">
+								<h3 class="prt-entrysheet__title-box__title">エントリー必須項目</h3>
+								<p class="prt-entrysheet__title-box__text"> エントリーの設問に回答してください</p>
+							</div>
+							<p class="prt-entrysheet__alert" ng-if="ctrl.isEmptyRequireJob">エントリー必須項目を入力してください</p>
+
+							<ul class="prt-entrysheet__formlist">
+								<li class="prt-entrysheet__formlist__item"  ng-if="ctrl.jobDetail.picture1Caption">
+									<div class="prt-entrysheet__formlist__th">
+										<p class="prt-entrysheet__formlist__h required">{{ctrl.jobDetail.picture1Caption}}<span class="prt-entrysheet__formlist__required">必須</span></p>
+										<p class="prt-entrysheet__formlist__hcaption">(5MB以下)</p>
+									</div>
+									<div class="prt-entrysheet__formlist__td">
+										<bootstrap-file-field ng-blur="ctrl.validate()" class="prt-entrysheet__imgupload" ng-model="ctrl.recommend.image1" th:attr="max-size=5242880, content-types='jpeg,jpg,gif,png'" name="image1" preview="preview" for="mainimg_input" onclick="" required="">
+											<div class="prt-entrysheet__imgupload" ng-show = "!ctrl.recommend.image1">
+												<label for="img1" class="">
+												<p href="javascript:void(0);" class="prt-entrysheet__imgupload__text">写真を追加
+													<input name="image1" type="file" id="image1" style="display: none;" custom-on-change="uploadFile" />
+												</p>
+												</label>
+											</div>
+										</bootstrap-file-field>
+										<div class="prt-entrysheet__img" style="width: fit-content" ng-if="ctrl.recommend.image1">
+											<img src="{{ctrl.recommend.image1.preview}}" alt="" />
+											<p class="prt-entrysheet__img__close"><a href="javascript:void(0)" ng-click="ctrl.recommend.image1 = null; ctrl.image1IsOverSize = false;ctrl.image1IsEmpty = true; ctrl.validate();  ctrl.resetValueImg1();">×</a></p>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="!ctrl.recommend.image1 || ctrl.image1IsOverSize">
+											<span ng-if="!ctrl.recommend.image1" class="prt-entrysheet__formlist__td__row--alert">※画像を選択してください</span>
+											<span ng-if="ctrl.image1IsOverSize" class="prt-entrysheet__formlist__td__row--alert">※画像サイズが上限を超えています</span>
+										</div>
+									</div>
+								</li>
+								<li class="prt-entrysheet__formlist__item"  ng-if="ctrl.jobDetail.picture2Caption">
+									<div class="prt-entrysheet__formlist__th">
+										<p class="prt-entrysheet__formlist__h required">{{ctrl.jobDetail.picture2Caption}}<span class="prt-entrysheet__formlist__required">必須</span></p>
+										<p class="prt-entrysheet__formlist__hcaption">(5MB以下)</p>
+									</div>
+									<div class="prt-entrysheet__formlist__td">
+										<bootstrap-file-field  ng-blur="ctrl.validate()" class="prt-entrysheet__imgupload" ng-model="ctrl.recommend.image2" th:attr="max-size=5242880, content-types='jpeg,jpg,gif,png'" name="image1" preview="preview" for="mainimg_input" onclick="" required="">
+											<div class="prt-entrysheet__imgupload" ng-show = "!ctrl.recommend.image2">
+												<label for="img1" class="">
+													<p href="javascript:void(0);" class="prt-entrysheet__imgupload__text">写真を追加
+														<input  name="image2" type="file" id="imag2" style="display: none;" custom-on-change="uploadFile"/>
+													</p>
+												</label>
+											</div>
+										</bootstrap-file-field>
+										<div class="prt-entrysheet__img" style="width: fit-content" ng-if="ctrl.recommend.image2">
+											<img src="{{ctrl.recommend.image2.preview}}" alt="" />
+											<p class="prt-entrysheet__img__close"><a href="javascript:void(0)" ng-click="ctrl.recommend.image2 = null;ctrl.image2IsOverSize = false ; ctrl.image2IsEmpty = true;ctrl.validate(); ctrl.resetValueImg2();">×</a></p>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="!ctrl.recommend.image2 || ctrl.image2IsOverSize">
+											<span ng-if="!ctrl.recommend.image2" class="prt-entrysheet__formlist__td__row--alert">※画像を選択してください</span>
+											<span ng-if="ctrl.image2IsOverSize" class="prt-entrysheet__formlist__td__row--alert">※画像サイズが上限を超えています</span>
+										</div>
+									</div>
+								</li>
+								<li class="prt-entrysheet__formlist__item" ng-if="ctrl.jobDetail.movieCaption">
+									<div class="prt-entrysheet__formlist__th">
+										<p class="prt-entrysheet__formlist__h required">{{ctrl.jobDetail.movieCaption}}<span class="prt-entrysheet__formlist__required">必須</span></p>
+										<p class="prt-entrysheet__formlist__hcaption">拡張子：MOV、MP4<br />容量　：40MB<br />期限　：出演終了予定日から30日で削除</p>
+									</div>
+									<div class="prt-entrysheet__formlist__td">
+										<p class="prt-entrysheet__formlist__text">動画を掲載するには下記のいずれかの方法でアップロードしてください。</p>
+										<div style="margin-bottom: 10px">
+											<label style="height: 14px; font-family: HiraginoSans-W3; font-size: 14px;  font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal; color: #000;">
+												<input type="radio" name="option" id="optionVideo" ng-model="ctrl.option" ng-value="0" ng-click="ctrl.validate()">
+												アルバムから選択<span style="color:#e02020">（40MB以下）</span>
+											</label>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="ctrl.option === 0" ng-click="ctrl.validate()">
+											<bootstrap-file-field ng-blur="ctrl.validate()" class="offer-answertable__upload-label" ng-model="ctrl.recommend.movie" th:attr="max-size=41943040, content-types='mp4'" name="movie" preview="preview" for="movie_input" onclick="" >
+												<!--<img ng-show="ctrl.movie" src="/images/model/movie_thumb.png" alt="" class="offer-answertable__upload-thumb" />-->
+												<!--Hblab 20210208 clear image when uploaded video-->
+												<input  custom-on-change="uploadFile" name="movie" type="file" id="movie_input" style="display: none;"/>
+												<p class="prt-entrysheet__formlist__btn" ng-if="!ctrl.recommend.movie"><a href="javascript:void(0)">動画アップロード</a></p>
+												<p ng-if="ctrl.recommend.movie" class="prt-entrysheet__formlist__movie">{{ctrl.recommend.movie.name}}</p>
+											</bootstrap-file-field>
+											<p class="prt-entrysheet__formlist__text">投稿できる動画には容量に制限があります。動画反映には時間がかかる場合があります。</p>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-show="ctrl.option === 0">
+											<span ng-if="!ctrl.recommend.movie" class="prt-entrysheet__formlist__td__row--alert" style="margin-bottom: 10px">※動画を選択してください</span>
+											<span ng-if="ctrl.movieIsOverSize" class="prt-entrysheet__formlist__td__row--alert " style="margin-bottom: 10px">※動画サイズが上限を超えています</span>
+										</div>
+
+										<div>
+											<label>
+												<input type="radio" name="option" id="optionURL" ng-model="ctrl.option" ng-value="1" ng-click="ctrl.validate()">
+												ファイル転送サービスURL
+											</label>
+										</div>
+										<p class="prt-entryinputboxlist__tdcaption" style="margin-left: 15px;">※容量が大きいまたは、複数の動画を添付するにはこちらをご利用ください</p>
+										<div ng-if="ctrl.option === 1">
+											<div class="prt-entryinputboxlist__td">
+												<div class="prt-entryinputboxlist__input">
+													<input  type="text" placeholder="https://" name="urlVideo" ng-model="ctrl.videoUrl" ng-blur="ctrl.validate()"/>
+												</div>
+												<p class="prt-entrysheet__formlist__td__row--alert" ng-show="ctrl.invalidVideoUrl">※有効なURLを入力してください。</p>
+											</div>
+										</div>
+
+										<div style="width: 210px; height: 14px; margin: 12px 300px 10px 7px; font-family: HiraginoSans-W3; font-size: 14px; font-weight: normal; font-stretch: normal; font-style: normal; line-height: normal; letter-spacing: normal; text-align: center; color: #06ade0;">
+											<a style="text-decoration: underline" href="javascript:void(0)" ng-click="ctrl.openModalVideoSetting()">ファイル転送サービスご利用方法</a>
+										</div>
+									</div>
+								</li>
+								<li class="prt-entrysheet__formlist__item" ng-if="ctrl.jobDetail.freeQuestion1">
+									<div class="prt-entrysheet__formlist__th">
+										<p class="prt-entrysheet__formlist__h required">{{ctrl.jobDetail.freeQuestion1}}<span class="prt-entrysheet__formlist__required">必須</span></p>
+									</div>
+									<div class="prt-entrysheet__formlist__td">
+										<div class="prt-entrysheet__formlist__td__row">
+											<div class="prt-entrysheet__formlist__inputtext">
+												<textarea  ng-blur="ctrl.validate()" ng-model = "ctrl.recommend.freeAnswer1" name="other1" cols="30" rows="3" maxlength="1000"></textarea>
+											</div>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="ctrl.freeAnswer1IsEmpty">
+											<span class="prt-entrysheet__formlist__td__row--alert">※エントリーの設問に回答してください</span>
+										</div>
+									</div>
+								</li>
+								<li class="prt-entrysheet__formlist__item" ng-if="ctrl.jobDetail.freeQuestion2">
+									<div class="prt-entrysheet__formlist__th">
+										<p class="prt-entrysheet__formlist__h required">{{ctrl.jobDetail.freeQuestion2}}<span class="prt-entrysheet__formlist__required">必須</span></p>
+									</div>
+									<div class="prt-entrysheet__formlist__td">
+										<div class="prt-entrysheet__formlist__td__row">
+											<div class="prt-entrysheet__formlist__inputtext">
+												<textarea  ng-blur="ctrl.validate()" ng-model = "ctrl.recommend.freeAnswer2" name="other2" cols="30" rows="3" maxlength="1000"></textarea>
+											</div>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="ctrl.freeAnswer2IsEmpty">
+											<span class="prt-entrysheet__formlist__td__row--alert">※エントリーの設問に回答してください</span>
+										</div>
+									</div>
+								</li>
+								<li class="prt-entrysheet__formlist__item" ng-if="ctrl.jobDetail.freeQuestion3">
+									<div class="prt-entrysheet__formlist__th">
+										<p class="prt-entrysheet__formlist__h required">{{ctrl.jobDetail.freeQuestion3}}<span class="prt-entrysheet__formlist__required">必須</span></p>
+									</div>
+									<div class="prt-entrysheet__formlist__td">
+										<div class="prt-entrysheet__formlist__td__row">
+											<div class="prt-entrysheet__formlist__inputtext">
+												<textarea  ng-blur="ctrl.validate()" ng-model = "ctrl.recommend.freeAnswer3" name="other3" cols="30" rows="3" maxlength="1000"></textarea>
+											</div>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="ctrl.freeAnswer3IsEmpty">
+											<span class="prt-entrysheet__formlist__td__row--alert">※エントリーの設問に回答してください</span>
+										</div>
+									</div>
+								</li>
+								<li class="prt-entrysheet__formlist__item" ng-if="ctrl.jobDetail.freeQuestion4">
+									<div class="prt-entrysheet__formlist__th">
+										<p class="prt-entrysheet__formlist__h required">{{ctrl.jobDetail.freeQuestion4}}<span class="prt-entrysheet__formlist__required">必須</span></p>
+									</div>
+									<div class="prt-entrysheet__formlist__td">
+										<div class="prt-entrysheet__formlist__td__row">
+											<div class="prt-entrysheet__formlist__inputtext" >
+												<textarea  ng-blur="ctrl.validate()" ng-model = "ctrl.recommend.freeAnswer4" name="other4" cols="30" rows="3" maxlength="1000"></textarea>
+											</div>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="ctrl.freeAnswer4IsEmpty">
+											<span class="prt-entrysheet__formlist__td__row--alert">※エントリーの設問に回答してください</span>
+										</div>
+									</div>
+								</li>
+								<li class="prt-entrysheet__formlist__item" ng-if="ctrl.jobDetail.freeQuestion5">
+									<div class="prt-entrysheet__formlist__th">
+										<p class="prt-entrysheet__formlist__h required">{{ctrl.jobDetail.freeQuestion5}}<span class="prt-entrysheet__formlist__required">必須</span></p>
+									</div>
+									<div class="prt-entrysheet__formlist__td">
+										<div class="prt-entrysheet__formlist__td__row">
+											<div class="prt-entrysheet__formlist__inputtext" >
+												<textarea  ng-blur="ctrl.validate()" ng-model = "ctrl.recommend.freeAnswer5" name="other5" cols="30" rows="3" maxlength="1000"></textarea>
+											</div>
+										</div>
+										<div class="prt-entrysheet__formlist__td__row" ng-if="ctrl.freeAnswer5IsEmpty">
+											<span class="prt-entrysheet__formlist__td__row--alert">※エントリーの設問に回答してください</span>
+										</div>
+									</div>
+								</li>
+							</ul>
+						</div>
+
+						<p ng-if="ctrl.validateForm" class="prt-entrysheet__btn"><a href="javascript:void(0)" ng-click="ctrl.confirm()">確認画面へ</a></p>
+						<p ng-if="!ctrl.validateForm" class="prt-entrysheet__btn prt-entrysheet__btn--disabled"><a>確認画面へ</a></p>
+					</div>
+				</div><!-- .area-modal -->
+			<!-- ここまで提案シート -->
+
+			<!-- ここから提案シート確認 -->
+				<div class="area-modal" ng-if = "ctrl.isConfirming">
+					<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+
+					<div class="prt-entrysheet">
+						<p class="prt-entrysheet__h">提案シート 確認画面</p>
+						<p class="prt-entrysheet__red">まだ完了していません。<br />この内容で提案します。よろしいですか？</p>
+
+						<div class="prt-entrysheet__head">
+							<div class="prt-entrysheet__thumb usrimg_s" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}')"></div>
+							<div class="prt-entrysheet__content">
+								<p class="prt-entrysheet__offername">{{ctrl.jobDetail.jobName}}</p>
+								<ul class="prt-entrysheet__selectlist">
+									<li class="prt-entrysheet__selectlist__item">
+										ジャンル：<span>{{ctrl.offerTypeValues[ctrl.jobDetail.offerType]}}</span>
+									</li>
+									<li class="prt-entrysheet__selectlist__item">
+										エリア：<span>{{ctrl.getWorkPrefectures(ctrl.jobDetail.workPrefectureId)}}</span>
+									</li>
+									<li class="prt-entrysheet__selectlist__item">
+										締め切り：<span>{{ctrl.jobDetail.recruitmentEndDatetime}}</span>
+									</li>
+								</ul>
+							</div>
+						</div>
+
+						<div class="check-cast">
+							<ul class="check-cast__table">
+								<li class="check-cast__th">キャスト名</li>
+								<li class="check-cast__td">{{ctrl.castDetail.name}}</li>
+								<li class="check-cast__th">プロフィール画像</li>
+								<li class="check-cast__td"><p class="prt-entrysheet__production-profile__pic" style="background-image: url('{{ctrl.changeUrlImageToIcon(ctrl.castDetail.bmsImageHash1)}}')"></p></li>
+								<li class="check-cast__th">キャッチコピー</li>
+								<li class="check-cast__td">{{ctrl.castDetail.catchCopy}}</li>
+								<li class="check-cast__th">所属プロダクション</li>
+								<li class="check-cast__td check-cast__td--flex">
+									<div ng-if="ctrl.clientDetail.icon != null">
+									<!--<p style="width: 60px;height: 60px;margin-right: .8rem; background-image: url('{{ctrl.clientDetail.icon}}')"></p>-->
+										<img ng-if="ctrl.logo.castGenreImage != null" src="/uploaded/castlist/{{ctrl.logo.tagCastListId}}/{{ctrl.logo.castGenreImage}}" style="width: 60px;height: 60px;margin-right: .8rem;" alt="" />
+									</div>
+									<p ng-if="ctrl.clientDetail.icon == null" class="prt-entrysheet__production-profile__prod-img"></p>
+									<p ng-if="ctrl.logo.castGenreImage != null" class="prt-entrysheet__production-profile__prod-text"><a href="javascript:void(0)" ng-click="ctrl.profile(ctrl.logo.urlCode)" >{{ctrl.castDetail.productionName}}</a></p>
+									<p ng-if="ctrl.logo.castGenreImage == null" class="prt-entrysheet__production-profile__prod-text"><a style="color: #0b0b0b">{{ctrl.castDetail.productionName}}</a></p>
+								</li>
+							</ul>
+							<ul class="check-cast__table">
+								<li class="check-cast__th">キャスト紹介文</li>
+								<li class="check-cast__td">
+									<p class="check-cast__td__text" style="white-space: pre-wrap">{{ctrl.recommend.introduction}}</p>
+								</li>
+							</ul>
+						</div>
+
+						<div class="check-conditions">
+							<p class="check-conditions__title" ng-if="ctrl.recommend.workEndDate || ctrl.recommend.workStartDate">出演日</p>
+							<div class="check-conditions__table" ng-if="ctrl.recommend.workStartDate">
+								<div class="check-conditions__th">開始日</div>
+								<div class="check-conditions__td"><a>{{ctrl.recommend.workStartDate | date: yyyy/MM/dd }} {{ctrl.recommend.workStartTimeHour}} : {{ctrl.min[ctrl.recommend.workStartTimeMin]}}</a></div>
+							</div>
+							<div class="check-conditions__table" ng-if="ctrl.recommend.workEndDate">
+								<div class="check-conditions__th">終了日</div>
+								<div class="check-conditions__td"><a>{{ctrl.recommend.workEndDate | date: yyyy/MM/dd }} {{ctrl.recommend.workEndTimeHour}} : {{ctrl.min[ctrl.recommend.workEndTimeMin]}}</a></div>
+							</div>
+							<div class="check-conditions__table" ng-if="ctrl.recommend.workEndDate || ctrl.recommend.workStartDate">
+								<div class="check-conditions__th">コメント</div>
+								<div class="check-conditions__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.workTimeComment}}</div>
+							</div>
+							<p class="check-conditions__title" ng-if = "ctrl.recommend.contractEndTime || ctrl.recommend.contractStartTime">契約期間</p>
+							<div class="check-conditions__table" ng-if="ctrl.recommend.contractStartTime">
+								<div class="check-conditions__th">開始日</div>
+								<div class="check-conditions__td">{{ctrl.recommend.contractStartTime | date: yyyy/MM/dd}}</div>
+							</div>
+							<div class="check-conditions__table" ng-if="ctrl.recommend.contractEndTime">
+								<div class="check-conditions__th">終了日</div>
+								<div class="check-conditions__td">{{ctrl.recommend.contractEndTime | date: yyyy/MM/dd}}</div>
+							</div>
+							<div class="check-conditions__table" ng-if = "ctrl.recommend.contractEndTime || ctrl.recommend.contractStartTime">
+								<div class="check-conditions__th">コメント</div>
+								<div class="check-conditions__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.contractComment}}</div>
+							</div>
+							<p class="check-conditions__title" ng-if="ctrl.recommend.appearanceFee">希望報酬</p>
+							<div class="check-conditions__table" ng-if="ctrl.recommend.appearanceFee">
+								<div class="check-conditions__th">金額</div>
+								<div class="check-conditions__td">{{ctrl.recommend.appearanceFee}} 円〜</div>
+							</div>
+							<div class="check-conditions__table" ng-if="ctrl.recommend.appearanceFee">
+								<div class="check-conditions__th">コメント</div>
+								<div class="check-conditions__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.appearanceFeeComment}}</div>
+							</div>
+							<p class="check-conditions__title" ng-if="ctrl.recommend.otherComment">その他（留意事項など）</p>
+							<div class="check-conditions__table" ng-if="ctrl.recommend.otherComment">
+								<div class="check-conditions__th">コメント</div>
+								<div class="check-conditions__td"><a style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.otherComment}}</a></div>
+							</div>
+						</div>
+
+						<div class="check-other" ng-if="ctrl.jobDetail.picture1Caption || ctrl.jobDetail.picture2Caption || ctrl.jobDetail.movieCaption">
+							<div class="check-other__table" ng-if="ctrl.jobDetail.picture1Caption">
+								<div class="check-other__th">{{ctrl.jobDetail.picture1Caption}}<span>(5MB以下)</span></div>
+								<div class="check-other__td">
+									<img src="{{ctrl.recommend.image1.preview}}" alt="" />
+								</div>
+							</div>
+							<div class="check-other__table" ng-if="ctrl.jobDetail.picture2Caption">
+								<div class="check-other__th">{{ctrl.jobDetail.picture2Caption}}<span>(5MB以下)</span></div>
+								<div class="check-other__td">
+									<img src="{{ctrl.recommend.image2.preview}}" alt="" />
+								</div>
+							</div>
+							<div class="check-other__table" ng-if="ctrl.jobDetail.movieCaption">
+								<div class="check-other__th">{{ctrl.jobDetail.movieCaption}}</div>
+								<div class="check-other__td" ng-if="ctrl.recommend.movie.name"><span class="check-other__td__movie">{{ctrl.recommend.movie.name}}</span></div>
+								<div class="check-other__td" ng-if="ctrl.videoUrl"><span class="check-other__td__movie">{{ctrl.videoUrl}}</span></div>
+							</div>
+						</div>
+
+						<div class="check-other" ng-if="ctrl.jobDetail.freeQuestion1 || ctrl.jobDetail.freeQuestion2 || ctrl.jobDetail.freeQuestion3 || ctrl.jobDetail.freeQuestion4 || ctrl.jobDetail.freeQuestion5">
+							<div class="check-other__table" ng-if="ctrl.jobDetail.freeQuestion1">
+								<div class="check-other__th">{{ctrl.jobDetail.freeQuestion1}}</div>
+								<div class="check-other__td">{{ctrl.recommend.freeAnswer1}}</div>
+							</div>
+							<div class="check-other__table" ng-if="ctrl.jobDetail.freeQuestion2">
+								<div class="check-other__th">{{ctrl.jobDetail.freeQuestion2}}</div>
+								<div class="check-other__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.freeAnswer2}}</div>
+							</div>
+							<div class="check-other__table" ng-if="ctrl.jobDetail.freeQuestion3">
+								<div class="check-other__th">{{ctrl.jobDetail.freeQuestion3}}</div>
+								<div class="check-other__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.freeAnswer3}}</div>
+							</div>
+							<div class="check-other__table" ng-if="ctrl.jobDetail.freeQuestion4">
+								<div class="check-other__th">{{ctrl.jobDetail.freeQuestion4}}</div>
+								<div class="check-other__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.freeAnswer4}}</div>
+							</div>
+							<div class="check-other__table" ng-if="ctrl.jobDetail.freeQuestion5">
+								<div class="check-other__th">{{ctrl.jobDetail.freeQuestion5}}</div>
+								<div class="check-other__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.freeAnswer5}}</div>
+							</div>
+						</div>
+
+						<div class="prt-entrysheet__footer">
+							<p class="prt-entrysheet__btn--white"><a href="javascript:void(0)" ng-click="ctrl.back()">修正する</a></p>
+							<p class="prt-entrysheet__btn"><a href="javascript:void(0)" ng-click="ctrl.sendCastRecommend()">提案する</a></p>
+						</div>
+					</div>
+				</div><!-- .area-modal -->
+			<!-- ここまで提案シート確認 -->
+			</script>
+		</th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

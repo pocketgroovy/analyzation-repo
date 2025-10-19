@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="add_fee_modal">
+<style>
+/* body { font-family: "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "メイリオ", Meiryo, Osaka, "ＭＳ Ｐゴシック", "MS PGothic", sans-serif; font-size: 14px; line-height: 140%; color: #333; } */
+
+.settlement-modal-top-wrap { border-bottom: dashed 1px #DDDDDD; padding-bottom: 20px; }
+.settlement-modal-top-wrap .title { font-size: 14px; font-weight: bold; margin-bottom: 10px; }
+.settlement-modal-top-wrap .id { font-size: 12px; }
+.settlement-modal-top-wrap .id span { font-weight: bold; color: #999; }
+
+.settlement-modal-cast-data { padding: 20px 0; overflow: hidden; }
+.settlement-modal-cast-data .img-wrap { width: 80px; float: left; }
+.settlement-modal-cast-data .img-wrap img { display: block; width: 100%; }
+.settlement-modal-cast-data .data { padding-left: 100px; }
+.settlement-modal-cast-data .data .name, .settlement-modal-cast-data .data .code { font-size: 14px; margin-bottom: 5px; }
+.settlement-modal-cast-data .data .name span, .settlement-modal-cast-data .data .code span { font-weight: bold; color: #999; }
+.settlement-modal-cast-data .data .red { font-size: 14px; font-weight: bold; color: #DE5E59; margin-top: 15px; }
+.settlement-modal-cast-data.no-cast-img .data { padding-left: 0; }
+.settlement-modal-cast-data.no-cast-img .data .name, .settlement-modal-cast-data.no-cast-img .data .code { font-size: 14px; margin-bottom: 5px; }
+.settlement-modal-cast-data.no-cast-img .data .name span, .settlement-modal-cast-data.no-cast-img .data .code span { font-weight: bold; color: #999; }
+
+.increase-wrap-top { border: solid 1px #ddd; padding: 20px; overflow: hidden; display: table; width: 100%; box-sizing: border-box; }
+.increase-wrap-top .title { width: 100px; display: table-cell; vertical-align: middle; font-weight: bold; }
+.increase-wrap-top .form-wrapper { width: 290px; display: table-cell; vertical-align: middle; }
+.increase-wrap-top .yen-wrapper { display: table-cell; vertical-align: bottom; }
+.increase-wrap-top .text-wrapper { display: table-cell; vertical-align: middle; padding-left: 30px; font-size: 12px; }
+
+.increase-wrap-bottom { border: solid 1px #ddd; border-top: none; padding: 20px; overflow: hidden; display: table; width: 100%; box-sizing: border-box; }
+.increase-wrap-bottom .title { width: 100px; display: table-cell; vertical-align: middle; font-weight: bold; }
+.increase-wrap-bottom .form-wrapper textarea { width: 100%; }
+
+.increase-wrap-first { border: solid 1px #ddd; border-bottom: none; padding: 20px; overflow: hidden; display: table; width: 100%; box-sizing: border-box; color: #48485a; font-family: HiraginoSans-W4}
+.increase-wrap-first .title { width: 100px; display: table-cell; vertical-align: middle; font-weight: bold; }
+.increase-wrap-first .form-wrapper textarea { width: 100%; }
+
+.table-modal-increase { box-sizing: border-box; margin-bottom: 20px; width: 100%; }
+.table-modal-increase th { border: solid 1px #ddd; font-size: 14px; padding: 14px 20px; width: 50%; background-color: #fafbfc; text-align: left; font-weight: normal; vertical-align: top; }
+.table-modal-increase th .icon-link { color: #14BBB9; }
+.table-modal-increase th .icon-link:hover { opacity: 0.8; }
+.table-modal-increase th.th-goukei { background-color: #c84466; color: #fff; }
+.table-modal-increase td { border: solid 1px #ddd; font-size: 14px; padding: 14px 20px; width: 50%; text-align: right; }
+.table-modal-increase td.td-goukei { background-color: #fee5e5; color: #DE5E59; font-weight: bold; }
+
+.settlement-modal-bottom-message { background-color: #FFE5E5; text-align: center; margin-top: 20px; }
+.settlement-modal-bottom-message p { font-size: 14px; font-weight: bold; padding: 24px; color: #DE5E59; }
+
+.form-control { background: #f9f9f9; border-radius: 2px; åbox-sizing: border-box; box-shadow: none; display: block; width: 100%; height: 34px; padding: 6px 12px; font-size: 14px; line-height: 1.42857143; color: #555; background-image: none; border: 1px solid #ccc; border-radius: 4px; -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075); box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075); -webkit-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s; transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s; }
+
+.form-control-textarea { background: #f9f9f9; box-sizing: border-box; border-radius: 2px; åbox-sizing: border-box; box-shadow: none; display: block; width: 100%; padding: 6px 12px; font-size: 14px; line-height: 1.42857143; color: #555; background-image: none; border: 1px solid #ccc; border-radius: 4px; -webkit-box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075); box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.075); -webkit-transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s; transition: border-color ease-in-out .15s,box-shadow ease-in-out .15s; }
+.radio-text { margin: 5px 26px 0 15px }
+.increase-type-input:focus {
+  box-shadow: none;
+}
+</style>
+<script type="text/ng-template" id="add_fee_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header">報酬の増額をする</div>
+    <section class="modal-body">
+  <div class="settlement-modal-top-wrap">
+    <div class="title">{{::ctrl.subscriber.job.jobName}}</div>
+    <div class="id"><span>案件ID：</span>{{::ctrl.subscriber.job.jobToken}}</div>
+  </div>
+  <!-- /.settlement-modal-top-wrap -->
+
+
+  <div class="settlement-modal-cast-data">
+    <div class="img-wrap">
+      <img ng-if="ctrl.message.imagePath" ng-src="{{ctrl.message.imagePath}}" />
+      <img ng-if="!ctrl.message.imagePath" src="/images/no-image.png" />
+    </div>
+    <div class="data">
+      <div class="name"><span>キャスト名：</span>{{::ctrl.message.subscriberNickname}}</div>
+      <div class="code"><span>プロフィールコード：</span>{{::ctrl.message.profileCode}}</div>
+      <div class="red">案件登録時のキャスト1人あたりの報酬（ギャラ）: {{::ctrl.subscriber.job.appearanceFee | number}}円</div>
+    </div>
+  </div>
+  <!-- /.settlement-modal-cast-data -->
+
+  <div class="increase-wrap-first">
+    <div class="title">増額区分</div>
+    <div class="form-wrapper">
+      <div style="display:flex; width:250px; margin-left: 6px;">
+          <input class="increase-type-input" type="radio" style="transform: scale(1.5)" name="increaseType" id="increaseType1" ng-model="ctrl.increaseType" ng-value="1" ng-checked="ctrl.increaseType != 2"><label for="increaseType1" class="radio-text" style="cursor: pointer;">報酬の増額</label>
+          <input class="increase-type-input" type="radio" style="transform: scale(1.5)" name="increaseType" id="increaseType2" ng-model="ctrl.increaseType" ng-value="2" ng-checked="ctrl.increaseType == 2"/><label for="increaseType2" class="radio-text" style="cursor: pointer;">実費増額</label>
+      </div>
+    </div>
+  </div>
+  <div class="increase-wrap-top" style="padding: 19px 0 17px 20px;">
+    <div class="title">増額報酬</div>
+    <div class="form-wrapper">
+      <div style="display:inline-block;width:250px;">
+        <input class="form-control minHeight ng-pristine ng-valid ng-touched" type="text" ng-model="ctrl.subscriber.addFee" ng-init="ctrl.subscriber.addFee = ''" required="" ng-pattern="/^[0-9]+$/"/>
+        <p style="margin: 7px 0 0 0; color: #dc5851;" ng-show="ctrl.increaseType == 2">※実費増額は税込で入力してください。</p>
+      </div>
+    </div>
+    <div class="yen-wrapper" style="display: flex">
+      <p style="margin: 18px 0 0 0">円</p>
+    </div>
+    <div class="text-wrapper">
+      <p style="margin:0">※入力する金額は「増額後の総額」ではなく「増額分の金額のみ」</p>
+      <p style="margin:0">※金額のカンマ（,）入力不要</p>
+      <p style="margin: 7px 0 0 0;" ng-show="ctrl.increaseType == 2">&nbsp;</p>
+    </div>
+  </div>
+  <!-- /.increase-wrap-top -->
+  <div class="increase-wrap-bottom">
+    <div class="title">増額条件</div>
+    <div class="form-wrapper">
+      <textarea class="form-control-textarea ng-pristine ng-valid ng-touched" name="increaseCondition" rows="4" ng-model="ctrl.subscriber.increaseCondition" ng-init="ctrl.subscriber.increaseCondition = ''"></textarea>
+      <p style="margin-top: 10px;font-size:12px;">（例）交通費分の増額を致します</p>
+    </div>
+  </div>
+  <!-- /.increase-wrap-bottom -->
+
+
+  <div class="settlement-modal-bottom-message">
+    <p>キャストが拒否した場合はこちらの決済は無効となります。</p>
+  </div>
+  <!-- /.settlement-modal-bottom-message -->
+
+    </section>
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-disabled="forms.form.$invalid || ctrl.paymentFlag || !ctrl.increaseType" bootstrap-confirm="ctrl.save()"
+                confirm-header="増額します"
+                confirm-message="報酬を増額します。よろしいですか？" >
+            <span class="add-on entypo-upload-cloud icon-l"></span> 保存
+        </a>
+        <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+                confirm-header="キャンセル"
+                confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+        </a>
+    </div>
+</form>
+</script>
+</div>
+</body>
+</html>

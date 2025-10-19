@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="decision_modal">
+			<script type="text/ng-template" id="subscriber_decision_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">判定</div>
+					<div class="lead-block" style="font-weight:bolder;background-color:#FFFAD9;text-align:center;margin-bottom:20px;border-bottom:solid 1px #ddd;padding:10px">
+						<p style="margin-top:5px;">応募者を判定します。「合格」「不合格」「検討中」の中からステータスを選んで下さい。</p>
+					</div>
+					<section class="modal-body form">
+						<section style="border-bottom:1px solid #dedede;">
+							<div style="text-align:center;">
+								<p>
+									<img ng-if="ctrl.subscriber.imagePath" class="img-in-list-client" ng-src="{{ctrl.changeUrlImageToIcon(ctrl.subscriber.imagePath)}}" alt="" />
+									<img ng-if="!ctrl.subscriber.imagePath" src="/images/no-image.png" class="img-in-list-large" />
+								</p>
+								<p>{{ctrl.subscriber.nickname}}</p>
+							</div>
+						</section>
+						<section style="border-bottom: none;">
+							<div>
+								<p style="text-align:center;">応募者を判定します。「合格」「不合格」「検討中」の中からステータスを選んで下さい。</p>
+							</div>
+						</section>
+						<section style="width:240px;margin:0 auto;border-bottom: none;">
+							<div style="width:240px;padding-top:0;">
+								<bootstrap-select class="btn-pink jobstatus-change-select" ng-model="ctrl.subscriber.subscriberStatus" ng-change="ctrl.change()" bootstrap-select-options="ctrl.subscriberStatus" ng-init="ctrl.subscriber.subscriberStatus = '2'" />
+							</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()" confirm-header="合否判定" confirm-message="{{ctrl.confirmMessage}}" >
+							<span class="add-on entypo-upload-cloud icon-l"></span> 登録
+						</a>
+						<a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()" confirm-header="合否判定" confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

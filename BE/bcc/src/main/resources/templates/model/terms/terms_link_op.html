@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+    <th:block th:include="model/common/head_new :: head_new"/>
+    <script type="text/javascript" src="https://www.googleadservices.com/pagead/conversion_async.js"></script>
+    <script th:src="@{/js/model/resource/open-provider-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+</head>
+<body ng-controller='TermsLinkController as ctrl'
+      th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\','+${oAuth2User}+',\''+${systemId}+'\','+${isLinkAvailableCast}+')'">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Yahoo Code  -->
+<script type="text/javascript">
+    yahoo_snippet_vars = function () {
+        var w = window;
+        w.yahoo_conversion_id = 1000400808;
+        w.yahoo_conversion_label = "gchoCOHV3HMQkfjHkQM";
+        w.yahoo_conversion_value = 0;
+        w.yahoo_remarketing_only = false;
+    }
+    yahoo_report_conversion = function () {
+        yahoo_snippet_vars();
+        window.yahoo_conversion_format = "3";
+        window.yahoo_is_call = true;
+        var opt = new Object();
+        var conv_handler = window['yahoo_trackConversion'];
+        if (typeof (conv_handler) == 'function') {
+            conv_handler(opt);
+        }
+    }
+</script>
+
+<style>
+    input[id="check"] + label {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border: 2px solid #bcbcbc;
+        border-radius: 2px;
+        cursor: pointer;
+    }
+
+    input[id="check"]:checked + label:after {
+        position: relative;
+        top: -4px;
+        left: 2px;
+        content: '\2714';
+        font-size: 14px;
+    }
+
+    input[id="check"] {
+        display: none;
+    }
+
+    .area-footer__transparent__client a {
+        margin-left:  8px;
+        margin-right: 8px;
+        border-bottom: 1px solid #fff;
+    }
+
+
+</style>
+<script type="text/javascript"
+        src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js">
+</script>
+
+<div class="area-wrap login">
+    <div style="color: #0b0b0b; text-align: center">
+        <ul class="backimg-frame">
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+        <div class="login-box" style="max-width: 328px; margin: auto">
+            <div class="login-head" style="padding-top : 50px;padding-bottom: 1.5rem">
+                <a th:href="@{/cast}"><img src="../images/model/cast_logo_white_24.png"/></a>
+            </div>
+
+            <div class="area-wrap" style=" background-color: #fff ;">
+
+                <div class="link-op-flow padding-oidc-info"></div><!-- regi-pro-flow -->
+                <div class="padding-oidc-info"
+                     style="font-size: 16px;color: #000;text-align: center;font-weight: bold; margin-bottom: 8px">
+                    連携登録のご案内
+                </div>
+                <div class="padding-oidc-info"
+                     style="color: #000;text-align: left; font-size: 12px; line-height: 1.5;  letter-spacing: normal;  color: #000;">
+                    <p style="color: #0b0b0b;">
+                        ［{{ctrl.textSys}}のアカウントをお持ちの方］は現在{{ctrl.textSys}}でご利用中のID / パスワードでクラウドキャスティングにログインできるようになります。</p>
+                    <p style="color: #0b0b0b;">アカウント連携にあたり、初回ログイン時にプロフィールを登録していただく必要がございますので、お手続きをお願いいたします。</p>
+                </div>
+
+                <div style="height: auto;color: #000;text-align: center;font-weight: bold; margin-bottom: 8px; font-size: 12px; margin-top: 10px; margin-left: 20px; margin-right: 20px;">
+                    {{ctrl.textSys}}でご登録された下記の内容が反映されます
+                </div>
+
+                <div class="oidc-information padding-oidc-info"
+                     style="padding-right: 16px ; padding-left: 14px; margin-bottom: 25px; padding-bottom: 8px; padding-top: 8px;">
+                    <div class="login-login" style="display: flex">
+                        <div class="text-oidc-info title-oidc-info ">
+                            <span class="">メールアドレス</span>
+                        </div>
+                        <div class="div-oidc-info">
+                            <span class="regi-pro-inputs__h">{{ctrl.oAuth2User.email}}</span>
+                        </div>
+                    </div><!-- regi-pro-inputs__row -->
+                    <div style="display: flex" ng-if="ctrl.oAuth2User.lastName || ctrl.oAuth2User.firstName">
+                        <div class="text-oidc-info title-oidc-info">
+                            <span>氏名(漢字)</span>
+                        </div>
+                        <div class="text-oidc-info div-oidc-info" ng-if="ctrl.oAuth2User.lastName || ctrl.oAuth2User.firstName">
+                            <span class="regi-pro-inputs__h">{{ctrl.oAuth2User.lastName}}{{ctrl.oAuth2User.firstName}}</span>
+                        </div>
+                    </div><!-- regi-pro-inputs__row -->
+                    <div style="display: flex" ng-if="ctrl.oAuth2User.lastNameKana || ctrl.oAuth2User.firstNameKana">
+                        <div class="text-oidc-info title-oidc-info">
+                            <span>氏名(カナ)</span>
+                        </div>
+                        <div class="text-oidc-info div-oidc-info">
+                            <span class="regi-pro-inputs__h">{{ctrl.oAuth2User.lastNameKana}}{{ctrl.oAuth2User.firstNameKana}}</span>
+                        </div>
+                    </div><!-- regi-pro-inputs__row -->
+                    <div style="display: flex" ng-if="ctrl.oAuth2User.zip || ctrl.oAuth2User.preference || ctrl.oAuth2User.userAddress">
+                        <div class="text-oidc-info title-oidc-info">
+                            <span>住所</span>
+                        </div>
+                        <div style="display: grid;width: 158px" class="text-oidc-info">
+                            <span class="regi-pro-inputs__h">{{ctrl.oAuth2User.zip}}</span>
+                            <span class="regi-pro-inputs__h">{{ctrl.prefectureValue[ctrl.oAuth2User.preference]}}</span>
+                            <span class="regi-pro-inputs__h">{{ctrl.oAuth2User.userAddress}}</span>
+                        </div>
+                    </div><!-- regi-pro-inputs__row -->
+                    <div style="display: flex" ng-if="ctrl.oAuth2User.tel">
+                        <div class="text-oidc-info title-oidc-info">
+                            <span>電話番号</span>
+                        </div>
+                        <div class="text-oidc-info div-oidc-info">
+                            <span class="regi-pro-inputs__h">{{ctrl.oAuth2User.tel}}</span>
+                        </div>
+                    </div><!-- regi-pro-inputs__row -->
+                    <div style="display: flex" ng-if="ctrl.oAuth2User.birthYear || ctrl.oAuth2User.birthMonth">
+                        <div class="text-oidc-info title-oidc-info">
+                            <span>生年月日</span>
+                        </div>
+                        <div class="text-oidc-info div-oidc-info">
+                            <span class="regi-pro-inputs__h">{{ctrl.oAuth2User.birthYear}}年{{ctrl.oAuth2User.birthMonth}}月{{ctrl.oAuth2User.birthDay}}日</span>
+                        </div>
+                    </div><!-- regi-pro-inputs__row -->
+                    <div style="display: flex" ng-if="ctrl.oAuth2User.age">
+                        <div class="text-oidc-info title-oidc-info">
+                            <span>年齢</span>
+                        </div>
+                        <div class="text-oidc-info div-oidc-info">
+                            <span class="regi-pro-inputs__h">{{ctrl.oAuth2User.age}}歳</span>
+                        </div>
+                    </div><!-- regi-pro-inputs__row -->
+
+                </div>
+                <div class="padding-oidc-info"
+                     style="height: 120px;color: #000;text-align: left; font-size: 12px; line-height: 1.5;  letter-spacing: normal;  color: #000;">
+                    <p style="color: #0b0b0b;">クラウドキャスティングはお客様の同意に基づき、クラウドキャスティングの活動履歴データをアカウントを連携したサービスに提供します。提供先は当該データをお客様へのサービス提供、サービスの改善や企画開発、お客様のニーズに合わせたコンテンツの提供や広告の配信、調査分析などの目的で利用します。</p>
+                </div>
+                <div class="padding-oidc-info">
+                    <input type="checkbox" id="check" ng-model="ctrl.checked"><!-- 숨겨진 checkbox -->
+                    <label  style="float: left" for="check"></label>
+                    <p style=" display: flex; font-size: 12px ;padding-left: 10px;">
+                        <a href="https://guide.cloudcasting.jp/terms/" target="_blank" style="text-decoration: underline; color: #0000ee">利用規約</a>に同意</p>
+                </div>
+                <div class="link-op-term padding-oidc-info" style="margin-top: 25px;">
+                    <input class="btn_orange" type="button" value="同意して登録する"
+                           style="  width: 288px;  height: 62px;  padding: 21px 75px 20px 77px;  background-image: linear-gradient(258deg, #fcc85b, #fb9943 2%);"
+                           ng-if="!ctrl.isError"
+                           ng-click="ctrl.link(ctrl.isLinkAvailableCast)"/>
+                    <!--                    <input class="btn_orange" type="button" value="同意しない"-->
+                    <!--                           ng-click="ctrl.back(ctrl.isLinkAvailableCast)"/>-->
+                </div>
+            </div>
+        </div>
+        <p style="font-size: 12px; margin-top: 24px">
+
+            <a ng-if="ctrl.systemId == 384" target="_self" href="/cast/cocreco/login-form" style="border-bottom: 1px solid white; color: white"> すでにアカウントをお持ちの方はこちら</a>
+            <a ng-if="ctrl.systemId == 171" target="_self" href="/cast/withlab/login-form" style="border-bottom: 1px solid white; color: white"> すでにアカウントをお持ちの方はこちら</a>
+        </p>
+    </div>
+
+    <footer style="text-align: center; color: white" class="area-footer" th:insert="model/common/footer :: footer('connect')"></footer>
+
+</div><!-- area-all -->
+
+
+<script type="text/javascript"
+        src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+<script type="text/javascript">
+    // <![CDATA[
+    //画面読み込み時のローディング画像
+    $(window).load(function () {
+        $('#loading-block').fadeOut(200);
+    });
+    // ]]>
+</script>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0"
+            marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>
+

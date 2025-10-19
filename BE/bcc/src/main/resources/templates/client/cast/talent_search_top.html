@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:th="http://www.thymeleaf.org"
+    xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+    layout:decorate="~{common/layout}"
+    th:with="usertype='client', active='cast'">
+<body ng-controller='TalentSearchController as ctrl' th:attr="ng-init='ctrl.init('+${page}+');'">
+    <article layout:fragment="contents" class="main" id="layout">
+
+      <th:block th:include="client/common/login-header"></th:block>
+
+      <th:block th:replace="client/cast/search/search_navi :: search_navi('talent')"></th:block>
+
+        <div class="search-block">
+
+          <th:block th:replace="client/cast/search/caption :: caption('talent')"></th:block>
+
+          <form class="search-headbox" ng-submit="ctrl.searchByWord(ctrl.freeword)">
+            <input type="text" placeholder="タレント・著名人名など" ng-model="ctrl.freeword" /><a href="javascript:void(0)" class="search-headbox__btn" ng-click="ctrl.searchByWord(ctrl.freeword)">検索</a>
+            <div class="search-headbox__genre">
+              <p class="search-headbox__genre__h">ジャンル検索：</p>
+              <ul class="search-genrelist">
+                <li class="search-genrelist__item" ng-repeat="g in ctrl.genres">
+                  <a href="javascript:void(0)" ng-click="ctrl.searchByWord(g)">{{g}}</a>
+                </li>
+              </ul><!-- .search-genrelist -->
+            </div>
+          </form><!-- .search-headbox -->
+
+          <div class="search-contentbox" th:if="${hasSns}">
+            <div class="search-contentbox__inner">
+              <div class="search-contentbox__h">
+                <h2 class="search-contentbox__h__text">
+                  SNS急上昇のタレント・有名人
+                  <span class="search-contentbox__h__caption pc">WEB上で公開されている情報からタレントの活動内容や影響力を分析します。</span>
+                </h2>
+                <span class="search-contentbox__h__caption sp">WEB上で公開されている情報からタレントの活動内容や影響力を分析します。</span>
+              </div>
+              <ul class="search-snschart">
+                <li class="search-snschart__item">
+                  <p class="search-snschart__h wiki">wiki</p>
+                  <ul class="search-chartlist">
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">1. 春霞</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">2. AYUMI</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">3. 高倉絵理</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">4. MAAMI</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">5. 美咲</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                  </ul><!-- .search-chartlist -->
+                </li>
+                <li class="search-snschart__item">
+                  <p class="search-snschart__h act">出演予定数</p>
+                  <ul class="search-chartlist">
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">1. 南美沙</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">2. あかり</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">3. YU</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">4. A-Queen from バーレスク東京</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">5. LUV</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                  </ul><!-- .search-chartlist -->
+                </li>
+              </ul><!-- .search-snschart -->
+
+              <ul class="search-snschart">
+                <li class="search-snschart__item">
+                  <p class="search-snschart__h instagram">Instagram</p>
+                  <ul class="search-chartlist">
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">1. 春霞</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">2. AYUMI</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">3. 高倉絵理</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">4. MAAMI</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">5. 美咲</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                  </ul><!-- .search-chartlist -->
+                </li>
+                <li class="search-snschart__item">
+                  <p class="search-snschart__h twitter">Twitter</p>
+                  <ul class="search-chartlist">
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">1. 南美沙</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">2. あかり</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">3. YU</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">4. A-Queen from バーレスク東京</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                    <li class="search-chartlist__item">
+                      <div class="search-chartlist__title">5. LUV</div>
+                      <ul class="search-chartarrow">
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                        <li class="search-chartarrow__item"></li>
+                      </ul><!-- .search-chartarrow -->
+                    </li>
+                  </ul><!-- .search-chartlist -->
+                </li>
+              </ul><!-- .search-snschart -->
+            </div>
+          </div><!-- .search-contentbox -->
+
+          <div class="search-contentbox">
+            <div class="search-contentbox__inner">
+              <div class="search-contentbox__h">
+                <h2 class="search-contentbox__h__text">プロダクション特集</h2>
+              </div>
+               <th:block th:include="client/_renewal_201908/parts/productions :: productions"></th:block>
+            </div>
+          </div><!-- .search-contentbox -->
+          
+        </div><!-- search-block -->
+
+    </article>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

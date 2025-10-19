@@ -1,0 +1,64 @@
+<th:block th:fragment="confirm">
+<div class="area-contacthead" ng-if="ctrl.confirm" id="confirm_position">
+    <h2 class="area-contacthead__h">お問い合わせ 確認画面</h2>
+    <p class="area-contacthead__text">
+        下記情報を送信いたします。<br />
+        内容をご確認いただき、間違いがなければ【送信する】ボタンをクリックしてください。<br />
+        修正する場合は【修正する】ボタンをクリックして、前の画面で修正を行ってください。
+    </p>
+</div><!-- .area-contacthead -->
+
+<form class="area-contactform" ng-if="ctrl.confirm" name="photoCastingContactForm">
+    <div class="contact-formbox">
+        <ul class="contact-formlist">
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">貴社名</div>
+                <div class="contact-formlist__td">{{ctrl.contact.company}}</div>
+                <input type="hidden" name="company" value="{{ctrl.contact.company}}" />
+            </li>
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">担当者名</div>
+                <div class="contact-formlist__td">{{ctrl.contact.name}}</div>
+                <input type="hidden" name="name" value="{{ctrl.contact.name}}" />
+            </li>
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">電話番号</div>
+                <div class="contact-formlist__td">{{ctrl.contact.tel}}</div>
+                <input type="hidden" name="tel" value="{{ctrl.contact.tel}}" />
+            </li>
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">メールアドレス</div>
+                <div class="contact-formlist__td">{{ctrl.contact.email}}</div>
+                <input type="hidden" name="email" value="{{ctrl.contact.email}}" />
+            </li>
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">貴社URL</div>
+                <div class="contact-formlist__td">{{ctrl.contact.url}}</div>
+                <input type="hidden" name="email" value="{{ctrl.contact.url}}" />
+            </li>
+            <li class="contact-formlist__item">
+                <div class="contact-formlist__th required">希望用途</div>
+                <div class="contact-formlist__td">{{ctrl.label.contactType}}</div>
+                <input type="hidden" name="contactType" value="{{ctrl.contact.contactType}}" />
+            </li>
+            <li class="contact-formlist__item" style="border-bottom: 1px solid #ddd;">
+                <div class="contact-formlist__th required">内容詳細</div>
+                <div class="contact-formlist__td pre-wrap">{{ctrl.contact.etc}}</div>
+                <input type="hidden" name="etc" value="{{ctrl.contact.etc}}" />
+            </li>
+
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+
+        </ul><!-- .contact-formlist -->
+    </div><!-- .contact-formbox -->
+
+    <div class="contact-formedit"><a href="javascript:void(0)" ng-click="ctrl.back()">修正する</a></div>
+
+    <div class="contact-formsubmit">
+        <div class="contact-formsubmit__submit">
+            <input type="submit" value="送信する" ng-click="ctrl.upload()" />
+        </div>
+    </div><!-- .contact-formsubmit -->
+
+</form><!-- .area-contactform -->
+</th:block>

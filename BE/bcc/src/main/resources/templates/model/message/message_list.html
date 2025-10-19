@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{model/common/layout}" th:with="active='message'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/message.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='MessageListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.auth='+${auth}">
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+
+			<div class="area-all">
+				<div class="message-toep" th:if="${client != null}">
+					<!--Hblab 20210113 start :  Check and add unread class if number of unread messages more than 0-->
+					<div class="message-toep__content" ng-class="{unread : ctrl.auth.itemCount.unreadMessagesFromProduct &gt; 0}" th:attr="ng-click='ctrl.openEnterpriseMessage(' + ${enterpriseUserId} + ',' + ${castUserId} + ')'">
+						<!--Hblab 20210113 end-->
+						<a href="javascript:void(0)">
+							<p class="message-toep__epname" th:text="${client.name}+'からのメッセージ'"></p>
+						</a>
+						<!--Hblab 20210113 start : Set css and position red point-->
+						<div style="margin-left: auto">
+							<span class="message__todetail__point"/>
+							<a class="message__todetail" href="javascript:void(0)">メッセージを見る</a>
+						</div>
+						<!--Hblab 20210113 end-->
+					</div>
+				</div><!-- .message-toep -->
+
+				<div class="message-headtab">
+					<ul class="message-headtab__list">
+						<li class="message-headtab__list__item" ng-class="{current : ctrl.searchType == 1}"><a href="javascript:void(0);" ng-click="ctrl.searchByType(1)">すべて</a></li>
+						<li class="message-headtab__list__item" ng-class="{current : ctrl.searchType == 2}"><a href="javascript:void(0);" ng-click="ctrl.searchByType(2)">未読</a></li>
+						<li class="message-headtab__list__item" ng-class="{current : ctrl.searchType == 3}"><a href="javascript:void(0);" ng-click="ctrl.searchByType(3)">合格・検討中</a></li>
+					</ul>
+				</div><!-- message-headtab -->
+
+				<div class="area-wrap">
+
+					<div class="message-none" ng-if="ctrl.page.totalElements == 0">
+						<img src="/images/model/icon_message_big.png" alt="" />
+						<p class="message-none__catch">メッセージはまだありません</p>
+					</div><!-- message-none -->
+
+					<ul class="message-list" ng-if="ctrl.page.totalElements != 0">
+						<li class="message-list__item" ng-class="{unread : message.modelHasUnreadMessages}" ng-repeat="message in ctrl.page.content">
+							<div class="message-list__offer pc" ng-class="message.jobType == 0 ? 'recruitment' : 'nominate'" ng-click="ctrl.openJobDetailModal(message)">
+								<span class="message-list__offer__label">{{message.jobType == 0 ? '募集' : '指名'}}</span>
+								<p class="message-list__offer__title">{{ctrl.adjustJobTitle(message.jobName)}}</p>
+							</div>
+							<div class="message-list__spoffer sp" ng-class="message.jobType == 0 ? 'recruitment' : 'nominate'" ng-click="ctrl.openJobDetailModal(message)">
+								<span class="message-list__spoffer__label">{{message.jobType == 0 ? '募集' : '指名'}}</span>
+								<p class="message-list__spoffer__title">{{ctrl.adjustJobTitle(message.jobName)}}</p>
+							</div>
+							<div class="message-list__content__container" ng-click="ctrl.openDetailModal(message)">
+								<div class="message-list__thumb usrimg_s" style="background-image: url('/uploaded/job/{{message.jobToken}}/{{message.mainImg}}')"></div>
+								<div class="message-list__text__container">
+									<div class="message-list__text">
+										<div class="message-list__head">
+											<span id="job_{{message.jobId}}" class="message-list__label">{{ctrl.displayStatusText(message)}}</span>
+											<span class="message-list__date">{{ctrl.changeDateFormat(message.sortDate)}}</span>
+										</div>
+										<p class="message-list__message">{{ctrl.adjustMessageText(message.lastMessage)}}</p>
+									</div>
+								</div>
+								<div class="message-list__todetail__container">
+									<a class="message__todetail">メッセージを見る</a>
+								</div>
+							</div>
+						</li>
+					</ul><!-- message-list -->
+
+					<div class='cast-pagenation tac'>
+						<pagination
+						th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+						total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size"
+						boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number"
+						ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1"
+						previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+						</pagination>
+					</div>
+				</div><!-- area-wrap -->
+
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+
+			</div><!-- area-all -->
+
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

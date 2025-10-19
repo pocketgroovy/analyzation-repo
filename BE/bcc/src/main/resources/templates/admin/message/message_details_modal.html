@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="details_modal">
+			<script type="text/ng-template" id="message_details_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header insertBreakLine"><a href="javascript:void(0);" ng-click="ctrl.openJobDetailModal(ctrl.messageListData)"><b>{{ctrl.messageListData.jobName}}</b></a></div>
+					<section class="modal-body form">
+						<div id="messageArea" class="message__content--box">
+							<div ng-repeat="messageList in ctrl.messageDetail | orderBy: 'id'">
+								<div class="message__balloon--wrap right" ng-show="messageList.senderType == 0">
+									<div>
+										<div style="text-align: right; margin-right: 16px; color: #999999; line-height: 7px; font-size: 10px" ng-if="ctrl.getViewerStatus(messageList)">{{ctrl.getViewerStatus(messageList)}}</div>
+										<div style="text-align: right; margin-right: 16px" class="date">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+									</div>
+									<div style="vertical-align: top; margin-right: 15px">
+										<div class="message__balloon--content">
+											<div class="arrow"></div>
+											<p><img ng-if="messageList.hasPicture" ng-src="/uploaded/message/{{messageList.id}}/{{messageList.img}}" class="img-block" alt=""/></p>
+											<p ng-if="messageList.hasPdf">
+												<a ng-click="ctrl.dowloadFile(messageList)"><img ng-src="/images/file_icon.png" class="icon-file" alt="" /><span ng-if="messageList.fileName" class="title-file" >{{messageList.fileName}} </span></a>
+											</p>
+											<p ng-bind-html="messageList.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></p>
+											<p ng-if="messageList.castAcknowledgmentFlag == 0 &amp;&amp; messageList.adminApprovalFlag == 1">[ステータス]<br/>キャスト返答待ち</p>
+											<p ng-if="messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.adminApprovalFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 0">[ステータス]<br/>キャスト了承済み</p>
+											<p ng-if="messageList.castAcknowledgmentFlag == 2 &amp;&amp; messageList.adminApprovalFlag == 1">[ステータス]<br/>キャスト拒否済み</p>
+											<p ng-if="messageList.castAcknowledgmentFlag == 0 &amp;&amp; messageList.adminApprovalFlag == 2">[ステータス]<br/>事務局否認</p>
+											<p ng-if="messageList.adminApprovalFlag == 3">[ステータス]<br/>事務局取下げ済</p>
+											<p ng-if="messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.adminApprovalFlag == 1 &amp;&amp; messageList.completeSettlementFlag == 1">決済済み</p>
+										</div>
+									</div>
+									<div style="display:inline-block"><img ng-show="messageList.senderType == 1" th:src="@{/images/icon_admin.png}" style="max-width:80px;max-height:80px;" /></div>
+								</div>
+								<div style="clear:both;"></div>
+								<div class="message__balloon--wrap left" ng-if="messageList.senderType == 2 || messageList.senderType == 1 || messageList.senderType == 3">
+									<div class="date">{{messageList.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</div>
+									<div style="display:inline-block">
+										<img ng-show="messageList.senderType == 2" ng-src="{{ctrl.changeUrlImageToIcon(ctrl.messageListData.imagePath)}}" style="max-width:80px;max-height:80px;" />
+										<img ng-show="messageList.senderType == 1" th:src="@{/images/client/user_client.png}" style="max-width:80px;max-height:80px;" />
+										<img ng-show="messageList.senderType == 3" th:src="@{/images/icon_production.png}" style="max-width:80px;max-height:80px;" />
+									</div>
+									<div style="display:inline-block;vertical-align: top;max-width:88%;">
+										<div class="message__balloon--content">
+											<div class="arrow"></div>
+											<p><img ng-if="messageList.hasPicture" ng-src="/uploaded/message/{{messageList.id}}/{{messageList.img}}" class="img-block" alt=""/></p>
+											<p ng-if="messageList.hasPdf" style="height: 20px">
+												<a ng-click="ctrl.dowloadFile(messageList)"><img ng-src="/images/file_icon.png" class="icon-file" alt="" /><span ng-if="messageList.fileName" class="title-file" >{{messageList.fileName}}</span></a>
+											</p>
+											<p ng-bind-html="messageList.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></p>
+											<p ng-if="messageList.castAcknowledgmentFlag == 0 &amp;&amp; ((messageList.adminApprovalFlag == 1 &amp;&amp; messageList.offerType == 1) || (messageList.adminApprovalFlag == 0 &amp;&amp; messageList.offerType == 0))">[ステータス]<br/>キャスト返答待ち</p>
+											<p ng-if="messageList.castAcknowledgmentFlag == 1 &amp;&amp; messageList.adminApprovalFlag == 0 &amp;&amp; messageList.offerType == 0">[ステータス]<br/>キャスト了承済み</p>
+											<p ng-if="messageList.castAcknowledgmentFlag == 2 &amp;&amp; messageList.adminApprovalFlag == 0 &amp;&amp; messageList.offerType == 0">[ステータス]<br/>キャスト拒否済み</p>
+											<p ng-if="messageList.castAcknowledgmentFlag == 0 &amp;&amp; messageList.adminApprovalFlag == 2">[ステータス]<br/>事務局否認</p>
+										</div>
+									</div>
+								</div>
+								<div style="clear:both;"></div>
+							</div>
+							<div id="scroll_here"></div>
+						</div>
+						<section style="border: solid 1px #CCCCCC;">
+							<div class="message-detail-body" style="white-space: nowrap;">
+								<div class="input-append input-select transportationFeeType" id="transportationFeeType-grp" style="width:220px;margin-bottom:10px;">
+									<select class="select-settlement" style="width: 120px;" ng-model="ctrl.job.templateType" ng-options="key as value for (key, value) in ctrl.templateType" ng-change="ctrl.templateSelect()"></select>
+									<bootstrap-file-field ng-model="ctrl.img" style="padding:0px !important;color:#000;" th:attr="max-size=5242880, content-types='jpeg,jpg,gif,png'" name="picture" preview="preview" for="picture" onclick="">
+										<button>画像を選択</button>
+										<input type="file" id="picture" style="display:none;" onchange="$('#upload_img').text($(this).val())" />
+									</bootstrap-file-field>
+									<p id="upload_img"></p>
+								</div>
+							</div>
+							<div>
+								<button class="btn btn-pink" ng-click="ctrl.openAddFeeModal()" ng-disabled="!( (ctrl.messageListData.job.jobType == 0 &amp;&amp; ((ctrl.messageListData.subscriberStatus == 2 &amp;&amp; ctrl.messageListData.settlementStatus == 1) || ctrl.messageListData.subscriberStatus == 3)) || (ctrl.messageListData.job.jobType == 1 &amp;&amp; (ctrl.messageListData.subscriberStatus == 7 || ctrl.messageListData.subscriberStatus == 10)) )">
+								報酬を増額する</button>
+							</div>
+						</section>
+						<textarea class="form-control textarea-large" ng-model="ctrl.message" required="required" style="height:200px" eb-caret="ctrl.messageCaret" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" placeholder="メッセージを入力してください。メッセージには画像を添付することができますが、個人情報を含む画像は添付しないでください。"></textarea>
+						<div class="modal-footer" style="border-top: none; display: flex">
+							<div style="width:55%;display:inline-block;float:left;text-align:left;">空メッセージは送信出来ません。<br/>※『検討中』のモデルは定型文でしか返答出来ません。<br/>※メールアドレスや個人情報は入力しないでください。</div>
+							<div class="receiver-container" ng-init="ctrl.receiver = 2" style="width: 30%;">
+								<div class="receiver" style="padding-bottom: 12px;">
+									<img class="choose-receiver-button" src="/images/admin/radio-button-on.png" style="padding: 0" ng-if="ctrl.receiver == 2"/>
+									<img class="choose-receiver-button" src="/images/admin/radio-button-off.png" ng-click="ctrl.receiver = 2" style="padding: 0" ng-if="!(ctrl.receiver == 2)"/>
+									<div class="text-container">
+										<span class="receiver-text">キャストへ送信</span>
+									</div>
+								</div>
+								<div class="receiver">
+									<img class="choose-receiver-button" src="/images/admin/radio-button-on.png" style="padding: 0" ng-if="ctrl.receiver == 1"/>
+									<img class="choose-receiver-button" src="/images/admin/radio-button-off.png" ng-click="ctrl.receiver = 1" style="padding: 0" ng-if="!(ctrl.receiver == 1)"/>
+									<div class="text-container">
+										<span class="receiver-text">クライアントへ送信</span>
+									</div>
+								</div>
+							</div>
+							<a class="btn btn-green" style="height: 40px; margin-top: 5px;" ng-disabled="!ctrl.message &amp;&amp; !ctrl.img" bootstrap-confirm="ctrl.send()" confirm-header="メッセージ送信" confirm-message="メッセージを送信します。よろしいですか？" >
+								<span class="entypo-mail icon-l"></span> メッセージ送信
+							</a>
+							<a class="btn btn-white" style="height: 40px; margin-top: 5px;" ng-click="ctrl.close()">戻る</a>
+						</div>
+					</section>
+				</form>
+			</script>
+		</div>
+		<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+	</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="modal_increase">
+			<script type="text/ng-template" id="modal_increase">
+				<link rel="stylesheet" href="/css/enterprise/modal_increase.css" />
+				<div class="area-modal area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+						<h2 class="area-modal__h">報酬の増額</h2>
+					</div>
+					<div class="prt-increase">
+						<form class="area-modalform" name="forms.form" novalidate="">
+							<ul class="prt-modalformlist">
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">現在の報酬</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<p class="prt-modalformlist__text">{{::ctrl.subscriber.job.appearanceFee | number}}円</p>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">増額区分</p>
+									</div>
+									<div class="prt-modalformlist__td" style="display: flex">
+										<input style="transform: scale(1.5)" type="radio" name="increaseType" id="type1" ng-model="ctrl.increaseType" ng-value="1" ng-checked="ctrl.increaseType != 2"><label for="type1" class="radio-text" style="padding-top: 10px; margin-left: 15px; margin-right: 26px; cursor: pointer;">報酬の増額</label>
+										<input style="transform: scale(1.5)" type="radio" name="increaseType" id="type2" ng-model="ctrl.increaseType" ng-value="2" ng-checked="ctrl.increaseType == 2"/><label for="type2" class="radio-text" style="padding-top: 10px; margin-left: 15px; cursor: pointer;">実費増額</label>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">増額</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformflexbox">
+											<div class="prt-modalformlist__input prt-modalformlist__input--w120">
+												<input type="text" placeholder="3000" ng-model="ctrl.subscriber.addFee" ng-init="ctrl.subscriber.addFee = ''" required="" ng-pattern="/^[0-9]+$/" />
+											</div>
+											<span class="prt-modalformlist__unit">円</span>
+										</div><!-- .prt-modalformflexbox -->
+										<p class="prt-modalformlist__tdcaption">金額は半角数字のみ入力ください。「カンマ(,)」入力不要。</p>
+										<p class="prt-modalformlist__tdcaption" style="color: #dc5851; font-weight: bold" ng-if="ctrl.increaseType == 2">※実費増額は税込で入力してください。</p>
+									</div>
+								</li>
+								<li class="prt-modalformlist__item">
+									<div class="prt-modalformlist__th">
+										<p class="prt-modalformlist__h">増額の条件</p>
+									</div>
+									<div class="prt-modalformlist__td">
+										<div class="prt-modalformlist__textarea">
+											<textarea type="text" rows="4" id="condition"  placeholder="例）
+・撮影の延長に対応してくださったため
+・追加撮影分のお支払い
+・二次利用のため
+・現場までの交通費"
+													  ng-model="ctrl.subscriber.increaseCondition" ng-init="ctrl.subscriber.increaseCondition = ''"></textarea>
+										</div>
+										<p class="prt-modalformlist__tdcaption">
+											ご記入いただけると、スムーズな応対が可能です。
+										</p>
+									</div>
+								</li>
+							</ul><!-- .prt-modalformlist -->
+							<p class="area-modalform__text area-modalform__text--mt2rem">報酬の変更は事務局の申請が承認され次第、キャストへ通知されます。</p>
+							<div class="prt-groupstatuseditbnr prt-groupstatuseditbnr--center">
+								<div class="prt-groupstatuseditbnr__item">
+									<div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--white">
+										<a href="javascript:void(0);" ng-click="ctrl.dismiss()">キャンセル</a>
+									</div>
+								</div>
+								<div class="prt-groupstatuseditbnr__item">
+									<div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--blue">
+										<a href="javascript:void(0);" ng-click="!(forms.form.$invalid || ctrl.paymentFlag || !ctrl.increaseType) &amp;&amp; ctrl.save()">増額する</a>
+									</div>
+								</div>
+							</div><!-- .prt-groupstatuseditbnr -->
+						</form><!-- .area-modalform -->
+					</div><!-- .prt-increase -->
+				</div><!-- .area-modal -->
+			</script>
+		</div>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

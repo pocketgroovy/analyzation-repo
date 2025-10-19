@@ -1,0 +1,110 @@
+@charset "UTF-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* CAST header&sideber parts */
+
+.area-black {
+  background-color: rgba(0,0,0,0.2);;
+  width: 100%;
+  height: 100vh;
+  z-index: 100;
+  position: fixed; }
+
+.cast-sidebar-close {
+  position: absolute;
+  top: 24px;
+  right: 24px; }
+  .cast-sidebar-close a {
+    display: block;
+    width: 16px;
+    height: 16px;
+    background: url("/images/admin/icon_close_white.png") no-repeat center/16px auto;
+    color: #fff; }
+
+.cast-sidebar {
+  width: 260px;
+  height: calc(100% - 64px);
+  background-color: #363636;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: fixed;
+  top: 64px;
+  left: 0;
+  z-index: 100; }
+
+.cast-sidebar-orangebtn {
+  width: 240px;
+  margin: 0 auto 1.875rem; }
+  .cast-sidebar-orangebtn a {
+    font-weight: 400;
+    display: block;
+    background-color: #fdb650;
+    color: #fff;
+    border-radius: 2px;
+    padding: .5rem;
+    text-align: center; }
+    .cast-sidebar-orangebtn a:hover {
+      opacity: .8; }
+
+.cast-sidebar-link {
+  margin-bottom: 1.31rem; }
+  .cast-sidebar-link__list {
+    color: #fff;
+    border-top: 1px solid #484848; }
+    .cast-sidebar-link__list:last-child {
+      border-bottom: 1px solid #484848; }
+    .cast-sidebar-link__list a {
+      font-weight: 400;
+      display: block;
+      padding: 1rem 1.5rem 1rem 1.875rem;
+      background: url("/images/model/lv-1-icon-more@2x.png") no-repeat center right 24px/17px auto; }
+      .cast-sidebar-link__list a:hover {
+        background-color: #888; }
+      .cast-sidebar-link__list .active {
+        background-color: #888; }
+
+.cast-sidebar-btn {
+  width: 240px;
+  margin: 0 auto 1.31rem; }
+  .cast-sidebar-btn a {
+    display: block;
+    background-color: #363636;
+    color: #fff;
+    border: 1px solid #fff;
+    padding: .5rem;
+    text-align: center; }
+    .cast-sidebar-btn a:hover {
+      background-color: #888; }
+
+.cast-sidebar-logout {
+  width: 100%;
+  margin: auto 0 0 0; }
+  .cast-sidebar-logout a {
+    font-weight: 400;
+    display: block;
+    padding: 1.3rem 0 1.3rem 3.375rem;
+    background: url("/images/model/lv-1-icon-logout@2x.png") no-repeat center left 20px/16px auto;
+    color: #fff; }
+    .cast-sidebar-logout a:hover {
+      background-color: #888; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .cast-sidebar {
+    min-height: 100vh;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: auto;
+    padding-bottom: 60px; }
+ 
+}

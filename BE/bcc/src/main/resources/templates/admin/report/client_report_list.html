@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{common/layout}" th:with="active='report'">
+    <div class="block" th:fragment="clientlist">
+        <form name="myForm">
+            <section class="form search disflex">
+                <div class="block-left"><!-- 報告件数 -->
+                    <table>
+                        <tr>
+                            <td class="r-border">
+                                <div class="txt18">報告件数　</div>
+                                <div class="totalcount">{{ctrl.clientReportPage.totalElements}}件</div>
+                            </td>
+                        </tr>
+                    </table>
+                    <a ng-if="(ctrl.role == 1 || ctrl.role == 2)" href="/admin/api/client/reportCsv">CSVをDL</a>
+                </div>
+
+                <div class="block-right"><!-- 検索 -->
+                    <table>
+                        <tr>
+                            <td rowspan="2">
+                                <div>
+                                    <div class="txt18">検索　</div>
+                                </div>
+                            </td>
+                            <td colspan="2">
+                                <div class="disflex">
+                                    <input type="radio" ng-model="selected" ng-init="ctrl.clientReport.jobName=false" value="jobName"/><span>オファー名　</span>
+                                    <input type="radio" ng-model="selected" ng-init="ctrl.clientReport.jobId=false" value="jobId" /><span>オファーID　</span>
+                                    <input type="radio" ng-model="selected" ng-init="ctrl.clientReport.clientId=false" value="clientId" /><span>クライアントID　</span>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input type="text" ng-pattern="ctrl.checkSearchOption(selected) ? false : ctrl.hintForId.num"
+                                       placeholder="{{ctrl.hintForId.place}}" ng-model="ctrl.clientReport.keyword"  style="width: 200px;" />
+                            </td>
+                            <td>
+                                <a class="btn btn-pink" type="submit" ng-click="ctrl.clientReportSearch(selected)"
+                                ng-disabled="!ctrl.clientReport.keyword || !myForm.$valid">検索</a>&nbsp;
+
+                                <a class="btn btn-white" ng-click="ctrl.clear()">クリア</a>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </section>
+        </form>
+        <br />
+
+        <div class="search-block-wrap">
+            <div class="sort-block-head">
+                <table>
+                    <tr>
+                        <td>並び替え：</td>
+                        <td>
+                            登録日時&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.clientReportSortDo('registerDatetime','desc',selected)" class="icon-forward"></a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.clientReportSortDo('registerDatetime','asc',selected)" class="icon-reverse"></a>
+                        </td>
+                        <td>
+                            クライアント名&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.clientReportSortDo('clientName','desc',selected)" class="icon-forward"></a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.clientReportSortDo('clientName','asc',selected)" class="icon-reverse"></a>&nbsp;
+                        </td>
+                        <td>
+                            成立人数&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.clientReportSortDo('count','desc',selected)" class="icon-forward"></a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.clientReportSortDo('count','asc',selected)" class="icon-reverse"></a>&nbsp;
+                        </td>
+                        <td>
+                            キャンセル報告&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.clientReportSortDo('canselReportCount','DESC',selected)" class="icon-forward"></a>&nbsp;
+                            <a href="javascript:void(0);" ng-click="ctrl.clientReportSortDo('canselReportCount','ASC',selected)" class="icon-reverse"></a>&nbsp;
+                        </td>
+                    </tr>
+                </table>
+            </div><!-- /.sort-block-head -->
+        </div><!-- /.search-block-wrap -->
+
+        <div>
+            <table class="table table-striped">
+                <tbody>
+                    <tr>
+                        <th class="text-left">登録日</th>
+                        <th class="text-left">クライアントコード</th>
+                        <th class="text-left">社名</th>
+                        <th class="text-left">オファーID</th>
+                        <th class="text-left">オファー名</th>
+                        <th class="text-left">成立人数</th>
+                        <th class="text-left">キャンセル報告</th>
+                        <th class="text-left">未評価</th>
+                        <th class="text-left">詳細</th>
+                    </tr>
+                    <tr ng-repeat="report in ctrl.clientReportPage.content">
+                        <td>{{report.registerDatetime | date:'yy/MM/dd'}}</td>
+                        <td>CC{{report.clientId | zeropad:10}}</td>
+                        <td>{{report.companyName}}</td>
+                        <td>
+                            <span ng-bind="ctrl.checkNameClient(report.jobId, report.jobType, report.clientTypeId)"></span>
+                        </td>
+                        <td><a href="javascript:void(0);" ng-click="ctrl.openJobDetailModal(report.jobId)" ng-bind="report.jobName"></a></td>
+                        <td>{{report.count}}人</td>
+                        <td>{{report.canselReportCount}}人</td>
+                        <td>{{report.count - report.reportCount}}人</td>
+                        <td><div ng-click="ctrl.openClientReportListModal(report.job, report.id, ctrl.role)" class="btn-detail">詳細</div></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class='tac'>
+                <pagination
+                        th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                        total-items="ctrl.clientReportPage.totalElements" items-per-page="ctrl.clientReportPage.size"
+                        boundary-links="true" class="pagination-sm" ng-model="ctrl.clientReportPage.number"
+                        ng-change="ctrl.clientReportLoad()" ng-show="ctrl.clientReportPage.totalPages > 1"
+                        previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+                </pagination>
+            </div>
+        </div>
+    </div>
+</html>

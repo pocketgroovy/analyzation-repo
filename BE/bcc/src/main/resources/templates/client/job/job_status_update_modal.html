@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="job_status_update_modal">
+    <style>
+        .modal-content {
+            max-width: 640px;
+            border-radius: 2px;
+            margin: 0 auto;
+        }
+    </style>
+<script type="text/ng-template" id="job_status_update_modal">
+
+    <div class="messages-status-change">
+        <h2 class="messages-status-change__h">ステータス変更</h2>
+        <div class="messages-status-change__box">
+            <p class="messages-status-change__text" ng-if="ctrl.status == 2" style="text-align: left">
+                <label style="font-weight: bold; text-align: center; width: 100%">合格候補に設定します。</label><br />
+                <br />
+                <span style="margin-left: 30px;">◆「合格候補」に変更後は速やかにご決済にお進みください。</span><br />
+                <span style="margin-left: 30px;">◆ご決済後に起用確定（個別契約の締結）となります。</span>
+                <label style="margin-left: 30px; color: #da2647; margin-top: 10px">※「合格候補」に変更後はステータス変更はできませんのでご注意ください。</label>
+            </p>
+            <p class="messages-status-change__text" ng-if="ctrl.status == 3">
+                検討中に設定します。<br />
+                <br />
+                検討中では、クライアントからのメッセージ送信ができますが、 <br />
+                キャストは定型文でのみ返答を行います。 <br />
+                合格決済完了後、フリーメッセージでのやりとりが可能になります。
+            </p>
+            <p class="messages-status-change__text" ng-if="ctrl.status == 4 &amp;&amp; ctrl.jobType == 0">
+                <span style="font-weight: bold">不採用に変更します。</span>
+                <br />
+                <br />
+                <span>◆不採用にするとキャストとのメッセージができなくなり、応募詳細が閲覧できなくなります。</span><br />
+                <span style="color: red">※間違って不採用に変更してしまったなどの場合は、事務局までお問い合わせください。</span>
+            </p>
+            <p class="messages-status-change__text" ng-if="ctrl.status == 4 &amp;&amp; ctrl.jobType == 1" style=" color: #333333; line-height: 1.54; font-size: 13px; padding-bottom: 91px;">
+                <span style="font-weight: bold">不成立に変更します。</span>
+                <br />
+                <br />
+                <span>◆不成立にするとキャストとのメッセージができなくなり、応募詳細が閲覧できなくなります。</span><br />
+                <span style="color: red">※間違って不成立に変更してしまったなどの場合は、事務局までお問い合わせください。</span>
+            </p>
+            <div class="messages-status-change__bnr">
+                <a href="javascript:void(0);" class="messages-status-change__bnr__cancel" ng-click="ctrl.dismiss()">キャンセル</a>
+                <a href="javascript:void(0);" class="messages-status-change__bnr__submit" ng-if="ctrl.subscriber" ng-click="ctrl.updateStatus()">変更する</a>
+                <a href="javascript:void(0);" class="messages-status-change__bnr__submit" ng-if="ctrl.subscriberForm" ng-click="ctrl.checkSubscriberSave()">変更する</a>
+            </div>
+        </div>
+    </div>
+
+</script>
+</div>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

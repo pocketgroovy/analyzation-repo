@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}" th:with="active='job'">
+	<body ng-controller='CastMypageModalController as ctrl' th:attr="ng-init='ctrl.auth='+${auth}+';ctrl.notices='+${notices}+';ctrl.noticeOne='+${noticeOne}+';ctrl.model='+${modelOne}+';ctrl.jobOne='+${jobOne}+';ctrl.jobs='+${jobs}" >
+		<article layout:fragment="contents" class="main" id="layout">
+			<th:block th:fragment="share_modal">
+				<script type="text/ng-template" id="share_modal" >
+				<link rel="stylesheet" th:href="@{/css/model/mypage_modal.css(v=${@environment.getProperty('content.version')})}" />
+					<div class="mypage-modal-bg">
+						<div class="mypage-modal-box" ng-init="ctrl.generateUrl()">
+							<a href="javascript:void(0);" class="mypage-modal-box__close" ng-click="ctrl.dismiss()"><span></span></a>
+							<p class="mypage-modal-box__catch">オファー受付URL</p>
+							<p class="mypage-modal-box__text" >SNSにURLを設定し<br/>お仕事を受け付けましょう！</p>
+							<div class="mypage-modal-url">
+								<div class="mypage-modal-url__item">
+									<input type="text" id="" class="" value="{{ctrl.url}}" />
+									<a class="mypage-modal-url__item__btn btn_orange" ng-click="ctrl.copyUrl()"><span>コピー</span></a>
+								</div>
+								<a href="javascript:void(0);" class="mypage-modal-url__btn" ng-click="ctrl.openClientWithProfileCode()"><span>オファー受付ページを開く</span></a>
+							</div>
+							<div class="mypage-modal-campaign">
+								<p class="mypage-modal-campaign__text">報酬に加えて紹介料プラス１万円！<br />
+									新規クライアント紹介キャンペーン実施中！</p>
+								<a href="javascript:void(0);" class="mypage-modal-campaign__btn btn_orange" ng-click="ctrl.openCampaign()"><span>キャンペーン内容を詳しく見る</span></a>
+							</div>
+							<div class="mypage-modal-sns">
+								<div class="mypage-modal-sns__border"></div>
+								<p class="mypage-modal-sns__h">プロフィールを共有しましょう！</p>
+								<div class="mypage-modal-sns__box">
+									<div class="mypage-modal-sns__twitter">
+										<a ng-href="https://twitter.com/share?url=https://cloudcasting.jp/profile/{{ctrl.profileCode}}" class="mypage-modal-sns__twitter__item" target="_blank">Twitterでシェア</a>
+									</div>
+									<div class="mypage-modal-sns__facebook">
+										<a href="javascript:void(0);" class="mypage-modal-sns__facebook__item" ng-click="ctrl.shareFacebook()">Facebookでシェア</a>
+									</div>
+									<div class="mypage-modal-sns__line">
+										<a href="http://line.me/R/msg/text/?{{ctrl.model.name}}%20%2d%20CLOUDCASTING%0d%0ahttps://cloudcasting.jp/profile/{{ctrl.profileCode}}" class="mypage-modal-sns__line__item" target="_blank">Lineでシェア</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</script>
+			</th:block>
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

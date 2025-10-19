@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja" 
+	  xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" ng-app="BijinApp">
+<head>
+<!-- Google Tag Manager -->
+  <script>
+    /*<![CDATA[*/
+    (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+      j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+      'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-5VZL8HV');
+    /*]]>*/
+  </script>
+<!-- End Google Tag Manager -->
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title th:content="${titleValue}+'｜モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING'" th:text="${titleValue}+'｜モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING'"/>
+    <link rel="shortcut icon" type="image/x-icon" href="/images/favicon.ico" />
+    <link rel="stylesheet" th:href="@{/css/feature/style.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" th:href="@{https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css}" />
+    <meta property="fb:app_id" content="1730180843936498" />
+    <meta property="og:type" content="website"/>
+    <meta property="og:title" th:content="${titleValue}+'｜モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING'" />
+    <meta property="og:url" content="" />
+    <meta property="og:site_name" content="CLOUDCASTING" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:image" content="https://cloudcasting.jp/images/ogp_cc.png" />
+    <meta property="og:description" th:content="${discriptionValue} + ${discriptionCommonValue}" />
+    <meta name="Description" th:content="${discriptionValue} + ${discriptionCommonValue}" />
+    <meta name="Keywords" th:content="'モデル,タレント,芸能人,キャスティング,出演依頼,仕事依頼,講師,講演会,'+ ${titleValue}" />
+
+    <script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+    <script th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"></script>
+
+    <!--vivi-->
+    <script th:src="@{http://ajax.googleapis.com/ajax/libs/jquery/1.9.0/jquery.min.js}"></script>
+    <script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+    <script th:src="@{/js/jquery/min/jquery.magnific-popup.min.js}"></script>
+    <script th:src="@{/js/feature/app.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/feature/controller/index/feature-vivi-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* for header */-->
+    <link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />
+    <script th:src="@{/js/client/resource/client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/client/controller/common/client-header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/common/value/cast-category-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+    <script type="text/javascript" th:src="@{/js/client/plugins/slick/slick.min.js}"></script>
+    <script th:src="@{/js/common/client-login-header.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <th:block th:include="common/google-analytics :: google-analytics"></th:block>
+</head>
+<body ng-controller="FeatureViviController as ctrl" th:attr="ng-init='ctrl.init('+${agency}+', '+${project}+', '+${featureType}+', '+${role}+', '+${tags}+');'">
+
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+<div id="fb-root"></div>
+<script>
+(function(d, s, id) {
+  var js, fjs = d.getElementsByTagName(s)[0];
+  if (d.getElementById(id)) return;
+  js = d.createElement(s); js.id = id;
+  js.src = "//connect.facebook.net/ja_JP/sdk.js#xfbml=1&amp;version=v2.7&amp;appId=1730180843936498";
+  fjs.parentNode.insertBefore(js, fjs);
+}(document, 'script', 'facebook-jssdk'));
+</script>
+<div id="loading-block"><span></span></div>
+<div id="wrapper">
+
+    <th:block th:include="client/common/login-header"></th:block>
+
+  <section class="login-alert-block" ng-if="!ctrl.role">
+    <div class="inner">
+      <p>
+        <span class="text-pink">
+          <i class="fa fa-exclamation-circle" aria-hidden="true"></i>
+          ログインしていません:
+        </span><br class="sp" />
+        キャストにオファーをするには
+        <a class="vivilink" href="/client/login-form">［ログイン］</a>
+        する必要があります。
+      </p>
+    </div>
+    <!-- /.inner -->
+  </section>
+  <!-- /.login-alert-block -->
+
+  <div class="lb-breadcrumb">
+    <ul class="lb-breadcrumb__list">
+      <li class="lb-breadcrumb__list__item home"><a href="/"><img class="img-in-list" src="/images/before/home.png" />HOME</a></li>
+      <li class="lb-breadcrumb__list__item" th:text="${titleValue}"></li>
+    </ul>
+  </div>
+  
+  <section class="head-image-block">
+    <div class="inner">
+      <!-- ↓ViVi -->
+      <img ng-if="ctrl.featureType == 'vivigirl'" alt="" src="/images/feature/vivi/headertitle_vivi.jpg" class="pc" />
+      <img ng-if="ctrl.featureType == 'vivigirl'" alt="" src="/images/feature/vivi/headertitle_vivi_sp.jpg" class="sp" />
+    </div>
+    <!-- /.inner -->
+  </section>
+  <!-- /.head-image-block -->
+  <section class="main-content">
+    <div class="inner pt20">
+      <h2 class="main-content__h">ViVigirl Instagram拡散プラン</h2>
+      <p class="main-content__caption">ViVigirl51名(総フォロワー数160万人以上)が、対象商品のリアルな情報拡散することで商品を訴求し、さらに情報拡散の相乗効果が期待できます。</p>
+      <div class="main-content__imgbox">
+        <img alt="" src="/images/feature/vivi/img_vivi_plan1.jpg" class="pc" />
+        <img alt="" src="/images/feature/vivi/img_vivi_plan1_sp.jpg" class="sp" />
+      </div>
+      <div class="main-content__offerbnr">
+          <a href="javascript:void(0);" ng-click="ctrl.offerClickForVivi(ctrl.project)" ng-if="ctrl.role">オファーの登録はこちら</a>
+          <a href="#login-alert" class="btn__modal" ng-if="!ctrl.role">オファーの登録はこちら</a>
+      </div>
+      <div class="main-content__note">
+        <p class="main-content__note__h">注意事項</p>
+        <ul class="main-notelist">
+          <li class="main-notelist__item">ViVigirlは指名できません。人選は編集部にお任せいただきます。</li>
+          <li class="main-notelist__item">投稿にはPR表記がつきます。</li>
+          <li class="main-notelist__item">ご希望の#タグは最大3点までとさせていただきます。</li>
+          <li class="main-notelist__item">個人アカウントでのPRとなるため、アップ指定日は数日間の期間を持たせてください。</li>
+          <li class="main-notelist__item">商品リリースいただいたのち、誤植などを除き、SNS上での表現については、本人に一任いただきます。</li>
+        </ul>
+      </div>
+
+
+      <h2 class="main-content__h">その他のViViの広告企画</h2>
+
+      <div class="main-2col">
+        <div class="main-2col__col">
+          <p class="main-2col__text">
+            ViViでは誌面への掲載はもちろん、<br />
+            VIVI Nightなどリアルイベントとの連動した展開まで、雑誌媒体のならではの高いクオリティでの広告展開が可能です。<br /><br />
+
+            その他展開に関するご要望はお問い合わせよりご連絡ください。
+          </p>
+          <a href="/collaboration/vivigirl#alliance-contactform" target="_blank" class="main-2col__bnr pc">お問い合わせ</a>
+        </div>
+        <div class="main-2col__col">
+          <img src="/images/feature/vivi/img_vivi_plan2.jpg" alt="" />
+          <a href="/collaboration/vivigirl#alliance-contactform" target="_blank" class="main-2col__bnr sp">お問い合わせ</a>
+        </div>
+      </div><!-- .main-2col -->
+
+      <div class="area-head">人気女性誌「ViVi」<br class="sp" />公認インフルエンサーViVigirl</div>
+
+      <p class="main-content__caption text-center">CLOUDCASTINGに登録しているViVigirlをご紹介！</p>
+
+      <div class="main-note2col">
+        <div class="main-note2col__th">
+          <span class="main-note2col__label">重要なお知らせ</span>
+        </div>
+        <div class="main-note2col__td">
+          <p class="main-note2col__text">
+            個別でのオファー受付は現在行なっておりません。<br />
+            予めご了承ください。ViVigirlへのご依頼は上記オファーボタンからお願いします。
+          </p>
+        </div>
+      </div><!-- .main-note2col -->
+
+      <ul class="ul-model-list">
+        <li ng-repeat="cast in ctrl.casts"> <a style="cursor: pointer" ng-click="ctrl.openPage('/profile/'+ cast.profileCode)">
+            <div class="lazyload" data-bg="{{cast.bmsImageHash1}}" style="background-size: cover; background-position: center top; background-repeat: no-repeat; height: 223px;"></div>
+            <div class="area-wrap" style="padding: 10px 10px 5px 10px;">
+                <div ng-if="ctrl.featureType == 'fa'" style="margin-top: 5px; text-align: center;"><span style="font-size: 12px;">{{ctrl.tags[cast.profileCode]}}</span></div>
+            </div>
+            <h3 class="name" style="padding-top: 0; padding-bottom: 10px;">{{ctrl.words(cast.name,10)}}</h3>
+            <div class="btn-bottom"><span></span>プロフィールを見る</div>
+            <span class="arrow"></span> </a> </li>
+      </ul>
+    </div>
+    
+    <!-- /.inner -->
+  </section>
+  <section id="login-alert" class="mfp-hide modal-tologin">
+      <div class="modal-tologin__head">
+        <img src="/images/feature/vivi/cc_logo.png" />
+      </div>
+      <p class="modal-tologin__catch"> 
+        CLOUDCASTINGに<br/>ログインしてください
+      </p>
+      <div class="modal-tologin__bnr"><a href="/client/login-form" target="_blank">ログイン</a></div>
+      <p class="modal-tologin__notereload"><span>ログイン後、ページ更新を行ってください。</span></p>
+
+      <div style="margin: 0px auto; padding: 20px; text-align: right; border-top:solid 1px #cccccc; background-color: #eeeeee;">
+          <a href="javascript:void(0);" class="closeButton btn btn-white">キャンセル</a>
+      </div>
+  </section>
+  <!-- ↑ViVi -->
+  
+  <!-- /.main-content -->
+  
+  <th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+  <a href="#wrapper" class="btn-top"><img alt="" src="/images/feature/btn_top.png" /></a> </div>
+<!-- /#wrapper -->
+
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+<script type="text/javascript" src="/js/jquery/min/imgLiquid-min.js"></script>
+<script type="text/javascript" src="/js/jquery/min/jquery.magnific-popup.min.js"></script>
+<script type="text/javascript" src="/js/jquery/jquery.rateyo.js"></script>
+<script type="text/javascript" src="/js/jquery/common.js"></script>
+<script src="/webjars/github-com-aFarkas-lazysizes/2.0.7/lazysizes.min.js"></script>
+<script src="/webjars/github-com-aFarkas-lazysizes/2.0.7/plugins/unveilhooks/ls.unveilhooks.min.js"></script>
+
+<!-- Facebook Pixel Code -->
+<script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '161159797820406');
+  fbq('track', 'PageView');
+</script>
+<script>
+  $(function() {
+
+    //jquery.magnific-popup.min.js
+    $('.btn__modal').magnificPopup({
+      type: 'inline',
+      preloader: false
+    });
+    //閉じるリンクの設定
+    $(document).on('click', '.closeButton', function (e) { 
+        e.preventDefault();
+        $.magnificPopup.close();
+    });
+
+  });
+</script>
+<noscript>
+<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=161159797820406&amp;ev=PageView&amp;noscript=1" />
+</noscript>
+<!-- End Facebook Pixel Code -->
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+  <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

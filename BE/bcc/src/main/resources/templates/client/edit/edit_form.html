@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}"
+th:with="usertype='client', active='edit'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/client/edit_form.css(v=${@environment.getProperty('content.version')})}" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/client/client-edit-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/prefecture-value-for-select.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/material-in-industry-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/industry-group-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller='ClientEditController as ctrl' th:attr="ng-init='ctrl.init('+${client}+');'" class="top-login-after">
+		<article layout:fragment="contents" class="main" id="layout">
+			<div class="area-all">
+				<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+				<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>        
+
+				<div class="account-edit" ng-init="ctrl.initTemp(ctrl.client)">
+					<div class="block">
+						<div class="account-edit__box">
+							<h2 class="account-edit__box__h">アカウント情報</h2>
+							<ul class="account-edit__list">
+								<!--/* メールアドレス入力 */-->
+								<li class="account-edit__list__item">
+									<div class="account-edit__th">メールアドレス（半角）</div>
+									<div class="account-edit__td">
+										<div class="w85 info-text">{{ctrl.client.email}}</div>
+									</div>
+								</li>
+								<!--/* アイコン */-->
+								<li class="account-edit__list__item">
+									<div class="account-edit__th" style="padding-top: 37px;">
+										アイコン
+									</div>
+									<div class="account-edit__td">
+										<div class="account-edit-img">
+											<div class="edit-avatar">
+												<img src="uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/{{ctrl.client.icon}}" ng-if="ctrl.client.icon != null" alt="" />
+												<img src="/images/client/icon_noImage_register.png" width="80" height="80" alt="NoImage" ng-if="ctrl.client.icon == null" />
+											</div>
+										</div>
+									</div>
+								</li>
+								<!--/* メールマガジン配信 */-->
+								<li class="account-edit__list__item">
+									<div class="account-edit__th">メールマガジン配信</div>
+									<div class="account-edit__td">
+										<div class="w100 info-text" ng-if="ctrl.client.newsletterReceiptFlg == 1">配信を希望する</div>
+										<div class="w100 info-text" ng-if="ctrl.client.newsletterReceiptFlg == 0">配信を希望しない</div>
+									</div>
+								</li>
+							</ul><!-- account-edit__list -->
+						</div><!-- account-edit__box -->
+
+						<div class="account-edit-submit"><a href="/client/account-edit" target="_self" class="account-edit-submit__btn">アカウント編集</a></div>
+
+						<div class="account-edit__box password-change_box">
+							<h2 class="account-edit__box__h password-change">パスワード変更</h2>
+							<a href="/client/public/password-reset" class="password-change-link">パスワード再設定</a>
+						</div>
+
+						<div class="account-edit__box">
+							<div class="header-container">
+								<h2 class="account-edit__box__h">企業情報</h2>
+								<p style="padding-top: 10px; padding-left: 55px; font-size: 13px">下記の情報は変更に申請が必要です</p>
+							</div>
+
+							<ul class="account-edit__confirmation">
+								<!--/* 法人略語 */-->
+								<li class="account-edit__confirmation__item">
+									<div class="account-edit__confirmation__th">法人略語</div>
+									<div class="account-edit__confirmation__td" ng-if="ctrl.client.usageCorporateAbbreviation == 0">なし</div>
+									<div class="account-edit__confirmation__td" ng-if="ctrl.client.usageCorporateAbbreviation == 1">先頭につかう</div>
+									<div class="account-edit__confirmation__td" ng-if="ctrl.client.usageCorporateAbbreviation == 2">末尾につかう</div>
+								</li>
+								<!--/* 法人略語 */-->
+
+								<!--/* 法人略語 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation == 1 || ctrl.client.usageCorporateAbbreviation == 2">
+									<div class="account-edit__confirmation__th">法人略語（種類）</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.corporateAbbreviation}}</div>
+								</li>
+								<!--/* 法人略語 */-->
+
+								<!--/* 屋号名 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+									<div class="account-edit__confirmation__th">屋号名</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.name}}</div>
+								</li>
+								<!--/* 屋号名 */-->
+
+								<!--/* 屋号名（カナ） */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+									<div class="account-edit__confirmation__th">屋号名（カナ）</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.kana}}</div>
+								</li>
+								<!--/* 屋号名（カナ） */-->
+
+								<!--/* 法人・団体名 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+									<div class="account-edit__confirmation__th">法人・団体名</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.name}}</div>
+								</li>
+								<!--/* 法人・団体名 */-->
+
+								<!--/* 法人・団体名（カナ） */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+									<div class="account-edit__confirmation__th">法人・団体名（カナ）</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.kana}}</div>
+								</li>
+								<!--/* 法人・団体名（カナ） */-->
+
+								<!--/* 業種（大分類） */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+									<div class="account-edit__confirmation__th">業種（大分類）</div>
+									<div class="account-edit__confirmation__td">{{ctrl.industryGroup}}</div>
+								</li>
+								<!--/* 業種（大分類） */-->
+
+								<!--/* 業種（中分類） */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+									<div class="account-edit__confirmation__th">業種（中分類）</div>
+									<div class="account-edit__confirmation__td">{{ctrl.industryType}}</div>
+								</li>
+								<!--/* 業種（中分類）*/-->
+
+								<!--/* 主な取り扱い商材 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+									<div class="account-edit__confirmation__th">主な取り扱い商材</div>
+									<div class="account-edit__confirmation__td">{{ctrl.materialInIndustry}}</div>
+								</li>
+								<!--/* 主な取り扱い商材*/-->
+
+								<!--/* 部署 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+									<div class="account-edit__confirmation__th">部署</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.staffDivision}}</div>
+								</li>
+								<!--/* 部署 */-->
+
+								<!--/* 役職 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+									<div class="account-edit__confirmation__th">役職</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.staffPosition}}</div>
+								</li>
+								<!--/* 役職 */-->
+
+								<!--/* 担当者名 */-->
+								<li class="account-edit__confirmation__item">
+									<div class="account-edit__confirmation__th" ng-if="ctrl.client.usageCorporateAbbreviation != 0">担当者名</div>
+									<div class="account-edit__confirmation__th" ng-if="ctrl.client.usageCorporateAbbreviation == 0">代表者名</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.staffName}}</div>
+								</li>
+								<!--/* 担当者名 */-->
+
+								<!--/* 担当者名（全角カナ） */-->
+								<li class="account-edit__confirmation__item">
+									<div class="account-edit__confirmation__th" ng-if="ctrl.client.usageCorporateAbbreviation != 0">担当者名（カナ）</div>
+									<div class="account-edit__confirmation__th" ng-if="ctrl.client.usageCorporateAbbreviation == 0">代表者名（カナ）</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.staffNameKana}}</div>
+								</li>
+								<!--/* 担当者名（全角カナ） */-->
+
+								<!--/* 業種（大分類） */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+									<div class="account-edit__confirmation__th">業種（大分類）</div>
+									<div class="account-edit__confirmation__td">{{ctrl.industryGroup}}</div>
+								</li>
+								<!--/* 業種（大分類） */-->
+
+								<!--/* 業種（中分類） */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+									<div class="account-edit__confirmation__th">業種（中分類）</div>
+									<div class="account-edit__confirmation__td">{{ctrl.industryType}}</div>
+								</li>
+								<!--/* 業種（中分類）*/-->
+
+								<!--/* 主な取り扱い商材 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+									<div class="account-edit__confirmation__th">主な取り扱い商材</div>
+									<div class="account-edit__confirmation__td">{{ctrl.materialInIndustry}}</div>
+								</li>
+								<!--/* 主な取り扱い商材*/-->
+
+								<!--/* 郵便番号（半角数字） */-->
+								<li class="account-edit__confirmation__item">
+									<div class="account-edit__confirmation__th">郵便番号</div>
+									<div class="account-edit__confirmation__td">{{ctrl.tmp.zip1}}-{{ctrl.tmp.zip2}}</div>
+								</li>
+								<!--/* 郵便番号（半角数字） */-->
+
+								<!--/* 都道府県 */-->
+								<li class="account-edit__confirmation__item">
+									<div class="account-edit__confirmation__th">都道府県</div>
+									<div class="account-edit__confirmation__td">{{ctrl.prefectureValue[ctrl.client.prefectureId]}}</div>
+								</li>
+								<!--/* 都道府県 */-->
+
+								<!--/* 住所 */-->
+								<li class="account-edit__confirmation__item">
+									<div class="account-edit__confirmation__th">住所</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.address1}}</div>
+								</li>
+								<!--/* 住所 */-->
+
+								<!--/* 住所 */-->
+								<li class="account-edit__confirmation__item">
+									<div class="account-edit__confirmation__th">建物名</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.address2}}</div>
+								</li>
+								<!--/* 住所 */-->
+
+								<!--/* 企業サイトURL（半角） 作品実績URL（半角） */-->
+								<li class="account-edit__confirmation__item">
+									<div class="account-edit__confirmation__th" ng-if="ctrl.client.usageCorporateAbbreviation != 0">企業サイトURL</div>
+									<div class="account-edit__confirmation__th" ng-if="ctrl.client.usageCorporateAbbreviation == 0">作品実績URL</div>
+									<div class="account-edit__confirmation__td">{{ctrl.client.url}}</div>
+								</li>
+								<!--/* 企業サイトURL（半角） 作品実績URL（半角） */-->
+
+								<!--/* 電話番号（半角数字） */-->
+								<li class="account-edit__confirmation__item">
+									<div class="account-edit__confirmation__th">電話番号</div>
+									<div class="account-edit__confirmation__td">{{ctrl.tmp.tel1}}-{{ctrl.tmp.tel2}}-{{ctrl.tmp.tel3}}</div>
+								</li>
+								<!--/* 電話番号（半角数字） */-->
+
+								<!--/* 緊急時ご連絡先（半角数字） */-->
+								<li class="account-edit__confirmation__item">
+									<div class="account-edit__confirmation__th">緊急時ご連絡先</div>
+									<div class="account-edit__confirmation__td" ng-if="ctrl.separatedEmergencyContact == null"></div>
+									<div class="account-edit__confirmation__td" ng-if="ctrl.separatedEmergencyContact != null">{{ctrl.separatedEmergencyContact[0]}}-{{ctrl.separatedEmergencyContact[1]}}-{{ctrl.separatedEmergencyContact[2]}}</div>
+								</li>
+								<!--/* 緊急時ご連絡先（半角数字） */-->
+
+								<!--/* 決済方法 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+									<div class="account-edit__confirmation__th">決済方法</div>
+									<div class="account-edit__confirmation__td" ng-if="ctrl.client.paymentType == 1">カード決済</div>
+									<div class="account-edit__confirmation__td" ng-if="ctrl.client.paymentType == 2">請求書決済</div>
+								</li>
+								<!--/* 決済方法 */-->
+
+								<!--/* 本人確認資料1 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+									<div class="account-edit__confirmation__th">本人確認資料1</div>
+									<div class="account-edit__confirmation__td"><img ng-if="ctrl.client.identification1 != null" ng-src="/uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/{{ctrl.client.identification1}}" alt="" /></div>
+								</li>
+								<!--/* 本人確認資料1 */-->
+
+								<!--/* 本人確認資料2 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+									<div class="account-edit__confirmation__th">本人確認資料2</div>
+									<div class="account-edit__confirmation__td"><img ng-if="ctrl.client.identification2 != null" ng-src="/uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/{{ctrl.client.identification2}}" alt="" /></div>
+								</li>
+								<!--/* 本人確認資料2 */-->
+
+								<!--/* 本人確認資料3 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+									<div class="account-edit__confirmation__th">本人確認資料3</div>
+									<div class="account-edit__confirmation__td"><img ng-if="ctrl.client.identification3 != null" ng-src="/uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/{{ctrl.client.identification3}}" alt="" /></div>
+								</li>
+								<!--/* 本人確認資料3 */-->
+
+								<!--/* 本人確認資料4 */-->
+								<li class="account-edit__confirmation__item" ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+									<div class="account-edit__confirmation__th">本人確認資料4</div>
+									<div class="account-edit__confirmation__td"><img ng-if="ctrl.client.identification4 != null" ng-src="/uploaded/client/{{ctrl.client.id}}/{{ctrl.client.token}}/{{ctrl.client.identification4}}" alt="" /></div>
+								</li>
+								<!--/* 本人確認資料4 */-->
+
+							</ul><!-- account-edit__list -->
+						</div><!-- account-edit__box -->
+						<div class="account-edit-submit"><a href="/client/corporate-info-request" class="account-edit-submit__btn">変更申請</a></div>
+					</div>
+				</div>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

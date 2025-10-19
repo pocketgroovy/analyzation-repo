@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="add_invoice_detail_modal">
+<style>
+   @media screen and (max-width: 768px){
+    .modal-header {
+      flex-wrap: wrap;
+      margin-top: 10px; }
+      .modal-header__h {
+        margin-bottom: 10px; }
+    .modal-footer__btn {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center; }
+      .modal-footer .btn+.btn {
+        margin: 5px; }
+}
+</style>
+<script type="text/ng-template" id="add_invoice_detail_modal">
+<div class="block">
+  <div class="modal-header" style="display: flex;align-items: center;padding: .3rem 1.5rem;">
+    <div class="modal-header__h" style="font-size: 20px;color: #d81422;font-weight: bold;margin-right: 50px;">増額決済内容を確認</div>
+    <div class="modal-header__text" style="font-size: 12px;line-height: 1.25;">
+      <span class="modal-header__text__red" style="color: #d81422;">＜注意＞</span><br />オファー時に設定いただいた「報酬」は既にご決済されています。<br />
+      <span class="modal-header__text__red" style="color: #d81422;">増額分のみのご決済となります。</span><br />内容をご確認いただきご決済ください。</div>
+  </div>
+  <section class="modal-body form" style="margin-bottom: 0;padding: 10px 30px 0;">
+
+  <div class="settlement-modal-top-wrap" style="border-bottom: 1px dashed #eaeaea;">
+    <div class="title" style="font-size: 14px; color: #333; font-weight: bold;">{{ctrl.job.jobName}}</div>
+    <div class="id" style="margin-top: 10px; padding-bottom: 10px;color: #333; font-weight: bold;"><span style="color: #999999; font-weight: normal;">案件ID：</span>{{ctrl.job.jobToken}}</div>
+  </div>
+  <!-- /.modal-top-wrap -->
+
+
+  <div class="settlement-modal-cast-data no-cast-img">
+    <div class="data">
+      <div class="name" style="margin-top: 10px; margin-bottom: 10px;color: #333; font-weight: bold;"><span style="color: #999999; font-weight: normal;">キャスト名：</span>{{ctrl.subscriber.nickname}}</div>
+      <div class="code" style="margin-top: 10px; margin-bottom: 10px;color: #333; font-weight: bold;"><span style="color: #999999; font-weight: normal;">プロフィールコード：</span>{{ctrl.subscriber.profileCode}}</div>
+    </div>
+  </div>
+  <!-- /.settlement-modal-cast-data -->
+
+  
+  <table class="table-modal-increase" style="border: 2px solid #d81422;margin: 5px 0;">
+    <tr style="font-size: 15px">
+      <th style="font-weight: bold;padding: 10px 40px 0px 10px;text-align: left;" ng-show="ctrl.settlement.increaseType == 2">増額報酬（税込）</th>
+      <th style="font-weight: bold;padding: 10px 40px 0px 10px;text-align: left;" ng-show="ctrl.settlement.increaseType != 2">増額報酬</th>
+      <td style="padding: 10px 10px 0px 0px; font-weight: normal;">{{ctrl.settlement.remuneration | number}} 円</td>
+    </tr>
+    <tr style="font-size: 15px">
+      <th style="font-weight: bold;padding: 2px 40px 10px 10px;text-align: left;">増額条件</th>
+      <td style="white-space:pre-wrap; text-align:left;padding: 2px 10px 10px 0px; font-weight: normal;">{{ctrl.settlement.increaseCondition}}</td>
+    </tr>
+  </table>
+  <table class="table-modal-increase" style="margin-bottom: 10px;">
+    <tr style="display: flex;justify-content: space-between;width: 210px;">
+      <th ng-show="ctrl.settlement.increaseType == 2" style="text-align: left; font-weight: bold;">システム利用料（税込）<a href="https://guide.cloudcasting.jp/charge/" class="icon-link" target="_blank"><span class="icon-quest"></span></a></th>
+      <th ng-show="ctrl.settlement.increaseType != 2" style="text-align: left; font-weight: bold;">システム利用料 <a href="https://guide.cloudcasting.jp/charge/" class="icon-link" target="_blank"><span class="icon-quest"></span></a></th>
+      <td style="font-weight: normal;">{{ctrl.settlement.matchingCommissionCost * (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount) + ctrl.settlement.overMatchingCommissionCost | number}} 円</td>
+    </tr>
+    <tr style="display: flex;justify-content: space-between;width: 210px;" ng-show="ctrl.settlement.increaseType != 2">
+      <th style="text-align: left; font-weight: bold;">消費税</th>
+      <td style="font-weight: normal;">{{ctrl.settlement.consumptionTaxCost | number}} 円</td>
+    </tr>
+    <tr style="display: flex;justify-content: space-between;width: 210px;">
+      <th class="th-goukei" style="text-align: left; font-weight: bold;" ng-show="ctrl.settlement.increaseType != 2">合計（税込）</th>
+      <th class="th-goukei" style="text-align: left; font-weight: bold;" ng-show="ctrl.settlement.increaseType == 2">合計</th>
+      <td class="td-goukei" style="font-weight: normal;">{{ctrl.settlement.invoiceAmount | number}} 円</td>
+    </tr>
+  </table>
+
+  <table class="table-modal-increase" style="margin-bottom: 10px;">
+    <tr>
+      <th style="text-align: left;">お支払い方法　</th>
+      <td>銀行振込（請求書発行）</td>
+    </tr>
+    <tr>
+      <th style="text-align: left;">お支払い期限</th>
+      <td>
+        決済日の翌月末日（金融機関休業日の場合は前営業日）
+      </td>
+    </tr>
+  </table>
+
+
+
+  <div style="margin-bottom:20px; font-size:12px;">
+    <p style="margin:0 0 10px 0;">法人の方は、お支払い手続きに「請求書発行（月末締め翌月未払い）」と「カード決済」をご利用いただけます。</p>
+    <p style="margin:0 0 10px 0;">ご希望に応じて、アカウント情報編集から決済方法を選択してください。</p>
+    <p style="margin:0"><a href="https://cloudcasting.jp/client/edit" style="color: #32bbb7;">アカウント情報を編集する＞＞</a></p>
+  </div>
+  </section>
+
+
+  <div class="modal-footer">
+      <!--<div class="flex-container">-->
+      <div style="display: -webkit-flex;display: flex;-webkit-justify-content: space-between;justify-content: space-between;">
+          <div style="margin-left:auto;" class="modal-footer__btn">
+              <a class="btn" href="/contact/" style="font-size: 13px;padding: 4px 20px;line-height: 1.25;height: 40px;">金額の訂正は<br />事務局へお問い合わせください</a>
+              <a class="btn btn-pink" ng-click="ctrl.passConfirm()">この内容で決済する</a>
+              <a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+          </div>
+      </div>
+  </div>
+</div>
+</script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

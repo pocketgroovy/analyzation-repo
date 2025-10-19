@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="detail_modal">
+    <style>
+        .modal-content {
+            border-radius: 8px;
+            box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+            background-color: #fff;
+        }
+        .modal-header.detail-report {
+            font-family: HiraginoSans-W3;
+            font-size: 15px;
+            color: #000;
+        }
+        .title-field {
+            font-family: HiraginoSans-W3;
+            font-size: 12px;
+            line-height: 1.25;
+            color: #000;
+        }
+        .insight-detail_image {
+            display: flex !important;
+            flex-wrap: wrap;
+            gap: 1px;
+            width: 75%;
+        }
+        .insight-detail_image img {
+            width: 150px;
+            height: 230px;
+            cursor: pointer;
+            object-fit: cover;
+        }
+        .image-report {
+            width: 124px;
+            height: 124px;
+            object-fit: cover;
+        }
+        .lb-nav a.lb-next, .lb-nav a.lb-prev {
+            opacity: 1;
+        }
+        .content-field {
+            font-family: HiraginoSans-W3;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #000;
+            word-break: break-all;
+        }
+        .report-detail-white {
+            font-family: HiraginoSans-W3;
+            font-size: 14px;
+            font-weight: bold;
+            color: #48485a;
+            border: solid 1px #333;
+        }
+    </style>
+    <script type="text/ng-template"
+            id="insight_detail_modal">
+        <div class="block">
+            <div class="modal-header detail-report">
+                インサイト管理
+            </div>
+
+            <section
+                    class="modal-body form" style="padding-bottom: 0; margin-bottom: 0; padding-top: 0">
+
+                <section>
+                    <div class="title-field">
+                        オファーID
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.insight.offerId}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        オファー名
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.insight.offerName}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        キャスト名
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.insight.castName}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        報告日時
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.insight.submittedAt}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        投稿内容
+                    </div>
+                    <div class="content-field">
+                        <a ng-if="ctrl.insight.postUrl" href={{ctrl.insight.postUrl}} target="_blank">{{ctrl.insight.postUrl}}</a>
+                        <img ng-if="!ctrl.insight.postUrl" class="image-report" src="/uploaded/postreport/{{ctrl.insight.reportId}}/{{ctrl.insight.image}}" alt=""/>
+                    </div>
+                </section>
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        画像<br>Click to enlarge
+                    </div>
+                    <div class="insight-detail_image" data-lightbox="gallery-insight">
+                        <a ng-if="ctrl.insight.img1" href="/uploaded/postinsignt/{{ctrl.insight.insightId}}/{{ctrl.insight.img1}}" data-lightbox="gallery-insight"><img src="/uploaded/postinsignt/{{ctrl.insight.insightId}}/{{ctrl.insight.img1}}" alt=""/></a>
+                        <a ng-if="ctrl.insight.img2" href="/uploaded/postinsignt/{{ctrl.insight.insightId}}/{{ctrl.insight.img2}}" data-lightbox="gallery-insight"><img src="/uploaded/postinsignt/{{ctrl.insight.insightId}}/{{ctrl.insight.img2}}" alt=""/></a>
+                        <a ng-if="ctrl.insight.img3" href="/uploaded/postinsignt/{{ctrl.insight.insightId}}/{{ctrl.insight.img3}}" data-lightbox="gallery-insight"><img src="/uploaded/postinsignt/{{ctrl.insight.insightId}}/{{ctrl.insight.img3}}" alt=""/></a>
+                        <a ng-if="ctrl.insight.img4" href="/uploaded/postinsignt/{{ctrl.insight.insightId}}/{{ctrl.insight.img4}}" data-lightbox="gallery-insight"><img src="/uploaded/postinsignt/{{ctrl.insight.insightId}}/{{ctrl.insight.img4}}" alt=""/></a>
+                        <a ng-if="ctrl.insight.img5" href="/uploaded/postinsignt/{{ctrl.insight.insightId}}/{{ctrl.insight.img5}}" data-lightbox="gallery-insight"><img src="/uploaded/postinsignt/{{ctrl.insight.insightId}}/{{ctrl.insight.img5}}" alt=""/></a>
+                    </div>
+                </section>
+
+                <div class="modal-footer" style="border-top: none; margin-top: 0">
+
+                    <a class="btn btn-white report-detail-white"
+                       ng-click="ctrl.dismiss()">戻る</a>
+                </div>
+        </div>
+    </script>
+</div>
+</body>
+</html>

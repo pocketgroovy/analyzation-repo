@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+ng-app="BijinApp">
+	<head>
+		<!-- Google Tag Manager -->
+		<script>
+			/*<![CDATA[*/
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+			})(window,document,'script','dataLayer','GTM-5VZL8HV');
+		/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="contact/parts/meta :: meta"></th:block>
+
+		<link rel="stylesheet" href="/css/client/after201909/common.css" />
+		<link rel="stylesheet" href="/css/client/after201909/beforelogin.css" />
+		<link rel="stylesheet" href="/css/modal/bootstrap.css" />
+		<script th:src="@{https://www.google.com/recaptcha/api.js(render=${@environment.getProperty('recaptcha.siteKey')})}"></script>
+
+
+		<th:block th:include="contact/parts/js :: js"></th:block>
+		<script th:src="@{/js/common/service/input-validator.js(v=${@environment.getProperty('content.version')})}"></script>
+
+		<script th:inline="javascript">
+			var recaptchaSiteKey = [[${@environment.getProperty('recaptcha.siteKey')}]];
+		</script>
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/verify-recaptcha-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="IndexController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\')'" id="confirm_position" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+
+		<div class="area-all">
+
+			<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+			<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+			<!--/* パンくずリスト */-->
+			<th:block th:include="contact/parts/breadcrumb :: breadcrumb"></th:block>
+
+			<div class="area-contacthead" ng-if="!ctrl.confirm">
+				<h2 class="area-contacthead__h">お問い合わせ</h2>
+				<div class="area-contacthead__img">
+					<img src="/images/contact/contacthead.png" srcset="/images/contact/contacthead.png 1x,/images/contact/contacthead_2x.png 2x" width="295" height="67" alt="welcome" />
+				</div>
+				<p class="area-contacthead__catch">ご利用検討いただきありがとうございます。<br />お気軽にお問い合わせください。</p>
+				<p class="area-contacthead__text" >運営事業者であるBIJIN&amp;Co.株式会社の担当者よりご連絡いたします。</p>
+				<p class="area-contacthead__text">
+					※なお、多数のお問い合わせをいただいておりますため、ご返信までに１～２営業日いただくことがございます。予めご了承くださいませ。<br />
+					お急ぎの場合は、弊社サポートデスク（<span class="pc">050-3816-4240</span><a href="tel:05038164240" class="sp tellink">050-3816-4240</a>）までお電話いただけますようお願い申し上げます。
+				</p>
+				<p class="area-contacthead__compliance"><a href="https://www.bijin-co.jp/company/compliance.html" target="_blank">コンプライアンスに関するお問い合わせ≫</a></p>
+				<div class="area-register">
+					<p class="area-register__text">お問い合わせの前に会員登録をしていただくと<br />お問い合わせ後のオファー作成サポートやおすすめのタレントの紹介などスムーズです。</p>
+					<p class="area-register__btn"><a href="/client/public/register">会員登録がまだの方はこちら</a></p>  
+				</div>
+			</div><!-- .area-contacthead -->
+
+			<div class="area-contactmenu" ng-if="!ctrl.confirm">
+				<ul class="contact-menu">
+					<li class="contact-menu__item"><a href="https://guide.cloudcasting.jp/">マニュアルサイト</a></li>
+					<li class="contact-menu__item"><a href="http://guide.cloudcasting.jp/category/faq/">よくある質問</a></li>
+					<li class="contact-menu__item"><a href="https://guide.cloudcasting.jp/category/case/">事例集</a></li>
+				</ul><!-- .contact-menu -->
+				<p class="area-contactmenu__text">下記の注意事項をご確認いただき、必要な情報をご入力の上「入力内容の確認画面へ」ボタンをクリックしてください。（<span class="red">※</span>印がついている項目は入力必須です）</p>
+			</div><!-- .area-contactmenu -->
+
+			<div class="contact-errorhead" ng-show="ctrl.hasError" ng-cloak="" ng-if="!ctrl.confirm" id="base_position">
+				<span class="contact-errorhead__text">正しく入力されていない項目、もしくは必須項目で未入力の項目があります。</span>
+			</div><!-- .contact-errorhead -->
+
+			<form class="area-contactform" name="contactForm" ng-submit="ctrl.submit(contactForm)" novalidate="" ng-cloak="" ng-if="!ctrl.confirm">
+				<div class="contact-formbox">
+					<h3 class="contact-formbox__h">基本情報</h3>
+					<ul class="contact-formlist">
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">お名前</div>
+							<div class="contact-formlist__td">
+								<input
+								name="name"
+								class="w480"
+								type="text"
+								placeholder="山田太郎"
+								ng-model="ctrl.contact.name"
+								ng-class="{error : (contactForm.name.$touched || contactForm.$submitted) &amp;&amp; contactForm.name.$error.required}"
+								ng-required="true"
+								/>
+								<p class="contact-formlist__error" ng-show="(contactForm.name.$touched || contactForm.$submitted) &amp;&amp; contactForm.name.$error.required">※必須項目です</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">お名前（ふりがな）</div>
+							<div class="contact-formlist__td">
+								<input
+								name="kana"
+								class="w480"
+								type="text"
+								placeholder="やまだたろう"
+								ng-model="ctrl.contact.kana"
+								ng-class="{error : (contactForm.kana.$touched || contactForm.$submitted) &amp;&amp; contactForm.kana.$error.required}"
+								ng-required="true"
+								/>
+								<p class="contact-formlist__error" ng-show="(contactForm.kana.$touched || contactForm.$submitted) &amp;&amp; contactForm.kana.$error.required">※必須項目です</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">メールアドレス</div>
+							<div class="contact-formlist__td">
+								<input
+								name="email"
+								class="w480"
+								type="email"
+								placeholder="email@email.com"
+								ng-model="ctrl.contact.email"
+								ng-class="{error : (contactForm.email.$touched || contactForm.$submitted) &amp;&amp; (contactForm.email.$error.required || contactForm.email.$error.email)}"
+								ng-required="true"
+								/>
+								<span class="contact-formlist__caption">半角英数字</span>
+								<p class="contact-formlist__error" ng-show="(contactForm.email.$touched || contactForm.$submitted) &amp;&amp; contactForm.email.$error.required">※必須項目です</p>
+								<p class="contact-formlist__error" ng-show="(contactForm.email.$touched || contactForm.$submitted) &amp;&amp; contactForm.email.$error.email">
+									※メールアドレスは半角英数字でご入力ください<br />
+									※メールアドレスを正しくご入力ください
+								</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">電話番号</div>
+							<div class="contact-formlist__td">
+								<div class="contact-formtel">
+									<input
+									type="tel"
+									name="tel1"
+									ng-model="ctrl.label.tel1"
+									ng-class="{error : (contactForm.tel1.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.required || contactForm.tel1.$error.pattern)}"
+									ng-pattern="/^-?\d+$/"
+									ng-required="true"
+									/>
+									<span class="contact-formtel__hyphen">-</span>
+									<input
+									type="tel"
+									name="tel2"
+									ng-model="ctrl.label.tel2"
+									ng-class="{error : (contactForm.tel2.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel2.$error.required || contactForm.tel2.$error.pattern)}"
+									ng-pattern="/^-?\d+$/"
+									ng-required="true"
+									/>
+									<span class="contact-formtel__hyphen">-</span>
+									<input
+									type="tel"
+									name="tel3"
+									ng-model="ctrl.label.tel3"
+									ng-class="{error : (contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel3.$error.required || contactForm.tel3.$error.pattern)}"
+									ng-pattern="/^-?\d+$/"
+									ng-required="true"
+									/>
+								</div>
+								<span class="contact-formlist__caption">半角数字</span>
+								<p class="contact-formlist__error" ng-show="(contactForm.tel1.$touched || contactForm.tel2.$touched  || contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.required || contactForm.tel2.$error.required || contactForm.tel3.$error.required)">※必須項目です</p>
+								<p class="contact-formlist__error" ng-show="(contactForm.tel1.$touched || contactForm.tel2.$touched  || contactForm.tel3.$touched || contactForm.$submitted) &amp;&amp; (contactForm.tel1.$error.pattern || contactForm.tel2.$error.pattern || contactForm.tel3.$error.pattern)">※電話番号は半角数字でご入力ください</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">会社名・屋号名</div>
+							<div class="contact-formlist__td">
+								<input
+								name="businessName"
+								class="w480"
+								type="text"
+								placeholder="山田商事"
+								ng-model="ctrl.contact.businessName"
+								ng-class="{error : (contactForm.businessName.$touched || contactForm.$submitted) &amp;&amp; contactForm.businessName.$error.required}"
+								ng-required="true"
+								/>
+								<p class="contact-formlist__error" ng-show="(contactForm.businessName.$touched || contactForm.$submitted) &amp;&amp; contactForm.businessName.$error.required">※必須項目です</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item">
+							<div class="contact-formlist__th required">お問い合わせ種別</div>
+							<div class="contact-formlist__td">
+								<div class="contact-formcategory">
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="1" ng-model="ctrl.contact.contactType" ng-click="ctrl.changeContactTypeDetailOption()"/>
+											<span class="label-text" ng-class="{active:isContactType1Active}" >タレントやモデルのキャスティングについて</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="2" ng-model="ctrl.contact.contactType" ng-click="ctrl.changeContactTypeDetailOption()" />
+											<span class="label-text" ng-class="{active:isContactType2Active}" >インフルエンサーマーケティングについて</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="3" ng-model="ctrl.contact.contactType" ng-click="ctrl.changeContactTypeDetailOption()" />
+											<span class="label-text" ng-class="{active:isContactType3Active}" >講演会講師のキャスティングについて</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="4" ng-model="ctrl.contact.contactType" ng-click="ctrl.changeContactTypeDetailOption()" />
+											<span class="label-text" ng-class="{active:isContactType4Active}" >料金や使い方などのサービスサポート</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="8" ng-model="ctrl.contact.contactType" ng-click="ctrl.changeContactTypeDetailOption()" />
+											<span class="label-text" ng-class="{active:isContactType8Active}" >キャスティングご予算の相談について</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="7" ng-model="ctrl.contact.contactType" ng-click="ctrl.changeContactTypeDetailOption()" />
+											<span class="label-text" ng-class="{active:isContacttypeShootingActive}" >キャスティングと併せた撮影等について</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="5" ng-model="ctrl.contact.contactType" ng-click="ctrl.changeContactTypeDetailOption()" />
+											<span class="label-text" ng-class="{active:isContactType5Active}" >アライアンスや取材について</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="9" ng-model="ctrl.contact.contactType" ng-click="ctrl.changeContactTypeDetailOption()" />
+											<span class="label-text" ng-class="{active:isContactType9Active}" >進行中のオファーについて</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="10" ng-model="ctrl.contact.contactType" ng-click="ctrl.changeContactTypeDetailOption()" />
+											<span class="label-text" ng-class="{active:isContactType10Active}" >システム不具合に関するお問い合わせ</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactCategory" ng-value="6" ng-model="ctrl.contact.contactType" ng-click="ctrl.changeContactTypeDetailOption()" />
+											<span class="label-text" ng-class="{active:isContactType6Active}" >その他 お問い合わせ</span>
+										</label>
+									</div>
+								</div>
+								<p class="contact-formlist__error" ng-show="ctrl.invalidcontactType" >※必須項目です</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item" ng-show="ctrl.contact.contactType == 4">
+							<div class="contact-formlist__th required">お問い合わせ種別の詳細</div>
+							<div class="contact-formlist__td">
+								<div class="contact-formcategory">
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactTypeDetailOption" ng-required="ctrl.contact.contactType === 4" ng-value="1" ng-model="ctrl.contact.contactTypeDetailOption"/>
+											<span class="label-text" ng-class="" >クラウドキャスティングの資料が欲しい</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactTypeDetailOption" ng-required="ctrl.contact.contactType === 4" ng-value="2" ng-model="ctrl.contact.contactTypeDetailOption"/>
+											<span class="label-text" ng-class="" >オンラインやお電話でのご説明希望</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactTypeDetailOption" ng-required="ctrl.contact.contactType === 4" ng-value="3" ng-model="ctrl.contact.contactTypeDetailOption"/>
+											<span class="label-text" ng-class="" >その他</span>
+										</label>
+									</div>
+								</div>
+								<p class="contact-formlist__error" ng-show="ctrl.invalidcontactTypeChild" >※必須項目です</p>
+							</div>
+						</li>
+						<li class="contact-formlist__item" ng-show="ctrl.contact.contactType == 9">
+							<div class="contact-formlist__th required">お問い合わせ種別の詳細</div>
+							<div class="contact-formlist__td">
+								<div class="contact-formcategory">
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactTypeDetailOption" ng-required="ctrl.contact.contactType == 9" ng-value="4" ng-model="ctrl.contact.contactTypeDetailOption"/>
+											<span class="label-text" ng-class="" >オファーについて</span>
+										</label>
+									</div>
+									<div class="category-item">
+										<label class="custom-radio">
+											<input type="radio" name="contactTypeDetailOption" ng-required="ctrl.contact.contactType == 9" ng-value="5" ng-model="ctrl.contact.contactTypeDetailOption"/>
+											<span class="label-text" ng-class="" >キャンセルについて</span>
+										</label>
+									</div>
+								</div>
+								<p class="contact-formlist__error" ng-show="ctrl.invalidcontactTypeChild" >※必須項目です</p>
+							</div>
+						</li>
+					</ul><!-- .contact-formlist -->
+					<div ng-show="ctrl.contact.contactType == 10" class="box_contact">
+						<div class="box_contact-text1">クラウドキャスティングご利用時の推奨環境はこちらをご確認ください。</div>
+						<a class="box_contact-link" href="https://guide.cloudcasting.jp/requirements/" target="_blank">
+							サービス推奨環境≫
+						</a>
+						<div class="box_contact-text1 mt-5">メンテナンス画面から切り替わらない時やエラーが発生するとき。</div>
+						<div class="box_contact-text2">サーバーメンテナンス対応終了後も、メンテナンス中の画面が表示され続けてしまう場合がございます。<br />
+							また、エラーが発生した際には、大変お手数ではございますが下記をご確認いただき、改めてログインをお願いいたします。</div>
+						<a class="box_contact-link" href="https://guide.cloudcasting.jp/faq/#i-9" target="_blank">
+							エラーが発生する時≫
+						</a>
+					</div>
+				</div><!-- .contact-formbox -->
+
+				<th:block th:include="contact/parts/contact_type :: contact_type"></th:block>
+
+				<div class="contact-formsubmit">
+					<p class="contact-formsubmit__caption" style="text-align: unset">
+						お問い合わせいただきました内容は、弊社の掲げる個人情報保護方針に沿って管理し、お客様の同意なく第三者に開示・提供することはございません。<br />
+						詳細につきましては、当サイトの「<a href="https://www.bijin-co.jp/company/privacypolicy.html" style="text-decoration: underline;" target="_blank" class="link">プライバシーポリシー</a>」をご参照ください。
+					</p>
+					<div class="box_noti-download" ng-show="ctrl.contact.contactType == 4 && ctrl.contact.contactTypeDetailOption == 1">
+						<div class="box_noti-download-text">※送信後に資料がダウンロードされます</div>
+					</div>
+					<div class="contact-formsubmit__submit margin4rem0">
+						<input type="submit" value="入力内容の確認画面へ" />
+					</div>
+					<p class="contact-formsubmit__caption">* 弊社からのメールは @bijin-co.jp、@cloudcasting.jpドメインのアドレスから送信されます。このドメインからのメールを受信可能にご設定ください。</p>
+				</div><!-- .contact-formsubmit -->
+
+			</form><!-- .area-contactform -->
+
+			<div class="contact-tel">
+				<p class="contact-tel__text">お電話でのお問い合わせも受け付けております</p>
+				<div class="contact-tel__num-area">
+					<p class="contact-tel__num"><a href="tel:05038164240">050-3816-4240</a></p>
+					<p class="contact-tel__bottom">受付時間 10:00 - 18:00（土日祝休み）</p>
+				</div>
+			</div>
+
+			<!--/* confirm */-->
+			<th:block th:include="contact/parts/confirm :: confirm"></th:block>
+
+			<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+			<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		</div><!-- .area-all -->
+
+		<th:block th:include="contact/parts/analytics"></th:block>
+
+		<script type="text/javascript">
+		// ページ内スムーススクロール
+			$('a[href^="#"]').click(function() {
+			var speed = 400;
+			var href= $(this).attr("href");
+			var target = $(href == "#" || href == "" ? 'html' : href);
+			var position = target.offset().top - 60;
+			$('body,html').animate({scrollTop:position}, speed, 'swing');
+			return false;
+			});
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

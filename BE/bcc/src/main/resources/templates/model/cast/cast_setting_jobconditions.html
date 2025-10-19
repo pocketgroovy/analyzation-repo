@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/cast_setting_jobconditions.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='CastSettingJobConditionsController as ctrl' th:attr="ng-init='ctrl.cast='+${modelOne}+';ctrl.auth='+${auth}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+			<th:block th:include="model/cast/cast_setting_alert_modal :: cast_setting_alert_modal" />
+			<th:block th:include="model/modal :: cast_modal" />
+
+			<div class="area-all cast-setting">
+				<div class="config-header">
+					<div class="config-header__config" ng-controller="NavigationController as nav"><a href="javascript:vois(0);" ng-click="nav.back()"></a><span>出演希望条件</span></div>
+				</div>
+
+				<div class="area-wrap">
+					<form action="" name="forms.form1">
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">種類を選択</h2>
+							<ul class="config-pro-box__list" ng-init="ctrl.initGenreList(ctrl.cast.castGenreIdList)">
+								<li class="config-pro-box__list__item" ng-class="{active : ctrl.searchGenre[{{$index}} + 1]}" ng-repeat="castGenre in ctrl.castGenreValue track by $index">
+									<a href="javascript:void(0);" ng-click="ctrl.selectCastGenre($index + 1)">{{castGenre}}</a>
+								</li>
+							</ul>
+						</div>
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">活動希望エリア</h2>
+							<div class="config-pro-area" ng-init="ctrl.initWorkPrefectures(ctrl.cast.wishWorkPrefectureId)">
+								<!-- ↓ここに選択したものが入る -->
+								<ul class="config-pro-area__chosen">
+									<li class="config-pro-area__chosen__item" ng-show="ctrl.workPrefectures[{{prefecture.key}}] == true" ng-repeat="prefecture in ctrl.prefectureGroupValue">
+										<a href="javascript:void(0);" ng-click="ctrl.selectWorkPrefectures(prefecture.key)">{{prefecture.value}}</a>
+									</li>
+								</ul>
+								<!-- ↓ここから選択する -->
+								<ul class="config-pro-area__region">
+									<li class="config-pro-area__region__row">
+										<a href="javascript:void(0);" class="config-pro-area__region__name" ng-class="{open : ctrl.isOpen0 == true}" ng-click="ctrl.isOpen0 = !ctrl.isOpen0">北海道・東北</a>
+										<ul class="config-pro-area__region__list">
+											<li class="config-pro-area__region__list__item" ng-class="{active : ctrl.workPrefectures[{{prefecture.key}}] == true }" ng-repeat="prefecture in ctrl.prefectureGroupValue | filter : '北海道・東北'">
+												<a href="javascript:void(0);" ng-click="ctrl.selectWorkPrefectures(prefecture.key)">{{prefecture.value}}</a>
+											</li>
+										</ul>
+									</li>
+									<li class="config-pro-area__region__row">
+										<a href="javascript:void(0);" class="config-pro-area__region__name" ng-class="{open : ctrl.isOpen1 == true}" ng-click="ctrl.isOpen1 = !ctrl.isOpen1">関東</a>
+										<ul class="config-pro-area__region__list">
+											<li class="config-pro-area__region__list__item" ng-class="{active : ctrl.workPrefectures[{{prefecture.key}}] == true }" ng-repeat="prefecture in ctrl.prefectureGroupValue | filter : '関東'">
+												<a href="javascript:void(0);" ng-click="ctrl.selectWorkPrefectures(prefecture.key)">{{prefecture.value}}</a>
+											</li>
+										</ul>
+									</li>
+									<li class="config-pro-area__region__row">
+										<a href="javascript:void(0);" class="config-pro-area__region__name" ng-class="{open : ctrl.isOpen2 == true}" ng-click="ctrl.isOpen2 = !ctrl.isOpen2">中部</a>
+										<ul class="config-pro-area__region__list">
+											<li class="config-pro-area__region__list__item" ng-class="{active : ctrl.workPrefectures[{{prefecture.key}}] == true }" ng-repeat="prefecture in ctrl.prefectureGroupValue | filter : '中部'">
+												<a href="javascript:void(0);" ng-click="ctrl.selectWorkPrefectures(prefecture.key)">{{prefecture.value}}</a>
+											</li>
+										</ul>
+									</li>
+									<li class="config-pro-area__region__row">
+										<a href="javascript:void(0);" class="config-pro-area__region__name" ng-class="{open : ctrl.isOpen3 == true}" ng-click="ctrl.isOpen3 = !ctrl.isOpen3">近畿</a>
+										<ul class="config-pro-area__region__list">
+											<li class="config-pro-area__region__list__item" ng-class="{active : ctrl.workPrefectures[{{prefecture.key}}] == true }" ng-repeat="prefecture in ctrl.prefectureGroupValue | filter : '近畿'">
+												<a href="javascript:void(0);" ng-click="ctrl.selectWorkPrefectures(prefecture.key)">{{prefecture.value}}</a>
+											</li>
+										</ul>
+									</li>
+									<li class="config-pro-area__region__row">
+										<a href="javascript:void(0);" class="config-pro-area__region__name" ng-class="{open : ctrl.isOpen4 == true}" ng-click="ctrl.isOpen4 = !ctrl.isOpen4">中国・四国</a>
+										<ul class="config-pro-area__region__list">
+											<li class="config-pro-area__region__list__item" ng-class="{active : ctrl.workPrefectures[{{prefecture.key}}] == true }" ng-repeat="prefecture in ctrl.prefectureGroupValue | filter : '中国・四国'">
+												<a href="javascript:void(0);" ng-click="ctrl.selectWorkPrefectures(prefecture.key)">{{prefecture.value}}</a>
+											</li>
+										</ul>
+									</li>
+									<li class="config-pro-area__region__row">
+										<a href="javascript:void(0);" class="config-pro-area__region__name" ng-class="{open : ctrl.isOpen5 == true}" ng-click="ctrl.isOpen5 = !ctrl.isOpen5">九州・沖縄</a>
+										<ul class="config-pro-area__region__list">
+											<li class="config-pro-area__region__list__item" ng-class="{active : ctrl.workPrefectures[{{prefecture.key}}] == true }" ng-repeat="prefecture in ctrl.prefectureGroupValue | filter : '九州・沖縄'">
+												<a href="javascript:void(0);" ng-click="ctrl.selectWorkPrefectures(prefecture.key)">{{prefecture.value}}</a>
+											</li>
+										</ul>
+									</li>
+								</ul>
+							</div>
+						</div>
+						<div class="config-fixbnr">
+							<ul class="config-fixbnr__list">
+								<li class="config-fixbnr__list__item"><a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.save(forms.form1, ctrl.cast)">保存</a></li>
+							</ul>
+						</div>
+					</form>
+
+					<div class="config-footer">
+						<div class="config-footer__f">
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/top')"><span>トップ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')"><span>マイページ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/message')"><span>メッセージ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/history')"><span>出演履歴</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/notice')"><span>お知らせ一覧</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting')"><span>各種設定</span></a></div>
+						</div>
+					</div>
+
+					<footer class="area-footer">
+						<div class="area-footer__purple" style="display: none"></div>
+						<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+						<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+					</footer>
+				</div>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='top'">
+	<body ng-controller='loginAfterTopController as ctrl'  th:attr="ng-init='ctrl.init('+${count}+');'">
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<header>CLOUDCASTINGへようこそ</header>
+
+			<!--アドミン画面メイン -->
+			<div class="block">
+				<div class="flexbox">
+					<div>
+						<section class="header">
+							<div class="txt18">登録キャスト</div>
+							<div class="txt18">{{ctrl.count.allCastCount}}人</div>
+						</section>
+						<hr/>
+						<h3>当月までの累積</h3>
+						<section>
+							<div>キャストの応募回数</div>
+							<div>{{ctrl.count.sumAllApplicationCount}}回</div>
+						</section>
+						<section>
+							<div>キャストの応募者数</div>
+							<div>{{ctrl.count.sumAllApplicationCastCount}}人</div>
+						</section>
+						<section>
+							<div>キャストが指名された回数</div>
+							<div>{{ctrl.count.sumAllDesignationCount}}回</div>
+						</section>
+						<section>
+							<div>キャストが指名された人数</div>
+							<div>{{ctrl.count.sumAllDesignationCastCount}}人</div>
+						</section>
+						<hr/>
+						<div style="display:flex">
+							<h3>今月のキャスト状況</h3>
+							<div style="width:25%;margin-left:30px">
+								<select ng-model="ctrl.selectCastYear" class="form-control" style="height:65%;" name="selectCastYear" ng-options="year for year in ctrl.year"></select>
+							</div>
+							<div style="width:25%;">
+								<select ng-model="ctrl.selectCastMonth" class="form-control" style="height:65%;" name="selectCastMonth" ng-options="month for month in ctrl.month"></select>
+							</div>
+						</div>
+						<section>
+							<div>キャストの応募回数</div>
+							<div>{{ctrl.count.sumAllMonthlyApplicationCount}}回</div>
+						</section>
+						<section>
+							<div>キャストの応募者数</div>
+							<div>{{ctrl.count.sumAllMonthlyApplicationCastCount}}人</div>
+						</section>
+						<section>
+							<div>キャストが指名された回数</div>
+							<div>{{ctrl.count.sumAllMonthlyDesignationCount}}回</div>
+						</section>
+						<section>
+							<div>キャストが指名された人数</div>
+							<div>{{ctrl.count.sumAllMonthlyDesignationCastCount}}人</div>
+						</section>
+					</div>
+					<div>
+						<section class="header">
+							<div class="txt18">登録クライアント</div>
+							<div class="txt18">{{ctrl.count.allClientCount}}社</div>
+						</section>
+						<hr/>
+						<h3>当月までの累積</h3>
+						<section>
+							<div>登録された募集案件</div>
+							<div>{{ctrl.count.sumAllClientApplicationCount}}件</div>
+						</section>
+						<section>
+							<div>登録された指名案件</div>
+							<div>{{ctrl.count.sumAllClientDesignationCount}}件</div>
+						</section>
+						<section>
+							<div>ログインアカウント数</div>
+							<div>{{ctrl.count.allLoginClientCount}}件</div>
+						</section>
+						<section>
+							<div>オファー実績アカウント数</div>
+							<div>{{ctrl.count.offerClientCount}}人</div>
+						</section>
+						<hr/>
+						<div style="display:flex">
+							<h3>今月のクライアント状況</h3>
+							<div style="width:25%;margin-left:30px">
+								<select ng-model="ctrl.selectClientYear" class="form-control" style="height:65%;" name="selectClientYear" ng-options="year for year in ctrl.year"></select>
+							</div>
+							<div style="width:25%;">
+								<select ng-model="ctrl.selectClientMonth" class="form-control" style="height:65%;" name="selectClientMonth" ng-options="month for month in ctrl.month"></select>
+							</div>
+						</div>
+						<section>
+							<div>登録された募集案件</div>
+							<div>{{ctrl.count.sumMonthlyClientApplicationCount}}件</div>
+						</section>
+						<section>
+							<div>登録された指名案件</div>
+							<div>{{ctrl.count.sumMonthlyClientDesignationCount}}件</div>
+						</section>
+						<section>
+							<div>今月のログインアカウント</div>
+							<div>{{ctrl.count.monthlyLoginClientCount}}件</div>
+						</section>
+						<section>
+							<div>オファー実績アカウント数</div>
+							<div>{{ctrl.count.monthlyOfferClientCount}}人</div>
+						</section>
+					</div>
+				</div>
+
+				<div class="flexbox col-1">
+					<div>
+						<section class="header">
+							<div class="txt18">起用回数</div>
+							<div style="width:25%;margin-left:30px">
+								<select ng-model="ctrl.selectAppointmentYear" class="form-control" style="height:65%;" name="selectAppointmentYear" ng-options="year for year in ctrl.year"></select>
+							</div>
+							<div style="width:25%;">
+								<select ng-model="ctrl.selectAppointmentMonth" class="form-control" style="height:65%;" name="selectAppointmentMonth" ng-options="month for month in ctrl.month"></select>
+							</div>
+							<div class="txt18">{{ctrl.count.allEstablishmentCount}}回</div>
+						</section>
+						<hr/>
+						<div class="body">
+							<div>
+								<h3>当月の数値</h3>
+								<section>
+									<div>今月の起用確定数</div>
+									<div>{{ctrl.count.sumMonthlyAppointment}}回</div>
+								</section>
+								<section>
+									<div>今月の出演数（予定）</div>
+									<div>{{ctrl.count.sumMonthlyApplicationDesignationEstablishmentCount}}回</div>
+								</section>
+							</div>
+							<div>
+								<h3>当月までの累積</h3>
+								<section>
+									<div>募集の起用確定数</div>
+									<div>{{ctrl.count.allApplicationEstablishmentCount}}回</div>
+								</section>
+								<section>
+									<div>指名の起用確定数</div>
+									<div>{{ctrl.count.allDesignationEstablishmentCount}}回</div>
+								</section>
+							</div>
+							<div>
+								<h3>当月の出演予定者数</h3>
+								<section>
+									<div>募集の出演予定者数</div>
+									<div>{{ctrl.count.sumMonthlyApplicationEstablishmentCastCount}}人</div>
+								</section>
+								<section>
+									<div>指名の出演予定者数</div>
+									<div>{{ctrl.count.sumMonthlyDesignationEstablishmentCastCount}}人</div>
+								</section>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

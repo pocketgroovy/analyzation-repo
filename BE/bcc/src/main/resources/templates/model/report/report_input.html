@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}">
+    <body ng-controller='ReportController as ctrl'>
+        <article layout:fragment="contents" class="main" id="layout">
+
+            <main th:fragment="report_input">
+
+                <div class="wrapper__inner">
+                    <div class="header__spacer"></div>
+                    <h2 class="title__page">出演完了報告</h2>
+
+                    <div class="title__yellow--back">
+                        <div class="img__wrap img__liquid">
+                            <img ng-src="/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}" alt="" />
+                        </div>
+                        <h2 class="title">{{ctrl.job.jobName}}</h2>
+                    </div>
+                    <p>&nbsp;</p>
+
+                    <p class="txt__red fs10 pb10">（※）は入力必須項目です</p>
+
+                    <div class="block__pad">
+                            <h3 class="title__normal">実際出演した日
+                            <span style="color: #ff0000;">（※）</span>
+                            </h3>
+                            <table class="w100per">
+                                <tr>
+                                    <td>
+                                      <select ng-model="ctrl.operatedYear" class="select__common--grey w98per" name="operatedYear" ng-options="year for year in ctrl.year">
+                                      </select>
+                                    </td>
+                                    <td>
+                                      <select ng-model="ctrl.operatedMonth" class="select__common--grey w98per" name="operatedMonth" ng-options="month for month in ctrl.month">
+                                      </select>
+                                    </td>
+                                    <td>
+                                      <select ng-model="ctrl.operatedDay" class="select__common--grey w100per" name="operatedDay" ng-options="day for day in ctrl.day">
+                                      </select>
+                                    </td>
+                                </tr>
+                            </table>
+                            <p class="fs10 mt5">複数日出演した場合は、最終日を記入してください。</p>
+                            <p>&nbsp;</p>
+                            <p>&nbsp;</p>
+
+                            <h3 class="title__normal">案件に対する評価
+                            <span style="color: #ff0000;">（※）</span>
+                            </h3>
+                            <div class="block__rating" id="star">
+                                <table class="w100per">
+                                    <tr>
+                                        <td class="w10per txt-center">不満</td>
+                                        <td class="txt-center">
+                                            <style>
+                                                .ngrateit-star{
+                                                    background-size: 32px;
+                                                }
+                                            </style>
+                                            <ng-rate-it step="1" name="evaluation" ng-model="ctrl.report.evaluation" required="" star-width="32" star-height="32" resetable="false" class="custom"></ng-rate-it>
+                                        </td>
+                                        <td class="w10per txt-center">満足</td>
+                                    </tr>
+                                </table>
+                            </div>
+                            <p class="fs11" ng-if="ctrl.hasError" style="color: #ff0000;">★をタップして評価を選択してください。</p>
+                            <p>&nbsp;</p>
+                            <p>&nbsp;</p>
+
+                            <h3 class="title__normal">レビューを書く</h3>
+                            <textarea name="review" ng-model="ctrl.report.review" id="" rows="4" class="textarea__common w100per textarea__review" placeholder="案件に参加した感想を教えてください。もし当日に問題があった場合はこちらでご報告をお願いします。" ></textarea>
+                            <p class="fs10">入力文字数：<span id="count__review">{{ctrl.report.review.length == null ? 0 : ctrl.report.review.length}}</span>文字</p>
+                            <p class="txt__red fs10">※氏名・メールアドレスなど個人情報は記載しないでください。</p>
+                            <p>&nbsp;</p>
+                            <p>&nbsp;</p>
+
+                            <button class="btn__3d btn__send" ng-disabled="forms.form.$invalid" ng-click="ctrl.reportPost(ctrl.report)">送信</button>
+                            <p>&nbsp;</p>
+                            <p>&nbsp;</p>
+                    </div>
+
+                </div>
+
+            </main>
+        </article>
+        <th:block th:include="common/google_tagmanager"></th:block>
+    </body>
+</html>

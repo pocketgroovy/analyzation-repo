@@ -1,0 +1,166 @@
+@charset "UTF-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/enterprise/cast-list/ modal */
+
+.prt-castdetail {
+	position: relative; }
+	.prt-castdetail__castname {
+	  color: #3d3b38;
+	  font-size: 1.6rem;
+	  font-weight: bold;
+	  margin-bottom: 5rem; }
+  .prt-castdetail__h3 {
+    color: #3d3b38;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin-bottom: 2rem; }
+  .prt-castdetail__table {
+    width: 100%;
+    border-collapse:collapse;
+    border-spacing: 0;
+    margin-bottom: 5rem;
+    table-layout: fixed; }
+    .prt-castdetail__table th {
+      text-align: left;
+      color:#646464;
+      font-size: 1.2rem;
+      font-weight: bold;
+      background-color: #f5f3ef;
+      border-top: 1px solid #d0dadb;
+      border-bottom: 1px solid #d0dadb;
+      width: 150px;
+      padding: 2rem; }
+    .prt-castdetail__table td {
+      text-align: left;
+      color:#646464;
+      font-size: 1.2rem;
+      border-top: 1px solid #d0dadb;
+      border-bottom: 1px solid #d0dadb;
+      width: calc(100% - 150px);
+      padding: 2rem;
+      word-wrap: break-word; }
+      .prt-castdetail__table td p {
+        margin-bottom: 1.5rem; }
+        .prt-castdetail__table td p:last-child {
+          margin-bottom: 0; }
+      .prt-castdetail__table td .link {
+        color: #4abfe6;
+        text-decoration: underline; }      
+      .prt-castdetail__table td .bold {
+        font-weight: bold; }
+  .prt-castdetail__btn-blue {
+    width: 245px;
+    margin: 0 auto 2rem; }
+    .prt-castdetail__btn-blue a {
+      color: #fff;
+      font-size: 1.4rem;
+      font-weight: bold;
+      display: block;
+      padding: 1.3rem;
+      border-radius: .3rem;
+      text-align: center;
+      background-color: #1faede; }
+      .prt-castdetail__btn-blue a:hover,
+      .prt-castdetail__btn-white a:hover {
+        opacity: .8; }
+  .prt-castdetail__btn-blue--disabled a {
+    background-color: #d8d8d8;
+    pointer-events: none; }
+  .prt-castdetail__btn-under {
+    display: flex;
+    justify-content: center; }
+  .prt-castdetail__btn-white {
+    width: 245px; }
+  .prt-castdetail__btn-white:first-child {
+    margin-right: 2rem;  }
+    .prt-castdetail__btn-white a {
+      color: #1faede;
+      font-size: 1.4rem;
+      font-weight: bold;
+      display: block;
+      padding: 1.3rem;
+      border-radius: .3rem;
+      text-align: center;
+      background-color: #fff;
+      border: 1px solid #1faede; }
+
+.prt-castdetailtag {
+  display: flex;
+  margin: 0 0 2rem 1.6rem; }
+  .prt-castdetailtag__item,
+  .prt-castdetailtag__item {
+    border-radius: 3px;
+    padding: .3rem 1rem;
+    color: #fff; }
+	  .prt-castdetailtag__item--publish {
+	    margin-right: 1rem;
+	    padding-left: 2.5rem;
+	    background: url('/images/enterprise/key-open.png') no-repeat left 1rem center #4abfe6; }
+	  .prt-castdetailtag__item--line {
+	    background-color: #00b900; }
+
+.prt-castdetailimglist {
+  margin-bottom: 5rem;
+  display: flex;
+  justify-content: space-between; }
+  .prt-castdetailimglist__item {
+    width: calc((100% - 6rem) / 4); }
+  .prt-castdetailimglist__img {
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    position: relative; }
+    .prt-castdetailimglist__img::before {
+      content: "";
+      padding-top: 100%;
+      display: block; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .prt-castdetail__btn-under {
+    display: block;
+    padding-bottom: 5rem; }
+  .prt-castdetail__btn-white {
+    margin: 0 auto; }
+    .prt-castdetail__btn-white:first-child {
+      margin: 0 auto; }
+    .prt-castdetail__btn-white + .prt-castdetail__btn-white {
+      margin-top: 2rem; }
+  .prt-castdetail__h3 {
+    margin: 0 1.6rem 1.6rem;}
+  .prt-castdetail__table th,
+  .prt-castdetail__table td {
+    padding: 1.6rem; }
+  .prt-castdetail__castname {
+    margin-left: 1.6rem; }
+
+  .prt-castdetailimglist {
+    margin: 0 1.6rem 5rem; }
+
+}
+
+/*Safari (10.1+)*/
+@media not all and (min-resolution: .001dpcm) {
+  @media {
+    .prt-castdetail__table td {
+      width: unset;
+    }
+  }
+}
+
+/*Safari (from 6.1 to 10.0)*/
+@media screen and (min-color-index: 0) and(-webkit-min-device-pixel-ratio: 0) {
+  @media {
+    .prt-castdetail__table td {
+      width: unset;
+    }
+  }
+}

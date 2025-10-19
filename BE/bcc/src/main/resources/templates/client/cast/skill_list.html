@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}"
+th:with="usertype='client', active='cast'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/client/cast-search-skill-list.css(v=${@environment.getProperty('content.version')})}" />
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/cast/skill-list-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- service -->
+		<script th:src="@{/js/common/service/url-small-service.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resouce -->
+		<script th:src="@{/js/client/resource/model-like-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/google-conversion-config.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/breakpoint-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/cast-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- filter -->
+		<script th:src="@{/js/common/filter/nl2br.js}"></script>
+
+	</head>
+	<body ng-controller='SkillListController as ctrl' th:attr="ng-init='ctrl.init('+${page}+','+${genreId}+','+${word}+','+${sort}+','+${order}+','+${models}+');'" class="top-login-after">
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+
+			<div class="search-header">
+				<th:block th:replace="client/cast/search/search_navi :: search_navi('skill')"></th:block>
+				<div class="search-box">
+					<div class="search-box_inner">
+						<form class="search-box__box" ng-submit="ctrl.searchByWord(ctrl.freeword)">
+							<input type="text" placeholder="イベントの司会　MC　演技　など" ng-model="ctrl.freeword" class="search-box__box--input" />
+							<a href="javascript:void(0)" class="search-box__box--btn" ng-click="ctrl.searchByWord(ctrl.freeword)"></a>
+						</form>
+					</div>
+				</div><!-- search-box -->
+			</div>
+
+			<div class="search-block" ng-if="ctrl.page.totalElements != 0">
+				<div class="search-result_search">
+					<div class="search-result_search__block">
+						<div class="search-result_search__num">
+							<span class="search-result__num--num">{{ctrl.page.totalElements}}</span>
+							<span class="search-result__num--unit">件</span>
+							が該当しました
+						</div>
+
+						<div class="search-result__block-right">
+							<p class="search-result__list">
+								<img src="/images/client/icon_sort_arrow.png" srcset="/images/client/icon_sort_arrow.png 1x,/images/client/icon_sort_arrow@2x.png 2x" width="12" height="10" alt="" class="lp-search-purpose-r-list_icon" />
+							リストの並び替え</p>
+							<div class="search-result__icon pc">
+								<ul class="search-sortlist">
+									<li class="search-sortlist__item registration" ng-class="ctrl.sort == 'created' ? 'active' : ''"><a href="javascript:void(0)" ng-click="ctrl.sort = 'created'; ctrl.page.number = 1; ctrl.search()">登録日順</a></li>
+									<li class="search-sortlist__item abc" ng-class="ctrl.sort == 'name' ? 'active' : ''"><a href="javascript:void(0)" ng-click="ctrl.sort = 'name'; ctrl.page.number = 1; ctrl.search()">あいうえお順</a></li>
+								</ul>
+							</div>
+
+							<div class="search-result__regidate sp">
+								<select name="regidate" id="" ng-model="ctrl.sort" ng-change="ctrl.search()">
+									<option value="created">スキルの登録日順</option>
+									<option value="name">あいうえお順</option>
+								</select>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="search-result pc">
+					<div class="search-result__pn pc">
+						<pagination
+						th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+						total-items="ctrl.page.totalElements"
+						items-per-page="ctrl.page.size" boundary-links="true"
+						class="pagination-sm" ng-model="ctrl.page.number"
+						ng-change="ctrl.search()" previous-text="&lsaquo;"
+						next-text="&rsaquo;" first-text="&laquo;"
+						last-text="&raquo;">
+						</pagination>
+						<p class="search-result__caption">{{ctrl.page.totalElements}}件中 {{ctrl.page.numberOfElements}}件表示</p>
+					</div>
+				</div>
+
+				<div class="search-skillgrid">
+					<ul class="search-skillgrid__list">
+						<li id="cast_{{cast.userId}}" class="search-skillgrid__list__item" ng-repeat="cast in ctrl.page.content" ng-class="{'select' : ctrl.checkedProfileCode.includes(cast.profileCode)}">
+							<div class="search-skillgrid__img__thumb">
+								<a class="search-skillgrid__img usrimg_s" style="background-image: url('{{cast.bmsImageHash1}}');" ng-href="/profile/{{cast.profileCode}}" target="_blank"></a>
+								<div class="search-skillgrid__img__production_logo" ng-if="cast.logo != null &amp;&amp; cast.logo.castGenreImage == null" style="background-image: url('/images/enterprise/prod-noimage.png');"></div>
+								<div class="search-skillgrid__img__production_logo" ng-if="cast.logo != null &amp;&amp; cast.logo.castGenreImage != null" ng-style="{'background-image': 'url(/uploaded/castlist/{{cast.logo.tagCastListId}}/{{cast.logo.castGenreImage}})'}"></div>
+							</div>
+							<div class="search-skillgrid__text">
+								<div class="search-skillgrid__head">
+									<div class="search-skillgrid__name">
+										<a ng-href="/profile/{{cast.profileCode}}" class="search-skillgrid__name__name" target="_blank">{{cast.name}}</a>
+									</div>
+									<div class="search-skillgrid__checkbox">
+										<input type="checkbox" class="" ng-model="ctrl.displayChecked[cast.userId]" ng-click="ctrl.checkBoxCheckedCount(cast.userId, cast.bmsImageHash1, cast.profileCode)" id="castcheck_{{cast.userId}}" ng-checked="ctrl.checkedProfileCode.includes(cast.profileCode)"/>
+										<label for="castcheck_{{cast.userId}}"></label>
+									</div>
+								</div>
+								<div class="search-skillgrid__label"><a ng-href="/client/cast/skill_list_by_genre_id?genreId={{cast.skillGenreId}}">{{cast.skillGenreName}}</a></div>
+								<div class="search-skillgrid__priceai">
+									<p class="search-skillgrid__priceai__h" ng-bind-html="cast.skillTitle | nl2br"></p>
+									<p class="search-skillgrid__priceai__text" ng-bind-html="cast.skillDetail | nl2br"></p>
+									<p class="search-skillgrid__priceai__price">参考報酬：￥{{cast.referencePrice | number:0}}~</p>
+								</div>
+								<div class="search-skillgrid__btn">
+									<a href="javascript:void(0)" class="search-skillgrid__btn__fav" ng-click="ctrl.modelLikeClick(cast.userId)">お気に入り</a>
+									<a href="javascript:void(0)" class="search-skillgrid__btn__offer" ng-click="ctrl.offerClick(cast.profileCode)">出演依頼</a>
+								</div>
+							</div>
+						</li>
+					</ul>
+				</div>
+
+				<div class="search-result">
+					<div class="search-result__pn">
+						<pagination
+						th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+						total-items="ctrl.page.totalElements"
+						items-per-page="ctrl.page.size" boundary-links="true"
+						class="pagination-sm" ng-model="ctrl.page.number"
+						ng-change="ctrl.search()" previous-text="&lsaquo;"
+						next-text="&rsaquo;" first-text="&laquo;"
+						last-text="&raquo;"> </pagination>
+						<p class="search-result__caption">{{ctrl.page.totalElements}}件中 {{ctrl.page.numberOfElements}}件表示</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="search-favlist" ng-if="ctrl.castChecked">
+				<div class="search-favlist__inner">
+					<ul class="search-favlist__list">
+						<li class="search-favlist__list__item" style="background-image: url('{{ctrl.checkBoxModelImage[selected]}}')" ng-repeat="selected in ctrl.checkBoxModelId track by $index">
+							<a href="javascript:void(0);" class="search-favlist__close" ng-click="ctrl.checkBoxCheckedCount(selected, ctrl.checkBoxModelImage[selected], ctrl.checkedProfileCode[$index])"></a>
+						</li>
+					</ul>
+					<div class="search-favlist__rightbox">
+						<a href="javascript:void(0);" class="search-favlist__rightbox__bnr" ng-click="ctrl.changeOfferCreatePage()">一括依頼する</a>
+						<p class="search-favlist__rightbox__text">※指名オファーを一度に送れる人数は最大10名までです。</p>
+					</div>
+					<p class="search-favlist__spcaption sp">一度に指名できるのは10名までです</p>
+				</div>
+			</div><!-- search-favlist -->
+		</article>
+
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

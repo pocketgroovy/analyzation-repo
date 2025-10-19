@@ -1,0 +1,288 @@
+@charset "utf-8";
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;200;300;400;500;600;700;900&display=swap');
+
+.modalWrapper {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 99;
+  width: 260px;
+  background-color: var(--black);
+  color: white;
+  padding-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.overlay {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  content: '';
+  display: block;
+  background-color: rgba(0, 0, 0, 0.2);
+  z-index: 98;
+  display: block;
+  height: 100%;
+}
+
+.userBlock {
+  padding: 10px;
+  display: flex;
+  align-content: center;
+}
+.userCode {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  width: 100%;
+  line-height: 1.27;
+}
+.userInfo {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  height: 64px;
+}
+
+.userAvatar {
+  width: calc(64px + 1.7rem);
+  position: relative;
+}
+.userAvatarImage {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin-right: 1.7rem;
+  border-radius: 50%;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.userName {
+  margin-bottom: 11px;
+  width: 100%;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.userCode {
+  font-size: 0.6875rem;
+  font-weight: 400;
+  width: 100%;
+  line-height: 1.27;
+}
+.sideBarList {
+  margin-top: 1.875rem;
+  margin-bottom: 1.31rem;
+}
+.sideBarItemLink {
+  display: block;
+  padding: 1rem 1.5rem 1rem 1.875rem;
+  font-weight: 400;
+  font-size: 14px;
+}
+.sideBarItem {
+  border-top: 1px solid #484848;
+}
+
+.sideBarItem:last-child {
+  border-bottom: 1px solid #484848;
+}
+.moreIcon {
+  float: right;
+  width: 17px;
+}
+
+.sideBarLogout {
+  padding: 1.3rem 0 1.3rem 3.375rem;
+  background: url(/images/model/lv-1-icon-logout@2x.png) no-repeat center left 20px/16px auto;
+  color: #fff;
+  cursor: pointer;
+  font-weight: 400;
+}
+.sideBarItem:hover,
+.sideBarLogout:hover {
+  background-color: #888;
+}
+
+.closeButton {
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: url('/images/admin/icon_close_white.png') no-repeat center/16px auto;
+  color: #fff;
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 100;
+  cursor: pointer;
+}
+
+.closeMenu {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: block;
+  width: 16px;
+  height: 16px;
+  background: url('/images/admin/icon_close_white.png') no-repeat center/16px auto;
+  color: #fff;
+  cursor: pointer;
+}
+
+.productionIcon {
+  position: absolute;
+  bottom: 0;
+  right: 15px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: block;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.sidemenu {
+  width: 260px;
+  min-height: 100vh;
+  color: #fff;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 100;
+  height: calc(100% - 64px);
+  background-color: #363636;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
+.sidemenu__inner {
+  height: 100%;
+  padding-bottom: 3rem;
+  overflow: auto;
+}
+.sidemenu__head {
+  padding: .625rem;
+  display: flex;
+}
+.sidemenu__thumb {
+  width: 64px;
+  height: 64px;
+  margin-right: 1.7rem;
+}
+.sidemenu__prof {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  width: 117px;
+  height: 64px;
+}
+.sidemenu__prof__name {
+  margin-bottom: .5rem;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.sidemenu__prof__id {
+  font-size: .6875rem;
+  font-weight: 400;
+  line-height: 1.27;
+}
+.sidemenu__close {
+  width: 2rem;
+  padding-left: 1rem;
+  background: url('/images/model/sidemenu_close.png') no-repeat right top/1rem auto;
+}
+.sidemenu__url {
+  width: 240px;
+  margin: 0 auto 1.875rem;
+}
+.sidemenu__url > a {
+  display: block;
+  background-color: #fdb650;
+  color: #fff;
+  border-radius: 2px;
+  padding: .5rem;
+  text-align: center;
+  font-size: 14px;
+}
+.sidemenu__url > a > p {
+  font-weight: 400;
+}
+.sidemenu__list {
+  border-top: 1px solid #484848;
+  margin-bottom: 1.31rem;
+}
+.sidemenu__list__item {
+  border-bottom: 1px solid #484848;
+  position: relative;
+}
+.sidemenu__list__item > a {
+  font-size: 14px;
+  font-weight: 400;
+  padding: 1rem 1.5rem 1rem 1.875rem;
+  background: url('/images/model/sidemenu_arrow.png') no-repeat center right 24px / 17px auto;
+  display: block;
+}
+.sidemenu__badge {
+  width: 16px;
+  height: 16px;
+  background-color: #da2647;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 400;
+  position: absolute;
+  top: 50%;
+  right: 4rem;
+  transform: translateY(-50%);
+}
+.sidemenu__alert {
+  width: 100%;
+  margin: auto 0 0 0;
+}
+.sidemenu__alert > a {
+  display: block;
+  padding: 1.3rem 0 1.3rem 3.375rem;
+  background: url(/images/model/lv-1-icon-logout@2x.png) no-repeat center left 20px / 16px auto;
+  color: #fff;
+}
+.sidemenu__alert > a > span {
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.usrimg_c {
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+  border-radius: 50%;
+}
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .cast-sidebar {
+    min-height: 100vh;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    left: auto;
+    padding-bottom: 60px; }
+
+}

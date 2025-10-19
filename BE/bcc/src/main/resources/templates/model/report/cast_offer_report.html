@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/report.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='ReportController as ctrl'>
+		<article layout:fragment="contents" class="main" id="layout">
+			<div class="area-all">
+				<!--/* header */-->
+				<th:block th:include="model/common/header :: header" />
+
+				<div class="area-wrap">
+					<p class="history-head-text">出演完了報告</p>
+					<div class="history-project-name">
+						<p><a class="history-project-name-link" href="javascript:void(0)" ng-click="ctrl.jobDetailLink()">{{ctrl.job.jobName}}</a></p>
+					</div>
+					<div class="history-report-frame">
+						<div class="history-report-box">
+							<div class="history-report-box__item">
+								<p class="history-report-box__text">実際に出演した日</p>
+								<span class="history-report-box__required">必須</span>
+							</div>
+							<div class="history-report-box__select">
+								<ul >
+									<li >
+										<label for="" class="history-report-pulldown">
+											<select name="operatedYear" ng-model="ctrl.operatedYear" ng-options="year for year in ctrl.year"></select>
+										</label>
+									</li>
+									<li>
+										<label for="" class="history-report-pulldown">
+											<select name="operatedMonth" ng-model="ctrl.operatedMonth" ng-options="month for month in ctrl.month"></select>
+										</label>
+									</li>
+									<li>
+										<label for="" class="history-report-pulldown">
+											<select name="operatedDay" ng-model="ctrl.operatedDay" ng-options="day for day in ctrl.day"></select>
+										</label>
+									</li>
+								</ul>
+								<span>複数日出演した場合は、最終日を選択してください。</span>
+							</div>
+						</div>
+						<div class="history-report-box">
+							<div class="history-report-box__item">
+								<p class="history-report-box__text">案件に対する評価</p>
+								<span class="history-report-box__required">必須</span>
+							</div>
+							<div class="history-report-box__rating" id="star">
+								<table class="history-report-rating">
+									<tr class="history-report-rating__item">
+										<td class="history-report-rating__item__left">不満</td>
+										<td class="history-report-rating__item__star">
+											<ng-rate-it step="1" name="evaluation" ng-model="ctrl.report.evaluation" required="" star-width="13" star-height="13" resetable="false" class="custom"></ng-rate-it>
+										</td>
+										<td class="history-report-rating__item__right">満足</td>
+									</tr>
+								</table>
+							</div>
+						</div>
+						<div class="history-report-box">
+							<p class="history-report-notes">※※※注意※※※<br />
+							SNS投稿の場合、「投稿URL」の報告場所はこちらではありません。<br />
+							「投稿URL」をここに記載しないでください。<br />
+							「投稿URL」の報告はオファー毎の"メッセージ"からクライアントへ報告してください。<br />
+							※こちらに「投稿URL」を記載しても完了ではありませんのでご注意ください</p>
+							<p class="history-report-box__link"><a href="javascript:void(0)" ng-click="ctrl.MessageLink()">メッセージはこちら ></a></p>
+						</div>
+						<div class="history-report-box">
+							<p class="history-report-box__text">レビューを書く</p>
+							<div class="history-report-box__textarea" >
+								<textarea placeholder="オファーに参加した感想を教えてください。&#13;&#10;もし当日に問題があった場合はこちらでご報告をお願いします。" name="review" ng-model="ctrl.report.review" ></textarea>
+								<p>入力文字数：<span>{{ctrl.report.review.length == null ? 0 : ctrl.report.review.length}}</span>文字</p>
+								<span >※氏名・メールアドレスなど個人情報は記載しないでください。</span>
+							</div>
+						</div>
+						<div class="history-report-bnr">
+							<button class="history-report-bnr__btn btn_orange" ng-disabled="forms.form.$invalid" ng-click="ctrl.reportPost(ctrl.report)">送信</button>
+						</div>
+					</div>
+				</div><!-- area-wrap -->
+
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

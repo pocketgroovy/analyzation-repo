@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="job_message_alert_modal">
+    <link rel="stylesheet" th:href="@{/css/client/job-message-alert-modal.css(v=${@environment.getProperty('content.version')})}" />
+    <script type="text/ng-template" id="job_message_alert_modal">
+        <style>
+            @media screen and (max-width: 768px) {
+              .modal-max420 .modal-content {
+                  width: auto !important; }
+            }
+        </style>
+        <div class="modal-contents">
+        <div class="modal-body">
+            <p class="alert-header">エラー</p>
+            <p class="alert-content">この形式のファイルは送信できません。</p>
+            <p class="alert-content">送信できるファイル形式は、10MB以下の</p>
+            <p class="alert-content">jpg、gif、png、pdf、txt、doc、xls、ppt、zipです。</p>
+        </div>
+        <div class="modal-footer modal-footer-file" style="border-bottom-right-radius:10px; border-bottom-left-radius:10px;padding: 10px 20px 10px;">
+            <button class="btn btn-primary btn-message-file" ng-click="ok()">はい</button>
+        </div>
+        </div>
+    </script>
+</div>
+</body>
+</html>

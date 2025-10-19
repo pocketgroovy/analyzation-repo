@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="castlist_detail_modal">
+			<script type="text/ng-template" id="castlist_detail_modal">
+				<form class="block" name="forms.form" novalidate="">
+					<div class="modal-header">Castlist詳細</div>
+
+					<section class="modal-body form">
+						<section>
+							<div>urlコード</div>
+							<div ng-cloak="">{{ctrl.tcl.urlCode}}</div>
+						</section>
+						<section>
+							<div>Castlist名</div>
+							<div ng-cloak="">{{ctrl.tcl.name}}</div>
+						</section>
+						<section>
+							<div>登録タグ</div>
+							<div ng-cloak="">{{ctrl.tcl.genreTagName}}<br/>（ID:{{ctrl.tcl.tagId}}）</div>
+						</section>
+						<section class="profImgErea">
+							<div>
+								<p>キャストジャンル画像</p>
+								<p>＜推奨サイズ＞<br />w380xh228</p>
+							</div>
+							<table style="width:100%;">
+								<tr>
+									<td style="padding:5px;">
+										<div class="profImgBody">
+											<img ng-if="ctrl.tcl.castgenreImage" ng-src="/uploaded/castlist/{{ctrl.tcl.id}}/{{ctrl.tcl.castgenreImage}}" class="detail-image" />
+											<img ng-if="ctrl.tcl.castgenreImage==null" src="/images/no-image.png" class="detail-image" />
+										</div>
+									</td>
+								</tr>
+							</table>
+						</section>
+						<section>
+							<div>キャストジャンルの説明文</div>
+							<div ng-cloak="">{{ctrl.tcl.caption}}</div>
+						</section>
+						<section class="profImgErea">
+							<div>
+								<p>ヘッダー画像</p>
+								<p>＜推奨サイズ＞<br />w180xh64</p>
+							</div>
+							<table style="width:100%;">
+								<tr>
+									<td style="padding:5px;">
+										<div class="profImgBody">
+											<img ng-if="ctrl.tcl.headerImage" ng-src="/uploaded/castlist/{{ctrl.tcl.id}}/{{ctrl.tcl.headerImage}}" class="detail-image" />
+											<img ng-if="ctrl.tcl.headerImage==null" src="/images/no-image.png" class="detail-image" />
+										</div>
+									</td>
+								</tr>
+							</table>
+						</section>
+						<section class="profImgErea">
+							<div>
+								<p>og画像</p>
+								<p>＜推奨サイズ＞<br />w630xh630</p>
+							</div>
+							<table style="width:100%;">
+								<tr>
+									<td style="padding:5px;">
+										<div class="profImgBody">
+											<img ng-if="ctrl.tcl.ogImage" ng-src="/uploaded/castlist/{{ctrl.tcl.id}}/{{ctrl.tcl.ogImage}}" class="detail-image" />
+											<img ng-if="ctrl.tcl.ogImage==null" src="/images/no-image.png" class="detail-image" />
+										</div>
+									</td>
+								</tr>
+							</table>
+						</section>
+						<section>
+							<div>title</div>
+							<div ng-cloak="">{{ctrl.tcl.title}}</div>
+						</section>
+						<section>
+							<div>description</div>
+							<div ng-cloak="">{{ctrl.tcl.description}}</div>
+						</section>
+						<section>
+							<div>優先順位</div>
+							<div ng-cloak="">{{ctrl.tcl.rank}}</div>
+						</section>
+						<section>
+							<div>掲載開始日</div>
+							<div ng-cloak="">{{ctrl.tcl.postingStartDate | date:'yyyy/MM/dd HH:mm'}}</div>
+						</section>
+						<section>
+							<div>掲載終了日</div>
+							<div ng-cloak="">{{ctrl.tcl.postingEndDate | date:'yyyy/MM/dd HH:mm'}}</div>
+						</section>
+						<section>
+							<div>有効/無効</div>
+							<div ng-cloak="">{{ctrl.showAvailable[ctrl.tcl.available]}}</div>
+						</section>
+					</section>
+
+					<div class="modal-footer">
+						<a class="btn btn-green" ng-if="(ctrl.role == 1 || ctrl.role == 2)" bootstrap-confirm="ctrl.edit(ctrl.tcl)" confirm-header="{{ctrl.editMessageTitle}}" confirm-message="{{ctrl.editMessage}}" >
+							<span class="add-on entypo-upload-cloud icon-l"></span>編集
+						</a>
+						<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" bootstrap-confirm="ctrl.CastlistReject(ctrl.tcl.id)" confirm-header="{{ctrl.deleteMessageTitle}}" confirm-message="{{ctrl.deleteMessage}}" >
+							<span class="add-on entypo-trash icon-l"></span>削除
+						</a>
+						<a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+					</div>
+				</form>
+			</script>
+		</div>
+	</body>
+</html>

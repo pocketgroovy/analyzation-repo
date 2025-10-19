@@ -1,0 +1,70 @@
+.print__btn {
+  float: right;
+  background-color: #56b8b8;
+  font-weight: 600;
+  padding: 8px 23px;
+  border-radius: 2px;
+  font-size: 13px;
+  color: #ffffff;
+  height: 34px;
+  margin-right: 25px;
+}
+.head__container {
+  display: flex;
+}
+.head__container p {
+  color:#48485a;
+  font-size: 18px;
+  font-weight: 600;
+  width: 55%;
+  text-align: end;
+}
+.print__container {
+  width: 45%;
+}
+.print__space {
+  width: 100%;
+  height: 100px;
+  display: none;
+}
+.print__space__2 {
+  width: 100%;
+  height: 60px;
+  display: none;
+}
+@media print {
+  .print__btn {
+    display: none !important;
+  }
+  .bill {
+    -webkit-print-color-adjust: exact !important; /*Chrome, Safari */
+    print-color-adjust: exact !important; /*Firefox*/
+  }
+  @page {
+    size: JIS-B4 !important;
+    margin: 0 !important;
+  }
+  .no__print {
+    display: none !important;
+  }
+  .bill {
+    width: 100vw !important;
+    margin-top: 0 !important;
+  }
+  @page :footer {
+    display: none;
+  }
+  @page :header {
+    display: none;
+  }
+  .print__container {
+    display: none;
+  }
+  .head__container p {
+    width: 100%;
+    text-align: center;
+  }
+  .print__space, .print__space__2 {
+    display: block;
+  }
+}

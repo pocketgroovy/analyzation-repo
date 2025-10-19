@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="search_conditions_modal">
+
+	<script type="text/ng-template" id="search_conditions_modal">
+
+		<style>
+			.modal-dialog {
+			  margin: 0;
+			  height: 100%;
+			  background-color: #fff; }
+
+			.modal-content {
+			  border-radius: 0;
+			  border: none;
+			  box-shadow: none; }
+		</style>
+
+		<div th:fragment="search_conditions_modal">
+			<p class="search_conditions_modal__close">
+				<a href="javascript:void(0)" ng-click="ctrl.close()"><span>＜</span>閉じる</a>
+			</p>
+
+			<div class="search-item">
+				<p class="cast-search-area__fukidashi__h">年齢</p>
+				<div class="search-item__age">
+					<input type="text" ng-model="ctrl.searchParam.minAge" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+					<span class="search-item__age__text">歳 〜</span>
+					<input type="text" ng-model="ctrl.searchParam.maxAge" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+					<span class="search-item__age__text">歳</span>
+				</div>
+
+				<p class="cast-search-area__fukidashi__h">身長</p>
+				<div class="search-item__height">
+					<input type="text" ng-model="ctrl.searchParam.minHeight" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+					<span class="search-item__height__text">cm 〜</span>
+					<input type="text" ng-model="ctrl.searchParam.maxHeight" ng-pattern="ctrl.hintForId.num" maxlength="3" />
+					<span class="search-item__height__text">cm</span>
+				</div>
+
+				<p class="cast-search-area__fukidashi__h">性別</p>
+				<div class="search-item__gender">
+					<input type="checkbox" id="male-sp" ng-click="ctrl.clickCheckBoxGender('male')">
+					<label for="male-sp" class="search-refine__radiosq__item">男性</label>
+					<input type="checkbox" id="female-sp" ng-click="ctrl.clickCheckBoxGender('female')">
+					<label for="female-sp" class="search-refine__radiosq__item">女性</label>
+					<input type="checkbox" id="extra-sp" ng-click="ctrl.clickCheckBoxGender('extra')">
+					<label for="extra-sp" class="search-refine__radiosq__item">その他</label>
+				</div>
+
+				<p class="cast-search-area__fukidashi__h no-margin">在住エリアからさがす</p>
+
+				<input id="more-check1" class="cast-search-area__fukidashi__more" type="checkbox" />
+				<label class="cast-search-area__fukidashi__title" for="more-check1">居住地国</label>
+				<div class="cast-search-area__fukidashi__content">
+					<div class="cast-search-area__checkbox">
+						<input type='checkbox' id='japan-sp'/><label for='japan-sp' class='search-refine__radiosq__item'>日本</label>
+						<input type='checkbox' id='america-sp'/><label for='america-sp' class='search-refine__radiosq__item'>アメリア</label>
+						<input type='checkbox' id='china-sp'/><label for='china-sp' class='search-refine__radiosq__item'>中国</label>
+						<input type='checkbox' id='taiwan-sp'/><label for='taiwan-sp' class='search-refine__radiosq__item'>台湾</label>
+						<input type='checkbox' id='korea-sp'/><label for='korea-sp' class='search-refine__radiosq__item'>韓国</label>
+						<input type='checkbox' id='overseas-sp'/><label for='overseas-sp' class='search-refine__radiosq__item'>その他 海外</label>
+					</div>
+				</div>
+
+				<input id="more-check2" class="cast-search-area__fukidashi__more" type="checkbox" />
+				<label class="cast-search-area__fukidashi__title" for="more-check2">在住都道府県</label>
+				<div class="cast-search-area__fukidashi__content">
+					<div class="cast-search-area__checkbox">
+						<input type='checkbox' id='hokkaido-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 1)" /><label for='hokkaido-sp' class='search-refine__radiosq__item'>北海道</label>
+						<br />
+						<input type='checkbox' id='aomori-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 2)" /><label for='aomori-sp' class='search-refine__radiosq__item'>青森県</label>
+						<input type='checkbox' id='iwate-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 3)" /><label for='iwate-sp' class='search-refine__radiosq__item'>岩手県</label>
+						<input type='checkbox' id='miyagi-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 4)" /><label for='miyagi-sp' class='search-refine__radiosq__item'>宮城県</label>
+						<input type='checkbox' id='akita-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 5)" /><label for='akita-sp' class='search-refine__radiosq__item'>秋田県</label>
+						<input type='checkbox' id='yamagata-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 6)" /><label for='yamagata-sp' class='search-refine__radiosq__item'>山形県</label>
+						<input type='checkbox' id='fukushima-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 7)" /><label for='fukushima-sp' class='search-refine__radiosq__item'>福島県</label>
+						<br />
+						<input type='checkbox' id='ibaraki-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 8)" /><label for='ibaraki-sp' class='search-refine__radiosq__item'>茨城県</label>
+						<input type='checkbox' id='tochigi-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 9)" /><label for='tochigi-sp' class='search-refine__radiosq__item'>栃木県</label>
+						<input type='checkbox' id='gunma-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 10)" /><label for='gunma-sp' class='search-refine__radiosq__item'>群馬県</label>
+						<input type='checkbox' id='saitama-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 11)" /><label for='saitama-sp' class='search-refine__radiosq__item'>埼玉県</label>
+						<input type='checkbox' id='chiba-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 12)" /><label for='chiba-sp' class='search-refine__radiosq__item'>千葉県</label>
+						<input type='checkbox' id='tokyo-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 13)" /><label for='tokyo-sp' class='search-refine__radiosq__item'>東京都</label>
+						<input type='checkbox' id='kanagawa-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 14)" /><label for='kanagawa-sp' class='search-refine__radiosq__item'>神奈川県</label>
+						<br />
+						<input type='checkbox' id='nigata-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 15)" /><label for='nigata-sp' class='search-refine__radiosq__item'>新潟県</label>
+						<input type='checkbox' id='toyama-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 16)" /><label for='toyama-sp' class='search-refine__radiosq__item'>富山県</label>
+						<input type='checkbox' id='ishikawa-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 17)" /><label for='ishikawa-sp' class='search-refine__radiosq__item'>石川県</label>
+						<input type='checkbox' id='fukui-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 18)" /><label for='fukui-sp' class='search-refine__radiosq__item'>福井県</label>
+						<input type='checkbox' id='yamanashi-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 19)" /><label for='yamanashi-sp' class='search-refine__radiosq__item'>山梨県</label>
+						<input type='checkbox' id='nagano-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 20)" /><label for='nagano-sp' class='search-refine__radiosq__item'>長野県</label>
+						<input type='checkbox' id='gifu-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 21)" /><label for='gifu-sp' class='search-refine__radiosq__item'>岐阜県</label>
+						<input type='checkbox' id='shizuoka-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 22)" /><label for='shizuoka-sp' class='search-refine__radiosq__item'>静岡県</label>
+						<input type='checkbox' id='aichi-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 23)" /><label for='aichi-sp' class='search-refine__radiosq__item'>愛知県</label>
+						<br />
+						<input type='checkbox' id='mie-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 24)" /><label for='mie-sp' class='search-refine__radiosq__item'>三重県</label>
+						<input type='checkbox' id='shiga-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 25)" /><label for='shiga-sp' class='search-refine__radiosq__item'>滋賀県</label>
+						<input type='checkbox' id='kyoto-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 26)" /><label for='kyoto-sp' class='search-refine__radiosq__item'>京都府</label>
+						<input type='checkbox' id='ohsaka-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 27)" /><label for='ohsaka-sp' class='search-refine__radiosq__item'>大阪府</label>
+						<input type='checkbox' id='hyogo-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 28)" /><label for='hyogo-sp' class='search-refine__radiosq__item'>兵庫県</label>
+						<input type='checkbox' id='nara-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 29)" /><label for='nara-sp' class='search-refine__radiosq__item'>奈良県</label>
+						<input type='checkbox' id='wakayama-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 30)" /><label for='wakayama-sp' class='search-refine__radiosq__item'>和歌山県</label>
+						<br />
+						<input type='checkbox' id='tottori-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 31)" /><label for='tottori-sp' class='search-refine__radiosq__item'>鳥取県</label>
+						<input type='checkbox' id='shimane-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 32)" /><label for='shimane-sp' class='search-refine__radiosq__item'>島根県</label>
+						<input type='checkbox' id='okayama-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 33)" /><label for='okayama-sp' class='search-refine__radiosq__item'>岡山県</label>
+						<input type='checkbox' id='hiroshima-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 34)" /><label for='hiroshima-sp' class='search-refine__radiosq__item'>広島県</label>
+						<input type='checkbox' id='yamaguchi-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 35)" /><label for='yamaguchi-sp' class='search-refine__radiosq__item'>山口県</label>
+						<br />
+						<input type='checkbox' id='tokushima-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 36)" /><label for='tokushima-sp' class='search-refine__radiosq__item'>徳島県</label>
+						<input type='checkbox' id='kagawa-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 37)" /><label for='kagawa-sp' class='search-refine__radiosq__item'>香川県</label>
+						<input type='checkbox' id='ehime-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 38)" /><label for='ehime-sp' class='search-refine__radiosq__item'>愛媛県</label>
+						<input type='checkbox' id='kohchi-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 39)" /><label for='kohchi-sp' class='search-refine__radiosq__item'>高知県</label>
+						<br />
+						<input type='checkbox' id='fukuoka-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 40)" /><label for='fukuoka-sp' class='search-refine__radiosq__item'>福岡県</label>
+						<input type='checkbox' id='saga-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 41)" /><label for='saga-sp' class='search-refine__radiosq__item'>佐賀県</label>
+						<input type='checkbox' id='nagasaki-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 42)" /><label for='nagasaki-sp' class='search-refine__radiosq__item'>長崎県</label>
+						<input type='checkbox' id='kumamoto-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 43)" /><label for='kumamoto-sp' class='search-refine__radiosq__item'>熊本県</label>
+						<input type='checkbox' id='ohita-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 44)" /><label for='ohita-sp' class='search-refine__radiosq__item'>大分県</label>
+						<input type='checkbox' id='miyazaki-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 45)" /><label for='miyazaki-sp' class='search-refine__radiosq__item'>宮崎県</label>
+						<input type='checkbox' id='kagoshima-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 46)" /><label for='kagoshima-sp' class='search-refine__radiosq__item'>鹿児島県</label>
+						<br />
+						<input type='checkbox' id='okinawa-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 47)" /><label for='okinawa-sp' class='search-refine__radiosq__item'>沖縄県</label>
+						<br />
+					</div>
+				</div>
+
+				<p class="cast-search-area__fukidashi__h no-margin">出身エリアからさがす</p>
+
+				<input id="more-check3" class="cast-search-area__fukidashi__more" type="checkbox" />
+				<label class="cast-search-area__fukidashi__title" for="more-check3">出身都道府県</label>
+				<div class="cast-search-area__fukidashi__content">
+					<div class="cast-search-area__checkbox">
+						<input type='checkbox' id='hokkaido2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 1)" /><label for='hokkaido2-sp' class='search-refine__radiosq__item'>北海道</label>
+						<br />
+						<input type='checkbox' id='aomori2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 2)" /><label for='aomori2-sp' class='search-refine__radiosq__item'>青森県</label>
+						<input type='checkbox' id='iwate2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 3)" /><label for='iwate2-sp' class='search-refine__radiosq__item'>岩手県</label>
+						<input type='checkbox' id='miyagi2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 4)" /><label for='miyagi2-sp' class='search-refine__radiosq__item'>宮城県</label>
+						<input type='checkbox' id='akita2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 5)" /><label for='akita2-sp' class='search-refine__radiosq__item'>秋田県</label>
+						<input type='checkbox' id='yamagata2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 6)" /><label for='yamagata2-sp' class='search-refine__radiosq__item'>山形県</label>
+						<input type='checkbox' id='fukushima2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 7)" /><label for='fukushima2-sp' class='search-refine__radiosq__item'>福島県</label>
+						<br />
+						<input type='checkbox' id='ibaraki2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 8)" /><label for='ibaraki2-sp' class='search-refine__radiosq__item'>茨城県</label>
+						<input type='checkbox' id='tochigi2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 9)" /><label for='tochigi2-sp' class='search-refine__radiosq__item'>栃木県</label>
+						<input type='checkbox' id='gunma2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 10)" /><label for='gunma2-sp' class='search-refine__radiosq__item'>群馬県</label>
+						<input type='checkbox' id='saitama2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 11)" /><label for='saitama2-sp' class='search-refine__radiosq__item'>埼玉県</label>
+						<input type='checkbox' id='chiba2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 12)" /><label for='chiba2-sp' class='search-refine__radiosq__item'>千葉県</label>
+						<input type='checkbox' id='tokyo2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 13)" /><label for='tokyo2-sp' class='search-refine__radiosq__item'>東京都</label>
+						<input type='checkbox' id='kanagawa2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 14)" /><label for='kanagawa2-sp' class='search-refine__radiosq__item'>神奈川県</label>
+						<br />
+						<input type='checkbox' id='nigata2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 15)" /><label for='nigata2-sp' class='search-refine__radiosq__item'>新潟県</label>
+						<input type='checkbox' id='toyama2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 16)" /><label for='toyama2-sp' class='search-refine__radiosq__item'>富山県</label>
+						<input type='checkbox' id='ishikawa2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 17)" /><label for='ishikawa2-sp' class='search-refine__radiosq__item'>石川県</label>
+						<input type='checkbox' id='fukui2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 18)" /><label for='fukui2-sp' class='search-refine__radiosq__item'>福井県</label>
+						<input type='checkbox' id='yamanashi2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 19)" /><label for='yamanashi2-sp' class='search-refine__radiosq__item'>山梨県</label>
+						<input type='checkbox' id='nagano2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 20)" /><label for='nagano2-sp' class='search-refine__radiosq__item'>長野県</label>
+						<input type='checkbox' id='gifu2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 21)" /><label for='gifu2-sp' class='search-refine__radiosq__item'>岐阜県</label>
+						<input type='checkbox' id='shizuoka2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 22)" /><label for='shizuoka2-sp' class='search-refine__radiosq__item'>静岡県</label>
+						<input type='checkbox' id='aichi2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 23)" /><label for='aichi2-sp' class='search-refine__radiosq__item'>愛知県</label>
+						<br />
+						<input type='checkbox' id='mie2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 24)" /><label for='mie2-sp' class='search-refine__radiosq__item'>三重県</label>
+						<input type='checkbox' id='shiga2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 25)" /><label for='shiga2-sp' class='search-refine__radiosq__item'>滋賀県</label>
+						<input type='checkbox' id='kyoto2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 26)" /><label for='kyoto2-sp' class='search-refine__radiosq__item'>京都府</label>
+						<input type='checkbox' id='ohsaka2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 27)" /><label for='ohsaka2-sp' class='search-refine__radiosq__item'>大阪府</label>
+						<input type='checkbox' id='hyogo2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 28)" /><label for='hyogo2-sp' class='search-refine__radiosq__item'>兵庫県</label>
+						<input type='checkbox' id='nara2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 29)" /><label for='nara2-sp' class='search-refine__radiosq__item'>奈良県</label>
+						<input type='checkbox' id='wakayama2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 30)" /><label for='wakayama2-sp' class='search-refine__radiosq__item'>和歌山県</label>
+						<br />
+						<input type='checkbox' id='tottori2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 31)" /><label for='tottori2-sp' class='search-refine__radiosq__item'>鳥取県</label>
+						<input type='checkbox' id='shimane2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 32)" /><label for='shimane2-sp' class='search-refine__radiosq__item'>島根県</label>
+						<input type='checkbox' id='okayama2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 33)" /><label for='okayama2-sp' class='search-refine__radiosq__item'>岡山県</label>
+						<input type='checkbox' id='hiroshima2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 34)" /><label for='hiroshima2-sp' class='search-refine__radiosq__item'>広島県</label>
+						<input type='checkbox' id='yamaguchi2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 35)" /><label for='yamaguchi2-sp' class='search-refine__radiosq__item'>山口県</label>
+						<br />
+						<input type='checkbox' id='tokushima2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 36)" /><label for='tokushima2-sp' class='search-refine__radiosq__item'>徳島県</label>
+						<input type='checkbox' id='kagawa2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 37)" /><label for='kagawa2-sp' class='search-refine__radiosq__item'>香川県</label>
+						<input type='checkbox' id='ehime2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 38)" /><label for='ehime2-sp' class='search-refine__radiosq__item'>愛媛県</label>
+						<input type='checkbox' id='kohchi2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 39)" /><label for='kohchi2-sp' class='search-refine__radiosq__item'>高知県</label>
+						<br />
+						<input type='checkbox' id='fukuoka2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 40)" /><label for='fukuoka2-sp' class='search-refine__radiosq__item'>福岡県</label>
+						<input type='checkbox' id='saga2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 41)" /><label for='saga2-sp' class='search-refine__radiosq__item'>佐賀県</label>
+						<input type='checkbox' id='nagasaki2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 42)" /><label for='nagasaki2-sp' class='search-refine__radiosq__item'>長崎県</label>
+						<input type='checkbox' id='kumamoto2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 43)" /><label for='kumamoto2-sp' class='search-refine__radiosq__item'>熊本県</label>
+						<input type='checkbox' id='ohita2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 44)" /><label for='ohita2-sp' class='search-refine__radiosq__item'>大分県</label>
+						<input type='checkbox' id='miyazaki2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 45)" /><label for='miyazaki2-sp' class='search-refine__radiosq__item'>宮崎県</label>
+						<input type='checkbox' id='kagoshima2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 46)" /><label for='kagoshima2-sp' class='search-refine__radiosq__item'>鹿児島県</label>
+						<br />
+						<input type='checkbox' id='okinawa2-sp' ng-click="ctrl.clickCheckBoxSearch(ctrl.prefectureList, 47)" /><label for='okinawa2-sp' class='search-refine__radiosq__item'>沖縄県</label>
+						<br />
+					</div>
+				</div>
+				<p class="search-box__btn"><a href="javascript:void(0);" ng-click="ctrl.search()">絞り込む</a></p>
+			</div>
+		</div><!-- .pubprof-modal -->
+	</script>
+</th:block>
+</body>
+</html>

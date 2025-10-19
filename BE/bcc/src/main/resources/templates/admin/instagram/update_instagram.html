@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='instagram'">
+	<body ng-controller='UpdateInstagramController as ctrl'>
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<!-- モーダル END -->
+
+			<header>
+				<span class="entypo-folder icon-ll"></span> instagram follower数更新
+			</header>
+
+			<div class="block">
+				<form name="myForm">
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td style="width:15%;">
+										<div>ファイルアップロード</div>
+										<div>対象ファイル:CSV</div>
+									</td>
+									<td>
+										<input type="text" class="btn-white form-control" style="width:40%;display:inline-block" readonly="" ng-model="ctrl.fileName"/>
+										<form name="myForm" enctype="multipart/form-data">
+											<bootstrap-file-field ng-model="ctrl.csv" style="padding:0px !important;color:#000;" th:attr="content-types='csv'" name="csv" preview="" for="instagram" onclick="">
+												<a class="btn btn-white">csvを選択</a>
+												<input type="file" id="instagram" style="display:none;"/>
+											 </bootstrap-file-field>
+										</form>
+										<a class="btn btn-pink" ng-click="ctrl.upload()" ng-disabled="ctrl.csv == null || ctrl.validateResult != 0 || ctrl.fileType">follower数を更新</a>
+										<p class="inputRequired" ng-show="ctrl.fileType">※ファイル形式が不正です。アップロードができるのは.csvのみです。</p>
+										<p class="inputRequired" ng-repeat="validate in ctrl.validateResult">{{validate}}</p>
+									</td>
+								</tr>
+							</table>
+						</section>
+					</div>
+				</form>
+			</div>
+		</article>
+	</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" content="“Zoom飲み”や“Zoomミーティング”などのオンライン飲み会にタレントや芸人、モデル、プロフェッショナルを招待して、一緒に盛り上がろう！CLOUDCASTINGには様々なエンタメスキルを持つタレントさんが多数参加されています。一緒に会を盛り上げてくれることはもちろん、少人数のZoom飲みで他では聞けない話を聞く、プロフェッショナルの意見をチーム内でシェアする、なんてことも。" />
+		<meta name="keywords" content="CLOUDCASTING,プロダクション,モデル,タレント,芸能人,キャスティング,出演依頼,仕事依頼,CM契約,イベント出演,ネクストブレイク" />
+		<title>Zoom飲みにタレントさんを呼ぼう｜オンライン飲み会にタレントや芸人、モデル、インフルエンサーへ出演依頼 CLOUDCASTING</title>
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/promotion/zoom_mtg/style.css" />
+
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<th:block th:include="client/_renewal_201908/parts/index_js :: header-js"></th:block>
+		<script th:src="@{/js/promotion/zoom_party/promotion-zoom-party-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/promotion/zoom_party/login-modal-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller="PromotionZoomPartyController as ctrl" th:attr="ng-init='ctrl.init('+${isLogin}+')'" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<th:block th:include="promotion/zoom_party/login_modal :: login_modal"></th:block>
+		<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+		<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+		<div class="zoom-mv">
+			<div class="zoom-mv__inner">
+				<div class="zoom-mv__img1">
+					<img src="/images/promotion/zoom_mtg/header-img-1.png" srcset="/images/promotion/zoom_mtg/header-img-1.png 1x,/images/promotion/zoom_mtg/header-img-1@2x.png 2x" width="582" height="179" alt="そうだ！Zoom飲みにタレントさんを呼ぼう！" />
+				</div>
+				<div class="zoom-mv__img2">
+					<img src="/images/promotion/zoom_mtg/header-img-2.png" srcset="/images/promotion/zoom_mtg/header-img-2.png 1x,/images/promotion/zoom_mtg/header-img-2@2x.png 2x" width="513" height="230" alt="今回はすごい方をお招きしました" />
+				</div>
+			</div>
+		</div><!-- .zoom-mv -->
+
+		<ul class="zoom-menu">
+			<li class="zoom-menu__item"><a href="#about"><span>例えば、こんなZoom飲み・会議に</span></a></li>
+			<li class="zoom-menu__item"><a href="#cast"><span>登録キャスト</span></a></li>
+			<li class="zoom-menu__item"><a href="#flow"><span>ご登録の流れ</span></a></li>
+			<li class="zoom-menu__item"><a href="#support"><span>クラウドキャスティングの在宅活動支援</span></a></li>
+		</ul><!-- .zoom-menu -->
+
+		<section class="zoom-catch">
+			<h2 class="zoom-catch__h">"Zoom飲み"や"Zoomミーティング"に<br class="sp" />あのタレントや芸人、プロフェッショナルを招待して、<br />一緒に盛り上がろう！</h2>
+			<p class="zoom-catch__catch">
+				クラウドキャスティングには様々なエンタメスキルを持つキャストが多数参加されています。<br />
+				一緒に会を盛り上げてくれることはもちろん、<br />
+				少人数のZoom飲みで他では聞けない話を聞く、プロフェッショナルの意見をチーム内でシェアする、なんてことも。
+			</p>
+		</section><!-- .zoom-catch -->
+
+		<section class="zoom-case" id="about">
+			<h2 class="zoom-case__h">例えば、こんなZoom飲み・会議に</h2>
+			<ul class="zoom-caselist zoom-caselist--top">
+				<li class="zoom-caselist__item">
+					<div class="zoom-caselist__img">
+						<img src="/images/promotion/zoom_mtg/case01.png" srcset="/images/promotion/zoom_mtg/case01.png 1x,/images/promotion/zoom_mtg/case01_2x.png 2x" width="450" height="300" alt="" />
+					</div>
+					<p class="zoom-caselist__h">芸人</p>
+					<p class="zoom-caselist__text">いつものメンバーでのZoom飲みに芸人さんを招いて<br />一緒に盛り上がる</p>
+				</li>
+				<li class="zoom-caselist__item">
+					<div class="zoom-caselist__img">
+						<img src="/images/promotion/zoom_mtg/case05.png" srcset="/images/promotion/zoom_mtg/case05.png 1x,/images/promotion/zoom_mtg/case05_2x.png 2x" width="450" height="300" alt="" />
+					</div>
+					<p class="zoom-caselist__h">タレント</p>
+					<p class="zoom-caselist__text">オンライン披露宴に憧れのタレントさんから<br />お祝いの一言をもらう</p>
+				</li>
+			</ul>
+			<ul class="zoom-caselist">
+				<li class="zoom-caselist__item">
+					<div class="zoom-caselist__img">
+						<img src="/images/promotion/zoom_mtg/case02.png" srcset="/images/promotion/zoom_mtg/case02.png 1x,/images/promotion/zoom_mtg/case02_2x.png 2x" width="292" height="195" alt="" />
+					</div>
+					<p class="zoom-caselist__h">元プロ野球選手</p>
+					<p class="zoom-caselist__text">草野球チームのZoom飲みに<br />元プロ野球選手を招いて<br />こぼれ話や上達のコツを聞く	</p>
+				</li>
+				<li class="zoom-caselist__item">
+					<div class="zoom-caselist__img">
+						<img src="/images/promotion/zoom_mtg/case03.png" srcset="/images/promotion/zoom_mtg/case03.png 1x,/images/promotion/zoom_mtg/case03_2x.png 2x" width="292" height="195" alt="" />
+					</div>
+					<p class="zoom-caselist__h">料理研究家</p>
+					<p class="zoom-caselist__text">ママ友のZoom飲みに<br />	料理研究家を招いて<br />自宅でお料理レッスン</p>
+				</li>
+				<li class="zoom-caselist__item">
+					<div class="zoom-caselist__img">
+						<img src="/images/promotion/zoom_mtg/case04.png" srcset="/images/promotion/zoom_mtg/case04.png 1x,/images/promotion/zoom_mtg/case04_2x.png 2x" width="292" height="195" alt="" />
+					</div>
+					<p class="zoom-caselist__h">インフルエンサー</p>
+					<p class="zoom-caselist__text">会社メンバーのZoom飲みに<br />インフルエンサーを招いて<br />SNS活用アイデアをもらう</p>
+				</li>
+			</ul><!-- .zoom-caselist -->
+		</section><!-- .zoom-case -->
+
+		<section class="zoom-castcat" id="cast">
+			<h2 class="zoom-cast__h">登録キャスト</h2>
+			<p class="zoom-castcat__title">バラエティ豊かなキャストが多数</p>
+			<p class="zoom-castcat__caption">クラウドキャスティングでは、芸人・フリーモデル・インフルエンサー・専門家など、さまざまな才能を持つキャストが多数登録しています。</p>
+			<ul class="zoom-castlist">
+				<li class="zoom-castlist__box">
+					<p class="zoom-castlist__img"><img src="/images/promotion/zoom_mtg/talent01.png" width="213" height="142" alt="オキシジェンの写真" /></p>
+					<div class="zoom-castlist__inner">
+						<p class="zoom-castlist__name">オキシジェン</p>
+						<p class="zoom-castlist__text">ホリプロコム所属の漫才師。浅草漫才協会に所属しており師匠方のモノマネも得意とする。第3回ビートたけし杯「お笑い日本一決定戦」優勝</p>
+					</div>
+					<p class="zoom-castlist__link"><a href="/profile/NDg4NjI419c">オファーする</a></p>
+				</li>
+				<li class="zoom-castlist__box">
+					<p class="zoom-castlist__img"><img src="/images/promotion/zoom_mtg/talent02.png" width="213" height="142" alt="カトゥーの写真" /></p>
+					<div class="zoom-castlist__inner">
+						<p class="zoom-castlist__name">カトゥー</p>
+						<p class="zoom-castlist__text">主に漫談でやたらポジティブな性格、ちょっぴり昭和のテイストを感じさせる芸風が魅力。番組リポーターなどでも活動中。</p>
+					</div>
+					<p class="zoom-castlist__link"><a href="/profile/NDgxNDA0e69">オファーする</a></p>
+				</li>
+				<li class="zoom-castlist__box">
+					<p class="zoom-castlist__img"><img src="/images/promotion/zoom_mtg/talent03.png" width="213" height="142" alt="ジャッキーちゃんの写真" /></p>
+					<div class="zoom-castlist__inner">
+						<p class="zoom-castlist__name">ジャッキーちゃん</p>
+						<p class="zoom-castlist__text">世界の映画スタージャッキー・チェン!?ものまね芸人「ジャッキーあるある」がメイン。本格的なアクション俳優でもある。</p>
+					</div>
+					<p class="zoom-castlist__link"><a href="/profile/NDQzNzY02a7">オファーする</a></p>
+				</li>
+				<li class="zoom-castlist__box">
+					<p class="zoom-castlist__img"><img src="/images/promotion/zoom_mtg/talent04.png" width="213" height="142" alt="ハリウリサの写真" /></p>
+					<div class="zoom-castlist__inner">
+						<p class="zoom-castlist__name">ハリウリサ</p>
+						<p class="zoom-castlist__text">女の子なのにダウンタウンの浜田さんのモノマネでメディアに出演。クオリティは決して高くないけど、面白いと話題に。</p>
+					</div>
+					<p class="zoom-castlist__link"><a href="/profile/NDQzNzg75ce">オファーする</a></p>
+				</li>
+				<li class="zoom-castlist__box">
+					<p class="zoom-castlist__img"><img src="/images/promotion/zoom_mtg/talent05.png" width="213" height="142" alt="みほとけの写真" /></p>
+					<div class="zoom-castlist__inner">
+						<p class="zoom-castlist__name">みほとけ</p>
+						<p class="zoom-castlist__text">仏のモノマネやネタを作る傍ら、広報誌「厚生労働」では取材レポーターとしても、ルックスと頭脳を生かして多方面で活躍中。</p>
+					</div>
+					<p class="zoom-castlist__link"><a href="/profile/NTA4NjQ77a3">オファーする</a></p>
+				</li>
+				<li class="zoom-castlist__box">
+					<p class="zoom-castlist__img"><img src="/images/promotion/zoom_mtg/talent06.png" width="213" height="142" alt="モリタク！＆河口こうへいの写真" /></p>
+					<div class="zoom-castlist__inner">
+						<p class="zoom-castlist__name">モリタク！＆河口こうへい</p>
+						<p class="zoom-castlist__text">日本テレビ「ものまねグランプリ」で二度優勝経験をもつ若手会No１超実力派ものまねコンビ！各々のレパートリーあり。</p>
+					</div>
+					<p class="zoom-castlist__link"><a href="/profile/NDk2NDQ3711">オファーする</a></p>
+				</li>
+				<li class="zoom-castlist__box">
+					<p class="zoom-castlist__img"><img src="/images/promotion/zoom_mtg/talent07.png" width="213" height="142" alt="沙羅の写真" /></p>
+					<div class="zoom-castlist__inner">
+						<p class="zoom-castlist__name">沙羅</p>
+						<p class="zoom-castlist__text">綾瀬はるかさんのモノマネで人気上昇中の沙羅。歌ものまね、喋りものまね、顔ものまねを是非お楽しみください。</p>
+					</div>
+					<p class="zoom-castlist__link"><a href="/profile/NDQzNzU0a5a">オファーする</a></p>
+				</li>
+				<li class="zoom-castlist__box">
+					<p class="zoom-castlist__img"><img src="/images/promotion/zoom_mtg/talent08.png" width="213" height="142" alt="牧野ステテコの写真" /></p>
+					<div class="zoom-castlist__inner">
+						<p class="zoom-castlist__name">牧野ステテコ</p>
+						<p class="zoom-castlist__text">バラエティーで活躍中！インパクトのある見た目でドラマや映画、ロードバイクのイベントや番組などから声がかかることも。</p>
+					</div>
+					<p class="zoom-castlist__link"><a href="/profile/NTA4MTka0ae">オファーする</a></p>
+				</li>
+			</ul>
+
+			<div class="zoom-castlinkbox">
+				<ul class="zoom-castlistlink">
+					<li class="zoom-castlistlink__item"><a href="/castlist/comedy">お笑い芸人</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/performer">演奏家</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/femalemodel">モデル</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/imitation">ものまね / 大道芸人</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/dj_music">クラブDJ</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/gravuremodel">グラビアアイドル</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/rakugo">落語家・噺家</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/dancer">ダンサー・振付師</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/racequeen">レースクイーン</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/photographer">カメラマン</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/cosplayers">コスプレイヤー</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/lecture-sports">アスリート・コーチ</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/cookingresearcher">料理家</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/sportscommentator">スポーツコメンテーター</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/fitness">ダイエット・フィットネスコーチ</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/politicaleconomy">政治アナリスト</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/instagrammer">インフルエンサー</a></li>
+					<li class="zoom-castlistlink__item"><a href="/castlist/youtuber">ユーチューバー</a></li>
+				</ul><!-- .zoom-castlistlink -->
+				<div class="zoom-searchbyword"><input type="text" placeholder="フリーワードで検索" ng-model="ctrl.word" /><a href="javascript:void(0)" ng-click="ctrl.search(ctrl.word)"><span>検索</span></a></div>
+				<div class="zoom-skillbox">
+					<p class="zoom-skillbox__h">その他こんなスキルを持った方も！</p>
+					<ul class="zoom-skillink">
+						<li class="zoom-skillink__item"><a href="/client/home/search?keyword=怪談師&amp;sortColumn=priority&amp;order=desc">怪談師</a></li>
+						<li class="zoom-skillink__item"><a href="/client/home/search?keyword=マジシャン">マジシャン</a></li>
+						<li class="zoom-skillink__item"><a href="/client/home/search?keyword=声優&amp;sortColumn=priority&amp;order=desc">声優</a></li>
+						<li class="zoom-skillink__item"><a href="/client/home/search?keyword=整理収納&amp;sortColumn=priority&amp;order=desc">整理収納アドバイザー</a></li>
+						<li class="zoom-skillink__item"><a href="/client/home/search?keyword=ヨガインストラクター&amp;sortColumn=priority&amp;order=desc">ヨガインストラクター</a></li>
+					</ul><!-- .zoom-skillink -->
+				</div><!-- .zoom-skillbox -->
+			</div><!-- .zoom-castlinkbox -->
+			<p class="zoom-castcat__note">※オファー内容を確認し、キャストが参加可否を判断します。<br />※内容やスケジュールにより参加をお断りすることもございますので予めご了承ください。</p>
+		</section><!-- .zoom-castcat -->
+
+		<section class="zoom-tosearch">
+			<p class="zoom-tosearch__catch">キャスティングに関しての疑問・不安・ご希望などをお伺いし、ご案内いたします。<br />お気軽にお問い合わせください。</p>
+			<div class="zoom-tosearch__bnr"><a href="/client/public/register">アカウント登録してタレントを探す</a></div>
+			<div class="zoom-tosearch__link"><a href="/client/login-form">すでにアカウントをお持ちの方はこちら</a></div>
+			<div class="zoom-tosearch__note">
+				<p class="zoom-tosearch__note__h">注意事項</p>
+				<p class="zoom-tosearch__note__text">本企画では個人利用の小規模なビデオミーティングでのみご利用いただけます。
+					<span class="zoom-tosearch__note__text--bold">企業さま単位や、大規模ビデオミーティングの要望は 別途お問い合わせください。</span>
+					<a href="/contact/" target="_blank">お問い合わせはこちら</a>
+				</p>
+				<p class="zoom-tosearch__note__text">依頼内容（オファー）の公開には審査がございます。事務局の審査には1〜2営業日いただく場合がございます。予めご了承ください。</p>
+				<p class="zoom-tosearch__note__text">オファーを行う場合は、会の趣旨や参加者を明記の上、登録を行ってください。</p>
+				<p class="zoom-tosearch__note__text">オファーを行う方（アカウント登録者）の方が個人の場合、アカウント登録の際に身分証明書の提出が必要です。</p>
+				<p class="zoom-tosearch__note__text">内容や日程によって、やむなくオファーをお断りする場合がございます。予め了承ください。</p>
+				<p class="zoom-tosearch__note__text">ビデオミーティング中、タレントへの誹謗中傷や公序良俗に反する行為は固くお断りいたします。<br />（違反があった場合、ビデオミーティングの開催を即中止・返金に応じることができませんのでご注意ください）</p>
+				<p class="zoom-tosearch__note__text">制限時間を超えた場合、会話の途中であっても、強制的に参加を中止させていただくことがあります。ご注意ください。</p>
+			</div>
+		</section><!-- .zoom-tosearch -->
+
+		<section class="zoom-flow" id="flow">
+			<h2 class="zoom-flow__h">ご利用の流れ</h2>
+			<ul class="zoom-flowlist">
+				<li class="zoom-flowlist__item">
+					<p class="zoom-flowlist__step">STEP.1</p>
+					<div class="zoom-flowlist__step-box">
+						<p class="zoom-flowlist__h">新規登録</p>
+						<p class="zoom-flowlist__text">
+							出演依頼を行っていただくには、クラウドキャスティングのアカウント登録が必要です。<br />
+							新規登録がまだお済みでない方は、こちらの<a href="/client/public/register">クライアント新規登録フォーム</a>よりご登録をお願いします。<br />
+							<a href="https://guide.cloudcasting.jp/startguide" target="_blank">登録方法について詳しくはこちら</a>
+						</p>
+					</div>
+				</li>
+				<li class="zoom-flowlist__item">
+					<p class="zoom-flowlist__step">STEP.2</p>
+					<div class="zoom-flowlist__step-box">
+						<p class="zoom-flowlist__h">キャストを探す</p>
+						<p class="zoom-flowlist__text">登録されているキャスト（タレント）を検索してご希望に合うキャストを探してください。<br /><a href="/client/home/search-top">検索はこちら</a></p>
+					</div>
+				</li>
+				<li class="zoom-flowlist__item">
+					<p class="zoom-flowlist__step">STEP.3</p>
+					<div class="zoom-flowlist__step-box">
+						<p class="zoom-flowlist__h">オファー作成</p>
+						<p class="zoom-flowlist__text">依頼する方が決まったら依頼内容（オファー）を登録してください。<br />キャストにオファーするには何を書けばいいのか、不安がある場合はオファーテンプレートをご用意しております。</p>
+						<div class="zoom-flowlist__img"><img src="/images/promotion/zoom_mtg/example01.png" width="528" height="293" alt="" /></div>
+					</div>
+				</li>
+				<li class="zoom-flowlist__item">
+					<p class="zoom-flowlist__step">STEP.4</p>
+					<div class="zoom-flowlist__step-box">
+						<p class="zoom-flowlist__h">事務局審査</p>
+						<p class="zoom-flowlist__text">
+							事務局にて内容を審査いたします。審査完了後、キャスト（または所属事務所）に依頼内容が公開されます。<br />
+							事務局の審査には1〜2営業日いただく場合がございます、予めご了承ください。
+						</p>
+					</div>
+				</li>
+				<li class="zoom-flowlist__item">
+					<p class="zoom-flowlist__step">STEP.5</p>
+					<div class="zoom-flowlist__step-box">
+						<p class="zoom-flowlist__h">キャストからの回答</p>
+						<p class="zoom-flowlist__text">キャストまたはマネージャーが内容確認の上、スケジュールに問題なければ依頼内容や日程に応じて、参加可否の返答が届きます。</p>
+					</div>
+				</li>
+				<li class="zoom-flowlist__item">
+					<p class="zoom-flowlist__step">STEP.6</p>
+					<div class="zoom-flowlist__step-box">
+						<p class="zoom-flowlist__h">決済</p>
+						<p class="zoom-flowlist__text">キャスト側の参加できる場合、決済を行っていただければ契約が成立します。<br />
+							<a href="https://guide.cloudcasting.jp/howtouse/settlement" target="_blank">決済について詳しくはこちら</a>
+						</p>
+					</div>
+				</li>
+				<li class="zoom-flowlist__item">
+					<p class="zoom-flowlist__step">STEP.7</p>
+					<div class="zoom-flowlist__step-box">
+						<p class="zoom-flowlist__h">メッセージ</p>
+						<p class="zoom-flowlist__text">招待URLなど、当日実施に必要な情報をメッセージでやりとり、当日に向けた準備を行ってください。</p>
+					</div>
+				</li>
+
+			</ul><!-- .zoom-flowlist -->
+		</section><!-- .zoom-flow -->
+
+		<section class="zoom-bridge" id="support">
+			<h2 class="zoom-bridge__h">クラウドキャスティングの在宅活動支援</h2>
+			<p class="zoom-bridge__text">クラウドキャスティングでは、エンタメ業界で活動する個人や企業の在宅でできる経済活動を応援しながら、<br />エンタメ業界がさらなる発展を遂げる一助となるべく邁進していまいります。</p>
+		</section><!-- .zoom-bridge -->
+
+		<div class="zoom-footer">
+			<div class="zoom-footer2col">
+				<div class="zoom-footer2col__col">
+					<p class="zoom-footer2col__catch">キャスティングを、圧倒的に、スマートに。<br />日本最大級のデジタル・キャスティングサービス</p>
+					<div class="zoom-footer2col__logo">
+						<a href="/">
+							<img src="/images/client/logo_black_347x34.png" srcset="/images/client/logo_black_347x34.png 1x,/images/client/logo_black_694x68.png 2x" width="347" height="34" alt="クラウドキャスティング" />
+						</a>
+					</div>
+				</div>
+				<div class="zoom-footer2col__col">
+					<p class="zoom-footer2col__text">
+						これまで不透明だったキャスティングを、インターネットを通じてよりスムーズに、<br />
+						より気軽に、より安全なカタチで進化させる。<br />
+						クライアントには、業務の大幅な効率化をはかれるツールとして。<br />
+						キャストには、活躍の舞台を広げるためのツールとして。<br />
+						誰もが安心して、才能を発揮できる、才能を見つけ出せる。<br />
+						キャスティングの未来のスタンダード、それが「クラウドキャスティング」です。
+					</p>
+				</div>
+			</div>
+
+			<div class="zoom-footersns">
+				<div class="zoom-footersns__inner">
+					<iframe src="https://www.facebook.com/plugins/like.php?href=https%3A%2F%2Fcloudcasting.jp%2Fpromotion%2Fzoom-party&amp;width=136&amp;layout=button&amp;action=like&amp;size=small&amp;share=true&amp;height=65&amp;appId" width="136" height="65" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowTransparency="true" allow="encrypted-media"></iframe>
+					<div class="zoom-footersns__twitter">
+						<a href="https://twitter.com/share?url=https://cloudcasting.jp/promotion/zoom-party" target="_blank">ツイート</a>
+					</div>
+					<div class="line-it-button" data-lang="ja" data-type="share-a" data-ver="3" data-url="https://cloudcasting.jp/promotion/zoom-party" data-color="default" data-size="small" data-count="false" style="display: none;"></div>
+					<script src="https://d.line-scdn.net/r/web/social-plugin/js/thirdparty/loader.min.js" async="async" defer="defer"></script>
+				</div>
+			</div>
+		</div>
+
+		<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+		<a href="#" class="gototop gototop--hidden"></a>
+
+		<script type="text/javascript">
+			$(window).scroll(function(){
+				var scrollTop = $(window).scrollTop();
+				var gototop = $('.gototop');
+				if(scrollTop == 0) {
+					gototop.addClass('gototop--hidden');
+				} else {
+					gototop.removeClass('gototop--hidden');
+				}
+			});
+
+			$('a[href^="#"]').click(function() {
+				var speed = 400;
+				var href= $(this).attr("href");
+				var target = $(href == "#" || href == "" ? 'html' : href);
+				var position = target.offset().top - 60;
+				$('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+			});
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

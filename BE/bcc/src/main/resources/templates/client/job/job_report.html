@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/layout}" th:with="usertype='client', active='job'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/client/job-report.css(v=${@environment.getProperty('content.version')})}" />  
+	</head>
+	<body ng-controller='JobReportController as ctrl' th:attr="ng-init='ctrl.job='+${job}+';ctrl.reportList='+${reportList}+';ctrl.counts='+${counts}" class="top-login-after">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル include -->
+			<th:block th:include="client/job/job_report_modal :: job_report_modal" />
+			<!-- END モーダル include -->
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<div class="head-menu pc">
+				<div class="menu">
+					<a ng-href="/client/job?tab=0" class="menu_item" ng-class="{current: ctrl.tabCode == 0}">すべて（<span class="menu_num">{{ctrl.counts.allCount}}</span>）</a>
+					<a ng-href="/client/job?tab=1" class="menu_item" ng-class="{current: ctrl.tabCode == 1}"> 審査（<span class="menu_num">{{ctrl.counts.examinationCount}}</span>）</a>
+					<a ng-href="/client/job?tab=2" class="menu_item" ng-class="{current: ctrl.tabCode == 2}">掲載中（<span class="menu_num">{{ctrl.counts.wantedCount}}</span>）</a>
+					<a ng-href="/client/job?tab=3" class="menu_item" ng-class="{current: ctrl.tabCode == 3}">掲載終了（<span class="menu_num">{{ctrl.counts.postExitCount}}</span>）</a>
+					<a ng-href="/client/job?tab=4" class="menu_item" ng-class="{current: ctrl.tabCode == 4}">終了（<span class="menu_num">{{ctrl.counts.endCount}}</span>）</a>
+				</div>
+			</div>
+			<div class="offer-head-project-frame">
+				<div class="offer-head-project">
+					<div class="offer-head-project__col1">
+						<div class="offer-head-project__projectType">
+							<span class="offer-head-project__projectType--recruitment" ng-if="ctrl.job.jobType == 0">募集</span>
+							<span class="offer-head-project__projectType--nomination" ng-if="ctrl.job.jobType == 1">指名</span>
+						</div>
+						<div class="offer-head-project__projectName">
+							<a class="offer-head-project__projectName--name orange">{{ctrl.job.jobName}}</a>
+						</div>
+					</div>
+					<div class="offer-head-project__col2">
+						<div class="offer-head-project__status">
+							<div class="offer-head-project__status--projectType">
+								<p id="jobStatus" class="">{{ctrl.addJobStatusText(ctrl.job)}}</p>
+								<div class="offer-head-project__status--balloon-recruitment" ng-show="ctrl.job.jobType == 0 &amp;&amp; ctrl.job.guideText" ng-init="ctrl.addJobGuideText(ctrl.job)">
+									{{ctrl.job.guideText}}
+								</div>
+								<div class="offer-head-project__status--balloon-nomination" ng-show="ctrl.job.jobType == 1 &amp;&amp; ctrl.job.guideText" ng-init="ctrl.addJobGuideText(ctrl.job)">
+									{{ctrl.job.guideText}}
+								</div>
+								<div class="offer-head-project__status--status">
+									<img src="../images/client/status/{{ctrl.setStatusBarImg(ctrl.job)}}" alt="" />
+									<table class="offer-head-project__period">
+										<tr class="offer-head-project__period--period" >
+											<td class="offer-head-project__period--item1" >掲載</td>
+											<td class="offer-head-project__period--item2" >締切</td>
+											<td class="offer-head-project__period--item3" >実施</td>
+										</tr>
+										<tr class="offer-head-project__period--periodDay">
+											<td class="offer-head-project__period--item4">{{ctrl.job.recruitmentStartDatetime | date:'MM/dd'}}</td>
+											<td class="offer-head-project__period--item5">{{ctrl.job.recruitmentEndDatetime | date:'MM/dd'}}</td>
+											<td class="offer-head-project__period--item6">{{ctrl.job.workStartDatetime | date:'MM/dd'}}</td>
+										</tr>
+									</table>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="offer-head-btn">
+				<a href="javascript:void(0);" class="finish" ng-click="ctrl.savaData(ctrl.job, ctrl.reportList)">評価を確定し完了する</a>
+			</div>
+			<div class="offer-report-frame">
+				<div class="offer-report-main">
+					<div class="offer-report-main__frame">
+						<div class="offer-report-list__checkbox">
+							<input type="checkbox" class="" id="all" name="all" ng-model="ctrl.all" ng-click="ctrl.allCheckButton(ctrl.reportList)" />
+							<label for="all"></label>
+							<p>選択したキャストを一括評価する</p>
+						</div>
+						<div class="offer-report-list__rate">
+							<!--/*<dl>
+							<dd><span class="offer-report-list__rate--star rate30"></span></dd>
+							</dl>*/-->
+							<ng-rate-it ng-if="!ctrl.page.content[0].isComplete" step="1" ng-model="ctrl.CollectiveEvaluationDegree" star-width="18" star-height="18" resetable="false" class="custom pc"></ng-rate-it>
+							<ng-rate-it ng-if="!ctrl.page.content[0].isComplete" step="1" ng-model="ctrl.CollectiveEvaluationDegree" star-width="28" star-height="28" resetable="false" class="custom sp"></ng-rate-it>
+						</div>
+						<a href="javascript:void(0);" class="btn-app" ng-click="ctrl.sendToevaluation()">適用</a>
+					</div>
+
+					<div class="offer-report-wrap">
+						<div class="offer-report-headtab">
+							<a href="javascript:void(0);" class="offer-report-headtab__all" ng-class="{current: ctrl.filterMode == 0}" ng-click="ctrl.castFilter(ctrl.job.id, 0)"><span>すべて</span></a>
+							<a href="javascript:void(0);" class="offer-report-headtab__nojoin" ng-class="{current: ctrl.filterMode == 2}" ng-click="ctrl.castFilter(ctrl.job.id, 2)"><span>不参加</span></a>
+						</div><!-- messages-headtab -->
+
+						<div class="offer-report-list">
+							<ul class="offer-report-list__list">
+								<li class="offer-report-list__list--item" ng-repeat="report in ctrl.reportList">
+									<div class="offer-report-list__col1">
+										<div class="offer-report-list__checkbox">
+											<input type="checkbox" class="" id="check{{report.model.userId}}" name="report" ng-disabled="!report.isNonReport" ng-model="ctrl.check[report.model.userId]" ng-checked="report.isNonReport &amp;&amp; ctrl.all" ng-click="ctrl.clickCheckBox(report)" />
+											<label for="check{{report.model.userId}}"></label>
+										</div>
+										<div class="offer-report-list__thumb usrimg_c" style="background-image: url('{{ctrl.changeUrlImageToIcon(report.model.bmsImageHash1)}}')">
+											<!-- <img ng-src="" alt="" /> -->
+										</div>
+										<div class="offer-report-list__castNameBox">
+											<a ng-href="/profile/{{report.model.profileCode}}" class="offer-report-list__castName" target="_brank">{{report.model.name}}</a>
+										</div>
+									</div>
+									<div class="switch sp">
+										<label class="switch__label">
+											<input type="checkbox" class="switch__input" ng-disabled="!report.isNonReport" ng-checked="report.status == 1 || !report.status"  ng-click="ctrl.participation(report)"/>
+											<span class="switch__content"></span>
+											<span class="switch__circle"></span>
+										</label>
+									</div>
+									<div class="offer-report-list__col2">
+										<div class="switch pc">
+											<label class="switch__label">
+												<input type="checkbox" class="switch__input" ng-disabled="!report.isNonReport" ng-checked="report.status == 1 || !report.status"  ng-click="ctrl.participation(report)"/>
+												<span class="switch__content"></span>
+												<span class="switch__circle"></span>
+											</label>
+										</div>
+										<div class="offer-report-list__rate pc">
+											<ng-rate-it ng-if="report.isNonReport" step="1" ng-init="ctrl.starNumber[report.model.userId] = 0" ng-model="ctrl.starNumber[report.model.userId]" ng-click="ctrl.setStarNumber(report)" star-width="18" star-height="18" resetable="false" class="custom"></ng-rate-it>
+											<ng-rate-it ng-if="!report.isNonReport" step="1" ng-model="report.evaluation" star-width="18" star-height="18" read-only="true" resetable="false" class="custom"></ng-rate-it>
+										</div>
+										<div class="offer-report-list__rate sp">
+											<ng-rate-it ng-if="report.isNonReport" step="1" ng-init="ctrl.starNumber[report.model.userId] = 0" ng-model="ctrl.starNumber[report.model.userId]" ng-click="ctrl.setStarNumber(report)" star-width="28" star-height="28" resetable="false" class="custom"></ng-rate-it>
+											<ng-rate-it ng-if="!report.isNonReport" step="1" ng-model="report.evaluation" star-width="28" star-height="28" read-only="true" resetable="false" class="custom"></ng-rate-it>
+										</div>
+										<a href="javascript:void(0);" class="offer-report-list__review" ng-click="ctrl.openReportModal(ctrl.job, report.model.userId)">レビューを書く</a>
+									</div>
+								</li>
+							</ul>
+						</div>
+					</div>
+					<div class="offer-bottom-btn">
+						<a href="javascript:void(0);" class="finish" ng-click="ctrl.savaData(ctrl.job, ctrl.reportList)">評価を確定し完了する</a>
+					</div>
+				</div>
+			</div>
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+	</body>
+</html>

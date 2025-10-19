@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" ng-app="BijinApp">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width"/>
+    <meta name="description" th:if="${hasWikipedia}" th:content="${wikipedia.body}"/>
+    <meta name="description" th:if="${!hasWikipedia}" th:content="|${talentSummary.name}さんのリサーチ結果です。CLOUDCASTINGに無料登録いただくだけで、SNS分析結果やAIが算出した参考報酬などの情報を確認いただけます。CLOUDCASTING（クラウドキャスティング）は、日本最大級のデジタル・キャスティングサービスです。モデル、インフルエンサー、タレント、芸能人、講演会講師、専門家など、さまざまな分野の才能を持つキャストにキャスティングオファーをいただけます。キャスティングのご相談はお気軽に！|"/>
+    <title th:text="${talentSummary.name} + 'さん|リサーチ結果|モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING'">タイトル</title>
+    <link rel="stylesheet" href="/css/client/default.css"/>
+    <link rel="stylesheet" href="/css/client/talent.css"/>
+
+    <script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+    <script th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"></script>
+    <script th:src="@{/webjars/angular-route/1.8.0/angular-route.js}"></script>
+    <script th:src="@{/webjars/angular-ui-bootstrap/0.13.3/ui-bootstrap-tpls.js}"></script>
+    <script th:src="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.js}"></script>
+    <script th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"></script>
+    <script th:src="@{/webjars/angular-animate/1.8.0/angular-animate.js}"></script>
+    <script th:src="@{/webjars/angular-sanitize/1.8.0/angular-sanitize.js}"></script>
+    <script th:src="@{/js/research/controller/talent/app.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/research/controller/talent/talent-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+    <script th:src="@{/js/research/resource/research-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+    <!--/* footer */-->
+    <script th:src="@{/js/client/controller/common/client-footer-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.1.4/Chart.min.js"></script>
+</head>
+<body ng-controller="TalentController as ctrl" th:attr="ng-init='ctrl.init('+${talentSummary.talent_id}+')'">
+<div class="area-all">
+    <div class="area-container">
+
+        <div class="area-main">
+            <div class="talentheader"
+                 th:style="|background-image: url('/images/research/header/header_bg_${bgImageIndex}.jpg')|">
+                <p class="talentheader__h" th:text="${talentSummary.name}"></p>
+            </div><!-- .talentheader -->
+
+
+            <div class="maincontent">
+
+
+                <!--/* ログイン前表示 */-->
+                <div class="limitedinfo" th:if="!${isClient}">
+                    <a href="/client/login-form" class="limitedinfo__bnr logout"><span>クライアント限定情報</span></a>
+                </div><!-- .limitedinfo -->
+
+                <!--/* メインコンテンツ */-->
+                <div class="maincontent__item">
+
+                    <!--/* Wikipedia */-->
+                    <h2 class="maincontent__h" th:if="${hasWikipedia or hasWikipediaPv}">先月のWikipedia</h2>
+
+                    <div class="biobox" th:if="${hasWikipedia}">
+                        <p class="biobox__h">略歴</p>
+
+                        <p class="biobox__text" th:utext="${wikipedia.body}"></p>
+
+                        <a href="#" class="biobox__link" target="_blank" th:href="'https://ja.wikipedia.org/wiki/' + ${talentSummary.name}">Wikipediaより引用＞</a>
+                    </div><!-- .biobox -->
+
+                    <div class="viewcount" th:if="${hasWikipediaPv}">
+                        <div class="viewcount__box">
+                            <p class="viewcount__box__h">閲覧数</p>
+                            <p class="viewcount__box__num" th:text="${#numbers.formatInteger(wikipedia.page_view, 1, 'COMMA')}">1,000,000<span class="viewcount__box__unit">view</span></p>
+                        </div>
+                        <div class="viewcount__box">
+                            <p class="viewcount__box__h">更新数</p>
+                            <p class="viewcount__box__num" th:text="${#numbers.formatInteger(wikipedia.edit_count, 1, 'COMMA')}">150<span class="viewcount__box__unit">回</span></p>
+                        </div>
+                    </div><!-- .viewcount -->
+
+
+                    <h2 class="maincontent__h" th:if="${talentSummary.media_count > 0 or #lists.size(yahoo) > 0}">
+                        出演者情報
+                        <div class="actnum">
+                            <p class="actnum__h">出演予定番組数
+                              <a href="javascript:void(0)" class="actnum__help tooltip2">
+                                <span class="description2">
+                                  出演回数は、地上波やBSなどの番組表に出演者の名前が出現した回数です。<br />
+                                    実際の出演回数と異なる場合があります。
+                                </span>
+                              </a>
+                            </p>
+                            <p class="actnum__num" th:inline="text">[[${talentSummary.media_count}]]<span class="actnum__num__unit">回</span></p>
+                        </div><!-- .actnum -->
+                    </h2>
+                        <p class="ai-price__attention sp">出演回数は、地上波やBSなどの番組表に出演者の名前が出現した回数です。<br />
+                        実際の出演回数と異なる場合があります。</p>
+
+                    <ul class="acterinfo" th:if="${talentSummary.media_count > 0 or #lists.size(yahoo) > 0}">
+                        <li class="acterinfo__item" th:each="program : ${yahoo}">
+                            <span th:text="${program.title}">ありえへん∞世界の衝撃事件2018!芦田愛菜&amp;石原良純&amp;唐沢寿明も仰天SP</span>
+                        </li>
+                    </ul><!-- .acterinfo -->
+
+                    <!--/*
+                  <h2 class="maincontent__h">公式SNS</h2>
+                  <div class="acterblog">
+                    <p class="acterblog__h">オフィシャルブログ</p>
+                    <a href="" class="acterblog__link">広瀬すずオフィシャルブログ「すずの音」</a>
+                    <div class="acterblog__posts">
+                      <p class="acterblog__posts__h">Recent Posts</p>
+                      <ul class="acterblog__list">
+                        <li class="acterblog__list__item"><a href="#">
+                          <time>2018.00.00</time>
+                          <p class="acterblog__list__title">お知らせ♪</p>
+                        </a></li>
+                        <li class="acterblog__list__item"><a href="#">
+                          <time>2018.00.00</time>
+                          <p class="acterblog__list__title">はたち</p>
+                        </a></li>
+                        <li class="acterblog__list__item"><a href="#">
+                          <time>2018.00.00</time>
+                          <p class="acterblog__list__title">ちはやふる -結び-特別企画</p>
+                        </a></li>
+                      </ul>
+                    </div>
+                  </div>*/--><!-- .acterblog -->
+
+                    <!--/*
+                    <div class="actersns2col">
+                      <div class="actersns2col__col">
+                        <a th:href="'https://twitter.com/' + ${twitter.user_id}" target="_blank">
+                            <p class="actersns2col__h twitter" th:text="'@' + ${twitter.user_id}">@Suzu_Mg</p>
+                        </a>
+                      </div>
+                      <div class="actersns2col__col">
+                        <a th:href="'https://www.instagram.com/' + ${instagram.instagram_id}" target="_blank">
+                            <p class="actersns2col__h instagram" th:text="${instagram.instagram_id}">suzu.hirose.official</p>
+                        </a>
+                      </div>
+                    </div>*/--><!-- .actersns2col -->
+                </div>
+
+                <div class="maincontent__item">
+                    <h2 class="maincontent__h">SNS分析</h2>
+
+                    <div class="analysisbox" th:if="!${isClient}">
+                        
+                        <p class="analysisbox__caption logout">
+                            タレントのエンゲージメント率とフォロワー数の先月比などマーケティング分析結果を掲載しております。この情報にはログインが必要です。</p>
+                        <div class="analysisbox__tologin">
+                            <img src="/images/client/talent/tologin_pc.png" alt="" class="analysisbox__tologin__imgpc"/>
+                            <img src="/images/client/talent/tologin_sp.png" alt="" class="analysisbox__tologin__imgsp"/>
+                            <p class="analysisbox__tologin__link">
+                                この情報はログインが必要です<br/>
+                                <a href="/client/login-form">ログイン／新規登録はこちら</a>
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <!--/* 一旦無効 */-->
+                    <div class="profnotebox" th:if="${isClient and false}">
+                        <p class="profnotebox__catch">ブログは未設定です</p>
+                    </div>
+
+                    <div class="profnotebox" th:if="${isClient and !hasInstagram}">
+                        <p class="profnotebox__catch instagram">Instagramアカウントの登録がありません</p>
+                    </div>
+
+                    <div class="profnotebox" th:if="${isClient and hasError}">
+                        <p class="profnotebox__catch instagram">Instagramアカウントの登録がありません</p>
+                        <p class="profnotebox__text">分析結果はリアルタイムではありません。分析結果表示までに数日かかることがあります。</p>
+                    </div>
+
+                    <!--/* Instagram */-->
+                    <div class="analysisbox" th:if="${isClient and !hasError and hasInstagram}">
+
+                        <div class="analysisbox__h instaicon">
+                            <a href="#" th:href="'https://www.instagram.com/' + ${talentSummary.instagram_id}" th:text="${talentSummary.instagram_id}" target="_blank">suzu.hirose.official</a>
+                        </div>
+
+                        <div class="analysisbox__head">
+                            <table class="analysistable">
+                                <tr>
+                                    <th class="analysistable__label">フォロワー</th>
+                                    <td class="analysistable__num" th:inline="text">
+                                        [[${#numbers.formatInteger(talentSummary.instagram_follower, 3, 'COMMA')}]]<span>人</span>
+                                    </td>
+
+                                    <td class="analysistable__per" ng-class="{up: ctrl.instagramGraph.followerRatio >= 100, down: ctrl.instagramGraph.followerRatio &lt; 100}">
+                                        {{ctrl.instagramGraph.followerRatio}}%
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th class="analysistable__label">平均エンゲージメント率</th>
+                                    <td class="analysistable__num">{{ctrl.instagramGraph.currentEngagement | number:2}}<span>%</span></td>
+                                </tr>
+                            </table>
+                            <!-- <table class="analysisguide">
+                              <tr>
+                                <th class="analysisguide__label">エンゲージメント率</th>
+                                <td class="analysisguide__line"><img src="/images/client/talent/graphline01.png" alt="" /></td>
+                              </tr>
+                              <tr>
+                                <th class="analysisguide__label">フォロワー数</th>
+                                <td class="analysisguide__line"><img src="/images/client/talent/graphline02.png" alt="" /></td>
+                              </tr>
+                            </table> -->
+                        </div>
+                        <div id="instagram_analysis_pc" class="barchart" ng-init="ctrl.instagram.graphTime = 3">
+                            <div class="barchart__head">
+                                <p class="barchart__date" th:text="${#dates.format(#dates.createNow(), 'yyyy/M/d')}"></p>
+                                <ul class="barchart__menu">
+                                    <li class="barchart__menu__item" ng-class="{current: ctrl.instagram.graphTime == 3}">
+                                        <!--/*<a href="javascript:void(0)" ng-click="ctrl.instagram.graphTime = 3">日</a>*/-->
+                                        <a href="javascript:void(0)" ng-click="ctrl.loadInstagramGraph(3)">日</a>
+                                    </li>
+                                    <li class="barchart__menu__item" ng-class="{current: ctrl.instagram.graphTime == 2}">
+                                        <!--/*<a href="javascript:void(0)" ng-click="ctrl.instagram.graphTime = 2">週</a>*/-->
+                                        <a href="javascript:void(0)" ng-click="ctrl.loadInstagramGraph(2)">週</a>
+                                    </li>
+                                    <li class="barchart__menu__item" ng-class="{current: ctrl.instagram.graphTime == 1}">
+                                        <!--/*<a href="javascript:void(0)" ng-click="ctrl.instagram.graphTime = 1">月</a>*/-->
+                                        <a href="javascript:void(0)" ng-click="ctrl.loadInstagramGraph(1)">月</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- ここにインスタグラムのグラフを埋め込む -->
+                            <div class="chartwrap">
+                                <canvas id="barchart-instagram-month" class="chart" ng-show="ctrl.instagram.graphTime == 1"></canvas>
+                                <canvas id="barchart-instagram-week" class="chart" ng-show="ctrl.instagram.graphTime == 2"></canvas>
+                                <canvas id="barchart-instagram-day" class="chart" ng-show="ctrl.instagram.graphTime == 3"></canvas>
+
+                                <img src="/images/loading.gif" ng-show="ctrl.instagram.graphTime == 1 &amp;&amp; !ctrl.instagramMonthlyLoaded" class="chartwrap__loading" />
+                                <img src="/images/loading.gif" ng-show="ctrl.instagram.graphTime == 2 &amp;&amp; !ctrl.instagramWeeklyLoaded" class="chartwrap__loading" />
+                                <img src="/images/loading.gif" ng-show="ctrl.instagram.graphTime == 3 &amp;&amp; !ctrl.instagramDailyLoaded" class="chartwrap__loading" />
+                            </div><!-- .chartwrap -->
+
+                        </div><!-- .barchart -->
+
+                        <table class="bandchart">
+                            <tr th:if="${hasInstagramNegaposi}">
+                                <th>ポジティブワード出現率</th>
+                                <td>
+                                    <div class="bandchart__graph bandchart__posiwords"><span class="bandchart__posiwords__active" style="width: 53%">53%</span></div>
+                                </td>
+                            </tr>
+                            <tr th:if="${hasInstagramGenderRatio}">
+                                <th>想定男女比<span class="bandchart__caption">女性/男性</span></th>
+                                <td>
+                                    <div class="bandchart__graph bandchart__gender">
+                                        <span class="bandchart__gender__women" style="width: 65%">65%</span>
+                                        <span class="bandchart__gender__men" style="width: 35%">35%</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table><!-- .bandchrat -->
+
+
+                    </div>
+
+
+                    <div class="profnotebox" th:if="${isClient and !hasTwitter}">
+                        <p class="profnotebox__catch twitter">Twitterアカウントの登録がありません</p>
+                    </div>
+
+                    <div class="profnotebox" th:if="${isClient and hasError}">
+                        <p class="profnotebox__catch twitter">Twitterアカウントの登録がありません</p>
+                        <p class="profnotebox__text">分析結果はリアルタイムではありません。分析結果表示までに数日かかることがあります。</p>
+                    </div>
+
+                    <div class="analysisbox" th:if="${isClient and !hasError and hasTwitter}">
+
+                        <div class="analysisbox__h twicon">
+                            <a href="" th:href="'https://twitter.com/' + ${talentSummary.twitter_id}" th:text="'@' + ${talentSummary.twitter_id}" target="_blank">@Suzu_Mg</a>
+                        </div>
+
+                        <div class="analysisbox__head">
+                            <table class="analysistable">
+                                <tr>
+                                    <th class="analysistable__label">フォロワー</th>
+                                    <td class="analysistable__num" th:inline="text">
+                                        [[${#numbers.formatInteger(talentSummary.twitter_follower, 3, 'COMMA')}]]<span>人</span>
+                                    </td>
+                                    <td class="analysistable__per" ng-class="{up: ctrl.twitterGraph.followerRatio >= 100, down: ctrl.twitterGraph.followerRatio &lt; 100}">
+                                        {{ctrl.twitterGraph.followerRatio}}%
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th class="analysistable__label">平均エンゲージメント率</th>
+                                    <td class="analysistable__num">{{ctrl.twitterGraph.currentEngagement | number:2}}<span>%</span></td>
+
+                                </tr>
+                            </table>
+                            <!-- <table class="analysisguide">
+                              <tr>
+                                <th class="analysisguide__label">エンゲージメント率</th>
+                                <td class="analysisguide__line"><img src="/images/client/talent/graphline01.png" alt="" /></td>
+                              </tr>
+                              <tr>
+                                <th class="analysisguide__label">フォロワー数</th>
+                                <td class="analysisguide__line"><img src="/images/client/talent/graphline02.png" alt="" /></td>
+                              </tr>
+                            </table> -->
+                        </div>
+                        <div id="twitter_analysis_pc" class="barchart" ng-init="ctrl.twitter.graphTime = 3">
+                            <div class="barchart__head">
+                                <p class="barchart__date" th:text="${#dates.format(#dates.createNow(), 'yyyy/M/d')}"></p>
+                                <ul class="barchart__menu">
+                                    <li class="barchart__menu__item" ng-class="{current: ctrl.twitter.graphTime  == 3}">
+                                        <a href="javascript:void(0)" ng-click="ctrl.loadTwitterGraph(3)">日</a>
+                                    </li>
+                                    <li class="barchart__menu__item" ng-class="{current: ctrl.twitter.graphTime  == 2}">
+                                        <a href="javascript:void(0)" ng-click="ctrl.loadTwitterGraph(2)">週</a>
+                                    </li>
+                                    <li class="barchart__menu__item" ng-class="{current: ctrl.twitter.graphTime  == 1}">
+                                        <a href="javascript:void(0)" ng-click="ctrl.loadTwitterGraph(1)">月</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <div class="chartwrap">
+                                <canvas id="barchart-twitter-month" class="chart" ng-show="ctrl.twitter.graphTime  == 1"></canvas>
+                                <canvas id="barchart-twitter-week" class="chart" ng-show="ctrl.twitter.graphTime  == 2"></canvas>
+                                <canvas id="barchart-twitter-day" class="chart" ng-show="ctrl.twitter.graphTime  == 3"></canvas>
+    
+                                <img src="/images/loading.gif" ng-show="ctrl.twitter.graphTime == 1 &amp;&amp; !ctrl.twitterMonthlyLoaded" class="chartwrap__loading" />
+                                <img src="/images/loading.gif" ng-show="ctrl.twitter.graphTime == 2 &amp;&amp; !ctrl.twitterWeeklyLoaded" class="chartwrap__loading" />
+                                <img src="/images/loading.gif" ng-show="ctrl.twitter.graphTime == 3 &amp;&amp; !ctrl.twitterDailyLoaded" class="chartwrap__loading" />
+                            </div><!-- .chartwrap -->
+
+                        </div><!-- .barchart -->
+
+
+                        <table class="bandchart">
+                            <tr th:if="${hasTwitterNegaposi}">
+                                <th>ポジティブワード出現率</th>
+                                <td>
+                                    <div class="bandchart__graph bandchart__posiwords"><span
+                                            class="bandchart__posiwords__active" style="width: 47%">47%</span></div>
+                                </td>
+                            </tr>
+                            <tr th:if="${hasTwitterGenderRatio}">
+                                <th>
+                                  想定男女比
+                                  <span class="bandchart__caption">女性/男性</span>
+                                </th>
+                                <td>
+                                    <div class="bandchart__graph bandchart__gender">
+                                        <span class="bandchart__gender__women" style="width: 80%">80%</span>
+                                        <span class="bandchart__gender__men" style="width: 20%">20%</span>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table><!-- .bandchrat -->
+
+                    </div>
+
+                </div>
+
+                <div class="limitedinfo" th:if="!${isClient}">
+                    <a href="/client/login-form" class="limitedinfo__bnr logout"><span>クライアント限定情報</span></a>
+                </div><!-- .limitedinfo -->
+
+            </div><!-- .maincontent -->
+        </div><!-- .area-main -->
+
+        <div class="area-side">
+            <div class="sideprof">
+                <div th:if="${!talentSummary.hasSnsIcon()}" class="sideprof__thumb usrimg_c" style="background-image: url('/images/research/talent_user_icon_2x.png')"></div>
+                <div th:if="${talentSummary.hasSnsIcon()}" class="sideprof__thumb usrimg_c" th:style="|background-image: url('${talentSummary.getSnsIcon()}')|"></div>
+                <p class="sideprof__name" th:text="${talentSummary.name}">名前が入る</p>
+                <p class="sideprof__age" th:if="${talentSummary.birthday != null}" th:text="|${talentSummary.age}歳|">年齢が入る</p>
+                <p class="sideprof__age" th:if="${talentSummary.birthday == null}">-</p>
+                <p class="sideprof__genre" th:if="${talentSummary.category}" th:text="${talentSummary.category}">ジャンルが入る</p>
+                <p class="sideprof__genre" th:if="!${talentSummary.category}">-</p>
+                <ul class="sideprof__sns">
+                    <li class="sideprof__sns__twitter">
+                        <a th:if="${talentSummary != null and talentSummary.twitter_follower != null}" th:href="|https://twitter.com/${talentSummary.twitter_id}|" target="_blank"><span class="sideprof__sns__twitter__item on"  th:text="${#numbers.formatInteger(talentSummary.twitter_follower, 1, 'COMMA')}">10,000</span></a>
+                        <span class="sideprof__sns__twitter__item" th:if="${talentSummary == null or talentSummary.twitter_follower == null}">-</span>
+                    </li>
+                    <li class="sideprof__sns__instagram">
+                        <a th:if="${talentSummary != null and talentSummary.instagram_follower != null}" th:href="|https://www.instagram.com/${talentSummary.instagram_id}|" target="_blank"><span class="sideprof__sns__instagram__item on" th:text="${#numbers.formatInteger(talentSummary.instagram_follower, 1, 'COMMA')}">100,000</span></a>
+                        <span class="sideprof__sns__instagram__item" th:if="${talentSummary == null or talentSummary.instagram_follower == null}">-</span>
+                    </li>
+                </ul>
+            </div><!-- .sideprof -->
+            <div class="greenbnr"><a href="/contact/" target="_blank">キャスティングのご相談はこちら</a></div>
+<!--            <div class="ai-price" th:if="${isClient}">-->
+<!--                <p class="ai-price__h login">AI算出による参考報酬<a href="javascript:void(0)" class="actnum__help tooltip1">-->
+<!--                    <span class="description1">AI算出による参考報酬とは、メディア出現数やSNSのフォロワー情報などを参考にCLOUDCASTING独自AIが算出した報酬額です。<br />-->
+<!--                    あくまで参考水準であり、実際価格とは異なる場合があります。</span></a></p>-->
+<!--                <p class="ai-price__attention sp">AI算出による参考報酬とは、メディア出現数やSNSのフォロワー情報などを参考にCLOUDCASTING独自AIが算出した報酬額です。<br />-->
+<!--                    あくまで参考水準であり、実際価格とは異なる場合があります。</p>-->
+<!--                <p class="ai-price__supplement">（例）１日イベントに出演した場合の参考報酬</p>-->
+<!--                <p class="ai-price__price" th:if="${talentSummary.reference_price == 0}">ASK</p>-->
+<!--                <p class="ai-price__price" th:if="${talentSummary.reference_price > 0}" th:inline="text">-->
+<!--                    [[${#numbers.formatInteger(talentSummary.reference_price, 3, 'COMMA')}]]円</p>-->
+<!--            </div>--><!-- .ai-price -->
+
+
+            <div class="wiki" th:if="${hasWikipedia}">
+                <a href="" class="wiki__url" th:href="'https://ja.wikipedia.org/wiki/' + ${talentSummary.name}" target="_blank"><p
+                        class="wiki__h visted" th:text="${talentSummary.name} + ' - Wikipedia'">- - Wikipedia</p></a>
+                <a href="" class="wiki__url" th:href="'https://ja.wikipedia.org/wiki/' + ${talentSummary.name}"
+                   th:text="'https://ja.wikipedia.org/wiki/' + ${talentSummary.name}" target="_blank">https://ja.wikipedia.org/wiki/広瀬すず</a>
+                <p class="wiki__text" th:text="${wikipedia.body}">
+                </p>
+            </div><!-- .wiki -->
+
+            <div class="search">
+                <p class="search__h">その他検索</p>
+                <a class="search__bnr google"
+                   th:href="'https://www.google.com/search?q=' + ${talentSummary.name} + '&amp;tbm=isch'"
+                   target="_blank"><span>Google画像検索</span></a>
+                <a class="search__bnr youtube"
+                   th:href="'https://www.youtube.com/results?search_query=' + ${talentSummary.name}" target="_blank"><span>YouTube動画検索</span></a>
+            </div><!-- .search -->
+
+        </div><!-- .area-side -->
+
+    </div><!-- .area-container -->
+
+    <div th:substituteby="client/home/common/signup :: lp_sighup"></div>
+    <footer th:substituteby="client/home/common/footer :: lp_footer"></footer>
+    <div th:substituteby="client/home/common/footer_bar_for_talent :: lp_footer_bar"></div>
+
+
+</div><!-- .area-all -->
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

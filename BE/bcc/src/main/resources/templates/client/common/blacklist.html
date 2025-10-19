@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="blacklist">
+
+    <link rel="stylesheet" th:href="@{/css/client/blacklist.css(v=${@environment.getProperty('content.version')})}" />
+
+    <script type="text/ng-template" id="blacklist">
+
+    <style>
+        .modal-dialog {
+          width: 640px;
+          margin: 0 auto; }
+
+        .modal-content {
+          margin: 0 auto;
+          width: 640px;
+          max-height: 100%;
+          top: 50px;
+          margin-bottom: 100px; }
+
+        @media screen and (max-width: 768px) {
+          .modal-dialog {
+            width: 100%;
+            max-width: 640px; }
+
+          .modal-content {
+            width: 90%;
+            max-width: 640px; }
+        }
+    </style>
+
+       <div class="blacklist">
+        <header>
+        <h2>注意事項アイコン</h2>
+        </header>
+        
+        <div class="blacklist__caption">
+        <p class="blacklist__iconcap pc"><img src="/images/client/warn_ttl.png" alt="" /></p>
+        <p>１度目の注意で<img src="/images/client/warn-icon_1.png" alt="" class="warn-icon" />付与→２度目で<img src="/images/client/warn-icon_2.png" alt="" class="warn-icon" />付与<br />継続的な改善がみられた場合にはアイコンの取り消し、<br />改善がみられない場合は強制退会となります。</p>
+        </div>
+        
+        <ul class="blacklist__iconlist">
+        <li>
+        <p class="blacklist__iconcap"><img src="/images/client/warn-icon_1-1.png" alt="" class="warn-icon" /><img src="/images/client/warn-icon_1-2.png" alt="" class="warn-icon" /></p>
+        <div class="blacklist__text">
+        <p><strong>ドタキャン</strong>過去にドタキャン歴があります。起用の際はご注意ください。</p>
+            <ul class="blacklist__conf pc">
+            <li>・日時や場所 / 内容の最終確認</li>
+            <li>・１週前 / 前日の参加意思確認</li>
+            </ul>
+        <p class="blacklist__guide"><a href="https://guide.cloudcasting.jp/attention-icon/" target="_blank"><img src="/images/client/icon_more_green.png" alt="" class="warn-icon" />このキャストの対処法について</a></p>
+        </div>
+        </li>
+        <li>
+        <p class="blacklist__iconcap"><img src="/images/client/warn-icon_2-1.png" alt="" class="warn-icon" /><img src="/images/client/warn-icon_2-2.png" alt="" class="warn-icon" /></p>
+        <div class="blacklist__text">
+        <p><strong>遅刻注意</strong>過去に遅刻歴があります。起用の際はご注意ください。</p>
+            <ul class="blacklist__conf pc">
+            <li>・日時や場所 / 内容の最終確認</li>
+            <li>・集合時間や緊急連絡先の通達</li>
+            </ul>
+        <p class="blacklist__guide"><a href="https://guide.cloudcasting.jp/attention-icon/" target="_blank"><img src="/images/client/icon_more_green.png" alt="" class="warn-icon" />このキャストの対処法について</a></p>
+        </div>
+        </li>
+        <li>
+        <p class="blacklist__iconcap"><img src="/images/client/warn-icon_3-1.png" alt="" class="warn-icon" /><img src="/images/client/warn-icon_3-2.png" alt="" class="warn-icon" /></p>
+        <div class="blacklist__text">
+        <p><strong>撮影注意</strong>宣材写真が古い、または不正確な可能性があります。</p>
+            <ul class="blacklist__conf pc">
+            <li>・お顔や髪型わかる直近の写真の確認</li>
+            <li>・全身の姿がわかる直近の写真の確認</li>
+            </ul>
+        <p class="blacklist__guide"><a href="https://guide.cloudcasting.jp/attention-icon/" target="_blank"><img src="/images/client/icon_more_green.png" alt="" class="warn-icon" />このキャストの対処法について</a></p>
+        </div>
+        </li>
+        <li>
+        <p class="blacklist__iconcap"><img src="/images/client/warn-icon_4-1.png" alt="" class="warn-icon" /><img src="/images/client/warn-icon_4-2.png" alt="" class="warn-icon" /></p>
+        <div class="blacklist__text">
+        <p><strong>SNS注意</strong>過去に依頼内容への未対応歴があります。</p>
+            <ul class="blacklist__conf pc">
+            <li>・SNS上でPRいただきたい内容の明確な提示</li>
+            <li>・投稿時期や回数など条件の再確認</li>
+            </ul>
+        <p class="blacklist__guide"><a href="https://guide.cloudcasting.jp/attention-icon/" target="_blank"><img src="/images/client/icon_more_green.png" alt="" class="warn-icon" />このキャストの対処法について</a></p>
+        </div>
+        </li>
+        </ul>
+        
+        <footer class="blacklist__footer">
+        <a class="blacklist__btn" ng-click="ctrl.dismiss()">閉じる</a>
+        </footer>
+        </div>
+
+    </script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

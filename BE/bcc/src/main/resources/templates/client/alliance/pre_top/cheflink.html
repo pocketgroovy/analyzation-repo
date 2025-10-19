@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+		<!-- Google Tag Manager -->
+		<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+					new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+				j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+				'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-K6DXPC6');</script>
+		<!-- End Google Tag Manager -->
+
+		<link rel="stylesheet" type="text/css" href="/css/client/cheflink.css" />
+
+		<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+	</head>
+
+	<body>
+		<!-- Google Tag Manager (noscript) -->
+		<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K6DXPC6"
+						  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+		<!-- End Google Tag Manager (noscript) -->
+		<header class="cheflink-header">
+			<div class="cheflink-header__inner">
+				<div class="cheflink-header__logo pc">
+					<a href="#">
+						<img src="/images/logouttop/cheflink/logo-cheflink.png" width="auto" height="46" alt="#" />
+					</a>
+				</div>
+				<div class="cheflink-header__logo sp">
+					<a href="#">
+						<img src="/images/logouttop/cheflink/logo-cheflink.png" width="auto" height="60" alt="#" />
+					</a>
+				</div>
+				<div class="cheflink-header__right">
+					<p class="cheflink-header__contact pc"><a href="/contact/">お問い合わせ</a></p>
+					<p class="cheflink-header__contact sp"><a href="/contact/"><img src="/images/logouttop/cheflink/mail@2x.png" width="34" height="27" alt="お問い合わせ" /></a></p>
+					<p class="cheflink-header__login"><a href="/client/login-form">ログイン<span class="cheflink-header__login--slash pc">/</span><br class="sp" />新規登録</a></p>
+				</div>
+			</div>
+		</header>
+		<div class="pc" style="width: 100%; height: 64px"></div>
+
+		<div class="cheflink-mv">
+			<div class="cheflink-mv__inner">
+				<p class="cheflink-mv__img-1">
+					<img class="pc" src="/images/logouttop/cheflink/cheflink@2x.png" width="441" height="69" alt="" /><br>
+					<img class="sp" src="/images/logouttop/cheflink/cheflink@2x.png" width="284" height="41" alt="" />
+					<span class="cheflink-produced-by-country">produced by Country Crossing</span>
+				</p>
+				<div class="cheflink-mv__img-2">
+					<p class="span-upper">食を通じてブランド価値を高められる</p>
+					<p class="span-below">
+						<span>国内初の一流料理人特化</span><br>
+						<span>デジタル・キャスティングサービス</span>
+					</p>
+					<div style="display: flex; margin-top: 49px" class="pc">
+						<p class="rectangle" style="padding: 16px; font-size: 16px">食材・商品官能評価</p>
+						<p class="rectangle" style="padding: 6px 16px; font-size: 15px">商品・アレンジレシピ開発監修</p>
+						<p class="rectangle" style="padding: 8px 10px; font-size: 14px">各種イベント・パーティーなどのケータリング</p>
+					</div>
+					<div style="display: flex; margin-top: 12px" class="sp">
+						<p class="rectangle" style="padding: 16px; font-size: 11px">食材・商品官能評価</p>
+						<p class="rectangle" style="padding: 9px 16px; font-size: 11px">商品・アレンジレシピ開発監修</p>
+						<p class="rectangle" style="padding: 8px 10px; font-size: 10px; margin-right: 8px">各種イベント・パーティーなどのケータリング</p>
+					</div>
+<!--					<img src="/images/logouttop/cheflink/ttl-right-visual.png" srcset="/images/logouttop/cheflink/ttl-right-visual.png 1x,/images/logouttop/cheflink/ttl-right-visual@2x.png 2x" width="675" height="347" alt="" />-->
+				</div>
+			</div>  
+		</div>
+
+		<div class="cheflink-menu pc">
+			<ul class="cheflink-menu__inner">
+				<li class="cheflink-menu__list"><a href="#cheflink-feature"><span>仕事の依頼ができる一流料理人</span></a></li>
+				<li class="cheflink-menu__list"><a href="#cheflink-price"><span>ご利用料金</span></a></li>
+				<li class="cheflink-menu__list"><a href="#cheflink-guide"><span>ご利用開始までの流れ</span></a></li>
+			</ul>
+		</div>
+
+		<div class="cheflink-menu sp">
+			<ul class="cheflink-menu__inner">
+				<li class="cheflink-menu__list"><a href="#cheflink-feature"><span>一流料理人</span></a></li>
+				<li class="cheflink-menu__list"><a href="#cheflink-price"><span>ご利用料金</span></a></li>
+				<li class="cheflink-menu__list"><a href="#cheflink-guide"><span>ご利用の流れ</span></a></li>
+			</ul>
+		</div>
+
+		<div class="cheflink-pr">
+			<h2 class="cheflink-pr__h">
+				<span class="pc" style="font-size: 24px">国内外で活躍する</span><br>
+				<span class="sp" style="font-size: 16px">国内外で活躍する</span>
+				<span>一流料理人に</span><br>
+				<span>キャスティングオファーができます。</span>
+			</h2>
+			<p class="cheflink-pr__title">“CHEFLINK”はブランド価値・企業価値・地域価値を高めたい方と <br>一流料理人がつながれるキャスティングサービスです。</p>
+			<p class="cheflink-pr__text">“CHEFLINK”は、星付きレストランや、著名人や富裕層などが足繁く通う人気レストランなど、<br>
+				国内外で活動する一流の料理人にさまざまなオファーを行っていただける<br>
+				“一流料理人に特化したキャスティングサービス”です。<br>
+				こだわり産品の加工品監修、VIPを招待しての新作・新商品イベントでのケータリング、<br>
+				異業種から飲食業進出の際の業態開発、宿泊業の厨房改革などのコンサルティング、<br>
+				未利用魚や廃棄食材などの利活用プロジェクトなど、<br>
+				一流料理人を起用したブランド価値向上・売上拡大にご活用ください。</p>
+			<ul class="cheflink-pr__point pc">
+				<li class="cheflink-pr__point__img" style="margin-bottom: 8px">
+					<img style="margin-left: 15px;" src="/images/logouttop/cheflink/undraw-segment-analysis-re-ocsl.png" srcset="/images/logouttop/cheflink/undraw-segment-analysis-re-ocsl.png 1x,/images/logouttop/cheflink/undraw-segment-analysis-re-ocsl.png 2x" width="155" height="100" alt="楽天市場店の認知拡大に" />
+					<p class="undraw-label" style="margin-left: -20px">食材官能評価</p>
+				</li>
+				<li class="cheflink-pr__point__img" style="margin-bottom: 8px">
+					<img src="/images/logouttop/cheflink/undraw-breakfast-psiw.png" srcset="/images/logouttop/cheflink/undraw-breakfast-psiw.png 1x,/images/logouttop/cheflink/undraw-breakfast-psiw.png 2x" width="159" height="100" alt="楽天市場店の売上拡大に" />
+					<p class="undraw-label">アレンジレシピの開発</p>
+				</li>
+				<li class="cheflink-pr__point__img" style="margin-bottom: 8px">
+					<img src="/images/logouttop/cheflink/undraw-checking-boxes-re-9-h-8-m.png" srcset="/images/logouttop/cheflink/undraw-checking-boxes-re-9-h-8-m.png 1x,/images/logouttop/cheflink/undraw-checking-boxes-re-9-h-8-m.png 2x" width="125" height="100" alt="楽天市場のLPクリエーティブ利用に" />
+					<p class="undraw-label">商品開発など各種監修</p>
+				</li>
+			</ul>
+			<ul class="cheflink-pr__point pc">
+				<li class="cheflink-pr__point__img">
+					<img src="/images/logouttop/cheflink/group-17.png" srcset="/images/logouttop/cheflink/group-17.png 1x,/images/logouttop/cheflink/group-17.png 2x" width="100" height="102" alt="楽天市場店の認知拡大に" />
+					<p class="undraw-label" style="padding-top: 38px;">講演</p>
+				</li>
+				<li class="cheflink-pr__point__img">
+					<img src="/images/logouttop/cheflink/undraw-chef-cu-0-r.png" srcset="/images/logouttop/cheflink/undraw-chef-cu-0-r.png 1x,/images/logouttop/cheflink/undraw-chef-cu-0-r.png 2x" width="100" height="100" alt="楽天市場店の売上拡大に" />
+					<p class="undraw-label" style="padding-top: 40px;">ケータリング</p>
+				</li>
+				<li class="cheflink-pr__point__img">
+					<img src="/images/logouttop/cheflink/undraw-cooking-p-7-m-1-1.png" srcset="/images/logouttop/cheflink/undraw-cooking-p-7-m-1-1.png 1x,/images/logouttop/cheflink/undraw-cooking-p-7-m-1-1.png 2x" width="117" height="100" alt="楽天市場のLPクリエーティブ利用に" />
+					<p class="undraw-label" style="text-align: center; padding-top: 29px;">業態開発など<br>各種コンサルティング</p>
+				</li>
+			</ul>
+			<ul class="cheflink-pr__point sp">
+				<li class="cheflink-pr__point__img" style="margin-bottom: 5px; margin-right: 5px;">
+					<img src="/images/logouttop/cheflink/undraw-segment-analysis-re-ocsl.png" srcset="/images/logouttop/cheflink/undraw-segment-analysis-re-ocsl.png 1x,/images/logouttop/cheflink/undraw-segment-analysis-re-ocsl.png 2x" width="90" height="59" alt="楽天市場店の認知拡大に" />
+					<p class="undraw-label" style="margin-left: -2rem;">食材官能評価</p>
+				</li>
+				<li class="cheflink-pr__point__img" style="margin-bottom: 5px">
+					<img src="/images/logouttop/cheflink/undraw-breakfast-psiw.png" srcset="/images/logouttop/cheflink/undraw-breakfast-psiw.png 1x,/images/logouttop/cheflink/undraw-breakfast-psiw.png 2x" width="93" height="59" alt="楽天市場店の売上拡大に" />
+					<p class="undraw-label">アレンジレシピの開発</p>
+				</li>
+			</ul>
+			<ul class="cheflink-pr__point sp">
+				<li class="cheflink-pr__point__img" style="margin-bottom: 5px; margin-right: 5px;">
+					<img src="/images/logouttop/cheflink/undraw-checking-boxes-re-9-h-8-m.png" srcset="/images/logouttop/cheflink/undraw-checking-boxes-re-9-h-8-m.png 1x,/images/logouttop/cheflink/undraw-checking-boxes-re-9-h-8-m.png 2x" width="73" height="59" alt="楽天市場のLPクリエーティブ利用に" />
+					<p class="undraw-label">商品開発など各種監修</p>
+				</li>
+				<li class="cheflink-pr__point__img" style="margin-bottom: 5px">
+					<img src="/images/logouttop/cheflink/group-17.png" srcset="/images/logouttop/cheflink/group-17.png 1x,/images/logouttop/cheflink/group-17.png 2x" width="59" height="60" alt="楽天市場店の認知拡大に" />
+					<p class="undraw-label" style="padding-top: 2rem;">講演</p>
+				</li>
+			</ul>
+			<ul class="cheflink-pr__point sp">
+				<li class="cheflink-pr__point__img" style="margin-right: 5px;">
+					<img src="/images/logouttop/cheflink/undraw-chef-cu-0-r.png" srcset="/images/logouttop/cheflink/undraw-chef-cu-0-r.png 1x,/images/logouttop/cheflink/undraw-chef-cu-0-r.png 2x" width="59" height="59" alt="楽天市場店の売上拡大に" />
+					<p class="undraw-label" style="padding-top: 2.1rem;">ケータリング</p>
+				</li>
+				<li class="cheflink-pr__point__img">
+					<img src="/images/logouttop/cheflink/undraw-cooking-p-7-m-1-1.png" srcset="/images/logouttop/cheflink/undraw-cooking-p-7-m-1-1.png 1x,/images/logouttop/cheflink/undraw-cooking-p-7-m-1-1.png 2x" width="69" height="59" alt="楽天市場のLPクリエーティブ利用に" />
+					<p class="undraw-label" style="text-align: center; padding-top: 1.7rem;">業態開発など<br>各種コンサルティング</p>
+				</li>
+			</ul>
+		</div>
+
+		<div class="cheflink-live" id="cheflink-feature">
+			<p class="cheflink-live__h">
+				仕事の依頼ができる一流料理人 <br>
+				<span style="font-size: 12px">（一部例）</span>
+			</p>
+			<ul class="cheflink-live__list pc">
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-01.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">リューズ<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">飯塚隆太</p>
+					<p  class="cheflink-live__box__content">ミシュラン二つ星を獲得し続ける名店「Restaurant Ryuzu」オーナーシェフ。ハイブランドメーカー等のブランディング支援多数</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzMxMDU6259">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-02.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">リストランテホンダ<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">本多哲也</p>
+					<p  class="cheflink-live__box__content">15回ものミシュラン一つ星を獲得する都内イタリアンの名店RISTORANTE HONDAオーナーシェフ。豊富な趣味と自由なライフスタイルにファンも多い。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzM2NTI2cf6">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-03.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">AZUR et MASA UEKI<br>エグゼクティブシェフ</p>
+					<p class="cheflink-live__box__name__kanji">植木将仁</p>
+					<p  class="cheflink-live__box__content">和魂洋才をテーマに、日本全国の伝統的な食材や、歴史・文化を探求しながら、自身の料理を展開するAZUR et MASA UEKIエグゼクティブシェフ</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMzA97b3">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-04.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">鈴なり<br>店主</p>
+					<p class="cheflink-live__box__name__kanji">村田明彦</p>
+					<p  class="cheflink-live__box__content">日本の四季を食を通して堪能できる7年連続ミシュラン一つ星の名店「鈴なり」店主。テレビ出演、商品監修など多方面で活躍する。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzNjk9666">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-05.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">モノリス<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">石井剛</p>
+					<p  class="cheflink-live__box__content">14年間進化し続け、2024ミシュラン一つ星を獲得した「モノリス」オーナーシェフ。国内外の仕事の依頼が絶えない注目シェフ</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMjA2d74">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-06.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">サンプリシテ<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">相原薫</p>
+					<p  class="cheflink-live__box__content">魚介類の旨味を最大限引き出すミシュラン一つ星熟成魚介フレンチ「Simplicité」オーナーシェフ。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMzIc2bd">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-07.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">ラチュレ<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">室田拓人</p>
+					<p  class="cheflink-live__box__content">ジビエ料理の名手として全国から美食家が通う名店ラチュレオーナーシェフ。サステナビリティレストランとしてミシュラングリーンスターも獲得している</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMjYe818">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-08.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">アムール<br>エグゼクティブシェフ</p>
+					<p class="cheflink-live__box__name__kanji">後藤祐輔</p>
+					<p  class="cheflink-live__box__content">7年連続ミシュラン一つ星獲得したアムールエグゼクティブシェフ。日本各地の生産者と様々な取り組みをし、TVなどメディアへの出演も多数。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzM5NjM4db9">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-09.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">スーツァンレストラン陳 渋谷店<br>料理長</p>
+					<p class="cheflink-live__box__name__kanji">井上和豊</p>
+					<p  class="cheflink-live__box__content">スーツァン・レストラン陳　渋谷店の料理長。数々の料理コンクールで受賞するその技術を活かして、一次産業に貢献する活動を行っている。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMzQb11d">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-10.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">EMME<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">延命寺美也</p>
+					<p  class="cheflink-live__box__content">ゴ・エ・ミヨ 2023にて、「ベストパティシエ賞」に選出された今注目のパテシェ。その想像力豊かなアイデアがヒット商品を生み出す。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMjc3be4">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-11.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">クラージュ<br>シェフ</p>
+					<p class="cheflink-live__box__name__kanji">古屋聖良</p>
+					<p  class="cheflink-live__box__content">国内外の名店で豊富な経験を積み、『ゴ・エ・ミヨ 2022』にて「期待の若手シェフ賞」に選出されたその感性と実力は今尚進化し続けている</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMjQ06e9">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-12.png" width="213" height="213" alt="" /></div>
+					<p class="cheflink-live__box__name">草片 cusavilla<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">中東俊文</p>
+					<p  class="cheflink-live__box__content">農家とシェフの顔を持つ期待の若手料理人。食材ロスなどの一次産業の課題を解決する料理に定評がある。自身の故郷京都で第二章が始まる</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMzMa269">もっと見る</a></p>
+				</li>
+			</ul>
+			<ul class="cheflink-live__list sp">
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-01.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">リューズ<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">飯塚隆太</p>
+					<p  class="cheflink-live__box__content">ミシュラン二つ星を獲得し続ける名店「Restaurant Ryuzu」オーナーシェフ。ハイブランドメーカー等のブランディング支援多数</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzMxMDU6259">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-02.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">リストランテホンダ<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">本多哲也</p>
+					<p  class="cheflink-live__box__content">15回ものミシュラン一つ星を獲得する都内イタリアンの名店RISTORANTE HONDAオーナーシェフ。豊富な趣味と自由なライフスタイルにファンも多い。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzM2NTI2cf6">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-03.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">AZUR et MASA UEKI<br>エグゼクティブシェフ</p>
+					<p class="cheflink-live__box__name__kanji">植木将仁</p>
+					<p  class="cheflink-live__box__content">和魂洋才をテーマに、日本全国の伝統的な食材や、歴史・文化を探求しながら、自身の料理を展開するAZUR et MASA UEKIエグゼクティブシェフ</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMzA97b3">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-04.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">鈴なり<br>店主</p>
+					<p class="cheflink-live__box__name__kanji">村田明彦</p>
+					<p  class="cheflink-live__box__content">日本の四季を食を通して堪能できる7年連続ミシュラン一つ星の名店「鈴なり」店主。テレビ出演、商品監修など多方面で活躍する。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzNjk9666">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-05.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">モノリス<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">石井剛</p>
+					<p  class="cheflink-live__box__content">14年間進化し続け、2024ミシュラン一つ星を獲得した「モノリス」オーナーシェフ。国内外の仕事の依頼が絶えない注目シェフ</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMjA2d74">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-06.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">サンプリシテ<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">相原薫</p>
+					<p  class="cheflink-live__box__content">魚介類の旨味を最大限引き出すミシュラン一つ星熟成魚介フレンチ「Simplicité」オーナーシェフ。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMzIc2bd">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-07.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">ラチュレ<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">室田拓人</p>
+					<p  class="cheflink-live__box__content">ジビエ料理の名手として全国から美食家が通う名店ラチュレオーナーシェフ。サステナビリティレストランとしてミシュラングリーンスターも獲得している</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMjYe818">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-08.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">アムール<br>エグゼクティブシェフ</p>
+					<p class="cheflink-live__box__name__kanji">後藤祐輔</p>
+					<p  class="cheflink-live__box__content">7年連続ミシュラン一つ星獲得したアムールエグゼクティブシェフ。日本各地の生産者と様々な取り組みをし、TVなどメディアへの出演も多数。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzM5NjM4db9">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-09.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">スーツァンレストラン陳 渋谷店<br>料理長</p>
+					<p class="cheflink-live__box__name__kanji">井上和豊</p>
+					<p  class="cheflink-live__box__content">スーツァン・レストラン陳　渋谷店の料理長。数々の料理コンクールで受賞するその技術を活かして、一次産業に貢献する活動を行っている。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMzQb11d">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-10.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">EMME<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">延命寺美也</p>
+					<p  class="cheflink-live__box__content">ゴ・エ・ミヨ 2023にて、「ベストパティシエ賞」に選出された今注目のパテシェ。その想像力豊かなアイデアがヒット商品を生み出す。</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMjc3be4">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-11.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">クラージュ<br>シェフ</p>
+					<p class="cheflink-live__box__name__kanji">古屋聖良</p>
+					<p  class="cheflink-live__box__content">国内外の名店で豊富な経験を積み、『ゴ・エ・ミヨ 2022』にて「期待の若手シェフ賞」に選出されたその感性と実力は今尚進化し続けている</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMjQ06e9">もっと見る</a></p>
+				</li>
+				<li class="cheflink-live__box">
+					<div class="cheflink-live__box__pic"><img src="/images/logouttop/cheflink/chef-cast-12.png" width="100%" height="100%" alt="" /></div>
+					<p class="cheflink-live__box__name">草片 cusavilla<br>オーナーシェフ</p>
+					<p class="cheflink-live__box__name__kanji">中東俊文</p>
+					<p  class="cheflink-live__box__content">農家とシェフの顔を持つ期待の若手料理人。食材ロスなどの一次産業の課題を解決する料理に定評がある。自身の故郷京都で第二章が始まる</p>
+					<p class="cheflink-live__btn"><a href="https://cheflink.cloudcasting.jp/profile/NzQzMzMa269">もっと見る</a></p>
+				</li>
+			</ul>
+		</div>
+
+		<div class="cheflink-case pc">
+			<p class="cheflink-case__h">CHEFLINKの特徴</p>
+			<div class="cheflink-case__container" style="padding: 40px 92px 40px 102px;">
+				<div class="cheflink-case__image">
+					<img src="/images/logouttop/cheflink/undraw-people-search-re-5-rre.png" width="205" height="260" alt="" />
+				</div>
+				<div class="cheflink-case__detail__all" style="margin-left: 161px;">
+					<img src="/images/logouttop/cheflink/group-23.png" width="64" height="64" alt="" />
+					<p class="cheflink-case__text-bold">目的に合わせた一流料理人が見つかる</p>
+					<p class="cheflink-case__text">今を時めくミシュラン獲得シェフや、テレビ出演多数の人気料理人、
+						次世代の若手料理人など、多数登録されているのでお客様の目的にあ
+						った理想の一流料理人とぜひつながってください。</p>
+				</div>
+			</div>
+			<div class="cheflink-case__container" style="padding: 44px 92px 29px 68px;">
+				<div class="cheflink-case__image">
+					<img src="/images/logouttop/cheflink/group-36.png" width="273" height="267" alt="" />
+				</div>
+				<div class="cheflink-case__detail__all" style="margin-left: 127px;">
+					<img src="/images/logouttop/cheflink/group-25.png" width="64" height="64" alt="" />
+					<p class="cheflink-case__text-bold">アカウント登録、オファー登録は無料、<br>料金はオファー成立時のみ発生。</p>
+					<p class="cheflink-case__text">シンプルな料⾦設定で、一流料理人本⼈、または募集機能を使ってオ
+						ファーをおくることができます。</p>
+				</div>
+			</div>
+			<div class="cheflink-case__container" style="padding: 17px 92px 18px 75px;">
+				<div class="cheflink-case__image">
+					<img src="/images/logouttop/cheflink/undraw-lightbulb-moment-re-ulyo.png" width="258" height="305" alt="" />
+				</div>
+				<div class="cheflink-case__detail__all" style="margin-left: 135px; padding-top: 61px">
+					<img src="/images/logouttop/cheflink/group-26.png" width="64" height="64" alt="" />
+					<p class="cheflink-case__text-bold">取引による庶務も必要なし</p>
+					<p class="cheflink-case__text">取引する際の支払い業務や契約書の締結はCHEFLINKがすべて行うので面倒な庶務は必要ありません。</p>
+				</div>
+			</div>
+			<div class="cheflink-case__container" style="padding: 55px 92px 55px 54px;">
+				<div class="cheflink-case__image">
+					<img src="/images/logouttop/cheflink/undraw-engineering-team-a-7-n-2.png" width="300" height="114" alt="" />
+				</div>
+				<div class="cheflink-case__detail__all" style="margin-left: 114px;">
+					<img src="/images/logouttop/cheflink/group-25-copy.png" width="64" height="64" alt="" />
+					<p class="cheflink-case__text-bold">安心のサポート体制</p>
+					<p class="cheflink-case__text">お電話やメールフォームからお問い合わせいただくと、専門スタッフ
+						が丁寧にスピード対応いたします。ご要望に合わせてご提案すること
+						も可能です。</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="cheflink-case sp">
+			<p class="cheflink-case__h">CHEFLINKの特徴</p>
+			<div class="cheflink-case__container">
+				<div class="cheflink-case__image">
+					<img src="/images/logouttop/cheflink/undraw-people-search-re-5-rre.png" width="120" height="152" alt="" />
+				</div>
+				<div class="cheflink-case__detail__all" style="margin-left: 1rem;">
+					<img src="/images/logouttop/cheflink/group-23.png" width="38" height="38" alt="" />
+					<p class="cheflink-case__text-bold">目的に合わせた一流料理人が見つかる</p>
+					<p class="cheflink-case__text">今を時めくミシュラン獲得シェフや、テレビ出演多数の人気料理人、次世代の若手料理人など、多数登録されているのでお客様の目的にあった理想の一流料理人とぜひつながってください。</p>
+				</div>
+			</div>
+			<div class="cheflink-case__container">
+				<div class="cheflink-case__image">
+					<img src="/images/logouttop/cheflink/group-36.png" width="160" height="156" alt="" />
+				</div>
+				<div class="cheflink-case__detail__all" style="margin-left: 1rem;">
+					<img src="/images/logouttop/cheflink/group-25.png" width="38" height="38" alt="" />
+					<p class="cheflink-case__text-bold">アカウント登録、オファー登録は無料、<br>料金はオファー成立時のみ発生。</p>
+					<p class="cheflink-case__text">シンプルな料⾦設定で、一流料理人本⼈、または募集機能を使ってオファーをおくることができます。</p>
+				</div>
+			</div>
+			<div class="cheflink-case__container">
+				<div class="cheflink-case__image">
+					<img src="/images/logouttop/cheflink/undraw-lightbulb-moment-re-ulyo.png" width="151" height="179" alt="" />
+				</div>
+				<div class="cheflink-case__detail__all" style="margin-left: 1rem;">
+					<img src="/images/logouttop/cheflink/group-26.png" width="38" height="38" alt="" />
+					<p class="cheflink-case__text-bold">取引による庶務も必要なし</p>
+					<p class="cheflink-case__text">取引する際の支払い業務や契約書の締結はCHEFLINKがすべて行うので面倒な庶務は必要ありません。</p>
+				</div>
+			</div>
+			<div class="cheflink-case__container">
+				<div class="cheflink-case__image">
+					<img src="/images/logouttop/cheflink/undraw-engineering-team-a-7-n-2.png" width="176" height="67" alt="" />
+				</div>
+				<div class="cheflink-case__detail__all" style="margin-left: 1rem;">
+					<img src="/images/logouttop/cheflink/group-25-copy.png" width="38" height="38" alt="" />
+					<p class="cheflink-case__text-bold">安心のサポート体制</p>
+					<p class="cheflink-case__text">お電話やメールフォームからお問い合わせいただくと、専門スタッフが丁寧にスピード対応いたします。ご要望に合わせてご提案することも可能です。</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="cheflink-contact-link pc">
+			<div class="cheflink-contact-link__inner">
+				<div class="cheflink-contact-link__box">
+					<p class="cheflink-contact-link__title">かんたん登録で一流料理人に<br class="sp" />オファーしよう</p>
+					<p class="cheflink-contact-link__text">サービスの使い方、オファー作成などもサポート可能です。<br>商品開発監修、講演会やイベントにぜひご活用ください。</p>
+				</div>
+				<a href="/client/public/register" class="cheflink-contact-link__btn">新規登録はこちら</a>
+			</div>
+		</div>
+
+		<div class="cheflink-contact-link sp">
+			<div class="cheflink-contact-link__inner">
+				<div class="cheflink-contact-link__box">
+					<p class="cheflink-contact-link__title">かんたん登録で一流料理人にオファーしよう</p>
+					<p class="cheflink-contact-link__text">サービスの使い方、オファー作成などもサポート可能です。<br>商品開発監修、講演会やイベントにぜひご活用ください。</p>
+				</div>
+				<a href="/client/public/register" class="cheflink-contact-link__btn">新規登録はこちら</a>
+			</div>
+		</div>
+
+		<div class="cheflink-price" id="cheflink-price">
+			<div class="cheflink-price__inner">
+				<h2 class="cheflink-price__h">ご利用料金</h2>
+				<p class="cheflink-price__top-text">アカウント登録・オファー登録は無料、料金はオファー成立時のみ発生。<br>
+					まずは、ご予算に合わせたオファーを作成ください。</p>
+				<p class="cheflink-price__bottom-text">金額は「出演報酬」「システム利用料」「消費税」を合せた金額です。<br>
+					出演報酬は、仕事の依頼をする一流料理人によって変わります。</p>
+				<p class="cheflink-price__top-text pc" style="padding-top: 77px">CHEFLINKの料金設定<br>
+				<p class="cheflink-price__top-text sp" style="padding-top: 1.5rem">CHEFLINKの料金設定<br>
+				<div class="cheflink-price__wrap pc">
+					<img src="/images/logouttop/cheflink/group-10.png" width="600" height="180" alt="" />
+				</div>
+				<div class="cheflink-price__wrap sp">
+					<img src="/images/logouttop/cheflink/group-10.png" width="352" height="106" alt="" />
+				</div>
+				<div class="cheflink-price__example pc">
+					<p class="cheflink-price__example-text__bold" >利用例 : 報酬が10万円以下の場合</p>
+					<div style="height: 77px; display: flex; font-size: 18px; border: solid 1px #ddd;">
+						<p class="cheflink-price__example-text" style="background-color: #E6E6E6;">5万円の報酬で1名の一流料理人を起用した場合</p>
+						<p class="cheflink-price__example-text">（システム利用料1万円 ＋ 5万円）✕ 1名 = 6万円（税別）</p>
+					</div>
+				</div>
+				<div class="cheflink-price__example pc" style="padding-top: 10px">
+					<p class="cheflink-price__example-text__bold">利用例 : 報酬が10万円以上の場合</p>
+					<div style="height: 77px; display: flex; font-size: 18px; border: solid 1px #ddd;">
+						<p class="cheflink-price__example-text" style="background-color: #E6E6E6;">30万円の報酬で1名の一流料理人を起用した場合</p>
+						<p class="cheflink-price__example-text">（システム利用料3万円 ＋ 30万円）✕ 1名 = 33万円（税別）</p>
+					</div>
+				</div>
+				<div class="cheflink-price__example__note pc">
+					<p class="cheflink-price__example-text__head">＜ご留意事項＞</p>
+					<p class="cheflink-price__example-text__detail" style="padding-left: 10px"> •&nbsp;&nbsp;&nbsp;&nbsp;	オファーは全て事務局による審査承認制です。実施内容が不明瞭な場合、承認・公開されない場合がございますのでご注意ください。<br>
+						•&nbsp;&nbsp;&nbsp;&nbsp;	キャスト報酬は、依頼される仕事内容によって自由報酬・固定報酬となりますのでご了承ください。<br>
+						•&nbsp;&nbsp;&nbsp;&nbsp;	オファーは必ず成立するとは限りません。依頼した本人の活動状況や実施内容の趣旨によって、お仕事をお受けできないこともございますのでご注意ください。<br>
+						•&nbsp;&nbsp;&nbsp;&nbsp;	本サービスでは、決済前の原則本サービス外でのやりとりを禁止とさせて頂いております。利用規約をご精読の上、ご利用ください。
+					</p>
+				</div>
+				<div class="cheflink-price__example sp">
+					<p class="cheflink-price__example-text__bold" >利用例 : 報酬が10万円以下の場合</p>
+					<p class="cheflink-price__example-text" style="background-color: #E6E6E6;">5万円の報酬で1名の一流料理人を起用した場合</p>
+					<p class="cheflink-price__example-text">（システム利用料1万円 ＋ 5万円）✕ 1名 = 6万円（税別）</p>
+				</div>
+				<div class="cheflink-price__example sp" style="padding-top: 22px">
+					<p class="cheflink-price__example-text__bold">利用例 : 報酬が10万円以上の場合</p>
+					<p class="cheflink-price__example-text" style="background-color: #E6E6E6;">30万円の報酬で1名の一流料理人を起用した場合</p>
+					<p class="cheflink-price__example-text">（システム利用料3万円 ＋ 30万円）✕ 1名 = 33万円（税別）</p>
+				</div>
+				<div class="cheflink-price__example__note sp">
+					<p class="cheflink-price__example-text__head">＜ご留意事項＞</p>
+					<p class="cheflink-price__example-text__detail" style="padding-left: 10px"> •&nbsp;&nbsp;&nbsp;&nbsp;	オファーは全て事務局による審査承認制です。実施内容が不明瞭な場合、承認・公開されない場合がございますのでご注意ください。<br>
+						•&nbsp;&nbsp;&nbsp;&nbsp;	キャスト報酬は、依頼される仕事内容によって自由報酬・固定報酬となりますのでご了承ください。<br>
+						•&nbsp;&nbsp;&nbsp;&nbsp;	オファーは必ず成立するとは限りません。依頼した本人の活動状況や実施内容の趣旨によって、お仕事をお受けできないこともございますのでご注意ください。<br>
+						•&nbsp;&nbsp;&nbsp;&nbsp;	本サービスでは、決済前の原則本サービス外でのやりとりを禁止とさせて頂いております。利用規約をご精読の上、ご利用ください。
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="cheflink-guide" id="cheflink-guide">
+			<h2 class="cheflink-guide__h">ご利用開始までの流れ</h2>
+			<ul class="cheflink-guidelist">
+				<li class="cheflink-guidelist__item">
+					<h3 class="cheflink-guidelist__h">お仕事依頼（オファー作成）から実施の流れ</h3>
+					<div class="cheflink-guidelist__img pc">
+						<img src="/images/logouttop/cheflink/pc-offer.png" srcset="/images/logouttop/cheflink/pc-offer.png 1x,/images/logouttop/cheflink/pc-offer@2x.png 2x" width="903" height="115" alt="１ 会員登録 ログイン、2 出演依頼、3 事務局審査、4 キャストを選考、5 キャスティング成立" />
+					</div>
+					<div class="cheflink-guidelist__img sp">
+						<img src="/images/logouttop/cheflink/sp-offer.png" srcset="/images/logouttop/cheflink/sp-offer.png 1x,/images/logouttop/cheflink/sp-offer@2x.png 2x" width="174" height="300" alt="１ 会員登録 ログイン、2 出演依頼、3 事務局審査、4 キャストを選考、5 キャスティング成立" />
+					</div>
+					<div class="cheflink-guidelist__link"><a href="https://guide.cloudcasting.jp/cheflink/#i" target="_blank">詳しい「ご利用の流れ」について</a></div>
+				</li>
+				<li class="cheflink-guidelist__item">
+					<h3 class="cheflink-guidelist__h">ご利用料金</h3>
+					<p class="cheflink-guidelist__catch">アカウント登録やオファー掲載には費用は発生いたしません。</p>
+					<p class="cheflink-guidelist__text">オファー登録までは一切無料、起用数に応じたシンプルな料金設定です。<br>
+						すべての支払はクラウドキャスティングにて一元管理、オファー内で契約を成立・更新することができます。</p>
+					<div class="cheflink-guidelist__link"><a href="https://guide.cloudcasting.jp/cheflink/#i-3" target="_blank">詳しい「ご利用料金」について</a></div>
+				</li>
+				<li class="cheflink-guidelist__item">
+					<h3 class="cheflink-guidelist__h">お支払い方法</h3>
+					<p class="cheflink-guidelist__text">法人の方は、お支払い手続きに「請求書発行(月末締め翌月払い)」と「カード決済」をご利用いただけます。</p>
+					<ul class="cheflink-settlemenu">
+						<li class="cheflink-settlemenu__item">
+							<p class="cheflink-settlemenu__h">カード決済</p>
+							<p class="cheflink-settlemenu__text">カード決済は「VISA/MASTER/JCB/AMEX/Diners」をご利用いただ<br class="sp"/>けます。</p>
+							<div class="cheflink-settlemenu__img pc"><img src="/images/logouttop/cheflink/settlemenu01.png" width="243" height="40" alt="" /></div>
+							<div class="cheflink-settlemenu__img sp"><img src="/images/logouttop/cheflink/settlemenu01.png" width="190" height="32" alt="" /></div>
+						</li>
+						<li class="cheflink-settlemenu__item pc">
+							<p class="cheflink-settlemenu__h">請求書発行 マネーフォワード ケッサイ</p>
+							<p class="cheflink-settlemenu__text">マネーフォワード ケッサイ（後払い）は法人のクライアントさまのみご利用可能です。</p>
+							<div class="cheflink-settlemenu__img cheflink-settlemenu__img--top pc">
+								<img src="/images/logouttop/cheflink/settlemenu02.png" srcset="/images/logouttop/cheflink/settlemenu02.png 1x,/images/logouttop/cheflink/settlemenu02@2x.png 2x" width="200" height="21" alt="" />
+							</div>
+							<div class="cheflink-settlemenu__img cheflink-settlemenu__img--top sp">
+								<img src="/images/logouttop/cheflink/settlemenu02.png" srcset="/images/logouttop/cheflink/settlemenu02.png 1x,/images/logouttop/cheflink/settlemenu02@2x.png 2x" width="176" height="18" alt="" />
+							</div>
+						</li>
+						<li class="cheflink-settlemenu__item sp" style="border: 1px solid #cad2d2; border-top: none; ">
+							<p class="cheflink-settlemenu__h">請求書発行 マネーフォワード ケッサイ</p>
+							<p class="cheflink-settlemenu__text">マネーフォワード ケッサイ（後払い）は法人のクライアントさまのみご利用可能です。</p>
+							<div class="cheflink-settlemenu__img cheflink-settlemenu__img--top pc">
+								<img src="/images/logouttop/cheflink/settlemenu02.png" srcset="/images/logouttop/cheflink/settlemenu02.png 1x,/images/logouttop/cheflink/settlemenu02@2x.png 2x" width="200" height="21" alt="" />
+							</div>
+							<div class="cheflink-settlemenu__img cheflink-settlemenu__img--top sp">
+								<img src="/images/logouttop/cheflink/settlemenu02.png" srcset="/images/logouttop/cheflink/settlemenu02.png 1x,/images/logouttop/cheflink/settlemenu02@2x.png 2x" width="176" height="18" alt="" />
+							</div>
+						</li>
+					</ul>
+					<div class="cheflink-guidelist__link"><a href="https://guide.cloudcasting.jp/cheflink/#i-7" target="_blank">詳しい「お支払い方法」について</a></div>
+				</li>
+			</ul>
+			<div class="cheflink-guide__bnr"><a href="https://guide.cloudcasting.jp/cheflink/" target="_self"><span>その他・ヘルプご利用ガイド</span></a></div>
+		</div>
+
+		<div class="cheflink-contact-link pc">
+			<div class="cheflink-contact-link__inner">
+				<div class="cheflink-contact-link__box">
+					<p class="cheflink-contact-link__title">かんたん登録で一流料理人にオファーしよう</p>
+					<p class="cheflink-contact-link__text">サービスの使い方、オファー作成などもサポート可能です。<br>商品開発監修、講演会やイベントにぜひご活用ください。</p>
+				</div>
+				<a href="/client/public/register" class="cheflink-contact-link__btn">新規登録はこちら</a>
+			</div>
+		</div>
+
+		<div class="cheflink-contact-link sp">
+			<div class="cheflink-contact-link__inner">
+				<div class="cheflink-contact-link__box">
+					<p class="cheflink-contact-link__title">かんたん登録で一流料理人にオファーしよう</p>
+					<p class="cheflink-contact-link__text">サービスの使い方、オファー作成などもサポート可能です。<br>商品開発監修、講演会やイベントにぜひご活用ください。</p>
+				</div>
+				<a href="/client/public/register" class="cheflink-contact-link__btn">新規登録はこちら</a>
+			</div>
+		</div>
+
+		<div class="cheflink-cloudcasting">
+			<div class="cheflink-cloudcasting__inner">
+				<p class="cheflink-cloudcasting__title pc">「CHEFLINK」はクラウドキャスティングが提供いたします</p>
+				<p class="cheflink-cloudcasting__title sp">「ものまねキャスティング」はクラウドキャスティングが提供いたします</p>
+				<p class="cheflink-cloudcasting__h">クラウドキャスティングとは？</p>
+				<div class="cheflink-cloudcasting__top">
+					<p class="cheflink-cloudcasting__top__pic">
+						<img src="/images/logouttop/cheflink/screen.png" srcset="/images/logouttop/cheflink/screen.png 1x,/images/logouttop/cheflink/screen@2x.png 2x" width="180" height="96" alt="" />
+					</p>
+					<p class="cheflink-cloudcasting__top__text">キャストへ仕事依頼や出演依頼・講演依頼ができる日本最大級のタレント・キャスティングのプラットフォームです。<br />誰もが安心して、才能を発揮できる、才能を見つけ出せるタレント・キャスティングの未来のスタンダード、それがクラウドキャスティングです。</p>
+				</div>
+				<p class="cheflink-cloudcasting__h">クラウドキャスティングの３つの特徴</p>
+				<p class="cheflink-cloudcasting__bottom">これまでアナログで煩雑だったタレント・キャスティング業務をデジタルでスマートにすることで、タレント・キャスティングを必要とするさまざまなプロジェクトを圧倒的に加速させることができます。</p>
+				<ul class="cheflink-cloudcasting__box">
+					<li class="cheflink-cloudcasting__list">
+						<p class="cheflink-cloudcasting__list__title">さまざまな才能を持つキャストが多数登録</p>
+						<p class="cheflink-cloudcasting__list__text">フリーモデル、インフルエンサー、専門家など、さまざまな才能を持つキャストが登録しています。年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。</p>
+					</li>
+					<li class="cheflink-cloudcasting__list">
+						<p class="cheflink-cloudcasting__list__title">業界最高水準のコストパフォーマンス</p>
+						<p class="cheflink-cloudcasting__list__text">お仕事依頼（オファー登録）は一切無料、起用人数に応じたシンプルな料金設定です。これまで属人的だったキャスティング業務をシステム化することにより実現</p>
+					</li>
+					<li class="cheflink-cloudcasting__list">
+						<p class="cheflink-cloudcasting__list__title">サイト上で支払や契約を完結</p>
+						<p class="cheflink-cloudcasting__list__text">報酬の支払いは弊社が行いますので、所得税の源泉徴収・納税・支払調書の発行などフリーランスを起用する際に発生する面倒な事務処理も一切必要ありません。</p>
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		
+		<div class="cheflink-gototop hidden pc">
+			<div class="cheflink-register">
+				<a class="btn-link" href="/client/public/register">
+					<div class="cheflink-register__content btn-fixed-register">
+						<img style="width: 26px; height: 24px;" src="/images/logouttop/cheflink/icon-register@2x.png" />
+						<p>新規登録</p>
+					</div>
+				</a>
+				<a class="btn-link" href="/contact/">
+					<div class="cheflink-register__mail btn-fixed-register">
+						<img style="height: 19px; width: 24px" src="/images/logouttop/cheflink/icon-mail@2x.png" />
+						<p>お問い合わせ</p>
+					</div>
+				</a>
+			</div>
+			<a href="#" class="btn-cheflink-gototop"></a>
+		</div>
+
+		<footer class="cheflink-footer">
+			<ul class="cheflink-footer__link-wrap">
+				<li class="cheflink-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/terms/" target="_brank">利用規約</a></li>
+				<li class="cheflink-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/ip/" target="_brank">商標・特許</a></li>
+				<li class="cheflink-footer__link-wrap__link"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_brank">プライバシーポリシー</a></li>
+				<li class="cheflink-footer__link-wrap__link"><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_brank">情報セキュリティ</a></li>
+				<li class="cheflink-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/external_service/" target="_brank">外部送信規律に関する公表事項</a></li>
+				<li class="cheflink-footer__link-wrap__link"><a href="https://guide.cloudcasting.jp/transaction/" target="_brank">特定商取引法に基づく表記</a></li>
+				<li class="cheflink-footer__link-wrap__link"><a href="https://www.bijin-co.jp/company/" target="_brank">企業情報</a></li>
+			</ul>
+			<p class="cheflink-footer__logo">
+				<img src="/images/logouttop/cheflink/footer_logo.png" srcset="/images/logouttop/cheflink/footer_logo.png 1x,/images/logouttop/cheflink/footer_logo@2x.png 2x" width="180" height="18" alt="クラウドキャスティング" />
+			</p>
+			<small>Copyright ©  BIJIN&amp;Co.  All rights reserved.</small>
+		</footer>
+
+		<script type="text/javascript">
+			// ページ内スムーススクロール
+			$('a[href^="#"]').click(function() {
+				var speed = 400;
+				var href= $(this).attr("href");
+				var target = $(href == "#" || href == "" ? 'html' : href);
+				var position = target.offset().top - 60;
+				$('body,html').animate({scrollTop:position}, speed, 'swing');
+				return false;
+			});
+			$(window).on('load scroll', function(){
+				if ($(window).scrollTop() > 100 ) {
+					//$('.header-bl').removeClass('green', 1000, "easeOutBounce");
+					$('.cheflink-gototop').removeClass("hidden");
+				} else {
+					//$('.header-bl').addClass('green', 1000, "easeOutBounce");
+					$('.cheflink-gototop').addClass("hidden");
+				}
+			});
+		</script>
+	</body>
+</html>

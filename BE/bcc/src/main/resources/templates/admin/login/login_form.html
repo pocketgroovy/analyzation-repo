@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<th:block th:include="common/head :: head" />
+	</head>
+	<body id="login">
+		<div class="container wrapper">
+			<div class="low">
+				<div class="main">
+					<h1><img th:src="@{/images/admin/logo_white.png}" /></h1>
+					<br /><br /><br />
+					<form class="form-group" method="post" th:action="@{/admin/login}">
+						<div class="form-group-inner">
+							<div class="input-group" id="login-username">
+								<span class="input-group-addon w30 login-username">
+									<span class="entypo-user icon-l"></span>
+								</span>
+								<input name="email" type="text" class="form-control login-username" placeholder="メールアドレス" required="" autofocus="" />
+							</div>
+							<div class="input-group " id="login-pass">
+								<span class="input-group-addon w30 login-pass">
+									<span class="entypo-key icon-l"></span>
+								</span>
+								<input name="password" type="password" class="form-control login-pass" placeholder="パスワード" required="" />
+							</div>
+							<div th:if="${param.error}" >メールアドレスまたはパスワードが正しくありません</div>
+						</div>
+						<div class="submit">
+							<div class="button">
+								<button type="submit">ログイン</button>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</body>
+</html>

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+			xmlns:th="http://www.thymeleaf.org"
+			xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<section class="login-regist-form-block" th:fragment="common_form">
+<div th:unless="${param.sent}">
+    <div class="inner">
+        <h2 class="heading-regist"><img th:src="@{/images/pc/heading_register.png}" alt="新規登録・無料" style="width: 203px; margin: 10px auto 20px;" /></h2>
+        <div style="background-color:#fff;border: solid 2px #FDB7B7;padding:20px;margin-bottom:20px" ng-if="ctrl.invalid">
+        <p style="font-weight:bold;margin-bottom:20px"><span style="background-color:#D30915;color:#fff;padding:5px 10px 5px;border-radius:5px;margin-right:25px;">ERROR</span><span style="color:#F5353A">入力に誤りがあります。恐れ入りますが以下の入力項目をお確かめください</span></p>
+        <ul style="list-style-type: disc;color:#CE0000;padding:20px 30px 20px;background-color:#FDF0F1;font-weight:bold;">
+        <li ng-if="ctrl.invalid">登録内容が不正です。入力した情報をご確認ください。</li>
+        <li ng-if="ctrl.mailcheck">すでに登録されているメールアドレスです。別のアドレスをご入力ください。</li>
+        <li ng-if="forms.form.email.$invalid">メールアドレスの値が不正です</li>
+        <li ng-if="forms.form.url.$invalid">サイトURLの値が不正です</li>
+        <li ng-if="forms.form.tel1.$invalid || forms.form.tel2.$invalid || forms.form.tel3.$invalid">電話番号の値が不正です</li>
+        <li th:if="${param.fax_error}">FAX番号の値が不正です</li>
+        <li ng-if="forms.form.zip1.$invalid || forms.form.zip2.$invalid">郵便番号の値が不正です</li>
+        <li ng-if="forms.form.password.$invalid">パスワードは 8文字以上 で入力してください</li>
+        <li ng-if="forms.form.password.$invalid">パスワードは 半角英数-_のみ で入力してください</li>
+        </ul>
+        </div>
+        <form th:if="${param.sent == null}" name="forms.form">
+            <div class="text-block" ng-if="forms.form.$invalid">
+                <p class="text-warning">※は必須項目です</p>
+            </div>
+            <table class="border-each">
+                <tr>
+                    <td class="title">メールアドレス（半角）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-client-mail">
+                        <input name="email" type="email" ng-model="ctrl.client.email" class="form-control register-client-mail form-common" placeholder="メールアドレス（半角）" required="" autofocus=""
+                            th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).EMAIL_MAX_LENGTH}" />
+                        </div>
+                        <p class="text-sub">※認証メールを送信します。</p>
+                        <p class="text-sub">gmail、yahooなどのフリーメールアドレスではカード決済のみご利用いただけます。<br />請求書決済をご要望の場合、法人アドレスでの登録をお願いいたします。</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">
+                        パスワード（半角）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-pass">
+                            <input id="password" name="password" type="password" ng-model="ctrl.client.password" pattern="^[a-zA-Z0-9-_]+$" class="form-control register-pass form-common" placeholder="パスワード（半角英数8文字以上）" required=""
+                                th:attr="minlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MIN_LENGTH},
+                                    maxlength=${T(jp.cloudcasting.bijin.portal.Constants.User).PASS_MAX_LENGTH}" 
+                                    autocomplete="new-password"/>
+                            <p class="text-sub">※8文字以上</p>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">法人略語<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div>
+                            <table>
+                                <tr>
+                                    <td ng-repeat="item in ctrl.radioItem" ng-style="{'border-right': $index==1 ? 'solid 1px #ddd': 'solid 0px #ddd'}" >
+                                        <label>
+                                            <input type="radio" name="usageCorporateAbbreviation" ng-model="ctrl.client.usageCorporateAbbreviation"
+                                                value="{{item.key}}" th:attr="ng-checked='ctrl.checkRadio(item.key,\''+${requestParams.usageCorporateAbbreviation}+'\')'"/>　{{item.value}}
+                                        </label>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="border-top: 0px;border-right: solid 1px #ddd;">
+                                        <select ng-if="ctrl.client.usageCorporateAbbreviation != 0" ng-model="ctrl.client.corporateAbbreviation" name="corporateAbbreviation" ng-options="item.value as item.value for item in ctrl.selectItem track by item.value" required="" style="width: 250px;height: 25px;margin-left:-10px"
+                                            th:attr="ng-init='ctrl.selectInit(\''+${requestParams.corporateAbbreviation}+'\')'"></select>
+                                    </td>
+                                    <td style="border-top: 0px;padding-left:0;padding-right:0;">
+                                        （フリーランス・個人事業主の方）
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <div style="background:#fff;height:20px;width:1000px;margin-left:-20px"></div>
+            <table class="border-each" ng-if="ctrl.client.usageCorporateAbbreviation != 0">
+                <tr>
+                    <td class="title">法人・団体名<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-client-name">
+                           <input name="name" type="text" ng-model="ctrl.client.name" class="form-control register-client-name form-common" placeholder="山田商事" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).CLIENT_NAME_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">法人・団体名（カナ）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-client-kana">
+                            <input name="kana" type="text" ng-model="ctrl.client.kana" class="form-control register-client-kana form-common" placeholder="ヤマダショウジ" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).CLIENT_NAME_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">部署<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                            <input name="department" type="text" ng-model="ctrl.client.staffDivision" class="form-control register-staff-name form-common" placeholder="担当者 部署名" required="" autofocus=""
+                            th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).DIVISION_MAX_LENGTH}"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">役職<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                            <input name="position" type="text" ng-model="ctrl.client.staffPosition" class="form-control register-staff-name form-common" placeholder="担当者 役職名" required="" autofocus=""
+                            th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).POSITION_MAX_LENGTH}"/>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">担当者名<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-staff-name">
+                            <input name="staffName" type="text" ng-model="ctrl.client.staffName" class="form-control register-staff-name form-common" placeholder="山田太郎" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).NAME_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">担当者名カナ（カナ）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-staff-kana">
+                            <input name="staffNameKana" type="text" ng-model="ctrl.client.staffNameKana" class="form-control register-staff-kana form-common" placeholder="ヤマダタロウ" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).NAME_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">郵便番号（半角）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-zip" style="display:flex">
+                            <input name="zip1" type="text" ng-model="ctrl.client.zip1" class="form-control register-url form-common" style="width:20%" placeholder="105" required="" autofocus=""
+                                pattern="\d{3}"
+                                th:attr="maxlength=3" />
+                            <span style="width:5%;margin: auto 0 auto 0;text-align:center;">ー</span>
+                            <input name="zip2" type="text" ng-model="ctrl.client.zip2" class="form-control register-url form-common" style="width:20%" placeholder="0011" required="" autofocus=""
+                                pattern="\d{4}"
+                                th:attr="maxlength=4" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">住所<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-address1">
+                            <input name="address1" type="text" ng-model="ctrl.client.address1" class="form-control register-url form-common" placeholder="東京都目黒区下目黒1-2-18" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).ADDRESS_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title" th:unless="${#strings.equals(agencyType,1)} or ${#strings.equals(agencyType,2)} or ${#strings.equals(agencyType,3)}">企業サイトURL（半角）<span style="color:#cc0000">※</span></td>
+                    <td class="title" th:if="${#strings.equals(agencyType,2)} or ${#strings.equals(agencyType,3)}">企業サイトURL（半角）<span style="color:#cc0000">※</span></td>
+                    <td class="title" th:if="${#strings.equals(agencyType,1)}">サロンサイトURL（半角）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-url">
+                            <input name="url" type="url" ng-model="ctrl.client.url" class="form-control register-url form-common" placeholder="http://bijin-co.jp" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).ADDRESS_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">電話番号（半角）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-tel" style="display:flex">
+                            <input name="tel1" type="tel" ng-model="ctrl.client.tel1" pattern="^[0-9]+$" class="form-control register-tel form-common" style="width:20%" placeholder="050" required="" autofocus=""
+                                th:attr="
+                                    maxlength=5" />
+                            <span style="width:5%;margin: auto 0 auto 0;text-align:center;">ー</span>
+                            <input name="tel2" type="tel" ng-model="ctrl.client.tel2" pattern="^[0-9]+$" class="form-control register-tel form-common" style="width:20%" placeholder="3816" required="" autofocus=""
+                                th:attr="
+                                    maxlength=4" />
+                            <span style="width:5%;margin: auto 0 auto 0;text-align:center;">ー</span>
+                            <input name="tel3" type="tel" ng-model="ctrl.client.tel3" pattern="^[0-9]+$" class="form-control register-tel form-common" style="width:20%" placeholder="4240" required="" autofocus=""
+                                th:attr="
+                                    maxlength=4" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">決済方法<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                     <label ng-repeat="(key, value) in ctrl.radioItem2" class="radio__designed">
+                         <input type="radio" name="gender" ng-checked="ctrl.isMatch(ctrl.client.settlement, value)" ng-click="ctrl.inputSettlement(value)"/>
+                         <span style="padding-right:15px">{{key}}</span>
+                     </label>
+                        <div style="font-size: 12px;padding-top: 10px">カード決済は「VISA/MASTER/JCB/AMEX/Diners」、請求書発行は「MF KESSAI（法人のみ）」をご利用いただけます。
+                        </div>
+                        <a style="font-size: 12px" href="https://guide.cloudcasting.jp/howtouse/settlement/" target="_blank">お支払い方法の詳細はこちらを参照ください</a>
+                    </td>
+                </tr>
+            </table>
+            <table class="border-each" ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+                <tr>
+                    <td class="title">屋号名<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-client-name">
+                           <input name="name" type="text" ng-model="ctrl.client.name" class="form-control register-client-name form-common" placeholder="山田事務所" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).CLIENT_NAME_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">屋号名（カナ）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-client-kana">
+                            <input name="kana" type="text" ng-model="ctrl.client.kana" class="form-control register-client-kana form-common" placeholder="ヤマダジムショ" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).CLIENT_NAME_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">代表者名<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-staff-name">
+                            <input name="staffName" type="text" ng-model="ctrl.client.staffName" class="form-control register-staff-name form-common" placeholder="山田太郎" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).NAME_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">代表者名（カナ）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-staff-kana">
+                            <input name="staffNameKana" type="text" ng-model="ctrl.client.staffNameKana" class="form-control register-staff-kana form-common" placeholder="ヤマダタロウ" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).NAME_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">郵便番号（半角）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-zip" style="display:flex">
+                            <input name="zip1" type="text" ng-model="ctrl.client.zip1" class="form-control register-url form-common" style="width:20%" placeholder="105" required="" autofocus=""
+                                pattern="\d{3}"
+                                th:attr="maxlength=3" />
+                            <span style="width:5%;margin: auto 0 auto 0;text-align:center;">ー</span>
+                            <input name="zip2" type="text" ng-model="ctrl.client.zip2" class="form-control register-url form-common" style="width:20%" placeholder="0011" required="" autofocus=""
+                                pattern="\d{4}"
+                                th:attr="maxlength=4" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">住所<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-address1">
+                            <input name="address1" type="text" ng-model="ctrl.client.address1" class="form-control register-url form-common" placeholder="東京都目黒区下目黒1-2-18" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).ADDRESS_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">作品実績URL（半角）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-url">
+                            <input name="url" type="url" ng-model="ctrl.client.url" class="form-control register-url form-common" placeholder="http://bijin-co.jp" required="" autofocus=""
+                                th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).ADDRESS_MAX_LENGTH}" />
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="title">電話番号（半角）<span style="color:#cc0000">※</span></td>
+                    <td class="td-form">
+                        <div id="register-tel" style="display:flex">
+                            <input name="tel1" type="tel" ng-model="ctrl.client.tel1" pattern="^[0-9]+$" class="form-control register-tel form-common" style="width:20%" placeholder="050" required="" autofocus=""
+                                th:attr="
+                                    maxlength=5" />
+                            <span style="width:5%;margin: auto 0 auto 0;text-align:center;">ー</span>
+                            <input name="tel2" type="tel" ng-model="ctrl.client.tel2" pattern="^[0-9]+$" class="form-control register-tel form-common" style="width:20%" placeholder="3816" required="" autofocus=""
+                                th:attr="
+                                    maxlength=4" />
+                            <span style="width:5%;margin: auto 0 auto 0;text-align:center;">ー</span>
+                            <input name="tel3" type="tel" ng-model="ctrl.client.tel3" pattern="^[0-9]+$" class="form-control register-tel form-common" style="width:20%" placeholder="4240" required="" autofocus=""
+                                th:attr="
+                                    maxlength=4" />
+                        </div>
+                    </td>
+                </tr>
+            </table>
+            <div style="background:#fff;height:20px;width:1000px;margin-left:-20px"></div>
+            <div ng-if="ctrl.client.usageCorporateAbbreviation == 0">
+                <h2 class="heading-regist">ご契約者　本人確認書類(画像アップロード)</h2>
+                <p style="text-align:center;color:#cc0000">この項目は任意です。登録後に設定することも可能です。キャストにオファーをする際には本人確認が必要です。</p>
+                <p style="padding: 30px 40px 20px;border-bottom: solid 1px #ddd;">本人確認書類をデジタルカメラやスマートフォンで撮影いただき、パソコン(スマートフォン)に保存します。<br/>
+                   その際、記載内容がはっきりと読み取れる画像をお選びください。本人確認書類については、全体が入るように撮影してください。<br/>
+                   「顔写真付きの本人確認書類(1種類)」、または「顔写真なしの本人確認書類(2種類)」どちらかを選択してください。<br/>
+                   <span style="color: #888;font-size: 12px;">✳︎画像ファイルの形式：JPG/JPEG/GIF/PNG</span><br/>
+                   <span style="color: #888;font-size: 12px;">✳︎画像ファイルのサイズ：1枚につき4.0MB以内</span></p>
+                   <p style="padding: 30px 40px 20px;">送信する本人確認書類のいずれかをお選びください</p>
+                    <div class="layout__checkbox" ng-repeat="(key, value) in ctrl.checkItem" style="padding: 20px 25px 10px;">
+                        <input type="checkbox" name="identification" id="{{key}}" ng-model="ctrl.client.userIdentification[key]" ng-click="ctrl.checkChenge(key)" />
+                        <label for="{{key}}"><span style="font-size:16px;font-weight: bold;margin:0 5px 0">{{value}}</span><span ng-if="key==0">(登録後に設定可能です)</span><span ng-if="key==1">(いずれか1種類)</span><span ng-if="key==2">(いずれか2種類)</span></label>
+                        <div ng-if="key==0 &amp;&amp; ctrl.client.userIdentification[key]"></div>
+                        <div ng-if="key==1" style="background:#fff;text-align:center;padding:30px 0px;margin: 10px 20px;border: 1px solid #969696;">
+                        <ul style="display: table;width:100%;">
+                            <li style="display:table-cell;">・運転免許証　　</li>
+                            <li style="display:table-cell;width:30%">・個人番号カード（マイナンバー）</li>
+                            <li style="display:table-cell;">・在留カード　　</li>
+                        </ul>
+                        <ul style="display: table;width:100%">
+                            <li style="display:table-cell;">・運転履歴証明書</li>
+                            <li style="display:table-cell;width:30%">・旅券（パスポート）　　　　　　</li>
+                            <li style="display:table-cell;">・特別永住証明書</li>
+                        </ul>
+                        </div>
+                        <div ng-if="key==1 &amp;&amp; ctrl.client.userIdentification[key]">
+                                <section>
+                                        <div class="register-image">
+                                                <div id="clientImgErea1"
+                                                style=""
+                                                gcs-file-dropzone="[image/png, image/jpeg, image/gif]"
+                                                ng-model="ctrl.client.img1" data-max-file-size="4"
+                                                data-max-file-length="1" name="img1" data-init-subdir="">
+                                                        <label for="img1" class="img-label" style="padding: 20px;">
+                                                                <span style="background-color: #32BBB7; padding: 10px 40px 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+                                                        </label>
+                                                </div>
+                                        </div>
+                                </section>
+                        </div>
+                        <div ng-if="key==2" style="margin: 10px 20px;">
+                        <div style="width:25%;display:inline-block;vertical-align:top;border: 1px solid #969696;">
+                        <p style="text-align:center;background:#E6E6E6;border-bottom: 1px solid #969696;">a</p>
+                        <ul style="background:#fff;padding:15px 0 15px">
+                            <li>　</li>
+                            <li>　</li>
+                            <li style="">・健康保険証</li>
+                            <li style="">・各種年金手帳</li>
+                            <li>　</li>
+                            <li>　</li>
+                        </ul>
+                        </div>
+                        <p style="display:inline-block;color:#B3B3B3;font-size:20px">+</p>
+                        <div style="width:60%;display:inline-block;border: 1px solid #969696;">
+                        <p style="text-align:center;background:#E6E6E6;border-bottom: 1px solid #969696;">b</p>
+                        <ul style="background:#fff;padding:15px 0 15px">
+                            <li style="">・a書類記載の　氏名・住所と同一の記載のある納税証明書</li>
+                            <li style="">・a書類記載の　社会保険料領収証書</li>
+                            <li style="">・a書類記載の　国税、地方税領収証書</li>
+                            <li style="">・a書類記載の　住民票の写し</li>
+                            <li style="">・a書類記載の　個人番号通知カード（マイナンバー通知カード）</li>
+                            <li style="">・a書類記載の　公共料金領収書（電気・ガス・水道）</li>
+                        </ul>
+                        </div>
+                        </div>
+                        <div ng-if="key==2 &amp;&amp; ctrl.client.userIdentification[key]">
+                                <section>
+                                        <div class="register-image">
+                                                <div id="clientImgErea1"
+                                                style=""
+                                                gcs-file-dropzone="[image/png, image/jpeg, image/gif]"
+                                                ng-model="ctrl.client.img1" data-max-file-size="4"
+                                                data-max-file-length="1" name="img1" data-init-subdir="">
+                                                        <label for="img1" class="img-label" style="padding: 20px;">
+                                                                <span style="background-color: #32BBB7; padding: 10px 40px 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+                                                        </label>
+                                                </div>
+                                        </div>
+                                </section>
+                                <section>
+                                        <div class="register-image">
+                                                <div id="clientImgErea2"
+                                                style=""
+                                                gcs-file-dropzone="[image/png, image/jpeg, image/gif]"
+                                                ng-model="ctrl.client.img2" data-max-file-size="4"
+                                                data-max-file-length="1" name="img2" data-init-subdir="">
+                                                        <label for="img2" class="img-label" style="padding: 20px;">
+                                                                <span style="background-color: #32BBB7; padding: 10px 40px 10px; margin-top: 10px; color: #fff; font-weight: bolder; border-radius: 5px; cursor: pointer">ファイルを選択</span>
+                                                        </label>
+                                                </div>
+                                        </div>
+                                </section>
+                        </div>
+                    </div>
+            </div>
+            <div style="background:#fff;height:20px;width:1000px;margin-left:-20px"></div>
+            <table>
+                <tr>
+                    <td class="title pb40">規約の同意<span style="color:#cc0000">※</span></td>
+                    <td class="pb40"><input name="check" type="checkbox" ng-model="ctrl.client.check" id="form-checkbox" class="checkbox-judge" required="" /> <label for="form-checkbox"><a href="https://guide.cloudcasting.jp/terms_client/" target="_blank">CLOUDCASTING 利用規約</a>に同意する&nbsp;&nbsp;<i class="fa fa-window-restore fa-lg" aria-hidden="true"></i></label></td>
+                </tr>
+            </table>
+            <input type="hidden" name="agencyId" ng-model="ctrl.client.agencyId" th:attr="ng-init='ctrl.client.agencyId='+${agencyId}"/>
+            <input type="hidden" name="agencyType" ng-model="ctrl.client.agencyType" th:attr="ng-init='ctrl.client.agencyType='+${agencyType}"/>
+            <button type="submit" class="btn-login-green" id="btn-login-green" ng-click="ctrl.changeConfirm(forms.form.$invalid,true)">入力内容を確認する</button>
+        </form>
+    </div>
+    <!-- /.inner -->
+</div>
+</section>
+<!-- /.login-regist-form-block -->
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

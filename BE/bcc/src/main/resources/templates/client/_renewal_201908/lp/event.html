@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinAppLp">
+	<head>
+		<!-- Google Tag Manager -->
+		<script>
+			/*<![CDATA[*/
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-5VZL8HV');
+			/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+		<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+		<th:block th:include="client/_renewal_201908/parts/index_js :: header-js"></th:block>
+		<script type="text/javascript" th:src="@{/js/client/controller/lp/pre-login-lp-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" href="/css/modal/bootstrap.css" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />
+
+		<!-- recaptcha -->
+		<script th:inline="javascript">
+			var recaptchaSiteKey = [[${@environment.getProperty('recaptcha.siteKey')}]];
+		</script>
+		<script th:src="@{/js/common/service/verify-recaptcha-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{https://www.google.com/recaptcha/api.js(render=${@environment.getProperty('recaptcha.siteKey')})}"></script>
+
+	</head>
+	<body ng-controller="PreLoginControllerController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\'' + ${prefix} + '\')'" class="logouttop-body" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+		<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+		<ul class="logout-breadcrumb">
+			<li class="logout-breadcrumb__item"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+			<li class="logout-breadcrumb__item">イベント・催事（PRイベントから学園祭まで、タレント・アーティストへの出演依頼はお任せ）</li>
+		</ul><!-- .logout-breadcrumb -->
+
+		<th:block th:include="client/_renewal_201908/lp/parts/logoutlp_menu :: logoutlp_menu"></th:block>
+
+		<div class="logoutlp-mv logoutlp-mv--event" ng-show="!ctrl.confirm">
+			<!-- ここにmvの記述が入る -->
+			<div class="logoutlp-mv__l logoutlp-mv__l--event">
+				<img src="/images/logoutlp/event_header.png" srcset="/images/logoutlp/event_header.png 1x,/images/logoutlp/event_header_2x.png 2x" width="400" height="240" alt="" />
+			</div>
+			<div class="logoutlp-mv__r">
+				<p class="logoutlp-mv__p-top"><span class="logoutlp-mv__p-top--big">“PRイベント</span>や
+					<span class="logoutlp-mv__p-top--big">学園祭”</span>など<br />タレント・アーティストへ出演依頼するなら</p>
+				<p class="logoutlp-mv__p-bottom">タレント、芸人、アーティストをイベントゲスト・MCとしてキャスティング</p>
+				<img src="/images/logoutlp/event_icon_set.png" srcset="/images/logoutlp/event_icon_set.png 1x,/images/logoutlp/event_icon_set_2x.png 2x" width="480" height="120" alt="PRイベントにタレントゲストを呼ぶ、芸人に企業イベントの歯科医を依頼する、学園祭にアーティストを呼ぶ" />
+			</div>
+		</div><!-- .logoutlp-mv -->
+
+		<p class="logoutlp-catch" ng-show="!ctrl.confirm">PRイベントや学園祭、企業イベントなど、イベントを盛り上げてくれるタレント、アーティスト、芸人に出演を依頼する</p>
+
+		<div class="logoutlp-target" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-target__h">こんなご要望ありませんか？</h2>
+			<ul class="logoutlp-targetlist">
+				<li class="logoutlp-targetlist__item">地元イベントにタレントを呼びたい</li>
+				<li class="logoutlp-targetlist__item">PRイベントにメディアを呼べそうなタレントを探している</li>
+				<li class="logoutlp-targetlist__item">企業イベントを盛り上げてくれる芸人さんを探している</li>
+				<li class="logoutlp-targetlist__item">学園祭に出演してくれるアーティストを探している</li>
+			</ul><!-- .logoutlp-targetlist -->
+		</div><!-- .logoutlp-target -->
+
+		<div class="logoutlp-feature" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-feature__h">イベントに呼びたいタレント・芸人が<br />見つかる・簡単に依頼できる！</h2>
+			<p class="logoutlp-feature__caption">
+				タレント・芸人・アーティストなど、PRイベント・学園祭・企業イベントへの出演を依頼する場合も、<br />
+				日本最大級の タレント・モデルの【仕事依頼・講演依頼サイト】クラウドキャスティング(CLOUDCASTING)にお任せください。<br />
+				提携する100を超えるプロダクションと約2万人のキャストの中から、イメージに合うモデルを探していただくことが可能です。
+			</p>
+			<ul class="logoutlp-featurelist">
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">さまざまなキャストが多数登録</p>
+					<div class="logoutlp-featurelist__img">
+						<img src="/images/logoutlp/featurelist01.png" width="72" height="56" alt="" />
+					</div>
+					<p class="logoutlp-featurelist__text">アスリート、タレント、作家、芸人など、さまざまな才能を持つキャストが登録しています。年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。</p>
+				</li>
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">業界最高水準のコスパ</p>
+					<div class="logoutlp-featurelist__img">
+						<img src="/images/logoutlp/featurelist02.png" width="50" height="56" alt="" />
+					</div>
+					<p class="logoutlp-featurelist__text">オファー登録は一切無料、起用人数に応じたシンプルな料金設定です。これまで属人的だったキャスティング業務をシステム化することにより実現。</p>
+				</li>
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">充実のサポート体制</p>
+					<div class="logoutlp-featurelist__img">
+						<img src="/images/logoutlp/featurelist03.png" width="61" height="56" alt="" />
+					</div>
+					<p class="logoutlp-featurelist__text">出演の依頼や見積りに関して詳細な内容をお伺いし、専門スタッフがピッタリのキャストを見つけるためのサポートをいたします。</p>
+				</li>
+			</ul><!-- .logoutlp-featurelist -->
+		</div><!-- .logoutlp-feature -->
+
+		<div class="logoutlp-lecture" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-lecture__h">イベントを盛り上げてくれる登壇者として<br />タレントや芸人をキャスティング</h2>
+			<p class="logoutlp-lecture__caption">
+				PRイベント、学園祭、地元のお祭など、タレント・芸人・アーティストへ出演依頼いただけます。<br />
+				専門のスタッフによるサポートも可能です。まずはお気軽にお問い合わせください。
+			</p>
+			<ul class="logoutlp-lecturelist">
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/event_case_01.png" srcset="/images/logoutlp/event_case_01.png 1x,/images/logoutlp/event_case_01_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>お笑い芸人</strong><br />にイベント出演を依頼する</h3>
+						<p class="logoutlp-lecturelist__text">
+							・イベント司会として芸人を招き場をさらに盛り上げる<br />
+							・人気のものまね芸人を招き幅広い層に楽しんでもらう
+						</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/event_case_02.png" srcset="/images/logoutlp/event_case_02.png 1x,/images/logoutlp/event_case_02_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>アーティストやDJ</strong><br />にイベント出演を依頼する</h3>
+						<p class="logoutlp-lecturelist__text">
+							・学生から人気のアーティストを学園祭に招待する<br />
+							・DJをブッキングしてイベントの集客力を高める
+						</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/event_case_03.png" srcset="/images/logoutlp/event_case_03.png 1x,/images/logoutlp/event_case_03_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>タレントや専門家</strong><br />にイベント出演を依頼する</h3>
+						<p class="logoutlp-lecturelist__text">
+							・旬なタレントを招待しPRイベントにメディアを呼ぶ<br />
+							・専門性あるタレントを審査員として招く
+						</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/event_case_04.png" srcset="/images/logoutlp/event_case_04.png 1x,/images/logoutlp/event_case_04_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>アスリート</strong><br />にイベント出演を依頼する</h3>
+						<p class="logoutlp-lecturelist__text">
+							・メダリストの特別レッスンイベントを催す<br />
+							・スポーツイベントの解説をしてもらう
+						</p>
+					</div>
+				</li>
+			</ul><!-- .logoutlp-lecturelist -->
+			<div class="logoutlp-lecture__bnr"><a href="#contact-form">お問い合わせ</a></div>
+		</div><!-- .logoutlp-lecture -->
+
+		<div class="logoutlp-casts" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-casts__h">人気タレント・芸人・アーティスト 例<span class="logoutlp-casts__h__note">（あいうえお順）</span></h2>
+			<p class="logoutlp-casts__caption">
+				クラウドキャスティングでは人気を集める多くのプロフェッショナルな方々にも多くご登録頂いております。<br />
+				その中からオススメの方々を一部ご紹介いたします。Web上でご紹介できない方も多数いらっしゃいますので<br />
+				ご要望の際はお気軽にお問い合わせください。
+			</p>
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">タレント・アスリート</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_athlete_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">斉藤和己</p>
+						<p class="logoutlp-castslist__text">元プロ野球選手</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_athlete_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">三遊亭円楽</p>
+						<p class="logoutlp-castslist__text">落語家</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_athlete_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">志茂田 景樹</p>
+						<p class="logoutlp-castslist__text">タレント / 小説家</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_athlete_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">竹内香苗</p>
+						<p class="logoutlp-castslist__text">アナウンサー</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_athlete_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">岡田結実</p>
+						<p class="logoutlp-castslist__text">タレント / 著名人</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_athlete_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">原晋</p>
+						<p class="logoutlp-castslist__text">⼤学陸上部監督</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox -->
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">芸人</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_comediane_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">芋洗坂係長</p>
+						<p class="logoutlp-castslist__text">お笑い芸人 / 俳優</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_comediane_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">ジャッキーちゃん</p>
+						<p class="logoutlp-castslist__text">ものまね芸人 / アクション俳優</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_comediane_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">南部 虎弾</p>
+						<p class="logoutlp-castslist__text">タレント / パフォーマー	</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_comediane_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">ニッチロー’</p>
+						<p class="logoutlp-castslist__text">ものまね芸人</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_comediane_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">日本エレキテル連合</p>
+						<p class="logoutlp-castslist__text">お笑い芸⼈</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_comediane_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">ものまねライブ「変人」</p>
+						<p class="logoutlp-castslist__text">豪華ものまねユニット</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox -->
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">アーティスト・DJ</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_dj_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">AMIAYA</p>
+						<p class="logoutlp-castslist__text">音楽家 / クリエイティブディレクター</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_dj_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">タケカワユキヒデ</p>
+						<p class="logoutlp-castslist__text">⾳楽家</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_dj_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">DJ DRAGON</p>
+						<p class="logoutlp-castslist__text">DJ / プロデューサー</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_dj_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">DJ NATSUMI</p>
+						<p class="logoutlp-castslist__text">DJ / プロデューサー</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_dj_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">TONEAYU</p>
+						<p class="logoutlp-castslist__text">シンガーソングライター</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/event_cast_dj_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">よかろうもん</p>
+						<p class="logoutlp-castslist__text">アカペラグループ</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox --> 
+			<div class="logoutlp-casts__catch">
+				その他、専門家・ユーチューバー・インフルエンサーなどへの出演依頼も<br />
+				ご要望に合わせてご提案することができますので、まずはお気軽にお問い合わせください。<br />
+				※WEBサイトで紹介されていないタレントへの依頼のご要望も承ります。 
+			</div>
+			<div class="logoutlp-casts__link"><a href="https://guide.cloudcasting.jp/terms_celebrity/" target="_blank">著名人キャスティングサービス利用規約</a></div>
+		</div><!-- .logoutlp-casts -->
+
+		<div class="logoutlp-price" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-price__h">キャスト報酬（ギャラ）のご参考</h2>
+			<p class="logoutlp-price__catch">
+				イベント出演時の報酬は、登壇依頼の内容や主催者が営利団体かどうかなどにより変動します。<br />
+				以下は一つの基準として、依頼の際の参考にご活用ください。<br />
+				※記載の金額は当社実績に基づく相場です、これを確約するものではございませんので、予めご了承ください。
+			</p>
+			<div class="logoutlp-price__img pc"><img src="/images/logoutlp/event_comment_pc.png" width="748" height="84" alt="相場は15万円～150万円以上まで様々" /></div>
+			<div class="logoutlp-price__img sp"><img src="/images/logoutlp/event_comment_sp.png" alt="相場は15万円～150万円以上まで様々" /></div>
+			<table class="logoutlp-table">
+				<tr class="pc">
+					<th class="logoutlp-table__w220">タレントのジャンル<br />と依頼内容</th>
+					<th class="logoutlp-table__w220">
+						講演料の相場観
+						<p class="logoutlp-table__thcaption">※ 税別表記、交通宿泊費別途</p>
+					</th>
+					<th>ポイント</th>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__th-bold">地元イベントで<br />若手芸人に<br />漫才を披露してもらう</p></th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>15万円〜</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						イベントでお笑い芸人に話芸などを披露してもらう場合の料金相場です。依頼する芸人のキャリアやメディア出演の頻度に比例して報酬が上がる傾向があります。
+						地方でのイベント開催の場合、交通費や宿泊費が別途発生する場合がありますので、事前に確認することをお勧めします。
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__th-bold">企業PRイベントで<br />タレントに登壇依頼、<br />メディアを誘致する</p></th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>100万円〜</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						企業のPRイベントにタレントを招待し、記者や編集者を誘致する場合の料金相場です。依頼するタレントの知名度やメディア出演頻度により記者や編集者の来場見通しが変わります。
+						ヘアメイクや衣装・スタイリスト費用が別途発生する場合がありますので、事前に確認することをお勧めします。
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__th-bold">学園祭で<br />メジャーアーティストに<br />ライブ演奏を依頼する</p></th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>150万円〜</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						学園祭にメジャーアーティストを招待しライブパフォーマンスを依頼する場合の料金相場です。
+						ライブパフォーマンスには、音楽機材の搬入や音響設定スタッフなどの費用が別途発生する場合がありますので、アーティストが必要な機材などを事前に確認することをお勧めします。
+					</td>
+				</tr>
+			</table><!-- .logoutlp-table -->
+		</div><!-- .logoutlp-price -->
+
+		<div class="logoutlp-tocontact" ng-show="!ctrl.confirm">
+			<p class="logoutlp-tocontact__text">ご依頼や御見積はこちらから<br class="sp" />お気軽にご相談下さい</p>
+			<div class="logoutlp-tocontact__bnr"><a href="#contact-form">お問い合わせ</a></div>
+			<p class="logoutlp-tocontact__caption">サイトで紹介されていない講師への登壇依頼要望も承ります。ご依頼や御見積はこちらからお気軽にご相談下さい</p>
+		</div><!-- .logoutlp-tocontact -->
+
+		<div class="logoutlp-flow" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-flow__h">ご利用の流れ</h2>
+			<ul class="logoutlp-flowlist">
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP1</p>
+					<p class="logoutlp-flowlist__catch">お問い合わせ</p>
+					<p class="logoutlp-flowlist__text logoutlp-flowlist__text--green"><a href="#contact-form">こちらのお問い合わせフォームに必要事項を入力し送信してください。</a></p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP2</p>
+					<p class="logoutlp-flowlist__catch">内容確認と候補者の選択</p>
+					<p class="logoutlp-flowlist__text">運営事業者であるBIJIN&amp;Co.株式会社の担当者より、お電話やメール等でご要望を詳しく確認させていただきます。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP3</p>
+					<p class="logoutlp-flowlist__catch">候補者の出演交渉必要に応じ代案提示</p>
+					<p class="logoutlp-flowlist__text">ご要望の出演者へ弊社から出演交渉を行います。<br />（条件が合わない場合などは代わりの候補者をご提案いたします）</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP4</p>
+					<p class="logoutlp-flowlist__catch">所属事務所との企画詳細確認</p>
+					<p class="logoutlp-flowlist__text">出演条件の確定をうけご発注を頂き次第実施確定いたします。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP5</p>
+					<p class="logoutlp-flowlist__catch">実施確定</p>
+				</li>
+			</ul><!-- .logoutlp-flowlist -->
+			<div class="logoutlp-flow__bnr"><a href="#contact-form">お問い合わせ</a></div>
+		</div><!-- .logoutlp-flow -->
+
+		<div class="logoutlp-faq" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-faq__h">よくある質問</h2>
+			<ul class="logoutlp-faqlist">
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q">
+						<span class="logoutlp-faqlist__q__icon"></span>
+						イベント出演料以外に発生する費用はありますか？
+					</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						イベント出演費と別途、交通費（マネージャー帯同分含め）、指定ヘアメイク・スタイリストの費用が発生するケースがございます。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q">
+						<span class="logoutlp-faqlist__q__icon"></span>
+						告知物に写真素材を使用してもいいですか？
+					</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						権利者の許可なく複製、転用、販売などの二次利用することを固く禁じます。
+						出演者側への正式依頼をいたします。確認が取れ次第、プロフィール資料・写真をお送りさせていただきます。
+					</p>
+				</li>
+			</ul><!-- .logoutlp-faqlist -->
+		</div><!-- .logoutlp-faq -->
+
+		<th:block th:include="client/_renewal_201908/lp/parts/contact_form :: contact_form"></th:block>
+
+		<th:block th:include="client/_renewal_201908/lp/parts/contact_confirm :: contact_confirm"></th:block>
+
+		<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<script type="text/javascript">
+		  // ページ内スムーススクロール
+		  $('a[href^="#"]').click(function() {
+		  	var speed = 400;
+		  	var href= $(this).attr("href");
+		  	var target = $(href == "#" || href == "" ? 'html' : href);
+		  	var position = target.offset().top - 60;
+		  	$('body,html').animate({scrollTop:position}, speed, 'swing');
+		  	return false;
+		  });
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

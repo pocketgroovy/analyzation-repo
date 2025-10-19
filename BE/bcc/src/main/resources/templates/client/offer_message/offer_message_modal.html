@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="offer_message_modal">
+<script type="text/ng-template" id="offer_message_modal">
+
+<form class="block" name="forms.form" novalidate="">
+	<div class="modal-header preLine" ng-bind-html="ctrl.messageListData.name | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></div>
+    <section class="modal-body form">
+        <section ng-show="ctrl.responceFlag">
+            <div class="message-detail-header">
+                <img th:src="@{/images/client/user_client.png}" />
+                <div class="user-name">{{ctrl.messageListData.submitterName}}</div>
+            </div>
+            <div class="message-detail-body">
+<!--             テンプレート：
+                <div class="input-append input-select transportationFeeType" id="transportationFeeType-grp">
+                    <bootstrap-select class="bootstrap-select-width220" ng-model="ctrl.job.templateType" bootstrap-select-options="ctrl.templateType" bootstrap-select-change="ctrl.templateSelect()" />
+                </div> -->
+                <textarea class="form-control textarea-large" ng-model="ctrl.message" required="required"
+                       eb-caret="ctrl.messageCaret" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Message).MESSAGE_MAX_LENGTH}" ></textarea>
+                <div class="input-group">
+                    <span class="input-group-addon">
+                        URL
+                    </span>
+                    <input type="text" class="form-control" ng-model="ctrl.messageUrl" />
+                    <span class="input-group-btn">
+                        <a class="btn btn-green" ng-click="ctrl.addUrlMessage()">URL挿入</a>
+                    </span>
+                </div>
+            </div>
+        </section>
+        <div class="modal-footer" ng-show="ctrl.responceFlag" style="border-top: none;">
+            <p ng-if="ctrl.messageHistory == ''" style="float: left;">メッセージはありません</p>
+            <a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.send()"
+                    confirm-header="メッセージ送信"
+                    confirm-message="メッセージを送信します。よろしいですか？" >
+                <span class="add-on entypo-cog icon-l"></span> 送信
+            </a>
+            <a class="btn btn-white" ng-click="ctrl.responceCansel()">Back</a>
+        </div>
+        <div class="modal-footer" ng-hide="ctrl.responceFlag" style="border-top: none;">
+            <p ng-if="ctrl.messageHistory == ''" style="float: left;">メッセージはありません</p>
+            <a class="btn btn-green" ng-click="ctrl.responce()">
+                <span class="add-on entypo-cog icon-l"></span> 投稿
+            </a>
+            <a class="btn btn-white" ng-click="ctrl.close()">Back</a>
+        </div>
+        <section ng-repeat="message in ctrl.messageHistory">
+            <div class="message-detail-header">
+                <span ng-show="message.senderType == 4 || message.senderType == 5">
+                    <img ng-if="ctrl.messageListData.talentImage != null" ng-src="/uploaded/talent/{{ctrl.messageListData.receiverId}}/{{ctrl.messageListData.talentImage}}" />
+                    <img ng-if="ctrl.messageListData.talentImage == null" src="/images/no-image.png" />
+                </span>
+                <span ng-show="message.senderType == 2">
+                    <img ng-if="ctrl.messageListData.modelImage != null" ng-src="{{ctrl.messageListData.modelImage}}" />
+                    <img ng-if="ctrl.messageListData.modelImage == null" src="/images/no-image.png" />
+                </span>
+                <img ng-show="message.senderType == 1" th:src="@{/images/client/user_client.png}" />
+                <img ng-show="message.senderType == 0" th:src="@{/images/client/user_admin.png}" />
+                <span ng-show="message.senderType == 2 || message.senderType == 4">{{ctrl.messageListData.receiverName}}</span>
+                <span ng-show="message.senderType == 1">{{ctrl.messageListData.submitterName}}</span>
+                <span ng-show="message.senderType == 0">事務局</span>
+                <span>{{message.senderDatetime | date:'yyyy/MM/dd HH:mm'}}</span>
+            </div>
+			<div>
+			<img ng-if="message.img != null" ng-src="/uploaded/message/{{message.id}}/{{message.img}}" style="max-width:300px;max-height:300px;display: block;margin-left: auto;margin-right: auto;" alt="{{message.id}}"/>
+            <div ng-bind-html="message.message | nohtml | stringReplace:ctrl.messageReplaceValue | nl2br"></div>
+			</div>
+        </section>
+    </section>
+</form>
+</script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

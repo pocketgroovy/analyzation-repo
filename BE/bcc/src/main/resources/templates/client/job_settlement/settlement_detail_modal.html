@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="settlement_detail_modal">
+    <style>
+        .modal-content{
+            max-width: 640px;
+            border-radius: 2px;
+            margin: 0 auto; }
+        .modal-content.ng-scope{
+            margin-top: 0;  }
+        .increase-head {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e7ebeb;
+            color: #48485a;
+            font-size: 1rem; }
+        .offer-modal {
+            width: 100%;
+            margin: 0 auto;  }
+        .offer-modal__header {
+            background: #fff;
+            padding: 15px 30px;
+            border-bottom: 1px solid #e5e5e5;
+            min-height: 16.42857143px;
+            color: #48485a;
+            font-size: 16px; }
+        .offer-modal__settlement {
+            padding: 1.5rem; }
+        .offer-modal .settlement-list {
+            padding: 0 1rem; }
+        .offer-modal .settlement-list__list {
+            display: flex;
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            border-bottom: dotted 1px #ddd;
+            justify-content: space-between;
+            color: #48485a;
+            font-size: 12px;
+            align-items: center; }
+        .offer-modal .settlement-list__list--item1 {
+            width: 30%;
+            padding: 1.5rem 0;
+            font-weight: normal; }
+        .offer-modal .settlement-list__list--item1__total {
+            font-size: 16px;
+            padding: 1.5rem 0;
+            font-weight: bold; }
+        .offer-modal .settlement-list__list--item2 {
+            text-align: right;
+            padding: 1.5rem 0; }
+        .offer-modal .settlement-list__list--item2__total {
+            font-size: 16px;
+            color: #56b8b8;
+            padding: 1.5rem 0;
+            font-weight: bold;
+            width: 70%;
+            text-align: right; }
+        .offer-modal .settlement-list__list--item2__project {
+            text-align: left;
+            padding: 1.5rem 0;
+            width: 70%; }
+        .offer-modal .settlement-list__list--item2__credit{
+            text-align: left;
+            padding: 1.5rem 0;
+            width: 70%
+        }
+        .offer-modal .settlement-list__list--item2__credit.creditcard img{
+            width: 40px;
+            height: 40px;  }
+        .offer-modal .settlement-list__list--item2__credit.mf-kessai img{
+            width: 200px; }
+        .offer-modal .settlement-list__text {
+            padding: 1.5rem 0; }
+        .offer-modal .settlement-list__edit {
+            color: #56b8b8; }
+        .offer-modal .settlement-list__edit:hover {
+            text-decoration: underline; }
+        .modal_bottom_offer{
+            background: #f6f6f6;
+            padding: 1rem 1.5rem; }
+        .modal_bottom_offer--w100 {
+            width: 100%; }
+        .modal_bottom_offer .increase-btn {
+            padding: 1.5rem 0;
+            text-align: right; }
+        .increase-btn__cancel {
+            margin-right: 1.5rem;
+            padding: 1rem 1.5rem;
+            border: solid 1px #e1e1e9;
+            border-radius: 2px;
+            color: #858b94;
+            font-size: 0.8rem;
+            background: #fff;
+            line-height: 1; }
+        .increase-btn__input-next {
+            max-width: 159px;
+            padding: 1rem 2.2rem;
+            background-color: #56b8b8;
+            border: 1px solid #56b8b8;
+            border-radius: 2px;
+            color: #fff;
+            font-size: 0.8rem;
+            line-height: 1;
+            text-align: center; }
+        .increase-btn__input-next:hover{
+            opacity: .8;
+        }
+        @media screen and (max-width: 768px){
+            .modal-content{
+                width: 100% !important;
+                margin: 0 !important;  }
+            .offer-modal .settlement-list{
+                padding: 0 !important;  }
+            .offer-modal .settlement-list__list {
+                flex-wrap: wrap;  }
+            .offer-modal .settlement-list__list--item1 {
+                width: 100% !important;
+                text-align: left !important;
+                padding: 1rem 0 0 !important; }
+            .offer-modal .settlement-list__list--item2,
+            .offer-modal .settlement-list__list--item2__project,
+            .settlement-list__list--item1__total,
+            .settlement-list__list--item2__total {
+                width: 100% !important;
+                text-align: left !important;
+                padding: 1rem 0 !important; }
+            .offer-modal .settlement-list__list--item2__credit{
+                width: 100%;
+            }
+            .modal_bottom_offer{
+                padding: 0 !important;  }
+            .modal_bottom_offer .increase-btn{
+                display: flex;
+                justify-content: center;
+                align-items: center; }
+            .modal_bottom_offer .increase-btn .increase-btn__cancel{
+                width: 30%;
+                padding: 1rem .25rem;
+                text-align: center;  }
+            .modal_bottom_offer .increase-btn .increase-btn__input-next{
+                width: 50%;
+                padding: 1rem .25rem;
+                max-width: unset; }
+        }
+
+    </style>
+    <script type="text/ng-template" id="settlement_detail_modal">
+        <div class="increase-head" ng-style="ctrl.job.jobType == 1 ? {'padding-bottom' : '3px'} : ''">
+            <span>決済内容確認</span>
+            <div  ng-if="ctrl.job.jobType == 1" style="font-size: 12px; color: #da2647; font-weight: 600; text-align: left; margin-top: 1px;">起用しないキャストが居る場合は人数をご確認のうえ決済へ進んでください</div>
+        </div>
+        <div class="offer-modal">
+            <div class="offer-modal__settlement">
+                <div class="settlement-list">
+                    <dl class="settlement-list__list">
+                        <dt class="settlement-list__list--item1">案件名</dt>
+                        <dd class="settlement-list__list--item2__project">{{ctrl.job.jobName}}</dd>
+                    </dl>
+                    <dl class="settlement-list__list" ng-if="ctrl.job.jobType == 0">
+                        <dt class="settlement-list__list--item1">募集人数</dt>
+                        <dd class="settlement-list__list--item2">{{ctrl.job.applicantCount}}名</dd>
+                    </dl>
+                    <dl class="settlement-list__list">
+                    <dt class="settlement-list__list--item1">起用人数</dt>
+                        <dd class="settlement-list__list--item2">{{ctrl.settlement.count}}名</dd>
+                    </dl>
+                    <dl class="settlement-list__list">
+                        <dt class="settlement-list__list--item1">キャスト報酬（総額）</dt>
+                        <dd class="settlement-list__list--item2">{{(ctrl.settlement.remuneration * ctrl.settlement.count) + ctrl.settlement.addFeeTotal | number}}円</dd>
+                    </dl>
+                    <dl class="settlement-list__list">
+                        <dt class="settlement-list__list--item1">システム利用料（総額）</dt>
+                        <dd class="settlement-list__list--item2">{{ctrl.settlement.matchingCommissionCost * (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount) + ctrl.settlement.overMatchingCommissionCost | number}}円</dd>
+                    </dl>
+                    <dl class="settlement-list__list">
+                        <dt class="settlement-list__list--item1">消費税</dt>
+                        <dd class="settlement-list__list--item2">{{ctrl.settlement.consumptionTaxCost | number}}円</dd>
+                    </dl>
+                    <dl class="settlement-list__list">
+                        <dt class="settlement-list__list--item1__total">合計金額</dt>
+                        <dd class="settlement-list__list--item2__total">{{ctrl.settlement.invoiceAmount | number}}円</dd>
+                    </dl>
+                    <dl class="settlement-list__list" ng-if ="ctrl.job.clientPaymentType == 1 &amp;&amp; ctrl.job.clientAccountType == 1 &amp;&amp; ctrl.settlement.invoiceAmount != 0;">
+                        <dt class="settlement-list__list--item1">対応クレジットカード</dt>
+                        <dd class="settlement-list__list--item2__credit creditcard">
+                            <img src="/images/client/Credit_Card/credit-card_visa_2x.png" alt="" />
+                            <img src="/images/client/Credit_Card/credit-card_master_2x.png" alt="" />
+                            <img src="/images/client/Credit_Card/credit-card_jcb_2x.png" alt="" />
+                            <img src="/images/client/Credit_Card/credit-card_ameexp_2x.png" alt="" />
+                            <img src="/images/client/Credit_Card/credit-card_diners_2x.png" alt="" />
+                        </dd>
+                    </dl>
+                    <dl class="settlement-list__list" ng-if ="!(ctrl.job.clientPaymentType == 1 &amp;&amp; ctrl.job.clientAccountType == 1) || ctrl.settlement.invoiceAmount == 0;">
+                        <dt class="settlement-list__list--item1">請求書発行</dt>
+                        <dd class="settlement-list__list--item2__credit mf-kessai">
+                            <img src="/images/client/Credit_Card/logo_mf_kessai_36.png" alt="" />
+                        </dd>
+                    </dl>
+                    <p class="settlement-list__text">法人の方は、お支払い手続きに「請求書発行（月末締め翌月払い）」と「カード決済」をご利用いただけます。ご希望者に応じてアカウント情報編集から決済方法を選択してください。</p>
+                    <a th:href="@{/client/edit}" class="settlement-list__edit" target="_blank">アカウント情報を編集する</a>
+                </div>
+            </div>
+        </div>
+        <div class="modal_bottom_offer modal_bottom_offer--w100">
+            <div class="increase-btn">
+                <a href="javascript:void(0);" class="increase-btn__cancel" ng-click="ctrl.dismiss()">キャンセル</a>
+                <a href="javascript:void(0);" class="increase-btn__input-next" ng-if ="ctrl.job.clientPaymentType == 1 &amp;&amp; ctrl.job.clientAccountType == 1 &amp;&amp; ctrl.settlement.invoiceAmount != 0;" ng-click="ctrl.openJobSettlementInputModal()">カード情報入力</a>
+                <a href="javascript:void(0);" class="increase-btn__input-next" ng-if ="!(ctrl.job.clientPaymentType == 1 &amp;&amp; ctrl.job.clientAccountType == 1) || ctrl.settlement.invoiceAmount == 0;" ng-click="ctrl.openJobSettlementConfirmModal()">決済を確定する</a>
+            </div>
+        </div>
+    </script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

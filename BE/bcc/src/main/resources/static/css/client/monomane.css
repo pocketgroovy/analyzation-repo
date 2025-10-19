@@ -1,0 +1,1044 @@
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+html, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, font, img, ins, kbd, q, s, samp,
+small, strike, sub, sup, tt, var,
+dl, dt, dd, ol, ul, li,
+fieldset, form, legend, caption,
+tbody, tfoot, thead, table, label, tr, th, td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: normal;
+  outline: 0;
+  vertical-align: baseline;
+  list-style: none;
+  font-family: 'Noto Sans JP','ヒラギノ角ゴシック','Hiragino Sans','Hiragino Kaku Gothic ProN','ヒラギノ角ゴ ProN W3','メイリオ', Meiryo,'Meiryo UI',YuGothic,'Yu Gothic','Yu Gothic UI',sans-serif;
+  font-weight: 300; }
+
+* {
+  box-sizing: border-box; }
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; }
+/* iOSでのデフォルトスタイルをリセット */
+input[type="submit"],
+input[type="button"] {
+  border-radius: 0;
+  -webkit-box-sizing: content-box;
+  -webkit-appearance: button;
+  appearance: button;
+  border: none;
+  box-sizing: border-box;
+  cursor: pointer; }
+input[type="submit"]::-webkit-search-decoration,
+input[type="button"]::-webkit-search-decoration {
+  display: none; }
+input[type="submit"]::focus,
+input[type="button"]::focus {
+  outline-offset: -2px; }
+
+html {
+  font-size: 62.5%; }
+
+body {
+  margin: 0;
+  border: 0;
+  color: #333;
+  font-family: 'Noto Sans JP','ヒラギノ角ゴシック','Hiragino Sans','Hiragino Kaku Gothic ProN','ヒラギノ角ゴ ProN W3','メイリオ', Meiryo,'Meiryo UI',YuGothic,'Yu Gothic','Yu Gothic UI',sans-serif;
+  font-weight: 300;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  outline: 0;
+  overflow-x: hidden;
+  position: relative; }
+
+a {
+  color: inherit;
+  text-decoration: none; }
+  a:hover {
+    color: inherit;
+    text-decoration: none; }
+
+p:empty {display: none;}
+
+img {
+  max-width: 100%;
+  height: auto; }
+
+.monomane-popup {
+  width: 100%;
+  max-width: 320px;
+  position: fixed;
+  right: 10px; bottom: -110%;
+  padding: 3.8rem 1rem 1rem;
+  background-color: #fff;
+  box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.5);
+  color: #4a4a4a;
+  opacity: 0;
+  transition-property: opacity, bottom;
+  transition-duration: 1s;
+  text-align: center;
+  z-index: 567567; }
+  .monomane-popup.monomane-popup__on {
+    bottom: 10px;
+    opacity: 1; }
+  .monomane-popup__close {
+    position: absolute;
+    top: 5px; right: 5px;
+    width: 28px;
+    height: 28px;
+    background: url('/images/logouttop/monomane/icon_close_blue_black.png') no-repeat center/8px auto; }
+  .monomane-popup__h {
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    font-weight: bold; }
+  .monomane-popup__tel {
+    margin-bottom: 1rem;
+    line-height: 1; }
+    .monomane-popup__tel a {
+      color: #338750;
+      font-size: 2.4rem;
+      font-weight: bold; }
+      .monomane-popup__tel a:hover {
+        color: #338750;
+        opacity: .8; }
+  .monomane-popup__catch {
+    font-size: 1.4rem; }
+  .monomane-popup__text {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    font-size: 1.4rem;
+    border-top: 1px solid #ddd; }
+  .monomane-popup__bnr {
+    margin-top: 1rem; }
+    .monomane-popup__bnr a {
+      padding: 1.6rem;
+      background: url('/images/logouttop/monomane/icon_arrow_ltr_white.png') no-repeat right 16px center/8px auto;
+      background-color: #338750;
+      border-radius: 2px;
+      color: #fff;
+      display: block;
+      font-size: 1.8rem;
+      font-weight: bold;
+      line-height: 1; }
+      .monomane-popup__bnr a:hover { 
+        color: #fff;
+        opacity: .8; }
+
+.monomane-header {
+  width: 100%;
+  background-color: #338750;
+  position: fixed;
+  height: 64px;
+  z-index: 100;
+  top: 0; }
+  .monomane-header__inner {
+    max-width: 1440px;
+    height: 100%;
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0 auto; }
+  .monomane-header__logo {
+    width: 140px; }
+    .monomane-header__logo a {
+      display: block; }
+    .monomane-header__logo img {
+      vertical-align: top; }
+  .monomane-header__right {
+    display: flex;
+    align-items: center;
+    color: #fff; }
+  .monomane-header__contact {
+    margin-right: 2.4rem;
+    position: relative;
+    line-height: 1;
+    padding-left: 2.4rem; }
+    .monomane-header__contact:before {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 14px;
+      left: 0;
+      background: url("/images/logouttop/monomane/mail@2x.png") no-repeat center left/18px auto; }
+  .monomane-header__login {
+    width: 180px; }
+    .monomane-header__login a {
+      display: block;
+      text-align: center;
+      padding: 1rem;
+      border: 1px solid #fff; 
+      border-radius: 50px;}
+      .monomane-header__login a:hover {
+        background-color: #fff;
+        color: #338750; }
+    .monomane-header__login--slash {
+      margin: 0 .5rem; }
+
+.monomane-mv {
+  background: url("/images/logouttop/monomane/pcbg.png") no-repeat center/cover; 
+  margin-top: 6.4rem; }
+  .monomane-mv__inner {
+    max-width: 1440px;
+    background: url("/images/logouttop/monomane/mv_pc.png") no-repeat center bottom/contain;
+    margin: 0 auto;
+    padding: 4rem 1rem 9rem; }
+  .monomane-mv__text {
+    font-size: 2.4rem;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.67;
+    margin-bottom: 4rem;
+    color: #000; }
+  .monomane-mv__img {
+    max-width: 439px;
+    margin: 0 auto 4rem; }
+  .monomane-mv__flex {
+    display: flex;
+    justify-content: center; }
+  .monomane-mv__box {
+    border-radius: 18px;
+    padding: 5.4rem 3.2rem 2.1rem;
+    width: 260px;
+    color: #338750;
+    text-align: center;
+    font-size: 2.4rem;
+    font-weight: bold;
+    line-height: 1.25; }
+    .monomane-mv__box + .monomane-mv__box {
+      margin-left: 1rem; }
+    .monomane-mv__box--zoom {
+      background: #fff url("/images/logouttop/monomane/icon_01@2x.png") no-repeat center top 2.3rem / 26px auto; }
+    .monomane-mv__box--tel {
+      background: #fff url("/images/logouttop/monomane/icon_02@2x.png") no-repeat center top 2rem / 24px auto; }
+    .monomane-mv__box--register {
+      background: #fff url("/images/logouttop/monomane/icon_03@2x.png") no-repeat center top 2rem / 46px auto; }
+    .monomane-mv__box__top {
+      font-size: 1.8rem;
+      font-weight: bold; }
+
+.monomane-menu {
+  max-width: 1120px;
+  margin: 0 auto; }
+  .monomane-menu__inner {
+    display: flex;
+    justify-content: center; }
+  .monomane-menu__list {
+    width: 373px; }
+    .monomane-menu__list a {
+      display: block;
+      text-align: center;
+      padding: 2.3rem;
+      font-size: 1.8rem;
+      color: #000; }
+    .monomane-menu__list a:hover {
+      background-color: #338750;
+      color: #fff; }
+      .monomane-menu__list a:hover span {
+        background: url("/images/logouttop/monomane/arrow-down_w@2x.png") no-repeat center right / 20px auto; }
+    .monomane-menu__list span {
+      background: url("/images/logouttop/monomane/arrow-down_b@2x.png") no-repeat center right / 20px auto;
+      padding-right: 3.1rem;
+      font-weight: bold; }
+
+.monomane-pro {
+  max-width: 1120px;
+  margin: 6.2rem auto 11.6rem; }
+  .monomane-pro__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10.6rem;
+    position: relative;
+    line-height: 1.25;
+    color: #000; }
+    .monomane-pro__h:before {
+      content: '';
+      position: absolute;
+      bottom: -55px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #338750; }
+    .monomane-pro__h__small {
+      font-size: 2.4rem;
+      font-weight: bold; }
+    .monomane-pro__h__green {
+      color: #338750;
+      font-weight: bold; }
+  .monomane-pro__title {
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1.4rem; }
+  .monomane-pro__text {
+    font-size: 1.8rem;
+    text-align: center;
+    line-height: 1.33;
+    margin-bottom: 7.2rem; }
+  .monomane-pro__inner {
+    display: flex;
+    justify-content: space-between; }
+  .monomane-pro__list {
+    width: 140px;
+    text-align: center; }
+    .monomane-pro__list__pic {
+      display: inline-block;
+      height: 120px;
+      margin-bottom: 3.2rem; }
+      .monomane-pro__list__pic img {
+        height: 100%; }
+    .monomane-pro__list__text {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #000;
+      text-align: center; }
+
+.monomane-cast {
+  background-color: #eff5f1;
+  padding: 9rem 0 7rem; }
+  .monomane-cast__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10.3rem;
+    position: relative;
+    line-height: 1.25;
+    color: #000; }
+    .monomane-cast__h:before {
+      content: '';
+      position: absolute;
+      bottom: -30px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #338750; }
+    .monomane-cast__h__small {
+      font-size: 2.4rem;
+      font-weight: bold; }
+    .monomane-cast__h__green {
+      color: #338750;
+      font-weight: bold; }
+    .monomane-cast__h__ex {
+      font-size: 1.2rem; }
+
+.monomane-castlist {
+  max-width: 948px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; }
+  .monomane-castlist__box {
+    display: flex;
+    flex-direction: column;
+    width: 213px;
+    margin: 0 1.2rem 2.4rem;
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1); }
+  .monomane-castlist__inner {
+    padding: 2rem 2rem 3.2rem;
+    font-size: 1.4rem;
+    color: #333; }
+  .monomane-castlist__name {
+    font-weight: bold;
+    margin-bottom: 1.2rem;
+    text-align: center; }
+  .monomane-castlist__text {
+    line-height: 1.43; }
+
+.monomane-contact-link {
+  background-color: #338750; }
+  .monomane-contact-link__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff; }
+  .monomane-contact-link__title {
+    font-size: 3rem;
+    font-weight: bold;
+    margin-bottom: 2.4rem;
+    line-height: 1; }
+  .monomane-contact-link__text {
+    font-size: 2.2rem;
+    font-weight: bold; }
+  .monomane-contact-link__btn {
+    background-color: #fff;
+    width: 373px;
+    border-radius: 8px; }
+    .monomane-contact-link__btn a {
+      display: block;
+      width: 100%;
+      color: #338750;
+      font-size: 2.2rem;
+      font-weight: bold;
+      text-align: center;
+      padding: 3.3rem; }
+      .monomane-contact-link__btn a:hover {
+        color: #338750;
+        opacity: .8; }
+
+.monomane-feature {
+  padding-top: 10rem; }
+  .monomane-feature__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 7.5rem;
+    position: relative; }
+    .monomane-feature__h:before {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #338750; }
+  .monomane-feature__text {
+    font-size: 2.4rem;
+    font-weight: bold;
+    color: #000;
+    margin-bottom: 8rem;
+    text-align: center; }
+  .monomane-feature__box {
+    display: flex;justify-content: space-between;
+    max-width: 1120px;
+    margin: 0 auto 7rem; }
+  .monomane-feature__img {
+    order: 1; }
+  .monomane-feature__explanation {
+    width: 540px;
+    order: 2; }
+   .monomane-feature__box:nth-child(odd) .monomane-feature__explanation {
+      order: 0; }
+    .monomane-feature__explanation__number {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 2.4rem;
+      background-color: #338750;
+      color: #fff;
+      border-radius: 50% 50% 0 50%;
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1;
+      padding: 1.5rem 0; }
+      .monomane-feature__explanation__number__num {
+        font-size: 2.1rem;
+        font-weight: bold; }
+    .monomane-feature__explanation__title {
+      color: #338750;
+      font-size: 2.2rem;
+      font-weight: bold;
+      margin-bottom: 2.4rem; }
+    .monomane-feature__explanation__text {
+      font-size: 1.8rem;
+      line-height: 1.67; }
+
+.monomane-price {
+  background-color: #f3f3f3;
+  padding: 9.6rem 0 11.6rem; }
+  .monomane-price__inner {
+    max-width: 1120px;
+    margin: 0 auto; }
+  .monomane-price__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 7.5rem;
+    position: relative; }
+    .monomane-price__h:before {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #338750; }
+  .monomane-price__top-text {
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1.4rem; }
+  .monomane-price__bottom-text {
+    font-size: 1.8rem;
+    text-align: center;
+    line-height: 1.33;
+    margin-bottom: 7.7rem; }
+  .monomane-price__green {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #338750;
+    margin-bottom: 3rem; }
+  .monomane-price__pic {
+    max-width: 880px;
+    margin: 0 auto 5.8rem; }
+  .monomane-price__note {
+    background-color: #fff;
+    padding: 2.4rem 3.3rem;
+    font-size: 1.8rem; }
+    .monomane-price__note__title {
+      font-weight: bold;
+      margin-bottom: .5rem; }
+    .monomane-price__note__text {
+      position: relative;
+      margin: 0 0 .5rem 1.8rem; }
+      .monomane-price__note__text:before {
+        content: "・";
+        position: absolute;
+        left: -1.8rem; }
+
+.monomane-table {
+  width: 100%; }
+  .monomane-table + .monomane-table {
+    margin: 1rem 0 5.8rem; }
+  .monomane-table__title {
+    background-color: #d8d8d8;
+    font-size: 1.8rem;
+    font-weight: bold;
+    text-align: center;
+    padding: 1rem; }
+  .monomane-table__wrap {
+    display: flex; }
+  .monomane-table__sub-title {
+    width: 43%;
+    background-color: #eff5f1;
+    border: 1px solid #ddd;
+    font-size: 1.8rem;
+    padding: 3rem 1rem 3rem 2rem; }
+  .monomane-table__price {
+    width: 57%;
+    border: 1px solid #ddd;
+    border-left: none;
+    font-size: 1.8rem;
+    font-weight: bold;
+    padding: 3rem 1rem 3rem 4.5rem;
+    background-color: #fff; }
+
+.monomane-table2 {
+  max-width: 1120px;
+  margin: 0 auto 5.8rem;
+  border: 1px solid #ddd;
+  border-collapse: collapse; }
+  .monomane-table2__w300 {
+    width: 300px; }
+  .monomane-table2__w520 {
+    width: 520px; }
+  .monomane-table2__textcenter {
+    text-align: center;
+    font-size: 1.4rem; }
+    .monomane-table2__textcenter span {
+      font-size: 2.4rem;
+      font-weight: bold; }
+  .monomane-table2 tr + tr {
+    border-top: 1px solid #dbdbdb; }
+  .monomane-table2 th {
+    padding: 1.1rem;
+    background-color: #d8d8d8;
+    font-size: 1.8rem;
+    font-weight: bold;
+    vertical-align: middle; }
+  .monomane-table2 td {
+    padding: 1.4rem;
+    font-size: 1.8rem;
+    background-color: #fff;
+    vertical-align: middle; }
+  .monomane-table2 th + th,
+  .monomane-table2 th + td,
+  .monomane-table2 td + td {border-left: 1px solid #dbdbdb; }
+
+.monomane-guide {
+  padding: 7.8rem 0 10.3rem; }
+  .monomane-guide__h {
+    font-size: 3.8rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 7.5rem;
+    position: relative; }
+    .monomane-guide__h:before {
+      content: '';
+      position: absolute;
+      bottom: -24px;
+      left: calc(50% - 50px);
+      width: 100px;
+      height: 4px;
+      background: #338750; }
+
+.monomane-guidelist {
+  background-color: #fff;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem; }
+  .monomane-guidelist__item {
+    margin-bottom: 2rem; }
+  .monomane-guidelist__h {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #666;
+    border-left: 3px solid #338750;
+    padding-left: 1.7rem;
+    margin-bottom: 2rem; }
+  .monomane-guidelist__img {
+    max-width: 903px;
+    margin: 0 auto 2.6rem; }
+  .monomane-guidelist__link {
+    text-align: right; }
+    .monomane-guidelist__link a {
+      padding-left: 1.4rem;
+      background: url('/images/logouttop/monomane/icon_more_green.png') no-repeat left top 5px;
+      display: inline-block;
+      color: #338750;
+      font-size: 1.2rem; }
+      .monomane-guidelist__link a:hover {
+        opacity: .7;
+        color: #338750; }
+    .monomane-guidelist__catch {
+      font-size: 1.6rem;
+      font-weight: bold;
+      margin-bottom: 1.8rem; }
+    .monomane-guidelist__text {
+      font-size: 1.6rem;
+      line-height: 1.5; }
+
+.monomane-settlemenu {
+  margin: 2rem 0;
+  display: flex; }
+  .monomane-settlemenu__item {
+    border: 1px solid #cad2d2;
+    padding: 1.7rem 2.8rem;
+    width: 50%; }
+    .monomane-settlemenu__item + .monomane-settlemenu__item {
+      border-left: none; }
+  .monomane-settlemenu__h {
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 1.2rem; }
+  .monomane-settlemenu__text {
+    font-size: 1.2rem;
+    margin-bottom: 1.2rem; }
+  .monomane-settlemenu__img--top {
+    margin-top: 2rem; }
+
+.monomane-guide__bnr a {
+  display: block;
+  width: 300px;
+  margin: 0 auto;
+  padding: 1.3rem;
+  background: #338750 url("/images/logouttop/chevron right.png") no-repeat right 30px center/auto 10px;
+  color: #fff;
+  text-align: center;
+  border-radius: 25px; }
+  .monomane-guide__bnr a:hover {
+    color: #fff;
+    opacity: .8; }
+
+.monomane-cloudcasting {
+  background-color: #f6f4f4; }
+  .monomane-cloudcasting__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 4rem 0 3.2rem; }
+  .monomane-cloudcasting__title {
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 4rem; }
+  .monomane-cloudcasting__h {
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 1rem; }
+  .monomane-cloudcasting__top {
+    display: flex;
+    align-items: center;
+    padding: 3.5rem 0 4rem; }
+    .monomane-cloudcasting__top__pic {
+      width: 180px;
+      margin: 0 6rem 0 2rem; }
+    .monomane-cloudcasting__top__text {
+      font-size: 1.2rem;
+      line-height: 1.67; }
+  .monomane-cloudcasting__bottom {
+    margin: 1.8rem 2rem;
+    font-size: 1.2rem;
+    line-height: 1.67; }
+  .monomane-cloudcasting__box {
+    display: flex;
+    justify-content: space-between; }
+  .monomane-cloudcasting__list {
+    width: calc((100% / 3) - .8rem);
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 2rem; }
+    .monomane-cloudcasting__list__title {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-bottom: 1rem; }
+    .monomane-cloudcasting__list__text {
+      font-size: 1.2rem;
+      line-height: 1.67; }
+
+.monomane-footer {
+  background-color: #333;
+  padding: 2.6rem 0 .9rem; }
+  .monomane-footer__link-wrap {
+    display: flex;
+    justify-content: center;
+    color: #fff;
+    margin-bottom: 2.1rem; }
+    .monomane-footer__link-wrap__link {
+      line-height: 1;
+      border-right: 1px solid #fff;
+      margin-right: 1rem;
+      padding-right: 1rem; }
+      .monomane-footer__link-wrap__link:last-child {
+        border-right: none;
+        margin-right: 0;
+        padding-right: 0; }
+  .monomane-footer__logo {
+    width: 180px;
+    margin: 0 auto .4rem; }
+  .monomane-footer small {
+    display: block;
+    font-size: 1rem;
+    text-align: center;
+    color: #fff; }
+
+.monomane-gototop {
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 50%;
+  background: #fff url("/images/logouttop/monomane/icon_pagetop@2x.png") no-repeat center/2rem auto;
+  opacity: 1;
+  position: fixed;
+  transition-property: opacity, pointer-events;
+  transition-duration: 0.4s;
+  bottom: 2.2rem;
+  right: 2.2rem;
+  z-index: 100;
+  box-shadow: 0 2px 7px rgb(0 0 0 / 10%); }
+  .monomane-gototop.hidden {
+    opacity: 0;
+    pointer-events: none; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .monomane-header__contact {
+    width: 34px;
+    padding-left: 0;
+    margin-right: 2rem; }
+    .monomane-header__contact:before {
+      background: none; }
+    .monomane-header__contact a {
+      display: block; }
+  .monomane-header__login {
+    width: 95px; }
+    .monomane-header__login a {
+      padding: .8rem .5rem;
+      border-radius: 15px;
+      line-height: 1.1; }
+
+  .monomane-mv {
+    margin-top: 64px;
+    background: url("/images/logouttop/monomane/spbg@2x.png") no-repeat center/cover; }
+    .monomane-mv__inner {
+      display: block;
+      padding: 4.2rem 1rem;
+      background: none; }
+    .monomane-mv__text {
+      font-size: 1.7rem;
+      margin-bottom: 2.4rem; }
+    .monomane-mv__img {
+      width: 220px;
+      margin: 0 auto 2.4rem; }
+    .monomane-mv__bottom-img {
+      width: 100%; }
+      .monomane-mv__bottom-img img {
+        vertical-align:top; }
+
+    .monomane-mv__box {
+      padding: 3rem .5rem 1rem;
+      font-size: 1.3rem; }
+      .monomane-mv__box__top {
+        font-size: 1rem; }
+      .monomane-mv__box--zoom,
+      .monomane-mv__box--tel,
+      .monomane-mv__box--register {
+        background-size: auto 16px;
+        background-position: center top 1rem; }
+
+  .monomane-menu__list a {
+    font-size: 1.4rem;
+    padding: 3rem .5rem; }
+  .monomane-menu__list span {
+    background-size: 14px auto;
+    padding-right: 2rem; }
+
+  .monomane-pro {
+    padding: 0 1.2rem;
+    margin: 3.2rem 0 5rem; }
+    .monomane-pro__h {
+      font-size: 2.5rem;
+      margin-bottom: 6.4rem; }
+      .monomane-pro__h:before {
+        width: 66px;
+        bottom: -32px;
+        height: 2px;
+        left: calc(50% - 33px); }
+      .monomane-pro__h__small {
+        font-size: 1.8rem; }
+    .monomane-pro__title {
+      font-size: 1.8rem;
+      margin-bottom: 1rem; }
+    .monomane-pro__text {
+      font-size: 1.4rem;
+      margin-bottom: 4.4rem; }
+    .monomane-pro__inner {
+      max-width: 448px;
+      margin: 0 auto;
+      align-items: flex-start; }
+
+  .monomane-cast {
+    padding: 5rem 0 4rem; }
+    .monomane-cast__h {
+      font-size: 2.5rem;
+      margin-bottom: 6.4rem; }
+      .monomane-cast__h:before {
+        width: 66px;
+        bottom: -32px;
+        height: 2px;
+        left: calc(50% - 33px); }
+      .monomane-cast__h__small {
+        font-size: 1.8rem; }
+  
+  .monomane-castlist__box {
+    width: calc(50% - 2.4rem); }
+  .monomane-castlist__img img {
+    width: 100%; }
+
+  .monomane-contact-link__inner {
+    padding: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center; }
+  .monomane-contact-link__title {
+    font-size: 2.2rem;
+    text-align: center;
+    line-height: 1.5; }
+  .monomane-contact-link__text {
+    font-size: 1.8rem;
+    text-align: center;
+    margin-bottom: 2.5rem; }
+  .monomane-contact-link__btn {
+    width: 250px;
+    margin: 0 auto; }
+  .monomane-contact-link__btn a {
+    font-size: 1.8rem;
+    padding: 1.8rem; }
+    .monomane-contact-link__btn__top {
+      font-size: 1.8rem; }
+
+  .monomane-feature  {
+    padding-top: 4.7rem; }
+    .monomane-feature__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem; }
+      .monomane-feature__h:before {
+        width: 66px;
+        bottom: -15px;
+        height: 2px;
+        left: calc(50% - 33px); }
+    .monomane-feature__text {
+      font-size: 2.2rem;
+      margin-bottom: 4.7rem;
+      padding: 0 1.2rem; }
+    .monomane-feature__box {
+      max-width: 520px;
+      flex-wrap: wrap;
+      padding: 0 1.2rem;
+      margin: 0 auto 4.2rem; }
+      .monomane-feature__box .monomane-feature__explanation {
+        order: 0; }
+    .monomane-feature__explanation__number {
+      width: 50px;
+      height: 50px;
+      padding: 1.4rem 0;
+      margin-bottom: 1.6rem;
+      font-size: 1.3rem; }
+      .monomane-feature__explanation__number__num {
+        font-size: 1.5rem; }
+    .monomane-feature__explanation__title {
+      font-size: 1.8rem;
+      margin-bottom: 1.6rem; }
+    .monomane-feature__explanation__text {
+      font-size: 1.4rem;
+      margin-bottom: 1.3rem; }
+
+  .monomane-price {
+    padding: 5rem 0 4rem; }
+    .monomane-price__inner {
+      padding: 0 1.2rem; }
+    .monomane-price__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem; }
+      .monomane-price__h:before {
+        width: 66px;
+        bottom: -15px;
+        height: 2px;
+        left: calc(50% - 33px); }
+    .monomane-price__top-text {
+      font-size: 1.8rem;
+      margin-bottom: 1rem; }
+    .monomane-price__bottom-text {
+      font-size: 1.4rem;
+      margin-bottom: 4.2rem; }
+    .monomane-price__green {
+      font-size: 1.8rem;
+      text-align: center;
+      margin-bottom: 2rem; }
+    .monomane-price__pic {
+      max-width: 500px; }
+    .monomane-price__note {
+      padding: 1.5rem;
+      font-size: 1.4rem; }
+
+  .monomane-table__title {
+    font-size: 1.2rem;
+    padding: .5rem; }
+  .monomane-table__wrap {
+    display: block; }
+    .monomane-table__sub-title {
+      width: 100%;
+      font-size: 1.2rem;
+      padding: 2rem 1rem;
+      text-align: center; }
+    .monomane-table__price {
+      width: 100%;
+      font-size: 1.2rem;
+      padding: 2rem 1rem;
+      text-align: center;
+      border-left: 1px solid #ddd;
+      border-top: none; }
+    .monomane-table__text {
+      background-color: #fff;
+      padding: 1rem;
+      font-size: 1.2rem;
+      text-align: center;
+      border: 1px solid #ddd; }
+      .monomane-table__text span {
+        font-size: 2rem;
+        font-weight: bold; }
+      .monomane-table + .monomane-table {
+        margin: 2.4rem 0 4rem; }
+
+  .monomane-guide {
+    padding: 4.2rem 0 6rem; }
+    .monomane-guide__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem; }
+      .monomane-guide__h:before {
+        width: 66px;
+        bottom: -15px;
+        height: 2px;
+        left: calc(50% - 33px); }
+
+  .monomane-guidelist {
+    padding: 1.9rem 1.3rem 2.1rem; }
+    .monomane-guidelist__h {
+      font-size: 1.4rem;
+      margin-bottom: 1.2rem; }
+    .monomane-guidelist__item {
+      margin-bottom: 3.2rem; }
+    .monomane-guidelist__link {
+      line-height: 1; }
+      .monomane-guidelist__link + .monomane-guidelist__link {
+        margin-top: 1rem; }
+      .monomane-guidelist__link a {
+        font-size: 1.2rem;
+        background-position: left top 2px; }
+    .monomane-guidelist__img {
+      max-width: 288px;
+      margin: 3rem auto; }
+    .monomane-guidelist__catch {
+      font-size: 1.2rem;
+      margin-bottom: .5rem; }
+    .monomane-guidelist__text {
+      font-size: 1.2rem;
+      margin-bottom: 1.6rem; }
+  .monomane-settlemenu {
+    flex-wrap: wrap;
+    margin: 1rem 0; }
+    .monomane-settlemenu__item {
+      width: 100%;
+      padding: 1.3rem 1.8rem; }
+      .monomane-settlemenu__item + .monomane-settlemenu__item {
+        border-top: none;
+        border-left: 1px solid #cad2d2; }
+    .monomane-settlemenu__h {
+      font-size: 1.4rem;
+      margin-bottom: .8rem; }
+    .monomane-settlemenu__text {
+      font-size: 1.2rem; }
+  .monomane-guide__bnr {
+    font-size: 1.4rem; }
+    .monomane-guide__bnr a {
+      width: 320px; }
+
+  .monomane-flow {
+    padding: 6rem 1.2rem 5.2rem; }
+    .monomane-flow__h {
+      font-size: 2.5rem;
+      margin-bottom: 5rem; }
+      .monomane-flow__h:before {
+        width: 66px;
+        bottom: -15px;
+        height: 2px;
+        left: calc(50% - 33px); }
+
+  .monomane-cloudcasting__inner {
+    padding: 5.2rem 1.2rem 3rem; }
+  .monomane-cloudcasting__title {
+    margin-bottom: 3.1rem; }
+  .monomane-cloudcasting__h {
+    padding-bottom: .7rem; }
+  .monomane-cloudcasting__top {
+    padding: 2.4rem 0 4.1rem;
+    display: block; }
+    .monomane-cloudcasting__top__pic {
+      margin: 0 auto 2.4rem; }
+  .monomane-cloudcasting__bottom {
+    margin: 2rem 0; }
+  .monomane-cloudcasting__box {
+    flex-wrap: wrap; }
+  .monomane-cloudcasting__list {
+    width: 100%;
+    padding: 1.2rem; }
+    .monomane-cloudcasting__list + .monomane-cloudcasting__list {
+      border-top: none; }
+    .monomane-cloudcasting__list__title {
+      margin-bottom: .5rem; }
+
+  .monomane-footer {
+    padding: 1.7rem 0 .8rem; }
+    .monomane-footer__link-wrap {
+      flex-wrap: wrap;
+      margin-bottom: 1rem; }
+      .monomane-footer__link-wrap__link {
+        margin-bottom: 1rem;
+        font-size: 1.2rem; }
+
+}

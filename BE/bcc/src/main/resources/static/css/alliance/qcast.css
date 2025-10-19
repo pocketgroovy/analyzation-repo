@@ -1,0 +1,922 @@
+* {
+  box-sizing: border-box;
+  font-family: HiraginoSans-W6;
+  font-size: 14px;
+  margin: 0;
+  padding: 0;
+}
+li {
+  list-style-type: none;
+}
+a {
+  text-decoration: none;
+}
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+:root {
+  font-size: 10px;
+  --primary-color: #e85f3c;
+  --second-color: #ee774f;
+  --primary-background: #fbe2d7;
+}
+
+h1.title {
+  margin: 0 0 24px;
+  font-size: 38px;
+  text-align: center;
+  position: relative;
+}
+
+h1.title::before {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 4px;
+  background-color: var(--primary-color);
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: -24px;
+}
+
+h2.sub-title {
+  font-size: 22px;
+  text-align: center;
+  color: #333;
+}
+header .send-mail a,
+.guide-content__text,
+.qcast-live__box__genre,
+.qcast-feature__explanation__text,
+.qcast-feature__explanation__text-note,
+.qcast-flow__item-text,
+.using-fee_note__text,
+.phone-guide p,
+.cloudcasting-guide__top__text,
+.cloudcasting-guide__bottom,
+.cloudcasting-guide__list__text,
+.qcast-feature__text,
+.gcast-footer__purple__list__item a,
+.gcast-footer__purple__copyright {
+  font-family: HiraginoSans-W3;
+}
+header {
+  height: 64px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .logo-Qcasting_small {
+  margin-left: 21.5px;
+}
+header .send-mail {
+  display: flex;
+  align-items: center;
+}
+header .send-mail a {
+  font-size: 12px;
+  color: var(--primary-color);
+  margin-left: 5px;
+}
+header .btn-send-mail {
+  display: flex;
+  align-items: center;
+}
+header .btn-register {
+  width: 180px;
+  height: 44px;
+  border-radius: 6px;
+  border: solid 1px #f57176;
+  background: white;
+  color: var(--primary-color);
+  font-weight: bold;
+  margin: 0 25px 0 30px;
+  cursor: pointer;
+}
+header .btn-register:hover {
+  background: var(--primary-color);
+  color: white;
+}
+.Qcasting-banner {
+  background-image: url("/images/alliance/qcast/rectangle.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  text-align: center;
+  padding: 2.7rem 1rem 4.7rem;
+}
+
+/*css menu bar*/
+.qcast-menu {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.qcast-menu__inner {
+  display: flex;
+  justify-content: center;
+}
+.qcast-menu__list {
+  width: 373px;
+}
+.qcast-menu__list a {
+  display: block;
+  text-align: center;
+  padding: 2.3rem;
+  color: #000;
+  text-decoration: none;
+  word-break: keep-all;
+}
+.qcast-menu__list a:hover {
+  background-color: var(--second-color);
+  color: #fff;
+}
+.qcast-menu__list a:hover span {
+  background: url("/images/alliance/qcast/icons/arrow-down_w@2x.png") no-repeat center right /
+    20px auto;
+  color: #fff;
+}
+.qcast-menu__list span {
+  background: url("/images/alliance/qcast/icons/arrow-down-simple-line-icons.png") no-repeat
+    center right / 20px auto;
+  padding-right: 3.1rem;
+  font-weight: bold;
+  font-size: 1.8rem;
+}
+/*css guide*/
+.guide {
+  text-align: center;
+}
+.guide__inner {
+  max-width: 1120px;
+  margin: auto;
+  padding: 4rem 1rem 5rem;
+}
+.guide--content {
+  padding-top: 4rem;
+}
+.guide-content__text {
+  margin-bottom: 5rem;
+  font-size: 1.8rem;
+  line-height: 1.56;
+  color: #333;
+}
+.guide-content__point {
+  display: flex;
+  flex-wrap: wrap;
+  margin-top: 4rem;
+  justify-content: space-evenly;
+}
+.guide-content__point__img {
+  margin-bottom: 2.4rem;
+}
+.guide-content__point__img img {
+  vertical-align: middle;
+  object-fit: contain;
+  width: 100%;
+}
+/* css available functions*/
+.available-functions {
+  padding: 0rem 1rem 6.2rem;
+}
+
+.available-functions-group {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4rem;
+}
+
+.available-functions_item {
+  height: 180px;
+  width: 180px;
+  border-radius: 6px;
+  border: solid 3px var(--primary-color);
+  margin-right: 8px;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.available-functions_item p {
+  font-weight: bold;
+  line-height: 1.43;
+  text-align: center;
+  color: #666;
+  padding: 20px 0;
+}
+
+.available-functions_item .available-functions_item__title {
+  font-weight: bold;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: 3px;
+  text-align: center;
+  color: var(--primary-color);
+  padding-top: 18px;
+}
+/*css qcast live*/
+.qcast-live {
+  background-color: var(--primary-background);
+  padding: 7.4rem 1rem 8.5rem;
+  text-align: center;
+}
+.qcast-live__list {
+  max-width: 1152px;
+  margin: 5rem auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.qcast-live__box {
+  max-width: 213px;
+  background-color: #f7f7f7;
+  border-radius: 6px;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  padding-bottom: 2.4rem;
+  margin: 2.3rem;
+}
+.qcast-live__box__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  text-align: center;
+  font-size: 1.4rem;
+  color: #333;
+  margin-bottom: 1.2rem;
+  margin-top: 3rem;
+  padding: 0 1.5rem;
+  font-weight: bold;
+}
+.qcast-live__box__pic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 213px;
+  height: 213px;
+  border-radius: 6px 6px 0 0;
+  overflow: hidden;
+}
+.qcast-live__box__pic:hover img {
+  transform: scale(1.1);
+}
+.qcast-live__box__pic img {
+  transition: 1s;
+  vertical-align: middle;
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+.qcast-live__box__genre {
+  padding: 0 1.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 1.4rem;
+  color: #333;
+  line-height: 1.43;
+  font-family: HiraginoSans-W3;
+}
+.qcast-client__home__search {
+  width: 373px;
+  height: 60px;
+  justify-content: center;
+  align-items: center;
+  margin: 0rem auto;
+  border-radius: 6px;
+  border: solid 1px var(--second-color);
+  background-color: #fff;
+  display: flex;
+}
+.qcast-client__home__search__title {
+  color: #666;
+  margin-bottom: 1.7rem;
+  font-weight: bold;
+}
+.qcast-client__home__search a {
+  margin: auto;
+}
+.qcast-client__home__search__text {
+  font-family: HiraginoSans-W6;
+  font-size: 2.2rem;
+  font-weight: bold;
+  text-align: center;
+  color: var(--primary-color);
+}
+/* css gcast feature*/
+.qcast-feature {
+  padding: 6.2rem 0 8.8rem 0;
+}
+.qcast-feature__text {
+  font-size: 3.8rem;
+  color: #000;
+  line-height: 1.37;
+  padding: 0 0 5.2rem 0;
+  text-align: center;
+}
+.qcast-feature__inner {
+  padding: 0 2rem;
+}
+.qcast-feature__box {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+.qcast-feature__box--01 {
+  margin-bottom: 3.8rem;
+}
+.qcast-feature__box--02 {
+  margin-bottom: 3.8rem;
+}
+.qcast-feature__box--03 {
+  margin-bottom: 3.8rem;
+}
+.qcast-feature__box--01 img {
+  width: 100%;
+  object-fit: contain;
+  padding-right: 4rem;
+}
+.qcast-feature__box--02 img {
+  width: 100%;
+  object-fit: contain;
+  padding-left: 4rem;
+}
+.qcast-feature__box--03 img {
+  width: 100%;
+  object-fit: contain;
+  padding-right: 4rem;
+}
+.qcast-feature__box--04 img {
+  width: 520px;
+  height: 260px;
+  object-fit: contain;
+  padding-left: 4rem;
+}
+.qcast-feature__explanation {
+  width: 560px;
+}
+.qcast-feature__box:nth-child(odd) .qcast-feature__explanation {
+  order: 0;
+}
+.qcast-feature__explanation__number {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 2.4rem;
+  color: #fff;
+  border-radius: 50% 50% 0 50%;
+  font-size: 1.8rem;
+  font-weight: bold;
+  text-align: center;
+  line-height: 1;
+  padding: 1.3rem 0;
+}
+.qcast-feature__explanation__number--01 {
+  background: var(--primary-color);
+}
+.qcast-feature__explanation__number--02 {
+  background: var(--primary-color);
+}
+.qcast-feature__explanation__number--03 {
+  background: var(--primary-color);
+}
+.qcast-feature__explanation__number--04 {
+  background: var(--primary-color);
+}
+.qcast-feature__explanation__title {
+  color: var(--primary-color);
+  font-size: 2.2rem;
+  font-weight: bold;
+  margin-bottom: 2.4rem;
+  line-height: 1.27;
+}
+.qcast-feature__explanation__text {
+  font-size: 1.8rem;
+  line-height: 1.67;
+  color: #333;
+}
+/*css login area*/
+.login-area {
+  background-color: var(--second-color);
+  text-align: center;
+}
+.login-area h1 {
+  font-size: 30px;
+  color: #fff;
+  padding: 43px 0 13px 0px;
+}
+.login-area button {
+  font-size: 22px;
+  color: var(--primary-color);
+  background-color: #fff;
+  border: none;
+  width: 373px;
+  height: 60px;
+  border-radius: 6px;
+  margin-bottom: 40px;
+  font-weight: bold;
+  cursor: pointer;
+}
+/* css gcast flow*/
+.qcast-flow {
+  padding: 6rem 1rem 3.8rem;
+  background-color: #f3f3f3;
+}
+.qcast-flow__inner {
+  max-width: 1120px;
+  margin: auto;
+}
+.qcast-flow__inner-content {
+  background-color: #fff;
+  padding: 6.1rem 5.6rem;
+  margin: 10rem 0 7.6rem;
+}
+.qcast-flow__item {
+  display: flex;
+}
+.qcast-flow__item-number {
+  font-size: 1.8rem;
+  color: #fff;
+  width: 38px;
+  height: 38px;
+  background-color: var(--primary-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qcast-flow__item-title {
+  padding-left: 1.95rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  font-size: 1.8rem;
+  color: #333;
+  width: 100%;
+  background-color: var(--primary-background);
+}
+.qcast-flow__item-text {
+  font-size: 1.8rem;
+  line-height: 1.33;
+  color: #333;
+  padding: 1rem 0 3rem 5.6rem;
+}
+.using-fee_note {
+  text-align: left;
+  border-radius: 8px;
+  background-color: #fff;
+  padding: 1.5rem 2rem 4.4rem;
+}
+.using-fee_note__title {
+  font-weight: bold;
+  margin-bottom: 0.7rem;
+  font-size: 1.8rem;
+  color: #333;
+}
+.using-fee_note__text {
+  position: relative;
+  color: #333;
+  margin-left: 1.8rem;
+  padding-left: 2rem;
+  line-height: 1.71;
+  font-family: HiraginoSans-W3;
+}
+.using-fee_note__text:before {
+  content: "・";
+  position: absolute;
+  left: -0.8rem;
+}
+/*phone-guide*/
+.phone-guide {
+  padding: 11rem 1rem 6.6rem;
+  text-align: center;
+}
+
+.phone-guide p {
+  padding-top: 4.4rem;
+  font-size: 1.8rem;
+  color: #333;
+  line-height: 1.56;
+}
+
+.phone-guide .phone-guide_imagegroup {
+  margin-top: 29px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.phone-guide .phone-guide_imagegroup-1 {
+  margin-right: 10rem;
+  width: 300px;
+  height: 200px;
+}
+/*css cloudcasting-guide*/
+.cloudcasting-guide {
+  background-color: #f6f4f4;
+}
+
+.cloudcasting-guide__inner {
+  padding: 3rem 1rem 3.2rem;
+  margin: auto;
+  max-width: 1120px;
+}
+.cloudcasting-guide__h {
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 1rem;
+  color: #333;
+  font-weight: bold;
+}
+
+.cloudcasting-guide__title {
+  line-height: 1.29;
+  text-align: center;
+  margin-bottom: 4.6rem;
+  color: #333;
+  font-weight: bold;
+}
+
+.cloudcasting-guide__top {
+  display: flex;
+  align-items: center;
+  padding: 35px 0 40px;
+}
+
+.cloudcasting-guide__top__pic {
+  margin: 0 60px 0 20px;
+}
+
+.cloudcasting-guide__top__text {
+  font-size: 1.2rem;
+  line-height: 1.67;
+  color: #333;
+}
+
+.cloudcasting-guide__bottom {
+  margin: 18px 20px;
+  font-size: 1.2rem;
+  color: #333;
+  line-height: 1.67;
+}
+
+.cloudcasting-guide__box {
+  display: flex;
+  justify-content: space-between;
+}
+
+.cloudcasting-guide__list {
+  width: calc((100% / 3) - 0.8rem);
+  background-color: #fff;
+  border: 1px solid #ccc;
+  padding: 2rem;
+}
+
+.cloudcasting-guide__list__title {
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.cloudcasting-guide__list__text {
+  font-size: 1.2rem;
+  line-height: 1.67;
+  color: #333;
+}
+
+/*css footer*/
+.gcast-footer__purple li {
+  list-style-type: none;
+}
+
+.gcast-footer__purple {
+  padding: 26px 0 0 0;
+  background-color: #333;
+  color: #fff;
+  font-size: 10px;
+  text-align: center;
+  min-height: 100px;
+}
+
+.gcast-footer__purple__list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.gcast-footer__purple__list__item:first-child {
+  border-left: none;
+}
+
+.gcast-footer__purple__list__item {
+  padding: 0 0.5rem;
+  border-left: 1px solid #fff;
+}
+
+.gcast-footer__purple__list__item a {
+  color: #fff;
+  font-size: 12px;
+}
+
+.gcast-footer__purple img {
+  margin-top: 20px;
+}
+
+.gcast-footer__purple__copyright {
+  font-size: 10px;
+}
+
+.gcast-register {
+  background-color: #fff;
+  max-width: 120px;
+  max-height: 210px;
+  padding: 2rem;
+  border-radius: 6px;
+}
+.gcast-register__content {
+  background-color: var(--second-color);
+  color: #fff;
+  text-align: center;
+  padding: 1.5rem 0;
+  border-radius: 6px;
+  width: 80px;
+}
+.gcast-register__mail {
+  color: var(--second-color);
+  text-align: center;
+  padding: 1.5rem 0;
+  border-radius: 6px;
+  border: solid 1px var(--second-color);
+  width: 80px;
+  margin-top: 1rem;
+}
+.gcast-register__content p {
+  font-size: 1.1rem;
+  padding-top: 0.5rem;
+}
+.gcast-register__mail p {
+  font-size: 1.1rem;
+  padding-top: 0.5rem;
+}
+
+/*css button go to top page*/
+.btn-gcast-gototop {
+  display: block;
+  width: 6.4rem;
+  height: 6.4rem;
+  border-radius: 50%;
+  background: #fff url("/images/alliance/qcast/icons/arrow-down-top-page.png") no-repeat
+    center/2rem auto;
+  box-shadow: 0 0 10px rgb(0 0 0 / 12%);
+}
+.gcast-gototop {
+  height: 290px;
+  width: 120px;
+  bottom: 2.2rem;
+  right: 0;
+  z-index: 100;
+  position: fixed;
+  transition-duration: 0.4s;
+  transition-property: opacity, pointer-events;
+  opacity: 1;
+  display: flex;
+  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+}
+.gcast-gototop.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+@media screen and (min-width: 768px) {
+  .sp {
+    display: none;
+  }
+}
+@media screen and (max-width: 767px) {
+  .pc {
+    display: none !important;
+  }
+  h1.title {
+    color: #000;
+    font-size: 2.5rem;
+  }
+  h2.sub-title {
+    font-size: 1.7rem;
+  }
+  header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #fff;
+  }
+  header .logo-Qcasting_small {
+    margin-left: 2.3rem;
+  }
+  header .btn-register {
+    line-height: 1.09;
+    width: 120px;
+    margin: 0 3rem 0 1.5rem;
+  }
+  .Qcasting-banner {
+    display: flex;
+    margin-top: 6.4rem;
+    background-image: url("/images/alliance/qcast/rectangle1.png");
+  }
+  .Qcasting-banner img {
+    margin: auto;
+  }
+  .qcast-menu__list span {
+    font-size: 1.7rem;
+  }
+  .gcast-register {
+    position: fixed;
+    bottom: 0;
+    display: flex;
+    width: 100vw;
+    max-width: unset;
+    left: 0;
+    padding: 0;
+    height: 90px;
+  }
+  .btn-link {
+    width: 50%;
+  }
+  .gcast-register .btn-fixed-register {
+    width: 100%;
+    margin: 0;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+  }
+  .btn-fixed-register p {
+    font-family: HiraginoSans-W3;
+    font-size: 1.9rem;
+    margin-bottom: 0.8rem;
+  }
+  .qcast-menu__list a {
+    padding: 1rem 0;
+  }
+  .guide__inner {
+    padding-bottom: 2.6rem;
+  }
+  .guide--content {
+    padding-top: 5.3rem;
+  }
+  .guide-content__text {
+    margin-bottom: 7.8rem;
+    font-size: 1.4rem;
+  }
+  .guide-content__point__img img {
+    width: 200px;
+    height: 60px;
+  }
+  .available-functions {
+    padding-bottom: 6.8rem;
+  }
+  .qcast-live {
+    padding: 8.6rem 1rem 7.3rem;
+  }
+  .qcast-feature__text {
+    color: #000;
+    font-size: 2.5rem;
+  }
+  .qcast-feature__box--01 {
+    flex-wrap: wrap-reverse;
+    justify-content: center;
+  }
+  .qcast-feature__box--01 img {
+    padding-right: 0;
+    height: 262px;
+    padding-top: 6.8rem;
+  }
+  .qcast-feature__box--02 {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .qcast-feature__box--02 img {
+    padding-left: 0;
+    padding-top: 5rem;
+  }
+  .qcast-feature__box--03 {
+    flex-wrap: wrap-reverse;
+    justify-content: center;
+  }
+  .qcast-feature__box--03 img {
+    height: 260px;
+    padding-right: 0;
+    padding-top: 7rem;
+  }
+  .qcast-feature__box--04 {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .qcast-feature__box--04 img {
+    padding-left: 0;
+    height: 260px;
+    width: unset;
+  }
+  .qcast-flow__inner-content {
+    padding: 6.1rem 2rem;
+    margin: 7.1rem 2rem 6rem;
+  }
+  .qcast-flow__item-text {
+    padding-left: 4rem;
+  }
+  .phone-guide {
+    padding: 8.6rem 2rem 7.9rem;
+  }
+  .phone-guide p {
+    padding-top: 2rem;
+  }
+  .phone-guide_imagegroup {
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .phone-guide .phone-guide_imagegroup-1 {
+    margin-right: 0;
+    width: 300px;
+    height: 200px;
+    margin-bottom: 4rem;
+  }
+  .cloudcasting-guide__inner {
+    padding: 6.3rem 3rem 4.5rem;
+  }
+  .cloudcasting-guide__title {
+    line-height: normal;
+    margin-bottom: 3.6rem;
+  }
+  .cloudcasting-guide__top {
+    display: block;
+    padding: 3.6rem 0 6.2rem 0;
+  }
+  .cloudcasting-guide__top__pic {
+    margin: 0 0 3.7rem 0;
+    text-align: center;
+  }
+  .cloudcasting-guide__bottom {
+    margin: 3.7rem 0 3.8rem 0;
+  }
+  .cloudcasting-guide__box {
+    display: block;
+  }
+  .cloudcasting-guide__list {
+    width: 100%;
+    padding: 1.6rem;
+  }
+  .cloudcasting-guide__list__title {
+    margin-bottom: 0.5rem;
+  }
+  .gcast-gototop {
+    height: fit-content;
+    width: fit-content;
+    right: 1rem;
+    bottom: 10.3rem;
+  }
+  footer {
+    margin-bottom: 9rem;
+  }
+}
+@media screen and (max-width: 560px) {
+  .qcast-feature__explanation__title {
+    font-size: 2rem;
+  }
+  .qcast-feature__explanation__text {
+    font-size: 1.6rem;
+  }
+  header .btn-register {
+    height: 50px;
+    width: 80px;
+    font-size: 1.4rem;
+  }
+  .Qcasting-banner img {
+    width: 70%;
+    object-fit: contain;
+  }
+  .qcast-menu__inner {
+    display: block;
+  }
+  .qcast-menu__list {
+    width: 100%;
+  }
+  .qcast-client__home__search {
+    width: unset;
+  }
+  .qcast-flow__inner-content {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .qcast-flow__item-title {
+    padding-left: 0.5rem;
+    font-size: 1.4rem;
+  }
+  .qcast-flow__item-text,
+  .using-fee_note__text,
+  .using-fee_note__title,
+  .phone-guide p {
+    font-size: 1.4rem;
+  }
+  .login-area h1 {
+    font-size: 2.2rem;
+  }
+  .login-area button {
+    width: 80%;
+  }
+}

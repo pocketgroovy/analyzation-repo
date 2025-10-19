@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>トップ｜プロダクション機能</title>
+
+  <th:block th:include="enterprise/parts/css :: common"></th:block>
+  <link rel="stylesheet" href="/css/enterprise/style.css" />
+  <link rel="stylesheet" href="/css/enterprise/add.css" />
+
+  <th:block th:include="enterprise/parts/js :: base"></th:block>
+
+  <!--/* controller */-->
+  <script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+  <script th:src="@{/js/enterprise/controller/index-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+  <!--/* service */-->
+  <script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+</head>
+
+<body ng-controller="IndexController as ctrl" th:attr="ng-init='ctrl.init(\''+${count.agencyCode}+'\');'">
+<th:block th:include="enterprise/modal_tagedit :: tag_edit" />
+<div class="area-all">
+
+<th:block th:include="enterprise/parts/header :: header"></th:block>
+
+<div class="area-main">
+
+<h4>WIP</h4>
+
+</div><!-- .area-main -->
+
+
+  <!--/* sidemenu */-->
+  <th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+  <!--/* footer */-->
+  <th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+</div><!-- .area-all -->
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

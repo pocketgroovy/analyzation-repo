@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="offer_denial_modal">
+<script type="text/ng-template" id="offer_denial_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header">指名オファー取り下げ</div>
+    <section class="modal-body form">
+        <section>
+            <div>
+                <p>指名オファーを取り下げます、<br />取り下げ理由を記入して下さい</p>
+            </div>
+            <div><textarea class="form-control textarea-large" style="outline: none;" name="offerDenialBody" required="" placeholder="全角600文字まで"></textarea></div>
+        </section>
+    </section>
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-click="ctrl.save()">
+            <span class="add-on entypo-upload-cloud icon-l"></span> 取り下げ
+        </a>
+        <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+                confirm-header="キャンセル"
+                confirm-message="指名オファーの取り下げをキャンセルします。よろしいですか？" >キャンセル
+        </a>
+    </div>
+</form>
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

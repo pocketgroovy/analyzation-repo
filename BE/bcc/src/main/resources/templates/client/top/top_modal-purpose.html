@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+>
+ <head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+ <link rel="stylesheet" href="default.css" />
+ </head>
+<body>
+<th:block th:fragment="purpose">
+
+<link rel="stylesheet" th:href="@{/css/client/modal-purpose.css(v=${@environment.getProperty('content.version')})}" />
+
+<script type="text/ng-template" id="purpose">
+
+<style>
+  .modal-dialog.modal-top-purpose {
+    margin: 0 auto 100px; }
+</style>
+
+<div class="top-modal-purpose" ng-init="ctrl.init()">
+  <a href="javascript:void(0)" class="top-modal-purpose__close" ng-click="ctrl.dismiss()"></a>
+    <h2 class="top-modal-purpose__title">目的別でキャストを探す</h2>
+    <div class="top-modal-purpose__inner">
+        <ul class="top-modal-purpose__list">
+            <li class="top-modal-purpose__list-item">
+                <div class="top-modal-purpose__th">目的ジャンル</div>
+                <div class="top-modal-purpose__td">
+                    <select name="genre" ng-model="ctrl.type" ng-change="ctrl.changePurpose()" ng-options="category.id as category.label for (key, category) in ctrl.category">
+                    </select>
+                </div>
+            </li>
+            <li class="top-modal-purpose__list-item">
+                <div class="top-modal-purpose__th">おすすめタグ</div>
+                <div class="top-modal-purpose__td">
+                    <ul class="top-modal-purpose__tagbox">
+                        <li class="top-modal-purpose__tag" ng-repeat="tag in ctrl.currentTags">
+                            <a href="javascript:void(0)" ng-click="ctrl.deleteTag(tag.id)">{{tag.label}}</a>
+                        </li>
+                    </ul>
+                    <p class="top-modal-purpose__taglink"><a href="javascript:void(0)" ng-click="ctrl.openAddTag()">+タグを追加する</a></p>
+                </div>
+            </li>
+            <li class="top-modal-purpose__list-item">
+                <div class="top-modal-purpose__th">動画設定</div>
+                <div class="top-modal-purpose__td top-modal-purpose__td-movie">
+                    <div class="top-modal-purpose__radio">
+                        <input type="radio" id="movie-unspecified" name="movie" value="false" checked="checked" ng-click="ctrl.setMovie(false)" />
+                        <label for="movie-unspecified">指定なし</label>
+                    </div>
+                    <div class="top-modal-purpose__radio">
+                        <input type="radio" id="movie-ari" name="movie" value="true" ng-click="ctrl.setMovie(true)" />
+                        <label for="movie-ari">動画あり</label>
+                    </div>
+                    <!--/*
+                    <div class="top-modal-purpose__radio">
+                        <input type="radio" id="movie-none" name="movie" value="movie-none" />
+                        <label for="movie-none">動画なし</label>
+                    </div>
+                    */-->
+                </div>
+            </li>
+            <li class="top-modal-purpose__list-item">
+                <div class="top-modal-purpose__th">性別</div>
+                <div class="top-modal-purpose__td top-modal-purpose__td-sex">
+                    <div class="top-modal-purpose__radio">
+                        <input type="radio" id="sex-unspecified" name="sex" value="sex-unspecified" checked="checked" ng-click="ctrl.setGender(null)" />
+                        <label for="sex-unspecified">指定なし</label>
+                    </div>
+                    <div class="top-modal-purpose__radio">
+                        <input type="radio" id="sex-woman" name="sex" value="female" ng-click="ctrl.setGender('female')" />
+                        <label for="sex-woman">女性</label>
+                    </div>
+                    <div class="top-modal-purpose__radio">
+                        <input type="radio" id="sex-male" name="sex" value="male" ng-click="ctrl.setGender('male')" />
+                        <label for="sex-male">男性</label>
+                    </div>
+                    <div class="top-modal-purpose__radio">
+                        <input type="radio" id="sex-other" name="sex" value="sex-other" ng-click="ctrl.setGender('extra')" />
+                        <label for="sex-other">その他</label>
+                    </div>
+                </div>
+            </li>
+            <li class="top-modal-purpose__list-item">
+                <div class="top-modal-purpose__th">年齢</div>
+                <div class="top-modal-purpose__td top-modal-purpose__td-ago">
+                    <div class="top-modal-purpose__radio">
+                        <input type="radio" id="ago-unspecified" name="ago" value="ago-unspecified" ng-click="ctrl.resetAge()" ng-checked="!ctrl.ageSelected" />
+                        <label for="ago-unspecified">指定なし</label>
+                    </div>
+                    <div class="top-modal-purpose__radio">
+                        <input type="radio" id="ago-specified" name="ago" value="ago-specified" ng-click="ctrl.showAgeInput = true" ng-checked="ctrl.ageSelected" />
+                        <label for="ago-specified">指定あり</label>
+                    </div>
+                    <div class="top-modal-purpose__ago" ng-show="ctrl.showAgeInput">
+                        <input type="number" ng-model="ctrl.minAge" ng-change="ctrl.changeAge()" />歳～<input type="number" class="top-modal-purpose__ago" ng-model="ctrl.maxAge" ng-change="ctrl.changeAge()" />歳
+                    </div>
+                </div>
+            </li>
+            <li class="top-modal-purpose__list-item">
+                <div class="top-modal-purpose__th">在住エリア</div>
+                <div class="top-modal-purpose__td">
+                    <div class="top-modal-purpose__area">
+                        <div class="top-modal-purpose__checkbox">
+                            <input type='checkbox' id='area_zenkoku' ng-click="ctrl.prefectureAll()" ng-checked="ctrl.selectAllPrefecture" />
+                            <label for='area_zenkoku' class='top-modal-purpose__area_zenkoku'>全国</label>
+                        </div>
+                    </div>
+                    <div class="top-modal-purpose__area">
+                        <div class="top-modal-purpose__checkbox">
+                            <input type='checkbox' id='area_hokkaido' ng-click="ctrl.selectArea(1)" ng-checked="ctrl.areas[1]" />
+                            <label for='area_hokkaido' class='top-modal-purpose__area_hokkaido'>北海道・東北</label>
+                        </div>
+                        <p class="top-modal-purpose__prefecture">北海道　青森　岩手　宮城　秋田　山形　福島</p>
+                    </div>
+                    <div class="top-modal-purpose__area">
+                        <div class="top-modal-purpose__checkbox">
+                            <input type='checkbox' id='area_kanto' ng-click="ctrl.selectArea(2)" ng-checked="ctrl.areas[2]" />
+                            <label for='area_kanto' class='top-modal-purpose__area_kanto'>関東</label>
+                        </div>
+                        <p class="top-modal-purpose__prefecture">東京　神奈川　千葉　埼玉　茨城　栃木　群馬</p>
+                    </div>
+                    <div class="top-modal-purpose__area">
+                        <div class="top-modal-purpose__checkbox">
+                            <input type='checkbox' id='area_tokai' ng-click="ctrl.selectArea(3)" ng-checked="ctrl.areas[3]" />
+                            <label for='area_tokai' class='top-modal-purpose__area_tokai'>北信越・東海</label>
+                        </div>
+                        <p class="top-modal-purpose__prefecture">新潟　長野　山梨　富山　石川　福井　愛知　静岡　岐阜　三重</p>
+                    </div>
+                    <div class="top-modal-purpose__area">
+                        <div class="top-modal-purpose__checkbox">                            
+                            <input type='checkbox' id='area_kansai' ng-click="ctrl.selectArea(4)" ng-checked="ctrl.areas[4]" />
+                            <label for='area_kansai' class='top-modal-purpose__area_kansai'>関西</label>
+                        </div>
+                        <p class="top-modal-purpose__prefecture">大阪　兵庫　京都　滋賀　奈良　和歌山</p>
+                    </div>
+                    <div class="top-modal-purpose__area">
+                        <div class="top-modal-purpose__checkbox">
+                            <input type='checkbox' id='area_chugoku' ng-click="ctrl.selectArea(5)" ng-checked="ctrl.areas[5]" />
+                            <label for='area_chugoku' class='top-modal-purpose__area_chugoku'>中国・四国</label>
+                        </div>
+                        <p class="top-modal-purpose__prefecture">広島　岡山　鳥取　島根　山口　徳島　香川　愛媛　高知</p>
+                    </div>
+                    <div class="top-modal-purpose__area">
+                        <div class="top-modal-purpose__checkbox">
+                            <input type='checkbox' id='area_kyusyu' ng-click="ctrl.selectArea(6)" ng-checked="ctrl.areas[6]" />
+                            <label for='area_kyusyu' class='top-modal-purpose__area_kyusyu'>九州・沖縄</label>
+                        </div>
+                        <p class="top-modal-purpose__prefecture">福岡　佐賀　長崎　熊本　大分　宮崎　沖縄</p>
+                    </div>
+                </div>
+            </li>
+        </ul>
+    </div>
+    <div class="top-modal-purpose__footer">
+        <p class="top-modal-purpose__footer-text">条件にあったキャスト<span>{{ctrl.total}}</span>人 が該当しました</p>
+        <p class="top-modal-purpose__footer-btn"><a href="javascript:void(0)" ng-click="ctrl.search()">検索</a></p>
+    </div>
+</div>
+    </script>
+</th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

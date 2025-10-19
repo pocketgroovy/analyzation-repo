@@ -1,0 +1,196 @@
+<th:block th:fragment="headerSuggestion">
+<link rel="stylesheet" href="/css/enterprise/header.css" />
+
+<header class="area-header sp">
+  <p class="prt-homelink"><a href="/enterprise/home"></a></p>
+  <div class="prt-pageheader">
+    <h2 class="prt-pageheader__h" th:text="${pagenameen}"></h2>
+  </div><!-- .prt-pageheader -->
+
+  <p class="headermenu-sp">
+    <a href="javascript:void(0)" class="lp-top-headerbar-sp__btn" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu">
+      <img src="/images/model/lp/icon-menu@2x.png" alt="" />
+    </a>
+  </p>
+  <div class="lp-top-headermenu-sp" ng-if="ctrl.openClientMenu">
+    <a href="javascript:void(0)" class="lp-top-headermenu-sp__close" ng-if="ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu">
+      <div class="lp-top-headermenu-sp__wrap">
+        <a href="javascript:void(0)" class="lp-top-headerbar-sp__close" ><img src="/images/model/lp/close.png" alt="" /></a>
+        <a href="javascript:void(0)" class="lp-top-headerbar-sp__close" style="display: none" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/model/close-glay-24_2x.png" alt="" /></a>
+
+        <div class="area-side__inner">
+
+            <h1 class="prt-sidelogo"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_HOME}"><img src="/images/enterprise/logo.png" alt="" /></a></h1>
+
+            <div class="prt-sideusericon"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_SETTING}">
+                <img th:if="${session.img}" th:src="${session.img}" alt="" />
+                <img th:if="!${session.img}" src="/images/client/icon_noImage_register.png" alt="" />
+                <p class="prt-sideusericon__name" th:text="${user.user.name}"></p>
+            </a></div>
+
+            <ul class="prt-sidemenu">
+                <li class="prt-sidemenu__item" th:classappend="${active} == 'home' ? 'current' : ''">
+                    <a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_HOME}">
+                        <p class="prt-sidemenu__caption">HOME</p>
+                        <p class="prt-sidemenu__text">ホーム</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}" th:classappend="${active} == 'offer' ? 'current' : ''">
+                    <a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CREATE_OFFER}">
+                        <p class="prt-sidemenu__caption">OFFER</p>
+                        <p class="prt-sidemenu__text">オファー管理</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item" th:classappend="${active} == 'cast-manage' ? 'current' : ''">
+                    <a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_LIST}">
+                        <p class="prt-sidemenu__caption">CAST</p>
+                        <p class="prt-sidemenu__text">キャスト管理</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub">
+                    <a href="/enterprise/cast-list">
+                        <p class="prt-sidemenu__text">登録したキャスト一覧</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub">
+                    <a href="/enterprise/cast-tag">
+                        <p class="prt-sidemenu__text">登録したタグ一覧</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item" th:if="${user.isProduction()}" th:classappend="${active} == 'entry' ? 'current' : ''">
+                    <a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_ENTRY_OFFER}">
+                        <p class="prt-sidemenu__caption">ENTRY</p>
+                        <p class="prt-sidemenu__text">エントリー管理</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${user.isProduction()}">
+                    <a href="/enterprise/entry-offer">
+                        <p class="prt-sidemenu__text">エントリーできるオファー</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${user.isProduction()}">
+                    <a href="/enterprise/entry-subscribe">
+                        <p class="prt-sidemenu__text">エントリーしたオファー</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${user.isProduction()}">
+                    <a href="/enterprise/entry-nominate">
+                        <p class="prt-sidemenu__text">指名されたオファー</p>
+                    </a>
+                </li>
+<!--                <li class="prt-sidemenu__item&#45;&#45;sub" th:if="${user.isProduction()}">-->
+<!--                    <a href="/enterprise/offer-history">-->
+<!--                        <p class="prt-sidemenu__text">オファー履歴</p>-->
+<!--                    </a>-->
+<!--                </li>-->
+                <li class="prt-sidemenu__item" th:if="${user.isProduction()}" th:classappend="${active} == 'message' ? 'current' : ''">
+                    <a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_MESSAGE_CLIENT}">
+                        <p class="prt-sidemenu__caption">MESSAGE</p>
+                        <p class="prt-sidemenu__text">メッセージ管理</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${user.isProduction()}">
+                    <a href="/enterprise/message-client">
+                        <p class="prt-sidemenu__text">クライアントとのメッセージ</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${user.isProduction()}">
+                    <a href="/enterprise/message-cast">
+                        <p class="prt-sidemenu__text">キャストとのメッセージ</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${user.isProduction()}">
+                    <a href="/enterprise/message-offer">
+                        <p class="prt-sidemenu__text">オファーのメッセージ</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item" th:if="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 2}" th:classappend="${active} == 'message' ? 'current' : ''">
+                    <a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_MESSAGE_CAST}">
+                        <p class="prt-sidemenu__caption">MESSAGE</p>
+                        <p class="prt-sidemenu__text">メッセージ管理</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 2}">
+                    <a href="/enterprise/message-cast">
+                        <p class="prt-sidemenu__text">キャストとのメッセージ</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 2}">
+                    <a href="/enterprise/message-offer">
+                        <p class="prt-sidemenu__text">オファーのメッセージ</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item" th:if="${user.isProduction()}" th:classappend="${active} == 'statement' ? 'current' : ''">
+                    <a href="/enterprise/offer-history">
+                        <p class="prt-sidemenu__caption">STATEMENT</p>
+                        <p class="prt-sidemenu__text">明細管理</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${user.isProduction()}">
+                    <a href="/enterprise/offer-history">
+                        <p class="prt-sidemenu__text">オファー履歴</p>
+                    </a>
+                </li>
+<!--                <li class="prt-sidemenu__item&#45;&#45;sub" th:if="${user.isProduction()}">-->
+<!--                    <a href="">-->
+<!--                        <p class="prt-sidemenu__text">支払明細</p>-->
+<!--                    </a>-->
+<!--                </li>-->
+                <li class="prt-sidemenu__item" th:if="${user.isProduction()}" th:classappend="${active} == 'signup' ? 'current' : ''">
+                    <a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_REGISTER_CAST}">
+                        <p class="prt-sidemenu__caption">CAST REGISTER</p>
+                        <p class="prt-sidemenu__text">キャスト登録</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item" th:if="${!user.isProduction()}" th:classappend="${active} == 'client-regist' ? 'current' : ''">
+                    <a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_REGISTER_CLIENT}">
+                        <p class="prt-sidemenu__caption">CLIENT</p>
+                        <p class="prt-sidemenu__text">クライアント管理</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${!user.isProduction()}">
+                    <a href="/enterprise/client-regist/">
+                        <p class="prt-sidemenu__text">登録したクライアント</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${!user.isProduction()}">
+                    <a href="/enterprise/client-offer/">
+                        <p class="prt-sidemenu__text">登録したクライアントのオファー</p>
+                    </a>
+                </li>
+                <h1 th:text="${session.user}"></h1>
+                <li class="prt-sidemenu__item" th:classappend="${active} == 'landingpage' ? 'current' : ''">
+                    <a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_REGIST_PAGE_CAST}">
+                        <p class="prt-sidemenu__caption">REGISTER PAGE</p>
+                        <p class="prt-sidemenu__text">専用登録ページ編集</p>
+                    </a>
+                </li>
+
+                <li class="prt-sidemenu__item--sub">
+                    <a href="/enterprise/regist-page-cast">
+                        <p class="prt-sidemenu__text">キャスト専用登録ページを編集</p>
+                    </a>
+                </li>
+                <li class="prt-sidemenu__item--sub" th:if="${!user.isProduction()}">
+                    <a href="/enterprise/regist-page-client/">
+                        <p class="prt-sidemenu__text">クライアント専用登録ページを編集</p>
+                    </a>
+                </li>
+            </ul><!-- .prt-sidemenu -->
+
+            <ul class="prt-sideothermenu">
+                <li class="prt-sideothermenu__item prt-sideothermenu__item--notify"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_INFO}" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}"><span>お知らせ</span></a></li>
+                <li class="prt-sideothermenu__item prt-sideothermenu__item--edit"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_SETTING}"><span>設定</span></a></li>
+                <li class="prt-sideothermenu__item prt-sideothermenu__item--help" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}"><a href="https://guide.cloudcasting.jp/ep-guide/" target="_blank"><span>ヘルプ・ご利用ガイド</span></a></li>
+                <li class="prt-sideothermenu__item prt-sideothermenu__item--cancel"><a href="/enterprise/cancel-policy"><span>キャンセルポリシー</span></a></li>
+                <li class="prt-sideothermenu__item prt-sideothermenu__item--contact"><a href="https://cloudcasting.jp/contact/" target="_blank"><span>お問い合わせ</span></a></li>
+                <li class="prt-sideothermenu__item prt-sideothermenu__item--logout"><a href="/enterprise/logout"><span>ログアウト</span></a></li>
+            </ul><!-- .prt-sideothermenu -->
+
+        </div>
+      </div>
+    </a>
+  </div>
+</header><!-- .area-header -->
+
+</th:block>

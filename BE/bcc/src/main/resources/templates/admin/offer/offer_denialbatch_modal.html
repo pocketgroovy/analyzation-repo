@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="offer_denialbatch_modal">
+<script type="text/ng-template" id="offer_denialbatch_modal">
+<div class="block">
+	<div class="modal-header">一括否認します</div>
+	<section class="modal-body form">
+		<section>
+			<div>一括処理対象</div>
+			<div>
+				<table class="table table-striped">
+					<tr>
+						<th width="150" style="font-weight:bold;">案件ID</th>
+						<th width="150" style="font-weight:bold;">案件名</th>
+						<th width="150" style="font-weight:bold;">キャスト</th>
+						<th width="50" style="font-weight:bold;"></th>
+					</tr>
+					<tr ng-repeat="coffer in ctrl.coffers">
+						<td class="c" style="text-align:center;" ng-if="coffer.client.typeId == 1">OF{{coffer.offer.job.id | zeropad:13}}</td>
+						<td class="c" style="text-align:center;" ng-if="coffer.client.typeId == 3">PO{{coffer.offer.job.id | zeropad:13}}</td>
+						<td class="c" style="text-align:center;" ng-if="coffer.client.typeId == 8">AO{{coffer.offer.job.id | zeropad:13}}</td>
+						<td class="preLine" style="text-align:center;">{{coffer.offer.job.jobName}}</td>
+						<td style="text-align:center;">{{coffer.offer.receiverName}}</td>
+						<td><a href="javascript:void(0)" class="btn-pink btn_delete" ng-click="ctrl.deleteCast(coffer.offer.id)">削除</a></td>
+					</tr>
+				</table>
+			</div>
+		</section>
+		<section>
+			<div>指名オファーを否認します。<br />コメントを入力して下さい。</div>
+			<div><textarea ng-model="ctrl.params.statusText" class="form-control textarea-large" style="outline: none;" name="offerDenialBody" required="" placeholder="全角100文字まで" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).STATUS_TEXT_LENGTH}"></textarea></div>
+		</section>
+	</section>
+	<div class="modal-footer">
+		<a class="btn btn-pink" ng-click="ctrl.send()"><span class="entypo-upload-cloud icon-l"></span>保存</a>
+		<a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+	</div>
+</div>
+</script>
+</div>
+</body>
+</html>

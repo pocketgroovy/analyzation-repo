@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org"
+	  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	  layout:decorate="~{common/layout}" th:with="active='alliance'">
+<body ng-controller='AllianceListController as ctrl' th:attr="ng-init='ctrl.page='+${page}">
+<article layout:fragment="contents" class="main" id="layout">
+	<!-- モーダル START -->
+	<th:block th:include="admin/alliance/create_modal :: create_modal" />
+	<th:block th:include="admin/alliance/edit_modal :: edit_modal" />
+	<th:block th:include="admin/alliance/profile_setting_modal :: profile_setting_modal" />
+	<!-- モーダル END -->
+
+	<header>
+		<span class="entypo-folder icon-ll"></span> アライアンス一覧
+	</header>
+
+	<div class="block" >
+		<div>
+			<a class="btn btn-pink btn-in-list" href="javascript:void(0);" ng-click="ctrl.openCreateModal()">アライアンス登録</a>
+		</div>
+		<div class="content-erea-all">
+			<table class="table table-striped">
+				<tbody>
+					<tr>
+						<th class="text-left" style="font-weight:bold;">アライアンス企業</th>
+						<th class="text-left" style="font-weight:bold;">ドメイン</th>
+						<th class="text-left" style="font-weight:bold;">利用クライアント数</th>
+						<th class="text-left" style="font-weight:bold;">累積オファー数</th>
+						<th class="text-left" style="font-weight:bold;">詳細表示</th>
+						<th class="text-left" style="font-weight:bold;">部分非表示</th>
+						<th class="text-left" style="font-weight:bold;">決済CSV</th>
+					</tr>
+					<tr ng-repeat="alliance in ctrl.page.content">
+						<td ng-class="{bgjob:count(alliance)}" class="preLine">{{alliance.name}}</td>
+						<td ng-class="{bgjob:count(alliance)}" class="preLine">{{alliance.subdomain}}</td>
+						<td ng-class="{bgjob:count(alliance)}" class="preLine">{{alliance.clientCount}}</td>
+						<td ng-class="{bgjob:count(alliance)}" class="preLine">{{alliance.offerCount}}</td>
+						<td ng-class="{bgjob:count(alliance)}" class="preLine"><a class="btn btn-pink btn-in-list" href="javascript:void(0);" ng-click="ctrl.openEditModal(alliance.id)">詳細</a></td>
+						<td ng-class="{bgjob:count(alliance)}" class="preLine"><a class="btn btn-pink btn-in-list" href="javascript:void(0);" ng-click="ctrl.openProfileSettingModal(alliance.id)">詳細</a></td>
+						<td ng-class="{bgjob:count(alliance)}" class="preLine"><a class="btn btn-pink btn-in-list" ng-href="/admin/api/alliance/settlementCsv?alliance_id={{alliance.id}}">CSV</a></td>
+					</tr>
+				</tbody>
+			</table>
+
+			<div class='tac'>
+				<pagination
+						th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+						total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size"
+						boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number"
+						ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1"
+						previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+				</pagination>
+			</div>
+		</div>
+	</div>
+</article>
+</body>
+</html>

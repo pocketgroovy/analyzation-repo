@@ -1,0 +1,585 @@
+.calculator01 {
+  background-color: #fff;
+  border-radius: 30px;
+  margin-top: 20px;
+  padding: 52px 0 40px;
+}
+.calculator01_title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #51b8b9;
+  max-width: 700px;
+  padding-bottom: 18px;
+  margin: auto;
+}
+.calculator__form {
+  margin: 0 auto 40px;
+  text-align: center;
+  max-width: 500px;
+}
+.calculator__form input {
+  border-radius: 2px;
+  border: 1px solid #979797;
+  height: 48px;
+  margin: 0 auto;
+  font-size: 14px;
+  padding: 8px;
+  width: 100%;
+}
+.calculator__form input:focus,
+.form-edit input:focus,
+.genre_select select:focus,
+.birthday_select-year:focus,
+.birthday_select-month:focus,
+.birthday_select-day:focus {
+  box-shadow: inset 0 0 6px rgb(0 50 200 / 20%);
+  border: none;
+  outline: 0;
+}
+.calculator__form label {
+  position: relative;
+  width: 100%;
+}
+.calculator__form label:after {
+  color: #d3d8dc;
+  content: '▼';
+  font-size: 10px;
+  pointer-events: none;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.calculator__form select {
+  border-radius: 2px;
+  border: 1px solid #d3d8dc;
+  height: 36px;
+  margin: 0 auto;
+  padding: 8px;
+  max-width: 500px;
+  width: 100%;
+}
+.calculator__form--birthday {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+.calculator__form--birthday label {
+  width: auto;
+}
+.calculator__form-text {
+  margin: 0 16px 0 8px;
+  font-size: 14px;
+}
+.calculator__form .w70 {
+  width: 70px;
+}
+.calculator__form .w110 {
+  width: 110px;
+}
+.calculator__form--small {
+  width: 300px;
+}
+.calculator__radio {
+  display: flex;
+  justify-content: center;
+  max-width: 500px;
+  margin: 30px auto 40px;
+}
+.calculator__radio__label {
+  background: url('/images/client/icon_radio01.png') no-repeat left center;
+  cursor: pointer;
+  font-size: 16px;
+  color: #333;
+  font-family: HiraginoSans-W3;
+  font-weight: bold;
+  line-height: 1;
+  margin: 0 16px;
+  padding: 4px 16px 4px 32px;
+}
+.calculator__radio__label:hover {
+  background-image: url('/images/client/icon_radio01_hover.png');
+}
+.calculator__radio input[type='radio'] {
+  display: none;
+}
+.calculator__radio input[type='radio']:checked + label {
+  background-image: url('/images/client/icon_radio02.png');
+}
+.btn-area {
+  display: flex;
+  width: 80%;
+  margin: auto;
+  justify-content: space-between;
+}
+.calculator__btn {
+  width: 260px;
+  height: 60px;
+  background-color: #51b8b9;
+  border-radius: 30px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #fff;
+}
+.disabled {
+  background-color: #cccacb !important;
+  pointer-events: none;
+}
+.calculator__back {
+  padding: 20px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: #e8e6e7;
+  cursor: pointer;
+}
+.calculator__back img {
+  transform: rotate(180deg);
+  height: 20px;
+  width: 20px;
+  max-width: unset;
+}
+
+/* css modal error search */
+.modal-block {
+  text-align: center;
+  margin: 0 53px 53px;
+}
+.btn-close {
+  text-align: right;
+  padding: 10px;
+}
+.btn-close img {
+  cursor: pointer;
+}
+.modal-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #c03;
+  margin: 20px 0;
+}
+.modal-text {
+  font-size: 14px;
+  color: #333;
+  padding: 24px 0;
+  border-top: 1px solid #979797;
+  border-bottom: 1px solid #979797;
+}
+.modal-btn {
+  margin-top: 45px;
+  display: flex;
+  justify-content: space-between;
+}
+.modal-btn_next {
+  border: 4px solid #51b8b9;
+  border-radius: 30px;
+  width: 260px;
+  height: 60px;
+  color: #51b8b9;
+  background-color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+.modal-btn_back {
+  border-radius: 30px;
+  width: 260px;
+  height: 60px;
+  color: #fff;
+  background-color: #51b8b9;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* css calculation confirm */
+.calculator__confirm-text {
+  font-size: 14px;
+  color: #333;
+  font-weight: bold;
+  margin-top: 10px;
+}
+.calculator__confirm-info {
+  border: 3px solid #edebec;
+  padding: 20px;
+  border-radius: 6px;
+  max-width: 700px;
+  margin: auto;
+}
+.calculator__confirm-infoWiki {
+  padding-bottom: 12px;
+  padding-top: 12px;
+  border-bottom: 1px dashed #cccacb;
+}
+.calculator__confirm-infoProf {
+  margin-top: 14px;
+}
+.calculator__confirm-infoWiki,
+.calculator__confirm-infoProf {
+  display: flex;
+}
+.wiki {
+  width: 35%;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: #f8f6f7;
+  font-size: 18px;
+  font-weight: bold;
+  color: #7a7a7a;
+  margin-right: 20px;
+}
+.result {
+  display: unset !important;
+  align-items: unset !important;
+  text-align: center;
+}
+.wiki span {
+  font-weight: bold;
+}
+.height {
+  height: 130px;
+  display: unset;
+  text-align: center;
+}
+.cast-name {
+  width: calc(65% - 20px);
+  display: flex;
+  align-items: center;
+  text-align: left;
+  word-break: break-all;
+  cursor: pointer;
+  font-size: 18px;
+  text-decoration: underline;
+}
+.cast-name a {
+  color: #2171b1 !important;
+  font-weight: bold !important;
+}
+.cast-nameNull {
+  font-size: 14px;
+  color: #7a7a7a;
+  display: flex;
+  align-items: center;
+}
+.cast-name span {
+  font-size: 14px;
+}
+.sub-wiki {
+  font-size: 18px;
+  font-weight: bold;
+  line-height: 1.67;
+}
+.sub-wiki1 {
+  font-size: 12px;
+  font-weight: bold;
+}
+.calculator__link {
+  margin-top: 23px;
+  margin-bottom: 42px;
+}
+.calculator__link p {
+  font-size: 14px;
+  color: #333;
+  padding-bottom: 7px;
+}
+.calculator__link a {
+  font-size: 14px;
+  color: #51b8b9;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.calculator__link a:hover {
+  opacity: .8;
+}
+.calculator__btn-back {
+  width: 260px;
+  height: 60px;
+  border: solid 4px #51b8b9;
+  color: #51b8b9;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 30px;
+  background-color: #fff;
+  margin-right: 24px;
+}
+.calculator__btn-next {
+  width: 260px;
+  height: 60px;
+  background-color: #51b8b9;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 30px;
+}
+
+/* css calculator edit */
+.calculator__edit {
+  max-width: 700px;
+  margin: auto;
+  padding: 20px 32px 32px;
+  border-radius: 6px;
+  border: solid 3px #edebec;
+}
+.calculator__edit-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 13px;
+}
+.calculator__edit-text {
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 13px;
+}
+.calculator__edit-btn {
+  width: 180px;
+  height: 40px;
+  border-radius: 3px;
+  border: 1px solid #51b8b9;
+  background-color: #fff;
+  font-size: 14px;
+  color: #51b8b9;
+}
+.calculator__edit-btn:hover, .calculator__edit-btn:focus, .calculator__edit-btn.active {
+  width: 180px;
+  height: 40px;
+  border-radius: 3px;
+  border: 1px solid #51b8b9;
+  background-color: #51b8b9;
+  font-size: 14px;
+  color: #fff;
+}
+
+/* css calculation result */
+.calculator__editProf-text {
+  margin-top: 40px;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 14px;
+}
+.calculator__editProf-btn {
+  width: 224px;
+  height: 50px;
+  background-color: #fff;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #51b8b9;
+  border: 1px solid #51b8b9;
+  margin-bottom: 12px;
+}
+.edit_profile {
+  text-align: center;
+  width: 160px;
+  padding: 2px 0;
+  cursor: pointer;
+  color: #51b8b9;
+  border-radius: 3px;
+  font-size: 12px;
+  border: 1px solid #51b8b9;
+}
+.calculator01_castName {
+  margin: auto;
+  position: relative;
+  margin-bottom: 40px;
+  padding: 15px 0 20px 0;
+  background-color: #f8f6f7;
+  max-width: 700px;
+}
+.calculator01_castName div {
+  color: #333;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.calculator01_castName span {
+  font-size: 14px;
+  color: #333;
+  font-weight: normal;
+}
+.calculator01_castName::after {
+  content: "▼";
+  position: absolute;
+  pointer-events: none;
+  bottom: -20px;
+  right: 50%;
+  color: #f8f6f7;
+  font-size: 20px;
+}
+.calculator01_note {
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+}
+.calculator__text {
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+  color: #333;
+  margin-top: 40px;
+}
+.genre_tag, .birthday {
+  font-size: 18px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  color: #333;
+}
+.birthday span {
+  font-size: 14px;
+}
+.sns-label a, .sns-label span {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2171b1 !important;
+  text-decoration: underline;
+}
+.sns_info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  width: calc(65% - 20px);
+  word-break: break-all;
+}
+.sns_info p {
+  font-size: 14px;
+  color: #333;
+}
+.sns_info span {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* css profile edit */
+.form-edit {
+  text-align: left;
+  color: #333;
+  width: 65%;
+}
+.form-edit input {
+  height: 36px;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  color: #48485a;
+  font-family: HiraginoSans-W3;
+}
+.account_box {
+  display: flex;
+  justify-content: space-between;
+}
+.account_box a {
+  font-size: 12px;
+  color: #2171b1;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.account, .follower {
+  font-size: 14px;
+  font-weight: bold;
+  padding-bottom: 5px;
+}
+.follower {
+  margin-top: 8px;
+}
+
+.follower-number {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+.account span, .follower span {
+  font-size: 12px;
+}
+.genre_select {
+  position: relative;
+  width: 65%;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+.birthday-select {
+  position: relative;
+  width: 25%;
+}
+.genre_select::after, .birthday-select::after {
+  content: "▼";
+  position: absolute;
+  pointer-events: none;
+  top: 33%;
+  right: 22px;
+  color: #d3d8dc;
+  font-size: 10px;
+}
+.genre_select select, .birthday_select-year, .birthday_select-month, .birthday_select-day {
+  padding: 8px 12px;
+  background-color: #fff;
+  border: 1px solid #858b94;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #48485a;
+  font-family: HiraginoSans-W3;
+  line-height: 1;
+  width: 100%;
+  height: 36px;
+}
+.birthday_select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 65%;
+}
+.birthday_select-text {
+  font-size: 14px;
+  color: #333;
+}
+.birthday_select-year {
+  width: 100%;
+}
+.birthday_select-year, .birthday_select-month, .birthday_select-day {
+  height: 36px;
+  padding: 8px 12px;
+  background-color: #fff;
+  border: 1px solid #858b94;
+  border-radius: 2px;
+  font-size: 14px;
+  color: #48485a;
+}
+.birthday_select-month, .birthday_select-day {
+  width: 100%;
+}
+@media (max-width: 800px) {
+  .calculator01 {
+    padding: 20px 20px;
+  }
+  .calculator__radio {
+    margin-top: 30px;
+  }
+  .calculator__form {
+    margin-bottom: 30px;
+  }
+  .height {
+    height: unset;
+  }
+  .calculator__back {
+    margin-right: 20px;
+    margin-bottom: 10px;
+  }
+  .btn-area {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .modal-btn_back {
+    width: 135px;
+    height: 50px;
+  }
+  .calculator__btn-back {
+    margin: 10px 0;
+  }
+  .calculator__edit {
+    margin-bottom: 20px !important;
+  }
+}

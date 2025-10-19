@@ -1,0 +1,29 @@
+<th:block th:fragment="footer">
+<footer class="area-contactfooter" ng-cloak="">
+    <p class="area-contactfooter__catch">キャスティングに関しての疑問・不安・ご希望などをお伺いし、ご案内いたします。 お気軽にお問い合わせください。</p>
+    <div class="area-contactfooter__inner">
+        <!--/* 
+        <div class="area-contactfooter__head">
+            <p class="area-contactfooter__tel">
+                <span class="pc">03-3433-6688</span>
+                <a href="tel:0334336688" class="sp">03-3433-6688</a>
+            </p>
+            <p class="area-contactfooter__caption">受付時間：10:00～18:00<br class="sp" />（土・日・祝日・年末年始・夏季休暇を除く）</p>
+        </div>
+        */-->
+        <p class="area-contactfooter__catch2">全国からさまざまな才能を持つ<br class="sp" />キャストが登録しています。</p>
+        <div class="area-contactfooter__bnr white"><a href="/category">キャストジャンル一覧</a></div>
+        <ul class="contact-footermenu pc">
+            <li class="contact-footermenu__item" ng-repeat="category in ctrl.castCategoryGenre">
+                <h3 class="contact-footermenu__h"><a href="/genre/{{category.code}}">{{category.label}}</a></h3>
+                <ul class="contact-footercat">
+                    <li class="contact-footercat__item" ng-repeat="genre in category.hasGenre"><a href="/castlist/{{genre.code}}">{{genre.label}}</a></li>
+                </ul>
+            </li>
+        </ul>
+        <ul class="contact-footerspmenu sp">
+            <li class="contact-footerspmenu__item" ng-repeat="category in ctrl.castCategoryGenre"><a href="/genre/{{category.code}}">{{category.label}}</a></li>
+        </ul><!-- .contact-footerspmenu -->
+    </div>
+</footer><!-- .area-contactfooter -->
+</th:block>

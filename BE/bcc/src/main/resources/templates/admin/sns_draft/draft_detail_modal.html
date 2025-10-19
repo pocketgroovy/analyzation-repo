@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="detail_modal">
+    <style>
+        .modal-content {
+            border-radius: 8px;
+            box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+            background-color: #fff;
+        }
+        .modal-header.detail-draft {
+            font-family: HiraginoSans-W3;
+            font-size: 15px;
+            color: #000;
+        }
+        .title-field {
+            font-family: HiraginoSans-W3;
+            font-size: 12px;
+            line-height: 1.25;
+            color: #000;
+        }
+        .content-field {
+            font-family: HiraginoSans-W3;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #000;
+            word-break: break-all;
+        }
+        .draft-detail_image {
+            display: flex !important;
+            flex-wrap: wrap;
+            gap: 1px;
+            width: 75%;
+        }
+        .draft-detail_image img {
+            width: 124px;
+            height: 124px;
+            cursor: pointer;
+            object-fit: cover;
+        }
+        .lb-nav a.lb-next, .lb-nav a.lb-prev {
+            opacity: 1;
+        }
+        .download-video {
+            font-family: HiraginoSans-W3;
+            font-size: 12px;
+            color: #666b9d;
+            margin-top: 10px;
+        }
+        .download-video a {
+            color: #51b8b9;
+        }
+        .draft-detail-white {
+            font-family: HiraginoSans-W3;
+            font-size: 14px;
+            font-weight: bold;
+            color: #48485a;
+            border: solid 1px #333;
+        }
+        .draft-detail-pink {
+            font-family: HiraginoSans-W3;
+            font-size: 14px;
+            font-weight: bold;
+            background: #ff5999;
+        }
+        .pc {
+            display: block;
+        }
+        .sp {
+            display: none !important;
+        }
+        @media screen and (max-width: 768px) {
+            .pc {
+                display: none !important; 
+            }
+            .sp {
+                display: block !important;
+            }
+        }
+    </style>
+    <script type="text/ng-template"
+            id="draft_detail_modal">
+        <div class="block">
+            <div class="modal-header detail-draft">
+                投稿下書きの詳細
+            </div>
+
+            <section class="modal-body form" style="padding-bottom: 0; margin-bottom: 0; padding-top: 0">
+
+                <section
+                        style="border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        オファーID
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.draft.offerId}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        オファー名
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.draft.offerName}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        キャスト名
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.draft.castName}}
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        画像 <br>
+                        Click to enlarge
+                    </div>
+                    <div class="draft-detail_image" data-lightbox="gallery">
+                        <a ng-if="ctrl.draft.img1" href="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img1}}" data-lightbox="gallery"><img src="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img1}}" alt=""/></a>
+                        <a ng-if="ctrl.draft.img2" href="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img2}}" data-lightbox="gallery"><img src="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img2}}" alt=""/></a>
+                        <a ng-if="ctrl.draft.img3" href="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img3}}" data-lightbox="gallery"><img src="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img3}}" alt=""/></a>
+                        <a ng-if="ctrl.draft.img4" href="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img4}}" data-lightbox="gallery"><img src="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img4}}" alt=""/></a>
+                        <a ng-if="ctrl.draft.img5" href="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img5}}" data-lightbox="gallery"><img src="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img5}}" alt=""/></a>
+                        <a ng-if="ctrl.draft.img6" href="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img6}}" data-lightbox="gallery"><img src="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img6}}" alt=""/></a>
+                        <a ng-if="ctrl.draft.img7" href="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img7}}" data-lightbox="gallery"><img src="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img7}}" alt=""/></a>
+                        <a ng-if="ctrl.draft.img8" href="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img8}}" data-lightbox="gallery"><img src="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img8}}" alt=""/></a>
+                        <a ng-if="ctrl.draft.img9" href="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img9}}" data-lightbox="gallery"><img src="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img9}}" alt=""/></a>
+                        <a ng-if="ctrl.draft.img10" href="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img10}}" data-lightbox="gallery"><img src="/uploaded/snsdraft/{{ctrl.draft.id}}/images/{{ctrl.draft.img10}}" alt=""/></a>
+                    </div>
+                </section>
+
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        動画
+                    </div>
+                    <div class="content-field" ng-if="!ctrl.draft.videoType">
+                        <a href={{ctrl.draft.videoUrl}} style="color: #51b8b9; font-family: HiraginoSans-W3;" target="_blank">{{ctrl.draft.videoUrl}}</a>
+                    </div>
+                    <div ng-if="ctrl.draft.videoType" class="pc">
+                        <video width="500px" height="250px" controls="controls" muted="muted" webkit-playsinline="webkit-playsinline" playsinline="playsinline" preload="auto" loop="loop">
+                            <source src="{{ctrl.draft.videoUrl}}" type="video/mp4" />
+                            <source src="{{ctrl.draft.videoUrl}}" type="video/quicktime" />
+                        </video>
+                        <div class="download-video">動画が見られない場合は<a download="video" href="{{ctrl.draft.videoUrl}}">こちらからダウンロード</a>してご確認ください</div>
+                    </div>
+                    <div ng-if="ctrl.draft.videoType" class="sp">
+                        <video width="300px" height="150px" controls="controls" muted="muted" webkit-playsinline="webkit-playsinline" playsinline="playsinline" preload="auto" loop="loop">
+                            <source src="{{ctrl.draft.videoUrl}}" type="video/mp4" />
+                            <source src="{{ctrl.draft.videoUrl}}" type="video/quicktime" />
+                        </video>
+                        <div class="download-video">動画が見られない場合は<a download="video" href="{{ctrl.draft.videoUrl}}">こちらからダウンロード</a>してご確認ください</div>
+                    </div>
+                </section>
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        投稿テキスト
+                    </div>
+                    <div class="content-field" ng-bind-html="ctrl.convertHTML(ctrl.draft.caption) | nl2br"></div>
+                </section>
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        備考
+                    </div>
+                    <div class="content-field" ng-bind-html="ctrl.convertHTML(ctrl.draft.note) | nl2br"></div>
+                </section>
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        修正依頼内容
+                    </div>
+                    <div class="content-field" ng-bind-html="ctrl.convertHTML(ctrl.draft.editRequest) | nl2br"></div>
+                </section>
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        <p style="margin: 0 0 0">期日</p><br>
+                        <p style="margin: 0 0 0">確認完了の場合：投稿期日</p><br>
+                        <p style="margin: 0 0 0">修正依頼（再提出不要）の場合：投稿期日</p><br>
+                        <p style="margin: 0 0 0">修正依頼（再提出）の場合：提出期日</p><br>
+                    </div>
+                    <div class="content-field" style="vertical-align: top">
+                        <p ng-if="ctrl.draft.requestStartTime">{{ctrl.draft.requestStartTime | date:'yyyy/MM/dd HH:mm'}}　から</p>
+                        <p ng-if="ctrl.draft.requestEndTime">{{ctrl.draft.requestEndTime | date:'yyyy/MM/dd HH:mm'}}　まで</p>
+                    </div>
+                </section>
+                <section
+                        style="border-top: dotted 1px #ddd; border-bottom: dotted 1px #ddd;">
+                    <div class="title-field">
+                        ステータス
+                    </div>
+                    <div class="content-field">
+                        {{ctrl.mapValueStatus(ctrl.draft.status)}}
+                    </div>
+                </section>
+
+
+                <div class="modal-footer" style="border-top: none">
+                    <a class="btn btn-pink draft-detail-pink"
+                       ng-click="ctrl.openEditModal(ctrl.draft)">
+                        <span class="add-on entypo-cog icon-l"></span>
+                        編集
+                    </a>
+                    <a class="btn btn-white draft-detail-white"
+                       ng-click="ctrl.dismiss()">戻る</a>
+                </div>
+        </div>
+    </script>
+</div>
+</body>
+</html>

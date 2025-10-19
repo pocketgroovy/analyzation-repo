@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"	layout:decorate="~{model/common/layout}" th:with="active='mypage'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/cast_mypage_hint.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='MypageController as ctrl' th:attr="ng-init='ctrl.auth='+${auth}+';ctrl.model='+${modelOne}" >
+		<article layout:fragment="contents" class="main" id="layout">
+			<div class="area-all">
+				<!--/* header */-->
+				<th:block th:include="model/common/header :: header" />
+
+				<div class="area-wrap">
+					<div class="mypage-hint">
+						<h2 class="mypage-hint__h"><span>プロフィール情報を充実させましょう</span></h2>
+						<div class="mypage-hint__inner">
+							<ul class="mypage-hint__list">
+								<li class="mypage-hint__list__item" ng-class="{active : ctrl.model.instagramAccount}">Instagramを連携しましょう！</li>
+								<li class="mypage-hint__list__item" ng-class="{active : ctrl.model.bmsImageHash1 &amp;&amp; ctrl.model.image2 &amp;&amp; ctrl.model.image3 &amp;&amp; ctrl.model.image4}">プロフィール写真を4枚設定しましょう！</li>
+								<li class="mypage-hint__list__item" ng-class="{active : ctrl.model.youtubeUrl}">YouTubeの出演動画を登録しましょう！</li>
+							</ul>
+							<div class="mypage-hint-bnr"><a href="javascript:void(0);" class="mypage-hint-bnr__btn btn_orange" ng-click="ctrl.changePage('/cast/profile/profile')">プロフィール情報編集</a></div>
+						</div>
+					</div><!-- mypage-hint -->
+
+					<div class="mypage-hint">
+						<h2 class="mypage-hint__h"><span>その他 ポイント</span></h2>
+						<div class="mypage-hint__inner">
+							<ul class="mypage-hint__textbox">
+								<li class="mypage-hint__textbox__item">
+									<p class="mypage-hint__textbox__item__h">プロフィールの充実度でクライアントにアピールしましょう！</p>
+									<p class="mypage-hint__textbox__item__text">プロフィール詳細を詳しく書いたり、過去の経歴をわかりやすく記載していると、企業から見つけてもらいやすくなります。</p>
+								</li>
+								<li class="mypage-hint__textbox__item">
+									<p class="mypage-hint__textbox__item__h">写真をたくさんアップロードし、アピールしましょう！</p>
+									<p class="mypage-hint__textbox__item__text">写真次第で合格率が大きくアップします。
+										胸から上の顔がハッキリ見えるアップ写真と、頭からつま先まで全身が写っている写真の２種類は最低用意しましょう。
+										過去に出演した作品写真もどんな人物かイメージが湧きやすいです。</p>
+								</li>
+								<li class="mypage-hint__textbox__item">
+									<p class="mypage-hint__textbox__item__h">お仕事のメールは早めに返しましょう。</p>
+									<p class="mypage-hint__textbox__item__text">クライアントからの連絡・確認などの受け答えは早いほどオファーの受注に繋がります。未返信はできる限りやめましょう。</p>
+								</li>
+							</ul>
+							<div class="mypage-hint-bnr"><a href="javascript:void(0);" class="mypage-hint-bnr__btn btn_orange" ng-click="ctrl.changePage('/cast/mypage')">マイページ</a></div>  
+						</div>
+					</div><!-- mypage-hint -->
+				</div>
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+			</div>
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

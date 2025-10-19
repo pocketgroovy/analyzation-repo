@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{common/layout}"
+  th:with="usertype='client', active='settlement'"
+>
+  <head>
+    <link
+      rel="stylesheet"
+      th:href="@{/css/client/settlement.css(v=${@environment.getProperty('content.version')})}"
+    />
+  </head>
+  <body
+    ng-controller="SettlementListController as ctrl"
+    th:attr="ng-init='ctrl.page='+${page}+';ctrl.counts='+${counts}+';ctrl.page.number=1; ctrl.completeStatus='+${completeStatus}"
+    class="top-login-after"
+  >
+    <article layout:fragment="contents" class="main" id="layout">
+      <th:block
+        th:unless="${auth.allianceCustomCommon}"
+        th:include="client/common/login-header"
+      ></th:block>
+      <th:block
+        th:if="${auth.allianceCustomCommon}"
+        th:include="client/alliance/common/header-post-login :: header-post-login"
+      ></th:block>
+
+      <div class="settlement-headtab">
+        <div class="settlement-headtab__inner">
+          <a
+            href="javascript:void(0);"
+            class="settlement-headtab__item all"
+            ng-class="{current: ctrl.settlementStatus == 0}"
+            ng-click="ctrl.loadBySettlementStatus(0)"
+          >
+            <span class="settlement-headtab__item__text">
+              すべて (<span class="settlement-headtab__item__num"
+                >{{ctrl.counts.allCount}}</span
+              >)
+            </span>
+          </a>
+          <a
+            href="javascript:void(0);"
+            class="settlement-headtab__item before"
+            ng-class="{current: ctrl.settlementStatus == 1}"
+            ng-click="ctrl.loadBySettlementStatus(1)"
+          >
+            <span class="settlement-headtab__item__text">
+              出演前 (<span class="settlement-headtab__item__num"
+                >{{ctrl.counts.preOperationCount}}</span
+              >)
+            </span>
+          </a>
+          <a
+            href="javascript:void(0);"
+            class="settlement-headtab__item wait newbadge"
+            ng-class="{current: ctrl.settlementStatus == 2}"
+            ng-click="ctrl.loadBySettlementStatus(2)"
+          >
+            <span class="settlement-headtab__item__text">
+              未評価 (<span class="settlement-headtab__item__num"
+                >{{ctrl.counts.evaluationBeforeCount}}</span
+              >)
+              <span
+                class="newbadge__icon"
+                ng-if="ctrl.counts.evaluationBeforeCount != 0"
+                >!</span
+              >
+            </span>
+          </a>
+          <a
+            href="javascript:void(0);"
+            class="settlement-headtab__item done"
+            ng-class="{current: ctrl.settlementStatus == 3}"
+            ng-click="ctrl.loadBySettlementStatus(3)"
+          >
+            <span class="settlement-headtab__item__text">
+              完了 (<span class="settlement-headtab__item__num"
+                >{{ctrl.counts.endCount}}</span
+              >)
+            </span>
+          </a>
+        </div>
+      </div>
+      <!-- settlement-headtab -->
+
+      <div class="settlement-block">
+        <div class="settlement-search">
+          <div class="settlement-search__block">
+            <div class="settlement-search__num">
+              <span class="settlement-search__num--num"
+                >{{ctrl.page.totalElements}}</span
+              >
+              <span class="settlement-search__num--unit">件</span>
+            </div>
+            <div class="settlement-search__regidate">
+              <select
+                name="regidate"
+                ng-model="ctrl.sortColumn"
+                ng-change="ctrl.ascDescOrder(ctrl.sortColumn, 'desc')"
+              >
+                <option value="">-</option>
+                <option value="name">オファー名</option>
+                <option value="stday">決済日</option>
+                <option value="wkday">出演日</option>
+                <option value="cost">金額</option>
+                <option value="status">キャスト評価</option>
+              </select>
+            </div>
+          </div>
+          <div class="settlement-pn">
+            <pagination
+              th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+              total-items="ctrl.page.totalElements"
+              items-per-page="ctrl.page.size"
+              boundary-links="true"
+              lass="pagination-sm"
+              ng-model="ctrl.page.number"
+              ng-change="ctrl.load()"
+              previous-text="&lsaquo;"
+              next-text="&rsaquo;"
+              first-text="&laquo;"
+              last-text="&raquo;"
+            >
+            </pagination>
+            <p class="settlement-search__caption">
+              {{ctrl.page.totalElements}}件中{{ctrl.page.numberOfElements}}件表示
+            </p>
+          </div>
+        </div>
+        <!-- search-result -->
+
+        <div class="settlement-cancel">
+          <div class="settlement-cancel-item">
+            <div style="color: #333333">
+              オファーのキャンセルに伴う連絡はこちら
+            </div>
+            <a href="javascript:void(0);" ng-click="ctrl.openCancelPage()"
+              >キャンセル申請</a
+            >
+          </div>
+        </div>
+        <div class="settlement-offer">
+          <ul class="settlement-offer__list">
+            <li
+              class="settlement-offer__list__item"
+              ng-repeat="settlementData in ctrl.page.content"
+            >
+              <div class="settlement-offer__list__inner">
+                <div class="settlement-offer__list__col1">
+                  <span class="settlement-offer__id"
+                    >{{settlementData.job.jobToken}}</span
+                  >
+                  <a
+                    href="javascript:void(0);"
+                    class="settlement-offer__title"
+                    ng-click="ctrl.openJobDetailPage(0, settlementData.job)"
+                    >{{settlementData.job.jobName}}</a
+                  >
+                </div>
+                <div class="settlement-offer__list__col2">
+                  <div class="settlement-offer__date">
+                    <dl>
+                      <dt>出演日</dt>
+                      <dd>
+                        {{settlementData.workDay | date:'yyyy/MM/dd HH:mm'}}
+                      </dd>
+                    </dl>
+                    <dl>
+                      <dt>決済日（合格確定日）：</dt>
+                      <dd>
+                        {{settlementData.transactionDatetime | date:'yyyy/MM/dd
+                        HH:mm'}}
+                      </dd>
+                    </dl>
+                  </div>
+                  <div
+                    class="settlement-offer__payway"
+                    ng-if="settlementData.paymentType == 1 &amp;&amp; settlementData.accountType == 1"
+                  >
+                    <span class="settlement-offer__payway__label">カード</span>
+                    <a
+                      href="javascript:void(0);"
+                      class="settlement-offer__payway__invoice receipt"
+                      ng-click="ctrl.getReceipt(settlementData.id, settlementData.job.jobToken)"
+                      >領収書</a
+                    >
+                  </div>
+                  <div
+                    class="settlement-offer__payway"
+                    ng-if="settlementData.paymentType == 2 &amp;&amp; settlementData.accountType == 0"
+                  >
+                    <span class="settlement-offer__payway__label"
+                      >銀行振込</span
+                    >
+                    <span class="settlement-offer__payway__invoice"
+                      >請求書発行</span
+                    >
+                  </div>
+                  <div
+                    class="settlement-offer__payway"
+                    ng-if="settlementData.paymentType == 0 &amp;&amp; settlementData.accountType == 0"
+                  >
+                    <span class="settlement-offer__payway__label"
+                      >請求対象外</span
+                    >
+                  </div>
+                </div>
+                <div
+                  class="settlement-offer__list__col3"
+                  ng-if="!settlementData.addSettlementFlag"
+                >
+                  <div class="settlement-offer__result">
+                    <div class="settlement-offer__result__people">
+                      <span class="settlement-offer__result__title"
+                        >合格人数</span
+                      >
+                      <span class="settlement-offer__result__result"
+                        >{{settlementData.count}}人</span
+                      >
+                    </div>
+                    <div class="settlement-offer__result__price">
+                      <span class="settlement-offer__result__title"
+                        >決済金額（税込）</span
+                      >
+                      <span
+                        class="settlement-offer__result__result"
+                        ng-if="!(settlementData.accountType == 0 &amp;&amp; settlementData.paymentType == 0)"
+                        >￥{{settlementData.invoiceAmount | number}}</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="settlement-offer__list__col3"
+                  ng-if="settlementData.addSettlementFlag"
+                >
+                  <div class="settlement-offer__result">
+                    <div class="settlement-offer__result__people">
+                      <span class="settlement-offer__result__title"
+                        >増額人数</span
+                      >
+                      <span class="settlement-offer__result__result"
+                        >{{settlementData.count}}人</span
+                      >
+                    </div>
+                    <div class="settlement-offer__result__price">
+                      <span class="settlement-offer__result__title"
+                        >決済金額（税込）</span
+                      >
+                      <span
+                        class="settlement-offer__result__result"
+                        ng-if="!(settlementData.accountType == 0 &amp;&amp; settlementData.paymentType == 0)"
+                        >￥{{settlementData.invoiceAmount | number}}
+                        [増額分]</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="settlement-offer__list__col4">
+                  <div class="settlement-offer__btn">
+                    <label
+                      class="settlement-offer__btn--evaluate settlement-offer__btn--operation"
+                      ng-if="!settlementData.addSettlementFlag &amp;&amp; settlementData.settlementStatus == 0 &amp;&amp; !ctrl.judgeWorkStart(settlementData.job.workStartDatetime)"
+                      >出演開始前</label
+                    >
+                    <a
+                      href="javascript:void(0);"
+                      class="settlement-offer__btn--evaluate"
+                      ng-if="!settlementData.addSettlementFlag &amp;&amp; settlementData.settlementStatus == 0 &amp;&amp; ctrl.judgeWorkStart(settlementData.job.workStartDatetime) &amp;&amp; ctrl.completeStatus[settlementData.job.id]"
+                      ng-click="ctrl.openJobReportPage(settlementData.job.jobToken)"
+                      >未評価</a
+                    >
+                    <a
+                      href="javascript:void(0);"
+                      class="settlement-offer__btn--evaluate disabled"
+                      style="color: #fff; cursor: default"
+                      ng-if="!settlementData.addSettlementFlag &amp;&amp; settlementData.settlementStatus == 0 &amp;&amp; ctrl.judgeWorkStart(settlementData.job.workStartDatetime) &amp;&amp; !ctrl.completeStatus[settlementData.job.id]"
+                      >未評価（決済待ち)</a
+                    >
+                    <label
+                      class="settlement-offer__btn--evaluate disabled"
+                      ng-if="!settlementData.addSettlementFlag &amp;&amp; settlementData.settlementStatus == 1"
+                      >完了</label
+                    >
+                    <label
+                      class="settlement-offer__btn--evaluate disabled"
+                      ng-if="settlementData.addSettlementFlag"
+                      >未評価</label
+                    >
+                    <a
+                      href="javascript:void(0);"
+                      class="settlement-offer__btn--info"
+                      ng-click="ctrl.openDetailPage(settlementData.id, settlementData.job.jobToken)"
+                      >決済内容詳細</a
+                    >
+                  </div>
+                </div>
+              </div>
+            </li>
+            <!-- settlement-offer__list__item -->
+          </ul>
+        </div>
+        <!-- settlement-offer -->
+        <div class="settlement-search">
+          <div class="settlement-pn">
+            <pagination
+              th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+              total-items="ctrl.page.totalElements"
+              items-per-page="ctrl.page.size"
+              boundary-links="true"
+              lass="pagination-sm"
+              ng-model="ctrl.page.number"
+              ng-change="ctrl.load()"
+              previous-text="&lsaquo;"
+              next-text="&rsaquo;"
+              first-text="&laquo;"
+              last-text="&raquo;"
+            >
+            </pagination>
+            <p class="settlement-search__caption">
+              {{ctrl.page.totalElements}}件中{{ctrl.page.numberOfElements}}件表示
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- settlement-block -->
+
+      <div class="settlement-contact">
+        <div class="settlement-contact__inner">
+          <div class="settlement-contact__btn">
+            <a href="/contact/">お問い合わせフォーム</a>
+          </div>
+          <p class="settlement-contact__text">
+            ご要望がある場合はこちらからお問い合わせください。<br />050-3816-4240（受付時間：月〜金　10:00〜17:00）
+          </p>
+        </div>
+      </div>
+      <!-- settlement-contact -->
+    </article>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+      (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+      })();
+    </script>
+    <noscript>
+      <iframe
+        src="//b.yjtag.jp/iframe?c=TSDT5T1"
+        width="1"
+        height="1"
+        frameborder="0"
+        scrolling="no"
+        marginheight="0"
+        marginwidth="0"
+      ></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

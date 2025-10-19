@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="modal_blacklist">
+<script type="text/ng-template" id="modal_blacklist">
+<div class="area-modal">
+  <a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+  <h2 class="area-modal__h">注意事項アイコン</h2>
+
+  <div class="area-blacklist">
+
+    <div class="prt-blacklistindex">
+      <div class="prt-blacklistindex__img"><img src="/images/enterprise/blacklistindex.png" alt="" /></div>
+      <p class="prt-blacklistindex__text">
+        １度目の注意で付与→２度目で
+        <img src="/images/enterprise/icon_blacklist_warn01.png" alt="" />
+        付与→２度目で
+        <img src="/images/enterprise/icon_blacklist_warn02.png" alt="" />
+        付与<br />
+        継続的な改善がみられた場合にはアイコンの取り消し、
+        改善がみられない場合は強制退会となります。
+      </p>
+    </div><!-- .prt-blacklistindex -->
+
+    <ul class="prt-blacklisttypelist">
+      <li class="prt-blacklisttypelist__item">
+        <div class="prt-blacklisttypelist__icons">
+          <img src="/images/enterprise/icon_blacklist_dotacan01.png" alt="" />
+          <img src="/images/enterprise/icon_blacklist_dotacan02.png" alt="" />
+        </div>
+        <div class="prt-blacklisttypelist__content">
+          <h3 class="prt-blacklisttypelist__title">ドタキャン注意</h3>
+          <p class="prt-blacklisttypelist__text">
+            過去にドタキャン歴があります。起用の際はご注意ください。<br />
+            ・日時や場所 / 内容の最終確認<br />
+            ・１週前 / 前日の参加意思確認
+          </p>
+          <div class="prt-blacklisttypelist__link"><a href="https://guide.cloudcasting.jp/attention-icon/" target="_blank">このキャストの対処法について</a></div>
+        </div>
+      </li>
+      <li class="prt-blacklisttypelist__item">
+        <div class="prt-blacklisttypelist__icons">
+          <img src="/images/enterprise/icon_blacklist_chikoku01.png" alt="" />
+          <img src="/images/enterprise/icon_blacklist_chikoku02.png" alt="" />
+        </div>
+        <div class="prt-blacklisttypelist__content">
+          <h3 class="prt-blacklisttypelist__title">遅刻注意</h3>
+          <p class="prt-blacklisttypelist__text">
+            過去に遅刻歴があります。起用の際はご注意ください。<br />
+            ・日時や場所 / 内容の最終確認<br />
+            ・集合時間や緊急連絡先の通達
+          </p>
+          <div class="prt-blacklisttypelist__link"><a href="https://guide.cloudcasting.jp/attention-icon/" target="_blank">このキャストの対処法について</a></div>
+        </div>
+      </li>
+      <li class="prt-blacklisttypelist__item">
+        <div class="prt-blacklisttypelist__icons">
+          <img src="/images/enterprise/icon_blacklist_satsuei01.png" alt="" />
+          <img src="/images/enterprise/icon_blacklist_satsuei02.png" alt="" />
+        </div>
+        <div class="prt-blacklisttypelist__content">
+          <h3 class="prt-blacklisttypelist__title">撮影注意</h3>
+          <p class="prt-blacklisttypelist__text">
+            宣材写真が古い、または不正確な可能性があります。<br />
+            ・お顔や髪型わかる直近の写真の確認<br />
+            ・全身の姿がわかる直近の写真の確認
+          </p>
+          <div class="prt-blacklisttypelist__link"><a href="https://guide.cloudcasting.jp/attention-icon/" target="_blank">このキャストの対処法について</a></div>
+        </div>
+      </li>
+      <li class="prt-blacklisttypelist__item">
+        <div class="prt-blacklisttypelist__icons">
+          <img src="/images/enterprise/icon_blacklist_sns01.png" alt="" />
+          <img src="/images/enterprise/icon_blacklist_sns02.png" alt="" />
+        </div>
+        <div class="prt-blacklisttypelist__content">
+          <h3 class="prt-blacklisttypelist__title">SNS注意</h3>
+          <p class="prt-blacklisttypelist__text">
+            過去に依頼内容への未対応歴があります。<br />
+            ・SNS上でPRいただきたい内容の明確な提示<br />
+            ・投稿時期や回数など条件の再確認
+          </p>
+          <div class="prt-blacklisttypelist__link"><a href="https://guide.cloudcasting.jp/attention-icon/" target="_blank">このキャストの対処法について</a></div>
+        </div>
+      </li>
+    </ul><!-- .prt-blacklisttypelist -->
+    
+  </div><!-- .area-blacklist -->
+</div><!-- .area-modal -->
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

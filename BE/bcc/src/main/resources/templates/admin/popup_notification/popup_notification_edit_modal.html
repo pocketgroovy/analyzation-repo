@@ -1,0 +1,220 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <div th:fragment="edit_modal">
+      <script type="text/ng-template" id="popup_notification_edit_modal">
+        <form class="block" name="forms.form" novalidate="">
+          <div class="modal-header modal-header-1">
+            キャストポップアップ告知
+          </div>
+          <section class="modal-body form create-popup-content">
+            <section>
+              <div>
+                タイトル
+                <span
+                  class="inputRequired"
+                  ng-show="forms.form.title.$error.required"
+                >
+                  （必須）
+                </span>
+                <div>30文字</div>
+              </div>
+              <div>
+                <input
+                  class="form-control form-control-create"
+                  type="text"
+                  style="outline: none;"
+                  name="title"
+                  ng-model="ctrl.popupNotification.title"
+                  required=""
+                  placeholder="おすすめオファーの紹介！"
+                  th:attr="maxlength=30"
+                  ng-maxlength="30"
+                  ng-required="true"
+                  ng-change="ctrl.validateInputTitle()"
+                />
+              </div>
+            </section>
+            <section>
+              <div class="lead-box">
+                リード文
+                <div>100文字</div>
+              </div>
+              <div class="lead-box">
+                <textarea
+                  row="2"
+                  class="form-control form-control-create lead-sentence"
+                  type="text"
+                  style="outline: none;"
+                  name="leadSentence"
+                  ng-model="ctrl.popupNotification.leadSentence"
+                  placeholder="【高収入】オファー名○○○○"
+                  th:attr="maxlength=100"
+                  ng-maxlength="100"
+                  ng-change="ctrl.validateInputSentence()"
+                ></textarea>
+                <div class="sentence-notice">
+                  ※画像かリード文のどちらかを入れてください
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <div class="box-image">
+                画像
+                <div>(JPG/PNG 5MB以下)</div>
+              </div>
+              <div class="box-image">
+                <div
+                  id="jobMainImgErea"
+                  style="text-align: center; background: #f5f6f7; border: 2px solid #ebf0f2; color: #999"
+                  gcs-file-dropzone="[image/png, image/jpeg, image/gif]"
+                  ng-model="ctrl.popupNotification.image"
+                  data-max-file-size="5"
+                  data-max-file-length="1"
+                  name="image"
+                  data-init-subdir=""
+                >
+                  <label for="image" class="img-label" style="padding: 20px;">
+                    <div class="add-image-text">
+                      ドラッグ&ドロップで画像を追加
+                    </div>
+                    <div class="add-image-button">ファイルを選択</div>
+                  </label>
+                </div>
+                <div style="margin-top: 7px;">
+                  ※画像の横幅は420px推奨、縦幅は自動伸縮されます、圧縮ソフト推奨
+                </div>
+                <div style="margin-top: 7px;">
+                  ※画像かリード文のどちらかを入れてください
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <div class="link-name">
+                リンク名
+                <span
+                  class="inputRequired"
+                  ng-show="forms.form.linkName.$error.required"
+                >
+                  （必須）
+                </span>
+                <div>20文字</div>
+              </div>
+              <div class="link-name">
+                <input
+                  class="form-control form-control-create"
+                  type="text"
+                  style="outline: none;"
+                  name="linkName"
+                  ng-model="ctrl.popupNotification.linkName"
+                  required=""
+                  placeholder="詳しくはこちら"
+                  ng-required="true"
+                  th:attr="maxlength=20"
+                  ng-maxlength="20"
+                  ng-change="ctrl.validateInputLink()"
+                />
+                <div style="margin-top: 7px;">※ボタンラベル</div>
+              </div>
+            </section>
+
+            <section>
+              <div class="link-url">
+                リンクURL
+                <span
+                  class="inputRequired"
+                  ng-show="forms.form.url.$error.required"
+                >
+                  （必須）
+                </span>
+                <div>半角英数字</div>
+              </div>
+              <div class="link-url">
+                <input
+                  class="form-control form-control-create"
+                  type="text"
+                  style="outline: none;"
+                  name="url"
+                  ng-model="ctrl.popupNotification.url"
+                  required=""
+                  placeholder="https://cloudcasting.jp/cast/job/JBxxxxxxxxxxxxxxxxxx"
+                  th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_URL+'/'}"
+                  ng-required="true"
+                />
+                <div style="margin-top: 7px;" ng-class="{'inputRequired': ctrl.popupNotification.url && !ctrl.popupNotification.url.startsWith('http') && !ctrl.popupNotification.url.startsWith('https')}">
+                  ※「http」または「https」から始まるURLでご入力ください
+                </div>
+              </div>
+            </section>
+            <section>
+              <div>公開状態</div>
+              <div style="display: inline-flex;">
+                <input
+                  id="publicOption"
+                  class="form-control form-control-create radio-button"
+                  type="radio"
+                  name="option0"
+                  ng-value="true"
+                  ng-model="ctrl.popupNotification.publicState"
+                />
+                <label class="radio-button-text" for="publicOption">公開</label>
+              </div>
+              <div style="display: inline-flex;">
+                <input
+                  id="privateOption"
+                  class="form-control form-control-create radio-button"
+                  type="radio"
+                  name="option1"
+                  ng-value="false"
+                  ng-model="ctrl.popupNotification.publicState"
+                />
+                <label class="radio-button-text" for="privateOption">非公開</label>
+              </div>
+            </section>
+          </section>
+
+          <div class="footer-container">
+            <div
+              class="modal-footer-1"
+              style="display: flex; justify-content: space-between;"
+            >
+              <div class="button-delete">
+                <a
+                  class="btn btn-gray btn-delete"
+                  bootstrap-confirm-notification="ctrl.delete()"
+                  confirm-header="本当に削除しますか？"
+                  confirm-message="一度削除すると元に戻すことはできません。よろしいですか？"
+                >
+                  <span class="add-on icon-l"></span>
+                  <span class="delete-text">削除</span>
+                </a>
+              </div>
+              <div class="group-btn">
+                <a
+                  class="btn btn-pink"
+                  ng-disabled="forms.form.$invalid || ctrl.popupNotification.url && !ctrl.popupNotification.url.startsWith('http') && !ctrl.popupNotification.url.startsWith('https') || ctrl.required || ctrl.inputTitleError || ctrl.inputSentenceError || ctrl.inputLinkError"
+                  bootstrap-confirm-notification="ctrl.save()"
+                  confirm-header="キャストポップアップ告知"
+                  confirm-message="キャストポップアップ告知を保存します。状態を公開に設定した場合キャストに公開されます。<br>よろしいですか？"
+                >
+                  <span class="add-on entypo-upload-cloud icon-l"></span>　保存
+                </a>
+                <a
+                  style="margin-left: 10px;"
+                  class="btn btn-white"
+                  bootstrap-confirm="ctrl.dismiss()"
+                  confirm-header="キャストポップアップ告知編集"
+                  confirm-message="編集内容を破棄します。よろしいですか？"
+                >
+                  キャンセル
+                </a>
+              </div>
+            </div>
+          </div>
+        </form>
+      </script>
+    </div>
+    <th:block th:include="common/google-analytics :: google-analytics"></th:block>
+  </body>
+</html>

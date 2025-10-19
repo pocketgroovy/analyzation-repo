@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}"
+th:with="usertype='client', active='cast'">
+	<head>
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/cast/skill-search-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/feature-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/talent-genre-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/google-conversion-config.js(v=${@environment.getProperty('content.version')})}"></script>
+	</head>
+	<body ng-controller='SkillSearchController as ctrl' class="top-login-after">
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+			<th:block th:replace="client/cast/search/search_navi :: search_navi('skill')"></th:block>
+
+			<div class="search-block">
+
+				<th:block th:replace="client/cast/search/caption :: caption('skill')"></th:block>
+
+				<form class="search-headbox" ng-submit="ctrl.searchByWord(ctrl.freeword)">
+					<input type="text" placeholder="イベントの司会　MC　演技　など" ng-model="ctrl.freeword" />
+					<a href="javascript:void(0)" class="search-headbox__btn" ng-click="ctrl.searchByWord(ctrl.freeword)">検索</a>
+					<div class="search-headbox__genre">
+						<p class="search-headbox__genre__h">ジャンル検索：</p>
+						<ul class="search-genrelist">
+							<li class="search-genrelist__item" th:each="skillGenre : ${skillGenres}">
+								<a th:href="@{/client/cast/skill_list_by_genre_id(genreId=${skillGenre.id})}" th:text="${skillGenre.name}">スキルジャンル名</a>
+							</li>
+						</ul><!-- .search-genrelist -->
+					</div>
+				</form><!-- .search-headbox -->
+
+				<div class="search-contentbox">
+					<div class="search-contentbox__inner">
+						<div class="search-contentbox__h">
+							<h2 class="search-contentbox__h__text">プロダクション特集</h2>
+						</div>
+						<th:block th:include="client/_renewal_201908/parts/productions :: productions"></th:block>
+					</div>
+				</div><!-- .search-contentbox -->
+			</div><!-- search-block -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

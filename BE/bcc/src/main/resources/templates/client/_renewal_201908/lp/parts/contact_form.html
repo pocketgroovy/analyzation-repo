@@ -1,0 +1,553 @@
+<th:block th:fragment="contact_form">
+
+  <form id="contact-form" class="logoutlp-form" name="form" novalidate="" ng-cloak="" ng-submit="ctrl.submit(form)" ng-if="!ctrl.confirm">
+    <h2 class="logoutlp-form__h">お問い合わせ</h2>
+    <p class="logoutlp-form__caption">
+      運営事業者であるBIJIN&amp;Co.株式会社の担当者よりご連絡いたします。
+    </p>
+    <p class="logoutlp-form__caption">
+      ※なお、多数のお問い合わせをいただいておりますため、ご返信までに１～２営業日いただくことがございます。予めご了承くださいませ。<br />
+      下記の注意事項をご確認いただき、必要な情報をご入力の上「入力内容の確認画面へ」ボタンをクリックしてください。（<span class="logoutlp-form__red">※</span>印がついている項目は入力必須です）
+    </p>
+    
+    <div class="logoutlp-formbox">
+      <h3 class="logoutlp-formbox__h">基本情報</h3>
+      <ul class="logoutlp-formlist">
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">お名前</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="山田太郎" name="name" ng-model="ctrl.contact.name" ng-required="true" /></div>
+            <p class="logoutlp-formlist__error" ng-show="(form.name.$touched || form.$submitted) &amp;&amp; form.name.$error.required">※必須項目です</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">ふりがな</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="やまだたろう" name="kana" ng-model="ctrl.contact.kana" ng-required="true" /></div>
+            <p class="logoutlp-formlist__error" ng-show="(form.kana.$touched || form.$submitted) &amp;&amp; form.kana.$error.required">※必須項目です</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">メールアドレス</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="email" placeholder="emaii@email.com" name="email" ng-model="ctrl.contact.email" ng-required="true" /></div>
+            <p class="logoutlp-formlist__tdcaption">半角英数字</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.email.$touched || form.$submitted) &amp;&amp; form.email.$error.required">※必須項目です</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.email.$touched || form.$submitted) &amp;&amp; form.email.$error.email">
+              ※メールアドレスは半角英数字でご入力ください<br />
+              ※メールアドレスを正しくご入力ください
+            </p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">電話番号</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__tel">
+              <input type="tel" placeholder="03" name="tel1" ng-model="ctrl.label.tel1" ng-pattern="/^-?\d+$/" ng-required="true" />
+              <span class="logoutlp-formlist__tel__unit">-</span>
+              <input type="tel" placeholder="1234" name="tel2" ng-model="ctrl.label.tel2" ng-pattern="/^-?\d+$/" ng-required="true" />
+              <span class="logoutlp-formlist__tel__unit">-</span>
+              <input type="tel" placeholder="5678" name="tel3" ng-model="ctrl.label.tel3" ng-pattern="/^-?\d+$/" ng-required="true" />
+            </div>
+            <p class="logoutlp-formlist__tdcaption">半角数字</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.tel1.$touched || form.tel2.$touched  || form.tel3.$touched || form.$submitted) &amp;&amp; (form.tel1.$error.required || form.tel2.$error.required || form.tel3.$error.required)">※必須項目です</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.tel1.$touched || form.tel2.$touched  || form.tel3.$touched || form.$submitted) &amp;&amp; (form.tel1.$error.pattern || form.tel2.$error.pattern || form.tel3.$error.pattern)">※電話番号は半角数字でご入力ください</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">会社名・屋号名</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="山田商事" name="businessName" ng-model="ctrl.contact.businessName" ng-required="true" /></div>
+            <p class="logoutlp-formlist__error" ng-show="(form.businessName.$touched || form.$submitted) &amp;&amp; form.businessName.$error.required">※必須項目です</p>
+          </div>
+        </li>
+      </ul><!-- .logoutlp-formlist -->
+    </div><!-- .logoutlp-formbox -->
+    <div class="logoutlp-formbox" th:if="${prefix == 'advertisement' || prefix == 'media' || prefix == 'event' || prefix == 'sns-marketing' || prefix == 'youtuber'}">
+      <h3 class="logoutlp-formbox__h">お問い合わせ内容</h3>
+      <ul class="logoutlp-formlist">
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">実施日時 希望</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="2020年6月25日" name="implementation" ng-model="ctrl.contact.implementation" ng-required="true" /></div>
+            <p class="logoutlp-formlist__error" ng-show="(form.implementation.$touched || form.$submitted) &amp;&amp; form.implementation.$error.required">※必須項目です</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">ご予算</p>
+            <p class="logoutlp-formlist__hcaption">（消費税・交通費除く）</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="50000" name="budget" ng-model="ctrl.contact.budget" ng-required="true" ng-pattern="/^-?\d+$/" /></div>
+            <p class="logoutlp-formlist__tdcaption">半角数字</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.budget.$touched || form.$submitted) &amp;&amp; form.budget.$error.required">※必須項目です</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.budget.$touched || form.$submitted) &amp;&amp; form.budget.$error.pattern">※ご予算は半角数字でご入力ください</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">希望出演者</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="" name="desiredPerformer" ng-model="ctrl.contact.desiredPerformer" /></div>
+          </div>
+        </li>
+      </ul><!-- .logoutlp-formlist -->
+    </div><!-- .logoutlp-formbox -->
+    <div class="logoutlp-formbox" th:if="${prefix == 'lecture'}">
+      <h3 class="logoutlp-formbox__h">お問い合わせ内容</h3>
+      <ul class="logoutlp-formlist">
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">実施日時 希望</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="2020年6月25日" name="implementation" ng-model="ctrl.contact.implementation" ng-required="true" /></div>
+            <p class="logoutlp-formlist__error" ng-show="(form.implementation.$touched || form.$submitted) &amp;&amp; form.implementation.$error.required">※必須項目です</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">ご予算</p>
+            <p class="logoutlp-formlist__hcaption">（消費税・交通費除く）</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="50000" name="budget" ng-model="ctrl.contact.budget" ng-required="true" ng-pattern="/^-?\d+$/" /></div>
+            <p class="logoutlp-formlist__tdcaption">半角数字</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.budget.$touched || form.$submitted) &amp;&amp; form.budget.$error.required">※必須項目です</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.budget.$touched || form.$submitted) &amp;&amp; form.budget.$error.pattern">※ご予算は半角数字でご入力ください</p>
+          </div>
+        </li>
+      </ul><!-- .logoutlp-formlist -->
+    </div><!-- .logoutlp-formbox -->
+
+    <div class="logoutlp-formbox" th:if="${prefix == 'audition'}">
+      <h3 class="logoutlp-formbox__h">お問い合わせ内容</h3>
+      <ul class="logoutlp-formlist">
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">実施日時 希望</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="2020年6月25日" name="implementation" ng-model="ctrl.contact.implementation" ng-required="true" /></div>
+            <p class="logoutlp-formlist__error" ng-show="(form.implementation.$touched || form.$submitted) &amp;&amp; form.implementation.$error.required">※必須項目です</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">対象サービス・商品</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="化粧品ブランド「BIJIN」" name="service" ng-model="ctrl.contact.service" /></div>
+            <p class="logoutlp-formlist__tdcaption">ご予定の商品名・サービス名・イベント名など。</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">その他</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><textarea name="etc" ng-model="ctrl.contact.etc"></textarea></div>
+          </div>
+        </li>
+      </ul><!-- .logoutlp-formlist -->
+    </div><!-- .logoutlp-formbox -->
+
+    <div class="logoutlp-formbox" th:if="${prefix == 'gather-people'}">
+      <h3 class="logoutlp-formbox__h">お問い合わせ内容</h3>
+      <ul class="logoutlp-formlist">
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h logoutlp-formlist__h--required">実施日時 希望</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="2020年6月25日" name="implementation" ng-model="ctrl.contact.implementation" ng-required="true" /></div>
+            <p class="logoutlp-formlist__error" ng-show="(form.implementation.$touched || form.$submitted) &amp;&amp; form.implementation.$error.required">※必須項目です</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">対象サービス・商品</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="化粧品ブランド「BIJIN」" name="service" ng-model="ctrl.contact.service" /></div>
+            <p class="logoutlp-formlist__tdcaption">ご予定の商品名・サービス名・イベント名など。</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">参考URL</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="url" placeholder="" name="url" ng-model="ctrl.contact.url" /></div>
+            <p class="logoutlp-formlist__error" ng-show="(form.url.$touched || form.$submitted) &amp;&amp; form.url.$error.url">※参考URLを正しくご入力ください</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">キャスティングの目的</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><textarea name="purpose" ng-model="ctrl.contact.purpose"></textarea></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">顧客ターゲット</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="25~35歳を中心としたファッション感度の高い男女" name="target" ng-model="ctrl.contact.target" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">起用予定人数</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="30" name="customerCount" ng-model="ctrl.contact.customerCount" ng-pattern="/^-?\d+$/" /></div>
+            <p class="logoutlp-formlist__tdcaption">半角数字</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.customerCount.$touched || form.$submitted) &amp;&amp; form.customerCount.$error.pattern">※来場予定人数は半角数字でご入力ください</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">その他</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><textarea name="etc" ng-model="ctrl.contact.etc"></textarea></div>
+          </div>
+        </li>
+      </ul><!-- .logoutlp-formlist -->
+    </div><!-- .logoutlp-formbox -->
+
+    <div class="logoutlp-formbox" th:if="${prefix == 'advertisement'}">
+      <h3 class="logoutlp-formbox__h">
+        その他の内容
+        <span class="logoutlp-formbox__h__caption">（わかっている情報があればご入力ください）</span>
+      </h3>
+      <p class="logoutlp-formbox__caption">
+        ※ 空欄でもお問い合わせ可能です。<br />
+        ※ 空欄の場合、お問い合わせ後に、ヒアリングのために、ご連絡をさせていただく場合がございます。
+      </p>
+      <ul class="logoutlp-formlist">
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">対象サービス・商品</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="化粧品ブランド「BIJIN」" name="service" ng-model="ctrl.contact.service" /></div>
+            <p class="logoutlp-formlist__tdcaption">ご予定の商品名・サービス名・イベント名など。</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">対象のURL</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="url" placeholder="" name="url" ng-model="ctrl.contact.url" /></div>
+            <p class="logoutlp-formlist__error" ng-show="(form.url.$touched || form.$submitted) &amp;&amp; form.url.$error.url">※対象のURLを正しくご入力ください</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">キャスティングの目的</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><textarea name="purpose" ng-model="ctrl.contact.purpose"></textarea></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">顧客ターゲット</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="25~35歳を中心としたファッション感度の高い男女" name="target" ng-model="ctrl.contact.target" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">起用予定人数</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="30" name="customerCount" ng-model="ctrl.contact.customerCount" ng-pattern="/^-?\d+$/" /></div>
+            <p class="logoutlp-formlist__tdcaption">半角数字</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.customerCount.$touched || form.$submitted) &amp;&amp; form.customerCount.$error.pattern">※来場予定人数は半角数字でご入力ください</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">肖像利用期間</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="" name="usagePeriod" ng-model="ctrl.contact.usagePeriod" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">競合排他の有無</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><textarea name="competitiveExclusion" ng-model="ctrl.contact.competitiveExclusion"></textarea></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">その他</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><textarea name="etc" ng-model="ctrl.contact.etc"></textarea></div>
+          </div>
+        </li>
+      </ul><!-- .logoutlp-formlist -->
+    </div><!-- .logoutlp-formbox -->
+
+    <div class="logoutlp-formbox" th:if="${prefix == 'media' || prefix == 'sns-marketing' || prefix == 'youtuber'}">
+      <h3 class="logoutlp-formbox__h">
+        その他の内容
+        <span class="logoutlp-formbox__h__caption">（わかっている情報があればご入力ください）</span>
+      </h3>
+      <p class="logoutlp-formbox__caption">
+        ※ 空欄でもお問い合わせ可能です。<br />
+        ※ 空欄の場合、お問い合わせ後に、ヒアリングのために、ご連絡をさせていただく場合がございます。
+      </p>
+      <ul class="logoutlp-formlist">
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">対象サービス・商品</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="化粧品ブランド「BIJIN」" name="service" ng-model="ctrl.contact.service" /></div>
+            <p class="logoutlp-formlist__tdcaption">ご予定の商品名・サービス名・イベント名など。</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">参考のURL</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="url" placeholder="" name="url" ng-model="ctrl.contact.url" /></div>
+            <p class="logoutlp-formlist__error" ng-show="(form.url.$touched || form.$submitted) &amp;&amp; form.url.$error.url">※参考のURLを正しくご入力ください</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">キャスティングの目的</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><textarea name="purpose" ng-model="ctrl.contact.purpose"></textarea></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">顧客ターゲット</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="25~35歳を中心としたファッション感度の高い男女" name="target" ng-model="ctrl.contact.target" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">起用予定人数</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="30" name="customerCount" ng-model="ctrl.contact.customerCount" ng-pattern="/^-?\d+$/" /></div>
+            <p class="logoutlp-formlist__tdcaption">半角数字</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.customerCount.$touched || form.$submitted) &amp;&amp; form.customerCount.$error.pattern">※来場予定人数は半角数字でご入力ください</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">その他</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><textarea name="etc" ng-model="ctrl.contact.etc"></textarea></div>
+          </div>
+        </li>
+      </ul><!-- .logoutlp-formlist -->
+    </div><!-- .logoutlp-formbox -->
+
+    <div class="logoutlp-formbox" th:if="${prefix == 'lecture'}">
+      <h3 class="logoutlp-formbox__h">
+        その他の内容
+        <span class="logoutlp-formbox__h__caption">（わかっている情報があればご入力ください）</span>
+      </h3>
+      <p class="logoutlp-formbox__caption">
+        ※ 空欄でもお問い合わせ可能です。<br />
+        ※ 空欄の場合、お問い合わせ後に、ヒアリングのために、ご連絡をさせていただく場合がございます。
+      </p>
+      <ul class="logoutlp-formlist">
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">主催者名</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="全店舗マネージャー　社内実行委員会" name="organizerName" ng-model="ctrl.contact.organizerName" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">イベント名</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="社内研修" name="eventName" ng-model="ctrl.contact.eventName" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">講演予定出演時間</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="11:00～15:00の間、60～90分予定" name="talkTime" ng-model="ctrl.contact.talkTime" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">会場名</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="（施設名）例　品川プリンスホテル　メインタワー　10F　宴会場" name="address1" ng-model="ctrl.contact.address1" /></div>
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="（住所）例　〒108-8611 東京都港区高輪４丁目１０−３０" name="address2" ng-model="ctrl.contact.address2" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">来場予定人数</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="30" name="customerCount" ng-model="ctrl.contact.customerCount" ng-pattern="/^-?\d+$/" /></div>
+            <p class="logoutlp-formlist__tdcaption">半角数字</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.customerCount.$touched || form.$submitted) &amp;&amp; form.customerCount.$error.pattern">※来場予定人数は半角数字でご入力ください</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">聴講対象者</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="主催管理職の方々" name="targetAudience" ng-model="ctrl.contact.targetAudience" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">年齢層</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="40−50代がメイン ほぼ男性（9：1）" name="ageGroupAndGenderRatio" ng-model="ctrl.contact.ageGroupAndGenderRatio" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">その他</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><textarea name="etc" ng-model="ctrl.contact.etc"></textarea></div>
+          </div>
+        </li>
+      </ul><!-- .logoutlp-formlist -->
+    </div><!-- .logoutlp-formbox -->
+
+    <div class="logoutlp-formbox" th:if="${prefix == 'event'}">
+      <h3 class="logoutlp-formbox__h">
+        その他の内容
+        <span class="logoutlp-formbox__h__caption">（わかっている情報があればご入力ください）</span>
+      </h3>
+      <p class="logoutlp-formbox__caption">
+        ※ 空欄でもお問い合わせ可能です。<br />
+        ※ 空欄の場合、お問い合わせ後に、ヒアリングのために、ご連絡をさせていただく場合がございます。
+      </p>
+      <ul class="logoutlp-formlist">
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">主催者名</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="全店舗マネージャー　社内実行委員会" name="organizerName" ng-model="ctrl.contact.organizerName" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">イベント名</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="社内研修" name="eventName" ng-model="ctrl.contact.eventName" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">予定出演時間</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="11:00～15:00の間、60～90分予定" name="talkTime" ng-model="ctrl.contact.talkTime" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">会場名</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="（施設名）例　品川プリンスホテル　メインタワー　10F　宴会場" name="address1" ng-model="ctrl.contact.address1" /></div>
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="（住所）例　〒108-8611 東京都港区高輪４丁目１０−３０" name="address2" ng-model="ctrl.contact.address2" /></div>
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="（最寄りからのアクセス）例　JR「品川」駅から徒歩2分など" name="address3" ng-model="ctrl.contact.address3" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">来場予定人数</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="30" name="customerCount" ng-model="ctrl.contact.customerCount" ng-pattern="/^-?\d+$/" /></div>
+            <p class="logoutlp-formlist__tdcaption">半角数字</p>
+            <p class="logoutlp-formlist__error" ng-show="(form.customerCount.$touched || form.$submitted) &amp;&amp; form.customerCount.$error.pattern">※来場予定人数は半角数字でご入力ください</p>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">聴講対象者</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="主催管理職の方々" name="targetAudience" ng-model="ctrl.contact.targetAudience" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">年齢層/男女比（構成比）</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><input type="text" placeholder="40−50代がメイン ほぼ男性（9：1）" name="ageGroupAndGenderRatio" ng-model="ctrl.contact.ageGroupAndGenderRatio" /></div>
+          </div>
+        </li>
+        <li class="logoutlp-formlist__item">
+          <div class="logoutlp-formlist__th">
+            <p class="logoutlp-formlist__h">その他</p>
+          </div>
+          <div class="logoutlp-formlist__td">
+            <div class="logoutlp-formlist__input"><textarea name="etc" ng-model="ctrl.contact.etc"></textarea></div>
+          </div>
+        </li>
+      </ul><!-- .logoutlp-formlist -->
+    </div><!-- .logoutlp-formbox -->
+
+    <p class="logoutlp-form__note">
+      お問い合わせいただきました内容は、弊社の掲げる個人情報保護方針に沿って管理し、お客様の同意なく第三者に開示・提供することはございません。<br />
+      詳細につきましては、当サイトの「<a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a>」をご参照ください。
+    </p>
+    <div class="logoutlp-form__submit"><input type="submit" value="入力内容の確認画面へ" /></div>
+    <p class="logoutlp-form__note">
+      * 弊社からのメールは @bijin-co.jp、@cloudcasting.jpドメインのアドレスから送信されます。このドメインからのメールを受信可能にご設定ください。
+    </p>
+  </form><!-- .logoutlp-form -->
+              
+</th:block>

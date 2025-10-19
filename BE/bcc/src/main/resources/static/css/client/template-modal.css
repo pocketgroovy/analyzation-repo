@@ -1,0 +1,179 @@
+@charset "utf-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/client/cast-offer/1/●●●●（OF ID/
+   https://cloudcasting.jp/client/recruitment/1/●●●●（JB ID/ */
+
+.area-offertempselect {
+  padding: 16px 24px; }
+  .area-offertempselect__head {
+    margin-bottom: 20px; }
+  .area-offertempselect__catch {
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center; }
+  .area-offertempselect__note {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    display: flex;
+    align-items: center; }
+    .area-offertempselect__note__h {
+      min-width: 80px;
+      padding-left: 20px;
+      background: url('/images/client/note_triangle.png') no-repeat left center/14px auto;
+      color: #d0021b;
+      font-size: 14px; }
+    .area-offertempselect__note__text {
+      font-size: 12px; }
+
+.prt-flexbox {
+  display: flex; }
+  .prt-flexbox--spacebetween {
+    justify-content: space-between; }
+
+.offertemphit {
+  display: flex; }
+  .offertemphit__label {
+    margin-right: 6px;
+    font-size: 12px; }
+  .offertemphit__result {
+    color: #56b8b8;
+    font-weight: bold; }
+    .offertemphit__result__num {
+      font-size: 24px;
+      font-weight: inherit; }
+    .offertemphit__result__unit {
+      font-size: 14px;
+      font-weight: inherit; }
+
+.offertemppulldown {
+  width: 255px;
+  display: block;
+  font-size: 12px;
+  position: relative; }
+  .offertemppulldown::before {
+    content: "▼";
+    position: absolute;
+    pointer-events: none;
+    top: 50%; right: 10px;
+    color: #d8d8d8;
+    font-size: 10px;
+    transform: translateY(-50%); }
+  .offertemppulldown select {
+    width: 100%;
+    height: 30px;
+    padding: 0 24px 0 18px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 2px;
+    color: #48495b;
+    display: flex;
+    align-items: center;
+    font-size: 12px; }
+
+.offertemplist {
+  position: relative; }
+  .offertemplist__item {
+    padding: 16px;
+    display: flex;
+    justify-content: space-between; }
+    .offertemplist__item + .offertemplist__item {
+      border-bottom: 1px solid #e1e1e9; }
+    .offertemplist__item--pickup {
+      background-color: #fffeee;
+      border: 2px solid #ef8201; }
+  .offertemplist__l {
+    display: flex;
+    align-items: center; }
+  .offertemplist__r {
+    padding-left: 16px;
+    display: flex;
+    align-items: center; }
+  .offertemplist__pickup {
+    width: 64px;
+    height: 64px;
+    margin-right: 20px;
+    background: url('/images/promotion/zoom_mtg/icon/pickup.png') no-repeat center/contain;
+    display: none; }
+    .offertemplist__item--pickup .offertemplist__pickup {display: block;}
+  .offertemplist__bnr a {
+    padding: 14px;
+    background-color: #56b8b8;
+    border-radius: 2px;
+    color: #fff;
+    display: inline-block;
+    font-size: 14px;
+    line-height: 1;
+    text-align: center; }
+    .offertemplist__bnr a:hover {opacity: .8; }
+  .offertemplist__genre {
+    display: flex;
+    align-items: center;
+    line-height: 1; }
+    .offertemplist__genre__label {
+      margin-right: 8px;
+      font-size: 12px; }
+    .offertemplist__genre__type {
+      padding: 5px 5px 5px 24px;
+      background-color: #f7f7f7;
+      border: solid 1px #e6e6e6;
+      border-radius: 3px;
+      color: #3d3b38; }
+      .offertemplist__genre__type--movie {
+        background: url('/images/promotion/zoom_mtg/icon/icon-movie.png') no-repeat left 5px center; }
+      .offertemplist__genre__type--audition {
+        background: url('/images/promotion/zoom_mtg/icon/icon-audition.png') no-repeat left 5px center; }
+      .offertemplist__genre__type--cm {
+        background: url('/images/promotion/zoom_mtg/icon/icon-cm.png') no-repeat left 5px center; }
+      .offertemplist__genre__type--event {
+        background: url('/images/promotion/zoom_mtg/icon/icon-event.png') no-repeat left 5px center; }
+      .offertemplist__genre__type--other {
+        background: url('/images/promotion/zoom_mtg/icon/icon-other.png') no-repeat left 5px center; }
+      .offertemplist__genre__type--sns {
+        background: url('/images/promotion/zoom_mtg/icon/icon-sns.png') no-repeat left 5px center; }
+      .offertemplist__genre__type--song {
+        background: url('/images/promotion/zoom_mtg/icon/icon-song.png') no-repeat left 5px center; }
+      .offertemplist__genre__type--writing {
+        background: url('/images/promotion/zoom_mtg/icon/icon-writing.png') no-repeat left 5px center; }
+  .offertemplist__name {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.25; }
+    .offertemplist__name a {
+      color: #56b8b8;
+      text-decoration: underline; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .area-offertempselect {
+    padding: 16px; }
+    .area-offertempselect__note {
+      display: block;
+      text-align: center; }
+      .area-offertempselect__note__h {
+        margin-bottom: 6px;
+        display: inline-block; }
+
+  .prt-flexbox {
+    flex-wrap: wrap; }
+    .prt-flexbox__item + .prt-flexbox__item {
+      margin-top: 10px; }
+
+  .offertemplist__item {
+    padding: 12px;
+    display: block; }
+    .offertemplist__r {
+      margin-top: 14px;
+      padding: 0;
+      justify-content: center; }
+
+}

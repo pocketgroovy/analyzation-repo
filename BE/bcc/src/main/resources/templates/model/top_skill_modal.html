@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <link rel="stylesheet" th:href="@{/css/model/default.css(v=${@environment.getProperty('content.version')})}" />
+    <div th:fragment="top_skill_modal">
+      <script type="text/ng-template" id="top_skill_modal">
+          <div class="modal-newoption-skills">
+            <div class="modal-newoption-skills__content">
+                <div class="modal-newoption-skills__close"><a href="javascript:void(0);" ng-click="ctrl.dismiss()"></a></div>
+                <p class="modal-newoption-skills__catch">新機能追加</p>
+                <p class="modal-newoption-skills__text"></p>
+                <img src="/images/model/skills/popimg.png" alt="" />
+                <a href="javascript:void(0);" class="modal-newoption-skills__notagain" ng-class="{on: ctrl.acs==1}" ng-click="ctrl.change()">次回から表示しない</a>
+            </div>
+            <div class="modal-newoption-skills__btns">
+                <a href="javascript:void(0)" class="modal-newoption-skills__btns__back" ng-click="ctrl.dismiss()">閉じる</a>
+                <a href="javascript:void(0)" class="modal-newoption-skills__btns__set" ng-click="ctrl.changePage('/cast/skilllist')">今すぐ設定する</a>
+            </div>
+        </div>
+      </script>
+    </div>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+        (function () {
+            var tagjs = document.createElement("script");
+            var s = document.getElementsByTagName("script")[0];
+            tagjs.async = true;
+            tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+            s.parentNode.insertBefore(tagjs, s);
+        }());
+    </script>
+    <noscript>
+      <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

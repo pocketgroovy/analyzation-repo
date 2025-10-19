@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body th:fragment="cancel_policy_modal">
+
+	<style>
+
+    	.modal-lg {
+    		max-width: 800px; }
+		.modal-content {
+			margin: 100px auto 0;
+			max-width: 800px;
+			width: 100%;
+			height: auto; }
+	</style>
+
+    <script th:src="@{/js/common/controller/modal/cancel-policy-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+	<div>
+	<script type="text/ng-template" id="cancel_policy_modal">
+
+		<link rel="stylesheet" href="/css/model/cancel-policy_modal.css" />
+
+        <div class="cancel-policy-modal">
+
+			<a href="javascript:void(0);" class="cancel-policy-modal__close" ng-click="ctrl.dismiss()"></a>
+
+        	<p class="cancel-policy-modal__h">キャンセルポリシー</p>
+        	<p class="cancel-policy-modal__red">※応募の前に、必ずお読みください。</p>
+
+            <div id="agreement" class="cancel-policy__box">
+                <p class="cancel-policy__box__about">キャストの皆様の出演契約は「合格」（クライアントが決済処理をした時点）で「契約成立」となります。</p>
+                <p class="cancel-policy__box__about">キャストの皆さまの出演契約は、次のすべてが契約内容となります。<br />
+                    ・案件に掲載されている内容<br />
+                    ・メッセージ内容<br />
+                    ・利用規約の内容
+                </p>
+                <p class="cancel-policy__box__about--red">契約成立後の自己都合によるキャンセルは、クライアントを始め、多くの関係者に多大な迷惑をかけることになります。<br />
+                    そのため、下記のキャンセルポリシーについてご同意をいただいておりますので、十分ご確認ください。
+                </p>
+                <p class="cancel-policy__box__h">キャンセルポリシー</p>
+                <ul class="cancel-policy__list">
+                    <li class="cancel-policy__item">
+                        <span class="cancel-policy__item__h">遅刻に関して</span>
+                        遅れると思った時点でクライアントにメッセージでご連絡ください。<br />
+                        予定された集合時刻に遅れた場合、レンタルスタジオ・レンタル撮影機材・外注カメラマンなどの費用について、損害賠償請求されることもありますので、体調管理、交通手段や移動時間の確認など、十分気をつけてください。<br />
+                        SNS投稿についても、投稿が遅れることのないよう、スケジュール管理をお願いします。
+                    </li>
+                    <li class="cancel-policy__item">
+                        <span class="cancel-policy__item__h">キャンセルに関して</span>
+                        病気やケガ、その他やむを得ない事情でキャンセルせざるを得ない場合には、必ずクライアントまでメッセージでご連絡をお願いいたします。
+                    </li>
+                    <li class="cancel-policy__item">
+                        <span class="cancel-policy__item__h">ペナルティに関して</span>
+                         ペナルティ対象となった場合には、今後の案件のクライアントに迷惑がかかる可能性があるため、事前にクライアントに【遅刻】【ドタキャン】【プロフィール写真の相違】【SNS未投稿】などの情報を提供いたします。
+                    </li>
+                    <li class="cancel-policy__item">
+                        <span class="cancel-policy__item__h">損害賠償に関して</span>
+                        キャンセルや遅刻など、契約履行遅滞や契約不履行が発生したことによりクライアントに損害が発生し、弊社がその損害を被った場合、利用規約に基づき、その損害を賠償いただくことになりますので、十分ご注意ください。
+                    </li>
+                    <li class="cancel-policy__item">
+                        <span class="cancel-policy__item__h">強制退会に関して</span>
+                        登録情報に偽りがあった場合、登録情報の不備などを修正いただけない場合、遅刻・キャンセル・ドタキャン・音信不通などが目立つ場合は、利用規約に基づき強制的に退会させ、本サービスの利用を停止させていただくことがあります。
+                    </li>
+                </ul>
+                <div class="cancel-policy__penalty">
+                    <p class="cancel-policy__penalty__h">ペナルティー対象</p>
+                    <ul class="cancel-policy__penalty__list">
+                        <li class="cancel-policy__penalty__item">出演日直前に連絡するキャンセル</li>
+                        <li class="cancel-policy__penalty__item">出演日当日に連絡する遅刻</li>
+                        <li class="cancel-policy__penalty__item">SNS未投稿</li>
+                        <li class="cancel-policy__penalty__item">SNSに投稿した記事の無断削除</li>
+                    </ul>
+                </div>
+                <div class="cancel-policy__secede">
+                    <p class="cancel-policy__secede__h">悪質と判断した場合の強制退会</p>
+                    <ul class="cancel-policy__secede__list">
+                        <li class="cancel-policy__secede__item">契約履行遅滞（連絡なしの遅刻など）</li>
+                        <li class="cancel-policy__secede__item">契約不履行（連絡なしのドタキャン）</li>
+                        <li class="cancel-policy__secede__item">音信不通</li>
+                        <li class="cancel-policy__secede__item">本サービスを通じて知ったクライアントの案件について本サービスを利用せずに直接出演をする行為</li>
+                        <li class="cancel-policy__secede__item">その他クライアントや第三者または当社に迷惑となる悪質な振る舞いなど</li>
+                    </ul>
+                </div>
+	            <p class="cancel-policy__bottom-text">合格（契約成立）後に、やむを得ない理由によりキャンセルされる場合はメッセージにて必ずクライアントへご連絡ください。<br />
+                体調不良などの不慮の事態がある場合も、クライアントへ早めのご連絡、ご相談をお願い致します。</p>
+                <br />
+                <br />
+            </div>
+
+            <div class="cancel-policy-modal__flex">
+            	<p class="cancel-policy-modal__btn"><a href="javascript:void(0);" ng-click="ctrl.dismiss()" class="cancel-policy-modal__btn__no">同意しない</a></p>
+            	<p class="cancel-policy-modal__btn"><a href="javascript:void(0);" ng-click="ctrl.ok()" id="yes-btn" class="cancel-policy-modal__btn__yes cancel-policy-modal__btn__yes--nonactive">同意する</a></p>
+            </div>
+
+        </div>
+    </div>
+
+	</script>
+
+	</div>
+</body>
+
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<th:block th:fragment="login_modal">
+
+    <link rel="stylesheet" th:href="@{/css/client/client-login-modal.css(v=${@environment.getProperty('content.version')})}" />
+
+    <script type="text/ng-template" id="login_modal">
+
+        <style>
+            .modal-content {
+                margin: 0 auto;
+                width: 70%;
+                top: 5%; }
+
+            /*.modal-dialog {*/
+            /*    height: 100vh;*/
+            /*    width: 100vw;*/
+            /*    margin: 0;*/
+            /*}*/
+
+            div {
+                line-height: 1.6rem;
+            }
+
+            @media (min-width: 992px) {
+                .modal-lg {
+                    width: 100%;
+                    margin-top: 32px;
+                    line-height: 1.6rem;
+                }
+            }
+
+            @media screen and (max-width: 768px) {
+                .modal-content {
+                    width: 90%;
+                    top: 5%; }
+            }
+        </style>
+
+        <div th:fragment="login_modal">
+            <div class="modal-before-login">
+                <a href="javascript:void(0)" class="pubprof-modal__close" ng-click="ctrl.dismiss()">×</a>
+                <p class="pubprof-modal__catch">
+                    ログインするとできること
+                </p>
+                <p class="pubprof-modal__text">CLOUDCASTINGにログインすると<br/>さらに詳しい情報をご確認いただけます。</p>
+                <table class="pubprof-modal__contents pc">
+                    <tr>
+                        <td class="pubprof-modal__list"><img src="../images/client/talent/popup_icon_sns.png" alt="" /></td>
+                        <td class="pubprof-modal__list"><img src="../images/client/talent/popup_icon_coin.png" alt="" /></td>
+                        <td class="pubprof-modal__list"><img src="../images/client/talent/popup_icon_review.png" alt="" /></td>
+                        <td class="pubprof-modal__list"><img src="../images/client/talent/popup_icon_lock.png" alt="" /></td>
+                    </tr>
+                    <tr>
+                        <td class="pubprof-modal__list">フォロワー数の推移や​<br />エンゲージメント率​</td>
+                        <td class="pubprof-modal__list">インフルエンサーや​<br />モデルとしての参考報酬</td>
+                        <td class="pubprof-modal__list">参加したオファーに​<br />対するクライアント評価​</td>
+                        <td class="pubprof-modal__list">登録クライアントのみに​<br />公開された限定情報​</td>
+                    </tr>
+                </table>
+                <table class="pubprof-modal__contents sp">
+                    <tr>
+                        <td class="pubprof-modal__list"><img src="../images/client/talent/popup_icon_sns.png" alt="" /></td>
+                        <td class="pubprof-modal__list"><img src="../images/client/talent/popup_icon_coin.png" alt="" /></td>
+                    </tr>
+                    <tr>
+                        <td class="pubprof-modal__list pubprof-modal__list-text">フォロワー数の推移や​<br />エンゲージメント率​</td>
+                        <td class="pubprof-modal__list pubprof-modal__list-text">インフルエンサーや​<br />モデルとしての参考報酬</td>
+                    </tr>
+                    <tr>
+                        <td class="pubprof-modal__list"><img src="../images/client/talent/popup_icon_review.png" alt="" /></td>
+                        <td class="pubprof-modal__list"><img src="../images/client/talent/popup_icon_lock.png" alt="" /></td>
+                    </tr>
+                    <tr>
+                        <td class="pubprof-modal__list pubprof-modal__list-text">参加したオファーに​<br />対するクライアント評価​</td>
+                        <td class="pubprof-modal__list pubprof-modal__list-text">登録クライアントのみに​<br />公開された限定情報​</td>
+                    </tr>
+                </table>
+                <div class="pubprof-modal__signup">
+                    <a href="/client/public/register" class="pubprof-modal__bnr" target="_blank">新規登録（無料）</a>
+                    <p class="text-login">既にアカウントをお持ちの方はこちら<a href="/client/login-form" target="_blank">【ログイン】</a></p>
+                </div>
+            </div>
+        </div><!-- .pubprof-modal -->
+
+    </script>
+</th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

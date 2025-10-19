@@ -1,0 +1,27 @@
+<div class="search-headcatch" th:fragment="caption(category)">
+	<style>
+	.search-headcatch {
+	  margin: 18px auto 30px;
+	  color: #48485a;
+	  line-height: 1.25;
+	  text-align: center; }
+	  .search-headcatch__text {
+	    margin-bottom: 24px;
+	    font-size: 18px; }
+	  .search-headcatch__caption {
+	    font-size: 16px; }
+	  .search-headcatch__num {
+	    font-size: 18px;
+	    font-weight: bold; }
+
+	@media screen and (max-width: 768px) {
+	  .search-headcatch {
+	    margin: 0;
+	    padding: 36px 16px; }
+	}
+	</style>
+    <p class="search-headcatch__text" th:if="${category == 'cast'}">公開プロフィールから最適なキャストを<br class="sp" />探すことができます</p>
+    <p class="search-headcatch__text" th:if="${category == 'talent'}">タレントリサーチの分析結果を<br class="sp" />探すことができます</p>
+    <p class="search-headcatch__text" th:if="${category == 'skill'}">登録スキルから最適なキャストを<br class="sp" />探すことができます</p>
+    <p class="search-headcatch__caption" th:unless="${auth.allianceCustomCommon}">キャスト登録人数<span class="search-headcatch__num" th:text="${#numbers.formatInteger(castTotal, 3, 'COMMA')}">123,456,789</span>人</p>
+</div><!-- .search-headcatch -->

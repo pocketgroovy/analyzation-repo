@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="campaign" >
+    <style>
+        .modal-content{
+            margin: 100px auto 0;
+            max-width: 640px;  }
+    </style>
+    <script type="text/ng-template" id="campaign">
+        <div class="top-modal-bg">
+            <div class="top-modal-box">
+                <div class="top-modal-box__head">
+                    <a><img src="/images/client/degital/logo_2x.png" class="top-modal-box__head__logo" /></a>
+                </div>
+                <div class="top-modal-box__main">
+                    <div class="top-modal-box__regist">
+                        <p class="top-modal-box__regist__title" >ご登録ありがとうございました。</p>
+                        <p class="top-modal-box__regist__text">{{ctrl.cast.name}}さんへのオファーは<br /><a class="top-modal-box__regist__link" ng-href="/client/cast-confirm">キャスト検索のお気に入りリスト</a>からも登録いただくことができます。</p>
+                        <a class="top-modal-box__bnr regist" href="javascript:void(0);" ng-click="ctrl.offerClick()"><span>このままオファーを登録する</span></a>
+                    </div>
+                </div>
+                <div class="top-modal-box__bottom">
+                    <a href="javascript:void(0);" class="top-modal-box__btn" ng-click="ctrl.dismiss()">閉じる</a></div>
+            </div>
+        </div>
+    </script>
+</div><!-- /th:fragment="subscriber_modal -->
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

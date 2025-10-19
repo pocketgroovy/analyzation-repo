@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="change_discount_number_modal">
+<script type="text/ng-template" id="job_change_discount_number_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header">ディスカウント人数変更</div>
+    <section class="modal-body form">
+        <section>
+            <div>
+                <p>オファーID </p>
+            </div>
+            <div>
+                <span class="c">{{ctrl.beforeJobId}}{{ctrl.jobId | zeropad:13}}</span>
+            </div>
+        </section>
+        <section>
+            <div>
+                <p>オファータイトル </p>
+            </div>
+            <div>{{ctrl.offerName}}</div>
+        </section>
+        <section>
+            <div style="padding-bottom: 0">
+                <p class="input-discount-label">ディスカウント人数
+                    <span class="inputRequired" ng-show="forms.form.discountNumber.$error.required" >（必須）</span>
+                    <br ng-show="forms.form.discountNumber.$error.min || forms.form.discountNumber.$error.max || forms.form.discountNumber.$error.pattern" />
+                    <span class="inputRequired" ng-show="forms.form.discountNumber.$error.min || forms.form.discountNumber.$error.max">(0~1000を入力してください)</span>
+                </p>
+            </div>
+            <div style="padding-bottom: 0">
+                <input class="form-control" placeholder="0~1000まで入力" style="width: 100%" name="discountNumber" type="number"  min="0" max="1000" ng-model="ctrl.discountNumber" th:attr="ng-pattern='/^[0-9]+$/'" ng-required="true" />
+            </div>
+        </section>
+    </section>
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()"
+                confirm-header="ディスカウント人数編集"
+                confirm-message="ディスカウント人数を保存します。よろしいですか？" >
+            <span class="add-on entypo-upload-cloud icon-l"></span> 保存
+        </a>
+        <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+                confirm-header="ディスカウント人数編集"
+                confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+        </a>
+    </div>
+</form>
+</script>
+</div>
+</body>
+</html>

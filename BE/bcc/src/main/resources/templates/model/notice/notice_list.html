@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/notice.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='NoticeListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.auth='+${auth}" >
+		<article layout:fragment="contents" class="main" id="layout">
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+			<div class="area-all">
+				<div class="area-wrap">
+					<h2 class="notice-heading">お知らせ一覧</h2>
+					<ul class="notice-list" ng-cloak="">
+						<li class="notice-list__item" ng-repeat="notice in ctrl.page.content">
+							<a href="javascript:void(0)" ng-click="ctrl.openDetailModal(notice)">
+								<div class="notice-list__thumb usrimg_s" style="background-image: url('/uploaded/notice/{{notice.id}}/{{notice.mainImg}}')"></div>
+								<div class="notice-list__text">
+									<span class="notice-list__date">{{notice.startDisplayDatetime | date: 'yyyy/M/d'}}</span>
+									<p class="notice-list__title">{{notice.title}}</p>
+								</div>
+							</a>
+						</li>
+					</ul><!-- notice-list -->
+				</div><!-- area-wrap -->
+
+				<footer class="area-footer">
+					<div class="area-footer__purple" style="display: none"></div>
+					<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+					<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+				</footer>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='offer-detail',pagenamejp='オファー詳細',pagenameen='MESSAGE',message='message',clientMess='クライアントとのメッセージ'">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>オファー詳細｜プロダクション機能</title>
+    <th:block th:include="enterprise/parts/css :: common"></th:block>
+    <link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" href="/css/enterprise/add.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick-theme.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick.css" />
+    <th:block th:include="enterprise/parts/js :: base"></th:block>
+	<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+
+	<!--/* controller */-->
+	<script th:src="@{/js/enterprise/controller/message/client/offer-detail-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/controller/message/client/client-message-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/controller/message/client/message-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/controller/offer_nomination/offer-nomination-detail-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/controller/offer_entry/offer-entry-cast-select-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/controller/offer_entry/offer-entry-input-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/controller/cast-manage/cast-edit-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/controller/offer_entry/offer-entry-cast-suggestion-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/controller/offer_entry/offer-entry-cast-suggestion-check-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/controller/message/client/modal-setting-video-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+	<!--/* resource */-->
+	<script th:src="@{/js/enterprise/resource/job-working-time-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/message-client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/enterprise-sns-draft-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/offer-message-client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/template-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/cast-acknowledgment-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/offer-nomination-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/offer-recruitment-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/offer-entry-cast-select-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/offer-entry-input-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/cast-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/skill-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/extend-website-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<!--/* directive */-->
+	<script th:src="@{/js/common/directive/bootstrap-file-field.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/directive/caret.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/directive/gcs-file-dropzone-for-enterprise.js(v=${@environment.getProperty('content.version')})}"></script>
+	<!--/* service */-->
+	<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/check-file.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/modal-resolver.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/job-prefecture-util.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/resize-image.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/url-small-service.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210607 Add change url -->
+	<script th:src="@{/js/common/service/message-url-service.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/yubinbango-service.js(v=${@environment.getProperty('content.version')})}"></script>
+	<!--/* value */-->
+	<script th:src="@{/js/common/value/message-replace.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/offer-type.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/occupation-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/has-child-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/has-marriage-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/cast-birthplace-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/pref-group.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/age-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/offer-type-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/country-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<!--/* filter */-->
+	<script th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/filter/nohtml.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/filter/string-replace.js(v=${@environment.getProperty('content.version')})}"></script>
+
+	<!-- HBLAB 20210326 Add resource -->
+	<script th:src="@{/js/enterprise/resource/cast-recommend-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/min-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/value/hour-value.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/file-error-alert-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210525 Add alert controller-->
+
+</head>
+
+<body ng-controller="OfferDetailController as ctrl" th:attr="ng-init='ctrl.init(' + ${page} + ',' + ${queryString} +')'">
+    <div th:fragment="offer_detail">
+        <link rel="stylesheet" href="/css/enterprise/nomination_modal_offer.css" />
+        <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
+        <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css" />
+        <div class="area-modal area-modal--max900 offer-detail" style="padding: 0;"
+            th:attr="ng-init='ctrl.tax='+${T(jp.cloudcasting.bijin.portal.Constants.Common).TAX}">
+            <th:block th:include="enterprise/parts/header :: header"></th:block>
+			<th:block th:include="enterprise/offer_nomination/modal_offer :: modal_offer" />
+			<th:block th:include="enterprise/offer_entry/modal_entrycastselec :: modal_entrycastselec" />
+			<th:block th:include="enterprise/offer_entry/modal_entryinput :: modal_entryinput" />
+			<th:block th:include="enterprise/cast_manage/modal_castedit :: cast_edit" />
+			<th:block th:include="enterprise/offer_entry/modal_entrycastsuggestion :: modal_entrycastsuggestion" />
+			<th:block th:include="enterprise/offer_entry/modal_entrycastsuggestion_check :: modal_entrycastsuggestion_check" />
+			<th:block th:include="enterprise/message/modal_setting_video_new :: modal_setting_video_new" />
+			<div class="header-message_job">
+				<div class="header-message_job--content">
+					<a href="/enterprise/message-client" class="btnBack"></a>
+					<p class="header-message_job--boshu" ng-if="ctrl.job.jobType == 0">募集</p>
+					<p class="header-message_job--shimei" ng-if="ctrl.job.jobType == 1">指名</p>
+					<p class="header-message_job__title">{{ctrl.adjustMessageText(ctrl.job.jobName)}}</a>
+				</div>
+			</div><!-- .prt-messageoffer -->
+            <div class="content-detail" style="height: auto;">
+                <th:block th:include="enterprise/parts/sidebar :: sidebar"></th:block>
+                <div class="area-min-750 offerDetailPage" style="border-right: 1px solid #cfdadb; border-bottom: 1px solid #cfdadb;">
+                    <div class="prt-modaloffer-cast">
+						<!--Hblab 20210118 Add condition display 起用が確定したキャスト if have cast apply-->
+						<div class="prt-pickupcast" ng-if="ctrl.job.jobType == 0 &amp;&amp; ctrl.appliedCast.length &gt; 0">
+						<!--Hblab 20210118 end-->
+							<p class="prt-pickupcast__h">起用が確定したキャスト</p>
+							<ul class="prt-pickupcastlist">
+								<li class="prt-pickupcastlist__item" ng-repeat="cast in ctrl.confirmedCast">
+									<div class="prt-pickupcastlist__thumb usrimg_c" style="background-image: url('{{ctrl.changeUrlImageToIcon(cast.bmsImageHash1)}}')"></div>
+								</li>
+							</ul><!-- .prt-pickupcastlist -->
+						</div>
+						<div class="prt-modaloffer-cast-w750" ng-if="ctrl.job.jobType == 1">
+							<p class="prt-modaloffer-cast_title">指名されたキャスト</p>
+							<div class="prt-modaloffer-cast-inner">
+								<div class="prt-modaloffer-cast-inner_pic usrimg_c" style="background-image: url('{{ctrl.cast.modelImage}}')"></div>
+								<p class="prt-modaloffer-cast-inner_name">{{ctrl.cast.receiverName}}</p>
+							</div>
+						</div> 
+					</div>
+
+                    <div class="prt-modaloffer__slide" >
+						<div class="prt-modaloffer__slide-item" ng-if="ctrl.job.mainImg" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}')">
+							<div class="prt-modaloffer__slide-cover" ng-show="ctrl.job.catchCopy"><p class="prt-modaloffer__slide-text">{{ctrl.job.catchCopy}}</p></div>
+						</div>
+						<div class="prt-modaloffer__slide-item" ng-if="ctrl.job.img1" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.img1}}')">
+							<p class="prt-modaloffer__slide-text" ng-show="ctrl.job.img1Caption">{{ctrl.job.img1Caption}}</p>
+						</div>
+						<div class="prt-modaloffer__slide-item" ng-if="ctrl.job.img2" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.img2}}')">
+							<p class="prt-modaloffer__slide-text" ng-show="ctrl.job.img2Caption">{{ctrl.job.img2Caption}}</p>
+						</div>
+						<div class="prt-modaloffer__slide-item" ng-if="ctrl.job.img3" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.img3}}')">
+							<p class="prt-modaloffer__slide-text" ng-show="ctrl.job.img3Caption">{{ctrl.job.img3Caption}}</p>
+					   </div>
+				   	</div>
+
+				   	<div class="prt-offer-topbox">
+					   <ul class="prt-offer-topbox__list-all">
+						   <li class="prt-offer-topbox__offertype">{{ctrl.getOfferTypeLabel(ctrl.job.offerType)}}</li>
+						   <li class="prt-offer-topbox__area">{{ctrl.getWorkPrefectures(ctrl.job.workPrefectureId)}}</li>
+						   <ul class="prt-offer-topbox__list">
+							   <li class="prt-offer-topbox__deadend" ng-if="ctrl.job.jobType == 0">応募締め切り</li>
+							   <li class="prt-offer-topbox__deadend" ng-if="ctrl.job.jobType == 1">回答締め切り</li>
+							   <li class="prt-offer-topbox__data red">{{ctrl.job.recruitmentEndDatetime | date:'yyyy/MM/dd'}}</li>
+						   </ul>
+					   </ul>
+					   <h2 class="prt-offer-topbox__h">{{ctrl.job.jobName}}</h2>
+					   <div class="prt-offer-topbox__textbox"><p class="prt-offer-topbox__text" ng-bind-html="ctrl.job.jobDetails | nl2br"></p></div>
+				   	</div><!-- .prt-offer-formbox -->
+
+				   	<div class="prt-modaloffer">
+					   <div class="area-offer">
+						   <form action="" class="area-form">
+							   <div class="prt-offer-formbox">
+								   <h2 class="prt-offer-formbox__h">オファー概要</h2>
+								   <ul class="prt-offer-formlist">
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h required">オファー名</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.jobName}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h required">オファーID</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.jobToken}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h required">依頼タイプ</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.getOfferTypeLabel(ctrl.job.offerType)}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h required">対象サービス・商品・番組</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.main}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h required">参考URL</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text"><a href="#" class="prt-offer-formlist__link">{{ctrl.job.url}}</a></p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item" ng-if="ctrl.job.jobType == 0">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h required">募集人数</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.applicantCount}}人</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h required">キャスト報酬（ギャラ）</p></div>
+										   <div class="prt-offer-formlist__td"
+												ng-if="!ctrl.isStartCCInvoice">
+											   <p class="prt-offer-formlist__text" th:if="${auth.isProduction()}">{{ctrl.calcFee(ctrl.job.appearanceFee, ctrl.tax) | number}}円（税込）</p>
+											   <p class="prt-offer-formlist__text" th:if="${!auth.isProduction()}">{{ctrl.job.appearanceFee | number}}円（税込）</p>
+											   <ul class="prt-offer-formlist__tdcaption">
+												   <li class="prt-offer-formlist__tdcaption__list">案件内容に特に記載のない場合、報酬以外（交通費等の諸経費）のお支払いはありません。</li>
+												   <li class="prt-offer-formlist__tdcaption__list">表示された金額からCCサービス手数料（報酬金額の10%）のご負担が発生いたします。</li>
+											   </ul>
+										   </div>
+										   <div class="prt-offer-formlist__td"
+												ng-if="ctrl.isStartCCInvoice">
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.hasTaxCode">{{ctrl.calcFee(ctrl.job.appearanceFee, ctrl.tax) | number}}円（消費税込み）</p>
+											   <p class="prt-offer-formlist__text" ng-if="!ctrl.hasTaxCode">{{ctrl.job.appearanceFee | number}}円</p>
+											   <ul class="prt-offer-formlist__tdcaption">
+												   <li class="prt-offer-formlist__tdcaption__list">案件内容に特に記載のない場合、報酬以外（交通費等の諸経費）のお支払いはありません。</li>
+												   <li class="prt-offer-formlist__tdcaption__list">表示された金額からCCサービス手数料（報酬金額の10%）のご負担が発生いたします。</li>
+											   </ul>
+										   </div>
+									   </li>
+								   </ul><!-- .prt-offer-formlist -->
+							   </div><!-- .prt-offer-formbox -->
+
+							   <div class="prt-offer-formbox">
+								   <h2 class="prt-offer-formbox__h">撮影日</h2>
+								   <ul class="prt-offer-formlist">
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">撮影候補日</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.workStartDatetime | date: 'short'}} ～ {{ctrl.job.workEndDatetime | date: 'short'}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">集合時間</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text"><span class="red">{{ctrl.job.workMeetingDatetime | date: 'short'}}</span></p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">出演日に関する補足</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.workDetails}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">悪天候の場合</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.weatherCondition == 1">雨天決行</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.weatherCondition == 2">雨天調整</p>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item" ng-if="ctrl.job.weatherCondition == 2">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">雨天の場合</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.inBadCondition}}</p></div>
+									   </li>
+								   </ul><!-- .prt-offer-formlist -->
+							   </div><!-- .prt-offer-formbox -->
+
+							   <div class="prt-offer-formbox">
+								   <h2 class="prt-offer-formbox__h">場所について</h2>
+								   <ul class="prt-offer-formlist">
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">都道府県</p></div>
+										   <div class="prt-offer-formlist__td" ng-if="ctrl.job.workPrefectureId0">
+											   <p class="prt-offer-formlist__text">全国</p>
+										   </div>
+										   <div class="prt-offer-formlist__td" ng-if="!ctrl.job.workPrefectureId0">
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId1">北海道</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId2">青森県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId3">岩手県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId4">宮城県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId5">秋田県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId6">山形県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId7">福島県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId8">茨城県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId9">栃木県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId10">群馬県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId11">埼玉県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId12">千葉県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId13">東京都</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId14">神奈川県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId15">新潟県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId16">富山県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId17">石川県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId18">福井県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId19">山梨県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId20">長野県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId21">岐阜県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId22">静岡県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId23">愛知県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId24">三重府</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId25">滋賀県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId26">京都府</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId27">大阪府</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId28">兵庫県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId29">奈良県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId30">和歌山県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId31">鳥取県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId32">島根県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId33">岡山県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId34">広島県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId35">山口県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId36">徳島県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId37">香川県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId38">愛媛県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId39">高知県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId40">福岡県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId41">佐賀県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId42">長崎県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId43">熊本県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId44">大分県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId45">宮崎県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId46">鹿児島県</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.workPrefectureId47">沖縄県</p>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">場所・施設名</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.workPlace}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">住所</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.workAddress}}</p></div>
+									   </li>
+								   </ul><!-- .prt-offer-formlist -->
+							   </div><!-- .prt-offer-formbox -->
+
+							   <div class="prt-offer-formbox">
+								   <h2 class="prt-offer-formbox__h">準備物について</h2>
+								   <ul class="prt-offer-formlist">
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">依頼主で用意するもの</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.clientPreparation}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item" ng-if="ctrl.job.clientPreparationEtc">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">その他を選択</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text" ng-bind-html="ctrl.job.clientPreparationDetail | nl2br"></p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">持参いただきたいもの</p></div>
+										   <div class="prt-offer-formlist__td" ng-if="ctrl.job.castPreparation == 0"><p class="prt-offer-formlist__text">なし</p></div>
+										   <div class="prt-offer-formlist__td" ng-if="ctrl.job.castPreparation == 1"><p class="prt-offer-formlist__text" ng-bind-html="ctrl.job.castPreparationDetail | nl2br"></p></div>
+									   </li>
+								   </ul><!-- .prt-offer-formlist -->
+							   </div><!-- .prt-offer-formbox -->
+
+							   <div class="prt-offer-formbox">
+								   <h2 class="prt-offer-formbox__h">SNSについて</h2>
+								   <ul class="prt-offer-formlist">
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">SNS投稿</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.snsUsage == 1">あり</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.snsUsage == 0">任意</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.snsUsage == 2">なし</p>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item" ng-if="ctrl.job.snsUsage != 2">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">投稿回数</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.snsPostCount}}回</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item" ng-if="ctrl.job.snsUsage != 2">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">投稿時必須項目</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.snsPostCondition == 1">あり</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.snsPostCondition == 0">なし</p>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item" ng-if="ctrl.job.snsUsage != 2">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">ハッシュタグ</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <p class="prt-offer-formlist__text">{{ctrl.job.snsUrl}}</p>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item" ng-if="ctrl.job.snsUsage != 2">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">必須文言 / URLなど</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <p class="prt-offer-formlist__text" ng-bind-html="ctrl.job.snsPostConditionDetail | nl2br"></p>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item" ng-if="ctrl.job.snsUsage != 2">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">投稿前の事前チェック</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <div ng-if="ctrl.job.snsCheckOptionBeforePosting">あり</div>
+											   <div ng-if="!ctrl.job.snsCheckOptionBeforePosting">なし</div>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item" ng-if="ctrl.job.snsUsage != 2">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">インサイト提出</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <div ng-if="ctrl.job.snsReport">あり</div>
+											   <div ng-if="!ctrl.job.snsReport">なし</div>
+										   </div>
+									   </li>
+								   </ul><!-- .prt-offer-formlist -->
+							   </div><!-- .prt-offer-formbox -->
+
+							   <div class="prt-offer-formbox">
+								   <h2 class="prt-offer-formbox__h">契約に関する詳細</h2>
+								   <ul class="prt-offer-formlist">
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">著作物の利用期間</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.imageUsageStart && ctrl.job.imageUsageNoLimit != 1">{{ctrl.job.imageUsageStart | date: 'short'}}〜{{ctrl.job.imageUsageEnd | date: 'short'}}</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.imageUsageNoLimit == 1">無期限</p>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">著作物の利用場所</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.informationPlace}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item" ng-if="ctrl.job.copyrightedMatterialPlaceDetail">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">著作物の利用場所（その他）</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.copyrightedMatterialPlaceDetail}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">競合排他</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.acceptsSuggestions == 1">あり</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.acceptsSuggestions == 0">なし</p>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">競合範囲</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.contentionScope}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">競合排他期間</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.contentionStart">{{ctrl.job.contentionStart | date: 'short'}}〜{{ctrl.job.contentionEnd | date: 'short'}}</p>
+											   <p class="prt-offer-formlist__text" ng-if="!ctrl.job.contentionStart">なし</p>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">情報公開解禁日</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.informationRelease | date: 'short'}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">依頼主名</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.clientName}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">依頼主URL</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text"><a href="#" class="prt-offer-formlist__link">{{ctrl.job.offerUrl}}</a></p></div>
+									   </li>
+								   </ul><!-- .prt-offer-formlist -->
+							   </div><!-- .prt-offer-formbox -->
+
+							   <div class="prt-offer-formbox">
+								   <h2 class="prt-offer-formbox__h">応募資格</h2>
+								   <ul class="prt-offer-formlist">
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">性別</p></div>
+										   <div class="prt-offer-formlist__td">
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.gender == 1">女性</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.gender == 2">男性</p>
+											   <p class="prt-offer-formlist__text" ng-if="ctrl.job.gender == 3">性別不問</p>
+										   </div>
+									   </li>
+									   <li class="prt-offer-formlist__item" >
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">年齢</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.recruitmentAgeMin}}歳〜{{ctrl.job.recruitmentAgeMax}}歳</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">その他応募資格</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text" ng-bind-html="ctrl.job.recruitmentNotes | nl2br"></p></div>
+									   </li>
+								   </ul><!-- .prt-offer-formlist -->
+							   </div><!-- .prt-offer-formbox -->
+
+							   <div class="prt-offer-formbox">
+								   <h2 class="prt-offer-formbox__h">選考について</h2>
+								   <ul class="prt-offer-formlist">
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th" ng-if="ctrl.job.jobType == 0"><p class="prt-offer-formlist__h">応募締切日時</p></div>
+										   <div class="prt-offer-formlist__th" ng-if="ctrl.job.jobType == 1"><p class="prt-offer-formlist__h">回答締切日時</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.recruitmentEndDatetime | date: 'short'}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">選考方法</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text">{{ctrl.job.selectionMethod}}</p></div>
+									   </li>
+									   <li class="prt-offer-formlist__item">
+										   <div class="prt-offer-formlist__th"><p class="prt-offer-formlist__h">選考結果発表日時</p></div>
+										   <div class="prt-offer-formlist__td"><p class="prt-offer-formlist__text"><span class="red">{{ctrl.job.selectionAnnouncement | date: 'yyyy/MM/dd'}}</span></p></div>
+									   </li>
+								   </ul><!-- .prt-offer-formlist -->
+							   </div><!-- .prt-offer-formbox -->
+						   </form>
+
+						   <div class="prt-offer-formbox alert">
+							   <span class="prt-offer-formbox__notes">注意事項</span>
+							   <p class="prt-offer-formbox__text">※掲載されているオファー情報をSNSなどで紹介するのは厳禁です！<br />
+							   （悪質なものについてはアカウントを削除させて頂く場合もございます）</p>
+						   </div><!-- .prt-offer-formbox alert -->
+					   </div><!-- .area-offer -->
+				   </div><!-- .prt-modaloffer -->
+
+				   <div class="prt-currententrycast" ng-if="ctrl.job.jobType == 0">
+					   <p class="prt-currententrycast__h">{{ctrl.appliedCast.length}}人がエントリーしています。</p>
+					   <ul class="prt-currententrycastlist">
+						   <li class="prt-currententrycastlist__item" ng-repeat="cast in ctrl.appliedCast">
+							   <div class="prt-currententrycastlist__thumb usrimg_c" ng-class="{'prt-currententrycastlist__thumb--disabled' : cast.subscriberStatus == 4 }" style="background-image: url('{{ctrl.changeUrlImageToIcon(cast.bmsImageHash1)}}')"></div>
+						   </li>
+					   </ul><!-- .prt-currententrycastlist -->
+					   <p class="prt-currententrycast__text" th:if="${auth.isProduction()}" >必ずオファー詳細を精読の上、エントリーを行ってください。</p>
+					   <div class="prt-currententrycastlist__bnr" style="margin-bottom: 4rem;" th:if="${auth.isProduction()}" ng-class="{'prt-currententrycastlist__bnr--disabled' : !ctrl.isEntryPossible}"><a href="javascript:void(0)" ng-click="ctrl.castSelectModal()">エントリーする</a></div>
+				   </div><!-- .prt-currententrycast -->
+                </div>
+            </div>
+
+            <!--/* sidemenu */-->
+            <th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+        </div><!-- .area-modal -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<script type="text/javascript" src="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>
+    </div>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

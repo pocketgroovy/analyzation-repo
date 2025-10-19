@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+    <div class="block" th:fragment="profile">
+        <div class="offerCast-right__profile">
+            <div class="offerCast-right__profile--inner">
+                <div class="offerCast-right__profile--col1">
+                    <div class="offer-Cast__index">
+                        <a ng-href="/profile/{{ctrl.selectedCast.profileCode}}" target="_brank">
+                        <div class="offer-Cast__thumb usrimg_c" style="background-image: url('{{ctrl.selectedCast.imagePath}}')"></div>
+                        </a>
+                        <div class="offer-Cast__name">
+                            <div class="offer-Cast__name--name">{{ctrl.selectedCast.nickname}}</div>
+                            <div class="offer-Cast__detail">
+                                <dl>
+                                    <dt>プロフィールコード:</dt><dd>{{ctrl.selectedCast.profileCode}}</dd>
+                                </dl>
+                                <dl>
+                                    <dt >{{ctrl.selectedCast.currentPrefecturesId ? ctrl.prefectureValue[ctrl.selectedCast.currentPrefecturesId] : " --- "}}:</dt>
+                                    <dd >{{ctrl.selectedCast.gender ? ctrl.genderValue[ctrl.selectedCast.gender] : " --- "}}({{ctrl.selectedCast.age > 0 ? ctrl.selectedCast.age : " --- "}}歳)</dd>
+                                </dl>
+                                <dl>
+                                    <dt>{{ctrl.displayCastGenre(ctrl.selectedCast)}}</dt>
+                                </dl>
+                            </div>
+                            <div class="offer-Cast__sns">
+                                <div class="offer-Cast__sns__twitter">
+                                    <p class="offer-Cast__sns__twitter__item on" ng-if="ctrl.selectedCast.twitterFollowerCount != null &amp;&amp; ctrl.selectedCast.twitterName != null &amp;&amp; ctrl.selectedCast.twitterName != ''"><a ng-href="https://twitter.com/{{ctrl.selectedCast.twitterName}}" target="_blank">{{ctrl.selectedCast.twitterFollowerCount | number}}</a></p>
+                                    <p class="offer-Cast__sns__twitter__item" ng-if="ctrl.selectedCast.twitterFollowerCount == null || ctrl.selectedCast.twitterName == null || ctrl.selectedCast.twitterName == ''">なし</p>
+                                </div>
+                                <div class="offer-Cast__sns__instagram">
+                                    <p class="offer-Cast__sns__instagram__item on" ng-if="ctrl.selectedCast.instagramFollowerCount != null &amp;&amp; ctrl.selectedCast.instagramAccount != null &amp;&amp; ctrl.selectedCast.instagramAccount != ''"><a ng-href="https://www.instagram.com/{{ctrl.selectedCast.instagramAccount}}" target="_blank">{{ctrl.selectedCast.instagramFollowerCount | number}}</a></p>
+                                    <p class="offer-Cast__sns__instagram__item" ng-if="ctrl.selectedCast.instagramFollowerCount == null || ctrl.selectedCast.instagramAccount == null || ctrl.selectedCast.instagramAccount == ''">なし</p>
+                                </div>
+                            </div>
+                            <div class="offer-Cast__sns">
+                                <!-- TODO YOUTUBEアイコン設定 -->
+                                <div class="offer-Cast__sns__youtube">
+                                    <p class="offer-Cast__sns__youtube__item on" ng-if="ctrl.selectedCast.youtubeChannelUrl != null &amp;&amp; ctrl.selectedCast.youtubeChannelRegisteredCount != null &amp;&amp; ctrl.selectedCast.youtubeChannelUrl != ''"><a ng-href="{{ctrl.selectedCast.youtubeChannelUrl}}" target="_blank">{{ctrl.selectedCast.youtubeChannelRegisteredCount | number}}</a></p>
+                                    <p class="offer-Cast__sns__youtube__item" ng-if="ctrl.selectedCast.youtubeChannelUrl == null || ctrl.selectedCast.youtubeChannelRegisteredCount == null || ctrl.selectedCast.youtubeChannelUrl == ''">なし</p>
+                                </div>
+                                <!-- TikTokアイコン設定 -->
+                                <div class="offer-Cast__sns__tiktok">
+                                    <p class="offer-Cast__sns__tiktok__item on" ng-if="ctrl.selectedCast.tiktokUserId != null &amp;&amp; ctrl.selectedCast.tiktokFollowerCount != null &amp;&amp; ctrl.selectedCast.tiktokUserId != ''"><a ng-href="https://www.tiktok.com/@{{ctrl.selectedCast.tiktokUserId}}" target="_blank">{{ctrl.selectedCast.tiktokFollowerCount | number}}</a></p>
+                                    <p class="offer-Cast__sns__tiktok__item" ng-if="ctrl.selectedCast.tiktokUserId == null || ctrl.selectedCast.tiktokFollowerCount == null || ctrl.selectedCast.tiktokUserId == ''">なし</p>
+                                </div>
+                                <!-- BLOGアイコン設定 -->
+                                <div class="offer-Cast__sns__blog">
+                                    <p class="offer-Cast__sns__blog__item on" ng-if="ctrl.selectedCast.tiktokUserId != null &amp;&amp; ctrl.selectedCast.tiktokFollowerCount != null &amp;&amp; ctrl.selectedCast.tiktokUserId != ''"><a ng-href="https://www.tiktok.com/@{{ctrl.selectedCast.tiktokUserId}}" target="_blank">{{ctrl.selectedCast.tiktokFollowerCount | number}}</a></p>
+                                    <p class="offer-Cast__sns__blog__item" ng-if="ctrl.selectedCast.tiktokUserId == null || ctrl.selectedCast.tiktokFollowerCount == null || ctrl.selectedCast.tiktokUserId == ''">なし</p>
+                                </div>
+                            </div>
+
+                            <div class="offer-Cast__production_logo" ng-if="ctrl.selectedCast.logo != null">
+                                <img class="offer-Cast__production_logo__image" ng-if="ctrl.selectedCast.logo.castGenreImage == null" src="/images/enterprise/prod-noimage.png"/>
+                                <img class="offer-Cast__production_logo__image" ng-if="ctrl.selectedCast.logo.castGenreImage != null" ng-src="/uploaded/castlist/{{ctrl.selectedCast.logo.tagCastListId}}/{{ctrl.selectedCast.logo.castGenreImage}}"/>
+                                <a class="offer-Cast__production_logo__link" ng-if="ctrl.selectedCast.logo.urlCode != null" ng-href="/castlist/{{ctrl.selectedCast.logo.urlCode}}" target="blank">所属キャスト一覧</a>
+                            </div>
+            
+                        </div>
+                    </div>
+                </div>
+                <ul class="lp-prof-tags sp">
+                    <li class="lp-prof-tags__item" ng-repeat="cast in ctrl.displayTagImage  | orderBy:'-upddate' | limitTo:3">
+
+                        <a><img src="/uploaded/genre/{{cast.id}}/{{cast.mainImg}}" alt="" /></a>
+                    </li>
+                </ul>
+                <ul class="castdata-tags sp">
+                    <li class="castdata-tags__item" ng-repeat="cast in ctrl.displayTag" ng-if="cast.displayAreaCastManagement==1"><a>{{cast.name}}</a></li>
+                </ul>
+                <div class="offerCast-right__profile--col2 tags-item">
+                    <div class="negative-tag" ng-show="ctrl.blacklistFlag">
+                        <p class="negative-tag__h">起用時の注意</p>
+                        <p class="negative-tag__text">このキャストは過去に以下の注意を受けた実績があります。</p>
+                        <div class="negative-tag__tag">
+                            <div class="negative-tag__tag__item" ng-repeat="cast in ctrl.negativeTagImg  | orderBy:'-upddate'">
+                                <p ng-show="cast.mainImg != null">
+                                    <a><img src="/uploaded/genre/{{cast.id}}/{{cast.mainImg}}" alt="" /></a>
+                                </p>
+                            </div>
+                        </div>
+                        <p class="negative-tag__text2">起用を検討される場合は、事前に依頼内容の確認を行った上で選考を進めてください。</p>
+                        <p class="negative-tag__link"><a href="https://guide.cloudcasting.jp/attention-icon/" target="_blank">注意キャストに対する対処法について≫</a></p>
+                    </div>
+                    <div class="basic-info"><p>基本情報</p></div>
+                    <div class="basic-info__detail">
+                        <dl>
+                            <dt>キャスト名</dt>
+                            <dd>{{ctrl.selectedCast.nickname}}</dd>
+                        </dl>
+                        <dl>
+                            <dt>生年月日</dt>
+                            <dd ng-if="ctrl.selectedCast.birthdate">{{ctrl.selectedCast.birthdate | date:'yyyy-MM-dd'}}({{ctrl.selectedCast.age}}歳)</dd>
+                            <dd ng-if="!ctrl.selectedCast.birthdate">--- ( --- 歳 )</dd>
+                        </dl>
+                        <dl>
+                            <dt>性別</dt>
+                            <dd ng-if="ctrl.selectedCast.gender">{{ctrl.genderValue[ctrl.selectedCast.gender]}}</dd>
+                            <dd ng-if="!ctrl.selectedCast.gender">---</dd>
+                        </dl>
+                        <dl>
+                            <dt>在住</dt>
+                            <dd ng-if="ctrl.selectedCast.country != 'JP'" ng-cloak="">{{ ctrl.countryValue[ctrl.selectedCast.country] }}</dd>
+                            <dd ng-if="ctrl.selectedCast.currentPrefecturesId && ctrl.selectedCast.country == 'JP'">{{ctrl.countryValue[ctrl.selectedCast.country] + ' ' + ctrl.prefectureValue[ctrl.selectedCast.currentPrefecturesId]}}</dd>
+                            <dd ng-if="(!ctrl.selectedCast.currentPrefecturesId) && ctrl.selectedCast.country == 'JP'">{{ctrl.countryValue[ctrl.selectedCast.country]}}---</dd>
+                        </dl>
+                        <dl>
+                            <dt>出身都道府県</dt>
+                            <dd ng-if="ctrl.selectedCast.bornPrefectureId">{{ctrl.prefectureValue[ctrl.selectedCast.bornPrefectureId]}}</dd>
+                            <dd ng-if="!ctrl.selectedCast.bornPrefectureId">---</dd>
+                        </dl>
+                        <dl>
+                            <dt>職業</dt>
+                            <dd ng-if="ctrl.selectedCast.occupation">{{ctrl.selectedCast.occupation}}</dd>
+                            <dd ng-if="!ctrl.selectedCast.occupation">---</dd>
+                        </dl>
+                        <dl>
+                            <dt>身長</dt>
+                            <dd ng-if="(ctrl.selectedCast.height &amp;&amp; ctrl.selectedCast.height > 0)">{{ctrl.selectedCast.height}}cm</dd>
+                            <dd ng-if="!(ctrl.selectedCast.height &amp;&amp; ctrl.selectedCast.height > 0)">--- cm</dd>
+                        </dl>
+                    </div>
+                    <div class="basic-info__button">
+                        <div class="basic-info__button--item">
+                            <a href="javascript:void(0);" class="basic-info__button--favorite" ng-click="ctrl.modelLikeClick(ctrl.selectedCast.userId)">お気に入りに追加</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="lp-prof-tags pc">
+                <li class="lp-prof-tags__item" ng-repeat="cast in ctrl.displayTagImage  | orderBy:'-upddate' | limitTo:3">
+                    <a><img src="/uploaded/genre/{{cast.id}}/{{cast.mainImg}}" alt="" /></a></li>
+            </ul>
+            <ul class="castdata-tags pc">
+                <li class="castdata-tags__item" ng-repeat="cast in ctrl.displayTag" ng-if="cast.displayAreaCastManagement==1"><a>{{cast.name}}</a></li>
+            </ul>
+
+            <div class="offerCast-right__profile--item">
+            <h4>{{ctrl.selectedCast.catchCopy}}</h4>
+            <p style="white-space:pre-wrap;">{{ctrl.selectedCast.myAppeal}}</p>
+            </div>
+            <div class="movie-block" ng-if="ctrl.selectedCast.youtubeUrl">
+                <h3 class="movie-block__heading--common">出演動画</h3>
+                <a ng-href="{{ctrl.youtubeModalUrl}}" class="movie-block__youtubeModal" data-gallery="videos">
+                    <img class="movie-block__youtubeModal--item" ng-src="{{ctrl.youtubeImgUrl}}" alt=""/>
+                    <span class="btn__play"><img th:src="@{/images/model/icon_play.png}" alt=""/></span>
+                </a>
+            </div>
+            <div class="experience-block" ng-if="ctrl.experienceList.length != 0">
+                <h3 class="experience-block__heading--common">活動経験</h3>
+                <ul class="experience-block__list">
+                    <li class="experience-block__list--item" ng-repeat="experience in ctrl.experienceList">{{experience}}</li>
+                </ul>
+            </div>
+            <div class="performance__block" ng-if="ctrl.selectedCast.performance" ng-init="ctrl.openWatchMore = false">
+                <h3 class="experience-block__heading--common">出演実績</h3>
+                <div class="performance__block--inner">
+                    <p class="performance__block--inner__text" ng-class="ctrl.openWatchMore ? '' : 'textclose'" ng-bind-html="ctrl.selectedCast.performance | nl2br"></p>
+                </div>
+            </div>
+            <div class="profile-more__block" ng-if="ctrl.selectedCast.performance">
+                <a href="javascript:void(0);" class="profile-more__block--item" ng-if="!ctrl.openWatchMore" ng-click="ctrl.openWatchMore = true">もっと見る</a>
+                <a href="javascript:void(0);" class="profile-more__block--item linkopen" ng-if="ctrl.openWatchMore" ng-click="ctrl.openWatchMore = false">閉じる</a>
+            </div>
+
+            <h3 class="experience-block__heading--common">限定情報</h3>
+            <div class="lp-prof-limited">    
+                    <ul class="lp-prof-limited__list">
+                        <li class="lp-prof-limited__list__item">
+                            <div class="lp-prof-limited__th">未婚・既婚：</div>
+                            <div class="lp-prof-limited__td" ng-if="ctrl.selectedCast.hasMarriage != null">{{ctrl.hasMarriage(ctrl.selectedCast.hasMarriage)}}</div>
+                            <div class="lp-prof-limited__td" ng-if="ctrl.selectedCast.hasMarriage == null">---</div>
+                        </li>
+                        <li class="lp-prof-limited__list__item">
+                            <div class="lp-prof-limited__th">子供：</div>
+                            <div class="lp-prof-limited__td" ng-if="ctrl.selectedCast.hasChild != null">{{ctrl.booleanToString(ctrl.selectedCast.hasChild)}}</div>
+                            <div class="lp-prof-limited__td" ng-if="ctrl.selectedCast.hasChild == null">---</div>
+                        </li>
+                        <li class="lp-prof-limited__list__item">
+                            <div class="lp-prof-limited__th">体重：</div>
+                            <div class="lp-prof-limited__td" ng-if="ctrl.selectedCast.weight">{{ctrl.selectedCast.weight}}kg</div>
+                            <div class="lp-prof-limited__td" ng-if="!ctrl.selectedCast.weight">--- kg</div>
+                        </li>
+                        <li class="lp-prof-limited__list__item">
+                            <div class="lp-prof-limited__th">スリーサイズ：</div>
+                            <div class="lp-prof-limited__td">
+                                <span>{{ctrl.selectedCast.bust > 0 ? 'B' + ctrl.selectedCast.bust + 'cm  ' : 'B --- cm  '}}</span>
+                                <span>{{ctrl.selectedCast.waist > 0 ? 'W' + ctrl.selectedCast.waist + 'cm  ' : 'W --- cm  '}}</span>
+                                <span>{{ctrl.selectedCast.hip > 0 ? 'H' + ctrl.selectedCast.hip + 'cm' : 'H --- cm'}}</span>
+                            </div>
+                        </li>
+                        <li class="lp-prof-limited__list__item">
+                            <div class="lp-prof-limited__th">靴のサイズ（半角）：</div>
+                            <div class="lp-prof-limited__td" ng-if="ctrl.selectedCast.shoeSize">{{ctrl.selectedCast.shoeSize}}cm</div>
+                            <div class="lp-prof-limited__td" ng-if="!ctrl.selectedCast.shoeSize">--- cm</div>
+                        </li>
+                        <li class="lp-prof-limited__list__item">
+                            <div class="lp-prof-limited__th">所属プロダクション：</div>
+                            <div class="lp-prof-limited__td" ng-if="ctrl.selectedCast.productionAffiliation">{{ctrl.productionCheck(ctrl.selectedCast)}}</div>
+                            <div class="lp-prof-limited__td" ng-if="!ctrl.selectedCast.productionAffiliation">---</div>
+                        </li>
+                    </ul>
+                </div><!-- lp-prof-limited -->
+            
+            <div class="profile-moreDetail__block">
+                <a ng-href="/profile/{{ctrl.selectedCast.profileCode}}" class="profile-moreDetail__block--item" target="_brank">プロフィール詳細を見る</a>
+            </div>
+        </div>
+    </div>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

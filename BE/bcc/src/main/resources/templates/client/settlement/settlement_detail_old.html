@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html
+  xmlns="http://www.w3.org/1999/xhtml"
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+  layout:decorate="~{common/layout}"
+  th:with="usertype='client', active='settlement'"
+>
+  <head>
+    <link
+      rel="stylesheet"
+      th:href="@{/css/client/settlement.css(v=${@environment.getProperty('content.version')})}"
+    />
+  </head>
+  <body
+    ng-controller="SettlementDetailController as ctrl"
+    th:attr="ng-init='ctrl.init('+${settlement}+');'"
+    class="top-login-after"
+  >
+    <article layout:fragment="contents" class="main" id="layout">
+      <th:block
+        th:unless="${auth.allianceCustomCommon}"
+        th:include="client/common/login-header"
+      ></th:block>
+      <th:block
+        th:if="${auth.allianceCustomCommon}"
+        th:include="client/alliance/common/header-post-login :: header-post-login"
+      ></th:block>
+
+      <div class="settlement-detail">
+        <div class="settlement-detail-frame">
+          <div class="settlement-detail__head">
+            <p class="settlement-detail__head--item1">
+              オファーID「{{ctrl.settlement.job.jobToken}}」の詳細は、以下となります。
+            </p>
+            <a
+              href="javascript:void(0);"
+              style="
+                background: #56b8b8;
+                color: #fff;
+                padding: 0.6875rem 1.125rem;
+              "
+              ng-if="ctrl.settlement.creditCompanyName &amp;&amp; ctrl.settlement.paymentType == 1"
+              ng-click="ctrl.getReceiptOld(ctrl.settlement.id, ctrl.settlement.job.jobToken)"
+              >領収証の発行</a
+            >
+          </div>
+          <div class="settlement-detail__content">
+            <ul class="settlement-detail__list">
+              <li class="settlement-detail__list--item">
+                <div class="settlement-detail__list--th">オファー名</div>
+                <div class="settlement-detail__list--td_old">
+                  {{ctrl.settlement.job.jobName}}
+                </div>
+              </li>
+              <li
+                class="settlement-detail__list--item"
+                ng-if="ctrl.settlement.job.jobType == 0"
+              >
+                <div class="settlement-detail__list--th">募集人数</div>
+                <div class="settlement-detail__list--td_old">
+                  {{ctrl.settlement.job.applicantCount}}人
+                </div>
+              </li>
+              <li class="settlement-detail__list--item bb-n">
+                <div class="settlement-detail__list--th">起用人数</div>
+                <div class="settlement-detail__list--td_old">
+                  {{ctrl.settlement.count}}人
+                </div>
+              </li>
+              <li class="settlement-detail__list--item">
+                <div class="settlement-detail__castName">
+                  <ul>
+                    <li
+                      ng-repeat="subscriber in ctrl.settlement.orderSubscriber"
+                    >
+                      <a
+                        ng-href="/profile/{{subscriber.profileCode}}"
+                        target="_brank"
+                        >{{subscriber.nickname}}</a
+                      >
+                    </li>
+                  </ul>
+                </div>
+              </li>
+              <li class="settlement-detail__list--item">
+                <div class="settlement-detail__list--th">出演開始日</div>
+                <div class="settlement-detail__list--td_old">
+                  {{ctrl.settlement.job.workStartDatetime | date:'yyyy/MM/dd
+                  HH:mm'}}
+                </div>
+              </li>
+              <li class="settlement-detail__list--item">
+                <div class="settlement-detail__list--th">出演終了日</div>
+                <div class="settlement-detail__list--td_old">
+                  {{ctrl.settlement.job.workEndDatetime | date:'yyyy/MM/dd
+                  HH:mm'}}
+                </div>
+              </li>
+            </ul>
+            <ul class="settlement-detail__list">
+              <li class="settlement-detail__list--item">
+                <div class="settlement-detail__list--th">支払い方法</div>
+                <div
+                  class="settlement-detail__list--td_old"
+                  ng-if="ctrl.settlement.creditCompanyName"
+                >
+                  クレジットカード
+                </div>
+                <div
+                  class="settlement-detail__list--td_old"
+                  ng-if="!ctrl.settlement.creditCompanyName &amp;&amp; !(ctrl.settlement.accountType == 0 &amp;&amp; ctrl.settlement.paymentType == 0)"
+                >
+                  銀行振込（請求書発行）
+                </div>
+                <div
+                  class="settlement-detail__list--td_old"
+                  ng-if="ctrl.settlement.accountType == 0 &amp;&amp; ctrl.settlement.paymentType == 0"
+                >
+                  請求対象外
+                </div>
+              </li>
+              <li
+                class="settlement-detail__list--item"
+                ng-if="ctrl.settlement.creditCompanyName"
+              >
+                <div class="settlement-detail__list--th">カード種別</div>
+                <div class="settlement-detail__list--td_old">
+                  {{ctrl.settlement.creditCompanyName}}
+                </div>
+              </li>
+              <li class="settlement-detail__list--item">
+                <div class="settlement-detail__list--th">
+                  決済日（合格確定日）
+                </div>
+                <div class="settlement-detail__list--td_old">
+                  {{ctrl.settlement.transactionDatetime | date:'yyyy/MM/dd
+                  HH:mm'}}
+                </div>
+              </li>
+              <li
+                class="settlement-detail__list--item"
+                ng-if="!ctrl.settlement.creditCompanyName &amp;&amp; !(ctrl.settlement.accountType == 0 &amp;&amp; ctrl.settlement.paymentType == 0)"
+              >
+                <div class="settlement-detail__list--th">お支払い期限</div>
+                <div class="settlement-detail__list--td_old">
+                  決済日の翌月末日（金融機関休業日の場合は前営業日）
+                </div>
+              </li>
+            </ul>
+            <ul class="settlement-detail__list">
+              <li class="settlement-detail__list--item" ng-show="ctrl.settlement.increaseType != 2">
+                <div class="settlement-detail__list--th">
+                  キャスト報酬（総額）
+                </div>
+                <div class="settlement-detail__list--td_old">
+                  {{(ctrl.settlement.remuneration * ctrl.settlement.count) +
+                  ctrl.settlement.addFeeTotal | number}}円
+                </div>
+              </li>
+              <li class="settlement-detail__list--item" ng-show="ctrl.settlement.increaseType == 2">
+                <div class="settlement-detail__list--th">
+                  キャスト報酬総額（税込）
+                </div>
+                <div class="settlement-detail__list--td_old">
+                  {{(ctrl.settlement.remuneration * ctrl.settlement.count) +
+                  ctrl.settlement.addFeeTotal | number}}円
+                </div>
+              </li>
+              <li class="settlement-detail__list--item" ng-show="ctrl.settlement.increaseType != 2">
+                <div class="settlement-detail__list--th">
+                  システム利用料（総額）
+                </div>
+                <div class="settlement-detail__list--td_old">
+                  {{ctrl.settlement.matchingCommissionCost *
+                  (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount)
+                  + ctrl.settlement.overMatchingCommissionCost | number}}円
+                </div>
+              </li>
+              <li class="settlement-detail__list--item" ng-show="ctrl.settlement.increaseType == 2">
+                <div class="settlement-detail__list--th">
+                  システム利用料総額（税込）
+                </div>
+                <div class="settlement-detail__list--td_old">
+                  {{ctrl.settlement.matchingCommissionCost *
+                  (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount)
+                  + ctrl.settlement.overMatchingCommissionCost | number}}円
+                </div>
+              </li>
+              <li class="settlement-detail__list--item" ng-show="ctrl.settlement.increaseType != 2">
+                <div class="settlement-detail__list--th">合計金額（税別）</div>
+                <div class="settlement-detail__list--td_old">
+                  {{(ctrl.settlement.remuneration * ctrl.settlement.count) +
+                  (ctrl.settlement.matchingCommissionCost *
+                  (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount))
+                  + ctrl.settlement.addFeeTotal +
+                  ctrl.settlement.overMatchingCommissionCost | number}}円
+                </div>
+              </li>
+              <li class="settlement-detail__list--item" ng-show="ctrl.settlement.increaseType != 2">
+                <div class="settlement-detail__list--th">消費税</div>
+                <div class="settlement-detail__list--td_old">
+                  {{ctrl.settlement.consumptionTaxCost | number}}円
+                </div>
+              </li>
+            </ul>
+            <ul class="settlement-detail__list">
+              <li class="settlement-detail__list--item" ng-show="ctrl.settlement.increaseType != 2">
+                <div class="settlement-detail__list--th total">
+                  合計金額（税込）
+                </div>
+                <div
+                  style="
+                    width: 80%;
+                    font-size: 16px;
+                    color: #56b8b8;
+                    text-align: right;
+                  "
+                >
+                  {{ctrl.settlement.invoiceAmount | number}}円
+                </div>
+              </li>
+              <li class="settlement-detail__list--item" ng-show="ctrl.settlement.increaseType == 2">
+                <div class="settlement-detail__list--th total">
+                  合計金額（税込）
+                </div>
+                <div
+                  style="
+                    width: 80%;
+                    font-size: 16px;
+                    color: #56b8b8;
+                    text-align: right;
+                  "
+                >
+                  {{(ctrl.settlement.remuneration * ctrl.settlement.count) +
+                    (ctrl.settlement.matchingCommissionCost *
+                    (ctrl.settlement.count-ctrl.settlement.matchingCommissionFreeCount))
+                    + ctrl.settlement.addFeeTotal +
+                    ctrl.settlement.overMatchingCommissionCost | number}}円
+                </div>
+              </li>
+            </ul>
+          </div>
+          <div class="settlement-detail__btn">
+            <a
+              href="javascript:history.back()"
+              class="settlement-detail__btn--back"
+              >戻る</a
+            >
+          </div>
+        </div>
+        <div class="settlement-contact">
+          <div class="settlement-contact__inner">
+            <div class="settlement-contact__btn">
+              <a href="/contact/">お問い合わせフォーム</a>
+            </div>
+            <p class="settlement-contact__text">
+              ご要望がある場合はこちらからお問い合わせください。<br />050-3816-4240（受付時間：月〜金　10:00〜17:00）
+            </p>
+          </div>
+        </div>
+      </div>
+    </article>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+      (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+      })();
+    </script>
+    <noscript>
+      <iframe
+        src="//b.yjtag.jp/iframe?c=TSDT5T1"
+        width="1"
+        height="1"
+        frameborder="0"
+        scrolling="no"
+        marginheight="0"
+        marginwidth="0"
+      ></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

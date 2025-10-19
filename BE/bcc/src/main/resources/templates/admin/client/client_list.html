@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='client'">
+	<body ng-controller='ClientListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.agency='+${agency}+';ctrl.role='+${auth.adminRole}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="admin/client/client_detail_modal :: detail_modal" />
+			<th:block th:include="admin/client/client_edit_modal :: edit_modal" />
+			<th:block th:include="admin/client/client_cast_favorite :: client_cast_favorite" />
+			<th:block th:include="admin/modal/user_memo_modal :: user_memo_modal" />
+			<!-- モーダル END -->
+
+			<header>
+				<span class="entypo-users icon-ll"></span> クライアント管理
+			</header>
+
+			<!--クライアント画面メイン -->
+			<div class="block" >
+				<form name="myForm" ng-submit="!ctrl.client.keyword || !myForm.$valid || ctrl.search()">
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td class="narrow" style="width:15%;">
+										<div>該当件数：</div>
+										<div class="count">{{ctrl.page.totalElements}} <span>件</span></div>
+									</td>
+									<td class="narrow" style="width:55%;padding-top:10px;">
+										<div style="margin-bottom: 5px;">検索</div>
+										<div class="form-inline" >
+											<div class="checkbox" style="padding-left:40px;">
+												<label><input type="checkbox" ng-model="ctrl.client.cid" ng-init="ctrl.client.cid=false"/>クライアントID</label>
+											</div>
+											<div class="checkbox">
+												<label><input type="checkbox" ng-model="ctrl.client.cmail" ng-init="ctrl.client.cmail=false"/>メールアドレス</label>
+											</div>
+											<div class="checkbox">
+												<label><input type="checkbox" ng-model="ctrl.client.cname" ng-init="ctrl.client.cname=false"/>社名</label>
+											</div>
+											<div class="checkbox">
+												<label><input type="checkbox" ng-model="ctrl.client.ckana" ng-init="ctrl.client.ckana=false"/>社名（カナ）</label>
+											</div>
+											<div class="checkbox">
+												<label><input type="checkbox" ng-model="ctrl.client.caddr" ng-init="ctrl.client.caddr=false"/>住所</label>
+											</div>
+											<div class="checkbox">
+												<label><input type="checkbox" ng-model="ctrl.client.agent" ng-init="ctrl.client.agent=false"/>所属</label>
+											</div>
+										</div>
+										<div style="padding-left:40px;">
+											<input class="form-control" type="text" name="srcReceiveOrderId" value="" ng-pattern="ctrl.client.cid==true || ctrl.client.cmail==true || ctrl.client.cname==true || ctrl.client.ckana==true || ctrl.client.caddr==true || ctrl.client.agent==true ? false : ctrl.hintForId.num" placeholder="{{ctrl.hintForId.place}}" ng-model="ctrl.client.keyword" style="width:60%;float:left;margin-right:16px;" />
+											<a class="btn btn-pink" type="submit" ng-click="ctrl.search()" ng-disabled="!ctrl.client.keyword || !myForm.$valid">検索</a>&nbsp;
+											<a class="btn btn-white" ng-click="ctrl.clear()" >クリア</a>
+										</div>
+									</td>
+									<td class="wide" style="width:30%;">
+										<a class="btn btn-pink" ng-if="(ctrl.role == 1 || ctrl.role == 2)" ng-click="ctrl.outputCsv()">CSV出力</a>
+									</td>
+								</tr>
+							</table><br />
+							<div ng-show="ctrl.search.value" >検索項目　：　{{ctrl.search.column}}</div>
+							<div ng-show="ctrl.search.value" >検索キーワード　：　{{ctrl.search.value}}</div>
+						</section>
+					</div>
+				</form>
+				<br />
+				<div class="content-erea-all">
+					<table class="table table-striped">
+						<tbody>
+							<tr>
+								<th>クライアントID</th>
+								<th class="text-left" style="font-weight:bold;">所属</th>
+								<th class="text-left" style="font-weight:bold;">アライアンス</th>
+								<th class="text-left" style="font-weight:bold;">
+									<a href="javascript:void(0);" class='sortAnchor' data-sort-key='receiveOrderId' ng-click="ctrl.sort('name')" >
+									<span class='icon-l' ng-class="ctrl.sort.value == 'asc' ? 'entypo-up-dir' : 'entypo-down-dir'" ng-show="ctrl.sort.column == 'name'" ></span>社名</a>
+								</th>
+								<th class="text-left" style="font-weight:bold;">
+									<a href="javascript:void(0);" class='sortAnchor' data-sort-key='receiveOrderId' ng-click="ctrl.sort('created')" >
+									<span class='icon-l' ng-class="ctrl.sort.value == 'asc' ? 'entypo-up-dir' : 'entypo-down-dir'" ng-show="ctrl.sort.column == 'created'" ></span>登録日</a>
+								</th>
+								<th class="text-left" style="font-weight:bold;">
+									<a href="javascript:void(0);" class='sortAnchor' data-sort-key='receiveOrderId' ng-click="ctrl.sort('lastlogin')" >
+									<span class='icon-l' ng-class="ctrl.sort.value == 'asc' ? 'entypo-up-dir' : 'entypo-down-dir'" ng-show="ctrl.sort.column == 'lastlogin'" ></span>最終ログイン日時</a>
+								</th>
+								<th style="font-weight:bold;">仮登録ステータス</th>
+							</tr>
+							<tr ng-repeat="client in ctrl.page.content" ng-class="ctrl.addActivateValue(client)">
+								<td class="c" ng-bind="'CC' + (client.id | zeropad:6)" style="text-align: left"></td>
+								<td>{{client.agencyName}}</td>
+								<td>{{client.allianceName}}</td>
+								<td class="preLine"><a href="javascript:void(0);" ng-click="ctrl.openDetailModal(client, ctrl.role)" ng-bind="ctrl.checkClientName(client)"></a></td>
+								<td>{{client.created | date:'yyyy/MM/dd HH:mm'}}</td>
+								<td>{{client.lastLogin | date:'yyyy/MM/dd HH:mm'}}</td>
+								<td class="c">
+									<a class="btn btn-pink" ng-if="client.userStatus == 0" href="javascript:void(0);" bootstrap-confirm="ctrl.activate(client)" confirm-header="承認する" confirm-message="ステータスを 【 承認 】 に設定します。よろしいですか？">承認</a>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<div class='tac'>
+					<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

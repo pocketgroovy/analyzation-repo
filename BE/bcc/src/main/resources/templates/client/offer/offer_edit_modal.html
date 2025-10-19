@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="offer_edit_modal">
+<script type="text/ng-template" id="offer_edit_modal">
+<form class="block" name="forms.form" novalidate="">
+<div class="block">
+	<div class="modal-header">指名オファー内容編集</div>
+	<section class="modal-body form">
+		<section>
+			<div>指名オファー概要
+				<span class="inputRequired" ng-show="forms.form.name.$error.required" style="color:red;">（必須）</span>
+			</div>
+			<div class="insertBreakLine">
+				<textarea class="form-control" type="text" style="outline: none;" name="name" ng-model="ctrl.offer.name" placeholder="指名オファーの内容をできるだけ詳しく記載してください" required="" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).NAME_LENGTH}">
+				</textarea>
+			</div>
+		</section>
+		<section>
+			<div>参考URL</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.url" name="url" placeholder="参考URL（半角）" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).URL_LENGTH}" />
+			</div>
+		</section>
+		<section>
+			<div>ジャンル
+				<span class="inputRequired" ng-show="forms.form.genre.$error.required" style="color:red;">（必須）</span>
+			</div>
+			<div>
+				<bootstrap-select class="btn-white client-jobsearch-bselect" ng-model="ctrl.genre.keyword" bootstrap-select-options="ctrl.offerGenre" ng-init="ctrl.genre.keyword = ctrl.offer.genre" name="genre" />
+			</div>
+		</section>
+
+		<section ng-if="ctrl.offer.receiverTypeId == 4">
+			<div>イベントタイトル</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.eventTitle" name="eventTitle" placeholder="イベントタイトル（全角100文字）" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).EVENT_TITLE_LENGTH}" />
+			</div>
+		</section>
+
+		<section ng-if="ctrl.offer.receiverTypeId == 5">
+			<div>商品・サービス名</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.service" name="service" placeholder="商品・サービス名（全角）" />
+			</div>
+		</section>
+		<section ng-if="ctrl.offer.receiverTypeId == 5">
+			<div>商品・サービスURL</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.serviceUrl" name="serviceUrl" placeholder="商品・サービスURL（半角）" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).URL_LENGTH}" />
+			</div>
+		</section>
+
+		<section ng-if="ctrl.offer.receiverTypeId == 2">
+			<div>肖像利用期間～（開始）
+				<span class="inputRequired" ng-show="forms.form.usageDateStart.$error.oldDate" >（過去の日付エラー）</span>
+			</div>
+			<div>
+				<div style="width: 210px;">
+					<p class="input-group">
+					  <input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.offer.imageUsageStart" is-open="ctrl.UsageDateStart" name="usageDateStart" min-date="ctrl.nowDate" valid-date="" />
+					  <span class="input-group-btn">
+						<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'UsageDateStart')"><i class="glyphicon glyphicon-calendar"></i></button>
+					  </span>
+					</p>
+				</div>
+			</div>
+		</section>
+		<section ng-if="ctrl.offer.receiverTypeId == 2">
+			<div>～肖像利用期間（終了）
+				<span class="inputRequired" ng-show="forms.form.usageDateEnd.$error.oldDate" >（過去の日付エラー）</span>
+			</div>
+			<div>
+				<div style="width: 210px;">
+					<p class="input-group">
+					  <input type="text" class="form-control" datepicker-popup="yyyy/MM/dd" ng-model="ctrl.offer.imageUsageEnd" is-open="ctrl.UsageDateEnd" name="usageDateEnd" min-date="ctrl.nowDate" valid-date="" />
+					  <span class="input-group-btn">
+						<button type="button" class="btn btn-default" ng-click="ctrl.datePicker($event, 'UsageDateEnd')"><i class="glyphicon glyphicon-calendar"></i></button>
+					  </span>
+					</p>
+				</div>
+			</div>
+		</section>
+
+		<section>
+			<div>仕事場所
+				<span class="inputRequired" ng-show="forms.form.workPlace.$error.required" style="color:red;">（必須）</span>
+			</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.workPlace" name="workPlace" required="" placeholder="出演場所の会場名、住所、サイトURLを記載してください" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).PLACE_LENGTH}" />
+			</div>
+		</section>
+		<section>
+			<div>屋内/屋外</div>
+			<div>
+				<bootstrap-select class="btn-white client-jobsearch-bselect" ng-model="ctrl.offer.placeType" bootstrap-select-options="ctrl.placeType" name="placeType" />
+			</div>
+		</section>
+		<section>
+			<div>最寄駅</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.nearestStation" name="nearestStation" placeholder="最寄り駅（全角）" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).STATON_LENGTH}" />
+			</div>
+		</section>
+		<section>
+			<div>報酬（ギャラ）
+				<span class="inputRequired" ng-show="forms.form.talentAppearanceFee.$error.required" style="color:red;">（必須）</span>
+				<span class="inputRequired" ng-show="forms.form.appearanceFee.$error.required" >（必須）</span><br />
+				<a href="https://guide.cloudcasting.jp/charge/referencelevel/" target="_blank">報酬（ギャラ）参考基準</a>
+			</div>
+			<div ng-if="!ctrl.offer.appearanceFee">
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.talentAppearanceFee" required="" name="talentAppearanceFee" placeholder="報酬（ギャラ）金額（半角）" th:attr="ng-pattern='/^[0-9]+$/',maxlength=9" /><span style="color:red;font-size:10.5px;">報酬（ギャラ）は交通費を含めた金額を入力してください。</span>
+			</div>
+			<div ng-if="!ctrl.offer.talentAppearanceFee">
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.appearanceFee" required="" name="appearanceFee" placeholder="報酬（ギャラ）金額（半角）" th:attr="ng-pattern='/^[0-9]+$/',maxlength=9" /><span style="color:red;font-size:10.5px;">報酬（ギャラ）は交通費を含めた金額を入力してください。</span>
+			</div>
+		</section>
+        <section ng-if="ctrl.offer.receiverTypeId == 2" ng-hide="true">
+            <div>交通費支給有無</div>
+            <div class="input-append input-select transportationFeeType" id="transportationFeeType-grp">
+                <bootstrap-select class="btn-white client-jobsearch-bselect" ng-model="ctrl.offer.fee" bootstrap-select-options="ctrl.fee" ng-init="ctrl.offer.appearanceFee ? ctrl.offer.fee = 1 : ctrl.offer.fee = 2" />
+            </div>
+            <div>
+                <input class="form-control" type="text" style="outline: none;" placeholder="半角6桁まで"
+                       name="transportationFee" ng-model="ctrl.offer.transportationFee" ng-disabled="ctrl.offer.fee != 1" th:attr="ng-pattern='/^[0-9]+$/'" />
+            </div>
+            <div class="smallCell">
+              円
+            </div>
+        </section>
+
+		<section ng-if="ctrl.offer.receiverTypeId == 4">
+			<div>主催・後援</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.sponsor" name="sponsor" placeholder="スポンサー（全角100文字）" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).SPONSOR_LENGTH}" />
+			</div>
+		</section>
+		<section ng-if="ctrl.offer.receiverTypeId == 4">
+			<div>イベント対象者</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.target" name="target" placeholder="イベント対象（全角100文字）" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).TARGET_LENGTH}" />
+			</div>
+		</section>
+		<section ng-if="ctrl.offer.receiverTypeId == 4">
+			<div>来場予定人数</div>
+			<div>
+				<bootstrap-select class="btn-white client-jobsearch-bselect" ng-model="ctrl.offer.capacity" bootstrap-select-options="ctrl.capacity" ng-init="ctrl.capacity[ctrl.offer.capacity]" bootstrap-select-change="ctrl.search()" name="capacity" th:attr="ng-pattern='/^[0-9]+$/'" />
+			</div>
+		</section>
+		<section ng-if="ctrl.offer.receiverTypeId == 4">
+			<div>予算</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.budget" name="target" placeholder="予算金額 ○○円" th:attr="ng-pattern='/^[0-9]+$/',maxlength=9" />
+			</div>
+		</section>
+
+		<section>
+			<div>その他条件</div>
+			<div class="insertBreakLine">
+				<textarea class="form-control" type="text" style="outline: none;"
+				   name="otherConditions" ng-model="ctrl.offer.otherConditions" placeholder="全角100文字まで"
+				   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).CONDITIONS_LENGTH}">
+				</textarea>
+			</div>
+		</section>
+
+		<section>
+			<div>{{ctrl.acceptsSuggestionsTitle}}</div>
+			<div>
+                <bootstrap-select class="btn-white client-jobsearch-bselect" ng-model="ctrl.offer.acceptsSuggestions" bootstrap-select-options="ctrl.acceptsSuggestions" name="acceptsSuggestions" />
+			</div>
+		</section>
+
+		<section ng-if="ctrl.offer.receiverTypeId == 5">
+			<div>制作オプションを希望する</div>
+			<div>
+                <bootstrap-select class="btn-white client-jobsearch-bselect" ng-model="ctrl.offer.createOption" bootstrap-select-options="ctrl.createOption" ng-init="ctrl.createOption[ctrl.offer.createOption]" name="createOption" />
+			</div>
+		</section>
+		<section ng-if="ctrl.offer.receiverTypeId == 2">
+			<div>SNS投稿の際に必要なURL</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.snsUrl" name="snsUrl" placeholder="SNS投稿の際に必要なURL（半角）" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).URL_LENGTH}" />
+			</div>
+		</section>
+		<section ng-if="ctrl.offer.receiverTypeId == 5">
+			<div>SNS投稿の際に必要なURL</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.talentSnsUrl" name="talentSnsUrl" placeholder="SNS投稿の際に必要なURL（半角）" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).URL_LENGTH}" />
+			</div>
+		</section>
+		<section ng-if="ctrl.offer.receiverTypeId == 2">
+			<div>SNS投稿の際に必要なハッシュタグ</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.snsHashtag" name="snsHashtag" placeholder="SNS投稿の際に必要なハッシュタグ（半角）" />
+			</div>
+		</section>
+		<section ng-if="ctrl.offer.receiverTypeId == 5">
+			<div>SNS投稿の際に必要なハッシュタグ</div>
+			<div>
+				<input class="form-control" type="text" style="outline: none;" ng-model="ctrl.offer.talentSnsHashtag" name="talentSnsHashtag" placeholder="SNS投稿の際に必要なハッシュタグ（半角）" />
+			</div>
+		</section>
+
+		<section>
+			<div>その他注意点・懸念点・ＮＧ事項</div>
+			<div class="insertBreakLine">
+				<textarea class="form-control" type="text" style="outline: none;"
+				   name="otherConditions" ng-model="ctrl.offer.notes" placeholder="全角100文字まで"
+				   th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Offer).NOTES_LENGTH}">
+				</textarea>
+			</div>
+		</section>
+	</section>
+
+
+	<div class="modal-footer">
+		<a class="btn btn-pink" ng-disabled="forms.form.$invalid" bootstrap-confirm="ctrl.save()"
+				confirm-header="指名オファー内容編集"
+				confirm-message="指名オファーを保存します。よろしいですか？" >
+			<span class="add-on entypo-upload-cloud icon-l"></span>登録
+		</a>
+		<a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+				confirm-header="指名オファー内容編集"
+				confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+		</a>
+	</div>
+</div>
+</form>
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

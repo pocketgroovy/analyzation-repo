@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="description" th:content="${discriptionValue}" />
+		<meta name="keywords" content="CLOUDCASTING,クラウドキャスティング" />
+		<title th:text="${titleValue}"></title>
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/promotion/bitfancasting/style.css" />
+		<link rel="stylesheet" th:href="@{/js/client/plugins/slick/slick.css}" />
+		<link rel="stylesheet" th:href="@{/js/client/plugins/slick/slick-theme.css}" />
+		
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		
+		<!-- external.js -->
+		<script th:src="@{/webjars/underscorejs/1.8.3/underscore.js}"></script>
+		<script th:src="@{/webjars/angular/1.8.2/angular.js}"></script>
+		<script th:src="@{/webjars/angular-resource/1.8.0/angular-resource.js}"></script>
+		<script th:src="@{/webjars/angular-route/1.8.0/angular-route.js}"></script>
+		<script th:src="@{/webjars/angular-ui-bootstrap/0.13.3/ui-bootstrap-tpls.js}"></script>
+		<script th:src="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.js}"></script>
+		<script th:src="@{/webjars/angular-i18n/1.8.0/angular-locale_ja-jp.js}"></script>
+		<script th:src="@{/webjars/angular-animate/1.8.0/angular-animate.js}"></script>
+		<script th:src="@{/webjars/angular-sanitize/1.8.0/angular-sanitize.js}"></script>
+		<script th:src="@{/webjars/momentjs/2.10.6/moment.js}"></script>
+		<script th:src="@{/webjars/ngStorage/0.3.0/ngStorage.js}"></script>
+		<script type="text/javascript" th:src="@{/js/angular-rateit/dist/ng-rateit.js}"></script>
+		<script type="text/javascript" th:src="@{https://ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js}"></script>
+		<script type="text/javascript" th:src="@{/js/client/plugins/slick/slick.min.js}"></script>
+		<script th:src="@{/webjars/angular-slick/0.1.17/dist/slick.js}"></script>
+
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" href="/css/modal/bootstrap.css" />
+
+		<link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+	</head>
+
+	<body>
+		<main id="content" class="content">
+			<section class="bitfan-mv">
+				<div class="bitfan-mv__inner">
+					<div class="bitfan-mv__hgroup">
+						<p class="bitfan-mv__logo">
+							<img src="/images/promotion/bitfancasting/logo_bitfanCasting.png" srcset="/images/promotion/bitfancasting/logo_bitfanCasting.png 1x,/images/promotion/bitfancasting/logo_bitfanCasting@2x.png 2x" width="728" height="111" alt="クラウドキャスティング" />
+						</p>
+						<p class="bitfan-mv__ttl">オーナーの皆様とお仕事をつなぐ</p>
+						<p class="bitfan-mv__ttl pc" style="font-weight: 900; margin-bottom: 49px;">Bitfan Casting</p>
+						<p class="bitfan-mv__ttl sp" style="font-weight: 900; margin-bottom: 9.22vw;">Bitfan Casting</p>
+					</div>
+					<div class="bitfan-mv__btn"><a class="_link js-scroll anime" href="#bitfan-creator">Bitfan専用登録はこちら</a></div>
+				</div>
+			</section>
+
+			<section class="bitfan-intro">
+				<h2 class="bitfan-intro__ttl">Bitfanオーナーの皆様へ</h2>
+				<div class="bitfan-intro__inner">
+					<ul class="bitfan-intro__list">
+						<li class="">こんにちは、Bitfan運営事務局です！</li>
+						<li class="">これまでオーナーの皆様へのイベント出演などのお仕事依頼は主にお問い合わせフォームやDMなどであったかと存じますが、</li>
+						<li class="" style="margin-bottom: 20px;">7月からは新しい仕組みを導入し「Bitfan Casting」というサービスの提供を開始いたします。</li>
+						<li class="">ご活動に必要なことをまるっとカバーできるBitfanに</li>
+						<li class="">新サービスとして案件マッチング機能が備わったとお考えください。</li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="bitfan-about">
+				<h2 class="bitfan-about__ttl">お仕事例</h2>
+				<div class="about-container pc">
+					<div class="about-image-container" style="margin-left: 0">
+						<img src="/images/promotion/bitfancasting/examples_img_01.png" srcset="/images/promotion/bitfancasting/examples_img_01.png 1x,/images/promotion/bitfancasting/examples_img_01@2x.png 2x" width="217" height="212" alt="クラウドキャスティング" />
+						<p class="about-head-text">ライブ/イベント出演</p>
+						<p class="about-content-text">音楽ライブやその他イベントへの出演オファーを受けることができます。</p>
+					</div>
+					<div class="about-image-container">
+						<img src="/images/promotion/bitfancasting/examples_img_02.png" srcset="/images/promotion/bitfancasting/examples_img_02.png 1x,/images/promotion/bitfancasting/examples_img_02@2x.png 2x" width="217" height="212" alt="クラウドキャスティング" />
+						<p class="about-head-text">TV出演</p>
+						<p class="about-content-text">テレビ番組への出演依頼もお受けいただけます。</p>
+					</div>
+					<div class="about-image-container">
+						<img src="/images/promotion/bitfancasting/examples_img_03.png" srcset="/images/promotion/bitfancasting/examples_img_03.png 1x,/images/promotion/bitfancasting/examples_img_03@2x.png 2x" width="217" height="212" alt="クラウドキャスティング" />
+						<p class="about-head-text">楽曲提供</p>
+						<p class="about-content-text">ご出演だけでなく、ご自身の音楽作品を他クリエイターに提供する案件もございます。</p>
+					</div>
+					<div class="about-image-container">
+						<img src="/images/promotion/bitfancasting/examples_img_04.png" srcset="/images/promotion/bitfancasting/examples_img_04.png 1x,/images/promotion/bitfancasting/examples_img_04@2x.png 2x" width="217" height="212" alt="クラウドキャスティング" />
+						<p class="about-head-text">広告モデル</p>
+						<p class="about-content-text">Web CMや雑誌などの広告にモデルとして出演するお仕事もございます。</p>
+					</div>
+				</div>
+				<div class="about-container sp">
+					<div class="about-image-container" style="margin-left: 0">
+						<img src="/images/promotion/bitfancasting/examples_img_01.png" srcset="/images/promotion/bitfancasting/examples_img_01.png 1x,/images/promotion/bitfancasting/examples_img_01@2x.png 2x" width="217" height="212" alt="クラウドキャスティング" />
+						<p class="about-head-text">ライブ/イベント出演</p>
+						<p class="about-content-text">音楽ライブやその他イベントへの出演オファーを受けることができます。</p>
+					</div>
+					<div class="about-image-container">
+						<img src="/images/promotion/bitfancasting/examples_img_02.png" srcset="/images/promotion/bitfancasting/examples_img_02.png 1x,/images/promotion/bitfancasting/examples_img_02@2x.png 2x" width="217" height="212" alt="クラウドキャスティング" />
+						<p class="about-head-text">TV出演<br class="drop-line"/><br class="drop-line"></p>
+						<p class="about-content-text">テレビ番組への出演依頼もお受けいただけます。</p>
+					</div>
+				</div>
+				<div class="about-image-container-below sp" >
+					<div class="about-image-container" style="margin-left: 0">
+						<img src="/images/promotion/bitfancasting/examples_img_03.png" srcset="/images/promotion/bitfancasting/examples_img_03.png 1x,/images/promotion/bitfancasting/examples_img_03@2x.png 2x" width="217" height="212" alt="クラウドキャスティング" />
+						<p class="about-head-text">楽曲提供</p>
+						<p class="about-content-text">ご出演だけでなく、ご自身の音楽作品を他クリエイターに提供する案件もございます。</p>
+					</div>
+					<div class="about-image-container">
+						<img src="/images/promotion/bitfancasting/examples_img_04.png" srcset="/images/promotion/bitfancasting/examples_img_04.png 1x,/images/promotion/bitfancasting/examples_img_04@2x.png 2x" width="217" height="212" alt="クラウドキャスティング" />
+						<p class="about-head-text">広告モデル</p>
+						<p class="about-content-text">Web CMや雑誌などの広告にモデルとして出演するお仕事もございます。</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="bitfan-creator">
+				<h2 class="bitfan-creator__ttl" id="bitfan-creator">ご登録はこちらから</h2>
+				<div class="bitfan-creator__box">
+					<div class="button-and-qr">
+						<div class="bitfan-btn">
+							<p class="pc">専用登録フォーム</p>
+							<div class="bitfan-mv__btn"><a class="_link bitfan-right-arrow js-scroll anime" href="/cast/public/register?agencyCode=SQpN" target="_blank">Bitfan専用登録はこちら</a></div>
+						</div>
+						<div class="bitfan-qr">
+							<img src="/images/promotion/bitfancasting/QR_BitfanCasting.png" srcset="/images/promotion/bitfancasting/QR_BitfanCasting.png 1x,/images/promotion/bitfancasting/QR_BitfanCasting@2x.png 2x" width="124" height="124" alt="クラウドキャスティング" />
+							<p>QRコードからも<br/>ご登録いただけます</p>
+						</div>
+					</div>
+					<div class="bitfan-creator__box__text">
+						<span style="font-weight: bold; font-size: 16px;">＜ 注意事項 ＞</span><br>
+						<div class="bitfan-creator__box__text_detail"><p>•</p><div style="margin-left: 20px">必ず上記のリンクから登録を行ってください。もし間違って登録してしまった場合は<a class="creator-direct-url" href="/cast/support" target="_blank">お問い合わせフォーム</a>より連絡ください。</div></div>
+						<div class="bitfan-creator__box__text_detail"><p>•</p><div style="margin-left: 20px">すでにアカウントをお持ちの場合は再度登録をする必要はありません。<a class="creator-direct-url" href="/cast/support" target="_blank">お問い合わせフォーム</a>よりプロフィールコードをご連絡ください。</div></div>
+						<a class="creator-direct-url" href="https://cast-guide.cloudcasting.jp/info/profile_code/" target="_blank">プロフィールコード確認方法はこちら</a>
+					</div>
+				</div>
+			</section>
+
+			<section class="bitfan-flow">
+				<h2 class="bitfan-flow__ttl" style="margin-bottom: 40px">Bitfan Castingへの登録方法</h2>
+				<div class="about-container pc">
+					<div class="about-image-container" style="margin-left: 0">
+						<div class="combined-shape">
+							<p style="font-weight: bold;">このページから登録してください</p>
+						</div>
+						<img src="/images/promotion/bitfancasting/step_01.png" srcset="/images/promotion/bitfancasting/step_01@2x.png 1x,/images/promotion/bitfancasting/step_01@2x.png 2x" width="200" height="330" alt="クラウドキャスティング" />
+						<p class="flow-content-text">任意のメールアドレスとパスワードを入力し、[規約に同意]をチェックし「仮登録メールを送信」してください。</p>
+					</div>
+					<div class="about-image-container" style="margin-top: 40px;">
+						<img src="/images/promotion/bitfancasting/step_02.png" srcset="/images/promotion/bitfancasting/step_02@2x.png 1x,/images/promotion/bitfancasting/step_02@2x.png 2x" width="200" height="330" alt="クラウドキャスティング" />
+						<p class="flow-content-text">登録したメールアドレスに、確認メールが届きます。<br>確認メールに記載されているURLをクリックしてください。</p>
+					</div>
+					<div class="about-image-container" style="margin-top: 40px;">
+						<img src="/images/promotion/bitfancasting/step_03.png" srcset="/images/promotion/bitfancasting/step_03@2x.png 1x,/images/promotion/bitfancasting/step_03@2x.png 2x" width="200" height="330" alt="クラウドキャスティング" />
+						<p class="flow-content-text">アカウント情報を登録してください。登録が完了すると、ログイン画面へ戻りますのでログインしなおしてください。</p>
+					</div>
+					<div class="about-image-container" style="margin-top: 40px;">
+						<img src="/images/promotion/bitfancasting/step_04.png" srcset="/images/promotion/bitfancasting/step_04@2x.png 1x,/images/promotion/bitfancasting/step_04@2x.png 2x" width="200" height="330" alt="クラウドキャスティング" />
+						<p class="flow-content-text final-img">ログイン後「各種設定」からプロフィール写真などをこまめに更新していただくと、クライアントの目にとまりやすくなります。</p>
+					</div>
+				</div>
+				<div class="about-container sp">
+					<div class="about-image-container" style="margin-left: 0">
+						<div class="combined-shape">
+							<p style="font-weight: bold;">このページから登録してください</p>
+						</div>
+						<img src="/images/promotion/bitfancasting/step_01.png" srcset="/images/promotion/bitfancasting/step_01@2x.png 1x,/images/promotion/bitfancasting/step_01@2x.png 2x" width="200" height="330" alt="クラウドキャスティング" />
+						<p class="flow-content-text">任意のメールアドレスとパスワードを入力し、[規約に同意]をチェックし「仮登録メールを送信」してください。</p>
+					</div>
+					<div class="about-image-container" style="margin-top: 40px;">
+						<img src="/images/promotion/bitfancasting/step_02.png" srcset="/images/promotion/bitfancasting/step_02@2x.png 1x,/images/promotion/bitfancasting/step_02@2x.png 2x" width="200" height="330" alt="クラウドキャスティング" />
+						<p class="flow-content-text final-img">登録したメールアドレスに、確認メールが届きます。<br>確認メールに記載されているURLをクリックしてください。</p>
+					</div>
+				</div>
+				<div class="about-container sp">
+					<div class="about-image-container" style="margin-top: 40px; margin-left: 0">
+						<img src="/images/promotion/bitfancasting/step_03.png" srcset="/images/promotion/bitfancasting/step_03@2x.png 1x,/images/promotion/bitfancasting/step_03@2x.png 2x" width="200" height="330" alt="クラウドキャスティング" />
+						<p class="flow-content-text">アカウント情報を登録してください。登録が完了すると、ログイン画面へ戻りますのでログインしなおしてください。</p>
+					</div>
+					<div class="about-image-container" style="margin-top: 40px;">
+						<img src="/images/promotion/bitfancasting/step_04.png" srcset="/images/promotion/bitfancasting/step_04@2x.png 1x,/images/promotion/bitfancasting/step_04@2x.png 2x" width="200" height="330" alt="クラウドキャスティング" />
+						<p class="flow-content-text final-img">ログイン後「各種設定」からプロフィール写真などをこまめに更新していただくと、クライアントの目にとまりやすくなります。</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="bitfan-situation">
+				<p class="bitfan-situation-head">こんな時にご活用ください</p>
+				<div class="bitfan-situation-detail-container">
+					<div class="bitfan-situation-box" style="margin-left: 0;">
+						<p class="bitfan-situation-box__head">DMで来たお仕事依頼、<br class="sp"/>受けて大丈夫かな？</p>
+						<div class="bitfan-situation-box__image">
+							<img src="/images/promotion/bitfancasting/case_01.png" srcset="/images/promotion/bitfancasting/case_01.png 1x,/images/promotion/bitfancasting/case_01@2x.png 2x" width="31" height="22" alt="クラウドキャスティング" />
+						</div>
+						<p class="bitfan-situation-box__detail">CLOUDCASTINGに登録されるオファーは全て事務局による審査承認制。オンラインサポートもあるので、安心に活動を行なっていただけます。</p>
+					</div>
+					<div class="bitfan-situation-box">
+						<p class="bitfan-situation-box__head">請求書の出し方が難しく<br class="sp"/>面倒くさい！</p>
+						<div class="bitfan-situation-box__image">
+							<img src="/images/promotion/bitfancasting/case_02.png" srcset="/images/promotion/bitfancasting/case_02.png 1x,/images/promotion/bitfancasting/case_02@2x.png 2x" width="31" height="22" alt="クラウドキャスティング" />
+						</div>
+						<p class="bitfan-situation-box__detail">依頼主への請求は、運営企業であるBIJIN&Co.が行いますので、面倒な請求書作成などの知識や作業は一切必要ありません。</p>
+					</div>
+					<div class="bitfan-situation-box">
+						<p class="bitfan-situation-box__head">ちゃんと報酬が<br/>支払われるか心配。</p>
+						<div class="bitfan-situation-box__image">
+							<img src="/images/promotion/bitfancasting/case_03.png" srcset="/images/promotion/bitfancasting/case_03.png 1x,/images/promotion/bitfancasting/case_03@2x.png 2x" width="31" height="22" alt="クラウドキャスティング" />
+						</div>
+						<p class="bitfan-situation-box__detail">お支払いもCLOUDCASTINGにお任せ。お仕事を行なった月の翌月末にまとめて登録いただいた銀行口座に振り込まれます。<br>（税法に基づく源泉徴収を行います。）</p>
+					</div>
+					<div class="bitfan-situation-box">
+						<p class="bitfan-situation-box__head">色々なところから<br/>依頼がきて大変…</p>
+						<div class="bitfan-situation-box__image">
+							<img src="/images/promotion/bitfancasting/case_04.png" srcset="/images/promotion/bitfancasting/case_04.png 1x,/images/promotion/bitfancasting/case_04@2x.png 2x" width="31" height="22" alt="クラウドキャスティング" />
+						</div>
+						<p class="bitfan-situation-box__detail">オファーを受付けるあなた専用ページを発行することができます。（8月上旬予定）このページからあなたへのオファーが成立した場合、お得なキャンペーンも。</p>
+					</div>
+					<div class="bitfan-situation-box">
+						<p class="bitfan-situation-box__head">依頼内容がざっくりで<br/>確認に時間がかかる。</p>
+						<div class="bitfan-situation-box__image">
+							<img src="/images/promotion/bitfancasting/case_05.png" srcset="/images/promotion/bitfancasting/case_05.png 1x,/images/promotion/bitfancasting/case_05@2x.png 2x" width="31" height="22" alt="クラウドキャスティング" />
+						</div>
+						<p class="bitfan-situation-box__detail">CLOUDCASTING上でのオファーは、承諾するかの判断に必要な情報が事前に登録されています。（※メッセージでの日程調整や報酬増額交渉なども可能です。）</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="bitfan-register">
+				<div class="bitfan-mv__btn"><a class="_link bitfan-right-arrow js-scroll anime" href="/cast/public/register?agencyCode=SQpN" target="_blank">Bitfan専用登録はこちら</a></div>
+			</section>
+			<section class="bitfan-feature">
+				<h2 class="bitfan-feature__ttl">Bitfan Castingの機能 一部紹介</h2>
+				<p class="bitfan-feature-text-middle">アカウントをご登録いただくことで、指名オファーの受付、募集しているオファーへの応募などを行なっていただくことができます。<br>
+					クライアントからオファーが届く、または、応募したオファーが合格になることで、個人情報を公開することなくクライアントとのメッセージのやり<br/>とりをすることができます。また、LINE通知設定をすることで重要な連絡もすぐに確認することができます。</p>
+				<div class="feature-container pc">
+					<div class="feature-image-container" style="margin-left: 0">
+						<img src="/images/promotion/bitfancasting/img_offer_1.png" srcset="/images/promotion/bitfancasting/img_offer_1@2x.png 1x,/images/promotion/bitfancasting/img_offer_1@2x.png 2x" width="204" height="290" alt="クラウドキャスティング" />
+						<p class="feature-head-text">オファー 一覧</p>
+					</div>
+					<div class="feature-image-container">
+						<img src="/images/promotion/bitfancasting/img_offer_2.png" srcset="/images/promotion/bitfancasting/img_offer_2@2x.png 1x,/images/promotion/bitfancasting/img_offer_2@2x.png 2x" width="204" height="290" alt="クラウドキャスティング" />
+						<p class="feature-head-text">オファー詳細・エントリー</p>
+					</div>
+					<div class="feature-image-container">
+						<img src="/images/promotion/bitfancasting/img_offer_3.png" srcset="/images/promotion/bitfancasting/img_offer_3@2x.png 1x,/images/promotion/bitfancasting/img_offer_3@2x.png 2x" width="204" height="290" alt="クラウドキャスティング" />
+						<p class="feature-head-text">完了報告</p>
+					</div>
+					<div class="feature-image-container">
+						<img src="/images/promotion/bitfancasting/img_offer_4.png" srcset="/images/promotion/bitfancasting/img_offer_4@2x.png 1x,/images/promotion/bitfancasting/img_offer_4@2x.png 2x" width="204" height="290" alt="クラウドキャスティング" />
+						<p class="feature-head-text">明細の確認</p>
+					</div>
+				</div>
+				<div class="feature-container sp">
+					<div class="feature-image-container" style="margin-right: 0">
+						<img src="/images/promotion/bitfancasting/img_offer_1.png" srcset="/images/promotion/bitfancasting/img_offer_1@2x.png 1x,/images/promotion/bitfancasting/img_offer_1@2x.png 2x" width="204" height="290" alt="クラウドキャスティング" />
+						<p class="feature-head-text">オファー 一覧</p>
+					</div>
+					<div class="feature-image-container">
+						<img src="/images/promotion/bitfancasting/img_offer_2.png" srcset="/images/promotion/bitfancasting/img_offer_2@2x.png 1x,/images/promotion/bitfancasting/img_offer_2@2x.png 2x" width="204" height="290" alt="クラウドキャスティング" />
+						<p class="feature-head-text">オファー詳細・エントリー</p>
+					</div>
+				</div>
+				<div class="feature-container sp">
+					<div class="feature-image-container" style="margin-right: 0">
+						<img src="/images/promotion/bitfancasting/img_offer_3.png" srcset="/images/promotion/bitfancasting/img_offer_3@2x.png 1x,/images/promotion/bitfancasting/img_offer_3@2x.png 2x" width="204" height="290" alt="クラウドキャスティング" />
+						<p class="feature-head-text">完了報告</p>
+					</div>
+					<div class="feature-image-container">
+						<img src="/images/promotion/bitfancasting/img_offer_4.png" srcset="/images/promotion/bitfancasting/img_offer_4@2x.png 1x,/images/promotion/bitfancasting/img_offer_4@2x.png 2x" width="204" height="290" alt="クラウドキャスティング" />
+						<p class="feature-head-text">明細の確認</p>
+					</div>
+				</div>
+			</section>
+			<section class="bitfan-customers">
+				<p class="bitfan-feature__ttl" style="margin-bottom: 12px;">多くの方にご利用いただいています</p>
+				<p class="bitfan-customers__text_bold">ご利用いただいている企業例</p>
+				<p class="bitfan-customers__text_explain">※一部紹介 あいうえお順</p>
+				<div class="bitfan-customers__image-container">
+					<img class="pc" src="/images/promotion/bitfancasting/companylogo_pc.png" srcset="/images/promotion/bitfancasting/companylogo_pc@2x.png 1x,/images/promotion/bitfancasting/companylogo_pc@2x.png 2x" width="900" height="231" alt="クラウドキャスティング" />
+					<img class="sp" src="/images/promotion/bitfancasting/Bitmap_sp.png" srcset="/images/promotion/bitfancasting/Bitmap_sp@2x.png 1x,/images/promotion/bitfancasting/Bitmap_sp@2x.png 2x" width="424" height="336" alt="クラウドキャスティング" />
+				</div>
+			</section>
+			<section class="bitfan-feature">
+				<h2 class="bitfan-feature__ttl">オファー成立率をあげるコツ</h2>
+				<p class="bitfan-feature-text-middle">クラウドキャスティングでは、日々多くのキャストに登録いただいています。<br/>
+					クライアントの目に留まりさらにオファーを成立させて多くのお仕事を受けていただくためにおすすめしていることを一部ご紹介します。</p>
+				<div class="example-container pc">
+					<div class="example-image-container" style="margin-left: 0; margin-top: 0">
+						<p class="example-head-text">“芸名（活動名）”を<br/>統一しよう</p>
+						<img src="/images/promotion/bitfancasting/img_technic_1.png" srcset="/images/promotion/bitfancasting/img_technic_1@2x.png 1x,/images/promotion/bitfancasting/img_technic_1@2x.png 2x" width="102" height="140" alt="クラウドキャスティング" />
+						<p class="example-detail-text">エンタメ業界の多方面で活動している場合「SNSは検索できたが、オファーできない」などの声を聞くことも多く、CCにも芸名を統一して登録することをお勧めします。</p>
+					</div>
+					<div class="example-image-container" style="margin-top: 0">
+						<p class="example-head-text">特徴が一目でわかる<br/>キャッチコピーを設定しよう</p>
+						<img src="/images/promotion/bitfancasting/img_technic_2.png" srcset="/images/promotion/bitfancasting/img_technic_2@2x.png 1x,/images/promotion/bitfancasting/img_technic_2@2x.png 2x" width="121" height="140" alt="クラウドキャスティング" />
+						<p class="example-detail-text">あなたを一言で表すキャッチコピー設定（30文字以内）が登録できるようになりました。多くのキャストの中で目を惹く、あなたのキャッチコピーをつけてみましょう。</p>
+					</div>
+				</div>
+				<div class="example-container pc" >
+					<div class="example-image-container" style="margin-left: 0">
+						<p class="example-head-text">写真はバストアップ、<br/>全身＋αで登録しよう</p>
+						<img src="/images/promotion/bitfancasting/img_technic_3.png" srcset="/images/promotion/bitfancasting/img_technic_3@2x.png 1x,/images/promotion/bitfancasting/img_technic_3@2x.png 2x" width="70" height="140" alt="クラウドキャスティング" />
+						<p class="example-detail-text">モデルとしての活動を行いたい場合、全身写真は必須です。頭から足先までが写る写真を登録しましょう。ボディラインがわかる衣装での写真だとよりベターです。加工が強い写真は控えましょう。</p>
+					</div>
+					<div class="example-image-container">
+						<p class="example-head-text">SNSのアカウントを<br/>設定しよう</p>
+						<img src="/images/promotion/bitfancasting/img_technic_4.png" srcset="/images/promotion/bitfancasting/img_technic_4@2x.png 1x,/images/promotion/bitfancasting/img_technic_4@2x.png 2x" width="146" height="140" alt="クラウドキャスティング" />
+						<p class="example-detail-text">フォロワー数に関わらず、SNS登録があるかないかで合格率が大きく変わる傾向にあります。自己紹介動画など登録することで、よりあなたの魅力を伝えることができるようになります。</p>
+					</div>
+				</div>
+				<div class="example-container sp" >
+					<div class="example-image-container">
+						<p class="example-head-text">“芸名（活動名）”を<br/>統一しよう</p>
+						<img src="/images/promotion/bitfancasting/img_technic_1.png" srcset="/images/promotion/bitfancasting/img_technic_1@2x.png 1x,/images/promotion/bitfancasting/img_technic_1@2x.png 2x" width="102" height="140" alt="クラウドキャスティング" />
+						<p class="example-detail-text">エンタメ業界の多方面で活動している場合「SNSは検索できたが、オファーできない」などの声を聞くことも多く、CCにも芸名を統一して登録することをお勧めします。</p>
+					</div>
+					<div class="example-image-container">
+						<p class="example-head-text">特徴が一目でわかる<br/>キャッチコピーを設定しよう</p>
+						<img src="/images/promotion/bitfancasting/img_technic_2.png" srcset="/images/promotion/bitfancasting/img_technic_2@2x.png 1x,/images/promotion/bitfancasting/img_technic_2@2x.png 2x" width="121" height="140" alt="クラウドキャスティング" />
+						<p class="example-detail-text">あなたを一言で表すキャッチコピー設定（30文字以内）が登録できるようになりました。多くのキャストの中で目を惹く、あなたのキャッチコピーをつけてみましょう。</p>
+					</div>
+					<div class="example-image-container">
+						<p class="example-head-text">写真はバストアップ、<br/>全身＋αで登録しよう</p>
+						<img src="/images/promotion/bitfancasting/img_technic_3.png" srcset="/images/promotion/bitfancasting/img_technic_3@2x.png 1x,/images/promotion/bitfancasting/img_technic_3@2x.png 2x" width="70" height="140" alt="クラウドキャスティング" />
+						<p class="example-detail-text">モデルとしての活動を行いたい場合、全身写真は必須です。頭から足先までが写る写真を登録しましょう。ボディラインがわかる衣装での写真だとよりベターです。加工が強い写真は控えましょう。</p>
+					</div>
+					<div class="example-image-container">
+						<p class="example-head-text">SNSのアカウントを<br/>設定しよう</p>
+						<img src="/images/promotion/bitfancasting/img_technic_4.png" srcset="/images/promotion/bitfancasting/img_technic_4@2x.png 1x,/images/promotion/bitfancasting/img_technic_4@2x.png 2x" width="146" height="140" alt="クラウドキャスティング" />
+						<p class="example-detail-text">フォロワー数に関わらず、SNS登録があるかないかで合格率が大きく変わる傾向にあります。自己紹介動画など登録することで、よりあなたの魅力を伝えることができるようになります。</p>
+					</div>
+				</div>
+				<div class="bitfan-mv__btn pc" style="margin-top: 128px;"><a class="_link bitfan-right-arrow js-scroll anime" href="/cast/public/register?agencyCode=SQpN" target="_blank">Bitfan専用登録はこちら</a></div>
+				<div class="bitfan-mv__btn sp" style="margin-top: 80px;"><a class="_link bitfan-right-arrow js-scroll anime" href="/cast/public/register?agencyCode=SQpN" target="_blank">Bitfan専用登録はこちら</a></div>
+				<div class="url-container">
+					<a href="/cast/support" style="margin-left: 0">お問い合わせはこちら</a><br class="sp"/><br class="sp"/><br class="sp"/><br class="sp"/>
+					<a href="https://cast-guide.cloudcasting.jp/qa/">よくある質問はこちら</a>
+				</div>
+			</section>
+			<div class="bitfan-gototop pc">
+				<a href="#" class="btn-bitfan-gototop"></a>
+			</div>
+		</main>
+		<footer class="bitfan-footer">
+			<div class="bitfan-footer__logo">
+				<img src="/images/promotion/bitfancasting/Bitmap.png" srcset="/images/promotion/bitfancasting/Bitmap@2x.png 1x,/images/promotion/bitfancasting/Bitmap@2x.png 2x" width="90" height="17" alt="クラウドキャスティング" />
+			</div>
+			<div class="bitfan-footer__info">
+				<ul class="bitfan-footer__info__list">
+					<li class="bitfan-footer__info__txt"><a href="https://cloudcasting.jp/contact/" target="_blank">お問い合わせ</a>/</li>
+					<li class="bitfan-footer__info__txt"><a href="https://guide.cloudcasting.jp/terms/" target="_blank">利用規約</a>/</li>
+					<li class="bitfan-footer__info__txt"><a href="https://guide.cloudcasting.jp/ip/" target="_blank">商標・特許</a>/</li>
+					<li class="bitfan-footer__info__txt"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a>/</li>
+					<li class="bitfan-footer__info__txt"><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_blank">情報セキュリティポリシー</a>/</li>
+					<li class="bitfan-footer__info__txt"><a href="https://guide.cloudcasting.jp/transaction/" target="_blank">特定商取引法に基づく表示</a>/</li>
+					<li class="bitfan-footer__info__txt"><a href="https://www.bijin-co.jp/company/" target="_blank">企業情報</a></li>
+				</ul>
+				<p class="bitfan-footer__copyright">Copyright © BIJIN&Co. All Rights Reserved.</p>
+			</div>
+		</footer>
+
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<script type="text/javascript">
+			$('.bitfan-slidelist').slick({
+				arrow: true,
+				autoplay: true,
+				autoplaySpeed: 3000,
+				centerMode: true,
+				centerPadding: '25%',
+				prevArrow: '<img src="/images/promotion/bitfancasting/buck-icon@2x.png" class="bitfan-slidelist__prev" />',
+				nextArrow: '<img src="/images/promotion/bitfancasting/next-icon@2x.png" class="bitfan-slidelist__next" />',
+				responsive: [
+				{
+					breakpoint: 769,
+					settings: {
+						centerMode: false,
+						slidesToShow: 1
+					}
+				}
+				]
+			});
+			$('.bitfan-slidelist').on('breakpoint',function(){
+				$('.bitfan-slidelist').slick('setPosition');
+			});
+		</script>
+		<script type="text/javascript">
+			$(function(){
+		  //headerスクロールで変化
+		  $(window).on('load scroll', function(){
+		  	if ($(window).scrollTop() > 100 ) {
+		  		$('.area-footer-publish__gototop').removeClass("hidden2");
+		  	} else {
+		  		$('.area-footer-publish__gototop').addClass("hidden2");
+		  	}
+		  });
+
+		  var headerHight = 44;
+		        // #で始まるアンカーをクリックした場合に処理
+		        jQuery('a[href^=#]').click(function() {
+		        // スクロールの速度
+		        var speed = 400; // ミリ秒
+		        // アンカーの値取得
+		        var href= jQuery(this).attr("href");
+		        // 移動先を取得
+		        var target = jQuery(href == "#" || href == "" ? 'html' : href);
+		        // 移動先を数値で取得
+		        var position = target.offset().top-headerHight; // ※　-headerHightでズレの処理
+		        // スムーズスクロール
+		        jQuery('body,html').animate({scrollTop:position}, speed, 'swing');
+		        return false;
+		    });
+
+		    });
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

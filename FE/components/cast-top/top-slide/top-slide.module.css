@@ -1,0 +1,151 @@
+.wrapper {
+  margin: 0 auto;
+  padding-bottom: 0.5rem;
+  max-width: 750px;
+}
+
+.topSlide {
+  position: relative;
+}
+.slideList {
+  background-color: #333;
+}
+.slideItem {
+  width: auto;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+  cursor: pointer;
+}
+.slideItem::after {
+  content: '';
+  display: block;
+  padding-top: 48%;
+}
+.button {
+  position: absolute;
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  color: transparent;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.prev {
+  left: 5px;
+}
+.next {
+  right: 5px;
+}
+
+.dotList {
+  display: flex;
+  height: 26px;
+  align-items: flex-end;
+  justify-content: center;
+  flex-direction: row;
+}
+.dotItem {
+  position: relative;
+  display: flex;
+  margin: 0 5px;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  /* margin-bottom: 2px; */
+}
+
+.dot {
+  padding: 0;
+  width: 0.35rem;
+  height: 0.35rem;
+  border-radius: 50%;
+  background-color: #ccc;
+}
+
+.active {
+  background-color: var(--yellow);
+}
+.slideCaption {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 0.625rem 0.8rem;
+  background-color: rgba(50, 49, 64, 0.48);
+  color: #fff;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  z-index: 2;
+  cursor: pointer;
+}
+.captionContent {
+  font-size: 0.75rem;
+  line-height: 1.67;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  text-align: left;
+}
+.buttonPickup {
+  min-width: 70px;
+  font-family: inherit;
+  margin-right: 1rem;
+  padding: 0.625rem 0.5rem;
+  background-image: linear-gradient(244deg, #fcc85b, #fb9943);
+  border-radius: 2px;
+  display: inline-block;
+  font-size: 0.73rem;
+  text-align: center;
+  line-height: inherit;
+  font-weight: 300;
+  color: white;
+}
+.imageDiv {
+  width: 100%;
+  overflow: hidden;
+  justify-content: center;
+  display: flex;
+}
+.clearImage {
+  position: relative;
+  z-index: 2;
+  object-fit: contain;
+  display: block;
+  object-position: center;
+  height: 100%;
+}
+.blurContainer {
+  position: relative;
+  width: 100%;
+  height: 360px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.blurContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--background-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  filter: blur(3px); /* Adjust the blur intensity as needed */
+  z-index: 1;
+}
+@media (max-width: 768px) {
+  .blurContainer {
+    height: calc(100vw * 0.48);
+  }
+}

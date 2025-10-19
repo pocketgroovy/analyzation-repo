@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="~{common/layout}"
+	th:with="usertype='client', active='recruitment'">
+<head>
+  <script type="text/javascript"
+    src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js">
+  </script>
+</head>
+<body ng-controller='JobRegisterStep1Controller as ctrl' th:attr="ng-init='ctrl.client='+${client}">
+<!-- Google Code for &#12458;&#12501;&#12449;&#12540;&#24773;&#22577;&#20837;&#21147;&#23436;&#20102; Conversion Page
+In your html page, add the snippet and call
+goog_report_conversion when someone clicks on the
+chosen link or button. -->
+<script type="text/javascript">
+ /* <![CDATA[ */
+ goog_snippet_vars = function() {
+   var w = window;
+   w.google_conversion_id = 857868329;
+   w.google_conversion_label = "wSEcCP7UmW8QqZCImQM";
+   w.google_remarketing_only = false;
+ }
+ // DO NOT CHANGE THE CODE BELOW.
+ goog_report_conversion = function(url) {
+   goog_snippet_vars();
+   window.google_conversion_format = "3";
+   var opt = new Object();
+   opt.onload_callback = function() {
+   if (typeof(url) != 'undefined') {
+     window.location = url;
+   }
+ }
+ var conv_handler = window['google_trackConversion'];
+ if (typeof(conv_handler) == 'function') {
+   conv_handler(opt);
+ }
+}
+/* ]]> */
+</script>
+<script type="text/javascript"
+src="//www.googleadservices.com/pagead/conversion_async.js">
+</script>
+<article layout:fragment="contents" class="main" id="layout">
+
+<!-- スマホ用ヘッダー　ログイン前 -->
+<div class="headerbar-sp sp">
+  <div class="headerbar-sp__logo center">
+    <a href="#"><img src="/images/client/logo_gray_284x28.png" alt="" /></a>
+  </div>
+</div>
+
+
+<!-- スマホ用ヘッダー　ログイン後 -->
+<div class="headerbar-sp sp">
+  <div class="headerbar-sp__logo">
+    <a href="#"><img src="/images/client/logo_gray_146x14.png" alt="" /></a></div>
+  <ul class="headerbar-sp__list">
+    <li class="headerbar-sp__list__item">
+      <a href="#"><img src="/images/client/navi_message.png" alt="" /></a></li>
+    <li class="headerbar-sp__list__item">
+      <a href="#"><img src="/images/client/navi_offer.png" alt="" /></a></li>
+    <li class="headerbar-sp__list__item">
+      <a href="#" class="headerbar-sp__btn"><img src="/images/client/navi_menu.png" alt="" /></a>
+      <div class="headermenu-sp">
+        <ul class="headermenu-sp__list">
+          <li class="headermenu-sp__list__item home"><a href="#">ホーム</a></li>
+          <li class="headermenu-sp__list__item offer"><a href="#">オファー管理</a></li>
+          <li class="headermenu-sp__list__item message"><a href="#">メッセージ管理</a></li>
+          <li class="headermenu-sp__list__item cast"><a href="#">キャスト検索</a></li>
+          <li class="headermenu-sp__list__item settlement"><a href="#">決済履歴</a></li>
+          <li class="headermenu-sp__list__item edit"><a href="#">アカウント設定</a></li>
+        </ul>
+        <a href="#" class="headermenu-sp__makeoffer"><span>新規オファー作成</span></a>
+        <a href="#" class="headermenu-sp__logout"><span>ログアウト</span></a>
+      </div>
+    </li>
+  </ul>
+</div>
+
+
+
+</article>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+  <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+</body>
+</html>

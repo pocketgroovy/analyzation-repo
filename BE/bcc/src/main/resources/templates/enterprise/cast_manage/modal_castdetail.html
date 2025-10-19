@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>トップ｜プロダクション機能</title>
+		<link rel="stylesheet" href="/css/enterprise/style.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+	</head>
+	<body>
+		<th:block th:fragment="cast_detail">
+			<link rel="stylesheet" href="/css/enterprise/modal_castdetail.css" />
+			<script type="text/ng-template" id="cast_detail" >
+				<div class="area-modal area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+						<h2 class="area-modal__h">キャスト詳細</h2>
+					</div>
+					<div class="area-castdetail">
+						<ul class="prt-castdetailtag">
+							<li class="prt-castdetailtag__item prt-castdetailtag__item--publish" ng-if="ctrl.cast.isOpenProfile">公開</li>
+							<li class="prt-castdetailtag__item prt-castdetailtag__item--line" ng-if="ctrl.cast.lineAccessToken">LINE連携済み</li>
+						</ul><!-- .prt-castdetailtag -->
+						<p class="prt-castdetail__castname">{{ctrl.cast.name}}</p>
+
+						<ul class="prt-castdetailimglist">
+							<li class="prt-castdetailimglist__item">
+								<div class="prt-castdetailimglist__img" ng-style="{'background-image': 'url(\'' + ctrl.changeUrlImageToIcon(ctrl.cast.bmsImageHash1) + '\')'}"></div>
+							</li>
+							<li class="prt-castdetailimglist__item">
+								<div class="prt-castdetailimglist__img" ng-style="{'background-image': 'url(\'' + ctrl.changeUrlImageToIcon(ctrl.cast.image2) + '\')'}"></div>
+							</li>
+							<li class="prt-castdetailimglist__item">
+								<div class="prt-castdetailimglist__img" ng-style="{'background-image': 'url(\'' + ctrl.changeUrlImageToIcon(ctrl.cast.image3) + '\')'}"></div>
+							</li>
+							<li class="prt-castdetailimglist__item">
+								<div class="prt-castdetailimglist__img" ng-style="{'background-image': 'url(\'' + ctrl.changeUrlImageToIcon(ctrl.cast.image4) + '\')'}"></div>
+							</li>
+						</ul>
+						<h3 class="prt-castdetail__h3">公開プロフィール情報</h3>
+						<table class="prt-castdetail__table">
+							<tr>
+								<th>性別</th>
+								<td>{{ctrl.cast.gender | labelGender}}</td>
+							</tr>
+							<tr>
+								<th>生年月日</th>
+								<td>{{ctrl.cast.birthdate ? (ctrl.cast.birthdate | date:'yyyy年M月d日') : '---'}}</td>
+							</tr>
+							<tr>
+								<th>居住地国</th>
+								<td>{{ctrl.cast.country ? ctrl.countryValue[ctrl.cast.country] : '---'}}</td>
+							</tr>
+							<tr>
+								<th>出身都道府県</th>
+								<td>{{ctrl.cast.prefectureId ? ctrl.prefectureValue[ctrl.cast.prefectureId] : '---'}}</td>
+							</tr>
+							<tr>
+								<th>職業</th>
+								<td>{{ctrl.cast.occupation ? ctrl.cast.occupation : '---'}}</td>
+							</tr>
+							<tr>
+								<th>職業詳細</th>
+								<td>{{ctrl.cast.occupationDetail ? ctrl.cast.occupationDetail : '---'}}</td>
+							</tr>
+							<tr>
+								<th>結婚</th>
+								<td>{{ctrl.cast.hasMarriage | labelMarriage}}</td>
+							</tr>
+							<tr>
+								<th>子ども</th>
+								<td>{{ctrl.cast.hasChild | labelHasChild}}</td>
+							</tr>
+							<tr>
+								<th>身長</th>
+								<td>{{ctrl.cast.height ? ctrl.cast.height : '--- '}}cm</td>
+							</tr>
+							<tr>
+								<th>体重</th>
+								<td>{{ctrl.cast.weight ? ctrl.cast.weight : '--- '}}kg</td>
+							</tr>
+							<tr>
+								<th>スリーサイズ</th>
+								<td>
+									<span class="bold">B </span><span>{{ctrl.cast.bust ? ctrl.cast.bust : '--- '}}cm   </span>
+									<span class="bold">W </span><span>{{ctrl.cast.waist ? ctrl.cast.waist : '--- '}}cm   </span>
+									<span class="bold">H </span><span>{{ctrl.cast.hip ? ctrl.cast.hip : '--- '}}cm</span>
+								</td>
+							</tr>
+							<tr>
+								<th>靴のサイズ</th>
+								<td>{{ctrl.cast.shoeSize ? ctrl.cast.shoeSize : '--- '}}cm</td>
+							</tr>
+						</table>
+
+						<h3 class="prt-castdetail__h3">プロフィール詳細（略歴）</h3>
+						<table class="prt-castdetail__table">
+							<tr>
+								<th>キャッチコピー</th>
+								<td>{{ctrl.cast.catchCopy ? ctrl.cast.catchCopy : '---'}}</td>
+							</tr>
+							<tr>
+								<th>仕事希望ジャンル</th>
+								<td>{{ctrl.displayCastGenre(ctrl.cast.castGenreIdList)}}</td>
+							</tr>
+							<tr>
+								<th>活動経験</th>
+								<td>{{ctrl.cast.experience}}</td>
+							</tr>
+							<tr>
+								<th>出演実績</th>
+								<td ng-bind-html="ctrl.cast.performance | nl2br"></td>
+							</tr>
+							<tr>
+								<th>自己PR</th>
+								<td ng-bind-html="ctrl.cast.myAppeal | nl2br"></td>
+							</tr>
+						</table>
+
+						<h3 class="prt-castdetail__h3">SNS情報</h3>
+						<table class="prt-castdetail__table">
+							<tr>
+								<th>Instagram</th>
+								<td>
+									<p ng-if="ctrl.cast.instagramAccount != null"><span class="bold">URL</span>　<a ng-href="{{'https://www.instagram.com/' + ctrl.cast.instagramAccount}}" class="link" target="_blank">https://www.instagram.com/{{ctrl.cast.instagramAccount}}/</a></p>
+									<p ng-if="ctrl.cast.instagramFollowerCount != null"><span class="bold">フォロワー数</span>　{{ctrl.cast.instagramFollowerCount}}</p>
+								</td>
+							</tr>
+							<tr>
+								<th>Twitter</th>
+								<td>
+									<p ng-if="ctrl.cast.twitterName != null"><span class="bold">URL</span>　<a ng-href="{{'https://twitter.com/' + ctrl.cast.twitterName}}" class="link" target="_blank">https://twitter.com/{{ctrl.cast.twitterName}}</a></p>
+									<p ng-if="ctrl.cast.twitterFollowerCount != null"><span class="bold">フォロワー数</span>　{{ctrl.cast.twitterFollowerCount}}</p>
+								</td>
+							</tr>
+							<tr>
+								<th>YouTube</th>
+								<td>
+									<p ng-if="ctrl.cast.youtubeChannelUrl != null"><span class="bold">URL</span>　<a ng-href="{{ctrl.cast.youtubeChannelUrl}}" class="link" target="_blank">{{ctrl.cast.youtubeChannelUrl}}</a></p>
+									<p ng-if="ctrl.cast.youtubeChannelRegisteredCount != null"><span class="bold">チャンネル登録数</span>　{{ctrl.cast.youtubeChannelRegisteredCount}}</p>
+								</td>
+							</tr>
+							<tr>
+								<th>TikTok</th>
+								<td>
+									<p ng-if="ctrl.cast.tiktokUserId != null"><span class="bold">URL</span>　<a ng-href="{{'https://www.tiktok.com/@' + ctrl.cast.tiktokUserId}}" class="link" target="_blank">https://www.tiktok.com/@{{ctrl.cast.tiktokUserId}}</a></p>
+									<p ng-if="ctrl.cast.tiktokFollowerCount != null"><span class="bold">フォロワー数</span>　{{ctrl.cast.tiktokFollowerCount}}</p>
+								</td>
+							</tr>
+							<tr>
+								<th>ブログURL</th>
+								<td><a ng-href="{{ctrl.cast.blogUrl}}" class="link">{{ctrl.cast.blogUrl}}</a></td>
+							</tr>
+							<tr>
+								<th>出演動画URL</th>
+								<td><a ng-href="{{ctrl.cast.youtubeUrl}}" class="link">{{ctrl.cast.youtubeUrl}}</a></td>
+							</tr>
+							<tr ng-repeat="extendWebsite in ctrl.extendWebsites ">
+								<th style="vertical-align: middle;">追加ウェブサイト</th>
+								<td>
+									<div>
+										<p ng-if="extendWebsite.websiteTitle" style="margin-bottom: 1rem"><span class="bold">ウェブサイト名</span>　{{extendWebsite.websiteTitle}}</p>
+										<p ng-if="extendWebsite.url" style="margin-bottom: 1rem"><span class="bold">URL</span><a style="margin-left: 20px; color: #1faede; text-decoration: underline" href="{{extendWebsite.url}}" target="_blank">{{extendWebsite.url}}</a></p>
+										<p ng-if="extendWebsite.followerCount"><span class="bold">フォロワー数</span>　　{{extendWebsite.followerCount}}</p>
+									</div>
+								</td>
+							</tr>
+						</table>
+
+						<h3 class="prt-castdetail__h3" th:if="${user.isProduction()}">ご本人確認情報（非公開）</h3>
+						<table class="prt-castdetail__table" th:if="${user.isProduction()}">
+							<tr>
+								<th>メールアドレス</th>
+								<td>{{ctrl.cast.email}}</td>
+							</tr>
+							<tr>
+								<th>本名</th>
+								<td><span class="bold">姓</span>　{{ctrl.cast.lastName}}　　　<span class="bold">名</span>　{{ctrl.cast.firstName}}</td>
+							</tr>
+							<tr>
+								<th>本名（フリガナ）</th>
+								<td><span class="bold">セイ</span>　{{ctrl.cast.lastNameKana}}　　<span class="bold">メイ</span>　{{ctrl.cast.firstNameKana}}</td>
+							</tr>
+							<tr>
+								<th>電話番号</th>
+								<td>{{ctrl.cast.tel}}</td>
+							</tr>
+							<tr>
+								<th>郵便番号</th>
+								<td>{{(ctrl.cast.zip &amp;&amp; ctrl.cast.zip != '') ? ctrl.cast.zip : '---'}}</td>
+							</tr>
+							<tr>
+								<th>住所</th>
+								<td>{{(ctrl.cast.address1 &amp;&amp; ctrl.cast.address2 &amp;&amp; ( ctrl.cast.address1 != '' || ctrl.cast.address2 != '')) ? ctrl.cast.address1 + ' ' + ctrl.cast.address2 : '---' }}</td>
+							</tr>
+						</table>
+
+						<h3 class="prt-castdetail__h3" ng-if="ctrl.skill.length > 0">スキル情報</h3>
+						<table class="prt-castdetail__table" ng-repeat="skill in ctrl.skill">
+							<tr>
+								<th>ジャンル</th>
+								<td>{{ctrl.skillGenre[skill.skillGenreId - 1].name}}</td>
+							</tr>
+							<tr>
+								<th>スキルタイトル</th>
+								<td>{{skill.title}}</td>
+							</tr>
+							<tr>
+								<th>参考報酬</th>
+								<td>{{skill.referencePrice}}</td>
+							</tr>
+							<tr>
+								<th>期間または回数</th>
+								<td>{{skill.period}}</td>
+							</tr>
+							<tr>
+								<th>スキルの詳細</th>
+								<td ng-bind-html="skill.detail | nl2br"></td>
+							</tr>
+							<tr>
+								<th>事績URL</th>
+								<td>
+									<a href="{{skill.achivementUrl}}" class="link" target="_blank">{{skill.achivementUrl}}</a>
+								</td>
+							</tr>
+							<tr>
+								<th>注意事項</th>
+								<td ng-bind-html="skill.caution | nl2br"></td>
+							</tr>
+						</table>
+
+						<p class="prt-castdetail__btn-blue" th:if="${user.isProduction()}"><a href="javascript:void(0)" ng-click="ctrl.edit()">キャスト情報を編集する</a></p>
+						<div class="prt-castdetail__btn-under">
+							<p class="prt-castdetail__btn-white" th:if="${!(user.isAgency() &amp;&amp; user.agency.authorityLevel == 1)}">
+								<a href="javascript:void(0)" ng-click="ctrl.showHistory()">出演履歴</a>
+							</p>
+							<p class="prt-castdetail__btn-white" th:if="${!(user.isAgency() &amp;&amp; user.agency.authorityLevel == 1)}">
+								<a href="javascript:void(0)" ng-click="ctrl.showContract()">著作物利用あり契約一覧</a>
+							</p>
+						</div>
+					</div><!-- .area-castdetail -->
+				</div><!-- .area-modal -->
+			<!--</div>-->
+			</script>
+		</th:block>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

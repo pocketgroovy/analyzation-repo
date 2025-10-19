@@ -1,0 +1,557 @@
+@charset "utf-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/cast/job */
+.area-all {
+  background-color: #FFFFFF;
+}
+
+.search-head {
+  margin-bottom: 15px;
+  padding: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center}
+
+.search-change {
+  width: 100%;
+  margin-bottom: 1rem;
+  text-align: right; }
+  .search-change__btn {
+    width: 50%;
+    border-radius: 2px;
+    display: inline-block;
+    font-size: 0.8rem;
+    text-align: center; }
+    .search-change__btn > span {
+      padding: 0.75rem 0.75rem 0.75rem 1.5rem;
+      background: url("/images/model/icon_search_white.png") no-repeat left center/14px auto;
+      display: inline-block; }
+
+.custom-select {
+  border: 1px solid #ccc;
+  width: 200px;
+  position: relative;
+  cursor: pointer;
+}
+.top-arrow {
+  position: absolute;
+  top: 120%;
+  z-index: 11;
+  left: 50%;
+  width: 10%;
+}
+.custom-select .selected {
+  padding: 6px 0;
+  display: flex;
+}
+.left-arrow {
+  background: url("/images/model/Combined_Shape@2x.png") no-repeat 0 center/16px auto;
+}
+.custom-select .options {
+  position: absolute;
+  right: 0;
+  background: #fff;
+  border: 1.5px solid #979797;
+  border-radius: 6px;
+  z-index: 10;
+  text-align: left;
+  width: 151px;
+  top: 153%;
+  left: -60%
+}
+.custom-select .option {
+  border: solid 1.5px #979797;
+  padding: 5px 5px 5px 10px;
+  display: flex;
+}
+.custom-select .option:hover {
+  background: #f0f0f0;
+}
+.top-border {
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+.bottom-border {
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+.orange {
+  background: #fa6400 url("/images/model/checkmark@2x.png") no-repeat 1px 3px/16px auto;
+}
+.gray {
+  background-color: #d8d8d8;
+}
+
+.oval {
+  width: 18px; height: 18px; border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.search-resultcount {
+  color: #000000;
+  font-size: 12px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+}
+  .search-resultcount__num {
+    color: #000000;
+    display: inline-block;
+    font-weight: bold;
+    font-size: 18px; }
+
+.job-search-pulldown {
+  width: auto;
+  color: #222222;
+  font-size: 12px;
+  position: relative;
+  padding-left: 172px;
+}
+.job-search-pulldown .custom-select {
+  appearance: none; /* Remove default styling */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: solid 2px #222222;
+  border-radius: 34px;
+  font-size: 12px;
+  height: 29px;
+  width: 96px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-right: 0;
+}
+.job-search-pulldown option {
+  background-color: #fff;
+  color: #000000;
+  padding: 10px;
+}
+.job-search-pulldown option:checked {
+  background: url("/images/model/Combined_Shape@2x.png") no-repeat center center/28px auto;
+  color: #000000;
+}
+select .decorated option:hover {
+  background-color: green;
+  color: white;
+}
+
+.wrapper {
+  display: block;
+  margin-bottom: 0;
+  box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.3);
+  border-top-right-radius: 6px;
+  border-top-left-radius: 6px;
+}
+.wrapper:not(:last-child) {
+}
+
+.offer-content {
+  background-color: #fff;
+  padding: 14px 12px 12px 12px;
+  border-bottom-right-radius: 6px;
+  border-bottom-left-radius: 6px;
+}
+
+.blur-container {
+  position: relative;
+  height: 165px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  background-color: #fff;
+}
+
+.blur-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: var(--background-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  filter: blur(5px); /* Adjust the blur intensity as needed */
+  position: absolute;
+  top: -5px;
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  z-index: 1;
+}
+
+.image-div {
+  width: 100%;
+  overflow: hidden;
+  justify-content: center;
+  display: flex;
+  z-index: 2;
+}
+
+.clear-image {
+  position: relative;
+  z-index: 2;
+  object-fit: contain;
+  display: block;
+  object-position: center;
+  height: 100%;
+}
+
+.job-catch-copy {
+  color: #fa6400;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  padding-left: 22px;
+  padding-top: 3px;
+  max-height: 80px;
+}
+
+.medal{
+  background: url(/images/model/medal.png) no-repeat left top  2px / 16px auto ;
+}
+
+.job-offer-type {
+  font-size: 12px;
+  color: #000066;
+  margin: 0 5px 0 0;
+  padding: 3px 10px;
+  border: 1px solid #f0f2f7;
+  border-radius: 3px;
+  background-color: #f0f2f7;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  letter-spacing: normal;
+}
+
+.offer-type-prefecture {
+  font-size: 12px;
+  color: #000066;
+  padding-left: 15px;
+  padding-bottom: 2px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  letter-spacing: normal;
+}
+
+.offer-date-time {
+  font-size: 12px;
+  color: #555555;
+  margin-top: 0.5rem;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  letter-spacing: normal;
+}
+
+.offer-title {
+  font-size: 14px;
+  line-height: 1.43;
+  color: #222222;
+  max-height: 150px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  letter-spacing: normal;
+}
+
+.offer-money {
+  font-size: 16px;
+  font-weight: normal;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  color: #ff2f2d;
+}
+
+.offer-tax {
+  font-size: 10px;
+  font-weight: normal;
+  color: #555555;
+}
+
+.offer-more-detail {
+  display: flex;
+  justify-content: space-between;
+}
+.offer-info-item {
+  margin-bottom: 15px;
+  word-break: break-all;
+}
+.offer-info-item span {
+  font-weight: normal;
+}
+
+.offer-date {
+  margin-left: 0.75rem;
+  color: #ff2f2d;
+  display: inline-block;
+  background-color: rgba(255, 131, 118, 0.3);
+  font-size: 12px;
+  font-weight: bold;
+  font-stretch: normal;
+  font-style: normal;
+  line-height: normal;
+  letter-spacing: normal;
+  text-align: right;
+  padding: 3px 10px;
+  border-radius: 3px;
+  height: fit-content;
+}
+.search-pulldown {
+  width: 50%;
+  color: #48485a;
+  font-size: 0.875rem;
+  position: relative; }
+  .search-pulldown:before {
+    color: #48485a;
+    font-size: 10px;
+    content: "▼";
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%) scale(0.8); }
+  .search-pulldown select {
+    width: 100%;
+    height: 40px;
+    padding: 0 0.75rem;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 2px;
+    display: flex;
+    align-items: center; }
+
+.search-resultnone {
+  padding: 4.5rem 1rem 0;
+  text-align: center; }
+  .search-resultnone img {
+    margin: 0 auto 2.875rem;
+    display: block; }
+  .search-resultnone__catch {
+    margin-bottom: 1.5rem;
+    color: #858b94;
+    font-size: 1.1rem; }
+  .search-resultnone__text {
+    margin-bottom: 2rem;
+    color: #6b6b6b;
+    font-size: 0.8rem; }
+  .search-resultnone__bnr {
+    padding: 0 1rem; }
+    .search-resultnone__bnr a {
+      max-width: 310px;
+      margin: 0 auto;
+      padding: 1rem;
+      border-radius: 2px;
+      display: block;
+      font-size: 1rem; }
+      .search-resultnone__bnr a > span {
+        padding-left: 2rem;
+        background: url("/images/model/icon_search_white.png") no-repeat left center/14px auto; }
+
+.search-resultlist {
+  max-width: 375px;
+  margin: auto;
+}
+  .search-resultlist__item {
+    margin-bottom: 1rem;
+    box-shadow: 0 0 5px 0 rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+  }
+
+.search-resultoffer {
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+}
+  .search-resultoffer__row1 {
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    line-height: 1.64; }
+  .search-resultoffer__row2 {
+    padding: 1rem;
+    line-height: 1.5;
+    font-size: 0.75rem; }
+  .search-resultoffer__img {
+    width: 110px;
+    height: 110px; }
+  .search-resultoffer__offertype {
+    margin-right: 0.75rem;
+    padding-left: 1.2rem;
+    background: url("/images/model/icon_search_offertype.png") no-repeat left center/12px auto;
+    color: #858b94;
+    display: inline-block; }
+  .search-resultoffer__area {
+    padding-left: 1.2rem;
+    background: url("/images/model/icon_search_map.png") no-repeat left center/12px auto;
+    color: #858b94;
+    display: inline-block; }
+  .search-resultoffer__deadend {
+    margin-top: 0.5rem;
+    padding-left: 1.2rem;
+    background: url("/images/model/icon_search_date.png") no-repeat left center/12px auto;
+    color: #858b94; }
+    .search-resultoffer__deadend__date {
+      margin-left: 0.75rem;
+      color: #da2647;
+      display: inline-block; }
+  .search-resultoffer__right-container {
+    flex-grow: 1;
+    width: 0px;
+    word-break: break-word;
+    position:relative; }
+  .search-resultoffer__title {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-bottom: 26px; }
+  .search-resultoffer__audition {
+    display: inline-block;
+    padding-left: 1.3rem;
+    padding-right: 0.5rem;
+    background: url("/images/model/icon_tag.png") no-repeat left center/10px auto;
+    background-position-x: 5px;
+    border: 1px solid #858b94;
+    border-radius: 4px;
+    color: #858b94;
+    margin-left: 0.75rem;
+    margin-bottom: 0.4rem;
+    position: absolute;
+    bottom: 0; }
+  .search-resultoffer__right-container .top-offeritem__a{
+    margin-bottom: 10px;
+    margin-left: 15px; }
+
+.search-headtab {
+  padding: 0 1rem 0rem; }
+  .search-headtab__list {
+    max-width: 500px;
+    color: #858b94;
+    display: flex;
+    font-size: 1rem;
+    text-align: left; }
+    .search-headtab__list__item {
+      position: relative;
+      margin-right: 20px; }
+      .search-headtab__list__item:before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background-color: transparent; }
+    .search-headtab__list__item > a {
+      padding: 18px 0;
+      display: inline-block; }
+    .search-headtab__list__item.current {
+      color: #fdb650; }
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+  .sp-none {
+    display: none;
+  }
+  .search-head {
+    margin-bottom: 15px;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;}
+  .search-resultlist {
+    padding: 0;
+    max-width: 375px;
+    margin: auto;
+  }
+  .blur-container {
+    height: 165px;
+    border-radius: 3px;
+    background-color: #f7f7f7;
+  }
+  .offer-date {
+    margin-left: 0;
+    margin-top: 0.5rem;
+  }
+  .job-offer-type {
+    font-size: 12px;
+  }
+  .offer-type-prefecture, .offer-date {
+    font-size: 12px;
+  }
+  .offer-money {
+    font-size: 16px;
+    margin-top: 6px;
+  }
+  .offer-tax {
+    font-size: 10px;
+  }
+  .offer-info-item {
+    margin: 15px 0;
+  }
+  .search-resultcount {
+    font-size: 12px;
+  }
+  .search-resultcount__num {
+    color: #000000;
+    display: inline-block;
+    font-weight: bold;
+    font-size: 18px; }
+  .job-search-pulldown .custom-select {
+    font-size: 12px;
+    height: 29px;
+    width: 96px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-right: 0;
+    color: #222222;
+  }
+  .left-arrow {
+    background: url(/images/model/Combined_Shape@2x.png) no-repeat 0 center / 13px auto;
+    font-size: 12px;
+  }
+  .custom-select .selected {
+    padding: 6px 0;
+    display: flex;
+  }
+  .top-arrow {
+    position: absolute;
+    top: 120%;
+    z-index: 11;
+    left: 50%;
+    width: 10%;
+  }
+  .oval {
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .orange {
+    background: #fa6400 url(/images/model/checkmark@2x.png) no-repeat 1px 3px/16px auto;
+  }
+  .custom-select .option {
+    border: solid 1.5px #979797;
+    padding: 5px 5px 5px 10px;
+    display: flex;
+  }
+  .custom-select .options {
+    width: 148px;
+    top: 153%;
+    left: -60%
+  }
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <link rel="stylesheet" href="/Users/nagano/try/my_settings/data/CloudCasting/bcc/src/main/resources/static/css/model/default.css" />
+    <div th:fragment="top_modal">
+      <script type="text/ng-template" id="top_modal">
+      <link rel="stylesheet" th:href="@{/css/model/top-modal.css(v=${@environment.getProperty('content.version')})}" />
+        <div class="modal-bg">
+          <div class="modal-box top-modal-bg">
+            <a href="javascript:void(0);" class="modal-box__close" ng-click="ctrl.dismiss()"></a>
+            <p class="modal-box__catch">指名オファーが届きました</p>
+            <p class="modal-box__text">{{ctrl.auth.nickname}}さんに指名オファーが届きました。<br />
+                内容を確認の上、参加可否にかかわらず<br />
+                必ず回答してください。
+            </p>
+
+            <ul class="top-modal">
+              <li class="top-modal__item"><a href="javascript:void(0)" ng-click="ctrl.openOfferDetail(ctrl.offer.offerToken)">
+                <div class="top-offeritem-modal">
+                  <div class="top-offeritem-modal__row1">
+                    <div class="top-offeritem-modal__img usrimg_s" style="background-image: url('/uploaded/job/{{ctrl.offer.jobToken}}/{{ctrl.offer.mainImg}}')"></div>
+                    <p class="top-offeritem-modal__title">{{ctrl.offer.jobName}}</p>
+                  </div>
+                  <div class="top-offeritem-modal__row2">
+                    <span class="top-offeritem-modal__offertype">{{ctrl.offerTypeValue[ctrl.offer.offerType]}}</span>
+                    <span class="top-offeritem-modal__area">{{ctrl.getWorkPrefectures(ctrl.offer.workPrefectureId)}}</span>
+                    <div class="top-offeritem-modal__deadend">応募締め切り<span class="top-offeritem-modal__deadend__date">{{ctrl.offer.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</span></div>
+                  </div>
+                </div>
+              </a></li>
+            </ul>
+
+            <a href="javascript:void(0);" class="modal-box__btn" ng-click="ctrl.openOfferDetail(ctrl.offer.offerToken)">確認する</a>
+          </div>
+        </div>
+      </script>
+    </div>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+        (function () {
+            var tagjs = document.createElement("script");
+            var s = document.getElementsByTagName("script")[0];
+            tagjs.async = true;
+            tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+            s.parentNode.insertBefore(tagjs, s);
+        }());
+    </script>
+    <noscript>
+      <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

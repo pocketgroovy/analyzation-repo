@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <div th:fragment="cast_recommend_detail_modal">
+        <script type="text/ng-template" id="cast_recommend_detail_modal">
+        <form class="block" name="forms.form" novalidate="">
+            <div class="modal-header">提案シート 確認画面</div>
+
+            <section class="modal-body form">
+                <section ng-show="ctrl.cast.name">
+                    <div>キャスト名</div>
+                    <div>{{ctrl.cast.name}}</div>
+                </section>
+                <section ng-show="ctrl.cast.bmsImageHash1">
+                    <div>プロフィール画像</div>
+                    <div class="profImgBody">
+                        <img ng-if="ctrl.cast.bmsImageHash1" ng-src="{{ctrl.changeUrlImageToIcon(ctrl.cast.bmsImageHash1)}}" style="width: 164px;height: 164px;"/>
+                        <img ng-if="!ctrl.cast.bmsImageHash1" src="/images/no-image.png" style="width: 164px"/>
+                    </div>
+
+                </section>
+                <section ng-show="ctrl.cast.catchCopy">
+                    <div>キャッチコピー</div>
+                    <div>{{ctrl.cast.catchCopy}}</div>
+                </section>
+                <section >
+                    <div>所属プロダクション</div>
+                    <div class="profImgBody">
+                        <img ng-if="ctrl.logo.castGenreImage != null" src="/uploaded/castlist/{{ctrl.logo.tagCastListId}}/{{ctrl.logo.castGenreImage}}" style="width: 60px;height: 60px;" />
+                        <img ng-if="ctrl.logo.castGenreImage == null" src="/images/enterprise/prod-noimage.png" style="width: 60px;height: 60px;" />
+                        <a ng-if="ctrl.logo.urlCode" href="javascript:void(0)" ng-click="ctrl.profile(ctrl.logo.urlCode)" style="font-size: 14px;">{{ctrl.cast.productionName}}</a>
+                        <span ng-if="!ctrl.logo.urlCode" style="font-size: 14px;">{{ctrl.cast.productionName}}</span>
+                    </div>
+
+                </section>
+                <section ng-show="ctrl.recommend.myAppeal">
+                    <div>キャスト紹介文</div>
+                    <div>{{ctrl.recommend.myAppeal}}</div>
+                </section>
+                <section ng-if = "ctrl.recommend.workEndTime != null || ctrl.recommend.workStartTime != null || ctrl.recommend.workTimeComment != null" style="padding: 20px 0px;">
+                    <p style="font-weight: bold;vertical-align: middle; position: relative;padding: 20px;">出演日</p>
+                    <p style="padding:0 0 36px 20px;width: 100%;" ng-show="ctrl.recommend.workStartTime">
+                        <samp style="width: 33%;float: left;">開始日</samp>
+                        <samp style="width: 67%;float: left;font-size: 12px;padding-right: 20px;">{{ctrl.recommend.workStartTime | date: 'yyyy-MM-dd HH:mm'}}</samp>
+                    </p>
+                    <p style="padding:0 0 36px 20px;width: 100%;" ng-show="ctrl.recommend.workEndTime">
+                        <samp style="width: 33%;float: left">終了日</samp>
+                        <samp style="width: 67%;float: left;font-size: 12px;padding-right: 20px;">{{ctrl.recommend.workEndTime | date: 'yyyy-MM-dd HH:mm'}}</samp></p>
+                    <p style="padding: 0 0 36px 20px;width: 100%;" ng-show="ctrl.recommend.workTimeComment">
+                        <samp style="width: 33%;float: left">コメント</samp>
+                        <samp style="width: 67%;float: left;font-size: 12px;padding-right: 20px;word-wrap: break-word;">{{ctrl.recommend.workTimeComment}}</samp></p>
+                </section>
+                <section ng-if = "ctrl.recommend.contractEndTime != null || ctrl.recommend.contractPeriodComment != null || ctrl.recommend.contractStartTime != null" style="padding:0 0 36px 20px;">
+                    <p style="font-weight: bold;vertical-align: middle; position: relative;padding: 20px;">契約期間</p>
+                    <p style="padding:0 0 36px 20px;width: 100%;" ng-show="ctrl.recommend.contractStartTime">
+                        <samp style="width: 33%;float: left;">開始日</samp>
+                        <samp style="width: 67%;float: left;font-size: 12px;padding-right: 20px;">{{ctrl.recommend.contractStartTime | date: 'yyyy-MM-dd'}}</samp>
+                    </p>
+                    <p style="padding:0 0 36px 20px;width: 100%;" ng-show="ctrl.recommend.contractEndTime">
+                        <samp style="width: 33%;float: left">終了日</samp>
+                        <samp style="width: 67%;float: left;font-size: 12px;padding-right: 20px;">{{ctrl.recommend.contractEndTime | date: 'yyyy-MM-dd'}}</samp></p>
+                    <p style="padding: 0 0 36px 20px;width: 100%;" ng-show="ctrl.recommend.contractPeriodComment">
+                        <samp style="width: 33%;float: left">コメント</samp>
+                        <samp style="width: 67%;float: left;font-size: 12px;padding-right: 20px;word-wrap: break-word;">{{ctrl.recommend.contractPeriodComment}}</samp></p>
+                </section>
+                <section ng-if = "ctrl.recommend.wageProposal != null || ctrl.recommend.wageProposalComment != null" style="padding: 20px 0px;">
+                    <p style="font-weight: bold;vertical-align: middle; position: relative;padding: 20px;">希望報酬</p>
+                    <p style="padding:0 0 36px 20px;width: 100%;" ng-show="ctrl.recommend.wageProposal">
+                        <samp style="width: 33%;float: left;">金額</samp>
+                        <samp style="width: 67%;float: left;font-size: 12px;padding-right: 20px;">{{ctrl.recommend.wageProposal}} 円〜</samp>
+                    </p>
+                    <p style="padding:0 0 36px 20px;width: 100%;" ng-show="ctrl.recommend.wageProposalComment">
+                        <samp style="width: 33%;float: left">コメント</samp>
+                        <samp style="width: 67%;float: left;font-size: 12px;padding-right: 20px;word-wrap: break-word;">{{ctrl.recommend.wageProposalComment}}</samp></p>
+                </section>
+                <section ng-show="ctrl.recommend.others" style="padding: 20px 0px;">
+                    <p style="font-weight: bold;vertical-align: middle; position: relative;padding: 20px;">その他（留意事項など）</p>
+                    <p style="padding:0 0 36px 20px;width: 100%;">
+                        <samp style="width: 33%;float: left;">コメント</samp>
+                        <samp style="width: 67%;float: left;font-size: 12px;padding-right: 20px;word-wrap: break-word;">{{ctrl.recommend.others}}</samp>
+                    </p>
+                </section>
+                <section>
+                    <div style="font-weight: bold;">ステータス</div>
+                    <div>{{ctrl.statusText[ctrl.recommend.status]}}</div>
+                </section>
+                <section ng-show="ctrl.recommend.status === 2" style="border-bottom: none;">
+                    <div style="font-weight: bold; padding: 20px 20px 10px 20px;">提案の見送り理由</div>
+                    <div style="padding: 20px 20px 10px 20px;">{{ctrl.reasonText[ctrl.recommend.reasonSendingProposal]}}</div>
+                </section>
+                <section ng-if="ctrl.recommend.detailedReason && ctrl.recommend.status === 2">
+                    <div style="font-weight: bold; padding: 10px 20px 20px 20px;">詳細な理由</div>
+                    <div style="padding: 10px 5px 20px 20px; white-space: pre-line;">{{ctrl.recommend.detailedReason}}</div>
+                </section>
+                <section ng-show="ctrl.job.picture1Caption">
+                    <div>
+                        <samp>{{ctrl.job.picture1Caption}}</samp>
+                        <div>(5MB以下)</div>
+                    </div>
+                    <div class="profImgBody">
+                        <img ng-if="ctrl.recommend.image1" ng-src="/uploaded/{{ctrl.recommend.image1}}" style="height: 133px;" />
+                        <img ng-if="!ctrl.recommend.image1" src="/images/no-image.png" style="height: 133px;" />
+                    </div>
+
+                </section>
+                <section ng-show="ctrl.job.picture2Caption">
+                    <div>
+                        <samp>{{ctrl.job.picture2Caption}}</samp>
+                        <div>(5MB以下)</div>
+                    </div>
+                    <div class="profImgBody">
+                        <img ng-if="ctrl.recommend.image2" ng-src="/uploaded/{{ctrl.recommend.image2}}" style="height: 133px;" />
+                        <img ng-if="!ctrl.recommend.image2" src="/images/no-image.png" style="height: 133px;" />
+                    </div>
+                </section>
+                <section ng-show="ctrl.job.movieCaption">
+                    <div>{{ctrl.job.movieCaption}}</div>
+                    <div ng-show="ctrl.recommend.video">
+                        <div class="mobile-answer">
+                            <video style="max-widthw: 300px;max-height: 150px;"  class="subscriber-video" controls="controls" muted="muted" playsinline="playsinline" preload="auto" loop="loop">
+                                <source ng-src="{{ctrl.moviePass}}" />
+                            </video>
+                        </div>
+                    </div>
+                    <div ng-show="ctrl.recommend.videoUrl">
+                        <a class="mobile-answer" href="javascript:void(0)" style="text-decoration: underline" ng-click="ctrl.redirect(ctrl.recommend.videoUrl)">
+                            {{ctrl.recommend.videoUrl}}
+                        </a>
+                    </div>
+                </section>
+                <section ng-show="ctrl.job.freeQuestion1">
+                    <div>{{ctrl.job.freeQuestion1}}</div>
+                    <div>{{ctrl.recommend.answer1}}</div>
+                </section>
+
+                <section ng-show="ctrl.job.freeQuestion2">
+                    <div>{{ctrl.job.freeQuestion2}}</div>
+                    <div>{{ctrl.recommend.answer2}}</div>
+                </section>
+
+                <section ng-show="ctrl.job.freeQuestion3">
+                    <div>{{ctrl.job.freeQuestion3}}</div>
+                    <div>{{ctrl.recommend.answer3}}</div>
+                </section>
+
+                <section ng-show="ctrl.job.freeQuestion4">
+                    <div>{{ctrl.job.freeQuestion4}}</div>
+                    <div>{{ctrl.recommend.answer4}}</div>
+                </section>
+
+                <section ng-show="ctrl.job.freeQuestion5">
+                    <div>{{ctrl.job.freeQuestion5}}</div>
+                    <div>{{ctrl.recommend.answer5}}</div>
+                </section>
+
+
+            </section>
+
+            <div class="modal-footer">
+                <a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+            </div>
+        </form>
+    </script>
+    </div>
+</body>
+
+</html>

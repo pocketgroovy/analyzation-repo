@@ -1,0 +1,974 @@
+@charset "UTF-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, font, img, ins, kbd, q, s, samp,
+small, strike, sub, sup, tt, var,
+dl, dt, dd, ol, ul, li,
+fieldset, form, legend, caption,
+tbody, tfoot, thead, table, label, tr, th, td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-weight: normal;
+  outline: 0;
+  vertical-align: baseline;
+  list-style: none;
+  font-family: 'Noto Sans JP','ヒラギノ角ゴシック','Hiragino Sans','Hiragino Kaku Gothic ProN','ヒラギノ角ゴ ProN W3','メイリオ', Meiryo,'Meiryo UI',YuGothic,'Yu Gothic','Yu Gothic UI',sans-serif;
+  font-weight: 300; }
+
+* {
+  box-sizing: border-box; }
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; }
+
+html {
+  font-size: 16px; }
+
+header {
+  margin-bottom: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none; }
+  a:hover {
+    color: inherit;
+    text-decoration: none; }
+
+img {
+  max-width: 100%;
+  height: auto; }
+
+.area-header {
+  height: 64px;
+  background-color: #fff;
+  border-bottom: 1px solid #e5e8ec;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10; }
+  .area-header__frame {
+    max-width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center; }
+    .area-header__frame__logo {
+      width: 243px;
+      height: 24px; }
+    .area-header__frame__list {
+      color: #323140;
+      display: flex;
+      align-items: center; }
+      .area-header__frame__list__t {
+        font-size: 10px; }
+      .area-header__frame__list__item {
+        margin-left: 0.5rem;
+        font-size: 0.625rem; }
+        .area-header__frame__list__item img {
+          width: 30px;
+          height: 30px; }
+        .area-header__frame__list__item > a {
+          width: 100%;
+          height: 100%;
+          display: block; }
+          .area-header__frame__list__item > a:hover {
+            opacity: 0.6;
+            color: #48485a; }
+        .area-header__frame__list__item.login {
+          color: #56b8b8;
+          font-size: 12px; }
+          .area-header__frame__list__item.login a:hover {
+            text-decoration: underline;
+            color: #48485a;
+            opacity: unset; }
+          .area-header__frame__list__item.login span {
+            background: url("/images/client/degital/user_2x.png") no-repeat left center/10px 10px;
+            padding-left: 0.75rem;
+            margin-left: 0.5rem; }
+        .area-header__frame__list__item.contact {
+          color: #56b8b8;
+          font-size: 12px; }
+          .area-header__frame__list__item.contact a:hover {
+            text-decoration: underline;
+            opacity: unset;
+            color: #48485a; }
+          .area-header__frame__list__item.contact span {
+            background: url("/images/client/degital/mail_2x.png") no-repeat left center/10px 10px;
+            padding-left: 0.75rem;
+            margin-left: 0.5rem; }
+
+.area-footer__footer {
+  padding: 1.5rem 0;
+  background-color: #48485a;
+  color: #fff;
+  font-size: 0.625rem;
+  text-align: center; }
+
+.main-frame {
+  /*padding-top: 64px;*/
+  margin: 0 auto;
+  text-align: center; }
+  .main-frame h2 {
+    color: #48485a;
+    font-size: 24px;
+    padding: 3rem 0; }
+
+.head-box {
+  max-width: 960px;
+  margin: 0 auto;
+  height: 100%; }
+  .head-box img {
+    height: 100%;
+    width: 100%; }
+  .head-box__text h2 {
+    font-size: 24px;
+    color: #48485a;
+    padding: 3rem 0; }
+  .head-box__text__item1 {
+    font-size: 16px;
+    color: #48485a;
+    padding-bottom: 3rem;
+    font-weight: bold; }
+  .head-box__text__item2 {
+    font-size: 14px;
+    color: #4a4a4a;
+    padding-bottom: 4.5rem; }
+  .head-box__banner {
+    margin-top: -5px; }
+    .head-box__banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 50px;
+      background: #51b8b9;
+      width: 100%;
+      z-index: 1; }
+    .head-box__banner img {
+      max-width: 960px;
+      width: 100%;
+      position: relative;
+      z-index: 2; }
+
+.convertion-box {
+  background: #f4f8fa;
+  padding: 0 0 3rem; }
+  .convertion-box__bnr {
+    display: flex;
+    justify-content: center;
+    padding: 0rem 0 1rem; }
+    .convertion-box__bnr__item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 438px;
+      height: 72px;
+      margin: 0 0.75rem;
+      border-radius: 2px; }
+      .convertion-box__bnr__item.regist {
+        border: 1px solid #56b8b8;
+        color: #56b8b8;
+        margin: 0 0.75rem;
+        background: #fff;
+        padding-right: 1.5rem; }
+        .convertion-box__bnr__item.regist span {
+          width: 100%;
+          padding-right: 1rem;
+          background: url("/images/client/degital/more_green.png") no-repeat right; }
+        .convertion-box__bnr__item.regist:hover {
+          border: 1px solid #56b8b8;
+          color: #fff;
+          background: #56b8b8;
+          padding-right: 1.5rem; }
+          .convertion-box__bnr__item.regist:hover span {
+            width: 100%;
+            padding-right: 1rem;
+            background: url("/images/client/degital/more_white.png") no-repeat right; }
+      .convertion-box__bnr__item.offer {
+        border: 1px solid #56b8b8;
+        color: #fff;
+        background: #56b8b8;
+        padding-right: 1.5rem; }
+        .convertion-box__bnr__item.offer span {
+          width: 100%;
+          padding-right: 1rem;
+          background: url("/images/client/degital/more_white.png") no-repeat right; }
+        .convertion-box__bnr__item.offer:hover {
+          border: 1px solid #56b8b8;
+          color: #56b8b8;
+          margin: 0 0.75rem;
+          background: #fff;
+          padding-right: 1.5rem; }
+          .convertion-box__bnr__item.offer:hover span {
+            width: 100%;
+            padding-right: 1rem;
+            background: url("/images/client/degital/more_green.png") no-repeat right; }
+  .convertion-box__linkb {
+    max-width: 960px;
+    width: 100%;
+    margin: auto; }
+  .convertion-box__link {
+    color: #56b8b8;
+    font-size: 14px;
+    float: right;
+    margin-right: 1rem; }
+    .convertion-box__link:hover {
+      text-decoration: underline; }
+    .convertion-box__link span {
+      background: url("/images/client/degital/more_green.png") no-repeat right/8px 12px;
+      padding-right: 1rem; }
+  .convertion-box__f {
+    max-width: 760px;
+    margin: 0 auto; }
+
+.promotion-detail-box__sns {
+  color: #fff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.25rem 0; }
+  .promotion-detail-box__sns a {
+    width: 115px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center; }
+  .promotion-detail-box__sns__fb {
+    padding: 0 3px;
+    width: 115px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 9px;
+    background: url("/images/client/degital/icon-sns-fb_2x.png") no-repeat left/30px 30px, #3b5998; }
+    .promotion-detail-box__sns__fb:hover {
+      opacity: 0.6; }
+  .promotion-detail-box__sns__tw {
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 115px;
+    margin: 0 9px;
+    background: url("/images/client/degital/icon-sns-tw_2x.png") no-repeat left/30px 30px, #55abef; }
+    .promotion-detail-box__sns__tw:hover {
+      opacity: 0.6; }
+  .promotion-detail-box__sns__line {
+    padding: 0 3px;
+    width: 115px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 9px;
+    background: url("/images/client/degital/icon-sns-line_2x.png") no-repeat left/30px 30px, #00b833; }
+    .promotion-detail-box__sns__line:hover {
+      opacity: 0.6; }
+.promotion-detail-box__f {
+  border-top: 1px solid #ddd;
+  padding-bottom: 4rem;
+  max-width: 960px;
+  margin: 0 auto;
+  height: 100%; }
+.promotion-detail-box__detail {
+  display: flex;
+  padding: 1rem 0;
+  justify-content: flex-start; }
+  .promotion-detail-box__detail.textclose {
+    max-height: 300px;
+    overflow: hidden; }
+  .promotion-detail-box__detail img {
+    width: 284px;
+    height: 284px; }
+  .promotion-detail-box__detail__text {
+    color: #48485a;
+    font-size: 14px;
+    padding: 0 1.5rem;
+    text-align: left; }
+    .promotion-detail-box__detail__text p {
+      padding-bottom: 1rem; }
+  .promotion-detail-box__detail__imglist {
+    width: 100%;
+    justify-content: center;
+    display: flex; }
+    .promotion-detail-box__detail__imglist img {
+      width: 207px;
+      height: 207px;
+      margin: 0 0.75rem; }
+    .promotion-detail-box__detail__imglist p {
+      color: #48485a;
+      font-size: 14px;
+      font-weight: 600; }
+    .promotion-detail-box__detail__imglist span {
+      color: #48485a;
+      font-size: 14px; }
+  .promotion-detail-box__detail__contact {
+    display: flex;
+    width: 100%;
+    background-color: #f4f8fa;
+    align-items: center;
+    padding: 21px;
+    justify-content: space-between; }
+    .promotion-detail-box__detail__contact p {
+      font-size: 14px; }
+.promotion-detail-box__bnr {
+  display: flex;
+  justify-content: center; }
+  .promotion-detail-box__bnr__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 240px;
+    height: 48px;
+    margin: 0 0.75rem;
+    border-radius: 2px; }
+    .promotion-detail-box__bnr__item.contact {
+      border: 1px solid #56b8b8;
+      color: #56b8b8;
+      margin: 0 0.75rem;
+      background: #fff;
+      padding-right: 1.5rem; }
+      .promotion-detail-box__bnr__item.contact span {
+        width: 100%;
+        padding-right: 1rem;
+        background: url("/images/client/degital/more_green.png") no-repeat right; }
+      .promotion-detail-box__bnr__item.contact:hover {
+        border: 1px solid #56b8b8;
+        color: #fff;
+        background: #56b8b8;
+        padding-right: 1.5rem; }
+        .promotion-detail-box__bnr__item.contact:hover span {
+          width: 100%;
+          padding-right: 1rem;
+          background: url("/images/client/degital/more_white.png") no-repeat right; }
+.promotion-detail-box__sub {
+  font-size: 14px;
+  color: #9b9b9b;
+  margin-bottom: 2.5rem; }
+.promotion-detail-box__example {
+  padding-bottom: 4rem;
+  max-width: 960px;
+  margin: 0 auto;
+  height: 100%; }
+.promotion-detail-box__detail__list {
+  letter-spacing: -1em; }
+  .promotion-detail-box__detail__list__item {
+    display: inline-block;
+    width: calc(100% / 3 - 16px);
+    vertical-align: top;
+    letter-spacing: normal; }
+    .promotion-detail-box__detail__list__item > p {
+      background: #f9f9f9;
+      padding: 30px 0 26px;
+      box-sizing: border-box;
+      margin-bottom: 24px;
+      font-size: 16px; }
+      .promotion-detail-box__detail__list__item > p span {
+        display: block;
+        font-weight: 700;
+        font-size: 14px; }
+  .promotion-detail-box__detail__list__item:nth-child(2) {
+    margin: 0 24px; }
+.promotion-detail-box__detail__list2 {
+  letter-spacing: -1em;
+  display: flex;
+  justify-content: space-between; }
+  .promotion-detail-box__detail__list2 strong {
+    padding: 10px 0;
+    display: block; }
+  .promotion-detail-box__detail__list2__item {
+    width: calc(100% / 2 - 12px);
+    letter-spacing: normal;
+    text-align: left;
+    color: #48485a;
+    min-width: 140px; }
+    .promotion-detail-box__detail__list2__item img {
+      width: auto;
+      height: auto; }
+  .promotion-detail-box__detail__list2__item:nth-child(2) {
+    margin-left: 24px; }
+
+.promotion-detail-frame {
+  text-align: left;
+  padding: 0 1rem;
+  height: 300px;
+  overflow: hidden; }
+  .promotion-detail-frame.visible {
+    overflow: unset;
+    height: auto; }
+
+.promotion-detail-b {
+  font-size: 14px;
+  color: #48485a;
+  font-weight: bold;
+  padding-bottom: 1.25rem; }
+  .promotion-detail-b__item {
+    font-weight: normal;
+    padding: 0.5rem 0 0; }
+
+.more-b {
+  padding: 0 0.625rem; }
+
+.more-bnr {
+  width: 100%;
+  background-color: #f3f3f3;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #333;
+  margin: 2rem 0 0; }
+  .more-bnr span {
+    padding-right: 2rem;
+    background: url("/images/client/degital/down_2.png") no-repeat right/14px 10px; }
+  .more-bnr.close span {
+    padding-right: 2rem;
+    background: url("/images/client/degital/up_2x.png") no-repeat right/14px 10px; }
+
+.bottom-frame {
+  background: #f3f3f3; }
+
+.common-box {
+  padding-bottom: 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+  height: 100%; }
+  .common-box h2 {
+    color: #48485a;
+    font-size: 24px;
+    padding: 3rem 0; }
+  .common-box__sub {
+    font-size: 14px;
+    color: #9b9b9b;
+    margin-bottom: 2.5rem; }
+  .common-box__col1 {
+    display: flex; }
+    .common-box__col1__pc {
+      width: 284px;
+      height: 151px; }
+    .common-box__col1__text {
+      text-align: left;
+      padding-left: 1.5rem; }
+      .common-box__col1__text p {
+        font-size: 16px;
+        font-weight: bold;
+        color: #48485a;
+        padding-bottom: 1.75rem; }
+      .common-box__col1__text span {
+        font-size: 14px;
+        color: #4a4a4a;
+        padding-bottom: 1.75rem;
+        display: block; }
+  .common-box__col2 {
+    padding-top: 3rem;
+    font-size: 16px;
+    color: #48485a; }
+    .common-box__col2__text p {
+      font-weight: bold;
+      line-height: 2;
+      padding: 2rem 0; }
+    .common-box__col2__text span {
+      font-size: 14px;
+      color: #9b9b9b; }
+    .common-box__col2 img {
+      width: 712px;
+      height: 181px; }
+  .common-box__col3 {
+    padding-top: 2.25rem; }
+    .common-box__col3 img {
+      width: 244px;
+      height: 24px;
+      margin-bottom: 1.75rem; }
+    .common-box__col3__bnr {
+      display: flex;
+      justify-content: center;
+      font-size: 14px; }
+      .common-box__col3__bnr__item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 240px;
+        height: 48px;
+        margin: 0 0.75rem;
+        border-radius: 2px; }
+        .common-box__col3__bnr__item.contact {
+          border: 1px solid #56b8b8;
+          color: #56b8b8;
+          margin: 0 0.75rem;
+          background: #fff;
+          padding-right: 1.5rem; }
+          .common-box__col3__bnr__item.contact span {
+            width: 100%;
+            padding-right: 1rem;
+            background: url("/images/client/degital/more_green.png") no-repeat right/8px 12px; }
+          .common-box__col3__bnr__item.contact:hover {
+            border: 1px solid #56b8b8;
+            color: #fff;
+            background: #56b8b8;
+            padding-right: 1.5rem; }
+            .common-box__col3__bnr__item.contact:hover span {
+              width: 100%;
+              padding-right: 1rem;
+              background: url("/images/client/degital/more_white.png") no-repeat right/8px 12px; }
+
+.contact-box {
+  background: #f4f8fa;
+  padding: 0 20px 3rem; }
+  .contact-box__sub {
+    font-size: 14px;
+    color: #9b9b9b;
+    margin-bottom: 2.5rem; }
+  .contact-box__bnr__item {
+    border: 1px solid #56b8b8;
+    color: #ffffff;
+    background: #56b8b8;
+    padding-right: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 438px;
+    width: 100%;
+    height: 72px;
+    margin: 0 auto;
+    border-radius: 2px;
+    font-size: 22px; }
+    .contact-box__bnr__item:hover {
+      border: 1px solid #56b8b8;
+      color: #56b8b8;
+      background: #ffffff;
+      padding-right: 1.5rem; }
+      .contact-box__bnr__item:hover span {
+        width: 100%;
+        padding-right: 1rem;
+        background: url("/images/client/degital/more_green.png") no-repeat right; }
+    .contact-box__bnr__item span {
+      width: 100%;
+      padding-right: 1rem;
+      background: url("/images/client/degital/more_white.png") no-repeat right; }
+  .contact-box__text {
+    font-size: 24px;
+    margin-top: 35px;
+    color: #9b9b9b; }
+
+.pickup-box {
+  padding-bottom: 4rem;
+  max-width: 960px;
+  margin: 0 auto;
+  height: 100%; }
+  .pickup-box__sub {
+    margin-bottom: 50px;
+    color: #9b9b9b; }
+  .pickup-box__detail__list {
+    letter-spacing: -1em;
+    text-align: left; }
+    .pickup-box__detail__list__item {
+      display: inline-block;
+      width: calc(100% / 6 - 24px);
+      vertical-align: top;
+      letter-spacing: normal;
+      text-align: left;
+      color: #48485a;
+      margin: 0 24px 30px 0;
+      min-width: 140px; }
+      .pickup-box__detail__list__item img {
+        width: 100%;
+        height: 100%; }
+      .pickup-box__detail__list__item:nth-child(6n) {
+        margin-right: 0; }
+      .pickup-box__detail__list__item strong {
+        padding: 10px 0;
+        display: block; }
+    .pickup-box__detail__list__career {
+      min-height: 180px;
+      font-size: 12px;
+      line-height: 16px; }
+    .pickup-box__detail__list__subject {
+      min-height: 235px;
+      font-size: 12px;
+      line-height: 16px; }
+    .pickup-box__detail__list__btn a {
+      display: block;
+      width: 140px;
+      padding: 14px;
+      text-align: center;
+      border-radius: 2px;
+      background: #51b8b9;
+      color: #ffffff; }
+  .pickup-box__link {
+    margin-top: 3rem;
+    font-size: 1rem;
+    text-align: center; }
+
+.pickup-morebox {
+  max-width: 960px;
+  margin: 3rem auto 0;
+  padding: 1.25rem;
+  border: 1px solid #ddd;
+  color: #48485a;
+  font-size: 14px;
+  line-height: 1.25;
+  text-align: center; }
+  .pickup-morebox__text {
+    margin-bottom: 1.25rem; }
+  .pickup-morebox__link {
+    padding-right: 20px;
+    background: url("/images/promotion/arrow_to_right_gray.png") no-repeat right center/8px auto;
+    font-weight: bold;
+    text-decoration: underline; }
+
+.pickup-catchlink {
+  margin-top: 40px;
+  color: #48485a;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center; }
+  .pickup-catchlink a {
+    padding-right: 20px;
+    background: url(/images/promotion/arrow_to_right_gray.png) no-repeat right center/8px auto;
+    display: inline-block;
+    font-weight: bold;
+    text-decoration: underline; }
+
+.procastlist-box {
+  max-width: 960px;
+  margin: auto; }
+  .procastlist-box__sub {
+    font-size: 14px;
+    color: #9b9b9b;
+    margin-bottom: 2.5rem; }
+  .procastlist-box ul {
+    letter-spacing: -1em;
+    text-align: left; }
+    .procastlist-box ul li {
+      display: inline-block;
+      margin-right: 12px;
+      letter-spacing: normal;
+      margin-bottom: 12px; }
+      .procastlist-box ul li a {
+        display: block;
+        background: #979797;
+        padding: 9px 15px;
+        border-radius: 2px;
+        color: #ffffff;
+        font-size: 14px;
+        line-height: 1; }
+
+.area-footer.promotion {
+  background: #48485a;
+  padding: 1rem 0 1.5rem;
+  text-align: center; }
+  .area-footer.promotion li {
+    display: inline-block;
+    font-size: 10px; }
+    .area-footer.promotion li + li::before {
+      content: "|";
+      display: inline-block;
+      color: #ffffff;
+      padding-right: 4px; }
+    .area-footer.promotion li a {
+      color: #ffffff; }
+  .area-footer.promotion .area-footer__footer {
+    padding: 0.6rem 0 0; }
+
+.lp-gototop {
+  width: 50px;
+  height: 50px;
+  display: inline-block;
+  background: url(/images/client/degital/group-14_2x.png) no-repeat center/48px 48px;
+  position: fixed;
+  right: 50px;
+  bottom: 10px;
+  opacity: 0.5;
+  transition: opacity .5s; }
+  .lp-gototop--hidden {
+    opacity: 0;
+    transition: opacity .5s;
+    pointer-events:none; }
+
+.modal-content {
+  background-color: transparent;
+  border: none;
+  box-shadow: none; }
+
+.modal-bg {
+  min-height: 100vh;
+  position: relative; }
+
+.modal-box {
+  width: 640px;
+  background-color: #fff;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  text-align: center;
+  transform: translate(-50%, -50%); }
+  .modal-box__head {
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 1px solid #ddd; }
+    .modal-box__head__logo {
+      width: 243px;
+      height: 24px; }
+  .modal-box__main {
+    padding: 0 1.75rem; }
+    .modal-box__main__login {
+      border-bottom: 1px solid #ddd;
+      padding: 1rem 0 1.75rem; }
+    .modal-box__main__regist {
+      padding: 1rem 0 2.5rem; }
+    .modal-box__main__text {
+      font-size: 14px;
+      color: #48485a;
+      padding-bottom: 1rem; }
+    .modal-box__main__note {
+      font-size: 18px;
+      font-weight: 600;
+      padding-top: 0.75rem; }
+      .modal-box__main__note span {
+        background: url("/images/client/degital/guruguru_2x.png") no-repeat left/18px 18px;
+        padding-left: 1.5rem; }
+    .modal-box__main__bnr {
+      width: 438px;
+      height: 72px;
+      border-radius: 2px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: auto;
+      font-size: 22px; }
+      .modal-box__main__bnr.login {
+        border: 1px solid #56b8b8;
+        color: #fff;
+        background: #56b8b8; }
+        .modal-box__main__bnr.login:hover {
+          background: #fff;
+          border: 1px solid #56b8b8;
+          color: #56b8b8; }
+        .modal-box__main__bnr.login span {
+          width: 438px;
+          margin: 0 2rem;
+          background: url("/images/client/degital/white_right_2x.png") no-repeat right/8px 12px; }
+          .modal-box__main__bnr.login span:hover {
+            background: url("/images/client/degital/green_right_2x.png") no-repeat right/8px 12px, #fff; }
+      .modal-box__main__bnr.regist {
+        border: 1px solid #56b8b8;
+        color: #56b8b8;
+        background: #fff; }
+        .modal-box__main__bnr.regist:hover {
+          border: 1px solid #56b8b8;
+          color: #fff;
+          background: #56b8b8; }
+        .modal-box__main__bnr.regist span {
+          width: 438px;
+          margin: 0 2rem;
+          background: url("/images/client/degital/green_right_2x.png") no-repeat right/8px 12px; }
+          .modal-box__main__bnr.regist span:hover {
+            background: url("/images/client/degital/white_right_2x.png") no-repeat right/8px 12px; }
+  .modal-box__bottom {
+    background: #f6f6f9;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 0.625rem; }
+  .modal-box__btn {
+    color: #858b94;
+    font-size: 13px;
+    background: #fff;
+    border: 1px solid #e1e1e9;
+    padding: 0.625rem 1rem; }
+
+@media screen and (min-width: 769px) {
+  .sp {
+    display: none !important; } }
+@media only screen and (min-width: 769px) and (max-width: 980px) {
+  .promotion-detail-box__detail__list {
+    padding: 20px 30px; }
+  .promotion-detail-box__detail__list2__item {
+    display: block;
+    margin: auto;
+    min-width: initial;
+    width: 100%; }
+    .promotion-detail-box__detail__list2__item:nth-child(2) {
+      margin: 20px auto 0; }
+
+  .pickup-box__detail__list {
+    padding: 20px 30px; }
+    .pickup-box__detail__list__item {
+      width: calc(100% / 3 - 16px); }
+      .pickup-box__detail__list__item:nth-child(3n) {
+        margin-right: 0; }
+    .pickup-box__detail__list__btn a {
+      width: 100%; } }
+@media screen and (max-width: 768px) {
+  .pc {
+    display: none !important; }
+
+  .main-frame {
+    width: 100%; }
+    .main-frame h2 {
+      padding: 3rem 0.625rem 2rem; }
+
+  .area-header__logo {
+    width: 122px;
+    height: 12px; }
+  .area-header__login {
+    color: #56b8b8;
+    font-size: 14px; }
+
+  .head-box img {
+    max-width: 750px;
+    width: 100%;
+    height: auto; }
+  .head-box__text {
+    padding: 0 0.625rem; }
+    .head-box__text__item1 {
+      line-height: 1.75; }
+
+  .convertion-box__bnr {
+    flex-wrap: wrap;
+    font-size: 16px; }
+    .convertion-box__bnr__item {
+      width: 100%;
+      height: 50px; }
+      .convertion-box__bnr__item.regist {
+        margin-bottom: 1.25rem; }
+
+  .promotion-detail-box__detail {
+    display: block;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0; }
+    .promotion-detail-box__detail img {
+      width: 100%;
+      height: auto; }
+    .promotion-detail-box__detail__text {
+      padding: 1.75rem 0.625rem 0 !important; }
+    .promotion-detail-box__detail__imglist {
+      flex-wrap: wrap;
+      padding: 0 0.625rem; }
+      .promotion-detail-box__detail__imglist__item {
+        width: 50%;
+        padding: 0.625rem 0.625rem 1.75rem 0.625rem; }
+        .promotion-detail-box__detail__imglist__item img {
+          margin: 0; }
+      .promotion-detail-box__detail__imglist p {
+        padding: 0 0.5rem; }
+      .promotion-detail-box__detail__imglist span {
+        padding: 0 0.5rem; }
+    .promotion-detail-box__detail__contact {
+      flex-wrap: wrap;
+      justify-content: center; }
+      .promotion-detail-box__detail__contact p {
+        padding-bottom: 2rem; }
+    .promotion-detail-box__detail__list__item {
+      width: 100%;
+      display: block;
+      padding: 20px 30px; }
+      .promotion-detail-box__detail__list__item:nth-child(2) {
+        margin: 0; }
+  .promotion-detail-box__sns {
+    flex-wrap: wrap;
+    padding-bottom: 1.5rem;
+    padding-top: 1.5rem; }
+    .promotion-detail-box__sns__b {
+      display: flex; }
+    .promotion-detail-box__sns p {
+      font-size: 14px;
+      color: #9b9b9b;
+      padding-bottom: 0.75rem;
+      width: 100%; }
+    .promotion-detail-box__sns__fb {
+      background-size: 50px;
+      background-color: unset;
+      height: 50px;
+      width: 50px;
+      padding: 0; }
+    .promotion-detail-box__sns__tw {
+      background-size: 50px;
+      background-color: unset;
+      height: 50px;
+      width: 50px;
+      padding: 0; }
+    .promotion-detail-box__sns__line {
+      background-size: 50px;
+      background-color: unset;
+      height: 50px;
+      width: 50px;
+      padding: 0; }
+  .promotion-detail-box__sub {
+    padding: 0 0.625rem; }
+
+  .promotion-detail-img {
+    width: 100% !important;
+    height: 100% !important; }
+
+  .promotion-detail-frame {
+    padding: 1rem 0.625rem 0; }
+
+  .more-bnr {
+    margin: 0; }
+
+  .more-b {
+    padding: 0 0.625rem; }
+
+  .common-box {
+    padding: 0 0.625rem 4rem; }
+    .common-box__col1 {
+      flex-wrap: wrap; }
+      .common-box__col1__pc {
+        margin: auto; }
+      .common-box__col1__text {
+        padding-left: 0; }
+        .common-box__col1__text p {
+          text-align: center;
+          padding-top: 3rem; }
+    .common-box__col2 img {
+      width: 100% !important;
+      height: auto; }
+
+  .pickup-box__detail__list {
+    padding: 20px 30px; }
+    .pickup-box__detail__list__item {
+      width: calc(100% / 2 - 12px); }
+      .pickup-box__detail__list__item:nth-child(2n) {
+        margin-right: 0; }
+    .pickup-box__detail__list__btn a {
+      width: 100%; }
+
+  .pickup-morebox {
+    max-width: calc(100% - 2rem);
+    margin-top: 0; }
+
+  .contact-box__text {
+    font-size: 19px; }
+
+  .procastlist-box {
+    padding: 0 20px; }
+
+  .lp-gototop {
+    right: 0; }
+
+  .modal-box {
+    width: 90%; }
+    .modal-box__main__note {
+      font-size: 16px; }
+    .modal-box__main__bnr {
+      font-size: 16px;
+      width: 100%;
+      height: 50px; } }

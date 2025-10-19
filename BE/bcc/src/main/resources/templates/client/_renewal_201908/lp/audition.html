@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinAppLp">
+	<head>
+		<!-- Google Tag Manager -->
+		<script>
+			/*<![CDATA[*/
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+			})(window,document,'script','dataLayer','GTM-5VZL8HV');
+			/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+		<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+		<th:block th:include="client/_renewal_201908/parts/index_js :: header-js"></th:block>
+		<script type="text/javascript" th:src="@{/js/client/controller/lp/pre-login-lp-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" href="/css/modal/bootstrap.css" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />
+
+		<!-- recaptcha -->
+		<script th:inline="javascript">
+			var recaptchaSiteKey = [[${@environment.getProperty('recaptcha.siteKey')}]];
+		</script>
+		<script th:src="@{/js/common/service/verify-recaptcha-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{https://www.google.com/recaptcha/api.js(render=${@environment.getProperty('recaptcha.siteKey')})}"></script>
+
+	</head>
+	<body ng-controller="PreLoginControllerController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\'' + ${prefix} + '\')'" class="logouttop-body" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+		<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+		<ul class="logout-breadcrumb">
+			<li class="logout-breadcrumb__item"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+			<li class="logout-breadcrumb__item">オーディション（モデル・タレントのオーディション依頼はお任せ）</li>
+		</ul><!-- .logout-breadcrumb -->
+
+		<th:block th:include="client/_renewal_201908/lp/parts/logoutlp_menu :: logoutlp_menu"></th:block>
+
+		<div class="logoutlp-mv logoutlp-mv--audition" ng-show="!ctrl.confirm">
+			<!-- ここにmvの記述が入る -->
+			<div class="logoutlp-mv__l logoutlp-mv__l--audition">
+				<img src="/images/logoutlp/audition_header.png" srcset="/images/logoutlp/audition_header.png 1x,/images/logoutlp/audition_header_2x.png 2x" width="339" height="300" alt="" />
+			</div>
+			<div class="logoutlp-mv__r">
+				<p class="logoutlp-mv__p-top"><span class="logoutlp-mv__p-top--big">“映像制作</span>を<span class="logoutlp-mv__p-top--big">番組企画”</span>など<br />モデル・俳優オーディションを開催するなら</p>
+				<p class="logoutlp-mv__p-bottom">全国からオーディション参加希望するキャストを募る</p>
+				<img src="/images/logoutlp/audition_icon_set.png" srcset="/images/logoutlp/audition_icon_set.png 1x,/images/logoutlp/audition_icon_set_2x.png 2x" width="480" height="120" alt="ウェブオーディションで選考を効率化する、全国規模で多くの参加者を募る" />
+			</div>
+		</div><!-- .logoutlp-mv -->
+
+		<p class="logoutlp-catch" ng-show="!ctrl.confirm">映像制作や番組企画の実施など、全国からオーディション参加希望するモデル・タレントを募る</p>
+
+		<div class="logoutlp-target" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-target__h">こんなご要望ありませんか？</h2>
+			<ul class="logoutlp-targetlist">
+				<li class="logoutlp-targetlist__item">オーディション運営の手間を省略したい</li>
+				<li class="logoutlp-targetlist__item">エントリー情報のフォーマットを統一したい</li>
+				<li class="logoutlp-targetlist__item">全国からオーディション参加者を募りたい</li>
+				<li class="logoutlp-targetlist__item">フォロワー数など色んな角度から選考したい</li>
+			</ul><!-- .logoutlp-targetlist -->
+		</div><!-- .logoutlp-target -->
+
+		<div class="logoutlp-feature" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-feature__h">オーディション参加者を<br />全国からカンタンに募ることができる！</h2>
+			<p class="logoutlp-feature__caption">
+				映像制作や番組企画など、運営の手間がかかるオーディションは、<br />
+				日本最大級の タレント・モデルの【仕事依頼・講演依頼サイト】クラウドキャスティング(CLOUDCASTING)にお任せください。<br />
+				提携する100を超えるプロダクションと約2万人のキャストの中から、オーディション参加者を募り選考を行っていただくことが可能です。
+			</p>
+			<ul class="logoutlp-featurelist">
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">さまざまなキャストが多数登録</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist01.png" width="72" height="56" alt="" /></div>
+					<p class="logoutlp-featurelist__text">
+						アスリート、タレント、作家、芸人など、さまざまな才能を持つキャストが登録しています。年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。
+					</p>
+				</li>
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">業界最高水準のコスパ</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist02.png" width="50" height="56" alt="" /></div>
+					<p class="logoutlp-featurelist__text">
+						オファー登録は一切無料、起用人数に応じたシンプルな料金設定です。これまで属人的だったキャスティング業務をシステム化することにより実現。
+					</p>
+				</li>
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">充実のサポート体制</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist03.png" width="61" height="56" alt="" /></div>
+					<p class="logoutlp-featurelist__text">
+						出演の依頼や見積りに関して詳細な内容をお伺いし、専門スタッフがピッタリのキャストを見つけるためのサポートをいたします。
+					</p>
+				</li>
+			</ul><!-- .logoutlp-featurelist -->
+		</div><!-- .logoutlp-feature -->
+
+		<div class="logoutlp-lecture" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-lecture__h">クラウドキャスティングで<br />オーディションを効率的に実施する！</h2>
+			<p class="logoutlp-lecture__caption">
+				映像制作や番組企画など、オーディション実施にもクラウドキャスティングをご利用いただけます。<br />
+				専門のスタッフによるサポートも可能です。まずはお気軽にお問い合わせください。
+			</p>
+			<ul class="logoutlp-lecturelist">
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/audition_case_01.png" srcset="/images/logoutlp/audition_case_01.png 1x,/images/logoutlp/audition_case_01_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>映画やドラマの出演者を募る</strong><br />オーディションを実施する</h3>
+						<p class="logoutlp-lecturelist__text">
+							・映画やドラマ・舞台など演技ができるタレントを募集する<br />
+							・役に合った年齢・容姿の俳優を募集する
+						</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/audition_case_02.png" srcset="/images/logoutlp/audition_case_02.png 1x,/images/logoutlp/audition_case_02_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>新プロジェクトの参加者を募る</strong><br />オーディションを実施する</h3>
+						<p class="logoutlp-lecturelist__text">
+							・新しく結成するダンスユニットにティーンモデルを募集する<br />
+							・創刊される雑誌の専属モデルを募集する
+						</p>
+					</div>
+				</li>
+			</ul><!-- .logoutlp-lecturelist -->
+			<div class="logoutlp-lecture__bnr"><a href="#contact-form">お問い合わせ</a></div>
+		</div><!-- .logoutlp-lecture -->
+
+		<div class="logoutlp-price" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-price__h">オーディション実施にオススメの定額プラン</h2>
+			<p class="logoutlp-price__catch">
+				通常、クラウドキャスティングでは１名起用あたりシステム利用料が発生しますが、<br />
+				定額制プランを導入いただくことで、多くの人数をキャスティングする場合もお得にご活用いただけます。
+			</p>
+			<table class="logoutlp-table">
+				<tr class="pc">
+					<th class="logoutlp-table__w180">プラン</th>
+					<th class="logoutlp-table__w180">システム利用料（税別）</th>
+					<th class="logoutlp-table__w310">ご利用条件</th>
+					<th class="logoutlp-table__w390">こんな方に</th>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__th-bold">Entryプラン</p></th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">システム利用料（税別）</p>5万円/月</td>
+					<td>
+						<p class="logoutlp-table__title sp">ご利用条件</p>
+						起用可能人数：毎月<span class="logoutlp-table__td-big">10名</span>まで<br />
+						報酬額の上限：1名あたり<span class="logoutlp-table__td-big">10万円</span>まで
+					</td>
+					<td>
+						<p class="logoutlp-table__title sp">こんな方に</p>
+						・モデルを毎月５〜10名程度を起用したい<br />
+						・定期的にマイクロインフルエンサーを起用したい
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__th-bold">Basicプラン</p></th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">システム利用料（税別）</p>25万円/月</td>
+					<td>
+						<p class="logoutlp-table__title sp">ご利用条件</p>
+						起用可能人数：毎月<span class="logoutlp-table__td-big">50名</span>まで<br />
+						報酬額の上限：1名あたり<span class="logoutlp-table__td-big">50万円</span>まで
+					</td>
+					<td>
+						<p class="logoutlp-table__title sp">こんな方に</p>
+						・モデルを毎月25〜50名程度を起用したい<br />
+						・パワーインフルエンサーを起用したい
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__th-bold">Advanceプラン</p></th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">システム利用料（税別）</p>100万円/月</td>
+					<td>
+						<p class="logoutlp-table__title sp">ご利用条件</p>
+						起用可能人数：毎月<span class="logoutlp-table__td-big">250名</span>まで<br />
+						報酬額の上限：<span class="logoutlp-table__td-big">無制限</span>
+					</td>
+					<td>
+						<p class="logoutlp-table__title sp">こんな方に</p>
+						・モデルやインフルエンサーを毎月100名以上起用したい<br />
+						・新サービスの立ち上げに活用したい
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__th-bold">Subscriptionプラン</p></th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">システム利用料（税別）</p>ご相談ください</td>
+					<td>
+						<p class="logoutlp-table__title sp">ご利用条件</p>
+						起用可能人数：<span class="logoutlp-table__td-big">無制限</span><br />
+						報酬額の上限：<span class="logoutlp-table__td-big">無制限</span>
+					</td>
+					<td>
+						<p class="logoutlp-table__title sp">こんな方に</p>
+						・新サービスの立ち上げに活用したい<br />
+						・撮影やマーケティングの需要が多数ある
+					</td>
+				</tr>
+			</table><!-- .logoutlp-table -->
+			<p class="logoutlp-price__attention">※ご契約期間は最低「3か月」です。(自動更新)<br />
+			※キャストへの報酬は別途発生いたします。(０円から設定可能、キャストへの報酬が発生した場合の支払は弊社にて行います)</p>
+			<p class="logoutlp-price__btn"><a href="https://www.bijin-co.jp/caseexample/subscription_public.pdf" target="_blank">定額プランの詳細</a></p>
+
+		</div><!-- .logoutlp-price -->
+
+		<div class="logoutlp-tocontact" ng-show="!ctrl.confirm">
+			<p class="logoutlp-tocontact__text">ご依頼や御見積はこちらから<br class="sp" />お気軽にご相談下さい</p>
+			<div class="logoutlp-tocontact__bnr"><a href="#contact-form">お問い合わせ</a></div>
+			<p class="logoutlp-tocontact__caption">サイトで紹介されていない講師への登壇依頼要望も承ります。ご依頼や御見積はこちらからお気軽にご相談下さい</p>
+		</div><!-- .logoutlp-tocontact -->
+
+		<div class="logoutlp-flow" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-flow__h">ご利用の流れ</h2>
+			<ul class="logoutlp-flowlist">
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP1</p>
+					<p class="logoutlp-flowlist__catch">お問い合わせ</p>
+					<p class="logoutlp-flowlist__text logoutlp-flowlist__text--green"><a href="#contact-form">こちらのお問い合わせフォームに必要事項を入力し送信してください。</a></p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP2</p>
+					<p class="logoutlp-flowlist__catch">定額プラン契約</p>
+					<p class="logoutlp-flowlist__text">運営事業者であるBIJIN&amp;Co.株式会社の担当者より、詳細をご説明いたします。契約にはお申込み書をご記入いただく必要がございます。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP3</p>
+					<p class="logoutlp-flowlist__catch">オファーを公開、募集開始</p>
+					<p class="logoutlp-flowlist__text">クラウドキャスティング上でオーディション参加者の募集を開始します。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP4</p>
+					<p class="logoutlp-flowlist__catch">WEB選考</p>
+					<p class="logoutlp-flowlist__text">応募者の中から２次選考または起用者の選考を進めてください。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP5</p>
+					<p class="logoutlp-flowlist__catch">起用者の決定</p>
+				</li>
+			</ul><!-- .logoutlp-flowlist -->
+		</div><!-- .logoutlp-flow -->
+
+		<th:block th:include="client/_renewal_201908/lp/parts/contact_form :: contact_form"></th:block>
+
+		<th:block th:include="client/_renewal_201908/lp/parts/contact_confirm :: contact_confirm"></th:block>
+
+		<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<script type="text/javascript">
+		  // ページ内スムーススクロール
+		  $('a[href^="#"]').click(function() {
+		  	var speed = 400;
+		  	var href= $(this).attr("href");
+		  	var target = $(href == "#" || href == "" ? 'html' : href);
+		  	var position = target.offset().top - 60;
+		  	$('body,html').animate({scrollTop:position}, speed, 'swing');
+		  	return false;
+		  });
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

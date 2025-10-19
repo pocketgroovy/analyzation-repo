@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>モーダル　動画設定方法｜プロダクション機能</title>
+</head>
+
+<body>
+    <th:block th:fragment="modal_setting_video">
+        <link rel="stylesheet" href="/css/enterprise/modal_setting_video.css" />
+        <script type="text/ng-template" id="modal_setting_video">
+            <div class="container-videomodal">
+                <div class='icon-close' ng-click="ctrl.dismiss()">
+                    <img src="/images/client/icon_close_blue_black.png" />
+                </div>
+                <div class='title'>ー容量が大きい動画の対処法ー</div>
+                <div class='box-area'>
+                    <div class='box-area_title'>1.ファイルストレージサービスを利用する</div>
+                    <p>GoogleドライブやDropboxなどのストレージサービスに動画をアップロードし「共有」などから「リンクをコピー」してください。</p>
+                    <span>※ストレージサービスにデータをアップロードして共有する際は、ファイルへのアクセス権限を「リンクを知っている全員」が見れるように設定をしてください。</span>
+                </div>
+                <div class='box-area'>
+                    <div class='box-area_title'>2.YouTubeを利用する</div>
+                    <p>YouTubeにアップロードした動画を「限定公開」に設定し、共有からURLをコピーしてください。</p>
+                </div>
+                <div class='box-area'>
+                    <div class='box-area_title'>3.ファイル転送サービスを利用する</div>
+                    <p>ギガファイル便などに動画をアップロードしダウンロードURLをコピーしてください。</p>
+                    <a href='https://gigafile.nu/' target='_blank'>ギガファイル便はこちら</a><br />
+                    <span>※ダウンロード期限切れを防ぐため、ファイル保持期限は最大の日程を設定してください。</span>
+                </div>
+                <div class='note'>上記の内容でもできない場合は事務局までお問い合わせください。</div>
+                <div style="text-align: center;"><a class='link' href='https://cloudcasting.jp/cast/support' target='_blank'>お問い合わせ</a></div>
+            </div>
+		</script>
+    </th:block>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

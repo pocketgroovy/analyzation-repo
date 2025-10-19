@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}"
+th:with="usertype='client', active='job'">
+	<head>
+		<script type="text/javascript" src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js"></script>
+		<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+		<script type="text/javascript" src="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>    
+		<link rel="stylesheet" th:href="@{/css/client/offer-sp.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css" />
+		<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css" />
+
+		<script type="text/javascript">
+			$(function () {
+				$('.recruit-offer-slide__list').slick({
+					autoplay: true,
+					autoplaySpeed: 5000,
+					arrows: true,
+					dots: true,
+					infinite: true
+				});
+			});
+		</script>
+		<!-- controller -->
+		<script th:src="@{/js/client/controller/job/job-register-step-sp-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resouce -->
+		<script th:src="@{/js/client/resource/job-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/offer-type-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- filter -->
+		<script th:src="@{/js/common/filter/nl2br.js}"></script>
+	</head>
+	<body ng-controller='JobRegisterStepSPController as ctrl' th:attr="ng-init='ctrl.init('+${client}+','+${job}+');'" class="top-login-after">
+		<!-- Google Code for &#12458;&#12501;&#12449;&#12540;&#24773;&#22577;&#20837;&#21147;&#23436;&#20102; Conversion Page
+		In your html page, add the snippet and call
+		goog_report_conversion when someone clicks on the
+		chosen link or button. -->
+		<script type="text/javascript">
+			/* <![CDATA[ */
+			goog_snippet_vars = function() {
+				var w = window;
+				w.google_conversion_id = 857868329;
+				w.google_conversion_label = "wSEcCP7UmW8QqZCImQM";
+				w.google_remarketing_only = false;
+			}
+			 // DO NOT CHANGE THE CODE BELOW.
+			 goog_report_conversion = function(url) {
+				goog_snippet_vars();
+				window.google_conversion_format = "3";
+				var opt = new Object();
+				opt.onload_callback = function() {
+					if (typeof(url) != 'undefined') {
+						window.location = url;
+					}
+				}
+				var conv_handler = window['google_trackConversion'];
+				if (typeof(conv_handler) == 'function') {
+					conv_handler(opt);
+				}
+			}
+			/* ]]> */
+		</script>
+		<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion_async.js"></script>
+		<article layout:fragment="contents" class="main" id="layout">
+
+			<th:block th:include="client/common/login-header"></th:block>
+
+			<div id="my-breadcrumbs" class="client-breadcrumb">
+				<ul class="client-breadcrumb__list">
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item basic">
+							<span><span class="client-breadcrumb__list__item-number">1</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title center1">オファー原稿</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item date">
+							<span><span class="client-breadcrumb__list__item-number">2</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title">契約条件</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item index">
+							<span><span class="client-breadcrumb__list__item-number">3</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title center2">エントリー方法</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item current preview">
+							<span><span class="client-breadcrumb__list__item-number">4</span></span>
+							<div class="after"></div>
+						</li>
+						<span class="client-breadcrumb__list__item-title current">内容確認</span>
+					</div>
+					<div class="client-breadcrumb__list--box">
+						<li class="client-breadcrumb__list__item apply">
+							<span><span class="client-breadcrumb__list__item-number">5</span></span>
+						</li>
+						<span class="client-breadcrumb__list__item-title">申請完了</span>
+					</div>
+				</ul>
+			</div><!-- my-breadcrumbs -->
+
+			<div class="cast-preview-notes">
+				<p class="cast-preview-notes1">プレビュー</p>
+				<p class="cast-preview-notes2">キャストへ表示される画面の確認です</p>
+			</div>
+
+			<div class="spsize">
+				<a ng-href="{{ctrl.backUrl}}" class="recruit-offer-back">戻る</a>
+				<div class="recruit-offer-block-sp">
+
+					<div class="recruit-offer-slide">
+						<ul class="recruit-offer-slide__list slick">
+							<li class="recruit-offer-slide__list__item" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}')">
+								<div class="recruit-offer-slide__caption"><p class="recruit-offer-slide__text">{{ctrl.job.catchCopy}}</p></div>
+							</li>
+							<li class="recruit-offer-slide__list__item" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.img1}}')" ng-if="ctrl.job.img1 != null">
+								<div class="recruit-offer-slide__caption"><p class="recruit-offer-slide__text">{{ctrl.job.img1Caption}}</p></div>
+							</li>
+							<li class="recruit-offer-slide__list__item" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.img2}}')" ng-if="ctrl.job.img2 != null">
+								<div class="recruit-offer-slide__caption"><p class="recruit-offer-slide__text">{{ctrl.job.img2Caption}}</p></div>
+							</li>
+							<li class="recruit-offer-slide__list__item" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.img3}}')" ng-if="ctrl.job.img3 != null">
+								<div class="recruit-offer-slide__caption"><p class="recruit-offer-slide__text">{{ctrl.job.img3Caption}}</p></div>
+							</li>
+						</ul>
+					</div><!-- recruit-offer-slide -->
+
+					<div class="recruit-offer-index">
+						<span class="recruit-offer-index__offertype">{{ctrl.offerTypeValues[ctrl.job.offerType]}}</span>
+						<span class="recruit-offer-index__area ng-binding" ng-if="ctrl.job.workPrefectureCount != 47">{{ctrl.job.workPrefectureIdList}}</span>
+						<span class="recruit-offer-index__area ng-binding" ng-if="ctrl.job.workPrefectureCount == 47">全国</span>
+						<div class="recruit-offer-index__deadend">応募締め切り<span class="recruit-offer-index__deadend__date">{{ctrl.job.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</span></div>
+					</div>
+
+					<p class="recruit-offer-block-sp__title">{{ctrl.job.jobName}}</p>
+					<div class="recruit-offer-block-sp__textbox">
+						<p class="recruit-offer-block-sp__text" ng-bind-html="ctrl.job.jobDetails | nl2br"></p>
+					</div>
+
+					<div class="recruit-offer-block-sp__textbox">
+						<p class="recruit-offer-block-sp__h">オファー概要</p>
+						<table class="recruit-offer-block-sp__table">
+							<tr>
+								<th>オファー名</th>
+								<td>{{ctrl.job.jobName}}</td>
+							</tr>
+							<tr>
+								<th>オファーID</th>
+								<td>{{ctrl.job.jobToken}}</td>
+							</tr>
+							<tr>
+								<th>依頼タイプ</th>
+								<td>{{ctrl.offerTypeValues[ctrl.job.offerType]}}</td>
+							</tr>
+							<tr>
+								<th>対象サービス・商品・番組</th>
+								<td>{{ctrl.job.main}}</td>
+							</tr>
+							<tr>
+								<th>参考URL</th>
+								<td><a ng-href="{{ctrl.job.url}}">{{ctrl.job.url}}</a></td>
+							</tr>
+							<tr>
+								<th>募集人数</th>
+								<td>{{ctrl.job.applicantCount}}人</td>
+							</tr>
+							<tr>
+								<th>キャスト報酬<br />（ギャラ）</th>
+								<div ng-if="ctrl.auth.displayCastFeeFlg == true">
+									<td>{{ctrl.job.appearanceFee| currency:'':0}}円（税込）
+										<p class="recruit-offer-block-sp__table__text">
+											＜表記されている金額について＞<br />
+											・報酬は交通費を含めた金額です <br />
+										・募集オファーは報酬の10%のCCサービス利用料が発生します</p>
+									</td>
+								</div>
+							</tr>
+						</table>
+					</div>
+
+					<div class="recruit-offer-block-sp__textbox">
+						<p class="recruit-offer-block-sp__h">出演日</p>
+						<table class="recruit-offer-block-sp__table">
+							<tr>
+								<th>出演日時</th>
+								<td>{{ctrl.job.workStartDatetime | date:'yyyy年MM月dd日（EEE） HH:mm'}}<br />
+									<span class="recruit-offer-block-sp__table__tilda">〜</span>
+									{{ctrl.job.workEndDatetime | date:'yyyy年MM月dd日（EEE） HH:mm'}}
+								</td>
+							</tr>
+							<tr>
+								<th>集合時間</th>
+								<td class="recruit-offer-block-sp__table__red">{{ctrl.job.workMeetingDatetime | date:'yyyy年MM月dd日（EEE） HH:mm'}}</td>
+							</tr>
+							<tr>
+								<th>出演日に関する補足</th>
+								<td><p ng-bind-html="ctrl.job.workDetails | nl2br"></p></td>
+							</tr>
+							<tr>
+								<th>悪天候の場合</th>
+								<td ng-if="ctrl.job.weatherCondition == 1">雨天決行</td>
+								<td ng-if="ctrl.job.weatherCondition == 2">雨天調整</td>
+							</tr>
+							<tr>
+								<th>雨天の場合</th>
+								<td ng-if="ctrl.job.weatherCondition == 2">{{ctrl.job.inBadCondition}}</td>
+								<td ng-if="ctrl.job.weatherCondition != 2"></td>
+							</tr>
+						</table>
+					</div>
+
+					<div class="recruit-offer-block-sp__textbox">
+						<p class="recruit-offer-block-sp__h">場所について</p>
+						<table class="recruit-offer-block-sp__table">
+							<tr>
+								<th>都道府県</th>
+								<td ng-if="ctrl.job.workPrefectureCount != 47">{{ctrl.job.workPrefectureIdList}}</td>
+								<td ng-if="ctrl.job.workPrefectureCount == 47">全国</td>
+							</tr>
+							<tr>
+								<th>場所・施設名</th>
+								<td>{{ctrl.job.workPlace}}</td>
+							</tr>
+							<tr>
+								<th>住所</th>
+								<td>{{ctrl.job.workAddress}}</td>
+							</tr>
+						</table>
+					</div>
+
+					<div class="recruit-offer-block-sp__textbox">
+						<p class="recruit-offer-block-sp__h">準備物について</p>
+						<table class="recruit-offer-block-sp__table">
+							<tr>
+								<th>依頼主で用意</th>
+								<td>{{ ctrl.show.clientPreparation }}</td>
+							</tr>
+							<tr>
+								<th>持参するもの</th>
+								<td ng-if="ctrl.job.castPreparation == 0">なし</td>
+								<td ng-if="ctrl.job.castPreparation == 1" ng-bind-html="ctrl.job.castPreparationDetail | nl2br"></td>
+							</tr>
+						</table>
+					</div>
+
+					<div class="recruit-offer-block-sp__textbox">
+						<p class="recruit-offer-block-sp__h">SNSについて</p>
+						<table class="recruit-offer-block-sp__table">
+							<tr>
+								<th>SNS投稿</th>
+								<td ng-show="ctrl.job.snsUsage == 1">あり</td>
+								<td ng-show="ctrl.job.snsUsage == 0">任意</td>
+								<td ng-show="ctrl.job.snsUsage == 2">なし</td>
+							</tr>
+							<tr ng-if="ctrl.job.snsUsage == 1 || ctrl.job.snsUsage == 0">
+								<th>投稿回数</th>
+								<td ng-if="ctrl.job.snsPostCount != null" >{{ ctrl.job.snsPostCount }}回</td>
+								<td ng-if="ctrl.job.snsPostCount == null"></td>
+							</tr>
+							<tr ng-show="ctrl.job.snsPostCondition == 1 && ctrl.job.snsUsage != 2">
+								<th>ハッシュタグ</th>
+								<td>{{ctrl.job.snsUrl}}</td>
+							</tr>
+							<tr ng-show="ctrl.job.snsPostCondition == 1 && ctrl.job.snsUsage != 2">
+								<th>必須文言 / URLなど</th>
+								<td ng-bind-html="ctrl.job.snsPostConditionDetail | nl2br"></td>
+							</tr>
+							<tr ng-show="ctrl.job.snsUsage != 2">
+								<th>投稿前の事前チェック</th>
+								<td ng-show="ctrl.job.snsCheckOptionBeforePosting">あり</td>
+								<td ng-show="!ctrl.job.snsCheckOptionBeforePosting">なし</td>
+							</tr>
+						</table>
+					</div>
+
+					<div class="recruit-offer-block-sp__textbox recruit-offer-block-sp__textbox--orange">
+						<p class="recruit-offer-block-sp__h">応募資格</p>
+						<table class="recruit-offer-block-sp__table">
+							<tr>
+								<th>性別</th>
+								<td ng-if="ctrl.job.gender == 1">女性</td>
+								<td ng-if="ctrl.job.gender == 2">男性</td>
+								<td ng-if="ctrl.job.gender == 3">性別不問</td>
+							</tr>
+							<tr>
+								<th>年齢</th>
+								<td ng-if="ctrl.job.recruitmentAgeMin || ctrl.job.recruitmentAgeMax">
+									{{ctrl.job.recruitmentAgeMin ? ctrl.job.recruitmentAgeMin + "歳" : "下限なし"}} ～ {{ctrl.job.recruitmentAgeMax ? ctrl.job.recruitmentAgeMax + "歳" : "上限なし"}}
+								</td>
+								<td ng-if="!(ctrl.job.recruitmentAgeMin || ctrl.job.recruitmentAgeMax)">年齢不問</td>
+							</tr>
+							<tr ng-if="ctrl.job.recruitmentNotes">
+								<th>その他応募資格</th>
+								<td ng-bind-html="ctrl.job.recruitmentNotes | nl2br"></td>
+							</tr>
+						</table>
+					</div>
+
+					<div class="recruit-offer-block-sp__textbox">
+						<p class="recruit-offer-block-sp__h">選考について</p>
+						<table class="recruit-offer-block-sp__table">
+							<tr>
+								<th>応募締切日時</th>
+								<td>{{ctrl.job.recruitmentEndDatetime | date:'yyyy年MM月dd日（EEE） HH:mm'}}</td>
+							</tr>
+							<tr>
+								<th>選考方法</th>
+								<td>{{ctrl.job.selectionMethod}}</td>
+							</tr>
+							<tr>
+								<th>選考結果発表日</th>
+								<td class="recruit-offer-block-sp__table__red">{{ctrl.job.selectionAnnouncement | date:'yyyy年MM月dd日（EEE）'}}</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<a href="#" class="recruit-offer-back2" ng-href="{{ctrl.backUrl}}">戻る</a>
+			</div>
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

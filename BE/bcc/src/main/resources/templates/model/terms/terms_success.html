@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+    <th:block th:include="model/common/head_new :: head_new"/>
+    <script type="text/javascript" src="https://www.googleadservices.com/pagead/conversion_async.js"></script>
+</head>
+<body >
+
+<!-- Google Tag Manager (noscript) -->
+<noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+            height="0" width="0" style="display:none;visibility:hidden"></iframe>
+</noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<!-- Yahoo Code  -->
+<script type="text/javascript">
+    yahoo_snippet_vars = function () {
+        var w = window;
+        w.yahoo_conversion_id = 1000400808;
+        w.yahoo_conversion_label = "gchoCOHV3HMQkfjHkQM";
+        w.yahoo_conversion_value = 0;
+        w.yahoo_remarketing_only = false;
+    }
+    yahoo_report_conversion = function () {
+        yahoo_snippet_vars();
+        window.yahoo_conversion_format = "3";
+        window.yahoo_is_call = true;
+        var opt = new Object();
+        var conv_handler = window['yahoo_trackConversion'];
+        if (typeof (conv_handler) == 'function') {
+            conv_handler(opt);
+        }
+    }
+</script>
+<script type="text/javascript"
+        src="https://s.yimg.jp/images/listing/tool/cv/conversion_async.js">
+</script>
+
+<div class="area-wrap login">
+    <div class="login-frame" style="color: #0b0b0b">
+        <ul >
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+        <div class="login-box" style="max-width: 328px;">
+            <div class="login-head" style="padding-top : 50px">
+                <a th:href="@{/cast}"><img src="../images/model/cast_logo_black_24.png"/></a>
+            </div>
+            <p class="" style="color : #0b0b0b ;padding: 1.625rem 0 1.5rem ;font-weight: bold; font-size: 14px">新規仮登録完了</p>
+            <p class="" style="color : #0b0b0b ; font-weight: bold; font-size: 14px">画面は数秒で自動的に切り替わります
+               </p>
+            <p class="" style="color : #0b0b0b ;padding-bottom: 1.5rem ;font-weight: bold; font-size: 14px"> 引き続き、お手続きをお願いいたします</p>
+            <p class="" style="color : #0b0b0b; font-size: 12px ;text-align: left">またご登録にメールアドレスに本登録のご案内メールもあわせて送信しております。                </p>
+            <p class="" style="color : #0b0b0b; font-size: 12px ;text-align: left; margin-bottom: 64px">※画面が自動で切り替わらない場合は「本登録へ」ボタンをクリックしてください。</p>
+                <div class="link-op-term">
+                    <a class="btn_orange" th:href="${url}" style="padding: 21px 116px;text-align: center;">本登録へ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+<script type="text/javascript"
+        src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+<script type="text/javascript">
+    // <![CDATA[
+    //画面読み込み時のローディング画像
+    $(window).load(function () {
+        $('#loading-block').fadeOut(200);
+    });
+    // ]]>
+</script>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    var url = /*[[${url}]]*/ '';
+    if(url){
+        setTimeout(function(){
+            location.href = url;
+        }, 3000);
+    }else{
+        location.href = '/oidc/error/connect';
+    }
+    /*]]>*/
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0"
+            marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>
+

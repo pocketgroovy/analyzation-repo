@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Document</title>
+  <link rel="stylesheet" href="/css/my_number/style.css" />
+</head>
+<body>
+<div class="area-print">
+  
+  <div class="area-print__head">
+    <div class="area-print__userinfo">
+      <p class="area-print__username" th:text="${myNumber.name}">名前が入る</p>
+      <p class="area-print__code" th:text="${myNumber.profileCode}">プロフィールコードが入る</p>
+    </div>
+    <p class="area-print__date" th:text="${#dates.format(myNumber.created, 'yyyy/MM/dd HH:mm:ss')}">YY/MM/DD</p>
+  </div>
+
+  <ul class="prt-filelist">
+
+    <li class="prt-filelist__item">
+      <a th:href="|/uploaded/my_number/${myNumber.id}/${myNumber.image1}">
+        <img th:if="${myNumber.image1 != null and #strings.endsWith(myNumber.image1,'pdf')}" src="/images/mynumber/pdf-icon.png" alt="" />
+        <img th:src="|/uploaded/my_number/${myNumber.id}/${myNumber.image1}|" alt="" />
+      </a>
+    </li>
+
+    <li class="prt-filelist__item">
+      <a th:href="|/uploaded/my_number/${myNumber.id}/${myNumber.image2}">
+        <img th:if="${myNumber.image2 != null and #strings.endsWith(myNumber.image2,'pdf')}" src="/images/mynumber/pdf-icon.png" alt="" />
+        <img th:src="|/uploaded/my_number/${myNumber.id}/${myNumber.image2}|" alt="" />
+      </a>
+    </li>
+
+    <li class="prt-filelist__item">
+      <a th:href="|/uploaded/my_number/${myNumber.id}/${myNumber.image3}">
+        <img th:if="${myNumber.image3 != null and #strings.endsWith(myNumber.image3,'pdf')}" src="/images/mynumber/pdf-icon.png" alt="" />
+        <img th:src="|/uploaded/my_number/${myNumber.id}/${myNumber.image3}|" alt="" />
+      </a>
+    </li>
+
+    <li class="prt-filelist__item">
+      <a th:href="|/uploaded/my_number/${myNumber.id}/${myNumber.image4}">
+        <img th:if="${myNumber.image4 != null and #strings.endsWith(myNumber.image4,'pdf')}" src="/images/mynumber/pdf-icon.png" alt="" />
+        <img th:src="|/uploaded/my_number/${myNumber.id}/${myNumber.image4}|" alt="" />
+      </a>
+    </li>
+
+  </ul><!-- .prt-filelist -->
+
+  <div class="no-print prt-print">
+    <a href="#" onclick="window.print(); return false;">印刷する</a>
+  </div>
+
+</div><!-- .area-print -->
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

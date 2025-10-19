@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='cast-manage',pagenamejp='キャスト管理',pagenameen='CAST'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>キャスト管理｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/cast-list.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* controller */-->
+		<script th:src="@{/js/enterprise/controller/common/header-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/cast-manage/cast-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/cast-manage/cast-detail-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/cast-manage/cast-edit-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/cast-manage/cast-contract-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/cast-manage/cast-history-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/cast-manage/tag-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/cast-manage/tag-create-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/cast-manage/tag-edit-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer_nomination/offer-nomination-detail-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/message/client/message-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer_entry/offer-entry-cast-select-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer_entry/offer-entry-input-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer_entry/offer-entry-cast-suggestion-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/offer_entry/offer-entry-cast-suggestion-check-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* resource */-->
+		<script th:src="@{/js/enterprise/resource/enterprise-tags-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/cast-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/job-history-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/copyright-agreement-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/offer-nomination-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/message-client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/offer-message-client-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/template-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/cast-acknowledgment-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/skill-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/extend-website-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/offer-recruitment-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/offer-entry-cast-select-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/offer-entry-input-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/cast-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/resource/skill-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* directive */-->
+		<script th:src="@{/js/common/directive/bootstrap-file-field.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/directive/gcs-file-dropzone-for-enterprise.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* service */-->
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/common-utility.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/modal-resolver.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/job-prefecture-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/check-file.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/resize-image.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/url-small-service.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210607 Add change url -->
+		<script th:src="@{/js/common/service/message-url-service.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/yubinbango-service.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* filter */-->
+		<script th:src="@{/js/common/filter/ratestar.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/filter/label-open-profile.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/filter/label-gender.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/filter/label-marriage.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/filter/label-has-child.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/filter/nohtml.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/filter/string-replace.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* value */-->
+		<script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/occupation-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/pref-group.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/has-child-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/has-marriage-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/cast-type-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/cast-birthplace-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-type-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-type.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/message-replace.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/age-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- HBLAB 20210326 Add resource -->
+		<script th:src="@{/js/enterprise/resource/cast-recommend-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/min-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/hour-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/country-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/file-error-alert-controller.js(v=${@environment.getProperty('content.version')})}"></script> <!--HBLAB 20210525 Add alert controller-->
+	</head>
+	<body>
+		<!--/* cast */-->
+		<th:block th:include="enterprise/cast_manage/modal_castdetail :: cast_detail" />
+		<th:block th:include="enterprise/cast_manage/modal_castedit :: cast_edit" />
+		<th:block th:include="enterprise/cast_manage/modal_contract-list :: cast_contract_list" />
+		<th:block th:include="enterprise/cast_manage/modal_personal-history :: cast_work_history" />
+		<th:block th:include="enterprise/cast_manage/modal_tag_create :: tag_create" />
+		<th:block th:include="enterprise/offer_nomination/modal_offer :: modal_offer" />
+		<th:block th:include="enterprise/message/modal_message_client :: modal_message_client" />
+		<th:block th:include="enterprise/offer_entry/modal_entrycastselec :: modal_entrycastselec" />
+		<th:block th:include="enterprise/offer_entry/modal_entryinput :: modal_entryinput" />
+		<th:block th:include="enterprise/offer_entry/modal_entrycastsuggestion :: modal_entrycastsuggestion" />
+		<th:block th:include="enterprise/offer_entry/modal_entrycastsuggestion_check :: modal_entrycastsuggestion_check" />
+		<th:block th:include="common/job_message_alert_modal :: job_message_alert_modal" /> <!--HBLAB 20210525 Add alert modal -->
+
+		<div class="area-all area-all--fixbar">
+
+			<div ng-controller="HeaderController as ctrl">
+				<th:block th:include="enterprise/parts/header :: header"></th:block>
+			</div>
+
+			<div class="area-main">
+				<div class="area-tabarea">
+					<ul class="prt-tablist">
+						<li class="prt-tablist__item castlist" th:classappend="${isCast} ? current : ''"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_LIST}">登録したキャスト一覧</a></li>
+						<li class="prt-tablist__item taglist" th:classappend="${isCast} ? '' : current"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_TAG}">登録したタグ一覧</a></li>
+					</ul><!-- .prt-tablist -->
+
+					<div class="area-castmanage" th:if="${isCast}" ng-controller="CastController as ctrl" th:attr="ng-init='ctrl.init(' + ${page} + ',' + ${castGenre} + ',' + ${skillGenre} + ',\'' + ${queryWord} + '\',' + ${sortBy} + ',' + ${entry} + ' ,' + ${selectedTagId} + ',' + ${models} + ',' + ${tags} + ',' + ${isProduction} +')'" ng-cloak="">
+						<p class="prt-aboutpagecaption">
+							現在登録されている所属キャストの一覧です。<br />
+							<span th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">「詳細」からキャストの登録内容編集、過去の仕事履歴、契約一覧を確認することができます。<br />
+							チェックを入れたキャストに（最大10名まで）一括で指名オファーをすることができます。
+							<a href="https://guide.cloudcasting.jp/ep-guide/ep-guide-cast-manage/#i-5" target="_blank">詳しくはこちら</a></span><br />
+							<span class="prt-aboutpagecaption__red">所属キャストの登録解除・削除は「<a href="mailto:prod-support@cloudcasting.jp">prod-support@cloudcasting.jp</a> 」または担当者までご連絡ください。</span>
+						</p><!-- .prt-aboutpagecaption -->
+
+						<div class="prt-castmanagehead">
+							<div class="prt-flexbox prt-flexbox--spacebetween">
+								<div class="prt-flexbox__item">
+									<form class="prt-searchbyword" ng-submit="ctrl.search()">
+										<input type="text" placeholder="キャスト名 コード 略歴 実績" ng-model="ctrl.queryWord" />
+										<a href="javascript:void(0)" ng-click="ctrl.search()"></a>
+									</form>
+								</div>
+
+								<div class="prt-flexbox__item">
+									<ul class="prt-bluebnrlist">
+										<!--/* 2020/4 コメントアウト
+										<li class="prt-bluebnrlist__item" th:if="${!(user.isAgency() &amp;&amp; user.agency.authorityLevel == 1)}">
+											<a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_MESSAGE_CAST}">メッセージ一括送信</a>
+										</li>
+										*/-->
+										<li class="prt-bluebnrlist__item" th:if="${user.isProduction()}"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_REGISTER_CAST}">キャスト登録</a></li>
+									</ul><!-- .prt-bluebnrlist -->
+								</div>
+							</div><!-- .prt-flexbox -->
+
+							<div class="prt-searchbytag">
+								<div class="prt-searchbytag__head">
+									<p class="prt-searchbytag__h">タグから絞り込む</p>
+									<div class="prt-searchbytag__add"><a href="javascript:void(0)" ng-click="ctrl.registerTag()">タグを新規登録する</a></div>
+								</div>
+
+								<ul class="prt-searchtaglist">
+									<li class="prt-searchtaglist__item"><a href="javascript:void(0)" ng-click="ctrl.tagSelected()">すべて</a></li>
+									<li class="prt-searchtaglist__item" ng-class="{selected : ctrl.selectedTagId == tag.id}" ng-repeat="tag in ctrl.tags"><a href="javascript:void(0)" ng-click="ctrl.tagSelected(tag)">{{tag.label}}</a></li>
+									<li class="prt-searchtaglist__item prt-searchtaglist__item--caution" ng-if="ctrl.isProduction"><a href="javascript:void(0)" ng-click="ctrl.tagSelected(null, true)">エントリー不可</a></li>
+								</ul><!-- .prt-searchtaglist -->
+							</div><!-- .prt-searchbytag -->
+
+							<div class="prt-cautionnote" th:if="${isEntryNote}">
+								<p class="prt-cautionnote__label">エントリー不可</p>
+								<span class="prt-cautionnote__red">募集オファーにエントリーするためのプロフィール情報が不足しています。</span>
+								<p class="prt-cautionnote__text">キャスト情報の編集でプロフィールの【必須】をすべて登録してください。</p>
+							</div><!-- .prt-cautionnote -->
+
+						</div><!-- .prt-castmanagehead -->
+
+						<div class="area-searchresult" ng-if="ctrl.page.totalElements > 0">
+							<p class="area-searchresult__hit">
+								<span class="area-searchresult__hit__num">{{ctrl.page.totalElements}}</span>
+								<span class="area-searchresult__hit__unit">人</span>
+								が該当しました
+							</p>
+
+							<div class="prt-csvupload__format"><a th:if="${auth.isProduction() || auth.isHighAgency()}" th:href="@{${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_CSV}}">CSVをDLする</a></div>
+
+							<div class="area-searchresult__head">
+								<div class="area-searchresult__head__col">
+									<label for="" class="prt-searchresultpulldown">
+										<select name="" id="" ng-model="ctrl.sortBy" ng-change="ctrl.sort()">
+											<option value="0">新着順</option>
+											<option value="1">Instagram</option>
+											<option value="2">Twitter</option>
+											<option value="3">YouTube</option>
+											<option value="4">TikTok</option>
+											<option value="5">評価順</option>
+										</select>
+									</label><!-- .prt-searchpulldown -->
+								</div>
+								<div class="area-searchresult__head__col"><th:block th:include="enterprise/parts/pagination :: pagination" /></div>
+							</div>
+
+							<ul class="prt-searchresultlist" ng-if="ctrl.page.totalElements > 0" ng-cloak="">
+
+								<li class="prt-searchresultlist__item pc" ng-repeat="cast in ctrl.page.content" ng-class="{'selected' : ctrl.checkedProfileCodes[cast.profileCode]}">
+									<div class="prt-castlist">
+										<!--/* チェックボックス */-->
+										<div class="prt-castlist__col prt-castlist__col--check" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+											<input type="checkbox" ng-attr-id="{{'castcheck_' + cast.userId}}" ng-checked="ctrl.checkedProfileCodes[cast.profileCode]" ng-click="ctrl.checkCast(cast)" ng-model="ctrl.checkedProfileCodes[cast.profileCode]" />
+											<label for="{{'castcheck_' + cast.userId}}" class="prt-castlist__check"></label>
+										</div>
+
+										<div class="prt-castlist__col prt-castlist__col--main">
+
+											<!--/* アイコン */-->
+											<div class="prt-castlist__maincol"><div class="prt-castlist__thumb" style="background-image: url('{{ctrl.changeUrlImageToIcon(cast.bmsImageHash1)}}');"></div></div>
+
+											<div class="prt-castlist__maincol prt-castlist__maincol--col2">
+												<p class="prt-castlist__name">{{cast.name}}</p>
+												<p class="prt-castlist__code">{{cast.profileCode}}</p>
+												<ul class="prt-castlistsns">
+													<li class="prt-castlistsns__item twitter"  ng-if="cast.twitterFollowerCount != null &amp;&amp; cast.twitterName != null &amp;&amp; cast.twitterName != ''"><a href="https://twitter.com/{{cast.twitterName}}" target="_blank">{{cast.twitterFollowerCount | number}}</a></li>
+													<li class="prt-castlistsns__item twitter prt-castlistsns__item--disabled" ng-if="cast.twitterFollowerCount == null ||cast.twitterName == null || cast.twitterName == ''"><a target="_blank">なし</a></li>
+
+													<li class="prt-castlistsns__item instagram" ng-if="cast.instagramFollowerCount != null &amp;&amp; cast.instagramAccount != null &amp;&amp; cast.instagramAccount != ''"><a href="https://www.instagram.com/{{cast.instagramAccount}}" target="_blank">{{cast.instagramFollowerCount | number}}</a></li>
+													<li class="prt-castlistsns__item instagram prt-castlistsns__item--disabled" ng-if="cast.instagramFollowerCount == null || cast.instagramAccount == null ||  cast.instagramAccount == ''"><a href="javascript:void(0)" target="_blank">なし</a></li>
+												</ul>
+												<ul class="prt-castlistsns">
+													<!-- TODO YOUTUBEアイコン設定 -->
+													<li class="prt-castlistsns__item youtube" ng-if="cast.youtubeChannelUrl !=null &amp;&amp; cast.youtubeChannelUrl !='' &amp;&amp; cast.youtubeChannelRegisteredCount != null"><a href="{{cast.youtubeChannelUrl}}" target="_blank">{{cast.youtubeChannelRegisteredCount | number}}</a></li>
+													<li class="prt-castlistsns__item youtube prt-castlistsns__item--disabled" ng-if="cast.youtubeChannelRegisteredCount == null || cast.youtubeChannelUrl == null || cast.youtubeChannelUrl == ''"><a href="javascript:void(0)" target="_blank">なし</a></li>
+													<!-- TODO TIKTOKアイコン設定 -->
+													<li class="prt-castlistsns__item tiktok" ng-if="cast.tiktokUserId !=null &amp;&amp; cast.tiktokUserId !='' &amp;&amp; cast.tiktokFollowerCount  != null"><a href="https://www.tiktok.com/@{{cast.tiktokUserId}}" target="_blank">{{cast.tiktokFollowerCount | number}}</a></li>
+													<li class="prt-castlistsns__item tiktok prt-castlistsns__item--disabled" ng-if="cast.tiktokFollowerCount == null ||cast.tiktokUserId == null || cast.tiktokUserId == ''"><a href="javascript:void(0)" target="_blank">なし</a></li>
+												</ul>
+												<ul ng-if="cast.extendWebsites.length > 0" class="prt-castlistsns">
+													<li class="prt-castlistsns__item extend-website" ng-repeat="extendWebsite in cast.extendWebsites track by $index" ng-if="$index < 2">
+														<img class="castlist-extend-website-img" ng-src="{{'https://www.google.com/s2/favicons?domain=' + extendWebsite.url}}" alt="" />
+														<a href="{{extendWebsite.url}}" target="_blank">{{extendWebsite.followerCount | number}}</a>
+													</li>
+												</ul>
+												<ul ng-if="cast.extendWebsites.length > 0" class="prt-castlistsns">
+													<li class="prt-castlistsns__item extend-website" ng-repeat="extendWebsite in cast.extendWebsites track by $index" ng-if="$index >= 2 && $index < 4">
+														<img class="castlist-extend-website-img" ng-src="{{'https://www.google.com/s2/favicons?domain=' + extendWebsite.url}}" alt="" />
+														<a href="{{extendWebsite.url}}" target="_blank">{{extendWebsite.followerCount | number}}</a>
+													</li>
+												</ul>
+												<ul ng-if="cast.extendWebsites.length > 0" class="prt-castlistsns">
+													<li class="prt-castlistsns__item extend-website" ng-repeat="extendWebsite in cast.extendWebsites track by $index" ng-if="$index >= 4">
+														<img class="castlist-extend-website-img" ng-src="{{'https://www.google.com/s2/favicons?domain=' + extendWebsite.url}}" alt="" />
+														<a href="{{extendWebsite.url}}" target="_blank">{{extendWebsite.followerCount | number}}</a>
+													</li>
+												</ul>
+											</div>
+
+											<div class="prt-castlist__maincol prt-castlist__maincol-right">
+												<!--/* 付与されたタグ */-->
+												<ul class="prt-castlisttag">
+													<li class="prt-searchtaglist__item prt-searchtaglist__item--caution" th:if="${auth.isProduction()}" ng-if="!cast.entryAbleProfileFlg">
+														<a href="javascript:void(0)" ng-click="ctrl.tagSelected(null, true)">エントリー不可</a>
+													</li>
+													<li class="prt-castlisttag__item" ng-repeat="tag in cast.tags">
+														<a th:attr="ng-href='{{\'' + ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_LIST} + '?tid=\' + tag.id + \'&amp;q=\' + ctrl.queryWord + \'&amp;o=\' + ctrl.sortBy}}'">{{tag.label}}</a>
+													</li>
+												</ul><!-- .prt-castlisttag -->
+
+												<p class="prt-castlist__catch">{{cast.catchCopy}}</p>
+												<p class="prt-castlist__text prt-castlist__age">年齢：{{cast.birthdate ? ctrl.getAge(cast.birthdate) : '--- '}}歳</p>
+												<p class="prt-castlist__text prt-castlist__area">在住：{{cast.country == 'JP' ? (ctrl.countryValue[cast.country] + ' ' + ctrl.getPrefectureLabel(cast.currentPrefecturesId)) : ctrl.countryValue[cast.country]}}</p>
+												<p class="prt-castlist__text prt-castlist__rate">評価：{{cast.averageEvaluation | rateStar}}</p>
+												<p class="prt-castlist__text" ng-if="cast.isOpenProfile == 1"><a href="https://cloudcasting.jp/profile/{{cast.profileCode}}" target="_blank">公開されているプロフィールを見る</a></p>
+											</div>
+										</div>
+
+										<div class="prt-castlist__col prt-castlist__col--publish">
+											<p class="prt-castlist__col--publish__date">{{cast.created | date:'yyyy/MM/dd'}}</p>
+											<p class="prt-castlist__col--publish__status">{{cast.isOpenProfile | labelOpenProfile}}</p>
+										</div>
+
+										<div class="prt-castlist__col prt-castlist__col--btn" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+											<div class="prt-bluebnr"><a href="javascript:void(0)" ng-click="ctrl.detail(cast)">詳細</a></div>
+										</div>
+
+										<div class="prt-castlist__col prt-castlist__col--btn" th:unless="${user.isAgency() &amp;&amp; user.agency.authorityLevel == 1}">
+											<div class="prt-bluebnr"><a href="javascript:void(0)" ng-click="ctrl.offer(cast.profileCode)">オファーする</a></div>
+										</div>
+									</div><!-- .prt-castlist -->
+								</li>
+
+								<li class="prt-searchresultlist__item sp" ng-repeat="cast in ctrl.page.content" ng-class="{'selected' : ctrl.checkedProfileCodes[cast.profileCode]}">
+									<div class="prt-castlist">
+
+										<!--/* チェックボックス */-->
+										<div class="prt-castlist__col prt-castlist__col--check">
+											<input type="checkbox" ng-attr-id="{{'castcheck_' + cast.userId}}" ng-checked="ctrl.checkedProfileCodes[cast.profileCode]" ng-click="ctrl.checkCast(cast)" ng-model="ctrl.checkedProfileCodes[cast.profileCode]" />
+											<label for="{{'castcheck_' + cast.userId}}" class="prt-castlist__check"></label>
+										</div>
+
+										<div class="prt-castlist__col prt-castlist__col--main">
+											<div class="prt-castlist__col prt-castlist__col--publish">
+												<p class="prt-castlist__col--publish__date">{{cast.created | date:'yyyy/MM/dd'}}</p>
+												<p class="prt-castlist__col--publish__status">{{cast.isOpenProfile | labelOpenProfile}}</p>
+											</div>
+
+											<!--/* アイコン */-->
+											<div class="prt-castlist__maincol"><div class="prt-castlist__thumb" style="background-image: url('{{cast.bmsImageHash1}}');"></div></div>
+
+											<div class="prt-castlist__maincol prt-castlist__maincol--col2">
+												<p class="prt-castlist__name">{{cast.name}}</p>
+												<p class="prt-castlist__code">{{cast.profileCode}}</p>
+												<ul class="prt-castlistsns">
+													<li class="prt-castlistsns__item twitter" ng-if="cast.twitterName != null"><a href="https://twitter.com/{{cast.twitterName}}" target="_blank">{{cast.twitterFollowerCount | number}}</a></li>
+													<li class="prt-castlistsns__item twitter prt-castlistsns__item--disabled" ng-if="cast.twitterName == null"><a target="_blank">{{cast.twitterFollowerCount | number}}</a></li>
+													<li class="prt-castlistsns__item instagram" ng-if="cast.instagramAccount != null"><a href="https://www.instagram.com/{{cast.instagramAccount}}" target="_blank">{{cast.instagramFollowerCount | number}}</a></li>
+													<li class="prt-castlistsns__item instagram prt-castlistsns__item--disabled" ng-if="cast.instagramAccount == null"><a href="javascript:void(0)" target="_blank">{{cast.instagramFollowerCount | number}}</a></li>
+												</ul>
+												<ul class="prt-castlistsns">
+													<!-- TODO YOUTUBEアイコン設定 -->
+													<li class="prt-castlistsns__item youtube" ng-if="cast.youtubeChannelUrl != null"><a href="{{cast.youtubeChannelUrl}}" target="_blank">{{cast.youtubeChannelRegisteredCount | number}}</a></li>
+													<li class="prt-castlistsns__item youtube prt-castlistsns__item--disabled" ng-if="cast.youtubeChannelUrl == null"><a href="javascript:void(0)" target="_blank">{{cast.youtubeChannelRegisteredCount | number}}</a></li>
+													<!-- TODO TIKTOKアイコン設定 -->
+													<li class="prt-castlistsns__item tiktok" ng-if="cast.tiktokUserId != null"><a href="https://www.tiktok.com/@{{cast.tiktokUserId}}" target="_blank">{{cast.tiktokFollowerCount | number}}</a></li>
+													<li class="prt-castlistsns__item tiktok prt-castlistsns__item--disabled" ng-if="cast.tiktokUserId == null"><a href="javascript:void(0)" target="_blank">{{cast.tiktokFollowerCount | number}}</a></li>
+												</ul>
+											</div>
+
+											<div class="prt-castlist__maincol prt-castlist__maincol-right">
+												<!--/* 付与されたタグ */-->
+												<ul class="prt-castlisttag">
+													<li class="prt-searchtaglist__item prt-searchtaglist__item--caution" th:if="${auth.isProduction()}" ng-if="!cast.entryAbleProfileFlg">
+														<a href="javascript:void(0)" ng-click="ctrl.tagSelected(null, true)">エントリー不可</a>
+													</li>
+													<li class="prt-castlisttag__item" ng-repeat="tag in cast.tags">
+														<a th:attr="ng-href='{{\'' + ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_LIST} + '?tid=\' + tag.id + \'&amp;q=\' + ctrl.queryWord + \'&amp;o=\' + ctrl.sortBy}}'">{{tag.label}}</a>
+													</li>
+												</ul><!-- .prt-castlisttag -->
+
+												<p class="prt-castlist__catch">{{cast.catchCopy}}</p>
+												<p class="prt-castlist__text prt-castlist__age">年齢：{{cast.birthdate ? ctrl.getAge(cast.birthdate) : '--- '}}歳</p>
+												<p class="prt-castlist__text prt-castlist__area">在住都道府県：{{cast.currentPrefecturesId ? ctrl.getPrefectureLabel(cast.currentPrefecturesId) : '---'}}</p>
+												<p class="prt-castlist__text prt-castlist__rate">評価：{{cast.averageEvaluation | rateStar}}</p>
+												<p class="prt-castlist__text" ng-if="cast.isOpenProfile == 1"><a href="https://cloudcasting.jp/profile/{{cast.profileCode}}" target="_blank">公開されているプロフィールを見る</a></p>
+											</div>
+
+											<div class="prt-castlist__col--btn"><div class="prt-bluebnr"><a href="javascript:void(0)" ng-click="ctrl.detail(cast)">詳細</a></div></div>
+											<div class="prt-castlist__col--btn"><div class="prt-bluebnr"><a href="javascript:void(0)" ng-click="ctrl.offer(cast.profileCode)">オファーする</a></div></div>
+										</div>
+									</div><!-- .prt-castlist -->
+								</li>
+							</ul><!-- .prt-searchresultlist -->
+
+							<div class="area-searchresult__foot">
+								<div class="area-searchresult__foot__col"></div>
+								<div class="area-searchresult__foot__col"><th:block th:include="enterprise/parts/pagination :: pagination" /></div>
+							</div>
+						</div><!-- .area-searchresult -->
+
+						<!--/* checked casts */-->
+						<div class="prt-fixbar" ng-if="ctrl.hasChecked">
+							<ul class="prt-selectedcast">
+								<li class="prt-selectedcast__item" ng-repeat="selected in ctrl.checkedCastData">
+									<a href="javascript:void(0)" class="prt-selectedcast__close" ng-click="ctrl.removeCast(selected)"></a>
+									<div class="prt-selectedcast__thumb" style="background-image: url('{{ctrl.changeUrlImageToIcon(selected.bmsImageHash1)}}');"></div>
+								</li>
+							</ul><!-- .prt-selectedcast -->
+
+							<div class="prt-fixbar__bnr">
+								<a href="javascript:void(0)" ng-click="ctrl.offerSelected()"><span>一括依頼する</span></a>
+								<p class="prt-fixbar__caption">※指名オファーを一度に送れる人数は最大10名までです。</p>
+							</div>
+						</div><!-- .area-castmanage__fixbar -->
+					</div><!-- .area-castmanage -->
+
+					<div class="area-castmanage" ng-controller="TagController as ctrl" th:if="${!isCast}" th:attr="ng-init='ctrl.init(' + ${page} + ',' + ${size} + ',\'' + ${query} + '\',\'' + ${order} + '\',' + ${tags.totalElements} + ')'">
+
+						<p class="prt-aboutpagecaption">
+							所属キャストにタグを設定することができます。<br />こちらで登録したタグは外部に表示されることはありません。<br />サイト内でわかりやすいグルーピングタグを入力してください。<br />
+							<a href="https://guide.cloudcasting.jp/ep-guide/ep-guide-cast-manage/" target="_blank">詳しくはこちら</a>
+						</p><!-- .prt-aboutpagecaption -->
+
+						<div class="prt-castmanagehead">
+							<div class="prt-flexbox prt-flexbox--spacebetween">
+								<div class="prt-flexbox__item">
+									<form class="prt-searchbyword" th:attr="ng-submit='ctrl.searchTags(\'' + ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_TAG} + '\')'">
+										<input type="text" placeholder="タグ検索" ng-model="ctrl.searchWord" />
+										<a href="javascript:void(0)" th:attr="ng-click='ctrl.searchTags(\'' + ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_TAG} + '\')'"></a>
+									</form>
+								</div>
+								<div class="prt-flexbox__item">
+									<ul class="prt-bluebnrlist">
+										<li class="prt-bluebnrlist__item"><a href="javascript:void(0)" ng-click="ctrl.registerTag()">＋タグを新規登録する</a></li>
+									</ul><!-- .prt-bluebnrlist -->
+								</div>
+							</div><!-- .prt-flexbox -->
+						</div><!-- .prt-castmanagehead -->
+
+						<div class="area-searchresult" th:if="${tags != null &amp;&amp; tags.totalElements > 0}">
+							<p class="area-searchresult__hit">
+								<span class="area-searchresult__hit__num" th:text="|${tags.totalElements}|">98</span>
+								<span class="area-searchresult__hit__unit">件</span>
+								が該当しました
+							</p>
+							<div class="area-searchresult__head">
+								<div class="area-searchresult__head__col">
+									<label for="" class="prt-searchresultpulldown">
+										<select name="sort" ng-model="ctrl.sortBy" th:attr="ng-change='ctrl.selectSort(\'' + ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_TAG} + '\')'" >
+											<option th:each="option : ${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.EnterpriseTags).SORT_ITEMS}" th:value="${option[value]}" th:selected="${option[value] == T(jp.cloudcasting.bijin.portal.EnterpriseConstants.EnterpriseTags).SORT_SELECTED}" th:inline="text">[[${option.label}]]</option>
+										</select>
+									</label><!-- .prt-searchpulldown -->
+								</div>
+								<div class="area-searchresult__head__col"><th:block th:include="enterprise/parts/pagination :: pagination" /></div>
+							</div>
+
+							<ul class="prt-searchresultlist">
+								<li class="prt-searchresultlist__item--head">
+									<div class="prt-resulttaglist pc">
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--21per">タグ名</div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--15per">該当キャスト一覧</div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--20per">該当キャスト追加</div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--11per">タグの編集</div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--10per">該当者数</div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--12per">登録日</div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--11per">削除</div>
+									</div><!-- .prt-resulttaglist -->
+								</li>
+								<li class="prt-searchresultlist__item" th:each="tag : ${tags.content}" th:object="${tag}">
+									<div class="prt-resulttaglist">
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--21per"><p class="prt-resulttaglist__name" th:text="*{label}">敏感肌</p></div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--15per"><div class="prt-bluebnr"><a th:href="@{${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_CAST_LIST}(tid=*{id})}">該当者一覧</a></div></div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--20per"><div class="prt-bluebnr"><a href="javascript:void(0)" th:attr="ng-click='ctrl.editTag(' + *{id} + ')'">このタグに該当者を追加</a></div></div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--11per"><div class="prt-bluebnr"><a href="javascript:void(0)" th:attr="ng-click='ctrl.editTag(' + *{id} + ')'">編集</a></div></div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--10per"><span class="prt-resulttaglist__bold sp">該当者数</span><p class="prt-resulttaglist__hitnum" th:text="|*{castCount}人|">3人</p></div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--12per"><span class="prt-resulttaglist__bold sp">登録日</span><p class="prt-resulttaglist__date" th:text="${#dates.format(tag.createdAt, 'yyyy/MM/dd')}">2020/02/14</p></div>
+										<div class="prt-resulttaglist__col prt-resulttaglist__col--11per"><div class="prt-graybnr"><a href="javascript:void(0)" th:attr="ng-click='ctrl.deleteTag(' + *{id} + ')'">削除</a></div></div>
+									</div><!-- .prt-resulttaglist -->
+								</li>
+							</ul><!-- .prt-searchresultlist -->
+						
+							<div class="area-searchresult__foot">
+								<div class="area-searchresult__foot__col"></div>
+								<div class="area-searchresult__foot__col"><th:block th:include="enterprise/parts/pagination :: pagination" /></div>
+							</div>
+						</div><!-- .area-searchresult -->
+
+						<!--/* tag */-->
+						<th:block th:include="enterprise/cast_manage/modal_tag_create :: tag_create" />
+						<th:block th:include="enterprise/cast_manage/modal_tag_edit :: tag_edit" />
+
+					</div><!-- .area-castmanage -->
+				</div><!-- .area-tabarea -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<script type="text/javascript" src="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>
+		<!--    hblab add 16/04/2021-->
+		<script th:src="@{/js/jquery/jquery.lazy.js}"></script>
+		<script th:src="@{/js/jquery/jquery.lazy.min.js}"></script>
+		<script th:src="@{/js/jquery/lazy-load-background-image.js}"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

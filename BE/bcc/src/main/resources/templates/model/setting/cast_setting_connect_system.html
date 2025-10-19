@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}" th:with="active='setting'">
+<head>
+    <link rel="stylesheet" th:href="@{/css/model/cast_setting_connect_withlab.css(v=${@environment.getProperty('content.version')})}" />
+</head>
+<body ng-controller="SystemConnectController as ctrl" th:attr="ng-init='ctrl.init('+${auth}+','+${hasLinkedOP}+','+${uidHashed}+',\''+${authenticationUrl}+'\','+${connectSystemId}+','+${isConnect}+')'">
+<article layout:fragment="contents" class="main" id="layout">
+    <!--/* header */-->
+    <th:block th:include="model/common/header :: header" />
+
+    <div class="area-all cast-setting">
+
+        <div class="config-header">
+            <div class="config-header__config" ng-controller="NavigationController as nav"><a href="javascript:void(0)" ng-click="nav.back()"></a>
+                <span ng-if="ctrl.connectSystemId === 171">withLab連携</span>
+                <span ng-if="ctrl.connectSystemId === 384">Aneひめ読者モデル連携</span>
+            </div>
+        </div>
+
+        <div class="area-wrap">
+            <form action="">
+                <div class="config-pro-box" style="margin-bottom: 1.5rem; padding-bottom: 1.5rem">
+                    <h2 ng-if="ctrl.connectSystemId === 171" class="config-pro-box__h" style="padding-left: 0.5rem;">withLab連携</h2>
+                    <h2 ng-if="ctrl.connectSystemId === 384" class="config-pro-box__h" style="padding-left: 0.5rem;">Aneひめ読者モデル連携</h2>
+                    <div class="config-pro-inputs">
+
+                        <div class="config-pro-inputs__row mb0">
+                            <span ng-if="ctrl.connectSystemId === 171" class="config-pro-inputs__t" style="padding: 0 0.5rem 0;">withLabで現在ご利用中のID / パスワードで、クラウドキャスティングにログインできるようになります。</span>
+                            <span ng-if="ctrl.connectSystemId === 384" class="config-pro-inputs__t" style="padding: 0 0.5rem 0;">Aneひめ読者モデルで現在ご利用中のID / パスワードで、クラウドキャスティングにログインできるようになります。</span>
+                        </div><!-- config-pro-inputs__row -->
+                    </div><!-- config-pro-inputs -->
+                </div><!-- config-pro-box -->
+                <div ng-if="!ctrl.hasLinkedOP &amp;&amp; ctrl.authenticationUrl != null &amp;&amp; ctrl.authenticationUrl != 'null' &amp;&amp; ctrl.connectSystemId === 171" class="mypage-withlab-btn">
+                    <a href="javascript:void(0)" ng-click="ctrl.linkOP(ctrl.authenticationUrl)" class="mypage-withlab-nolinked-btn">withLab連携する</a>
+                </div>
+                <div ng-if="!ctrl.hasLinkedOP &amp;&amp; ctrl.authenticationUrl != null &amp;&amp; ctrl.authenticationUrl != 'null' &amp;&amp; ctrl.connectSystemId === 384" class="mypage-withlab-btn">
+                    <a href="javascript:void(0)" ng-click="ctrl.linkOP(ctrl.authenticationUrl)" class="mypage-withlab-nolinked-btn">Aneひめ読者モデル連携する</a>
+                </div>
+                <div ng-if="ctrl.hasLinkedOP &amp;&amp; ctrl.isConnect" class="mypage-withlab-btn">
+                    <a ng-if="ctrl.connectSystemId === 171 " class="mypage-withlab-linked-btn">ご利用状況：withLab連携済</a>
+                    <a ng-if="ctrl.connectSystemId === 384 " class="mypage-withlab-linked-btn">ご利用状況：Aneひめ読者モデル連携済</a>
+                    <span class="link_delete_line" style="font-size: 14px" ng-click="ctrl.unlinkSystemConfirm(ctrl.auth.userId, ctrl.connectSystemId)">連携を解除するにはこちら</span>
+                </div>
+                <div class="config-pro-box" style="margin-top: 1.5rem">
+                    <div class="config-pro-inputs">
+                        <div class="config-pro-inputs__row mb0">
+                            <span class="config-pro-inputs__t" style="padding: 0 0.5rem 1rem;">データ提供に同意してクラウドキャスティングに登録、またはクラウドキャスティングのマイページから連携すると、クラウドキャスティングから株式会社講談社・株式会社コンテンツデータマーケティングに、ユーザー識別子・クラウドキャスティングの活動履歴が提供されます。</span>
+                            <span class="config-pro-inputs__t" style="color: #fdb650;padding: 0 0.5rem 0.5rem">
+                                <a ng-if="ctrl.connectSystemId === 171" href="https://guide.cloudcasting.jp/witlabopenidconnect/" target="_blank" style="border-bottom: 1px solid #fdb650;">詳しくはこちら</a>
+                                <a ng-if="ctrl.connectSystemId === 384" href="https://guide.cloudcasting.jp/anehime-openidconnect/" target="_blank" style="border-bottom: 1px solid #fdb650;">詳しくはこちら</a>
+                            </span>
+                        </div><!-- config-pro-inputs__row -->
+                    </div><!-- config-pro-inputs -->
+
+                </div><!-- config-pro-box -->
+            </form>
+            <div class="config-footer">
+                <div class="config-footer__f mb0">
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/top')"><span>トップ</span></a></div>
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')"><span>マイページ</span></a></div>
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/message')"><span>メッセージ</span></a></div>
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/history')"><span>出演履歴</span></a></div>
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/notice')"><span>お知らせ一覧</span></a></div>
+                    <div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting')"><span>各種設定</span></a></div>
+                </div>
+            </div>
+
+            <footer class="area-footer">
+                <div class="area-footer__purple" style="display: none">
+                </div>
+
+                <div class="area-footer__transparent" style="display: none">
+                    <!-- ここにログイン前のLPのフッターの内容を書く -->
+                </div>
+
+                <div class="area-footer__gray">© BIJIN&amp;Co.</div>
+            </footer>
+        </div>
+    </div><!-- area-all -->
+</article>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      ng-app="BijinApp">
+<head>
+
+  <!-- Google Tag Manager -->
+    <script>
+      /*<![CDATA[*/
+      (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+      })(window,document,'script','dataLayer','GTM-5VZL8HV');
+      /*]]>*/
+    </script>
+  <!-- End Google Tag Manager -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <th:block th:include="contact/parts/meta :: meta"></th:block>
+
+  <link rel="stylesheet" href="/css/model/contact.css" />
+  <link rel="stylesheet" th:href="@{/webjars/angular-block-ui/0.2.0/dist/angular-block-ui.min.css}" />
+
+  <th:block th:include="contact/parts/js :: js"></th:block>
+
+  <script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+<body ng-controller="IndexController as ctrl" ng-init="ctrl.init()" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+  
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5VZL8HV"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="area-all">
+
+  <div class="inner-content">
+    <div class="area-contacthead">
+      <img src="/images/model/logo_model_job.png" alt="日本最大級のタレント・モデルの【仕事依頼・講師依頼サイト】クラウドキャスティング｜CLOUDCASTING"/>
+    </div><!-- .area-contacthead -->
+    <div class="inquiry">
+      送信完了
+    </div>
+    <div class="thanks-content">
+      <div class="inner-text-head">お問い合わせメールを送信しました</div>
+      <div class="thanks-message">
+        <span>メールの送信が完了しました。お問い合わせありがとうございました。</span><br/><br/>
+        <span>
+          お問い合わせ内容によっては、お返事を差し上げるまでにお時間を頂く場合もございます。<br/>
+          土日祝日は基本的には定休日とさせていただいておりますので、翌営業日となる場合もございます。<br/>
+          あらかじめご了承ください。
+        </span><br/><br/>
+        <span>
+          ※内容をご確認していただけるようにご入力いただいたメールアドレスに自動返信メールを送信しております。<br/>
+          自動返信メールをお受け取りいただけない方は、迷惑メールフォルダや削除済みフォルダ内をご確認ください。
+        </span><br/><br/>
+        <span>
+          クラウドキャスティング事務局<br/>
+          平日 10:00 〜 19:00 （土日祝日休み）
+        </span>
+      </div>
+    </div>
+    <div class="change-page-link">
+      <a class="link-inside" href="/cast/">トップページへ戻る</a>
+    </div>
+  </div>
+
+  <div class="more-info">
+    <div class="info-container">
+      <div class="normal-text" style="padding-bottom: 25px;">お問い合わせを送信すると、ご入力いただいたメールアドレスに自動返信メールが送信されます。</div>
+      <div class="alert-text-all">受信されていない場合は迷惑メールフォルダや削除済みフォルダ内をご確認ください。</div>
+      <div class="alert-text-all">ドメイン指定受信を設定の方は以下の受信設定を許可してください</div>
+      <div class="alert-text-all">@cloudcasting.jp</div>
+      <div class="alert-text-all">@bijint.com</div>
+    </div>
+  </div>
+
+  <th:block th:include="contact/model/footer :: footer"></th:block>
+
+</div><!-- .area-all -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+<th:block th:include="contact/parts/analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

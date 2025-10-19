@@ -1,0 +1,73 @@
+<th:block th:fragment="header-post-login">
+    <header class="alliance-header" ng-controller="AllianceClientHeaderController as header" ng-init="header.getClient(); header.getAlliance();">
+        <div class="alliance-header__inner pc">
+            <div class="alliance-header__logo"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/top')"><img ng-src="/uploaded/alliance/{{header.alliance.id}}/{{header.alliance.logoImg}}" /></a></div>
+            <div class="alliance-header__right">
+                <form class="alliance-header__searchbox" th:attr="ng-submit='header.searchCastByWord('+${isLogin}+')'">
+                    <input type="text" class="alliance-header__searchbox__input" placeholder="キャスト検索" ng-model="header.keyword" />
+                    <a href="javascript:void(0)" th:attr="ng-click='header.searchCastByWord('+${isLogin}+')'" class="alliance-header__searchbox__btn"></a>
+                 </form>
+                <ul class="alliance-header__usermenu">
+                    <li class="alliance-header__usermenu--fav"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/cast-confirm')"><span>お気に入りリスト</span></a></li>
+                </ul>
+                <div class="alliance-header__makeoffer"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/create/job')"><span>新規オファー作成</span></a></div>
+                <ul>
+                  <li class="header-menu__item account">
+                    <label class="header-menu__account-name" for="dropmenu" ng-cloak="">
+                      <span class="header-menu__account-icon" style="background-image: url('/uploaded/client/{{header.client.id}}/{{header.client.token}}/{{header.client.icon}}')" ng-if="header.client.icon != null"></span>
+                      <span class="header-menu__account-icon" style="background-image: url('/images/client/icon_noImage_register.png')" ng-if="header.client.icon == null"></span>
+                    {{header.client.companyName}}
+                    </label>
+                    <input type="checkbox" id="dropmenu" />
+                    <ul class="header-menu__drop">
+                      <li><a href="javascript:void(0)" ng-click="header.redirectLink('/client/edit')">アカウント設定</a></li>
+                      <li><a ng-href="{{header.alliance.helpUrl}}" target="_blank">ヘルプ・ご利用ガイド</a></li>
+                      <li><a href="javascript:void(0)" ng-click="header.redirectLink('/contact/')">お問い合わせ</a></li>
+                      <li><a href="javascript:void(0)" ng-click="header.redirectLink('/client/notification')">お知らせ</a></li>
+                      <li><a href="javascript:void(0)" ng-click="header.redirectLink('/client/logout')">ログアウト</a></li>
+                    </ul>
+                  </li>
+                </ul>
+            </div>
+        </div>
+        <!-- ↓↓↓SP用ヘッダー↓↓↓ -->
+        <div class="alliance-header-sp__wrap sp">
+            <div class="alliance-header-sp__logo">
+                <a href="javascript:void(0)" ng-click="header.redirectLink('/client/top')"><img ng-src="/uploaded/alliance/{{header.alliance.id}}/{{header.alliance.logoImg}}" alt="" /></a></div>
+            <ul class="alliance-header-sp__list">
+                <li class="alliance-header__account">
+                    <a href="javascript:void(0)" ng-click="header.redirectLink('/client/edit')" style="background-image: url('/uploaded/client/{{header.client.id}}/{{header.client.token}}/{{header.client.icon}}')" ng-if="header.client.icon != null"></a>
+                    <a href="javascript:void(0)" ng-click="header.redirectLink('/client/edit')" style="background-image: url('/images/client/icon_noImage_register.png')" ng-if="header.client.icon == null"></a>
+                </li>
+                <li class="alliance-header-sp__list__item">
+                    <a href="javascript:void(0)" class="alliance-header-sp__btn" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_menu.png" alt="" /></a>
+                    <a href="javascript:void(0)" class="alliance-header-sp__btn" style="display: none" ng-if="ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_menu.png" alt="" /></a>
+                    <a href="javascript:void(0)" class="alliance-header-sp__close" ng-if="ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_close.png" alt="" /></a>
+                    <a href="javascript:void(0)" class="alliance-header-sp__close" style="display: none" ng-if="!ctrl.openClientMenu" ng-click="ctrl.openClientMenu = !ctrl.openClientMenu"><img src="/images/client/navi_close.png" alt="" /></a>
+                    <div class="alliance-headermenu-sp" ng-if="ctrl.openClientMenu">
+                        <ul class="alliance-headermenu-sp__list">
+                            <li class="alliance-headermenu-sp__list__item alliance-headermenu-sp__list__item--home"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/top')">ホーム</a></li>
+                            <li class="alliance-headermenu-sp__list__item alliance-headermenu-sp__list__item--offer"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/job?tab=0')">オファー管理</a></li>
+                            <li class="alliance-headermenu-sp__list__item alliance-headermenu-sp__list__item--message"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/message')">メッセージ管理</a></li>
+                            <li class="alliance-headermenu-sp__list__item alliance-headermenu-sp__list__item--cast"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/cast/search')">キャスト検索</a></li>
+                            <li class="alliance-headermenu-sp__list__item alliance-headermenu-sp__list__item--settlement"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/settlement')">決済履歴</a></li>
+                            <li class="alliance-headermenu-sp__list__item alliance-headermenu-sp__list__item--edit"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/edit')">アカウント設定</a></li>
+                            <li class="alliance-headermenu-sp__list__item alliance-headermenu-sp__list__item--fav"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/cast-confirm')">お気に入りリスト</a></li>
+                            <li class="alliance-headermenu-sp__list__item alliance-headermenu-sp__list__item--info"><a href="javascript:void(0)" ng-click="header.redirectLink(/client/notification')">お知らせ一覧</a></li>
+                            <li class="alliance-headermenu-sp__list__item alliance-headermenu-sp__list__item--new"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/create/job')">新規オファー作成</a></li>
+                        </ul>
+                        <ul class="alliance-headermenu-sp__link" ng-if="header.alliance.link2Url1 || header.alliance.link2Url2 || header.alliance.link2Url3 || header.alliance.link2Url4 || header.alliance.link2Url5">
+                            <li class="alliance-headermenu-sp__link__list" ng-if="header.alliance.link2Url1"><a ng-href="{{header.alliance.link2Url1}}" target="_blank" ng-bind="header.alliance.link2Text1"></a></li>
+                            <li class="alliance-headermenu-sp__link__list" ng-if="header.alliance.link2Url2"><a ng-href="{{header.alliance.link2Url2}}" target="_blank" ng-bind="header.alliance.link2Text2"></a></li>
+                            <li class="alliance-headermenu-sp__link__list" ng-if="header.alliance.link2Url3"><a ng-href="{{header.alliance.link2Url3}}" target="_blank" ng-bind="header.alliance.link2Text3"></a></li>
+                            <li class="alliance-headermenu-sp__link__list" ng-if="header.alliance.link2Url4"><a ng-href="{{header.alliance.link2Url4}}" target="_blank" ng-bind="header.alliance.link2Text4"></a></li>
+                            <li class="alliance-headermenu-sp__link__list" ng-if="header.alliance.link2Url5"><a ng-href="{{header.alliance.link2Url5}}" target="_blank" ng-bind="header.alliance.link2Text5"></a></li>
+                        </ul>
+                        <a href="/client/logout" class="alliance-headermenu-sp__logout"><span>ログアウト</span></a>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </header>
+    <th:block th:include="common/google_tagmanager_body"></th:block>
+</th:block>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="confirm_modal">
+<script type="text/ng-template" id="settlement_confirm_modal">
+<div class="block">
+    <div class="modal-header">決済を確定します</div>
+    <section class="modal-body form">
+      <div>オファー名:{{ctrl.offer.name}}</div>
+      <div>報酬（ギャラ）:{{ctrl.settlement.remuneration}} 円</div>
+      <div>報酬増額:{{ctrl.settlement.addFeeTotal}} 円</div>
+      <div>マッチング手数料:{{ctrl.settlement.matchingCommissionCost  + ctrl.settlement.overMatchingCommissionCost | number}} 円</div>
+      <div>消費税:{{ctrl.settlement.consumptionTaxCost}} 円</div>
+      <div>クレジットカード会社：{{ctrl.credit.creditCompanyName}}</div>
+      <br />
+      <div style="font-weight: bold;">決済金額:{{ctrl.settlement.invoiceAmount}} 円</div>
+      <br />
+      <div>決済確定後は、モデルのステータスを変更できなくなります。</div>
+      <div>決済を確定してもよろしいですか？</div>
+    </section>
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-click="ctrl.openOfferSettlementFinishModal()">はい</a>
+        <a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+    </div>
+</div>
+</script>
+</div>
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

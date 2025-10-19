@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+
+  <th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+    <th:block th:include="collaboration/parts/link :: link"></th:block>
+
+    <th:block th:include="collaboration/parts/required_collaboration :: required_collaboration"></th:block>
+  
+  <script src="/js/alliance/lightgallery-all.min.js"></script>
+
+</head>
+<body ng-controller="CollaborationController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\''+${prefix}+'\',\''+${code}+'\')'">
+<div class="area-all">
+
+<header class="header-bl green">
+
+  <th:block th:include="client/common/login-header"></th:block>
+
+</header><!-- .header-bl -->
+
+  <!-- パンくずリスト -->
+    <th:block th:include="collaboration/parts/breadcrumb :: breadcrumb"></th:block>
+
+  <div class="alliance__mv" ng-show="!ctrl.confirm">
+    <div class="alliance__mv__inner">
+    <div class="alliance__mv-l">
+      <img src="/images/alliance/ttl_logo_elle.png" alt="" class="alliance__mv-l__pic" />
+      <p class="alliance__mv-l__text">
+        世界で刊行されている女性誌「エル（ELLE）」の<br />
+        ELLEgirlをキャスティング！
+      </p>
+      <p class="alliance__mv-l__text">
+        ファッション感度の高いインフルエンサーを<br />
+        プロモーションにご活用いただけます
+      </p>
+      <p class="alliance__mv__btn pc"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+    </div>
+    <div class="alliance__mv-r">
+    <div class="alliance__mv-r__slider">
+      <div class="alliance__up">
+          <div class="alliance__slider">
+            <a href="/images/alliance/elle_slider_01.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/elle_slider_01.png" alt="" /></a>
+            <a href="/images/alliance/elle_slider_02.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/elle_slider_02.png" alt="" /></a>
+            <a href="/images/alliance/elle_slider_03.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/elle_slider_03.png" alt="" /></a>
+            <a href="/images/alliance/elle_slider_04.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/elle_slider_04.png" alt="" /></a>
+            <a href="/images/alliance/elle_slider_05.png" data-lightbox="alliance-slider" rel="lightbox"><img src="/images/alliance/elle_slider_05.png" alt="" /></a>
+          </div>
+          <p class="alliance__slider__big"><img src="/images/castlist/icon_search_white.png" /></p>
+      </div>
+          <ul class="alliance__thumb">
+            <li class="alliance__thumb__item">
+                <img src="/images/alliance/elle_slider_01.png" alt="" />
+            </li>
+            <li class="alliance__thumb__item">
+                <img src="/images/alliance/elle_slider_02.png" alt="" />
+            </li>
+            <li class="alliance__thumb__item">
+                <img src="/images/alliance/elle_slider_03.png" alt="" />
+            </li>
+            <li class="alliance__thumb__item">
+                <img src="/images/alliance/elle_slider_04.png" alt="" />
+            </li>
+            <li class="alliance__thumb__item">
+                <img src="/images/alliance/elle_slider_05.png" alt="" />
+            </li>
+          </ul>
+    </div>
+        <p class="alliance__mv__btn sp"><a href="javascript:void(0)" ng-click="ctrl.scrollToAnchor('#alliance-contactform')">お問い合わせ</a></p>
+    </div>
+    </div>
+  </div>
+
+<div class="alliance__inner" ng-show="!ctrl.confirm">
+  <div class="alliance__brand">
+    <h2 class="alliance__brand__h2">このようなご要望のある<br class="sp" />企業さまへ</h2>
+    <div class="alliance__brand__contents">
+      <div class="alliance__brand__contents-l">
+        <ul class="alliance__list">
+          <li class="alliance__list__item"><span class="alliance__list__underline">情報感度が高いF1層</span>にリーチしたい</li>
+          <li class="alliance__list__item"><span class="alliance__list__underline">オシャレなインフルエンサー</span>を起用したい</li>
+          <li class="alliance__list__item"><span class="alliance__list__underline">クリエイティブ</span>にこだわりたい</li>
+        </ul>
+      </div>
+      <div class="alliance__brand__contents-r">
+        <img src="/images/alliance/cast-img_elle.png" alt="" class="alliance__brand__pic" />
+      </div>
+    </div>
+    <!-- castlist未設定、リンクなし -->
+    <p class="alliance__brand__more"><a href="#" target="_blank" class="alliance__brand__link">登録キャストをもっと見る</a></p>
+  </div>
+
+  <th:block th:include="collaboration/parts/contact :: contact"></th:block>
+
+</div>
+<div class="alliance__inner2">
+    <th:block th:include="collaboration/parts/form :: form"></th:block>
+</div>
+
+  <!--/* confirm */-->
+  <th:block th:include="collaboration/parts/confirm :: confirm"></th:block>
+
+  <!--/* footer */-->
+  <th:block th:include="contact/parts/footer :: footer"></th:block>
+
+  <!--/* footer bar */-->
+  <th:block th:include="contact/parts/footer_bar :: footer_bar"></th:block>
+
+</div><!-- .area-all -->
+
+<th:block th:include="contact/parts/analytics"></th:block>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

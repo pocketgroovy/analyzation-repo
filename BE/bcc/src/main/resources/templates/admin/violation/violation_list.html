@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='violation'">
+	<body ng-controller='ViolationListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.role='+${auth.adminRole}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<script type="text/ng-template" id="violation_detail_modal">
+				<div class="block">
+					<div class="modal-header">通報詳細</div>
+					<section class="modal-body form">
+						<section>
+							<div>日時</div>
+							<div>{{ctrl.violation.registerDatetime | date:'yyyy/MM/dd'}}</div>
+						</section>
+						<section>
+							<div>プロフィールコード</div>
+							<div>{{ctrl.violation.profileCode}}</div>
+						</section>
+						<section>
+							<div>キャスト名</div>
+							<div>{{ctrl.violation.castName}}</div>
+						</section>
+						<section>
+							<div>クライアント名</div>
+							<div>{{ctrl.violation.clientId}}</div>
+						</section>
+						<section>
+							<div>オファーID</div>
+							<div>{{ctrl.violation.jobId}}</div>
+						</section>
+						<section>
+							<div>本文</div>
+							<div>{{ctrl.violation.violationDetail}}</div>
+						</section>
+					</section>
+					<div class="modal-footer">
+						<a class="btn btn-green" ng-click="ctrl.dismiss()">
+							<span class="add-on entypo-cog icon-l"></span>保存
+						</a>
+					</div>
+				</div>
+			</script>
+			<!-- モーダル END -->
+
+			<header>
+				<span class="entypo-users icon-ll"></span> 通報管理
+			</header>
+
+			<!--クライアント画面メイン -->
+			<div class="block">
+				<form name="myForm" ng-submit="!ctrl.violation.keyword || !myForm.$valid || ctrl.search()">
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td class="narrow block-left" style="width:20%;">
+										<div class="txt18">通報件数</div>
+										<div class="totalcount">{{ctrl.page.totalElements}} <span>件</span></div>
+										<a ng-if="(ctrl.role == 1 || ctrl.role == 2)" href="/admin/api/violationCsv">CSVをDL</a>
+									</td>
+									<td class="narrow" style="width:80%;padding-top:10px;">
+										<div class="txt18">検索</div>
+										<div class="form-inline">
+											<div class="checkbox" style="padding-left:40px;">
+												<label><input type="checkbox" ng-model="ctrl.violation.word" ng-init="ctrl.violation.word=false"/>フリーワード</label>
+											</div>
+											<div class="checkbox">
+												<label><input type="checkbox" ng-model="ctrl.violation.cast" ng-init="ctrl.violation.cast=false"/>キャスト名</label>
+											</div>
+											<div class="checkbox">
+												<label><input type="checkbox" ng-model="ctrl.violation.code" ng-init="ctrl.violation.code=false"/>プロフィールコード</label>
+											</div>
+											<div class="checkbox">
+												<label><input type="checkbox" ng-model="ctrl.violation.token" ng-init="ctrl.violation.token=false"/>オファーID</label>
+											</div>
+
+											<!-- 上記の検索条件を追加するとき下記のhiddenデータを削除 -->
+											<input type="hidden" ng-model="ctrl.violation.cast" ng-init="ctrl.violation.cast=false"/>
+											<input type="hidden" ng-model="ctrl.violation.code" ng-init="ctrl.violation.code=false"/>
+											<input type="hidden" ng-model="ctrl.violation.token" ng-init="ctrl.violation.token=false"/>
+											<!-- ここまで -->
+										</div>
+										<div style="padding-left:40px;">
+											<input class="form-control" type="text" name="srcReceiveOrderId" ng-pattern="ctrl.violation.word==true || ctrl.violation.cast==true || ctrl.violation.code==true || ctrl.violation.token==true ? false : ctrl.hintForId.num" placeholder="{{ctrl.hintForId.place}}" ng-model="ctrl.violation.keyword" style="width:60%;float:left;margin-right:16px;" />
+											<a class="btn btn-pink" type="submit" ng-click="ctrl.search()"  ng-disabled="!ctrl.violation.keyword || !myForm.$valid">検索</a>&nbsp;
+											<a class="btn btn-white" ng-click="ctrl.clear()">クリア</a>
+										</div>
+									</td>
+								</tr>
+							</table><br />
+							<div ng-show="ctrl.search.value">検索項目　：　{{ctrl.search.column}}</div>
+							<div ng-show="ctrl.search.value">検索キーワード　：　{{ctrl.search.value}}</div>
+						</section>
+					</div>
+				</form>
+				<br />
+				<div class="content-erea-all">
+					<table class="table table-striped">
+						<tbody>
+							<tr>
+								<th class="text-left" style="font-weight:bold;">登録日</th>
+								<th class="text-left" style="font-weight:bold;">テキスト</th>
+								<th class="text-left" style="font-weight:bold;">プロフィールコード</th>
+								<th class="text-left" style="font-weight:bold;">オファーID</th>
+								<th class="text-left" style="font-weight:bold;">クライアントID</th>
+								<th class="text-left" style="font-weight:bold;">社名</th>
+								<th class="text-left" style="font-weight:bold;">詳細</th>
+							</tr>
+							<tr ng-repeat="violation in ctrl.page.content" ng-class="ctrl.addActivateValue(violation)">
+								<td>{{violation.registerDatetime | date:'yyyy/MM/dd'}}</td>
+								<td>{{violation.violationDetail}}</td>
+								<td>{{violation.profileCode}}</td>
+								<td>
+									<span ng-if="violation.jobType == 0 &amp;&amp; violation.clientTypeId == 1">JB{{violation.jobId | zeropad:10}}</span>
+									<span ng-if="violation.jobType == 1 &amp;&amp; violation.clientTypeId == 1">OF{{violation.jobId | zeropad:10}}</span>
+									<span ng-if="violation.jobType == 0 &amp;&amp; violation.clientTypeId == 3">PJ{{violation.jobId | zeropad:10}}</span>
+									<span ng-if="violation.jobType == 1 &amp;&amp; violation.clientTypeId == 3">PO{{violation.jobId | zeropad:10}}</span>
+									<span ng-if="violation.jobType == 0 &amp;&amp; violation.clientTypeId == 8">AJ{{violation.jobId | zeropad:10}}</span>
+									<span ng-if="violation.jobType == 1 &amp;&amp; violation.clientTypeId == 8">AO{{violation.jobId | zeropad:10}}</span>
+								</td>
+								<td>CC{{violation.clientId | zeropad:10}}</td>
+								<td>{{violation.clientName}}</td>
+								<td><div ng-click="ctrl.openDetailModal(violation)" class="btn-detail">詳細</div></td>
+							</tr>
+						</tbody>
+					</table>
+					<div class="tac">
+						<pagination total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;" max-size="5"></pagination>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

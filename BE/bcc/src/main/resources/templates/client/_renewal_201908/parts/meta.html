@@ -1,0 +1,28 @@
+<th:block th:fragment="meta">
+<!--title-->
+<title th:if="${titleValue}" th:text="${titleValue}"/>
+<title th:unless="${titleValue}">モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING</title>
+<!--メタディスクリプション-->
+<meta name="Description" th:if="${discriptionCommonValue}" th:content="${discriptionCommonValue}" />
+<meta name="Description" th:unless="${discriptionCommonValue}" content="モデル、タレント、芸能人、講演会講師のキャスティングならCLOUDCASTING　14,500人超のキャストへ仕事依頼や出演依頼が無料で行えます。講演会講師、フリーモデル、インフルエンサー、専門家など、さまざまな分野の才能を持つキャストが登録しています。" />
+<!--キーワード-->
+<meta name="Keywords" th:if="${Keyword}" th:content="${Keyword}" />
+<meta name="Keywords" th:unless="${Keyword}" content="モデル,タレント,芸能人,キャスティング,出演依頼,仕事依頼,講師,講演会" />
+<!--OGPtag-->
+<meta property="og:url" th:if="${url}" th:content="${url}" />
+<meta property="og:url" th:unless="${url}" content="https://cloudcasting.jp/" />
+<meta property="og:title" th:if="${ogTitle}" th:content="${ogTitle}" />
+<meta property="og:title" th:unless="${ogTitle}" content="モデル、インフルエンサー、タレント、芸能人、講演会講師のキャスティング、出演・仕事依頼ならCLOUDCASTING" />
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="ja_JP" />
+<meta property="og:image" th:unless="${ogImage}" content="https://cloudcasting.jp/images/ogp_cc.png" />
+<meta property="og:image" th:if="${ogImage}" th:content="${ogImage}"  />
+<meta property="og:site_name" content="CLOUDCASTING" />
+<meta property="fb:app_id" content="1730180843936498" />
+<meta property="og:description" th:if="${ogDescription}" th:content="${ogDescription}" />
+<meta property="og:description" th:unless="${ogDescription}" content="モデル、タレント、芸能人、講演会講師のキャスティングならCLOUDCASTING　14,500人超のキャストへ仕事依頼や出演依頼が無料で行えます。講演会講師、フリーモデル、インフルエンサー、専門家など、さまざまな分野の才能を持つキャストが登録しています。" />
+<!--URLの正規化-->
+<link rel="canonical" th:if="${url}" th:href="${url}" />
+<link rel="shortcut icon" th:unless="${favicon}" type="image/x-icon" href="/images/favicon.ico" />
+<link rel="shortcut icon" th:if="${favicon}" type="image/x-icon" th:href="'/uploaded/alliance/' + ${allianceId} + '/' + ${favicon}" />
+</th:block>

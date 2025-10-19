@@ -1,0 +1,157 @@
+@charset "utf-8";
+
+@import url(https://fonts.googleapis.com/earlyaccess/notosansjp.css);
+
+/* https://cloudcasting.jp/client/cast/search
+   https://cloudcasting.jp/client/cast/skill_list?word= */
+
+.search-header {
+  background-color: #f6f6f9; }
+
+.search-skillgrid {
+  position: relative; }
+  .search-skillgrid img {
+    max-width: 100%; }
+  .search-skillgrid__list {
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 0 0.6rem;
+    display: flex;
+    flex-wrap: wrap; }
+    .search-skillgrid__list__item {
+      margin: 0 0.75rem 1.5rem;
+      width: 240px;
+      background-color: #fff;
+      border-bottom: 1px solid #eff2f2;
+      border-right: 1px solid #eff2f2;
+      border-left: 1px solid #eff2f2; }
+      .search-skillgrid__list__item.select {
+        border: 2px solid #56b8b8; }
+  .search-skillgrid__img {
+    height: 186px;
+    line-height: 0;
+    display: block; }
+    .search-skillgrid__img__thumb {
+      position: relative; }
+      .search-skillgrid__img__production_logo {
+        position: absolute;
+        width: 42px;
+        height: 42px;
+        right: 0;
+        bottom: 0;
+        margin: 4px;
+        background-position: center top;
+        background-size: cover;
+        border-radius: 50%; }
+  .search-skillgrid__text {
+    height: calc(100% - 186px);
+    padding: 1rem 1rem 56px;
+    position: relative; }
+  .search-skillgrid__head {
+    display: flex;
+    justify-content: space-between; }
+  .search-skillgrid__name {
+    width: calc(100% - 20px - 1rem); }
+    .search-skillgrid__name__name {
+      color: #333340;
+      font-size: 1rem; }
+  .search-skillgrid__label {
+    width: 100%;
+    margin-top: 10px; }
+    .search-skillgrid__label a {
+      padding: 4px 8px;
+      background-color: #afb7bf;
+      border-radius: 2px;
+      color: #fff;
+      font-size: 12px;
+      line-height: 1; }
+  .search-skillgrid__checkbox {
+    width: 20px;
+    margin-left: 1rem; }
+    .search-skillgrid__checkbox label {
+      width: 20px;
+      height: 20px;
+      background: url("/images/client/icon_radio03.png") no-repeat center;
+      display: inline-block;
+      position: relative; }
+      .search-skillgrid__checkbox label:hover {
+        background: url("/images/client/icon_radio03_hover.png") no-repeat center; }
+    .search-skillgrid__checkbox input {
+      display: none; }
+      .search-skillgrid__checkbox input:checked + label {
+        background: url("/images/client/icon_radio04.png") no-repeat center; }
+  .search-skillgrid__priceai {
+    padding-top: 1.8rem;
+    color: #858b94; }
+    .search-skillgrid__priceai__h {
+      margin-bottom: 0.8rem;
+      color: #48485a;
+      font-size: 0.875rem;
+      font-weight: bold;
+      line-height: 1; }
+    .search-skillgrid__priceai__text {
+      color: #858b94;
+      font-size: .75rem; }
+    .search-skillgrid__priceai__price {
+      margin-top: .875rem;
+      color: #48485a;
+      font-size: .75rem;
+      font-weight: bold;
+      line-height: 1; }
+  .search-skillgrid__btn {
+    width: 100%;
+    height: 40px;
+    padding: 0 1rem;
+    border-top: 1px dotted #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    position: absolute;
+    bottom: 0; left: 0; right: 0; }
+    .search-skillgrid__btn__fav {
+      /*width: 48%;*/
+      padding-left: 1rem;
+      background: url("/images/client/search/icon_fav_green.png") no-repeat left center/10px auto;
+      color: #56b8b8; }
+      .search-skillgrid__btn__fav:hover {
+        color: #56b8b8;
+        text-decoration: underline; }
+    .search-skillgrid__btn__offer {
+      /*width: 48%;*/
+      padding-left: 1rem;
+      background: url("/images/client/icon_handshake_green.png") no-repeat left center/12px auto;
+      color: #56b8b8; }
+      .search-skillgrid__btn__offer:hover {
+        color: #56b8b8;
+        text-decoration: underline; }
+
+@media screen and (min-width: 769px) {
+  .sp {display: none !important; }
+
+}
+
+@media screen and (max-width: 768px) {
+  .pc {display: none !important; }
+
+  .search-skillgrid__list {
+    padding: 1rem 0.25rem; }
+    .search-skillgrid__list__item {
+      width: calc(50% - .5rem);
+      margin: 0 0.25rem 0.5rem;
+      display: flex;
+      flex-direction: column; }
+  .search-skillgrid__text {
+    padding-bottom: 90px;
+    flex-grow: 1; }
+  .search-skillgrid__btn {
+    height: 74px;
+    flex-wrap: wrap; }
+    .search-skillgrid__btn__fav {
+      width: 100%; }
+    .search-skillgrid__btn__offer {
+      width: 100%; }
+  .search-skillgrid__img {
+    height: 136px; }
+
+}

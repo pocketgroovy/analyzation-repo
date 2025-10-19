@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='offer',pagenamejp='オファー管理',pagenameen='OFFER'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>募集オファー作成｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/offer-regist.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- controller -->
+		<script th:src="@{/js/enterprise/controller/offer/offer-recruit-step2-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- service -->
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/job-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/settlement-order-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resource -->
+		<script th:src="@{/js/enterprise/resource/job-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/admin/resource/offer-type-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/hour-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/min-value-short.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/appearance-fee-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/information-place-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/help-message.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-type.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/consumption-tax-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- filter -->
+		<script th:src="@{/js/common/filter/nl2br.js}"></script>
+		<script src="../../../static/js/enterprise/controller/offer/offer-add-fee-controller.js"></script>
+	</head>
+	<body ng-controller="OfferRecruitStep2Controller as ctrl" th:attr="ng-init='ctrl.init('+${client}+','+${job}+','+${typeId}+');'">
+		<div class="area-all">
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+			<div class="area-main">
+				<div class="prt-aboutofferhead">
+					<p class="prt-aboutofferhead__text">
+						△ CAUTION<br />
+						画面から作成したオファーは「貴社で登録したキャストのみに公開」され、その他のキャストには公開されることはありません。<br />
+						登録したキャスト以外へオファーを行う場合は、通常のCLOUDCASTING（<a href="#" class="link" target="_blank">https://cloudcasting.jp</a>）からアカウント登録・オファーを作成してください。
+					</p>
+				</div><!-- .prt-aboutofferhead -->
+
+				<ul class="prt-offerflow">
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num prt-offerflow__num__num--current">1</p></div>
+						<p class="prt-offerflow__text">基本情報の設定</p>
+					</li>
+					<li class="prt-offerflow__item prt-offerflow__item--current">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">2</p></div>
+						<p class="prt-offerflow__text">日程・<br />エントリー要項の設定</p>
+					</li>
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">3</p></div>
+						<p class="prt-offerflow__text">原稿の作成</p>
+					</li>
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">4</p></div>
+						<p class="prt-offerflow__text">プレビュー</p>
+					</li>
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">5</p></div>
+						<p class="prt-offerflow__text">事務局中継</p>
+					</li>
+				</ul><!-- .prt-offerflow -->
+
+				<div class="prt-flexbox prt-flexbox--spacebetween prt-flexbox--mb3rem">
+					<div class="prt-flexbox__col"><p ng-show="step2Form.$invalid">入力内容を確認してください。</p></div>
+				</div><!-- .prt-flexbox -->
+
+				<form class="area-form" name="step2Form">
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">
+							稼働日について
+							<span class="prt-formbox__hcaption">撮影日や投稿日など、依頼する仕事の納品日を入力します。</span>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">開始日<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlistflexbox prt-formlistflexbox--aligncenter">
+										<div class="prt-formlistflexbox__item">
+											<div class="prt-setcalendar">
+												<label for="calendar">
+													<input 
+														name="workStartDate" 
+														type="text"
+														class="" 
+														datepicker-popup="yyyy/MM/dd" 
+														is-open="ctrl.workStartDateOpen" 
+														ng-model="ctrl.workStartDate"
+														ng-required="true" 
+														ng-change="ctrl.workDateAutoInput()" 
+														min-date="ctrl.workStartMinDate" 
+														max-date="ctrl.workStartMaxDate" 
+														valid-date="" />
+													<button type="button" class="" ng-click="ctrl.datePicker($event, 'workStartDateOpen')">
+														<i class="glyphicon glyphicon-calendar"></i>
+													</button>
+												</label>
+											</div><!-- .prt-setcalendar -->
+										</div>
+										<div class="prt-formlistflexbox__item">
+											<div class="prt-settimespulldown">
+												<label for="workStartTimeHour">
+													<select 
+														id="workStartTimeHour" 
+														name="workStartTimeHour" 
+														class="" 
+														ng-model="ctrl.workStartTimeHour" 
+														ng-options="key as value for (key, value) in ctrl.hour" 
+														ng-init="ctrl.workStartTimeHour" 
+														ng-required="true">
+													</select>
+												</label>
+												<span class="">：</span>
+												<label for="workStartTimeMin" class="">
+													<select 
+														id="workStartTimeMin" 
+														name="workStartTimeMin" 
+														class="" 
+														ng-model="ctrl.workStartTimeMin" 
+														ng-options="key as value for (key, value) in ctrl.min" 
+														ng-init="ctrl.workStartTimeMin" 
+														ng-required="true">
+													</select>
+												</label>
+												<span class="prt-formlistflexbox__alert" ng-show="step2Form.workStartDate.$touched &amp;&amp; step2Form.workStartDate.$error.required">開始日は必須項目です。</span><span class="prt-formlistflexbox__alert" ng-show="step2Form.workStartDate.$touched &amp;&amp; step2Form.workStartDate.$error.required">開始日は必須項目です。</span>
+											</div><!-- .prt-settimespulldown -->
+										</div>
+									</div><!-- .prt-formlistflexbox -->
+									<span class="prt-formlistflexbox__alert" ng-show="(ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate)">著作物利用期間の開始日より後の日付は入力できません</span>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">終了日<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlistflexbox">
+										<div class="prt-formlistflexbox__item">
+											<div class="prt-setcalendar">
+												<label for="calendar2" class="">
+													<input 
+														name="workEndDate" 
+														type="text" 
+														class="" 
+														datepicker-popup="yyyy/MM/dd" 
+														is-open="ctrl.workEndDateOpen" 
+														ng-model="ctrl.workEndDate" 
+														ng-required="true" 
+														ng-change="ctrl.workDateAutoInput()"
+														min-date="ctrl.workEndMinDate" 
+														max-date="ctrl.workEndMaxDate" 
+														valid-date="" />
+													<button type="button" class="" ng-click="ctrl.datePicker($event, 'workEndDateOpen')">
+														<i class="glyphicon glyphicon-calendar"></i>
+													</button>
+												</label>
+											</div><!-- .prt-setcalendar -->
+										</div>
+										<div class="prt-formlistflexbox__item">
+											<div class="prt-settimespulldown">
+												<label for="hour2" class="">
+													<select 
+														ng-model="ctrl.workEndTimeHour" 
+														class="" 
+														name="workEndTimeHour" 
+														ng-options="key as value for (key, value) in ctrl.hour" 
+														ng-required="true" 
+														ng-init="ctrl.workEndTimeHour">
+													</select>
+												</label>
+												<span class="">：</span>
+												<label for="minute2" class="">
+													<select 
+														ng-model="ctrl.workEndTimeMin" 
+														class="" 
+														name="workEndTimeMin" 
+														ng-options="key as value for (key, value) in ctrl.min" 
+														ng-required="true" 
+														ng-init="ctrl.workEndTimeMin">
+													</select>
+												</label>
+												<span class="prt-formlistflexbox__alert" ng-show="step2Form.workEndDate.$touched &amp;&amp; step2Form.workEndDate.$error.required">終了日は必須項目です。</span>
+											</div><!-- .prt-settimespulldown -->
+										</div>
+									</div><!-- .prt-formlistflexbox -->
+									<p class="prt-formlist__td__text">開始日から終了日は1ヶ月以内で設定してください。</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">集合時間<span ng-if="ctrl.offerFieldRequire.concentratingTime" class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlistflexbox">
+										<div class="prt-formlistflexbox__item">
+											<div class="prt-setcalendar">
+												<label for="calendar" class="">
+													<input 
+														name="workMeetingDate" 
+														type="text" 
+														class="" 
+														datepicker-popup="yyyy/MM/dd" 
+														is-open="ctrl.workMeetingDateOpen" 
+														ng-model="ctrl.workMeetingDate"
+														ng-required="ctrl.offerFieldRequire.concentratingTime"
+														min-date="ctrl.nowDate" 
+														valid-date="" />
+													<button type="button" class="" ng-click="ctrl.datePicker($event, 'workMeetingDateOpen')">
+														<i class="glyphicon glyphicon-calendar"></i>
+													</button>
+												</label>
+											</div><!-- .prt-setcalendar -->
+										</div>
+										<div class="prt-formlistflexbox__item">
+											<div class="prt-settimespulldown">
+												<label for="workMeetingTimeHour" class="">
+													<select 
+														id="workMeetingTimeHour" 
+														name="workMeetingTimeHour" 
+														class="" 
+														ng-model="ctrl.workMeetingTimeHour" 
+														ng-options="key as value for (key, value) in ctrl.hour" 
+														ng-init="ctrl.workMeetingTimeHour" 
+														ng-required="(ctrl.job.offerType == 1 || ctrl.job.offerType == 5 || ctrl.job.offerType == 7)">
+													</select>
+												</label>
+												<span class="">：</span>
+												<label for="workMeetingTimeMin" class="">
+													<select 
+														id="workMeetingTimeMin" 
+														name="workMeetingTimeMin" 
+														class="" 
+														ng-model="ctrl.workMeetingTimeMin" 
+														ng-options="key as value for (key, value) in ctrl.min" 
+														ng-init="ctrl.workMeetingTimeMin" 
+														ng-required="(ctrl.job.offerType == 1 || ctrl.job.offerType == 5 || ctrl.job.offerType == 7)">
+													</select>
+												</label>
+												<span class="prt-formlistflexbox__alert" ng-show="step2Form.workMeetingDate.$touched &amp;&amp; step2Form.workMeetingDate.$error.required">集合時間は必須項目です。</span>
+											</div><!-- .prt-settimespulldown -->
+										</div>
+									</div><!-- .prt-formlistflexbox -->
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">稼働日に関する補足<span ng-if="ctrl.offerFieldRequire.workingdayNote" class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<textarea
+												name="workDetails" 
+												cols="30"
+												rows="10"
+												placeholder="※稼働日調整などの可能性がある場合は、こちらに補足を記載ください。"
+												ng-model="ctrl.job.workDetails"
+												ng-required="ctrl.offerFieldRequire.workingdayNote"
+												th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).WORK_DETAILS_MAX_LENGTH}" >
+											</textarea>
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">300</span>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">悪天候の場合<span class="prt-formlist__required" ng-if="ctrl.job.offerType == 1 || ctrl.job.offerType == 5 || ctrl.job.offerType == 7">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input 
+												id="operation0"
+												name="weatherCondition"
+												type="radio" 
+												value="1"
+												ng-model="ctrl.job.weatherCondition"
+												ng-checked="ctrl.job.weatherCondition == 1"
+												ng-required="(ctrl.job.offerType == 1 || ctrl.job.offerType == 5 || ctrl.job.offerType == 7)" />
+											<label for="operation0">雨天決行</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input 
+												id="operation1"
+												name="weatherCondition"
+												type="radio"  
+												value="2"
+												ng-model="ctrl.job.weatherCondition"
+												ng-checked="ctrl.job.weatherCondition == 2"
+												ng-required="(ctrl.job.offerType == 1 || ctrl.job.offerType == 5 || ctrl.job.offerType == 7)" />
+											<label for="operation1">雨天調整</label>
+										</div>
+									</div><!-- .prt-formradios -->
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.weatherCondition == 2">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">悪天候の場合について</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input
+												name="inBadCondition"
+												type="text" 
+												style="outline: none;"
+												placeholder="例） 雨天の場合は屋内撮影となる予定です。" 
+												ng-model="ctrl.job.inBadCondition"
+												maxlength="300" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">300</span>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">
+							場所について
+							<span class="prt-formbox__hcaption">撮影スタジオなど、実働が伴う場合の出演場所を入力します。<br />SNS投稿や配信など場所を問わない場合は、全国を選択ください</span>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">都道府県<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<ul class="prt-formcheckboxs prt-formcheckboxs--4col">
+										<li class="prt-formcheckboxs__item"><input type="checkbox" name="" id="prefecture0" ng-model="ctrl.job.workPrefectureId0" ng-change="ctrl.prefectureSelectAll(ctrl.job.workPrefectureId0)" /><label for="prefecture0">全国</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture1' ng-model="ctrl.job.workPrefectureId1" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture1'>北海道</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture2' ng-model="ctrl.job.workPrefectureId2" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture2'>青森県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture3' ng-model="ctrl.job.workPrefectureId3" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture3'>岩手県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture4' ng-model="ctrl.job.workPrefectureId4" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture4'>宮城県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture5' ng-model="ctrl.job.workPrefectureId5" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture5'>秋田県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture6' ng-model="ctrl.job.workPrefectureId6" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture6'>山形県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture7' ng-model="ctrl.job.workPrefectureId7" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture7'>福島県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture8' ng-model="ctrl.job.workPrefectureId8" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture8'>茨城県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture9' ng-model="ctrl.job.workPrefectureId9" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture9'>栃木県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture10' ng-model="ctrl.job.workPrefectureId10" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture10'>群馬県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture11' ng-model="ctrl.job.workPrefectureId11" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture11'>埼玉県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture12' ng-model="ctrl.job.workPrefectureId12" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture12'>千葉県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture13' ng-model="ctrl.job.workPrefectureId13" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture13'>東京都</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture14' ng-model="ctrl.job.workPrefectureId14" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture14'>神奈川県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture15' ng-model="ctrl.job.workPrefectureId15" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture15'>新潟県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture16' ng-model="ctrl.job.workPrefectureId16" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture16'>富山県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture17' ng-model="ctrl.job.workPrefectureId17" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture17'>石川県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture18' ng-model="ctrl.job.workPrefectureId18" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture18'>福井県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture19' ng-model="ctrl.job.workPrefectureId19" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture19'>山梨県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture20' ng-model="ctrl.job.workPrefectureId20" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture20'>長野県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture21' ng-model="ctrl.job.workPrefectureId21" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture21'>岐阜県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture22' ng-model="ctrl.job.workPrefectureId22" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture22'>静岡県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture23' ng-model="ctrl.job.workPrefectureId23" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture23'>愛知県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture24' ng-model="ctrl.job.workPrefectureId24" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture24'>三重県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture25' ng-model="ctrl.job.workPrefectureId25" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture25'>滋賀県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture26' ng-model="ctrl.job.workPrefectureId26" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture26'>京都府</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture27' ng-model="ctrl.job.workPrefectureId27" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture27'>大阪府</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture28' ng-model="ctrl.job.workPrefectureId28" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture28'>兵庫県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture29' ng-model="ctrl.job.workPrefectureId29" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture29'>奈良県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture30' ng-model="ctrl.job.workPrefectureId30" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture30'>和歌山県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture31' ng-model="ctrl.job.workPrefectureId31" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture31'>鳥取県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture32' ng-model="ctrl.job.workPrefectureId32" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture32'>島根県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture33' ng-model="ctrl.job.workPrefectureId33" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture33'>岡山県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture34' ng-model="ctrl.job.workPrefectureId34" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture34'>広島県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture35' ng-model="ctrl.job.workPrefectureId35" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture35'>山口県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture36' ng-model="ctrl.job.workPrefectureId36" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture36'>徳島県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture37' ng-model="ctrl.job.workPrefectureId37" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture37'>香川県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture38' ng-model="ctrl.job.workPrefectureId38" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture38'>愛媛県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture39' ng-model="ctrl.job.workPrefectureId39" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture39'>高知県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture40' ng-model="ctrl.job.workPrefectureId40" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture40'>福岡県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture41' ng-model="ctrl.job.workPrefectureId41" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture41'>佐賀県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture42' ng-model="ctrl.job.workPrefectureId42" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture42'>長崎県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture43' ng-model="ctrl.job.workPrefectureId43" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture43'>熊本県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture44' ng-model="ctrl.job.workPrefectureId44" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture44'>大分県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture45' ng-model="ctrl.job.workPrefectureId45" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture45'>宮崎県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture46' ng-model="ctrl.job.workPrefectureId46" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture46'>鹿児島県</label></li>
+										<li class="prt-formcheckboxs__item"><input type='checkbox' name="" id='prefecture47' ng-model="ctrl.job.workPrefectureId47" ng-change="ctrl.prefectureSelect()" ng-required="ctrl.hasSelectedPrefecture()" /><label for='prefecture47'>沖縄県</label></li>
+									</ul>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">場所・施設名<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.placeName">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input
+												name="workPlace"
+												type="text" 
+												style="outline: none;"
+												ng-model="ctrl.job.workPlace"
+												ng-required="ctrl.offerFieldRequire.placeName"
+												placeholder="例） スタジオCC"
+												th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).PLACE_MAX_LENGTH}" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<span class="prt-formlistflexbox__alert" ng-show="step2Form.workPlace.$touched &amp;&amp; step2Form.workPlace.$error.required">場所・施設名は必須項目です。</span>
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">100</span>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">住所<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.address">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input
+												name="workAddress" 
+												type="text" 
+												placeholder="例） 東京都目黒区下目黒1-2-18"
+												ng-model="ctrl.job.workAddress"
+												ng-required="ctrl.offerFieldRequire.address"
+												maxlength="80" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">80</span>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox" ng-init="ctrl.openPreparation = (ctrl.job.offerType == 3)">
+						<h2 class="prt-formbox__h">
+							準備物について
+							<span class="prt-formbox__hcaption">衣装やヘアメイクなど、準備物に関する情報を入力します。</span>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">依頼主で用意するもの<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.preparedByClient">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<ul class="prt-formcheckboxs prt-formcheckboxs--default">
+										<li class="prt-formcheckboxs__item"><input type="checkbox" name="clientPreparation" id="preparation0" ng-model="ctrl.job.clientPreparation[1]" ng-click="ctrl.changePreparation(1)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for="preparation0">なし</label></li>
+										<li class="prt-formcheckboxs__item"><input type="checkbox" name="clientPreparation" id="preparation1" ng-model="ctrl.job.clientPreparation[2]" ng-click="ctrl.changePreparation(2)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation1'>衣装</label></li>
+										<li class="prt-formcheckboxs__item"><input type="checkbox" name="clientPreparation" id="preparation2" ng-model="ctrl.job.clientPreparation[3]" ng-click="ctrl.changePreparation(3)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation2'>ヘアメイク</label></li>
+										<li class="prt-formcheckboxs__item"><input type="checkbox" name="clientPreparation" id="preparation3" ng-model="ctrl.job.clientPreparation[4]" ng-click="ctrl.changePreparation(4)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation3'>昼食</label></li>
+										<li class="prt-formcheckboxs__item"><input type="checkbox" name="clientPreparation" id="preparation4" ng-model="ctrl.job.clientPreparation[5]" ng-click="ctrl.changePreparation(5)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation4'>宿泊施設</label></li>
+										<li class="prt-formcheckboxs__item"><input type="checkbox" name="clientPreparation" id="preparation5" ng-model="ctrl.job.clientPreparation[6]" ng-click="ctrl.changePreparation(6)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation5'>機材</label></li>
+										<li class="prt-formcheckboxs__item"><input type="checkbox" name="clientPreparation" id="preparation6" ng-model="ctrl.job.clientPreparation[7]" ng-click="ctrl.changePreparation(7)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation6'>PA エンジニア</label></li>
+										<li class="prt-formcheckboxs__item"><input type="checkbox" name="clientPreparation" id="preparation7" ng-model="ctrl.job.clientPreparation[8]" ng-click="ctrl.changePreparation(8)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation7'>マイク</label></li>
+										<li class="prt-formcheckboxs__item"><input type="checkbox" name="clientPreparation" id="preparation8" ng-model="ctrl.job.clientPreparation[0]" ng-click="ctrl.changePreparation(0)" ng-required="ctrl.clientPreparationRequired() && ctrl.offerFieldRequire.preparedByClient" /><label for='preparation8'>その他</label></li>
+									</ul><!-- .prt-formcheckboxs -->
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.clientPreparation[0]">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">依頼主で用意するもの（その他）</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<textarea
+												name="clientPreparationDetail" 
+												cols="30"
+												rows="10"
+												placeholder="例） 撮影用の小物は当社スタイリストにて用意をいたします。"
+												ng-model="ctrl.job.clientPreparationDetail"
+												maxlength="300" >
+											</textarea>
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">300</span>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">ご用意いただきたいもの<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.prepareByCast">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input 
+												type="radio"
+												id="bringing0"
+												name="castPreparation"
+												value="1"
+												ng-model="ctrl.job.castPreparation"
+												ng-checked="ctrl.job.castPreparation == 1"
+												ng-required="ctrl.offerFieldRequire.prepareByCast" />
+											<label for="bringing0">あり</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input 
+												type="radio"
+												id="bringing1"
+												name="castPreparation"
+												value="0"
+												ng-model="ctrl.job.castPreparation"
+												ng-checked="ctrl.job.castPreparation == 0"
+												ng-required="ctrl.offerFieldRequire.prepareByCast" />
+											<label for="bringing1">なし</label>
+										</div>
+									</div><!-- .prt-formradios -->
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.castPreparation == 1">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">持ち物について</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<textarea
+												name="castPreparationDetail" 
+												type="text"
+												maxlength="300"
+												placeholder="例） 衣装はご自身の私服でお願いします。&#13;&#10;　　明るめの衣装が望ましいです。清潔感がある衣装でお願いします。&#13;&#10;　　キャラクターやブランドロゴが大きく入った服装はNGです。&#13;&#10;  "
+												ng-model="ctrl.job.castPreparationDetail">
+											</textarea>
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">300</span>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">
+							SNSについて
+							<span class="prt-formbox__hcaption">URLや#タグなど、SNS投稿に関する情報を入力します。</span>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item" ng-style="{'border-bottom': ctrl.job.snsUsage == 2 ? '1px solid #d0dadb' : ''}">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">SNSへの投稿<span class="prt-formlist__required" ng-if="ctrl.job.offerType == 2 || ctrl.job.offerType == 4">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input type="radio" id="contribution1" name="snsUsage" value="1" ng-model="ctrl.job.snsUsage" ng-checked="ctrl.job.snsUsage == 1" ng-required="ctrl.job.offerType == 2 || ctrl.job.offerType == 4" /> <label for="contribution1" name="contribution"> あり</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="contribution0" name="snsUsage" value="0" ng-model="ctrl.job.snsUsage" ng-checked="ctrl.job.snsUsage == 0" ng-required="ctrl.job.offerType == 2 || ctrl.job.offerType == 4" /> <label for="contribution0" name="contribution"> 任意</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="contribution2" name="snsUsage" value="2" ng-model="ctrl.job.snsUsage" ng-checked="ctrl.job.snsUsage == 2" ng-required="ctrl.job.offerType == 2 || ctrl.job.offerType == 4" /> <label for="contribution2" name="contribution"> なし</label>
+										</div>
+									</div><!-- .prt-formradios -->
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.snsUsage == 1">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">投稿回数<span ng-if="ctrl.job.snsUsage == 1" class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<label for="snscount" class="prt-searchresultpulldown">
+										<select id="snscount" type="text" name="snsPostCount" placeholder="投稿回数" ng-model="ctrl.job.snsPostCount">
+											<option value="">-- 選択してください --</option>
+											<option value="1" ng-selected="ctrl.job.snsPostCount == 1">1</option>
+											<option value="2" ng-selected="ctrl.job.snsPostCount == 2">2</option>
+											<option value="3" ng-selected="ctrl.job.snsPostCount == 3">3</option>
+											<option value="4" ng-selected="ctrl.job.snsPostCount == 4">4</option>
+											<option value="5" ng-selected="ctrl.job.snsPostCount == 5">5</option>
+											<option value="6" ng-selected="ctrl.job.snsPostCount == 6">6</option>
+											<option value="7" ng-selected="ctrl.job.snsPostCount == 7">7</option>
+											<option value="8" ng-selected="ctrl.job.snsPostCount == 8">8</option>
+											<option value="9" ng-selected="ctrl.job.snsPostCount == 9">9</option>
+											<option value="10" ng-selected="ctrl.job.snsPostCount == 10">10</option>
+										</select>
+									</label><!-- .prt-searchpulldown -->
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-show="ctrl.job.snsUsage == 1 || ctrl.job.snsUsage == 0">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">投稿時必須項目</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input 
+												type="radio" 
+												id="snsUsageOn"
+												name="snsPostCondition"
+												value="1"
+												ng-model="ctrl.job.snsPostCondition"
+												ng-checked="ctrl.job.snsPostCondition == 1" />
+											<label for="snsUsageOn">あり</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input 
+												type="radio"
+												id="snsUsageOff" 
+												name="snsPostCondition"
+												value="0"
+												ng-model="ctrl.job.snsPostCondition"
+												ng-checked="ctrl.job.snsPostCondition == 0" />
+											<label for="snsUsageOff">なし</label>
+										</div>
+									</div><!-- .prt-formradios -->
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.snsPostCondition == 1 && ctrl.job.snsUsage != 2">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">ハッシュタグ</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext" style="color: #333;">
+											<input
+												name="snsUrl"
+												type="text" 
+												placeholder="#タグの指定"
+												ng-model="ctrl.job.snsUrl"
+												maxlength="100" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">100</span>
+										</div>
+									</div>
+									<div class="prt-formlist__td__row" style="font-size: 12px; line-height: 18px; color: #333;">
+										<div class="sns-notice-tag">令和5年10月よりステルスマーケティングは景品表示法となる制度が開始されました。金銭や物品・サービスを提供しSNSでの投稿を依頼する場合、</br>
+											「#PR」または「提供元の明示」などを記載、一般消費者にとって事業者の表示であることが社会通念上明らかにする必要があります。</br>
+											<div style="display: flex; flex-direction: row; flex-wrap: wrap;">
+												<span>参考：</span>
+												<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/stealth_marketing/"
+													class="sns-notice-tag-link" style="display: flex;" target="_blank">
+													<div>
+														<span style="color: #06ade0;">消費者庁からの告示</span>
+														<img class="icon_target_blank" src="/images/client/target_blank.png" style="vertical-align: baseline; width: 14px; height: 12px;">
+													</div>
+												</a>
+												<span class="pc">　/　</span>
+												<a href="https://www.caa.go.jp/policies/policy/representation/fair_labeling/assets/representation_cms216_200901_01.pdf"
+													class="sns-notice-tag-link" style="display: flex;" target="_blank">
+													<div>
+														<span style="color: #06ade0;">事例で分かるステルスマーケティング告示ガイドブック</span>
+														<img class="icon_target_blank" src="/images/client/target_blank.png" style="vertical-align: baseline; width: 14px; height: 12px;">
+													</div>
+												</a>
+											</div>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.snsPostCondition == 1 && ctrl.job.snsUsage != 2" style="display: none;">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">必須文言 / URLなど</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__inputtext">
+										<textarea
+											name="snsPostConditionDetail"
+											type="text"
+											cols="30"
+											rows="10"
+											ng-model="ctrl.job.snsPostConditionDetail"
+											maxlength="100"
+											placeholder="例） SNS投稿の際には必ず「〇〇〇〇」と記載ください。&#13;&#10;　　商品名がわかる画角での撮影をお願いします。" >
+										</textarea>
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">100</span>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-show="ctrl.job.snsUsage == 1 || ctrl.job.snsUsage == 0">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">投稿前の事前チェック</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input
+													type="radio"
+													id="snsCheckOptionBeforePostingOn"
+													name="snsCheckOptionBeforePosting"
+													value="1"
+													ng-model="ctrl.job.snsCheckOptionBeforePosting"
+													ng-checked="ctrl.job.snsCheckOptionBeforePosting == 1" />
+											<label for="snsCheckOptionBeforePostingOn">あり</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input
+													type="radio"
+													id="snsCheckOptionBeforePostingOff"
+													name="snsCheckOptionBeforePosting"
+													value="0"
+													ng-model="ctrl.job.snsCheckOptionBeforePosting"
+													ng-checked="ctrl.job.snsCheckOptionBeforePosting == 0" />
+											<label for="snsCheckOptionBeforePostingOff">なし</label>
+										</div>
+									</div><!-- .prt-formradios -->
+								</div>
+							</li>
+							<!-- <li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">投稿前の事前チェック</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input 
+												type="radio" 
+												id="snsCheckOptionBeforePostingOn"
+												name="snsCheckOptionBeforePosting"
+												value="1"
+												ng-model="ctrl.job.snsCheckOptionBeforePosting"
+												ng-checked="ctrl.job.snsCheckOptionBeforePosting" />
+											<label for="snsCheckOptionBeforePostingOn">あり</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input 
+												type="radio"
+												id="snsCheckOptionBeforePostingOff" 
+												name="snsCheckOptionBeforePosting"
+												value="0"
+												ng-model="ctrl.job.snsCheckOptionBeforePosting"
+												ng-checked="!ctrl.job.snsCheckOptionBeforePosting" />
+											<label for="snsCheckOptionBeforePostingOff">なし</label>
+										</div>
+									</div>
+									<div class="after-offer">
+										<p class="after-offer_item"><span>•</span>あり：オファー後、キャストが投稿する前に投稿内容を確認する事ができます。</p>
+										<p class="after-offer_item"><span>•</span>なし：オファー後、キャストの投稿内容を確認せず、自由に投稿していただきます。</p>
+									</div>
+								</div>
+							</li> -->
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">
+							著作物の利用期間について
+							<span class="prt-formbox__hcaption">撮影した写真や記事など、著作物の利用期間を入力します。</span>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">著作物の利用<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input 
+												type="radio" 
+												name="copyrightedMatterialLimit"
+												id="copyrightedMatterialLimitOn"
+												value="1"
+												ng-model="ctrl.job.copyrightedMatterialLimit"
+												ng-checked="ctrl.job.copyrightedMatterialLimit == 1"
+												ng-required="true" />
+											<label for="copyrightedMatterialLimitOn">著作物利用あり</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input 
+												type="radio" 
+												name="copyrightedMatterialLimit"
+												id="copyrightedMatterialLimitOff"
+												value="0"
+												ng-model="ctrl.job.copyrightedMatterialLimit"
+												ng-checked="ctrl.job.copyrightedMatterialLimit == 0"
+												ng-required="true" />
+											<label for="copyrightedMatterialLimitOff" ng-click="ctrl.resetImageUsageValue()">著作物利用なし</label>
+										</div>
+									</div><!-- .prt-formradios -->
+									<p class="prt-formlist__tdcaption">
+										※著作物（成果物）とは、キャストが案件に出演した結果生ずる著作物<br />
+										（具体的にはキャストが被写体となった写真、キャストが出演した動画、キャストが創作した写真・動画・テキスト等）を指します。
+									</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.copyrightedMatterialLimit == 1">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">利用期間</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input type="radio" id="3months" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="0"/><label for="3months">３ヶ月</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="6months" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="2"/><label for="6months">６ヶ月</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="1year" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="3"/><label for="1year">１年</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="2years" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="4"/><label for="2years">２年</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="3years" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="5"/><label for="3years">３年</label>
+										</div>
+										<div class="prt-formradios__item" ng-click="ctrl.resetImageUsageValue()">
+											<input type="radio" id="option" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="6"/><label for="option">日付選択</label>
+										</div>
+										<div class="prt-formradios__item" ng-click="ctrl.resetImageUsageValue()">
+											<input type="radio" id="indefinite" ng-model="ctrl.job.imageUsageNoLimit"
+												   ng-value="1"/><label for="indefinite">無期限</label>
+										</div>
+									</div>
+									<div style="display: flex; margin-top: 25px;">
+										<span ng-if="ctrl.job.imageUsageNoLimit != 1" style="font-family: HiraKakuPro-W6; font-size: 13px; color: #48485a; font-weight: bold">開始日をご入力ください</span>
+										<span ng-style="{'display': ctrl.checkDisplayImageUsageEnd(ctrl.job.imageUsageNoLimit)}"
+											  ng-if="ctrl.job.imageUsageStart"
+											  style="font-family: HiraKakuPro-W6; font-size: 13px; color: #48485a; font-weight: bold; margin-left: 9.6rem">終了日</span>
+										<span ng-style="{'display': ctrl.checkDisplayImageUsageEndOption(ctrl.job.imageUsageNoLimit)}"
+											  style="font-family: HiraKakuPro-W6; font-size: 13px; color: #48485a; font-weight: bold; margin-left: 9.6rem">終了日をご入力ください</span>
+									</div>
+									<div ng-if="ctrl.job.imageUsageNoLimit !== 1">
+										<div class="prt-formlistflexbox prt-formlistflexbox--aligncenter">
+											<div class="prt-formlistflexbox__item" style="display: flex">
+												<div class="prt-setcalendar">
+													<label style="margin-right: 1.5rem; width: 195px">
+														<input id="imageUsageStart"
+															   name="imageUsageStart"
+															   type="text"
+															   class="form-control"
+															   datepicker-popup="yyyy/MM/dd"
+															   is-open="ctrl.imageUsageStartOpen"
+															   ng-model="ctrl.job.imageUsageStart"
+															   ng-change="ctrl.imageUsageStartOn()"
+															   min-date="ctrl.workStartDate"
+															   max-date="ctrl.job.imageUsageEnd"
+															   valid-date=""
+															   placeholder="開始"
+															   ng-value="ctrl.getImageUsageStartValue() | date:'yyyy/MM/dd'"
+															   ng-required="ctrl.checkRequireImageUsageInput(ctrl.job.imageUsageNoLimit)">
+														<button type="button" class="" ng-click="ctrl.datePicker($event, 'imageUsageStartOpen')">
+															<i class="glyphicon glyphicon-calendar"></i>
+														</button>
+													</label>
+												</div><!-- .prt-setcalendar -->
+												<span style="margin-top: 6px; margin-right: 1.5rem">〜</span>
+												<label ng-style="{'display': ctrl.checkDisplayImageUsageEnd(ctrl.job.imageUsageNoLimit)}"
+													   class="recruit-offer-calendars__calendar mt10"
+													   style="padding-top: 8px; margin-top: 0">
+														<span style="font-size: 17px; font-weight: bold; margin-top: 17px;"
+															  ng-model="ctrl.job.imageUsageEnd"
+															  ng-bind="ctrl.job.imageUsageNoLimit != 6 ? ctrl.displayImageUsageEnd(ctrl.job.imageUsageNoLimit) : null | date:'yyyy/MM/dd'; ctrl.job.imageUsageStart ? ctrl.displayImageUsageEnd(ctrl.job.imageUsageNoLimit) : null | date:'yyyy/MM/dd'"></span>
+												</label>
+												<div class="prt-setcalendar" ng-style="{'display': ctrl.checkDisplayImageUsageEndOption(ctrl.job.imageUsageNoLimit)}">
+													<label style="margin-right: 1.5rem; width: 195px">
+														<input id="imageUsageEnd"
+															   name="imageUsageEnd"
+															   type="text"
+															   class="form-control"
+															   datepicker-popup="yyyy/MM/dd"
+															   is-open="ctrl.imageUsageEndOpen"
+															   ng-model="ctrl.job.imageUsageEnd"
+															   ng-change="ctrl.imageUsageEndOn()"
+															   min-date="ctrl.job.imageUsageStart ? ctrl.job.imageUsageStart : ctrl.workStartDate"
+															   valid-date=""
+															   placeholder="終了"
+															   ng-required="ctrl.checkRequireImageUsageInput(ctrl.job.imageUsageNoLimit)">
+														<button type="button" class=""
+																ng-click="ctrl.datePicker($event, 'imageUsageEndOpen')">
+															<i class="glyphicon glyphicon-calendar"></i>
+														</button>
+													</label>
+												</div><!-- .prt-setcalendar -->
+											</div>
+										</div>
+									</div>
+									<div ng-style="{'display': ctrl.showImageUsageWarning(ctrl.job.imageUsageNoLimit)}" style="margin-top: 10px">
+										<span style="color: #da2647; font-weight: bold; font-size: 12px; font-family: HiraKakuPro-W3;">
+											※「無期限」以外は日付をご入力ください
+										</span>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">
+							著作物の利用場所と情報解禁日について
+							<span class="prt-formbox__hcaption">著作物の利用範囲や競合範囲など、契約に関する詳細を入力します。</span>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item" ng-if="ctrl.job.copyrightedMatterialLimit == 1">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">著作物の利用場所<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.copyrightedUsingPlace">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<ul class="prt-formcheckboxs prt-formcheckboxs--default">
+										<li class="prt-formcheckboxs__item" ng-repeat="(key, value) in ctrl.informationPlaceValue">
+											<input
+												type="checkbox"
+												id="{{key}}"
+												name="informationPlace"
+												ng-required="ctrl.informationPlaceRequired() && ctrl.offerFieldRequire.copyrightedUsingPlace"
+												ng-model="ctrl.informationPlace[key]"
+												ng-init="ctrl.informationPlace[key] = ctrl.isMatchInformationPlace(ctrl.job.informationPlace, value)"
+												ng-change="ctrl.informationPlaceSelect()" />
+											<label for="{{key}}">{{value}}</label>
+										</li>
+										
+									</ul><!-- .prt-formcheckboxs -->
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.informationPlace[8] && ctrl.job.copyrightedMatterialLimit == 1">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">著作物の利用場所（その他）</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<textarea
+												name="copyrightedMatterialPlaceDetail" 
+												type="text"
+												maxlength="80"
+												placeholder="その他を選択した方はこちら"
+												ng-model="ctrl.job.copyrightedMatterialPlaceDetail" >
+											</textarea>
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">80</span>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">競合排他有無<span class="prt-formlist__required" ng-if="ctrl.job.offerType == 3 || ctrl.job.offerType == 6">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input type="radio" id="acceptSuggestionOn" name="acceptsSuggestions" value="1" ng-model="ctrl.job.acceptsSuggestions" ng-required="ctrl.job.offerType == 3 || ctrl.job.offerType == 6" />
+											<label for="acceptSuggestionOn">あり</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" id="acceptSuggestionOff" name="acceptsSuggestions" value="0" ng-model="ctrl.job.acceptsSuggestions" ng-required="ctrl.job.offerType == 3" />
+											<label for="acceptSuggestionOff">なし</label>
+										</div>
+									</div><!-- .prt-formradios -->
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.acceptsSuggestions == 1">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h required">競合指定範囲</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input 
+												type="text" 
+												name="contentionScope" 
+												ng-model="ctrl.job.contentionScope" 
+												placeholder="ありを選択した方はこちら" 
+												maxlength="300" 
+												ng-required="ctrl.job.offerType == 3 || ctrl.job.offerType == 6" />
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">300</span>
+										</div>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.acceptsSuggestions == 1">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">競合排他期間</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="">
+										<label for="calendar_imgs" class="">
+											<input 
+												type="text" 
+												placeholder="開始" 
+												datepicker-popup="yyyy/MM/dd" 
+												ng-model="ctrl.job.contentionStart" 
+												is-open="ctrl.contentionStartOpen" 
+												name="contentionStart" 
+												min-date="ctrl.nowDate" 
+												valid-date="" />
+											<button type="button" ng-click="ctrl.datePicker($event, 'contentionStartOpen')">
+												<i class="glyphicon glyphicon-calendar"></i>
+											</button>
+										</label>
+										<span class="">〜</span>
+										<label for="calendar_imgs2" class="">
+											<input 
+												type="text" 
+												placeholder="終了" 
+												datepicker-popup="yyyy/MM/dd" 
+												ng-model="ctrl.job.contentionEnd" 
+												is-open="ctrl.contentionEndOpen" 
+												name="contentionEnd" 
+												min-date="ctrl.nowDate" 
+												valid-date="" />
+											<button type="button" class="" ng-click="ctrl.datePicker($event, 'contentionEndOpen')">
+												<i class="glyphicon glyphicon-calendar"></i>
+											</button>
+										</label>
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">情報解禁日<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.informationReleaseDate">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-setcalendar">
+										<label for="calendar_imgs2" class="">
+											<input 
+												type="text" 
+												datepicker-popup="yyyy/MM/dd" 
+												ng-model="ctrl.job.informationRelease"
+												ng-required="ctrl.offerFieldRequire.informationReleaseDate"
+												is-open="ctrl.informationReleaseOpen" 
+												name="informationRelease" 
+												min-date="ctrl.nowDate" 
+												valid-date="" />
+											<button type="button" ng-click="ctrl.datePicker($event, 'informationReleaseOpen')">
+												<i class="glyphicon glyphicon-calendar"></i>
+											</button>
+										</label>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">
+							起用予定者について
+							<span class="prt-formbox__hcaption">報酬や人数など、オファーへの参加条件を入力します。</span>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">キャスト報酬（半角）<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formnum">
+										<input type="text" name="appearanceFee" ng-model="ctrl.job.appearanceFee" ng-required="ctrl.typeId == 8" ng-pattern="/^[0-9]+$/" maxlength="7" />
+										<span class="prt-formnum__unit">円</span>
+									</div><!-- .prt-formnum -->
+									<span class="prt-formlistflexbox__alert" ng-show="step2Form.appearanceFee.$error.pattern">半角数7桁</span>
+									<p class="prt-formlist__tdcaption">報酬（ギャラ）は交通費を含めた金額を入力してください。<br />金額のカンマ（,）入力不要。</p>
+									<p class="prt-formlist__tdcaption"><a href="https://guide.cloudcasting.jp/charge/referencelevel/" target="_blank">報酬（ギャラ）参考基準</a></p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">キャスト人数（半角）<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formnum">
+										<input type="text" name="applicantCount" ng-model="ctrl.job.applicantCount" ng-required="true" ng-pattern="/^[0-9]+$/" maxlength="3" />
+										<span class="prt-formnum__unit">人</span>
+									</div><!-- .prt-formnum -->
+									<span class="prt-formlistflexbox__alert" ng-show="step2Form.applicantCount.$error.pattern">半角数3桁</span>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">金額シミュレーション</p>
+								</div>
+								<div class="prt-formlist__td">
+
+									<table class="prt-simupricetable pc">
+										<tr>
+											<th>システム利用料合計</th>
+											<th>キャスト報酬額合計</th>
+											<th>合計（税込）</th>
+										</tr>
+										<tr>
+											<td>{{ctrl.systemFee | number}}円</td>
+											<td>{{ctrl.showFee | number}}円</td>
+											<td><span class="prt-simupricetable__resultprice">{{ctrl.totalPay | number}}円</span></td>
+										</tr>
+									</table><!-- .prt-simupricetable -->
+									<table class="prt-simupricetable sp">
+										<tr>
+											<th>システム利用料合計</th>
+											<td>{{ctrl.systemFee | number}}円</td>
+										</tr>
+										<tr>
+											<th>キャスト報酬額合計</th>
+											<td>{{ctrl.showFee | number}}円</td>
+										</tr>
+										<tr>
+											<th>合計（税込）</th>
+											<td><span class="prt-simupricetable__resultprice">{{ctrl.totalPay | number}}円</span></td>
+										</tr>
+									</table><!-- .prt-simupricetable -->
+									<p class="prt-formlist__tdcaption">
+										表示額は「候補者数から算定した金額」です。<br />
+										最終的なご請求額は、募集・指名オファーともに「起用確定した人数から算定した金額」となります。<br />
+										ご請求額（税別） = （報酬+システム利用料）x 起用確定人数
+									</p>
+									<p class="prt-formlist__tdcaption"><a href="https://guide.cloudcasting.jp/charge/" target="_blank">ご利用料金について</a></p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">性別</p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formradios">
+										<div class="prt-formradios__item">
+											<input type="radio" name="gender" id="gender1" ng-model="ctrl.job.gender" ng-checked="ctrl.job.gender == 1" value="1" /><label for="gender1">女性</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" name="gender" id="gender2" ng-model="ctrl.job.gender" ng-checked="ctrl.job.gender == 2" value="2" /><label for="gender2">男性</label>
+										</div>
+										<div class="prt-formradios__item">
+											<input type="radio" name="gender" id="gender3" ng-model="ctrl.job.gender" ng-checked="ctrl.job.gender == 3" value="3" /><label for="gender3">性別不問</label>
+										</div>
+									</div><!-- .prt-formradios -->
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">年齢（半角）<span class="recruit-offer-box__help prt-formlist__required" ng-if="ctrl.offerFieldRequire.age">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-forminput3col">
+										<input type="text" placeholder="20" name="recruitmentAgeMin" ng-model="ctrl.job.recruitmentAgeMin" ng-pattern="/^[0-9]+$/" maxlength="3"  ng-required="ctrl.offerFieldRequire.age"/><span class="prt-forminput3col__unit">歳</span>
+										<span class="prt-forminput3col__unit">〜</span>
+										<input type="text" placeholder="20" name="recruitmentAgeMax" ng-model="ctrl.job.recruitmentAgeMax" ng-pattern="/^[0-9]+$/" maxlength="3"  ng-required="ctrl.offerFieldRequire.age"/><span class="prt-forminput3col__unit">歳</span>
+									</div><!-- .prt-forminput3col -->
+									<span class="prt-formlistflexbox__alert" ng-show="step2Form.recruitmentAgeMin.$error.pattern || step2Form.recruitmentAgeMax.$error.pattern || ctrl.recruitmentAgeInValid">半角数127まで</span>
+									<p class="prt-formlist__tdcaption">※下限、上限いずれかの設定も可能です。</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">その他の応募資格<span class="recruit-offer-box__help prt-formlist__required" ng-if="ctrl.offerFieldRequire.otherQualifications">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<textarea
+												name="recruitmentNotes"
+												cols="30"
+												rows="10"
+												placeholder="身長制限やNGな髪型など応募資格の追記" 
+												ng-model="ctrl.job.recruitmentNotes"
+												ng-required="ctrl.offerFieldRequire.otherQualifications"
+												th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Job).NOTES}">
+											</textarea>
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">500</span>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h">
+							募集 / 選考期間について
+							<span class="prt-formbox__hcaption">公開日や結果発表日など、オファー期間を入力します。</span>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">公開日時<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+
+									<div class="prt-formlistflexbox">
+										<div class="prt-formlistflexbox__item">
+											<div class="prt-setcalendar">
+												<label for="calendar3" class="">
+													<input 
+														name="recruitmentStartDate" 
+														type="text" 
+														class="" 
+														datepicker-popup="yyyy/MM/dd" 
+														ng-model="ctrl.recruitmentStartDate"
+														ng-required="true" 
+														is-open="ctrl.recruitmentStartDateOpen" 
+														min-date="ctrl.nowDate"
+														max-date="ctrl.maxDateRecruit"
+														valid-date="" />
+													<button type="button" class="" ng-click="ctrl.datePicker($event, 'recruitmentStartDateOpen')">
+														<i class="glyphicon glyphicon-calendar"></i>
+													</button>
+												</label>
+											</div><!-- .prt-setcalendar -->
+										</div>
+										<div class="prt-formlistflexbox__item">
+											<div class="prt-settimespulldown">
+												<label for="hour3" class="">
+													<select 
+														name="recruitmentStartTimeHour" 
+														ng-model="ctrl.recruitmentStartTimeHour" 
+														class="" 
+														ng-required="true" 
+														ng-options="key as value for (key, value) in ctrl.hour" 
+														ng-init="ctrl.recruitmentStartTimeHour">
+													</select>
+												</label>
+												<span class="">：</span>
+												<label for="minute23" class="">
+													<select 
+														name="recruitmentStartTimeMin" 
+														ng-model="ctrl.recruitmentStartTimeMin" 
+														class="" 
+														ng-required="true" 
+														ng-options="key as value for (key, value) in ctrl.min" 
+														ng-init="ctrl.recruitmentStartTimeMin">
+													</select>
+												</label>
+													<span class="prt-formlistflexbox__alert" ng-show="step2Form.recruitmentStartDate.$touched &amp;&amp; step2Form.recruitmentStartDate.$error.required">公開日時は必須項目です。</span>
+											</div><!-- .prt-settimespulldown -->
+										</div>
+									</div><!-- .prt-formlistflexbox -->
+									<span class="prt-formlistflexbox__alert" ng-show="ctrl.checkRecruitmentStartDateError">公開日時は稼働開始日より前の日時を設定してください。</span>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">締切日時<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlistflexbox">
+										<div class="prt-formlistflexbox__item">
+											<div class="prt-setcalendar">
+												<label for="calendar4" class="">
+													<input 
+														name="recruitmentEndDate" 
+														type="text" 
+														class="" 
+														datepicker-popup="yyyy/MM/dd" 
+														ng-model="ctrl.recruitmentEndDate"
+														ng-required="true" 
+														is-open="ctrl.recruitmentEndDateOpen" 
+														min-date="ctrl.recruitmentStartDate"
+														max-date="ctrl.maxDateRecruit"
+														valid-date="" />
+													<button 
+														type="button" 
+														class="" 
+														ng-click="ctrl.datePicker($event, 'recruitmentEndDateOpen')">
+														<i class="glyphicon glyphicon-calendar"></i>
+													</button>
+												</label>
+											</div><!-- .prt-setcalendar -->
+										</div>
+										<div class="prt-formlistflexbox__item">
+											<div class="prt-settimespulldown">
+												<label for="hour4" class="">
+													<select 
+														name="recruitmentEndTimeHour" 
+														ng-model="ctrl.recruitmentEndTimeHour" 
+														class="" 
+														ng-required="true" 
+														ng-options="key as value for (key, value) in ctrl.hour" 
+														ng-init="ctrl.recruitmentEndTimeHour">
+													</select>
+												</label>
+												<span class="">：</span>
+												<label for="minute4" class="recruit-offer-dateinfo__minute">
+													<select 
+														name="recruitmentEndTimeMin" 
+														ng-model="ctrl.recruitmentEndTimeMin" 
+														class="" 
+														ng-required="true" 
+														ng-options="key as value for (key, value) in ctrl.min" 
+														ng-init="ctrl.recruitmentEndTimeMin">
+													</select>
+												</label>
+													<span class="prt-formlistflexbox__alert" ng-show="step2Form.recruitmentEndDate.$touched &amp;&amp; step2Form.recruitmentEndDate.$error.required">締切日時は必須項目です。</span>
+											</div><!-- .prt-settimespulldown -->
+										</div>
+									</div><!-- .prt-formlistflexbox -->
+									<span class="prt-formlistflexbox__alert" ng-show="ctrl.checkRecruitmentEndDateError">締切日時は稼働開始日より前の日時を設定してください。</span>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">選考方法<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__td__row">
+										<div class="prt-formlist__inputtext">
+											<input 
+												type="text"
+												name="selectionMethod"
+												ng-model="ctrl.job.selectionMethod"
+												ng-required="true" 
+												placeholder="（例）InstagramもしくはTwitterのアカウントを拝見し、選考させて頂きます。" 
+												maxlength="300"	/>
+										</div>
+									</div>
+									<div class="prt-formlist__td__row">
+										<span class="prt-formlistflexbox__alert" ng-show="step2Form.selectionMethod.$touched &amp;&amp; step2Form.selectionMethod.$error.required">選考方法は必須項目です。</span>
+										<div class="prt-formlist__count">
+											文字数：
+											<span class="prt-formlist__count__num">300</span>
+										</div>
+									</div>
+									<p class="prt-formlist__tdcaption">
+										報酬有無に関わらず、稼働が伴うオーディション（面談、打ち合わせなど）を行う場合は、キャスティング成立とみなし、<br />
+										１名ごとにシステム利用料が発生いたします。不採用の場合でもシステム利用料の返金はございませんのでご注意ください。<br />
+										また、オーディション後の採用通知などはすべてCLOUDCASTINGを通して連絡をお願いいたします。<br />
+										※オーディション後の起用の際は追加のシステム利用料は一切発生いたしません。
+									</p>
+									<p class="prt-formlist__tdcaption"><a href="/contact/" target="_blank">詳しくは事務局までお問い合わせください</a></p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">
+									<p class="prt-formlist__h">選考結果発表日<span class="prt-formlist__required">必須</span></p>
+								</div>
+								<div class="prt-formlist__td">
+									<div class="prt-setcalendar">
+										<label for="calendar_imgs2" class="">
+											<input 
+												name="selectionAnnouncementDate" 
+												type="text" 
+												class="" 
+												datepicker-popup="yyyy/MM/dd" 
+												ng-model="ctrl.selectionAnnouncementDate"
+												ng-required="true" 
+												is-open="ctrl.selectionAnnouncementDateOpen"
+												min-date="ctrl.recruitmentEndDate"
+												max-date="ctrl.maxDateRecruit"
+												valid-date="" />
+											<button type="button" class="" ng-click="ctrl.datePicker($event, 'selectionAnnouncementDateOpen')">
+												<i class="glyphicon glyphicon-calendar"></i>
+											</button>
+											<span class="prt-forminput3col__unit" style="font-size: 12px; color: #333">19時まで</span>
+										</label>
+											<span class="prt-formlistflexbox__alert" ng-show="step2Form.selectionAnnouncementDate.$touched &amp;&amp; step2Form.selectionAnnouncementDate.$error.required">選考結果発表日は必須項目です。</span>
+											<span class="prt-formlistflexbox__alert" ng-show="ctrl.checkSelectionAnnouncementDateForRecruitmentEndDate">選考結果発表日は締切日時より後の日時を設定してください。</span>
+											<span class="prt-formlistflexbox__alert" ng-show="ctrl.checkSelectionAnnouncementDateForWorkStartDate">選考結果発表日は稼働開始日より前の日付を設定してください。</span>
+										<br />
+										<p class="prt-formlist__tdcaption" style="color: #48485a">
+											キャストに合否を発表する日付を設定してください。<br />
+											※応募締め切り日より後の日付を設定してください。<br />
+										</p><br />
+										<p class="prt-formlistflexbox__alert" style="font-size: 12px; color: #bf0000">
+											選考時間は設定した日付の19時までです。<br />
+											19時を過ぎると [未判定] のキャストは自動的に [不合格] となります。<br />
+											設定した日付の19時までに全応募者の選考をお願いいたします。<br />
+										</p>
+									</div>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+					<div class="prt-flexbox prt-flexbox--spacebetween prt-flexbox--mb3rem prt-flexbox--mt5rem">
+						<div class="prt-flexbox__col">
+							<div class="prt-createofferbnr prt-createofferbnr--white prt-createofferbnr--mw120">
+								<a href="javascript:void(0)" ng-click="ctrl.draftAnd('back')">戻る</a>
+							</div>
+							<p class="prt-flexbox__text">※このページで入力した内容は保存されます。</p>
+						</div>
+						<div class="prt-flexbox__col">
+							<ul class="prt-createofferbnrs">
+								<li class="prt-createofferbnrs__item">
+									<div class="prt-createofferbnr prt-createofferbnr--white">
+										<a href="javascript:void(0)" class="recruit-offer-btn__save" ng-click="ctrl.draftAnd('no')">下書き保存</a>
+									</div>
+								</li>
+								<li class="prt-createofferbnrs__item">
+									<div class="prt-createofferbnr" ng-class="{'prt-createofferbnr--disabled': step2Form.$invalid || ctrl.recruitmentAgeInValid || (ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate)
+									|| ctrl.checkRecruitmentStartDateError
+									|| ctrl.checkRecruitmentEndDateError
+									|| ctrl.checkSelectionAnnouncementDateForRecruitmentEndDate
+									|| ctrl.checkSelectionAnnouncementDateForWorkStartDate
+									|| ctrl.checkRecruitmentStartDateWithNowDate
+									|| ctrl.checkRecruitmentEndDateWithNowDate
+									|| ctrl.job.snsUsage == 1 && !ctrl.job.snsPostCount
+									|| ctrl.checkRecruitmentStartAndEnd,
+									'prt-createofferbnr--blue': !step2Form.$invalid && !ctrl.recruitmentAgeInValid
+									&& !(ctrl.job.imageUsageStart && ctrl.job.imageUsageStart < ctrl.workStartDate)
+									&& !ctrl.checkRecruitmentStartDateError
+									&& !ctrl.checkRecruitmentEndDateError
+									&& !ctrl.checkSelectionAnnouncementDateForRecruitmentEndDate
+									&& !ctrl.checkSelectionAnnouncementDateForWorkStartDate
+									&& !ctrl.checkRecruitmentStartDateWithNowDate
+									&& !ctrl.checkRecruitmentEndDateWithNowDate
+									&& !(ctrl.job.snsUsage == 1 && !ctrl.job.snsPostCount)
+									&& !ctrl.checkRecruitmentStartAndEnd
+									}">
+										<a ng-click="ctrl.draftAnd('go')"><span>概要の入力へ</span></a>
+									</div>
+								</li>
+							</ul><!-- .prt-createofferbnrs -->
+						</div>
+					</div><!-- .prt-flexbox -->
+				</form><!-- .area-form -->
+
+				<div class="area-tosupport">
+					<div class="area-tosupport__bnr">
+						<a href="/contact/"><span>お問い合わせフォーム</span></a>
+					</div>
+					<p class="area-tosupport__text">
+						事務局にて、オファーの金額設定や書き方などについてのアドバイス・サポートをさせていただくことも可能です。<br />
+						公開申請いただいたオファーの承認時に、原稿確認・修正アドバイスを行いますので、<br />
+						お問い合わせの際には、オファーの条件・原稿を入力いただきた上で、お問い合わせください。<br />
+						050-3816-4240（受付時間：月〜金　10:00〜17:00）
+					</p>
+				</div><!-- .area-tosupport -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<script>
+
+		$(function(){
+			var btneach = $('.prt-tablist__item.each');
+			var btnbundle = $('.prt-tablist__item.bundle');
+			var areaeach = $('#each');
+			var areabundle = $('#bundle');
+
+			btneach.on('click', function(){
+				btneach.addClass('current');
+				btnbundle.removeClass('current');
+				areaeach.removeClass('area-form--none');
+				areabundle.addClass('area-form--none');
+			});
+			btnbundle.on('click', function(){
+				btnbundle.addClass('current');
+				btneach.removeClass('current');
+				areabundle.removeClass('area-form--none');
+				areaeach.addClass('area-form--none');
+			});
+		});
+
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,59 @@
+<th:block th:fragment="footer-pre-login">
+
+  <link rel="stylesheet" th:href="@{/css/client/footer-pre-login.css(v=${@environment.getProperty('content.version')})}" />
+
+  <footer class="logoutfooter">
+    <div class="logoutfooter__bggrayrow">
+      <div class="logoutfooter__castnum">
+        現在の登録キャスト数：
+        <span class="logoutfooter__castnum__em" th:text="${#numbers.formatInteger(activeCastCount, 1, 'COMMA')}"></span>人
+      </div>
+    </div>
+    <div class="logoutfooter__bggrayrow">
+      <div class="logoutfooter3col">
+        <div class="logoutfooter3col__col">
+          <h3 class="logoutfooter3col__h">サービス</h3>
+          <ul class="logoutfooter-sitemap">
+            <li class="logoutfooter-sitemap__item"><a href="/">トップページ</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="/client/public/register">クライアント会員登録（無料）</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="/client/login-form">クライアントログイン</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="/client/public/password-reset">パスワード再設定</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="/client/home/search">キャスト検索</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="/castlist/">キャスト特集一覧</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="/about">クラウドキャスティングとは？</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="/simulator">キャスティング報酬シミュレーター</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="/sitemap">サイトマップ</a></li>
+            <li class="logoutfooter-sitemap__item">-</li>
+            <li class="logoutfooter-sitemap__item"><a href="/production">芸能事務所向け</a></li>
+            <li class="logoutfooter-sitemap__item">-</li>
+            <li class="logoutfooter-sitemap__item"><a href="/cast/public/register" target="_blank">キャスト会員登録（無料）</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="/cast/login-form" target="_blank">キャストログイン</a></li>
+          </ul><!-- .logoutfooter-sitemap -->
+        </div>
+        <div class="logoutfooter3col__col">
+          <h3 class="logoutfooter3col__h">規約・運営・その他</h3>
+          <ul class="logoutfooter-sitemap">
+            <li class="logoutfooter-sitemap__item"><a href="https://guide.cloudcasting.jp/terms/" target="_blank">利用規約</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="https://guide.cloudcasting.jp/ip/" target="_blank">商標・特許</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_blank">情報セキュリティーポリシー</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="https://guide.cloudcasting.jp/external_service/" target="_blank">外部送信規律に関する公表事項</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="https://guide.cloudcasting.jp/transaction/" target="_blank">特定商取引法に基づく表示</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="https://www.bijin-co.jp/company/" target="_blank">企業情報</a></li>
+            <li class="logoutfooter-sitemap__item"><a href="https://guide.cloudcasting.jp/requirements/" target="_blank">サービス利用環境</a></li>
+          </ul><!-- .logoutfooter-sitemap -->
+        </div>
+        <div class="logoutfooter3col__col">
+          <div class="logoutfooter3col__logo"><a href="/"><img src="/images/client/cc-logo.png" alt="クラウドキャスティング" /></a></div>
+          <p class="logoutfooter3col__caption">クラウドキャスティングはBIJIN&amp;Co.株式会社の登録商標です</p>
+          <div class="logoutfooter3col__bnr logoutfooter3col__bnr--green"><a href="https://guide.cloudcasting.jp" target="_blank">ヘルプ・ご利用ガイド</a></div>
+          <p class="logoutfooter3col__tel"><a href="tel:05038164240">050-3816-4240</a></p>
+          <p class="logoutfooter3col__caption">受付時間 10:00 - 18:00（土日祝休み）</p>
+          <div class="logoutfooter3col__bnr logoutfooter3col__bnr--white"><a href="/contact/">メールでのお問い合わせ</a></div>
+        </div>
+      </div>
+    </div>
+    <p class="logoutfooter__copyright">&copy; BIJIN&amp;Co.</p>
+  </footer><!-- .logoutfooter -->
+  
+</th:block>

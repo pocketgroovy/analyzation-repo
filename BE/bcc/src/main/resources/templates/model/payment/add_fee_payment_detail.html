@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{model/common/layout}">
+<body ng-controller='PaymentsDetailController as ctrl'
+      th:attr="ng-init='ctrl.job='+${job}+';ctrl.subscriber='+${subscriber}+';ctrl.offer='+${offer}+';ctrl.auth='+${auth}+';ctrl.client='+${client}">
+<article layout:fragment="contents" class="main" id="layout">
+<div id="wrapper">
+
+    <div class="header__spacer"></div>
+
+    <div class="wrapper__inner">
+
+    	<h2 ng-if="ctrl.job.castReportFlag == 0" ng-click="ctrl.reportCheck(ctrl.job)" style="display:block;background-color:rgba(255, 4, 19, 0.66);color:#fff;font-size:14px;padding-top: 5px;padding-bottom: 5px;">!!未払い/出演完了報告してください　こちらから＞＞</h2>
+    	<h2 ng-if="ctrl.job.castReportFlag == 1" style="display:block;background-color:#48CAA9;color:#fff;font-size:14px;padding-top: 5px;padding-bottom: 5px;">支払い申請済み</h2>
+
+        <h2 class="title__page" style="padding: 10px 12px;background:#FDE9D8;margin-top:10px;">案件名</h2>
+
+         <div class="fleft" style="width: 100%;font-size: 14px;margin-top: 10px;padding-left: 10px;padding-right: 10px;word-wrap: break-word;white-space: normal;">{{ctrl.job.jobName}}</div>
+
+        <div class="block__pad" ng-init="ctrl.managementCost = (ctrl.job.appearanceFee * 0.1)">
+            <p>&nbsp;</p>
+              <table class="table__common">
+                  <tr>
+                    <th style="width:35%">出演した日</th>
+                    <td ng-if="ctrl.job.castReportFlag == 0" class="txt__red">出演完了報告待ち</td>
+                    <td ng-if="ctrl.job.castReportFlag == 1">{{ctrl.job.operatedDatetime | date:'yyyy/MM/dd'}}</td>
+                  </tr>
+                </table>
+            <p ng-if="ctrl.job.castReportFlag == 0" style="font-size:10px;" class="txt__red">※完了報告が遅れた場合、お支払いが遅くなる可能性がございます。予めご了承ください。</p>
+        </div>
+
+
+        <h2 class="title__page" style="padding: 10px 12px;background:#FDE9D8;margin-top:10px;">支払い情報</h2>
+
+        <div class="block__pad" ng-init="ctrl.managementCost = (ctrl.job.appearanceFee * 0.1)">
+
+
+              <table class="table__common" style="margin-top:10px;margin-bottom:10px;">
+                  <tr>
+                    <th style="width:35%">報酬（ギャラ）</th>
+                    <td ng-if="ctrl.auth.displayCastFeeFlg == true">0円（追加報酬決済のため）</td>
+                    <td ng-if="ctrl.auth.displayCastFeeFlg != true"></td>
+                  </tr>
+                  <tr ng-if="ctrl.offer.addFee != null || ctrl.subscriber.addFee != null">
+                    <th style="width:35%">増額報酬</th>
+                    <td ng-if="ctrl.subscriber.addFee &amp;&amp; ctrl.auth.displayCastFeeFlg == true">{{ctrl.calcFee(ctrl.job.appearanceFee, ctrl.auth.castFeeRatio) | number}}円（税込）</td>
+                    <td ng-if="ctrl.offer.addFee &amp;&amp; ctrl.auth.displayCastFeeFlg == true">{{ctrl.calcFee(ctrl.job.appearanceFee, ctrl.auth.castFeeRatio) | number}}円（税込）</td>
+                    <td ng-if="ctrl.auth.displayCastFeeFlg != true"></td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">CCサービス利用料</th>
+                    <td ng-if="ctrl.subscriber &amp;&amp; ctrl.auth.displayCastFeeFlg == true">△{{ctrl.job.castServiceCommission | number}}円（税込）</td>
+                    <td ng-if="ctrl.offer &amp;&amp; ctrl.auth.displayCastFeeFlg == true">△0円</td>
+                    <td ng-if="ctrl.auth.displayCastFeeFlg != true"></td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">源泉徴収額</th>
+                    <td ng-if="ctrl.auth.displayCastFeeFlg == true">△{{ctrl.calcFee(ctrl.getTaxCost(ctrl.job.taxCost), ctrl.auth.castFeeRatio) | number}}円</td>
+                    <td ng-if="ctrl.auth.displayCastFeeFlg != true"></td>
+                  </tr>
+                  <tr style="font-weight:bold;">
+                    <th style="width:35%">支払い金額</th>
+                    <td ng-if="ctrl.subscriber &amp;&amp; ctrl.auth.displayCastFeeFlg == true">{{(ctrl.calcFee(ctrl.castCost(0,1), ctrl.auth.castFeeRatio) - ctrl.job.castServiceCommission) | number}}円</td>
+                    <td ng-if="ctrl.offer &amp;&amp; ctrl.auth.displayCastFeeFlg == true">{{(ctrl.calcFee(ctrl.castCost(0,1), ctrl.auth.castFeeRatio) | number)}}円</td>
+                    <td ng-if="ctrl.auth.displayCastFeeFlg != true"></td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">支払予定日</th>
+                    <td ng-if="ctrl.job.castReportFlag == 0" class="txt__red">出演完了報告待ちにつき未確定</td>
+                    <td ng-if="ctrl.offer &amp;&amp; ctrl.job.castReportFlag == 1">{{ctrl.offer.workEndDatetime != null ? ctrl.getPaymentMonth(ctrl.offer.workEndDatetime) : ctrl.getPaymentMonth(ctrl.job.workEndDatetime) | date:'yyyy年M月末'}}</td>
+                    <td ng-if="ctrl.subscriber &amp;&amp; ctrl.job.castReportFlag == 1">{{ctrl.subscriber.workEndDatetime != null ? ctrl.getPaymentMonth(ctrl.subscriber.workEndDatetime) : ctrl.getPaymentMonth(ctrl.job.workEndDatetime) | date:'yyyy年M月末'}}</td>
+                  </tr>
+                </table>
+
+        </div>
+
+
+        <h2 class="title__page" style="padding: 10px 12px;background:#FDE9D8;margin-top:10px;">案件詳細</h2>
+
+
+            <div style="background: #fff;border: solid 1px #F4F3F2;padding: 12px;" class="w100per">
+                <div style="text-align: right;"><a href="javascript:void(0);" ng-click="ctrl.getJobDetailPage()">案件内容>></a></div>
+            </div>
+
+        <div class="block__pad" ng-init="ctrl.managementCost = (ctrl.job.appearanceFee * 0.1)">
+
+        <table class="table__common">
+                  <tr>
+                    <th style="width:35%">案件ID</th>
+                    <td>{{ctrl.job.jobToken}}</td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">企業名</th>
+                    <td>{{ctrl.client.name}}</td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">企業URL</th>
+                    <td><a ng-href="{{ctrl.client.url}}" class="preLine" target="_blank">{{ctrl.client.url}}</a></td>
+                  </tr>
+                </table>
+
+                <h3 class="title__circle" style="margin-top:10px;">契約に関する詳細</h3>
+
+
+            <table class="table__common" style="margin-bottom:10px;">
+                  <tr>
+                    <th style="width:35%">肖像利用期間</th>
+                    <td ng-if="!(ctrl.job.imageUsageNoLimit)"></td>
+                    <td ng-if="ctrl.job.imageUsageNoLimit == 1">無期限</td>
+                    <td ng-if="ctrl.job.imageUsageStart && ctrl.job.imageUsageNoLimit != 1">{{ctrl.job.imageUsageStart | date:'yyyy/MM/dd'}} - {{ctrl.job.imageUsageEnd | date:'yyyy/MM/dd'}}</td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">競合排他</th>
+                    <td ng-if="ctrl.job.acceptsSuggestions">あり</td>
+                    <td ng-if="!ctrl.job.acceptsSuggestions">なし</td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">競合範囲</th>
+                    <td>{{ctrl.job.contentionScope}}</td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">競合排他期間</th>
+                    <td>{{ctrl.job.contentionStart | date:'yyyy/MM/dd'}} - {{ctrl.job.contentionEnd | date:'yyyy/MM/dd'}}</td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">情報公開日</th>
+                    <td>{{ctrl.job.informationRelease | date:'yyyy/MM/dd'}}</td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">掲載場所</th>
+                    <td>{{ctrl.job.informationPlace}}</td>
+                  </tr>
+                  <tr>
+                    <th style="width:35%">SNSについて</th>
+                    <td ng-show="ctrl.job.snsUsage">投稿必須<br />{{ctrl.job.snsUrl}}</td>
+                    <td ng-show="!ctrl.job.snsUsage">任意<br />{{ctrl.job.snsUrl}}</td>
+                  </tr>
+            </table>
+
+
+            <table class="table__common">
+                  <tr>
+                    <th style="width:35%">一人あたりの報酬（ギャラ）</th>
+                    <td ng-if="ctrl.subscriber &amp;&amp;  ctrl.auth.displayCastFeeFlg == true">{{ctrl.calcFee(ctrl.subscriber.job.appearanceFee, ctrl.auth.castFeeRatio) | number}}円（税込）<br /><span class="fs10 txt__red">（表記されている金額は、報酬は交通費を含めた金額です。）</span></td>
+                    <td ng-if="ctrl.offer &amp;&amp; ctrl.auth.displayCastFeeFlg == true">{{ctrl.calcFee(ctrl.offer.job.appearanceFee, ctrl.auth.castFeeRatio) | number}}円（税込）<br /><span class="fs10 txt__red">（表記されている金額は、報酬は交通費を含めた金額です。）</span></td>
+                    <td ng-if="ctrl.auth.displayCastFeeFlg != true"></td>
+                  </tr>
+                  <tr ng-if="ctrl.offer.addFee != null || ctrl.subscriber.addFee != null">
+                    <th style="width:35%">増額報酬</th>
+                    <td ng-if="ctrl.subscriber.addFee &amp;&amp; ctrl.auth.displayCastFeeFlg == true">{{ctrl.calcFee(ctrl.subscriber.addFee, ctrl.auth.castFeeRatio) | number}}円（税込）</td>
+                    <td ng-if="ctrl.offer.addFee &amp;&amp; ctrl.auth.displayCastFeeFlg == true">{{ctrl.calcFee(ctrl.offer.addFee, ctrl.auth.castFeeRatio) | number}}円（税込）</td>
+                    <td ng-if="ctrl.auth.displayCastFeeFlg != true"></td>
+                  </tr>
+                  <tr ng-if="ctrl.offer.increaseCondition != null || ctrl.subscriber.increaseCondition != null">
+                    <th style="width:35%">増額条件</th>
+                    <td ng-if="ctrl.offer.increaseCondition" class="preLine">{{ctrl.offer.increaseCondition}}</td>
+                    <td ng-if="ctrl.subscriber.increaseCondition" class="preLine">{{ctrl.subscriber.increaseCondition}}</td>
+                  </tr>
+            </table>
+
+            <p>&nbsp;</p>
+
+        </div><!-- /.block__pad -->
+
+
+    <section class="block__history--back">
+            <a class="btn__back" ng-click="ctrl.getPaymentListPage()"> 戻る</a>
+    </section>
+
+
+    </div><!-- /.wrapper__inner -->
+</div><!-- /#wrapper -->
+</article>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

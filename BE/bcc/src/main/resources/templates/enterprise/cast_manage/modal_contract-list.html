@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>トップ｜プロダクション機能</title>
+		<link rel="stylesheet" href="/css/enterprise/style.css" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+	</head>
+	<body>
+		<th:block th:fragment="cast_contract_list">
+			<link rel="stylesheet" href="/css/enterprise/modal_contract-list.css" />
+			<script type="text/ng-template" id="cast_contract_list">
+				<div class="area-modal area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+						<h2 class="area-modal__h">著作物利用あり契約一覧</h2>
+					</div>
+					<div class="area-contract-list">
+						<ul class="prt-contract-listtag">
+							<li class="prt-contract-listtag__item prt-contract-listtag__item--publish"  ng-if="ctrl.cast.isOpenProfile">公開</li>
+							<li class="prt-contract-listtag__item prt-contract-listtag__item--line" ng-if="ctrl.cast.lineAccessToken">LINE連携済み</li>
+						</ul><!-- .prt-contract-listtag -->
+						<p class="prt-contract-list__castname">{{ctrl.cast.name}}</p>
+						<p class="prt-contract-list__note">著作物利用契約が含まれる出演の一覧が<br class="sp" />表示されます</p>
+						<div class="prt-contract-list__sort">
+							<label for="filter">
+								<select name="" id="filter" ng-model="ctrl.filter" ng-change="ctrl.search()">
+									<option value="0">すべて</option>
+									<option value="1">完了報告待ち</option>
+									<option value="2">完了報告済み</option>
+								</select>
+							</label>
+						</div>
+						<div class="prt-contract-list__list-card" ng-repeat="job in ctrl.page.content">
+							<a href="javascript:void(0)" class="prt-contract-list__list-link" ng-click="ctrl.openJobDetailModal(job)">
+								<div class="prt-contract-list__thumb usrimg_s" style="background-image: url('/uploaded/job/{{job.jobToken}}/{{job.mainImg}}')"></div>
+								<div class="prt-contract-list__list-card-inner">
+									<p class="prt-contract-list__list-card-title">{{job.jobName}}</p>
+									<ul class="prt-contract-list__list-card-content">
+										<li class="prt-contract-list__list-card-portrait" ng-if="job.imageUsageNoLimit == 1">肖像利用：無期限</li>
+										<li class="prt-contract-list__list-card-portrait" ng-if="job.imageUsageNoLimit != 1">肖像利用：{{ctrl.changeDate(job.imageUsageStart) | date: 'yyyy/MM/dd'}} 〜 {{ctrl.changeDate(job.imageUsageEnd) | date: 'yyyy/MM/dd'}}</li>
+										<li class="prt-contract-list__list-card-range">利用範囲：{{job.informationPlace}}</li>
+									</ul>
+								</div>
+							</a>
+						</div>
+						<div class="prt-contract-list__bottom">
+							<ul class="prt-breadcrumb">
+								<th:block th:include="enterprise/parts/pagination :: pagination" />
+							</ul><!-- .prt-breadcrumb -->
+						</div>
+					</div><!-- .area-contract-list -->
+				</div><!-- .area-modal -->
+			</script>
+		</th:block>
+	<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

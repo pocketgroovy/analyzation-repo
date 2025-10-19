@@ -1,0 +1,78 @@
+<footer th:fragment="footer(status)">
+
+    <!--/* after login footer */-->
+    <div class="config-footer" ng-controller='NavigationController as ctrl' th:if="${status} == 'login'">
+        <div class="config-footer__f mb0">
+            <div class="config-footer__box2"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/top')"><span>トップ</span></a></div>
+            <div class="config-footer__box2"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/mypage')"><span>マイページ</span></a></div>
+            <div class="config-footer__box2"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/message')"><span>メッセージ</span></a></div>
+            <div class="config-footer__box2"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/history')"><span>出演履歴</span></a></div>
+            <div class="config-footer__box2"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/notice')"><span>お知らせ一覧</span></a></div>
+            <div class="config-footer__box2"><a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/setting')"><span>各種設定</span></a></div>
+        </div>
+    </div>
+
+    <div class="area-footer__transparent" ng-controller='CastFooterBeforeLoginController as ctrl' th:if="${status} == 'connect'">
+        <hr style="margin: 20px 0" class="area-footer__transparent__border" />
+
+        <ul class="area-footer__transparent__list">
+            <li><a href="https://cast-guide.cloudcasting.jp/" target="_blank">ヘルプ・ご利用ガイド</a></li>
+            <li><a href="/cast/support" target="_blank">お問い合わせ</a></li>
+            <li><a href="https://guide.cloudcasting.jp/terms/" target="_blank">利用規約</a></li>
+            <li style="border-right: 1px solid #fff;"><a href="https://guide.cloudcasting.jp/ip/" target="_blank">商標・特許</a></li>
+            <li style="border-left: unset;"><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a></li>
+            <li><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_blank">情報セキュリティポリシー</a></li>
+            <li><a href="https://guide.cloudcasting.jp/transaction/" target="_blank">特定商取引法に基づく表示</a></li>
+            <li><a href="https://www.bijin-co.jp/company/" target="_blank">企業情報</a></li>
+        </ul>
+        <p class="area-footer__transparent__copyright">Copyright &copy; BIJIN &amp; Co. Inc. All Rights Reserved.</p>
+    </div>
+
+    <!--/* before login footer */-->
+    <div class="area-footer__transparent" ng-controller='CastFooterBeforeLoginController as ctrl' th:if="${status} == 'logout'">
+        <hr class="area-footer__transparent__border" />
+
+        <div class="area-footer__transparent__client">
+            <p>クライアントとして出演を依頼したい方は<a href="javascript:void(0)" ng-click="ctrl.pageChange('/client/public/register')">こちら</a></p>
+        </div>
+        <ul class="area-footer__transparent__list">
+            <li><a href="https://cast-guide.cloudcasting.jp/" target="_blank">ヘルプ・ご利用ガイド</a></li>
+            <li><a href="/cast/support" target="_blank">お問い合わせ</a></li>
+            <li><a href="https://guide.cloudcasting.jp/terms/" target="_blank">利用規約</a></li>
+            <li><a href="https://guide.cloudcasting.jp/ip/" target="_blank">商標・特許</a></li>
+            <li><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a></li>
+            <li><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_blank">情報セキュリティポリシー</a></li>
+            <li><a href="https://guide.cloudcasting.jp/transaction/" target="_blank">特定商取引法に基づく表示</a></li>
+            <li><a href="https://www.bijin-co.jp/company/" target="_blank">企業情報</a></li>
+        </ul>
+        <p class="area-footer__transparent__copyright">Copyright &copy; BIJIN &amp; Co. Inc. All Rights Reserved.</p>
+    </div>
+
+    <div class="area-footer__transparent" ng-controller='CastFooterBeforeLoginController as ctrl' th:if="${status} == 'logout-withlab'">
+        <hr class="area-footer-withlab__transparent__border" />
+
+        <div class="login-login" style="margin-bottom: 10px">
+            <p>アカウントをお持ちでない方は<a href="javascript:void(0)" ng-click="ctrl.pageChange('/cast/public/register')">新規登録</a></p>
+        </div>
+
+        <div class="area-footer__transparent__client" style="padding-bottom: 0px">
+            <p>クライアントとして出演を依頼したい方は<a href="javascript:void(0)" ng-click="ctrl.pageChange('/client/public/register')">こちら</a></p>
+        </div>
+
+        <hr class="area-footer-withlab__transparent__border" />
+
+        <ul class="area-footer__transparent__list">
+            <li><a href="https://cast-guide.cloudcasting.jp/" target="_blank">ヘルプ・ご利用ガイド</a></li>
+            <li><a href="/cast/support" target="_blank">お問い合わせ</a></li>
+            <li><a href="https://guide.cloudcasting.jp/terms/" target="_blank">利用規約</a></li>
+            <li><a href="https://guide.cloudcasting.jp/ip/" target="_blank">商標・特許</a></li>
+            <li><a href="https://www.bijin-co.jp/company/privacypolicy.html" target="_blank">プライバシーポリシー</a></li>
+            <li><a href="https://www.bijin-co.jp/company/securitypolicy.html" target="_blank">情報セキュリティポリシー</a></li>
+            <li><a href="https://guide.cloudcasting.jp/external_service/" target="_blank">外部送信規律に関する公表事項</a></li>
+            <li><a href="https://guide.cloudcasting.jp/transaction/" target="_blank">特定商取引法に基づく表示</a></li>
+            <li><a href="https://www.bijin-co.jp/company/" target="_blank">企業情報</a></li>
+        </ul>
+        <p class="area-footer__transparent__copyright">Copyright &copy; BIJIN &amp; Co. Inc. All Rights Reserved.</p>
+    </div>
+
+</footer>

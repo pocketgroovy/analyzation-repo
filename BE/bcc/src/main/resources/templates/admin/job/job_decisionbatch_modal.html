@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="decisionbatch_modal">
+<script type="text/ng-template" id="job_decisionbatch_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header">一括承認します</div>
+    <section class="modal-body form">
+        <div style="width: 20%">一括処理対象</div>
+		<section>
+
+			<div>
+				<table class="table table-striped">
+					<tr>
+						<th width="150px" style="font-weight:bold;text-align:center;width: 20%;">オファーID</th>
+						<th width="150" style="font-weight:bold;text-align:center;width: 20%;">オファー名</th>
+						<th width="150" style="font-weight:bold;text-align:center;width: 20%;">キャスト</th>
+                        <th width="150" style="font-weight:bold;text-align:center;width: 15%;">ディスカウント人数</th>
+                        <th width="350" style="font-weight:bold;text-align:center;width: 29%;">サービス利用料</th>
+						<th width="50" style="font-weight:bold;width: 5%;"></th>
+                    </tr>
+                    <tr ng-repeat="(key, coffer) in ctrl.coffers">
+                        <td class="c" style="text-align:center;" ng-if="coffer.client.typeId == 1">
+                            <div>OF{{coffer.offer.job.id | zeropad:13}}</div>
+                            <div ng-show="forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.min || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.max || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.required" style="height: 25px"></div>
+                        </td>
+                        <td class="c" style="text-align:center;" ng-if="coffer.client.typeId == 3">
+                            <div>PO{{coffer.offer.job.id | zeropad:13}}</div>
+                            <div ng-show="forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.min || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.max || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.required" style="height: 25px"></div>
+                        </td>
+                        <td class="c" style="text-align:center;" ng-if="coffer.client.typeId == 8">
+                            <div>AO{{coffer.offer.job.id | zeropad:13}}</div>
+                            <div ng-show="forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.min || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.max || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.required" style="height: 25px"></div>
+                        </td>
+                        <td style="text-align:center;">
+                            <div style="overflow-wrap: break-word;">{{coffer.offer.job.jobName}}</div>
+                            <div ng-show="forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.min || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.max || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.required" style="height: 25px"></div>
+                        </td>
+                        <td style="text-align:center;">
+                            <div>{{coffer.offer.receiverName}}</div>
+                            <div ng-show="forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.min || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.max || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.required" style="height: 25px"></div>
+                        </td>
+
+                        <td><input class="form-control" placeholder="0~1000まで入力" style="width: 100%"
+                                   name="{{'passLevel' + coffer.offer.job.id }}"
+                                   type="number" min="0" max="1000" ng-model="coffer.offer.job.passLevel"
+                                   ng-keyup="ctrl.updateDiscountData(coffer.offer.job.id, $event)"
+                                   th:attr="ng-pattern='/^[0-9]+$/'" ng-required="true"/>
+                            <div ng-show="forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.min || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.max || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.required"
+                                 style="padding-top: 10px; color: red">(0~1000を入力してください)
+                            </div>
+                        </td>
+                        <td  style="text-align:center" >
+                            <label ng-repeat="(key1, value1) in coffer.serviceCastFeeFlag">
+                                <input type="radio" ng-value="{{key1}}"
+                                       ng-model="coffer.offer.serviceCastFee" style="display: inline-block;
+                                       vertical-align: middle; margin-left: 5px"
+                                       ng-click="ctrl.updateServiceCastFee(coffer.offer.job.id, $event)"
+                                />
+                                <span style=" font-weight: normal;margin:0 20px 0 8px">{{value1}}</span>&nbsp;&nbsp;
+                            </label>
+
+                        </td>
+                        <td><a href="javascript:void(0)" class="btn-pink btn_delete"
+                               ng-click="ctrl.deleteCast(coffer.offer.id)">削除</a>
+                            <div ng-show="forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.min || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.max || forms.form.{{'passLevel' + coffer.offer.job.id }}.$error.required" style="height: 25px"></div>
+                        </td>
+
+                    </tr>
+				</table>
+			</div>
+		</section>
+
+        <section>
+            <p style="margin: 20px;">オファーのジャンルを設定してください</p>
+            <ul style="margin: 0px;padding: 0px;" class="model-tag-ul">
+                <li ng-repeat="genre in ctrl.genre" class="custom-checkbox" style="padding: 0 10px;">
+                    <input type="checkbox" id="genre_{{genre.id}}" ng-model="genre.checked" custom-checkbox="" ng-click="ctrl.clickCheckBox(genre.id)" />
+                    <label for="genre_{{genre.id}}">{{genre.label}}</label>
+                </li>
+            </ul>
+        </section>
+
+    </section>
+
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-disabled="!ctrl.canSubmit || ctrl.job.passLevelInvalid || forms.form.$error.pattern" bootstrap-confirm="ctrl.save()"
+                confirm-header="承認します"
+                confirm-message="よろしいですか？" >
+            <span class="add-on entypo-upload-cloud icon-l" ng-disabled="!ctrl.canSubmit"></span> 保存
+        </a>
+        <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+                confirm-header="承認します"
+                confirm-message="編集内容を破棄します。よろしいですか？" >キャンセル
+        </a>
+    </div>
+</form>
+</script>
+</div>
+</body>
+</html>

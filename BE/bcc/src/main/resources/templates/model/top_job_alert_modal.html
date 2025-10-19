@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+  <link rel="stylesheet" th:href="@{/css/model/default.css(v=${@environment.getProperty('content.version')})}" />
+  <div th:fragment="top_job_alert_modal">
+    <script type="text/ng-template" id="top_job_alert_modal">
+      <div class="date-alert">
+        <div class="date-alert__top">
+          <p class="date-alert__top-title">出演の日が近づいています！</p>
+          <p class="date-alert__top-text">内容の再確認・スケジュール確認<br/>体調管理などの準備をしてください</p>
+          <p class="date-alert__top-btn"><a href="javascript:void(0)" ng-click="ctrl.message()">出演についてメッセージを送る</a></p>
+        </div>
+        <div class="date-alert-index">
+          <a href="javascript:void(0)" ng-click="ctrl.offerDeatil()">
+            <div class="date-alert-index__img usrimg_s" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}')"></div>
+            <p class="date-alert-index__text">{{ctrl.job.jobName}}</p>
+          </a>
+        </div>
+        <div class="date-alert__middle-box2">
+          <div class="date-alert__middle-box2-top">
+            <p class="date-alert__middle-box2-list sns">{{ctrl.offerTypeValue[ctrl.job.offerType]}}</p>
+            <p class="date-alert__middle-box2-list place">{{ctrl.getWorkPrefectures(ctrl.job.workPrefectureId)}}</p>
+          </div>
+          <div class="date-alert__middle-box2-bottom">
+            <p class="date-alert__middle-box2-list date">出演開始日</p>
+            <p class="date-alert__middle-box2-date red">{{ctrl.job.workStartDatetime | date:'yyyy/MM/dd HH:mm'}}</p>
+          </div>
+        </div>
+        <div class="date-alert__bottom">
+          <p class="date-alert__bottom-btn"><a href="javascript:void(0)" ng-click="ctrl.dismiss()">あとで見る</a></p>
+          <p class="date-alert__bottom-btn orange"><a href="javascript:void(0)" ng-click="ctrl.offerDeatil()">確認する</a></p>
+        </div>
+      </div>
+    </script>
+  </div>
+  <!-- タグマネージャータグ -->
+  <script id="tagjs" type="text/javascript">
+    (function () {
+      var tagjs = document.createElement("script");
+      var s = document.getElementsByTagName("script")[0];
+      tagjs.async = true;
+      tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+      s.parentNode.insertBefore(tagjs, s);
+    }());
+  </script>
+  <noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+  </noscript>
+  <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

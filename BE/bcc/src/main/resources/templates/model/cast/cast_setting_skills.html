@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{model/common/layout}">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/cast_setting_skills.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body ng-controller='CastSettingSkillsController as ctrl' th:attr="ng-init='ctrl.init('+${skill}+','+${skillGenre}+','+${regPin}+','+${auth}+');'">
+		<article layout:fragment="contents" class="main" id="layout">
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+			<th:block th:include="model/cast/cast_skill_alert_modal :: cast_skill_alert_modal" />
+			<th:block th:include="model/modal :: cast_modal" />
+			<th:block th:include="model/cast/cast_skill_how_to_write_modal :: cast_skill_how_to_write_modal" />
+			<th:block th:include="model/cast/cast_skill_complete_modal :: cast_skill_complete_modal" />
+
+			<div class="area-all cast-setting">
+				<div class="config-header">
+					<div class="config-header__config" ng-controller="NavigationController as nav"><a href="javascript:void(0);" ng-click="nav.back()"></a><span>スキル新規登録</span></div>
+				</div>
+
+				<div class="area-wrap">
+					<form name="forms.form">
+						<div class="skill-caption">
+							<p class="skill-caption__text">必須項目を入力の上、保存ボタンを押してください。</p>
+							<p class="skill-caption__alert">実績が確認＆証明できないものや、公序良俗に反するものは、事前通知なく削除される可能性がございます。</p>
+						</div><!-- .skill-caption -->
+						
+						<div class="skill-headbtns">
+							<a href="javascript:void(0);" class="skill-headbtns__toppin" ng-class="{on: ctrl.pin==1}" ng-click="ctrl.changePin()">TOPに表示する</a>
+							<a href="javascript:void(0);" class="skill-headbtns__example" ng-click="ctrl.openHowtoWiteModal()">書き方参考例</a>
+							<p class="skill-headbtns__caption">２つまでプロフィールTOPに表示させることができます。</p>
+						</div><!-- .skill-headbtns -->
+
+						<label class="skill-genre" for="skillgenre">
+							<select name="skillgenre" ng-model="ctrl.skill.skillGenreId" ng-options="genre.id as genre.name for genre in ctrl.skillGenre" required="required" id="skillgenre" ng-change="ctrl.selectChange(ctrl.skill.skillGenreId)">
+								<option value="">選択してください</option>
+							</select>
+							<p class="skill-genre__h">ジャンル<span class="skill-genre__required">必須</span></p>
+							<span class="skill-genre__note" ng-class="{selected: ctrl.selectedGenre!=null}">{{ ctrl.selectedGenre!=null ? ctrl.selectedGenre : "選択してください" }}</span>
+						</label><!-- .skill-genre -->
+
+						<div class="config-pro-box">
+							<h2 class="config-pro-box__h">スキル詳細</h2>
+							<div class="config-pro-inputs">
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">スキルタイトル（40文字まで）</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<textarea class="config-pro-inputs__textarea" name="title" id="" cols="30" rows="2"
+									th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Skill).TITLE_MAX_LENGTH}"
+									placeholder="イベントの司会・MCを承ります" ng-model="ctrl.skill.title" required="required">
+									</textarea>
+									<p class="config-pro-caption">スキルにあったタイトルを付けてください。</p>
+								</div><!-- regi-pro-inputs__row -->
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">参考報酬（半角数字）</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<div class="config-pro-price">
+										<input type="text" name="referencePrice" class="config-pro-price__inputtext" placeholder="30000" ng-model="ctrl.skill.referencePrice" th:attr="ng-pattern='/^[0-9]+$/'" required="required"/>
+										<span class="config-pro-price__text">円〜</span>
+									</div>
+									<p class="config-pro-caption">報酬（ギャラ）の参考価格<br/>金額のカンマ（,）入力不要</p>
+								</div><!-- regi-pro-inputs__row -->
+
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">期間または回数</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<div class="config-pro-inputfull">
+										<input type="text" name="period" class="config-pro-inputfull__inputtext" placeholder="2018年10月10日から2019年10月10日まで" ng-model="ctrl.skill.period" required="required" />
+									</div>
+									<p class="config-pro-caption">例）CM契約の場合：３ヶ月、<br />SNS投稿の場合：１回投稿あたり</p>
+								</div><!-- regi-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">スキルの詳細（100文字まで）</span>
+									<span class="config-pro-inputs__required">必須</span>
+									<textarea class="config-pro-inputs__textarea" name="detail" id="" cols="30" rows="4"
+									placeholder="フリーアナウンサーとして活動をしており、記者会見などのイベントからブライダルまで司会・MCを承ることができます。遠方に伺うことも可能。お気軽にオファーください。"
+									ng-model="ctrl.skill.detail" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Skill).DETAIL_MAX_LENGTH}" required="required">
+									</textarea>
+									<p class="config-pro-caption">実際にオファーを受けられる内容を入力してください。<br />わかりやすい言葉で簡潔に具体的な詳細を入力してください。</p>
+								</div><!-- regi-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">実績URL（半角英数字）</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<div class="config-pro-inputfull">
+										<input type="text" name="achivementUrl" class="config-pro-inputfull__inputtext" placeholder="https://cloudcasting.jp/" ng-model="ctrl.skill.achivementUrl"
+										th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_URL+'/'}"/>
+									</div>
+									<p class="config-pro-caption">実績の確認できるURLを入力してください。<br />Instagram、TwitterなどのSNSも可。</p>
+								</div><!-- regi-pro-inputs__row -->
+
+								<div class="config-pro-inputs__row">
+									<span class="config-pro-inputs__h">注意事項（100文字まで）</span>
+									<span class="config-pro-inputs__optional">任意</span>
+									<textarea class="config-pro-inputs__textarea" name="caution" id="" cols="30" rows="5"
+									placeholder="例）&#13;&#10;・衣装持参の場合、事前にイメージをご提示ください。&#13;&#10;・過度な露出がある衣装での撮影はお受けいたしかねます。"
+									ng-model="ctrl.skill.caution" th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Skill).CAUTION_MAX_LENGTH}">
+									</textarea>
+									<p class="config-pro-caption">オファー内容によって条件を入力してください。</p>
+								</div><!-- regi-pro-inputs__row -->
+							</div><!-- config-pro-inputs -->
+						</div><!-- config-pro-box -->
+
+						<div class="config-fixbnr">
+							<ul class="config-fixbnr__list">
+								<li class="config-fixbnr__list__item"><a href="javascript:void(0);" class="btn_orange" ng-click="ctrl.save(forms.form.$invalid, forms.form, ctrl.skill)">保存</a></li>
+							</ul>
+						</div>
+					</form>
+					<div class="config-footer">
+						<div class="config-footer__f">
+							<div class="config-footer__box1"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/profile/info')"><span>基本情報の設定</span></a></div>
+							<div class="config-footer__box1"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/profile/image')"><span>写真編集</span></a></div>
+							<div class="config-footer__box1"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/profile/jobconditions')"><span>出演希望条件</span></a></div>
+						</div>
+						<div class="config-footer__f">
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/top')"><span>トップ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/mypage')"><span>マイページ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/message')"><span>メッセージ</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/history')"><span>出演履歴</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/notice')"><span>お知らせ一覧</span></a></div>
+							<div class="config-footer__box2"><a href="javascript:void(0);" ng-click="ctrl.changePage('/cast/setting')"><span>各種設定</span></a></div>
+						</div>
+					</div>
+
+					<footer class="area-footer">
+						<div class="area-footer__purple" style="display: none"></div>
+						<div class="area-footer__transparent" style="display: none"><!-- ここにログイン前のLPのフッターの内容を書く --></div>
+						<div class="area-footer__gray">© BIJIN&amp;Co.</div>
+					</footer>
+				</div>
+			</div><!-- area-all -->
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

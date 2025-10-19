@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='landingpage',pagenamejp='専用登録ページ編集',pagenameen='REGISTER PAGE'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>専用登録ページ編集｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/regist-page.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+
+		<!--/* controller */-->
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/enterprise/controller/page_edit/page-edit-client-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* service */-->
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* resource */-->
+		<script th:src="@{/js/enterprise/resource/page-edit-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* directive */-->
+		<script th:src="@{/js/common/directive/gcs-file-dropzone-for-enterprise.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!--/* value */-->
+	</head>
+
+	<body ng-controller='PageEditClientController as ctrl' th:attr="ng-init='ctrl.init(' + ${registPage} + ',\'' + ${agencyCode} + '\')'">
+		<div class="area-all">
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+			<div class="area-main">
+				<div class="area-tabarea">
+					<ul class="prt-tablist">
+						<li class="prt-tablist__item registered-client"><a th:href="${T(jp.cloudcasting.bijin.portal.EnterpriseConstants.URL).LINK_TO_REGIST_PAGE_CAST}">キャスト専用登録ページを編集</a></li>
+						<li class="prt-tablist__item registered-offer current"><a>クライアント専用登録ページを編集</a></li>
+					</ul><!-- .prt-tablist -->
+
+					<div class="prt-infoedit__confirm">
+						<a ng-href="/client/public/register/agency?code={{ctrl.agencyCode}}" target="_blank">クライアント登録ページを確認</a>
+					</div>
+
+					<form action="" class="area-infoedit">
+						<ul class="prt-infoeditlist">
+							<li class="prt-infoeditlist__item">
+								<div class="prt-infoeditlist__th">
+									<p class="prt-infoeditlist__h">ロゴ画像</p>
+									<p class="prt-infoeditlist__hcaption">（推奨サイズ　w320）</p>          
+								</div>
+								<div class="prt-infoeditlist__td">
+									<ul class="prt-imgselect">
+										<li class="prt-imgselect__item">
+											<div id="clientLogoImg" name="clientLogoImg01" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="5" data-max-file-length="1" ng-required="true" ng-model="ctrl.registPage.clientLogoImg" data-init-subdir="/uploaded/castlist/{{ctrl.agencyCode}}/">
+												<label for="clientLogoImg01" class="img-label prt-imgselect__label">
+													<p class="prt-imgselect__text">ドラッグ&amp;ドロップ または<br/>クリックして画像を追加</p>
+													<p class="prt-imgselect__btn">ファイルを選択</p>
+												</label>
+											</div> 
+										</li>
+									</ul>
+								</div>
+							</li>
+							<li class="prt-infoeditlist__item">
+								<div class="prt-infoeditlist__th">
+									<p class="prt-infoeditlist__h">背景画像</p>
+									<p class="prt-infoeditlist__hcaption">（推奨サイズ　w1200xh628）</p>          
+								</div>
+								<div class="prt-infoeditlist__td">
+									<ul class="prt-imgselect">
+										<li class="prt-imgselect__item">
+											<div id="clientBackgroundImg" name="clientBackgroundImg01" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="5" data-max-file-length="1" ng-required="true" ng-model="ctrl.registPage.clientBackgroundImg" data-init-subdir="/uploaded/castlist/{{ctrl.agencyCode}}/">
+												<label for="clientBackgroundImg01" class="img-label prt-imgselect__label">
+													<p class="prt-imgselect__text">ドラッグ&amp;ドロップ または<br/>クリックして画像を追加</p>
+													<p class="prt-imgselect__btn">ファイルを選択</p>
+												</label>
+											</div> 
+										</li>
+									</ul>
+								</div>
+							</li>
+							<li class="prt-infoeditlist__item">
+								<div class="prt-infoeditlist__th">
+									<p class="prt-infoeditlist__h">キャッチフレーズ</p>
+									<p class="prt-infoeditlist__hcaption">（最大全角60文字）</p>          
+									<div class="prt-formcheckboxs__item"></div>
+								</div>
+								<div class="prt-infoeditlist__td">
+									<div class="prt-infoeditlist__input"><input type="text" name="catchPhrase" ng-model="ctrl.registPage.catchPhrase" maxlength="60" /></div>
+								</div>
+							</li>
+							<li class="prt-infoeditlist__item">
+								<div class="prt-infoeditlist__th">
+									<p class="prt-infoeditlist__h">リード文</p>
+									<p class="prt-infoeditlist__hcaption">（最大全角300文字）</p>          
+									<div class="prt-formcheckboxs__item"></div>
+								</div>
+								<div class="prt-infoeditlist__td">
+									<div class="prt-infoeditlist__input"><textarea name="aboutLede" ng-model="ctrl.registPage.aboutLede" maxlength="300"></textarea></div>
+								</div>
+							</li>
+							<li class="prt-infoeditlist__item">
+								<div class="prt-infoeditlist__th">
+									<p class="prt-infoeditlist__h">アバウト画像1</p>
+									<p class="prt-infoeditlist__hcaption">推奨サイズ<br />1枚の場合：w1440×h400<br />2枚の場合：w720×h400</p>
+								</div>
+								<div class="prt-infoeditlist__td">
+									<ul class="prt-imgselect">
+										<li class="prt-imgselect__item">
+											<div id="clientAboutImg1" name="clientAboutImg02" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="5" data-max-file-length="1" ng-required="true" ng-model="ctrl.registPage.clientAboutImg1" data-init-subdir="/uploaded/castlist/{{ctrl.agencyCode}}/">
+												<label for="clientAboutImg02" class="img-label prt-imgselect__label">
+													<p class="prt-imgselect__text">ドラッグ&amp;ドロップ または<br/>クリックして画像を追加</p>
+													<p class="prt-imgselect__btn">ファイルを選択</p>
+												</label>
+											</div> 
+										</li>
+									</ul>   
+								</div>
+							</li>
+							<li class="prt-infoeditlist__item">
+								<div class="prt-infoeditlist__th">
+									<p class="prt-infoeditlist__h">アバウト画像2</p>
+									<p class="prt-infoeditlist__hcaption">推奨サイズ　2枚の場合：w720×h400</p>          
+									<p class="prt-infoeditlist__hcaption">2枚の場合は、画像の高さを同じにする事</p>
+								</div>
+								<div class="prt-infoeditlist__td">
+									<ul class="prt-imgselect">
+										<li class="prt-imgselect__item">
+											<div id="clientAboutImg2" name="clientAboutImg03" gcs-file-dropzone="[image/png, image/jpeg, image/gif]" data-max-file-size="5" data-max-file-length="1" ng-required="true" ng-model="ctrl.registPage.clientAboutImg2" data-init-subdir="/uploaded/castlist/{{ctrl.agencyCode}}/">
+												<label for="clientAboutImg03" class="img-label prt-imgselect__label">
+													<p class="prt-imgselect__text">ドラッグ&amp;ドロップ または<br/>クリックして画像を追加</p>
+													<p class="prt-imgselect__btn">ファイルを選択</p>
+												</label>
+											</div>
+										</li>
+									</ul>
+								</div>
+							</li>
+						</ul><!-- .prt-infoeditlist -->
+						<div class="area-infoedit__save"><a href="javascript:void(0)" ng-click="ctrl.save()">保存する</a></div>
+					</form><!-- .area-infoedit -->
+				</div><!-- .area-tabarea -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+		</div><!-- .area-all -->
+
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

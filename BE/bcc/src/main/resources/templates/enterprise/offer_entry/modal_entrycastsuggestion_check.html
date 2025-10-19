@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>トップ｜プロダクション機能</title>
+  <link rel="stylesheet" href="/css/enterprise/style.css" />
+  <link rel="stylesheet" href="/css/enterprise/add.css" />
+
+</head>
+
+<body>
+
+  <th:block th:fragment="modal_entrycastsuggestion_check">
+    <script type="text/ng-template" id="modal_entrycastsuggestion_check">
+
+  <div class="area-modal">
+    <a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+
+    <div class="prt-entrysheet">
+      <p class="prt-entrysheet__h">提案シート 確認画面</p>
+
+      <div class="prt-entrysheet__head">
+        <div class="prt-entrysheet__thumb usrimg_s" style="background-image: url('/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}')"></div>
+        <div class="prt-entrysheet__content">
+          <p class="prt-entrysheet__offername">{{ctrl.jobDetail.jobName}}</p>
+          <ul class="prt-entrysheet__selectlist">
+            <li class="prt-entrysheet__selectlist__item">
+              ジャンル：<span>{{ctrl.offerTypeValues[ctrl.jobDetail.offerType]}}</span>
+            </li>
+            <li class="prt-entrysheet__selectlist__item">
+              エリア：<span>{{ctrl.getWorkPrefectures(ctrl.jobDetail.workPrefectureId)}}</span>
+            </li>
+            <li class="prt-entrysheet__selectlist__item">
+              締め切り：<span>{{ctrl.jobDetail.recruitmentEndDatetime}}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="check-cast">
+        <ul class="check-cast__table">
+          <li class="check-cast__th">キャスト名</li>
+          <li class="check-cast__td">{{ctrl.castDetail.name}}</li>
+          <li class="check-cast__th">プロフィール画像</li>
+          <li class="check-cast__td"><p class="prt-entrysheet__production-profile__pic" style="background-image: url('{{ctrl.changeUrlImageToIcon(ctrl.castDetail.bmsImageHash1)}}')"></p></li>
+          <li class="check-cast__th">キャッチコピー</li>
+          <li class="check-cast__td">{{ctrl.castDetail.catchCopy}}</li>
+          <li class="check-cast__th">所属プロダクション</li>
+          <li class="check-cast__td check-cast__td--flex">
+            <div ng-if="ctrl.clientDetail.icon != null">
+            <img ng-if="ctrl.logo.castGenreImage != null" src="/uploaded/castlist/{{ctrl.logo.tagCastListId}}/{{ctrl.logo.castGenreImage}}" style="width: 60px;height: 60px;margin-right: .8rem;" />
+          </div>
+              <p ng-if="ctrl.clientDetail.icon == null" class="prt-entrysheet__production-profile__prod-img"></p>
+            <p ng-if="ctrl.logo.castGenreImage != null" class="prt-entrysheet__production-profile__prod-text"><a href="javascript:void(0)" ng-click="ctrl.profile(ctrl.logo.urlCode)" >{{ctrl.castDetail.productionName}}</a></p>
+            <p ng-if="ctrl.logo.castGenreImage == null" class="prt-entrysheet__production-profile__prod-text"><a style="color: #0b0b0b">{{ctrl.castDetail.productionName}}</a></p>
+          </li>
+        </ul>
+        <ul class="check-cast__table">
+          <li class="check-cast__th">キャスト紹介文</li>
+          <li class="check-cast__td">
+            <p class="check-cast__td__text" style="white-space: pre-wrap">{{ctrl.recommend.myAppeal}}</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="check-conditions">
+        <p class="check-conditions__title" ng-if="ctrl.recommend.workStartTime || ctrl.recommend.workEndTime">出演日</p>
+        <div class="check-conditions__table" ng-if="ctrl.recommend.workStartTime">
+          <div class="check-conditions__th">開始日</div>
+          <div class="check-conditions__td"><a>{{ctrl.recommend.workStartTime | date: 'yyyy-MM-dd HH:mm' }}</a></div>
+        </div>
+        <div class="check-conditions__table" ng-if="ctrl.recommend.workEndTime">
+          <div class="check-conditions__th">終了日</div>
+          <div class="check-conditions__td"><a>{{ctrl.recommend.workEndTime | date: 'yyyy-MM-dd HH:mm' }}</a></div>
+        </div>
+        <div class="check-conditions__table" ng-if="ctrl.recommend.workTimeComment">
+          <div class="check-conditions__th">コメント</div>
+          <div class="check-conditions__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.workTimeComment}}</div>
+        </div>
+        <p class="check-conditions__title" ng-if = "ctrl.recommend.contractEndTime || ctrl.recommend.contractStartTime">契約期間</p>
+        <div class="check-conditions__table" ng-if="ctrl.recommend.contractStartTime">
+          <div class="check-conditions__th">開始日</div>
+          <div class="check-conditions__td">{{ctrl.recommend.contractStartTime | date: yyyy/MM/dd}}</div>
+        </div>
+        <div class="check-conditions__table" ng-if="ctrl.recommend.contractEndTime">
+          <div class="check-conditions__th">終了日</div>
+          <div class="check-conditions__td">{{ctrl.recommend.contractEndTime | date: yyyy/MM/dd}}</div>
+        </div>
+        <div class="check-conditions__table" ng-if = "ctrl.recommend.contractPeriodComment">
+          <div class="check-conditions__th">コメント</div>
+          <div class="check-conditions__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.contractPeriodComment}}</div>
+        </div>
+        <p class="check-conditions__title" ng-if="ctrl.recommend.wageProposal">希望報酬</p>
+        <div class="check-conditions__table" ng-if="ctrl.recommend.wageProposal">
+          <div class="check-conditions__th">金額</div>
+          <div class="check-conditions__td">{{ctrl.recommend.wageProposal}} 円〜</div>
+        </div>
+        <div class="check-conditions__table" ng-if="ctrl.recommend.wageProposalComment">
+          <div class="check-conditions__th">コメント</div>
+          <div class="check-conditions__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.wageProposalComment}}</div>
+        </div>
+        <p class="check-conditions__title" ng-if="ctrl.recommend.others">その他（留意事項など）</p>
+        <div class="check-conditions__table" ng-if="ctrl.recommend.others">
+          <div class="check-conditions__th">コメント</div>
+          <div class="check-conditions__td">
+            <a style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.others}}</a></div>
+          </div>
+      </div>
+
+      <div class="check-other" ng-if="ctrl.jobDetail.picture1Caption || ctrl.jobDetail.picture2Caption || ctrl.jobDetail.movieCaption">
+        <div class="check-other__table" ng-if="ctrl.jobDetail.picture1Caption">
+          <div class="check-other__th">{{ctrl.jobDetail.picture1Caption}}<span>(5MB以下)</span></div>
+          <div class="check-other__td">
+            <img ng-src="/uploaded/{{ctrl.recommend.image1}}" />
+          </div>
+        </div>
+        <div class="check-other__table" ng-if="ctrl.jobDetail.picture2Caption">
+          <div class="check-other__th">{{ctrl.jobDetail.picture2Caption}}<span>(5MB以下)</span></div>
+          <div class="check-other__td">
+            <img ng-src="/uploaded/{{ctrl.recommend.image2}}" />
+          </div>
+        </div>
+        <div class="check-other__table" ng-if="ctrl.jobDetail.movieCaption">
+          <div class="check-other__th">{{ctrl.jobDetail.movieCaption}}</div>
+          <div class="check-other__td" ng-cloak="" ng-if="ctrl.recommend.video">
+            <video controls="controls" muted="muted" webkit-playsinline="webkit-playsinline" playsinline="playsinline" preload="auto" loop="loop" class="check-other__td__video">
+              <source ng-src="{{ctrl.moviePass}}" type="video/mp4" />
+              <source ng-src="{{ctrl.moviePass}}" type="video/quicktime" />
+            </video>
+          </div>
+          <div class="check-other__td" ng-if="ctrl.recommend.videoUrl">
+              <a href="javascript:void(0)" style="white-space: pre-wrap; width: 520px; text-decoration: underline; color:#1faede" ng-click="ctrl.redirect(ctrl.recommend.videoUrl)">{{ctrl.recommend.videoUrl}}</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="check-other" ng-if="ctrl.jobDetail.freeQuestion1 || ctrl.jobDetail.freeQuestion2 || ctrl.jobDetail.freeQuestion3 || ctrl.jobDetail.freeQuestion4 || ctrl.jobDetail.freeQuestion5">
+        <div class="check-other__table" ng-if="ctrl.jobDetail.freeQuestion1">
+          <div class="check-other__th">{{ctrl.jobDetail.freeQuestion1}}</div>
+          <div class="check-other__td">{{ctrl.recommend.answer1}}</div>
+        </div>
+        <div class="check-other__table" ng-if="ctrl.jobDetail.freeQuestion2">
+          <div class="check-other__th">{{ctrl.jobDetail.freeQuestion2}}</div>
+          <div class="check-other__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.answer2}}</div>
+        </div>
+        <div class="check-other__table" ng-if="ctrl.jobDetail.freeQuestion3">
+          <div class="check-other__th">{{ctrl.jobDetail.freeQuestion3}}</div>
+          <div class="check-other__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.answer3}}</div>
+        </div>
+        <div class="check-other__table" ng-if="ctrl.jobDetail.freeQuestion4">
+          <div class="check-other__th">{{ctrl.jobDetail.freeQuestion4}}</div>
+          <div class="check-other__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.answer4}}</div>
+        </div>
+        <div class="check-other__table" ng-if="ctrl.jobDetail.freeQuestion5">
+          <div class="check-other__th">{{ctrl.jobDetail.freeQuestion5}}</div>
+          <div class="check-other__td" style="white-space: pre-wrap; word-break : break-all">{{ctrl.recommend.answer5}}</div>
+        </div>
+      </div>
+
+      <div class="check-cast">
+        <ul class="check-cast__table" ng-show="ctrl.getCastStatus(ctrl.cast) != null">
+          <li class="check-cast__th">ステータス</li>
+          <li class="check-cast__td">
+            <p class="check-cast__td__text" style="white-space: pre-wrap">{{ctrl.getCastStatusName(ctrl.cast)}}</p>
+          </li>
+        </ul>
+        <div ng-show="ctrl.getProposalReason(ctrl.cast) != null && ctrl.cast.castRecommendStatus == 2" style="margin-top: 2.8rem;">
+          <ul class="check-cast__table">
+            <li class="check-cast__th">提案の見送り理由</li>
+            <li class="check-cast__td">
+              <p class="check-cast__td__text" style="white-space: pre-wrap">{{ctrl.getProposalReason(ctrl.cast)}}</p>
+            </li>
+          </ul>
+          <ul class="check-cast__table" style="margin-top: 0px; border-top: none;">
+            <li class="check-cast__th">詳細な理由</li>
+            <li class="check-cast__td">
+              <p class="check-cast__td__text" style="white-space: pre-wrap; word-break: break-all;">{{ctrl.getProposalDetail(ctrl.cast)}}</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="prt-entrysheet__footer">
+        <p class="prt-entrysheet__btn--white"><a href="javascript:void(0)" ng-click="ctrl.dismiss()">閉じる</a></p>
+      </div>
+
+    </div>
+  </div><!-- .area-modal -->
+
+</script>
+  </th:block>
+  <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

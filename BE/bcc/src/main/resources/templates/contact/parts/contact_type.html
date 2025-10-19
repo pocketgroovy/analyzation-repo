@@ -1,0 +1,790 @@
+<th:block th:fragment="contact_type">
+  <div class="contact-formbox">
+    <h3 class="contact-formbox__h"
+        ng-style="{'display': ctrl.checkContent(ctrl.contact.contactType, ctrl.contact.contactTypeDetailOption)}">お問い合わせ内容</h3>
+    <ul class="contact-formlist">
+      <span ng-show="ctrl.contact.contactType != 3">
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7, 8])">
+          <div class="contact-formlist__th">対象サービス・商品・番組</div>
+          <div class="contact-formlist__td">
+            <input name="serviceName" class="w750" type="text" placeholder="化粧品ブランド「BIJIN」"
+              ng-model="ctrl.contact.serviceName" />
+            <span class="contact-formlist__caption" ng-show="ctrl.contact.contactType == 7 || ctrl.contact.contactType == 8">CMキャラクタとなる商品、またはサービス。モデル着用する商品・サービス。出演番組名など</span>
+            <span class="contact-formlist__caption" ng-show="[1, 2].includes(ctrl.contact.contactType)">ご予定の商品名・サービス名・番組名・イベント名など。</span>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7, 8])">
+          <div class="contact-formlist__th required">キャスティングの目的</div>
+          <div class="contact-formlist__td">
+            <textarea name="purpose" class="w750" ng-model="ctrl.contact.purpose"
+              ng-required="ctrl.showByContactTypes([1, 2, 7, 8])"
+              ng-class="{error : (contactForm.purpose.$touched || contactForm.$submitted) &amp;&amp; contactForm.purpose.$error.required}"></textarea>
+            <p class="contact-formlist__error"
+              ng-show="(ctrl.showByContactTypes([1, 2, 7, 8])) &amp;&amp; (contactForm.purpose.$touched || contactForm.$submitted) &amp;&amp; contactForm.purpose.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7])">
+          <div class="contact-formlist__th">顧客ターゲット</div>
+          <div class="contact-formlist__td">
+            <input name="target" class="w750" type="text" placeholder="25∼35歳を中心としたファッション感度の高い男女"
+              ng-model="ctrl.contact.target" />
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.checkDisplayDetail(ctrl.contact.contactType)">
+          <div class="contact-formlist__th">内容詳細</div>
+          <div class="contact-formlist__td">
+            <textarea name="detail" class="w750" ng-model="ctrl.contact.detail" ng-reuired="true"></textarea>
+            <span class="contact-formlist__caption">お問い合わせ内容を詳しくご記入いただけると、スムーズな応対が可能です。</span>
+            <p class="contact-formlist__error"
+              ng-show="(contactForm.detail.$touched || contactForm.$submitted) &amp;&amp; contactForm.detail.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item"
+            ng-show="ctrl.contact.contactType === 4 && ctrl.contact.contactTypeDetailOption === 2">
+          <div class="contact-formlist__th required">説明方法</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formcategory" style="justify-content: unset">
+              <div class="category-item" style="width: 15%">
+                <label class="custom-radio">
+                  <input type="radio" name="explain" ng-value="1" ng-model="ctrl.contact.explainOption"
+                         ng-required="ctrl.contact.contactType === 4 && ctrl.contact.contactTypeDetailOption === 2"/>
+                  <span class="label-text" style="background-color: unset">オンライン</span>
+                </label>
+              </div>
+              <div class="category-item" style="width: 9%; margin-left: 317px;">
+                <label class="custom-radio">
+                  <input type="radio" name="explain" ng-value="2" ng-model="ctrl.contact.explainOption"
+                         ng-required="ctrl.contact.contactType === 4 && ctrl.contact.contactTypeDetailOption === 2"/>
+                  <span class="label-text" style="background-color: unset">電話</span>
+                </label>
+              </div>
+            </div>
+            <span class="contact-formlist__caption">ご希望の連絡方法をご選択ください。</span>
+            <p class="contact-formlist__error"
+               ng-show="(ctrl.contact.contactType === 4 && ctrl.contact.contactTypeDetailOption === 2) &amp;&amp; (contactForm.explain.$touched || contactForm.$submitted) &amp;&amp; contactForm.explain.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item"
+            ng-show="ctrl.contact.contactType === 4 && ctrl.contact.contactTypeDetailOption === 2">
+          <div class="contact-formlist__th">希望日程</div>
+          <div class="contact-formlist__td">
+            <textarea name="desiredDate" placeholder="{{ctrl.desiredDatePlaceholder}}" class="w750" ng-model="ctrl.contact.desiredDate"></textarea>
+            <span class="contact-formlist__caption">ご希望の日程をご記入ください。</span>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item"
+            ng-show="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 4">
+          <div class="contact-formlist__th required">オファーの状態</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formcategory">
+              <div class="category-item">
+                <label class="custom-radio">
+                  <input type="radio" name="offerStatus" ng-value="1" ng-model="ctrl.contact.offerStatusOption"
+                         ng-required="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 4"/>
+                  <span class="label-text">未公開</span>
+                </label>
+              </div>
+              <div class="category-item">
+                <label class="custom-radio">
+                  <input type="radio" name="offerStatus" ng-value="2" ng-model="ctrl.contact.offerStatusOption"
+                         ng-required="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 4"/>
+                  <span class="label-text">公開中</span>
+                </label>
+              </div>
+            </div>
+            <p class="contact-formlist__error"
+               ng-show="(ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 4) &amp;&amp; (contactForm.offerStatus.$touched || contactForm.$submitted) &amp;&amp; contactForm.offerStatus.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item"
+            ng-show="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5">
+          <div class="contact-formlist__th required">決済状況</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formcategory">
+              <div class="category-item">
+                <label class="custom-radio">
+                  <input type="radio" name="paymentStatus" ng-value="1" ng-model="ctrl.contact.paymentStatusOption"
+                         ng-required="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5"/>
+                  <span class="label-text">決済前</span>
+                </label>
+              </div>
+              <div class="category-item">
+                <label class="custom-radio">
+                  <input type="radio" name="paymentStatus" ng-value="2" ng-model="ctrl.contact.paymentStatusOption"
+                         ng-required="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5"/>
+                  <span class="label-text">決済後</span>
+                </label>
+              </div>
+            </div>
+            <p class="contact-formlist__error"
+               ng-show="(ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5) &amp;&amp; (contactForm.paymentStatus.$touched || contactForm.$submitted) &amp;&amp; contactForm.paymentStatus.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item"
+            ng-show="ctrl.contact.contactType === 9 && (ctrl.contact.contactTypeDetailOption === 4 || ctrl.contact.contactTypeDetailOption === 5)">
+          <div class="contact-formlist__th required">オファーID</div>
+          <div class="contact-formlist__td" style="padding: 1.6rem 2.8rem 1.6rem 2rem">
+            <div class="contact-formlist__tdrow" style="width: calc(100% + 18px);">
+              <input name="offerId" class="" type="text" placeholder="例）JB〇〇〇〇〇〇〇〇　OF〇〇〇〇〇〇〇〇" ng-model="ctrl.contact.offerId"
+                     ng-pattern="/^-?[0-9A-Za-z]*$/"
+                     ng-class="{error : (ctrl.contact.contactType == 9 &amp;&amp; (ctrl.contact.contactTypeDetailOption == 4 || ctrl.contact.contactTypeDetailOption == 5))
+                                &amp;&amp; (contactForm.offerId.$touched || contactForm.$submitted) &amp;&amp; (contactForm.offerId.$error.required || contactForm.offerId.$error.pattern)}"
+                     ng-required="ctrl.contact.contactType === 9 && (ctrl.contact.contactTypeDetailOption === 4 || ctrl.contact.contactTypeDetailOption === 5)" />
+            </div>
+            <span class="contact-formlist__caption">半角英数字　該当のオファーIDをご記入ください。</span>
+            <p class="contact-formlist__error"
+               ng-show="(ctrl.contact.contactType == 9 &amp;&amp; (ctrl.contact.contactTypeDetailOption == 4 || ctrl.contact.contactTypeDetailOption == 5))
+                                &amp;&amp; (contactForm.offerId.$touched || contactForm.$submitted) &amp;&amp; (contactForm.offerId.$error.required)">
+              ※必須項目です</p>
+            <p class="contact-formlist__error"
+               ng-show="(ctrl.contact.contactType == 9 &amp;&amp; (ctrl.contact.contactTypeDetailOption == 4 || ctrl.contact.contactTypeDetailOption == 5))
+                                &amp;&amp; (contactForm.offerId.$touched || contactForm.$submitted) &amp;&amp; (contactForm.offerId.$error.pattern)">
+              ※オファーIDは半角英数字でご入力ください</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item"
+            ng-show="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5">
+            <div class="contact-formlist__th required">対象キャスト名</div>
+            <div class="contact-formlist__td" style="padding: 1.6rem 2.8rem 1.6rem 2rem">
+              <textarea name="targetCastName" placeholder="&#13;&#10;太郎、時子"
+                        style="min-height: 90px; width: calc(100% + 18px); font-family: HiraginoSans-W3;" ng-model="ctrl.contact.targetCastName"
+                        ng-required="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5"
+                        ng-class="{error : (contactForm.targetCastName.$touched || contactForm.$submitted) &amp;&amp; contactForm.targetCastName.$error.required}"></textarea>
+              <span class="contact-formlist__caption">複数人の場合は、「、」や「・」などわかるように区切ってください。</span>
+              <p class="contact-formlist__error"
+                 ng-show="(ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5) &amp;&amp; (contactForm.targetCastName.$touched || contactForm.$submitted) &amp;&amp; contactForm.targetCastName.$error.required">
+              ※必須項目です</p>
+            </div>
+        </li>
+
+        <li class="contact-formlist__item"
+            ng-show="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5">
+            <div class="contact-formlist__th required">プロフィールコード</div>
+            <div class="contact-formlist__td" style="padding: 1.6rem 2.8rem 1.6rem 2rem">
+              <textarea name="profileCode" placeholder="&#13;&#10;MzE4MzYd94a、MzE4MzUd71e" ng-pattern="/^[0-9A-Za-z、・]+$/"
+                        style="min-height: 90px; width: calc(100% + 18px); font-family: HiraginoSans-W3;" ng-model="ctrl.contact.profileCode"
+                        ng-required="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5"
+                        ng-class="{error : (contactForm.profileCode.$touched || contactForm.$submitted) &amp;&amp; (contactForm.profileCode.$error.required || contactForm.profileCode.$error.pattern)}"></textarea>
+              <span class="contact-formlist__caption">半角数字　複数人の場合は、「、」や「・」などわかるように区切ってください。</span>
+              <p class="contact-formlist__error"
+                 ng-show="(ctrl.contact.contactType == 9 &amp;&amp; (ctrl.contact.contactTypeDetailOption == 4 || ctrl.contact.contactTypeDetailOption == 5))
+                                &amp;&amp; (contactForm.profileCode.$touched || contactForm.$submitted) &amp;&amp; (contactForm.profileCode.$error.required)">
+                ※必須項目です</p>
+              <p class="contact-formlist__error"
+                 ng-show="(ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5) &amp;&amp; (contactForm.profileCode.$touched || contactForm.$submitted) &amp;&amp; (contactForm.profileCode.$error.pattern)">
+                ※プロフィールコードは半角英数字でご入力ください</p>
+            </div>
+        </li>
+
+        <li class="contact-formlist__item"
+            ng-show="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5">
+          <div class="contact-formlist__th required">キャンセル理由</div>
+          <div class="contact-formlist__td" style="padding: 1.6rem 2.8rem 1.6rem 2rem">
+            <textarea name="cancellationReason"
+                      class="w750"
+                      style="min-height: 90px; width: calc(100% + 18px); font-family: HiraginoSans-W3;"
+                      ng-model="ctrl.contact.cancellationReason"
+                      ng-class="{error : (contactForm.cancellationReason.$touched || contactForm.$submitted) &amp;&amp; contactForm.cancellationReason.$error.required}"
+                      ng-required="ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5"></textarea>
+            <span class="contact-formlist__caption">※キャンセル理由を詳しくご記入いただけると、スムーズな応対が可能です。</span>
+            <p class="contact-formlist__error"
+               ng-show="(ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 5) &amp;&amp; (contactForm.cancellationReason.$touched || contactForm.$submitted) &amp;&amp; contactForm.cancellationReason.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([8])">
+          <div class="contact-formlist__th required">起用予定キャストのジャンル</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formcategory">
+              <div class="category-item">
+                <label class="custom-radio">
+                  <input type="radio" name="castType" ng-value="1" ng-model="ctrl.contact.castTypeOption"
+                         ng-required="ctrl.showByContactTypes([8])"/>
+                  <span class="label-text" style="width: 274px">タレント・著名人</span>
+                </label>
+              </div>
+              <div class="category-item">
+                <label class="custom-radio">
+                  <input type="radio" name="castType" ng-value="2" ng-model="ctrl.contact.castTypeOption"
+                         ng-required="ctrl.showByContactTypes([8])"/>
+                  <span class="label-text" style="width: 274px">インフルエンサー</span>
+                </label>
+              </div>
+            </div>
+            <p class="contact-formlist__error"
+               ng-show="ctrl.showByContactTypes([8]) &amp;&amp; (contactForm.castType.$touched || contactForm.$submitted) &amp;&amp; contactForm.castType.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7, 8])">
+          <div class="contact-formlist__th">起用予定キャスト</div>
+          <div class="contact-formlist__td">
+            <input name="cast" type="text" class="w750" placeholder="山本花子、田中太郎、佐藤一郎" ng-model="ctrl.contact.cast" />
+            <span class="contact-formlist__caption">複数人の場合は、「、」や「・」などわかるように区切ってください。</span>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7, 8])">
+          <div class="contact-formlist__th required">起用予定人数</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formlist__tdrow">
+              <input name="castCount" class="w280" type="text" placeholder="30" ng-model="ctrl.contact.castCount"
+                ng-class="{error : ctrl.showByContactTypes([1, 2, 7, 8]) &amp;&amp; (contactForm.castCount.$touched || contactForm.$submitted) &amp;&amp; (contactForm.castCount.$error.required || contactForm.castCount.$error.pattern)}"
+                ng-pattern="/^-?\d+$/" ng-required="ctrl.showByContactTypes([1, 2, 7, 8])" />　人
+            </div>
+            <span class="contact-formlist__caption">半角数字</span>
+            <p class="contact-formlist__error"
+              ng-show="(contactForm.castCount.$touched || contactForm.$submitted) &amp;&amp; contactForm.castCount.$error.pattern">
+              ※起用予定人数は半角数字でご入力ください</p>
+            <p class="contact-formlist__error"
+              ng-show="ctrl.showByContactTypes([1, 2, 7, 8]) &amp;&amp; (contactForm.castCount.$touched || contactForm.$submitted) &amp;&amp; contactForm.castCount.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7, 8])">
+          <div class="contact-formlist__th">起用予定日</div>
+          <div class="contact-formlist__td">
+            <input name="castDate" class="w280" type="text" placeholder="2020年２月〜７月（予定）"
+              ng-model="ctrl.contact.castDate" />
+            <span class="contact-formlist__caption">実施日が確定していない場合は、おおよその目処をご入力ください。</span>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([8])">
+          <div class="contact-formlist__th">投稿メディア</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formcategory">
+              <div class="category-item" style="width: 20%">
+                <label class="custom-radio">
+                  <input type="radio" name="sns" ng-value="1" ng-model="ctrl.contact.snsOption"/>
+                  <span class="label-text" style="background-color: unset">Instagram</span>
+                </label>
+              </div>
+              <div class="category-item" style="width: 20%">
+                <label class="custom-radio">
+                  <input type="radio" name="sns" ng-value="2" ng-model="ctrl.contact.snsOption"/>
+                  <span class="label-text" style="background-color: unset">Twitter</span>
+                </label>
+              </div>
+              <div class="category-item" style="width: 20%">
+                <label class="custom-radio">
+                  <input type="radio" name="sns" ng-value="3" ng-model="ctrl.contact.snsOption"/>
+                  <span class="label-text" style="background-color: unset">TikTok</span>
+                </label>
+              </div>
+              <div class="category-item" style="width: 20%">
+                <label class="custom-radio">
+                  <input type="radio" name="sns" ng-value="4" ng-model="ctrl.contact.snsOption"/>
+                  <span class="label-text" style="background-color: unset">YouTube</span>
+                </label>
+              </div>
+              <div class="category-item" style="width: 20%">
+                <label class="custom-radio">
+                  <input type="radio" name="sns" ng-value="5" ng-model="ctrl.contact.snsOption"/>
+                  <span class="label-text" style="background-color: unset">その他</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([8])">
+          <div class="contact-formlist__th">投稿回数</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formlist__tdrow">
+              <input name="numberOfPosts" type="text" class="w280" ng-model="ctrl.contact.numberOfPosts"
+                     ng-pattern="/^-?\d+$/"
+                     ng-class="{error : (ctrl.contact.contactType == 8) &amp;&amp; (contactForm.numberOfPosts.$touched || contactForm.$submitted) &amp;&amp; (contactForm.numberOfPosts.$error.required || contactForm.numberOfPosts.$error.pattern)}" />
+            </div>
+            <span class="contact-formlist__caption">半角数字</span>
+            <p class="contact-formlist__error"
+               ng-show="(contactForm.numberOfPosts.$touched || contactForm.$submitted) &amp;&amp; contactForm.numberOfPosts.$error.pattern">
+              ※投稿回数は半角数字でご入力ください</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 7, 8])">
+          <div class="contact-formlist__th">場所</div>
+          <div class="contact-formlist__td">
+            <input name="place" type="text" placeholder="BIJINスタジオ" class="w750" ng-model="ctrl.contact.place" />
+            <span class="contact-formlist__caption">住所・建物名など</span>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="">
+          <div class="contact-formlist__th">イベント名</div>
+          <div class="contact-formlist__td">
+            <input name="eventName" type="text" class="w750"  placeholder="社内研修" ng-model="ctrl.contact.eventName" />
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 7, 8])">
+          <div class="contact-formlist__th">肖像利用期間</div>
+          <div class="contact-formlist__td">
+            <input name="portraitDate" class="w280" type="text" ng-model="ctrl.contact.portraitDate" />
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 7, 8])">
+          <div class="contact-formlist__th">競合排他の有無</div>
+          <div class="contact-formlist__td">
+            <textarea name="rivalryExclusion" class="w750" ng-model="ctrl.contact.rivalryExclusion"></textarea>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([1, 2, 8])">
+          <div class="contact-formlist__th required">ご予算（消費税・交通費除く）</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formlist__tdrow">
+              <input name="budget" type="text" class="w280" placeholder="50000" ng-model="ctrl.contact.budget"
+                ng-pattern="/^-?\d+$/" ng-required="ctrl.contact.contactType == 1 || ctrl.contact.contactType == 2 || ctrl.contact.contactType == 8"
+                ng-class="{error : ctrl.showByContactTypes([1, 2, 8]) &amp;&amp; (contactForm.budget.$touched || contactForm.$submitted) &amp;&amp; (contactForm.budget.$error.required || contactForm.budget.$error.pattern)}" />
+              <span class="contact-formlist__unit">円</span>
+            </div>
+            <span class="contact-formlist__caption">半角数字</span>
+            <p class="contact-formlist__error"
+              ng-show="(contactForm.budget.$touched || contactForm.$submitted) &amp;&amp; contactForm.budget.$error.pattern">
+              ※ご予算は半角数字でご入力ください</p>
+            <p class="contact-formlist__error"
+              ng-show="ctrl.showByContactTypes([1, 2, 8]) &amp;&amp; (contactForm.budget.$touched || contactForm.$submitted) &amp;&amp; contactForm.budget.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([10])">
+          <div class="contact-formlist__th required">会員種別</div>
+          <div class="contact-formlist__td">
+            <select name="membershipType" ng-model="ctrl.contact.membershipTypeOption"
+                    ng-options="membershipType.label for membershipType in ctrl.membershipTypeList"
+                    class="pulldown-contact"
+                    ng-required="ctrl.showByContactTypes([10])">
+                      <option value="" selected>-- 選択してください --</option>
+            </select>
+            <span class="contact-formlist__caption">ご利用のユーザーを選択してください。</span>
+            <p class="contact-formlist__error"
+               ng-show="ctrl.showByContactTypes([10]) &amp;&amp; (contactForm.membershipType.$touched || contactForm.$submitted) &amp;&amp; contactForm.membershipType.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([10])">
+          <div class="contact-formlist__th required">アカウント登録している <br/>メールアドレス</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formlist__tdrow">
+              <input name="emailAddress" type="email" ng-model="ctrl.contact.emailAddress"
+                     ng-class="{error : ctrl.showByContactTypes([10]) &amp;&amp; (contactForm.emailAddress.$touched || contactForm.$submitted) &amp;&amp; (contactForm.emailAddress.$error.required || contactForm.emailAddress.$error.email)}"
+                     ng-required="ctrl.showByContactTypes([10])" />
+            </div>
+            <span class="contact-formlist__caption">半角数字</span>
+            <p class="contact-formlist__error"
+               ng-show="ctrl.showByContactTypes([10]) &amp;&amp; (contactForm.emailAddress.$touched || contactForm.$submitted) &amp;&amp; (contactForm.emailAddress.$error.required)">
+              ※必須項目です</p>
+            <p class="contact-formlist__error"
+               ng-show="ctrl.showByContactTypes([10]) &amp;&amp; (contactForm.emailAddress.$touched || contactForm.$submitted) &amp;&amp; (contactForm.emailAddress.$error.email)">
+              ※アカウント登録しているメールアドレスは半角数字でご入力ください</p>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([10])">
+          <div class="contact-formlist__th">不具合発生日時</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formlist__tdrow">
+              <input name="timeOfBugOccurrence" class="" type="text" placeholder="2023年◯月◯日 ◯時頃" ng-model="ctrl.contact.timeOfBugOccurrence"/>
+            </div>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([10])">
+          <div class="contact-formlist__th">ご利用端末</div>
+          <div class="contact-formlist__td">
+            <select name="deviceUsed" ng-model="ctrl.contact.deviceUsedOption"
+                    ng-options="deviceUsed.label for deviceUsed in ctrl.deviceUsedList"
+                    class="pulldown-contact">
+                      <option value="" selected>-- 選択してください --</option>
+            </select>
+            <span class="contact-formlist__caption">ご利用の端末を選択してください。</span>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([10])">
+          <div class="contact-formlist__th">ご利用OS</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formlist__tdrow">
+              <input name="operatingSystem" class="" type="text" placeholder="macOS Ventura 13.1" ng-model="ctrl.contact.operatingSystem"/>
+            </div>
+            <span style="line-height: 1.5;" class="contact-formlist__caption">スマートフォン、パソコンのオペレーティングシステムの種類とバージョン情報をご入力ください。 <br/>（例:Windows10、MacOS Big Sur、iOS14.0、Android11.0、等）</span>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([10])">
+          <div class="contact-formlist__th">ご利用ブラウザ</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formlist__tdrow">
+              <input name="browser" class="" type="text" placeholder="Google Chrome バージョン: 109.0.5414.87" ng-model="ctrl.contact.browser"/>
+            </div>
+            <span style="line-height: 1.5;" class="contact-formlist__caption">スマートフォン、パソコンのブラウザの種類とバージョン情報をご入力ください。<br/>（例：Chrome87.0、Firefox84.0、Safari14.0、等）
+              <a style="text-decoration: underline; color: #51b8b9" target="_blank"
+                 href="https://guide.cloudcasting.jp/requirements/">サービス推奨環境≫</a></span>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([10])">
+          <div class="contact-formlist__th">URL</div>
+          <div class="contact-formlist__td">
+            <div class="contact-formlist__tdrow">
+              <input name="url" class="" type="url"
+                     placeholder="https://cloudcasting.jp/client/settlement"
+                     ng-class="{error : ctrl.showByContactTypes([10]) &amp;&amp; (contactForm.url.$error.url)}"
+                     ng-model="ctrl.contact.url"/>
+            </div>
+            <span style="line-height: 1.5;" class="contact-formlist__caption">不具合のあったページのURLをご入力ください。</span>
+
+            <p class="contact-formlist__error"
+               ng-show="ctrl.showByContactTypes([10]) &amp;&amp; (contactForm.url.$touched || contactForm.$submitted) &amp;&amp; (contactForm.url.$error.url)">
+              ※「http」または「https」から始まるURLでご入力ください</p>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([10])">
+          <div class="contact-formlist__th">再現手順</div>
+          <div class="contact-formlist__td">
+            <textarea name="steps" class="w750" style="font-size: 12px; width: calc(100% + 18px);" placeholder="ログイン後、オファー管理ページから決済へ進み、「決済を確定する」ボタンをクリックすると404エラーが発生する。" ng-model="ctrl.contact.steps"></textarea>
+            <span class="contact-formlist__caption">再現可能な場合は、この問題を再現する手順をご入力ください。</span>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.showByContactTypes([10])">
+          <div class="contact-formlist__th">画像ファイル添付 <br/>
+          <span style="font-size: 12px;">(JPG/PNG 10MB以下)</span>
+          </div>
+          <div class="contact-formlist__td">
+            <div class="contact-formlist__tdrow setWidth">
+              <div>
+                <label for="fileInput" class="btn-select_image">ファイルを選択</label>
+                <input name="img" id="fileInput" style="display: none;"
+                       onchange="angular.element(this).scope().updateFileName(this)" ng-model="ctrl.contact.img" type="file" accept="image/jpeg, image/png" />
+              </div>
+              <p class="selectImg_btn-text" ng-show="fileName">{{ fileName }}</p>
+              <button ng-show="fileName" type="button" class="remove-image" ng-click="ctrl.removeImg()">x</button>
+              <p class="selectImg_btn-text" ng-show="!fileName">選択されていません</p>
+            </div>
+            <span class="contact-formlist__caption">不具合が発生した画面のスクリーンショットなど参考資料があれば添付してください。</span>
+            <p class="contact-formlist__error"
+               ng-show="ctrl.showByContactTypes([10]) &amp;&amp; imageSizeIsCheckBiggerThanError">
+              ※アップロードできるファイルサイズは最大10MB以下です</p>
+            <p class="contact-formlist__error"
+               ng-show="ctrl.showByContactTypes([10]) &amp;&amp; imageExtensionError">
+              ※無効なファイルの種類 ファイルには、次のいずれかのタイプでなければなりません [image/png, image/jpg]</p>
+          </div>
+        </li>
+        <li class="contact-formlist__item"
+            ng-show="(ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 4) || ctrl.showByContactTypes([10])">
+          <div class="contact-formlist__th required">お問い合わせ内容</div>
+          <div class="contact-formlist__td" style="padding: 1.6rem 2.8rem 1.6rem 2rem">
+            <textarea name="contentOfInquiry" style="width: calc(100% + 18px);" ng-model="ctrl.contact.contentOfInquiry"
+                      ng-required="(ctrl.contact.contactType === 9 && ctrl.contact.contactTypeDetailOption === 4) || ctrl.showByContactTypes([10])"
+                      ng-class="{error : (contactForm.contentOfInquiry.$touched || contactForm.$submitted) &amp;&amp; contactForm.contentOfInquiry.$error.required}"></textarea>
+            <span class="contact-formlist__caption" style="line-height: 1.5">
+              お問い合わせ内容を詳しくご記入いただけると、スムーズな応対が可能です。<br/>
+              発生している事象に関して可能な限り詳細にご入力ください。<br/>
+              ※エラーメッセージが表示された場合は、メッセージ内容をご入力ください。</span>
+            <p class="contact-formlist__error"
+               ng-show="((ctrl.contact.contactType == 9 && ctrl.contact.contactTypeDetailOption == 4) || ctrl.showByContactTypes([10])) &amp;&amp; (contactForm.contentOfInquiry.$touched || contactForm.$submitted) &amp;&amp; contactForm.contentOfInquiry.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+        <li class="contact-formlist__item" ng-show="ctrl.contact.contactType == 1 || ctrl.contact.contactType == 2 || (ctrl.contact.contactType == 4 && ctrl.contact.contactTypeDetailOption == 1)">
+          <div class="contact-formlist__th">その他</div>
+          <div class="contact-formlist__td">
+            <textarea name="etc" class="w750" ng-model="ctrl.contact.etc"></textarea>
+            <span class="contact-formlist__caption" ng-show="ctrl.contact.contactType == 4 && ctrl.contact.contactTypeDetailOption == 1">お問い合わせ内容を詳しくご記入いただけると、スムーズな応対が可能です。</span>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item" ng-show="ctrl.contact.contactType == 7">
+          <div class="contact-formlist__th required">
+            <span class="contact-formlist-label">キャスティングのご予算</span> <br/>
+            <span class="contact-formlist-label-below">（消費税・交通費除く）</span>
+          </div>
+          <div class="contact-formlist__td">
+            <div class="contact-formlist__tdrow">
+              <input name="castBudget" class="w280" type="text" placeholder="50000" ng-model="ctrl.contact.typeShooting.castBudget"
+                     ng-pattern="/^-?\d+$/" ng-required="ctrl.contact.contactType == 7"
+                     ng-class="{error : (ctrl.contact.contactType == 7) &amp;&amp; (contactForm.castBudget.$touched || contactForm.$submitted) &amp;&amp; (contactForm.budget.$error.required || contactForm.castBudget.$error.pattern)}" />
+              <span class="contact-formlist__unit">円</span>
+            </div>
+            <span class="contact-formlist__caption">半角数字</span>
+            <p class="contact-formlist__error"
+               ng-show="(contactForm.castBudget.$touched || contactForm.$submitted) &amp;&amp; contactForm.castBudget.$error.pattern">
+              ※キャスティングのご予算は半角数字でご入力ください</p>
+            <p class="contact-formlist__error"
+               ng-show="(ctrl.contact.contactType == 7) &amp;&amp; (contactForm.castBudget.$touched || contactForm.$submitted) &amp;&amp; contactForm.castBudget.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+      </span>
+
+      <h3 class="contact-formbox__h shooting-related" ng-show="ctrl.contact.contactType == 7">撮影制作関連</h3>
+      <ul class="contact-formlist" ng-show="ctrl.contact.contactType == 7">
+        <span>
+          <li class="contact-formlist__item">
+            <div class="contact-formlist__th">
+              <span class="contact-formlist-label">撮影・映像編集など</span> <br/>
+              <span class="contact-formlist-label">関連業務の依頼</span>
+            </div>
+            <div class="contact-formlist__td">
+              <div class="td-inside">
+						<input type="radio" id="showShootingOption" ng-model="ctrl.shootingAndRelatedOption" value="1"
+                               ng-checked="ctrl.shootingAndRelatedOption == 1" class="ng-pristine ng-untouched ng-valid"
+                               name="12"/>
+                <label for="showShootingOption"
+                       ng-class="ctrl.shootingAndRelatedOption == 1 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">あり</label>
+						<input type="radio" id="hideShootingOption" ng-model="ctrl.shootingAndRelatedOption" value="0"
+                               ng-checked="ctrl.shootingAndRelatedOption == 0" class="ng-pristine ng-untouched ng-valid"
+                               name="13"/><label for="hideShootingOption"
+                                                 ng-class="ctrl.shootingAndRelatedOption == 0 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">なし</label>
+					</div>
+              <span class="contact-formlist__caption">撮影や編集のご要望がある場合は「あり」とお答えください。</span>
+            </div>
+          </li>
+          <li class="contact-formlist__item">
+            <div class="contact-formlist__th">
+              <span class="contact-formlist-label">依頼したい</span> <br/>
+              <span class="contact-formlist-label">関連業務ジャンル</span>
+            </div>
+            <div class="contact-formlist__td">
+              <div class="td-inside">
+						<input type="radio" id="relatedBusiness1" ng-model="ctrl.relatedBusinessQuestion" value="1"
+                               ng-checked="ctrl.relatedBusinessQuestion == 1" class="ng-pristine ng-untouched ng-valid"
+                               name="12"/><label for="relatedBusiness1"
+                                                 ng-class="ctrl.relatedBusinessQuestion == 1 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">スチール撮影</label>
+						<input type="radio" id="relatedBusiness2" ng-model="ctrl.relatedBusinessQuestion" value="2"
+                               ng-checked="ctrl.relatedBusinessQuestion == 2" class="ng-pristine ng-untouched ng-valid"
+                               name="13"/><label for="relatedBusiness2"
+                                                 ng-class="ctrl.relatedBusinessQuestion == 2 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">動画撮影・映像編集</label>
+                        <input type="radio" id="relatedBusiness3" ng-model="ctrl.relatedBusinessQuestion" value="3"
+                               ng-checked="ctrl.relatedBusinessQuestion == 3" class="ng-pristine ng-untouched ng-valid"
+                               name="12"/><label for="relatedBusiness3"
+                                                 ng-class="ctrl.relatedBusinessQuestion == 3 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">PRイベント</label>
+                        <input type="radio" id="relatedBusiness4" ng-model="ctrl.relatedBusinessQuestion" value="4"
+                               ng-checked="ctrl.relatedBusinessQuestion == 4" class="ng-pristine ng-untouched ng-valid"
+                               name="12"/><label for="relatedBusiness4"
+                                                 ng-class="ctrl.relatedBusinessQuestion == 4 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">その他</label>
+                        <div class="contact-formlist__inside-td">
+                          <textarea name="relatedBusinessQuestionEtc" class="w750" ng-model="ctrl.relatedBusinessQuestionText.etc" ng-if="ctrl.relatedBusinessQuestion == 4"></textarea>
+                        </div>
+					</div>
+            </div>
+          </li>
+          <li class="contact-formlist__item">
+            <div class="contact-formlist__th">
+              <span class="contact-formlist-label">依頼したい</span> <br/>
+              <span class="contact-formlist-label">スタッフジャンル</span>
+            </div>
+            <div class="contact-formlist__td">
+              <div class="td-inside">
+						<input type="radio" id="staff1" ng-model="ctrl.staffQuestion" value="1"
+                               ng-checked="ctrl.staffQuestion == 1" class="ng-pristine ng-untouched ng-valid"
+                               name="12"/><label for="staff1"
+                                                 ng-class="ctrl.staffQuestion == 1 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">スチールカメラマン</label>
+						<input type="radio" id="staff2" ng-model="ctrl.staffQuestion" value="2"
+                               ng-checked="ctrl.staffQuestion == 2" class="ng-pristine ng-untouched ng-valid"
+                               name="13"/><label for="staff2"
+                                                 ng-class="ctrl.staffQuestion == 2 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">ムービーカメラマン</label>
+                        <input type="radio" id="staff3" ng-model="ctrl.staffQuestion" value="3"
+                               ng-checked="ctrl.staffQuestion == 3" class="ng-pristine ng-untouched ng-valid"
+                               name="12"/><label for="staff3"
+                                                 ng-class="ctrl.staffQuestion == 3 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">ヘアメイク</label>
+                        <input type="radio" id="staff4" ng-model="ctrl.staffQuestion" value="4"
+                               ng-checked="ctrl.staffQuestion == 4" class="ng-pristine ng-untouched ng-valid"
+                               name="12"/><label for="staff4"
+                                                 ng-class="ctrl.staffQuestion == 4 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">スタイリスト</label>
+                        <input type="radio" id="staff5" ng-model="ctrl.staffQuestion" value="5"
+                               ng-checked="ctrl.staffQuestion == 5" class="ng-pristine ng-untouched ng-valid"
+                               name="12"/><label for="staff5"
+                                                 ng-class="ctrl.staffQuestion == 5 ? 'recruit-offer-box__checked-radio' : 'recruit-offer-box__radio'">その他</label>
+                        <div class="contact-formlist__inside-td">
+                          <textarea name="staffQuestionEtc" class="w750" ng-model="ctrl.staffQuestionText.etc" ng-if="ctrl.staffQuestion == 5"></textarea>
+                        </div>
+					</div>
+            </div>
+          </li>
+          <li class="contact-formlist__item">
+            <div class="contact-formlist__th">撮影物の利用用途</div>
+            <div class="contact-formlist__td">
+            <textarea name="usageOfObject" class="w750" ng-model="ctrl.contact.typeShooting.usageOfObject"></textarea>
+          </div>
+          </li>
+          <li class="contact-formlist__item">
+            <div class="contact-formlist__th">
+              <span class="contact-formlist-label">制作のご予算</span> <br/>
+            </div>
+            <div class="contact-formlist__td">
+              <div class="contact-formlist__tdrow">
+              <input name="productionBudget" class="w280" type="text" placeholder="50000" ng-model="ctrl.contact.typeShooting.productionBudget"
+                     ng-pattern="/^-?\d+$/"
+                     ng-class="{error : (ctrl.contact.contactType == 7) &amp;&amp; (contactForm.productionBudget.$touched || contactForm.$submitted) &amp;&amp; (contactForm.productionBudget.$error.pattern)}" />
+              <span class="contact-formlist__unit">円</span>
+              </div>
+              <span class="contact-formlist__caption">半角数字</span>
+              <p class="contact-formlist__error"
+                 ng-show="(contactForm.productionBudget.$touched || contactForm.$submitted) &amp;&amp; contactForm.productionBudget.$error.pattern">
+                ※制作のご予算は半角数字でご入力ください</p>
+            </div>
+          </li>
+          <li class="contact-formlist__item">
+            <div class="contact-formlist__th">その他</div>
+            <div class="contact-formlist__td">
+            <textarea name="shootingRelatedEtc" class="w750" ng-model="ctrl.contact.typeShooting.shootingRelatedEtc"></textarea>
+          </div>
+        </li>
+        </span>
+      </ul>
+      
+      <!-- 講演会講師のキャスティングについて -->
+      <span ng-show="ctrl.contact.contactType == 3">
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th required">主催者名</div>
+          <div class="contact-formlist__td">
+            <input name="organizerName" class="w750" type="text" placeholder="全店舗マネージャー　社内実行委員会"
+              ng-required="ctrl.contact.contactType == 3"
+              ng-class="{error : (contactForm.organizerName.$touched || contactForm.$submitted) &amp;&amp; contactForm.organizerName.$error.required}"
+              ng-model="ctrl.contact.type3.organizerName" />
+            <p class="contact-formlist__error"
+              ng-show="(ctrl.contact.contactType == 3) &amp;&amp; (contactForm.organizerName.$touched || contactForm.$submitted) &amp;&amp; contactForm.organizerName.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th required">実施日時（年/月/日）</div>
+          <div class="contact-formlist__td">
+            <input name="implementation" class="w750" type="text" placeholder="2019年3月22日（金）"
+              ng-required="ctrl.contact.contactType == 3"
+              ng-class="{error : (contactForm.implementation.$touched || contactForm.$submitted) &amp;&amp; contactForm.implementation.$error.required}"
+              ng-model="ctrl.contact.type3.implementation" />
+            <p class="contact-formlist__error"
+              ng-show="(ctrl.contact.contactType == 3) &amp;&amp; (contactForm.implementation.$touched || contactForm.$submitted) &amp;&amp; contactForm.implementation.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th">イベント名</div>
+          <div class="contact-formlist__td">
+            <input name="eventName" class="w750" type="text" placeholder="社内研修" ng-model="ctrl.contact.type3.eventName" />
+          </div>
+        </li>
+
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th required">講演（出演）時間</div>
+          <div class="contact-formlist__td">
+            <input name="talkTime" class="w750" type="text" placeholder="11:00～15:00の間、60～90分予定"
+              ng-required="ctrl.contact.contactType == 3"
+              ng-class="{error : (contactForm.talkTime.$touched || contactForm.$submitted) &amp;&amp; contactForm.talkTime.$error.required}"
+              ng-model="ctrl.contact.type3.talkTime" />
+            <p class="contact-formlist__error"
+              ng-show="(ctrl.contact.contactType == 3) &amp;&amp; (contactForm.talkTime.$touched || contactForm.$submitted) &amp;&amp; contactForm.talkTime.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th required">会場名</div>
+          <div class="contact-formlist__td">
+            <input name="facilitie" class="w750" style="margin-bottom: 20px;" type="text" placeholder="（施設名）例　品川プリンスホテル　メインタワー　10F　宴会場"
+              ng-required="ctrl.contact.contactType == 3"
+              ng-class="{error : (contactForm.facilitie.$touched || contactForm.$submitted) &amp;&amp; contactForm.facilitie.$error.required}"
+              ng-model="ctrl.contact.type3.facilitie" />
+            <input name="address" class="w750" style="margin-bottom: 20px;" type="text" placeholder="（住所）例　〒108-8611 東京都港区高輪４丁目１０−３０"
+              ng-model="ctrl.contact.type3.address" />
+            <input name="access" class="w750" type="text" placeholder="（最寄り駅からのアクセス）　例　JR「品川」駅から徒歩2分など"
+              ng-model="ctrl.contact.type3.access" />
+            <p class="contact-formlist__error"
+              ng-show="(ctrl.contact.contactType == 3) &amp;&amp; (contactForm.facilitie.$touched || contactForm.$submitted) &amp;&amp; contactForm.facilitie.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th required">聴講対象者</div>
+          <div class="contact-formlist__td">
+            <input name="targetAudience" class="w750" type="text" placeholder="主催管理職の方々"
+              ng-required="ctrl.contact.contactType == 3"
+              ng-class="{error : (contactForm.targetAudience.$touched || contactForm.$submitted) &amp;&amp; contactForm.targetAudience.$error.required}"
+              ng-model="ctrl.contact.type3.targetAudience" />
+            <p class="contact-formlist__error"
+              ng-show="(ctrl.contact.contactType == 3) &amp;&amp; (contactForm.targetAudience.$touched || contactForm.$submitted) &amp;&amp; contactForm.targetAudience.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th">来場予定人数</div>
+          <div class="contact-formlist__td">
+            <input name="customerCount" class="w280" type="text" placeholder="30" ng-model="ctrl.contact.type3.customerCount" 
+            ng-pattern="/^-?\d+$/"
+            ng-class="{error : (ctrl.contact.contactType == 3) &amp;&amp; (contactForm.customerCount.$touched || contactForm.$submitted) &amp;&amp; (contactForm.customerCount.$error.required || contactForm.customerCount.$error.pattern)}" />
+            <span class="contact-formlist__caption">半角数字</span>
+            <p class="contact-formlist__error"
+              ng-show="(contactForm.customerCount.$touched || contactForm.$submitted) &amp;&amp; contactForm.customerCount.$error.pattern">
+              ※来場予定人数は半角数字でご入力ください</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th">年齢層/男女比（構成比）</div>
+          <div class="contact-formlist__td">
+            <input name="ageGroupAndGenderRatio" class="w750" type="text" placeholder="40−50代がメイン ほぼ男性（9：1）"
+              ng-model="ctrl.contact.type3.ageGroupAndGenderRatio" />
+          </div>
+        </li>
+
+
+
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th required">希望講師 or 出演者</div>
+          <div class="contact-formlist__td">
+            <textarea name="performer" class="w750" ng-model="ctrl.contact.type3.performer"
+              ng-required="ctrl.contact.contactType == 3"
+              ng-class="{error : (contactForm.performer.$touched || contactForm.$submitted) &amp;&amp; contactForm.performer.$error.required}"
+              placeholder="優先順位に沿って、ご入力下さい。&#13;&#10;第1希望：&#13;&#10;第2希望：&#13;&#10;第3希望：&#13;&#10;第4希望：&#13;&#10;第5希望：&#13;&#10;&#13;&#10;その他："></textarea>
+            <p class="contact-formlist__error"
+              ng-show="(ctrl.contact.contactType == 3) &amp;&amp; (contactForm.performer.$touched || contactForm.$submitted) &amp;&amp; contactForm.performer.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th required">ご予算（消費税・交通費除く）</div>
+          <div class="contact-formlist__td">
+            <input name="type3_budget" type="text" class="w280" placeholder="50000" ng-model="ctrl.contact.type3.budget"
+                ng-pattern="/^-?\d+$/" ng-required="ctrl.contact.contactType == 3"
+                ng-class="{error : (ctrl.contact.contactType == 3) &amp;&amp; (contactForm.type3_budget.$touched || contactForm.$submitted) &amp;&amp; (contactForm.type3_budget.$error.required || contactForm.type3_budget.$error.pattern)}" />
+            <span class="contact-formlist__unit">円</span>
+            <span class="contact-formlist__caption">半角数字</span>
+            <p class="contact-formlist__error"
+              ng-show="(contactForm.type3_budget.$touched || contactForm.$submitted) &amp;&amp; contactForm.type3_budget.$error.pattern">
+              ※ご予算は半角数字でご入力ください</p>
+            <p class="contact-formlist__error"
+              ng-show="(ctrl.contact.contactType == 3) &amp;&amp; (contactForm.type3_budget.$touched || contactForm.$submitted) &amp;&amp; contactForm.type3_budget.$error.required">
+              ※必須項目です</p>
+          </div>
+        </li>
+
+        <li class="contact-formlist__item">
+          <div class="contact-formlist__th">その他</div>
+          <div class="contact-formlist__td">
+            <textarea name="etc" class="w750" ng-model="ctrl.contact.type3.etc"></textarea>
+          </div>
+        </li>
+      </span>
+    </ul><!-- .contact-formlist -->
+  </div><!-- .contact-formbox -->
+</th:block>

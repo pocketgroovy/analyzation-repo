@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="past_offer_modal" th:attr="ng-init='ctrl.page='+${page}">
+    <link rel="stylesheet" th:href="@{/css/client/past-offer-modal.css(v=${@environment.getProperty('content.version')})}" />
+    <th:block th:include="client/recruitment/past_offer_detail_modal :: past_offer_detail_modal" />
+
+<script type="text/ng-template" id="past_offer_modal">
+<style>
+  @media screen and (max-width: 768px) {
+    .modal-dialog.modal-lg {
+      margin: auto;
+      padding: 0 10px; }
+  }
+</style>
+<form class="block" name="forms.form" novalidate="">
+  <div class="modal-header withbtn">
+      コピーする過去オファーを探す
+      <a href="javascript:void(0)" class="modal-header__btn" ng-click="ctrl.close()">閉じる</a>
+  </div>
+
+  <div class="modal-container">  
+
+    <div class="modal-note">
+        <p class="modal-note__h">コピーに関するご注意</p>
+        <p class="modal-note__text">
+          過去に作成したオファーをコピーして同じ内容でオファーを作る事ができます。<br />
+          オファーの開始日・終了日・集合時間など、日時に関する情報はコピーされません。ご注意ください。
+        </p>
+    </div>
+
+    <div class="modal-box">
+      
+      <div class="modal-radiolist">
+        <span ng-repeat="(key, value) in ctrl.searchType">
+          <input id="radio_{{$index}}" type="radio" ng-model="ctrl.search.column" ng-value="{{value}}" />
+          <label for="radio_{{$index}}">{{key}}</label>
+        </span>
+      </div>
+
+      <div ng-if="ctrl.search.column == 1">
+        <input class="form-control modal-textfield" type="text" ng-model="ctrl.search.value1" placeholder="「整骨院」店舗紹介動画出演モデル" />
+      </div>
+      <div class="modal-datelist" ng-if="ctrl.search.column == 2">
+        <select ng-model="ctrl.search.value2" class="form-control" name="year" ng-options="year for year in ctrl.year">
+          <option value="" style="display:none;">▼年</option>
+        </select>
+        <select ng-model="ctrl.search.value3" class="form-control" name="month" ng-options="month for month in ctrl.month">
+          <option value="" style="display:none;">▼月</option>
+        </select>
+      </div>
+
+      <a class="modal-search" ng-class="ctrl.enabledSearchBtn()" ng-click="ctrl.searched()">検索</a>
+    </div>
+
+    <div class="offer-search-result" ng-if="ctrl.searchCondition!=null">
+      <p class="modal-caption">検索条件：{{ctrl.searchCondition}}</p>
+      
+      <div class="offer-search-result__none" ng-if="ctrl.page.totalElements == 0">
+        <p class="offer-search-result__num"><span class="num">0</span>件</p>
+        <p class="offer-search-result__none__text">
+          お探しのオファーは見つかりませんでした。<br />
+          条件を変えて再度検索してください。
+        </p>
+        <div class="offer-search-result__none__link"><a href="javascript:void(0)" ng-click="ctrl.close()">×このページを閉じる</a></div>
+      </div>
+
+      <div class="offer-search-result__hit" ng-if="ctrl.page.totalElements &gt; 0">
+        <p class="offer-search-result__num"><span class="num">{{ctrl.page.totalElements}}</span>件</p>
+        <ul class="offer-search-list">
+          <li class="offer-search-list__item" ng-repeat="job in ctrl.page.content track by $index">
+            <div class="offer-search-list__col1">
+              <div class="offer-search-list__row">
+                <div class="offer-search-list__info">
+                  <div class="offer-search-list__label">登録日：</div>
+                  <div class="offer-search-list__pro">{{job.recruitmentStartDatetime | date:"yyyy/MM/dd"}}</div>
+                </div>
+                <div class="offer-search-list__info">
+                  <div class="offer-search-list__label">ステータス：</div>
+                  <div class="offer-search-list__pro">{{ctrl.getApprovalStatusLabel(job.approvalStatus)}}</div>
+                </div>
+                <div class="offer-search-list__id sp">{{job.jobToken}}</div>
+              </div>
+              <div class="offer-search-list__row"><a href="javascript:void(0)" class="offer-search-list__title" ng-click="ctrl.detailModal(job)">{{job.jobName}}</a></div>
+              <div class="offer-search-list__row">
+                <div class="offer-search-list__info spw100">
+                  <div class="offer-search-list__label">依頼したいこと：</div>
+                  <div class="offer-search-list__pro">{{ctrl.getOfferTypeLabel(job.offerType)}}</div>
+                </div>
+                <div class="offer-search-list__info spw100">
+                  <div class="offer-search-list__label">一人あたりの報酬（ギャラ）：</div>
+                  <div class="offer-search-list__pro">{{ job.appearanceFee | number }}円（税込）</div>
+                </div>
+              </div>
+            </div>
+            <div class="offer-search-list__col2">
+              <div class="offer-search-list__id pc">{{job.jobToken}}</div>
+              <a href="javascript:void(0)" class="offer-search-list__copybtn" ng-click="ctrl.copy(job)">コピーする</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="search-result spmt20" ng-if="ctrl.page.totalElements &gt; 0">
+        <div class="search-result__pn">
+          <div class='tac'>
+            <pagination
+                    th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+                    total-items="ctrl.page.totalElements"
+                    items-per-page="ctrl.page.size" boundary-links="true"
+                    class="pagination-sm" ng-model="ctrl.page.number" ng-change="ctrl.load()"
+                    previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;">
+            </pagination>
+          </div>
+          <p class="search-result__caption">{{ctrl.page.totalElements}}件中{{ctrl.page.numberOfElements}}件表示</p>
+        </div>
+      </div>
+    </div><!-- .offer-search-result -->
+  </div><!-- .modal-container -->
+</form>
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

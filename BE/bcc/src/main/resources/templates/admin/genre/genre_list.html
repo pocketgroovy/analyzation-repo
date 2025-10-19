@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{common/layout}" th:with="active='genre'">
+	<body ng-controller='GenreListController as ctrl' th:attr="ng-init='ctrl.page='+${page}+';ctrl.genreTotal='+${genreTotal}" >
+		<article layout:fragment="contents" class="main" id="layout">
+			<!-- モーダル START -->
+			<th:block th:include="admin/genre/genre_create_modal :: create_modal" />
+			<th:block th:include="admin/genre/genre_tag_modal :: tag_modal" />
+			<th:block th:include="admin/castlist/castlist_edit_modal :: castlist_edit_modal" />
+			<th:block th:include="admin/castlist/bundle_csvregist_modal :: bundle_csvregist_modal" />
+			<!-- モーダル END -->
+
+			<header>
+				<span class="glyphicon glyphicon-tags"></span> タグ管理
+			</header>
+
+			<!-- ジャンルタグ画面メイン -->
+			<div class="block">
+				<form name="myForm" ng-submit="!ctrl.client.keyword || !myForm.$valid || ctrl.search()">
+					<div class="block">
+						<section class="form search">
+							<table>
+								<tr>
+									<td class="narrow">
+										<div>タグ数：</div>
+										<div class="count">{{ctrl.genreTotal}} <span>件</span></div>
+										<h4 class="admin-wrap2col__h">列指定（1を入力した場合 1 ~ 100までのタグ列とプロフィールコードのマッピングCSVを出力）</h4>
+										<input type="number" class="form-control" style="width: 30%;" ng-model="ctrl.searchMin" placeholder="1"></input>
+										<a class="btn btn-pink" style="margin-top:20px;" ng-href="/admin/api/genreCsv?min={{ctrl.searchMin}}">CSV出力</a>&nbsp;&nbsp;
+										</br>
+										<a class="btn btn-pink" style="margin-top:20px;" ng-href="/admin/api/genreTagListCSV">タグ一覧CSV出力</a>&nbsp;
+									</td>
+									<td class="narrow">
+										<div style="margin-bottom:5px; margin-top:25px;">検索
+											<input type="checkbox" ng-model="ctrl.check.genreSelected" />
+											<label>タグ名</label>
+											<input type="checkbox" ng-model="ctrl.check.genreIdSelected" />
+											<label>タグID</label>
+										</div>
+										<div>
+											<input class="form-control" type="text" name="searchText" value="" placeholder="{{ctrl.hintForId.place}}" ng-model="ctrl.searchText" style="width:60%;float:left;margin-right:16px;" />
+											<a class="btn btn-pink" type="submit" ng-click="ctrl.search()">SEARCH</a>&nbsp;
+										</div>
+										<div class="admin-wrap2col">
+											<div class="admin-wrap2col__col">
+												<h4 class="admin-wrap2col__h">ネガティブ/ポジティブ</h4>
+												<select class="form-control" ng-model="ctrl.negativeSearchValue" ng-change="ctrl.search()">
+													<option value="">全て</option>
+													<option value="0">ポジティブ</option>
+													<option value="1">ネガティブ</option>
+													<option value="2">どちらでもない</option>
+												</select>
+											</div>
+											<div class="admin-wrap2col__col">
+												<h4 class="admin-wrap2col__h">有効/無効</h4>
+												<select class="form-control" ng-model="ctrl.statusSearchValue" ng-change="ctrl.search()" ng-init="ctrl.statusSearchValue = '1'">
+													<option value="">全て</option>
+													<option value="0">無効</option>
+													<option value="1">有効</option>
+												</select>
+											</div>
+										</div><!-- .admin-wrap2col -->
+										<div>
+											<a type="button" class="btn btn-pink" ng-click="ctrl.openCreateModal(null)" style="padding: 5px 20px;">新規登録　</a>
+										</div>
+									</td>
+								</tr>
+							</table>
+						</section>
+						<br />
+					</div>
+				</form>
+				<br />
+				<div class="content-erea-all">
+					<div class="search-block-wrap">
+						<div class="sort-block-head">
+							<table>
+								<tr>
+									<td>タグ名&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);"
+										ng-click="ctrl.sort('tag', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);"
+										ng-click="ctrl.sort('tag', 'desc')"></a>&nbsp;
+									</td>
+									<td>&nbsp;&nbsp;|&nbsp;&nbsp;</td>
+									<td>登録日時&nbsp;
+										<a class="icon-reverse" href="javascript:void(0);"
+										ng-click="ctrl.sort('regdate', 'asc')"></a>&nbsp;
+										<a class="icon-forward" href="javascript:void(0);"
+										ng-click="ctrl.sort('regdate', 'desc')"></a>&nbsp;
+									</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+
+					<table class="table table-striped">
+						<tbody>
+							<tr>
+								<th style="font-weight:bold;">タグID</th>
+								<th style="font-weight:bold;">タグ</th>
+								<th class="text-left" style="font-weight:bold;">登録日時</th>
+								<th class="text-left" style="font-weight:bold;">有効/無効</th>
+								<th class="text-left" style="font-weight:bold;"></th>
+								<th class="text-left" style="font-weight:bold;"></th>
+								<th class="text-left" style="font-weight:bold;">ネガティブ/ポジティブ</th>
+								<th class="text-left" style="font-weight:bold;">タグ詳細設定</th>
+								<th class="text-left" style="font-weight:bold;">キャスト登録</th>
+								<th class="text-left" style="font-weight:bold;">キャスト出力</th>
+								<th class="text-left" style="font-weight:bold;">Castlist</th>
+							</tr>
+							<tr ng-repeat="genre in ctrl.page.content">
+								<td class="c"><a href="javascript:void(0);" ng-click="ctrl.openCreateModal(genre)">{{genre.id}}</a></td>
+								<td class="c"><a href="javascript:void(0);" ng-click="ctrl.openCreateModal(genre)">{{genre.name}}</a></td>
+								<td class="preLine">{{genre.regdate | date:'yyyy/MM/dd'}}</td>
+								<td>{{ctrl.ganreStatus[genre.status]}}</td>
+								<td>
+									<button type="button" class="btn btn-pink btn-in-list mt10" ng-show="genre.status == 0" bootstrap-confirm="ctrl.changeStatus(genre.id, 1)" confirm-header="有効にする" confirm-message="ジャンルタグを有効にします。よろしいですか？">有効にする</button>
+									<button type="button" class="btn btn-white btn-in-list mt10" ng-show="genre.status == 1" bootstrap-confirm="ctrl.changeStatus(genre.id, 0)" confirm-header="無効にする" confirm-message="ジャンルタグを無効にします。よろしいですか？">無効にする</button>
+								</td>
+								<td>
+									<button type="button" class="btn btn-pink btn-in-list mt10" bootstrap-confirm="ctrl.deleteTag(genre.id)" confirm-header="削除する" confirm-message="タグに紐付いたキャスト情報も削除されますが、よろしいですか？">削除する</button>
+								</td>
+								<td>{{ctrl.negativeStatus[genre.negativeFlag]}}</td>
+								<td>
+									<button class="set-tagimg" ng-click="ctrl.openTagModal(genre)">詳細設定</button>
+								</td>
+								<td>
+									<a class="btn btn-green" ng-click="ctrl.openCsvCastRegistModal(genre)">CSV登録</a>
+								</td>
+								<td>
+									<a class="btn" style="background-color: #2a80b9" ng-href="/admin/api/genre/tagCastCsv/{{genre.id}}">CSV出力</a>
+								</td>
+								<td>
+									<a class="btn btn-green" ng-click="ctrl.openCastlistModal(genre)">新規登録</a>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+
+					<div class='tac'>
+						<pagination th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}" total-items="ctrl.page.totalElements" items-per-page="ctrl.page.size" boundary-links="true" class="pagination-sm" ng-model="ctrl.page.number" ng-init="ctrl.page.number=1" ng-change="ctrl.load()" ng-show="ctrl.page.totalPages > 1" previous-text="&lsaquo;" next-text="&rsaquo;" first-text="&laquo;" last-text="&raquo;"></pagination>
+					</div>
+				</div>
+			</div>
+		</article>
+	</body>
+</html>

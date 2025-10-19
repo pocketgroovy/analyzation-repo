@@ -1,0 +1,431 @@
+<script type="text/javascript" th:inline="javascript">
+    /*<![CDATA[*/
+
+    var engagementMax = 15;
+    var engagementStep = 2.5;
+
+    window.onload = function(){
+
+        // instagram pc
+        if (document.getElementById('instagram_analysis_pc') !== null) {
+
+            // 月のグラフ用
+            ctx = document.getElementById('barchart-instagram-month').getContext('2d');
+            window.instagramMonth = new Chart(ctx, {
+                type: 'bar',
+                data: instagramChartMonth,
+                options: instagramChartMonthOption
+            });
+
+            //週のグラフ用
+            ctx = document.getElementById('barchart-instagram-week').getContext('2d');
+            window.instagramWeek = new Chart(ctx, {
+                type: 'bar',
+                data: instagramChartWeek,
+                options: instagramChartWeekOption
+            });
+
+            //日のグラフ用
+            ctx = document.getElementById('barchart-instagram-day').getContext('2d');
+            window.instagramDay = new Chart(ctx, {
+                type: 'bar',
+                data: instagramChartDay,
+                options: instagramChartDayOption
+            });
+        }
+
+        // instagram sp
+        if (document.getElementById('instagram_analysis_sp') !== null) {
+
+            // 月のグラフ用（sp）
+            ctx = document.getElementById('barchart-instagram-month-sp').getContext('2d');
+            window.instagramMonth = new Chart(ctx, {
+                type: 'bar',
+                data: instagramChartMonth,
+                options: instagramChartMonthOption
+            });
+
+            //週のグラフ用（sp）
+            ctx = document.getElementById('barchart-instagram-week-sp').getContext('2d');
+            window.instagramWeek = new Chart(ctx, {
+                type: 'bar',
+                data: instagramChartWeek,
+                options: instagramChartWeekOption
+            });
+
+            // 日のグラフ用（sp）
+            ctx = document.getElementById('barchart-instagram-day-sp').getContext('2d');
+            window.instagramDay = new Chart(ctx, {
+                type: 'bar',
+                data: instagramChartDay,
+                options: instagramChartDayOption
+            });
+        }
+
+        // twitter pc
+        if (document.getElementById('twitter_analysis_pc') !== null) {
+
+            // 月のグラフ用
+            var ctx = document.getElementById('barchart-twitter-month').getContext('2d');
+            window.twitterBarMonth = new Chart(ctx, {
+                type: 'bar',
+                data: twitterChartMonth,
+                options: twitterChartMonthOption
+            });
+
+            //週のグラフ用
+            ctx = document.getElementById('barchart-twitter-week').getContext('2d');
+            window.twitterBarWeek = new Chart(ctx, {
+                type: 'bar',
+                data: twitterChartWeek,
+                options: twitterChartWeekOption
+            });
+
+            //日のグラフ用
+            ctx = document.getElementById('barchart-twitter-day').getContext('2d');
+            window.twitterBarDay = new Chart(ctx, {
+                type: 'bar',
+                data: twitterChartDay,
+                options: twitterChartDayOption
+            });
+        }
+
+        // twitter sp
+        if (document.getElementById('twitter_analysis_sp') !== null) {
+
+            // 月のグラフ用
+            var ctx = document.getElementById('barchart-twitter-month-sp').getContext('2d');
+            window.twitterBarMonth = new Chart(ctx, {
+                type: 'bar',
+                data: twitterChartMonth,
+                options: twitterChartMonthOption
+            });
+
+            //週のグラフ用
+            ctx = document.getElementById('barchart-twitter-week-sp').getContext('2d');
+            window.twitterBarWeek = new Chart(ctx, {
+                type: 'bar',
+                data: twitterChartWeek,
+                options: twitterChartWeekOption
+            });
+
+            //日のグラフ用
+            ctx = document.getElementById('barchart-twitter-day-sp').getContext('2d');
+            window.twitterBarDay = new Chart(ctx, {
+                type: 'bar',
+                data: twitterChartDay,
+                options: twitterChartDayOption
+            });
+        }
+    }
+
+    // 月のグラフのデータセット
+    var instagramChartMonth = {
+        labels: [[${monthLabel}]],
+        datasets: [
+            {
+                type: 'line',
+                label: 'エンゲージメント率',
+                data: [[${instagramEngagementMonthly}]],
+                borderColor: "#fe6d4b",
+                backgroundColor: "transparent",
+                lineTension: 0.01,
+                yAxisID: "y-axis-1"
+            },
+            {
+                type: 'bar',
+                label: 'フォロワー数',
+                data: [[${instagramFollowerMonthly}]],
+                backgroundColor: "#51b8b9",
+                yAxisID: "y-axis-2"
+            }
+        ]
+    };
+
+    var instagramChartMonthOption = {
+        responsive: true,
+        scales: {
+            yAxes: [{
+                id: "y-axis-1",   // Y軸のID
+                type: "linear",   // linear固定
+                position: "right", // どちら側に表示される軸か？
+                gridLines: {
+                    display: false
+                },
+                ticks: {          // スケール
+                    max: engagementMax,
+                    min: 0,
+                    stepSize: engagementStep
+                },
+            }, {
+                id: "y-axis-2",
+                type: "linear",
+                position: "left",
+                ticks: {
+                    max: [[${dailyInstagramMax}]],
+                    min: 0,
+                    stepSize: [[${dailyInstagramStep}]]
+                },
+            }],
+        }
+    };
+
+    // 週のグラフのデータセット
+    var instagramChartWeek = {
+        labels: [[${weekLabel}]],
+        datasets: [
+            {
+                type: 'line',
+                label: 'エンゲージメント率',
+                data: [[${instagramEngagementWeekly}]],
+                borderColor: "#fe6d4b",
+                backgroundColor: "transparent",
+                lineTension: 0.01,
+                yAxisID: "y-axis-1"
+            },
+            {
+                type: 'bar',
+                label: 'フォロワー数',
+                data: [[${instagramFollowerWeekly}]],
+                backgroundColor: "#51b8b9",
+                yAxisID: "y-axis-2"
+            }
+        ]
+    };
+
+    var instagramChartWeekOption = {
+        responsive: true,
+        scales: {
+            yAxes: [{
+                id: "y-axis-1",   // Y軸のID
+                type: "linear",   // linear固定
+                position: "right", // どちら側に表示される軸か？
+                gridLines: {
+                    display: false
+                },
+                ticks: {          // スケール
+                    max: engagementMax,
+                    min: 0,
+                    stepSize: engagementStep
+                },
+            }, {
+                id: "y-axis-2",
+                type: "linear",
+                position: "left",
+                ticks: {
+                    max: [[${dailyInstagramMax}]],
+                    min: 0,
+                    stepSize: [[${dailyInstagramStep}]]
+                },
+            }],
+        }
+    };
+
+    // 日のグラフのデータセット
+    var instagramChartDay = {
+        labels: [[${dayLabel}]],
+        datasets: [
+            {
+                type: 'line',
+                label: 'エンゲージメント率',
+                data: [[${instagramEngagementDaily}]],
+                borderColor: "#fe6d4b",
+                backgroundColor: "transparent",
+                lineTension: 0.01,
+                yAxisID: "y-axis-1"
+            },
+            {
+                type: 'bar',
+                label: 'フォロワー数',
+                data: [[${instagramFollowerDaily}]],
+                backgroundColor: "#51b8b9",
+                yAxisID: "y-axis-2"
+            }
+        ]
+    };
+
+
+    var instagramChartDayOption = {
+        responsive: true,
+        scales: {
+            yAxes: [{
+                id: "y-axis-1",   // Y軸のID
+                type: "linear",   // linear固定
+                position: "right", // どちら側に表示される軸か？
+                gridLines: {
+                    display: false
+                },
+                ticks: {          // スケール
+                    max: engagementMax,
+                    min: 0,
+                    stepSize: engagementStep
+                },
+            }, {
+                id: "y-axis-2",
+                type: "linear",
+                position: "left",
+                ticks: {
+                    max: [[${dailyInstagramMax}]],
+                    min: 0,
+                    stepSize: [[${dailyInstagramStep}]]
+                },
+            }],
+        }
+    };
+
+    // 月のグラフのデータセット
+    var twitterChartMonth = {
+        labels: [[${monthLabel}]],
+        datasets: [
+            {
+                type: 'line',
+                label: 'エンゲージメント率',
+                data: [[${twitterEngagementMonthly}]],
+                borderColor: "#fe6d4b",
+                backgroundColor: "transparent",
+                lineTension: 0.01,
+                yAxisID: "y-axis-1"
+            },
+            {
+                type: 'bar',
+                label: 'フォロワー数',
+                data: [[${twitterFollowerMonthly}]],
+                backgroundColor: "#51b8b9",
+                yAxisID: "y-axis-2"
+            }
+        ]
+    };
+
+    var twitterChartMonthOption = {
+        responsive: true,
+        scales: {
+            yAxes: [{
+                id: "y-axis-1",   // Y軸のID
+                type: "linear",   // linear固定
+                position: "right", // どちら側に表示される軸か？
+                gridLines: {
+                    display: false
+                },
+                ticks: {          // スケール
+                    max: engagementMax,
+                    min: 0,
+                    stepSize: engagementStep
+                },
+            }, {
+                id: "y-axis-2",
+                type: "linear",
+                position: "left",
+                ticks: {
+                    max: [[${dailyTwitterMax}]],
+                    min: 0,
+                    stepSize: [[${dailyTwitterStep}]]
+                },
+            }],
+        }
+    };
+
+    // 週のグラフのデータセット
+    var twitterChartWeek = {
+        labels: [[${weekLabel}]],
+        datasets: [
+            {
+                type: 'line',
+                label: 'エンゲージメント率',
+                data: [[${twitterEngagementWeekly}]],
+                borderColor: "#fe6d4b",
+                backgroundColor: "transparent",
+                lineTension: 0.01,
+                yAxisID: "y-axis-1"
+            },
+            {
+                type: 'bar',
+                label: 'フォロワー数',
+                data: [[${twitterFollowerWeekly}]],
+                backgroundColor: "#51b8b9",
+                yAxisID: "y-axis-2"
+            }
+        ]
+    };
+
+    var twitterChartWeekOption = {
+        responsive: true,
+        scales: {
+            yAxes: [{
+                id: "y-axis-1",   // Y軸のID
+                type: "linear",   // linear固定
+                position: "right", // どちら側に表示される軸か？
+                gridLines: {
+                    display: false
+                },
+                ticks: {          // スケール
+                    max: engagementMax,
+                    min: 0,
+                    stepSize: engagementStep
+                },
+            }, {
+                id: "y-axis-2",
+                type: "linear",
+                position: "left",
+                ticks: {
+                    max: [[${dailyTwitterMax}]],
+                    min: 0,
+                    stepSize: [[${dailyTwitterStep}]]
+                },
+            }],
+        }
+    };
+
+    // 日のグラフのデータセット
+    var twitterChartDay = {
+        labels: [[${dayLabel}]],
+        datasets: [
+            {
+                type: 'line',
+                label: 'エンゲージメント率',
+                data: [[${twitterEngagementDaily}]],
+                borderColor: "#fe6d4b",
+                backgroundColor: "transparent",
+                lineTension: 0.01,
+                yAxisID: "y-axis-1"
+            },
+            {
+                type: 'bar',
+                label: 'フォロワー数',
+                data: [[${twitterFollowerDaily}]],
+                backgroundColor: "#51b8b9",
+                yAxisID: "y-axis-2"
+            }
+        ]
+    };
+
+
+    var twitterChartDayOption = {
+        responsive: true,
+        scales: {
+            yAxes: [{
+                id: "y-axis-1",   // Y軸のID
+                type: "linear",   // linear固定
+                position: "right", // どちら側に表示される軸か？
+                gridLines: {
+                    display: false
+                },
+                ticks: {          // スケール
+                    max: engagementMax,
+                    min: 0,
+                    stepSize: engagementStep
+                },
+            }, {
+                id: "y-axis-2",
+                type: "linear",
+                position: "left",
+                ticks: {
+                    max: [[${dailyTwitterMax}]],
+                    min: 0,
+                    stepSize: [[${dailyTwitterStep}]]
+                },
+            }],
+        }
+    };
+
+    /*]]>*/
+</script>

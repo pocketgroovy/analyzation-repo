@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="modal_job_multiple_message_list">
+			<link rel="stylesheet" href="/css/enterprise/modal_job_multiple.css" />
+			<script type="text/ng-template" id="modal_job_multiple_message_list">
+				<div class="area-modal">
+					<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+					<h2 class="area-modal__h">一括操作</h2>
+					<div class="area-groupstatusedit">
+						<h3 class="area-groupstatusedit__h">選択中のキャスト：{{ctrl.selectedCount}}名</h3>
+						<ul class="prt-groupstatuseditcheckbox">
+							<li class="prt-groupstatuseditcheckbox__item">
+								<input type="checkbox" id="underreview" ng-model="ctrl.underreview" ng-init="ctrl.underreview = false" />
+								<label for="underreview">検討中</label>
+							</li>
+							<li class="prt-groupstatuseditcheckbox__item">
+								<input type="checkbox" id="passed" ng-model="ctrl.passed" ng-init="ctrl.passed = false" />
+								<label for="passed">合格</label>
+							</li>
+						</ul><!-- .prt-groupstatuseditcheckbox -->
+						<ul class="prt-groupstatuseditlist">
+							<li class="prt-groupstatuseditlist__item" ng-repeat="subscriber in ctrl.subscribers">
+								<div class="prt-groupstatuseditlist__col1">
+									<div class="prt-groupstatuseditlist__check">
+										<input type="checkbox" id="checkSubscriber{{subscriber.id}}" ng-model="ctrl.subscriberForm.checkSubscriber[subscriber.id]" ng-checked="ctrl.selectedCastCount()" ng-init="ctrl.subscriberForm.checkSubscriber[subscriber.id] = false" />
+										<label for="checkSubscriber{{subscriber.id}}"></label>
+									</div>
+									<div class="prt-groupstatuseditlist__thumb" style="background-image: url({{subscriber.imagePath}})"></div>
+									<p class="prt-groupstatuseditlist__name">{{subscriber.nickname}}</p>
+								</div>
+								<div class="prt-groupstatuseditlist__col2">
+									<p class="prt-groupstatuseditlist__status">{{ctrl.getSubscriberStatusText(subscriber.subscriberStatus, subscriber.settlementOrder)}}</p>
+								</div>
+							</li>
+						</ul><!-- .prt-groupstatuseditlist -->
+						<div class="prt-groupstatuseditbnr">
+							<div class="prt-groupstatuseditbnr__item">
+								<div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--white">
+									<a href="javascript:void(0);" ng-click="ctrl.dismiss()">キャンセル</a>
+								</div>
+							</div>
+							<div class="prt-groupstatuseditbnr__item">
+								<div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--blue">
+									<a href="javascript:void(0);" ng-click="ctrl.openMessageEditModal()">一括メッセージの作成へ</a>
+								</div>
+							</div>
+						</div><!-- .prt-groupstatuseditbnr -->
+					</div><!-- .area-groupstatusedit -->
+				</div><!-- .area-modal -->
+			</script>
+		</div>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

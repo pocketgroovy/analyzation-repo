@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp"
+    th:with="active='report',pagenamejp='レポート管理',pagenameen='MESSAGE',message='message',clientMess='クライアントとのメッセージ'">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>投稿備考｜プロダクション機能</title>
+    <th:block th:include="enterprise/parts/css :: common"></th:block>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+    <link rel="stylesheet" href="/css/enterprise/draft_detail.css" />
+    <link rel="stylesheet" href="/css/enterprise/add.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick-theme.css" />
+    <link rel="stylesheet" type="text/css" href="/css/enterprise/slick.css" />
+    <th:block th:include="enterprise/parts/js :: base"></th:block>
+    <script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <script th:src="@{/js/enterprise/controller/message/draft/draft-note-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* resource */-->
+	<script th:src="@{/js/enterprise/resource/enterprise-sns-draft-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/enterprise/resource/template-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <!--/* service */-->
+	<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/modal-resolver.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script th:src="@{/js/common/service/input-validator.js(v=${@environment.getProperty('content.version')})}"></script>
+
+    <script th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+	<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+
+</head>
+
+<body ng-controller="DraftNoteController as ctrl" th:attr="ng-init='ctrl.init(' + ${jobId} + ',' + ${modelId} + ',' + ${snsPostDraftId} + ')'">
+    <div th:fragment="draft_note">
+        <div class="draft-detail" th:attr="ng-init='ctrl.tax='+${T(jp.cloudcasting.bijin.portal.Constants.Common).TAX}">
+            <th:block th:include="enterprise/parts/header :: header"></th:block>
+            <div class="header-message_job pc">
+                <div class="header-message_job--content">
+                    <a href="/enterprise/message-client" class="btnBack"></a>
+                    <p class="header-message_job--boshu" ng-if="ctrl.jobType == 0">募集</p>
+                    <p class="header-message_job--shimei" ng-if="ctrl.jobType == 1">指名</p>
+                    <p class="header-message_job__title">{{ctrl.adjustMessageText(ctrl.jobName)}}</a>
+                </div>
+            </div><!-- .prt-messageoffer -->
+            <div class="content-detail">
+                <th:block th:include="enterprise/parts/sidebar :: sidebar"></th:block>
+                <div class="draft-detail_area">
+                    <div class='header-draftdetail'>
+                        <div class='header-content'>
+                            <div class='btn-header'>
+                                <img ng-click="goBack()" src="/images/model/icon_back_toleft_black.png" class='btn-image' />
+                                <span ng-click="goBack()" class='btn-back'>
+                                    戻る
+                                </span>
+                            </div>
+                            <div class='btn-text'>備考</div>
+                        </div>
+                        <div style="width: 50%;" class='pc'></div>
+                    </div>
+                    <div class='container-draftdetail' style="padding-top: 30px">
+                        <div class='body'>
+                            <div class='title caption'>
+                                <p>備考</p>
+                                <a ng-class="ctrl.draftDetail.status == 0 ? '' : 'disabled'" class='btn-edit edit-draft-content' th:href="@{/enterprise/message-client/{{ctrl.draftDetail.jobId}}/{{ctrl.draftDetail.modelId}}/draft/{{ctrl.draftDetail.snsPostDraftId}}/note/edit}">
+                                    編集
+                                </a>
+                            </div>
+                            <div class='caption-area'>
+                                <div ng-if="ctrl.draftDetail.note" class='caption-area_text' ng-bind-html="ctrl.convertHTML(ctrl.draftDetail.note) | nl2br">
+                                    {{ctrl.draftDetail.note}}</div>
+                                <div ng-if="!ctrl.draftDetail.note" class='caption-area_nodata'>投稿に関する備考はありません。</div>
+                            </div>
+                        </div>
+                        <div class='note'>
+                            投稿に関する備考がございましたら
+                            <br />
+                            自由に記載してください。
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--/* sidemenu */-->
+            <th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+        </div><!-- .area-modal -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+
+    </div>
+    <th:block th:include="common/google_tagmanager"></th:block>
+</body>
+
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinAppLp">
+	<head>
+		<!-- Google Tag Manager -->
+		<script>
+			/*<![CDATA[*/
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-5VZL8HV');
+		/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+		<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+		<th:block th:include="client/_renewal_201908/parts/index_js :: header-js"></th:block>
+		<script type="text/javascript" th:src="@{/js/client/controller/lp/pre-login-lp-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" href="/css/modal/bootstrap.css" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />
+
+		<!-- recaptcha -->
+		<script th:inline="javascript">
+			var recaptchaSiteKey = [[${@environment.getProperty('recaptcha.siteKey')}]];
+		</script>
+		<script th:src="@{/js/common/service/verify-recaptcha-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{https://www.google.com/recaptcha/api.js(render=${@environment.getProperty('recaptcha.siteKey')})}"></script>
+
+	</head>
+
+	<body ng-controller="PreLoginControllerController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\'' + ${prefix} + '\')'" class="logouttop-body" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+		<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+		<ul class="logout-breadcrumb">
+			<li class="logout-breadcrumb__item"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+			<li class="logout-breadcrumb__item">広告・CM（テレビCMからホームページまで、タレント・モデルの出演依頼はお任せ）</li>
+		</ul><!-- .logout-breadcrumb -->
+
+		<th:block th:include="client/_renewal_201908/lp/parts/logoutlp_menu :: logoutlp_menu"></th:block>
+
+		<div class="logoutlp-mv logoutlp-mv--advertisement" ng-show="!ctrl.confirm">
+			<!-- ここにmvの記述が入る -->
+			<div class="logoutlp-mv__l logoutlp-mv__l--advertisement">
+				<img src="/images/logoutlp/advertisement_header.png" srcset="/images/logoutlp/advertisement_header.png 1x,/images/logoutlp/advertisement_header_2x.png 2x" width="360" height="290" alt="" />
+			</div>
+			<div class="logoutlp-mv__r">
+				<p class="logoutlp-mv__p-top"><span class="logoutlp-mv__p-top--big">“テレビCM</span>や
+					<span class="logoutlp-mv__p-top--big">ホームページ”</span>など<br />タレント・モデル起用を依頼するなら
+				</p>
+				<p class="logoutlp-mv__p-bottom">タレントやモデル、アスリートなど、イメージキャラクタとしてキャスティング</p>
+				<img src="/images/logoutlp/advertisement_icon_set.png" srcset="/images/logoutlp/advertisement_icon_set.png 1x,/images/logoutlp/advertisement_icon_set_2x.png 2x" width="480" height="120" alt="知名度あるタレントをCMに起用する、顧客ターゲットに近いモデルを起用する、製作費を抑える" />
+			</div>
+		</div><!-- .logoutlp-mv -->
+
+		<p class="logoutlp-catch" ng-show="!ctrl.confirm">テレビCMの制作やホームページのリニューアルなど、タレント・モデルにイメージキャラクターとしての出演を依頼することが可能です</p>
+
+		<div class="logoutlp-target" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-target__h">こんなご要望ありませんか？</h2>
+			<ul class="logoutlp-targetlist">
+				<li class="logoutlp-targetlist__item">テレビCMに知名度あるタレントを起用したい</li>
+				<li class="logoutlp-targetlist__item">ターゲットから支持を集めるタレントを探している</li>
+				<li class="logoutlp-targetlist__item">商品イメージにピッタリ合ったモデルを厳選したい</li>
+				<li class="logoutlp-targetlist__item">ホームページのリニューアルで撮影をしたい</li>
+				<li class="logoutlp-targetlist__item">今後ブレイク必須のタレントをいち早く起用したい</li>
+				<li class="logoutlp-targetlist__item">定期更新するコンテンツのモデルを探している</li>
+			</ul><!-- .logoutlp-targetlist -->
+		</div><!-- .logoutlp-target -->
+
+		<div class="logoutlp-feature" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-feature__h">イメージに合うタレント・モデルが<br />見つかる・簡単に依頼できる！</h2>
+			<p class="logoutlp-feature__caption">
+				タレント・モデル・アスリートへCM撮影・イメージ契約を依頼する場合も、<br />
+				日本最大級の タレント・モデルの【仕事依頼・講演依頼サイト】クラウドキャスティング(CLOUDCASTING)にお任せください。<br />
+				提携する100を超えるプロダクションと約2万人のキャストの中から、イメージに合うモデルを探していただくことが可能です。
+			</p>
+			<ul class="logoutlp-featurelist">
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">さまざまなキャストが多数登録</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist01.png" alt="" width="72" height="56" /></div>
+					<p class="logoutlp-featurelist__text">アスリート、タレント、作家、芸人など、さまざまな才能を持つキャストが登録しています。年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。</p>
+				</li>
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">業界最高水準のコスパ</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist02.png" alt="" width="50" height="56" /></div>
+					<p class="logoutlp-featurelist__text">オファー登録は一切無料、起用人数に応じたシンプルな料金設定です。これまで属人的だったキャスティング業務をシステム化することにより実現。</p>
+				</li>
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">充実のサポート体制</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist03.png" alt="" width="61" height="56" /></div>
+					<p class="logoutlp-featurelist__text">出演の依頼や見積りに関して詳細な内容をお伺いし、専門スタッフがピッタリのキャストを見つけるためのサポートをいたします。</p>
+				</li>
+			</ul><!-- .logoutlp-featurelist -->
+		</div><!-- .logoutlp-feature -->
+
+		<div class="logoutlp-lecture" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-lecture__h">企業や商品のイメージキャラクタとして、<br />タレントやモデルをキャスティング</h2>
+			<p class="logoutlp-lecture__caption">
+				CM撮影や企業ホームページの制作など、タレント・モデル・アスリートへ出演依頼いただけます。<br />
+				専門のスタッフによるサポートも可能です。まずはお気軽にお問い合わせください。
+			</p>
+			<ul class="logoutlp-lecturelist">
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img"><img src="/images/logoutlp/advertisement_case_01.png" srcset="/images/logoutlp/advertisement_case_01.png 1x,/images/logoutlp/advertisement_case_01_2x.png 2x" alt="" idth="80" height="80" /></div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>メディア露出が多いタレント</strong>に出演依頼</h3>
+						<p class="logoutlp-lecturelist__text">・タレントが抱える支持層に知ってもらう<br />・話題のタレントを起用してPRを狙う<br />・商品やサービスへの安心感を持ってもらう</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img"><img src="/images/logoutlp/advertisement_case_02.png" srcset="/images/logoutlp/advertisement_case_02.png 1x,/images/logoutlp/advertisement_case_02_2x.png 2x" alt="" idth="80" height="80" /></div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>輝く実績あるアスリート</strong>に出演依頼</h3>
+						<p class="logoutlp-lecturelist__text">・アスリートを応援するファンに知ってもらう<br />・スポーツを応援し企業の好感度を高める<br />・地元に縁あるアスリートを起用しCSR活動に活かす</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img"><img src="/images/logoutlp/advertisement_case_03.png" srcset="/images/logoutlp/advertisement_case_03.png 1x,/images/logoutlp/advertisement_case_03_2x.png 2x" alt="" idth="80" height="80" /></div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>イメージに合うフリーモデル</strong>に出演依頼</h3>
+						<p class="logoutlp-lecturelist__text">・特定のタレントなどの印象付けをしない<br />・顧客ターゲットの利用イメージを促す<br />・制作コストを適正に抑える</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img"><img src="/images/logoutlp/advertisement_case_04.png" srcset="/images/logoutlp/advertisement_case_04.png 1x,/images/logoutlp/advertisement_case_04_2x.png 2x" alt="" idth="80" height="80" /></div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>ブレイク必須売出しタレント</strong>に出演依頼</h3>
+						<p class="logoutlp-lecturelist__text">・相場よりもお得に契約料で依頼する<br />・タレントの話題化に合わせてPRを狙う</p>
+					</div>
+				</li>
+			</ul><!-- .logoutlp-lecturelist -->
+			<div class="logoutlp-lecture__bnr"><a href="#contact-form">お問い合わせ</a></div>
+		</div><!-- .logoutlp-lecture -->
+
+		<div class="logoutlp-casts" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-casts__h">人気タレント・モデル・アスリート 例<span class="logoutlp-casts__h__note">（あいうえお順）</span></h2>
+			<p class="logoutlp-casts__caption">
+				クラウドキャスティングでは講師としても人気のある多くのプロフェッショナルな方々にも多くご登録頂いております。<br /> 
+				その中からオススメの方々を一部ご紹介いたします。Web上でご紹介できない方も多数いらっしゃいますので<br />
+				ご要望の際はお気軽にお問い合わせください。
+			</p>
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">俳優・モデル</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">河合 優実</p>
+						<p class="logoutlp-castslist__text">女優</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">如月さえ</p>
+						<p class="logoutlp-castslist__text">モデル</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">小泉遥</p>
+						<p class="logoutlp-castslist__text">モデル / 女優</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">沙央くらま</p>
+						<p class="logoutlp-castslist__text">元宝塚歌劇団男役 / 女優</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">瀬戸琴楓</p>
+						<p class="logoutlp-castslist__text">ミスセブンティーン 2019 グランプリ</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">原田デイビッド</p>
+						<p class="logoutlp-castslist__text">ハワイ育ちのモデル / アーティスト</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_07.jpg')"></div>
+						<p class="logoutlp-castslist__name">比嘉バービィ</p>
+						<p class="logoutlp-castslist__text">モデル / 現役ミステリーハンター</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_08.jpg')"></div>
+						<p class="logoutlp-castslist__name">バンダリ亜砂也</p>
+						<p class="logoutlp-castslist__text">元ポップティーン専属モデル</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_09.jpg')"></div>
+						<p class="logoutlp-castslist__name">松原菜摘</p>
+						<p class="logoutlp-castslist__text">雑誌「VOCE」専属モデル</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_10.jpg')"></div>
+						<p class="logoutlp-castslist__name">箭内夢菜</p>
+						<p class="logoutlp-castslist__text">ミスセブンティーン 2017 グランプリ</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_11.jpg')"></div>
+						<p class="logoutlp-castslist__name">山崎愛香</p>
+						<p class="logoutlp-castslist__text">モデル</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_actor_12.jpg')"></div>
+						<p class="logoutlp-castslist__name">渡辺裕太</p>
+						<p class="logoutlp-castslist__text">俳優 / 元news. everyリポーター	</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox -->
+
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">アスリート</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_athlete_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">青木愛</p>
+						<p class="logoutlp-castslist__text">元シンクロ北京五輪⽇本代表</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_athlete_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">浅尾美和</p>
+						<p class="logoutlp-castslist__text">元プロビーチバレー選⼿</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_athlete_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">大西 将太郎</p>
+						<p class="logoutlp-castslist__text">元ラグビー日本代表</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_athlete_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">大山加奈</p>
+						<p class="logoutlp-castslist__text">元女子バレー日本代表選手</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_athlete_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">角田信朗</p>
+						<p class="logoutlp-castslist__text">タレント / K-1ファイター</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/advertisement_cast_athlete_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">MASA</p>
+						<p class="logoutlp-castslist__text">パルクール講師</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox -->
+
+			<div class="logoutlp-casts__catch">
+				その他、専門家・アーティスト・ユーチューバーなどへの出演依頼も<br />
+				ご要望に合わせてご提案することができますので、まずはお気軽にお問い合わせください。<br />
+				※WEBサイトで紹介されていないタレントへの依頼のご要望も承ります。  
+			</div>
+			<div class="logoutlp-casts__link"><a href="https://guide.cloudcasting.jp/terms_celebrity/" target="_blank">著名人キャスティングサービス利用規約</a></div>
+		</div><!-- .logoutlp-casts -->
+
+		<div class="logoutlp-price" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-price__h">キャスト報酬（ギャラ）のご参考</h2>
+			<p class="logoutlp-price__catch">
+				タレントやモデルのイメージ契約の料金は、知名度や実績、競合契約への規制範囲などによって大きく変動します。<br />
+				以下は一つの基準として、依頼の際の参考にご活用ください。<br />
+				※ 記載の⾦額は当社実績に基づく相場です、これを確約するものではございませんので、予めご了承ください。
+			</p>
+			<div class="logoutlp-price__img pc"><img src="/images/logoutlp/advertisement_comment_pc.png" alt="相場は1クール30万円～500万円以上まで様々" width="837" height="84" /></div>
+			<div class="logoutlp-price__img sp"><img src="/images/logoutlp/advertisement_comment_sp.png" alt="相場は1クール30万円～500万円以上まで様々" /></div>
+			<table class="logoutlp-table">
+				<tr class="pc">
+					<th class="logoutlp-table__w220">タレントのジャンル</th>
+					<th class="logoutlp-table__w220">講演料の相場観<p class="logoutlp-table__thcaption">※ 税別表記、交通宿泊費別途</p></th>
+					<th>ポイント</th>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__thcaption">フリーで活動する</p>専業モデル</th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>
+					30万円〜 / 3ヶ月</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						フリーランスとして活動するモデルへ依頼する場合の料金相場です。フリーランスの場合は、個人による裁量で出演依頼への参加判断をするため、相場より報酬が低い場合でも、
+						企画面白みや広告の露出量によって依頼を引き受けてくれることも。
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__thcaption">国際大会などのへの<br />出場実績ある</p>プロアスリート</th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>100万円〜 / 3ヶ月</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						国際大会などの出場実績やプロチームとの契約をしていたアスリートへ依頼する場合の料金相場です。競合排他契約などを行う場合、
+						その範囲に比例して契約報酬は高くなる傾向にあります。逆に、依頼するタレントやアスリートのファンが喜ぶ取組の場合、相場より低い報酬で引き受けてもらえることも。
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__thcaption">知名度ある</p>タレント・俳優・モデル</th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>200万円〜 / 3ヶ月</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						一般知名度があるタレントへ依頼する場合の料金相場です。競合排他契約などを行う場合、その範囲に比例して契約報酬は高くなる傾向にあります。
+						目指す方向に沿った形でのメディア露出が見込める場合、相場より低い報酬で引き受けてもらえることも。
+					</td>
+				</tr>
+				<tr>
+					<th><p class="logoutlp-table__thcaption">メディアへの出演頻度高い</p>旬のタレント・俳優<br />・モデル</th>
+					<td class="logoutlp-table__textcenter"><p class="logoutlp-table__title sp">講演料の相場観<span class="logoutlp-table__title-caption">※ 税別表記、交通宿泊費別途</span></p>500万円〜 / 3ヶ月</td>
+					<td>
+						<p class="logoutlp-table__title sp">ポイント</p>
+						メディアでの露出頻度が高い今旬のタレントや俳優・モデル・アスリートへ依頼する場合の料金相場です。引く手数多な旬なタレントは、相応の契約料と契約締結までの時間を要します。
+						極力、依頼するタレントやアスリートの趣味趣向に沿った企画にすることで、よりスムーズに交渉を進めることができます。
+					</td>
+				</tr>
+			</table><!-- .logoutlp-table -->
+		</div><!-- .logoutlp-price -->
+
+		<div class="logoutlp-tocontact" ng-show="!ctrl.confirm">
+			<p class="logoutlp-tocontact__text">ご依頼や御見積はこちらから<br class="sp" />お気軽にご相談下さい</p>
+			<div class="logoutlp-tocontact__bnr"><a href="#contact-form">お問い合わせ</a></div>
+			<p class="logoutlp-tocontact__caption">サイトで紹介されていない講師への登壇依頼要望も承ります。ご依頼や御見積はこちらからお気軽にご相談下さい</p>
+		</div><!-- .logoutlp-tocontact -->
+
+		<div class="logoutlp-flow" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-flow__h">ご利用の流れ</h2>
+			<ul class="logoutlp-flowlist">
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP1</p>
+					<p class="logoutlp-flowlist__catch">お問い合わせ</p>
+					<p class="logoutlp-flowlist__text logoutlp-flowlist__text--green"><a href="#contact-form">こちらのお問い合わせフォームに必要事項を入力し送信してください。</a></p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP2</p>
+					<p class="logoutlp-flowlist__catch">内容確認と候補者の選定</p>
+					<p class="logoutlp-flowlist__text">運営事業者であるBIJIN&amp;Co.株式会社の担当者より、お電話やメール等でご要望を詳しく確認させていただきます。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP3</p>
+					<p class="logoutlp-flowlist__catch">候補者の出演交渉必要に応じ代案提示</p>
+					<p class="logoutlp-flowlist__text">ご要望の出演者へ弊社から出演交渉を行います。<br />（条件が合わない場合などは代わりの候補者をご提案いたします）</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP4</p>
+					<p class="logoutlp-flowlist__catch">所属事務所との企画詳細確認</p>
+					<p class="logoutlp-flowlist__text">出演条件の確定をうけ、ご発注を頂き次第実施が確定となります。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP5</p>
+					<p class="logoutlp-flowlist__catch">実施確定</p>
+				</li>
+			</ul><!-- .logoutlp-flowlist -->
+			<div class="logoutlp-flow__bnr"><a href="#contact-form">お問い合わせ</a></div>
+		</div><!-- .logoutlp-flow -->
+
+		<div class="logoutlp-faq" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-faq__h">よくある質問</h2>
+			<ul class="logoutlp-faqlist">
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>クラウドキャスティングで依頼するメリットは何ですか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						専門のスタッフが丁寧にスピード対応いたします。お客さまの要望に合わせてご提案することも可能です。まずはお気軽にお問い合わせください。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>コンペで決定していない状態でも裏取りをお願いできますか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						可能です。「依頼したいタレント」と「依頼したい内容」「ご予算」などを添えて、裏取り希望の旨をお問い合わせフォームからご連絡ください。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>契約書を締結することはできますか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						可能です。クラウドキャスティング上で出演依頼をすることで、契約締結と同義となりますが、各社詳細確認の上、別途契約書を締結いただくことも可能です。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>契約料以外に発生する費用はありますか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						イメージ契約と期間中に発生する撮影やイベント登壇に伴う出演の費用は別途発生するケースも多くございます。
+						事前に発生しうる出演内容を事前提示しておくことで、イメージ契約とまとめて引き受けてもらえることもあり、極力事前に実施内容を明確にしておくことをお勧めします。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>競合企業との契約を制限できますか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						可能です。競合となる企業や業種業態を依頼時に明示しておくことをお勧めします。
+						競合指定する範囲が広くなるほど、タレントの収益機会が減少するため、提示される報酬が上がる傾向があるため、必要最低限の範囲で設定することをお勧めします。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q"><span class="logoutlp-faqlist__q__icon"></span>契約後、SNSで情報発信してもらうことはできますか？</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						依頼するタレント本人・所属事務所の意向により異なります。
+						SNSのプロモーション活用のについては、タレント本人の意向に大きく依存しますので、SNSの活用をご希望の場合、依頼内容のSNS活用を前提として、出演依頼の内容を作成いただくことお勧めします。
+					</p>
+				</li>
+			</ul><!-- .logoutlp-faqlist -->
+		</div><!-- .logoutlp-faq -->
+
+		<th:block th:include="client/_renewal_201908/lp/parts/contact_form :: contact_form"></th:block>
+		<th:block th:include="client/_renewal_201908/lp/parts/contact_confirm :: contact_confirm"></th:block>
+		<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<script type="text/javascript">
+		  // ページ内スムーススクロール
+		  $('a[href^="#"]').click(function() {
+		  	var speed = 400;
+		  	var href= $(this).attr("href");
+		  	var target = $(href == "#" || href == "" ? 'html' : href);
+		  	var position = target.offset().top - 60;
+		  	$('body,html').animate({scrollTop:position}, speed, 'swing');
+		  	return false;
+		  });
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

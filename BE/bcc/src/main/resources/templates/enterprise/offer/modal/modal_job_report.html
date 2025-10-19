@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="modal_job_report">
+			<link rel="stylesheet" href="/css/enterprise/modal_job_report.css" />
+			<script type="text/ng-template" id="modal_job_report">
+				<div class="area-modal area-modal--sp-nopadding">
+					<div class="area-modal__head">
+						<a href="javascript:void(0)" class="area-modal__close" ng-click="ctrl.dismiss()"></a>
+						<h2 class="area-modal__h">キャストへの評価</h2>
+					</div>
+					<div class="prt-reviewtocast">
+						<div class="prt-reviewbundleset">
+							<div class="prt-reviewbundleset__col">
+								<div class="prt-reviewbundleset__check">
+									<input type="checkbox" id="all" name="all" ng-model="ctrl.all" ng-click="ctrl.allCheckButton(ctrl.reportList)" />
+									<label for="all">選択したキャストを一括評価する</label>
+								</div>
+							</div>
+							<div class="prt-reviewbundleset__col">
+								<p class="prt-reviewbundleset__rate">
+									<ng-rate-it ng-if="!ctrl.page.content[0].isComplete" step="1" ng-model="ctrl.CollectiveEvaluationDegree" star-width="18" star-height="18" resetable="false" class=""></ng-rate-it>
+								</p>
+								<div class="prt-reviewbundleset__set"><a href="javascript:void(0)" ng-click="ctrl.sendToevaluation()">適用</a></div>
+							</div>
+						</div><!-- .prt-reviewbundleset -->
+
+						<div class="area-tabarea">
+							<ul class="prt-tablist">
+								<li class="prt-tablist__item" ng-class="{current: ctrl.filterMode == 0}">
+									<a href="javascript:void(0)" ng-click="ctrl.castFilter(ctrl.job.id, 0)">すべて</a>
+								</li>
+								<li class="prt-tablist__item" ng-class="{current: ctrl.filterMode == 2}">
+									<a href="javascript:void(0)" ng-click="ctrl.castFilter(ctrl.job.id, 2)">不参加</a>
+								</li>
+							</ul><!-- .prt-tablist -->
+						</div><!-- .area-tabarea -->
+
+						<div class="area-modalform">
+
+							<ul class="prt-reviewcastlist">
+								<li class="prt-reviewcastlist__item" ng-repeat="report in ctrl.reportList">
+									<div class="prt-reviewcastlist__col">
+										<div class="prt-reviewcastlist__check">
+											<input type="checkbox" id="check{{report.model.userId}}" name="report" ng-disabled="!report.isNonReport" ng-model="ctrl.check[report.model.userId]" ng-checked="report.isNonReport &amp;&amp; ctrl.all" ng-click="ctrl.clickCheckBox(report)" />
+											<label for="check{{report.model.userId}}"></label>
+										</div>
+										<div class="prt-modalcastthumb">
+											<div class="prt-modalcastthumb__thumb usrimg_c" style="background-image: url('{{report.model.bmsImageHash1}}')"></div>
+											<p class="prt-modalcastthumb__name" target="_brank">{{report.model.name}}</p>
+										</div><!-- .prt-modalcastthumb -->
+									</div>
+									<div class="prt-reviewcastlist__col">
+										<div class="prt-formradios">
+											<div class="prt-formradios__item">
+												<input type="checkbox" id="sanka_yes{{report.model.userId}}" ng-disabled="!report.isNonReport" ng-checked="report.status == 1"  ng-click="ctrl.participation(report, 1)"/>
+												<label for="sanka_yes{{report.model.userId}}">参加</label>
+											</div>
+											<div class="prt-formradios__item">
+												<input type="checkbox" id="sanka_no{{report.model.userId}}" ng-disabled="!report.isNonReport" ng-checked="report.status == 2" ng-click="ctrl.participation(report, 2)" />
+												<label for="sanka_no{{report.model.userId}}">不参加</label>
+											</div>
+										</div><!-- .prt-formradios -->
+										<p class="prt-reviewbundleset__rate">
+											<ng-rate-it ng-if="report.isNonReport" step="1"ng-init="ctrl.starNumber[report.model.userId] = 0" ng-model="ctrl.starNumber[report.model.userId]" ng-click="ctrl.setStarNumber(report)" star-width="18" star-height="18" resetable="false" class="">
+											</ng-rate-it>
+										</p>
+										<div class="prt-reviewcastlist__write">
+											<a href="javascript:void(0)" ng-click="ctrl.openReportModal(ctrl.job, report.model.userId)">レビューを書く</a>
+										</div>
+									</div>
+								</li>
+							</ul><!-- .prt-reviewcastlist -->
+
+							<div class="prt-groupstatuseditbnr prt-groupstatuseditbnr--center">
+								<div class="prt-groupstatuseditbnr__item">
+									<div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--white">
+										<a href="javascript:void(0);" ng-click="ctrl.dismiss()">戻る</a>
+									</div>
+								</div>
+								<div class="prt-groupstatuseditbnr__item">
+									<div class="prt-groupstatuseditbnr__bnr prt-groupstatuseditbnr__bnr--blue">
+										<a href="javascript:void(0);" ng-click="ctrl.savaData(ctrl.job, ctrl.reportList)">保存する</a>
+									</div>
+								</div>
+							</div><!-- .prt-groupstatuseditbnr -->
+						</div><!-- .area-modalform -->
+					</div><!-- .prt-reviewtocast -->
+				</div><!-- .area-modal -->
+			</script>
+		</div>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

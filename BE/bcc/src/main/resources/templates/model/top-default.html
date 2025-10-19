@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{model/common/layout_custom}" th:with="active='job'">
+	<head>
+		<link rel="stylesheet" th:href="@{/css/model/top.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<div layout:fragment="title"><title>CLOUDCASTING</title></div>
+
+	<body ng-controller='TopController as ctrl' th:attr="ng-init='ctrl.auth='+${auth}+';ctrl.model='+${modelOne}+';ctrl.jobOne='+${jobOne}+';ctrl.jobs='+${jobs}+';ctrl.castGenreList='+${castGenreList}+';ctrl.regionList='+${regionList}+';ctrl.offers='+${offers}+';ctrl.jobAlerts='+${jobAlerts}+';ctrl.newEpJobs='+${newEpJobs}">
+		<article layout:fragment="contents" class="main" id="layout">
+			<th:block th:include="model/top_modal :: top_modal" />
+			<th:block th:include="model/top_newoption_popup_modal :: top_newoption_popup_modal" />
+			<th:block th:include="model/top_job_alert_modal :: top_job_alert_modal" />
+			<th:block th:include="model/top_production_offer_modal :: top_production_offer_modal" />
+
+			<!--/* header */-->
+			<th:block th:include="model/common/header :: header" />
+
+			<div class="area-all" ng-cloak="">
+
+				<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.css"/>
+				<link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick-theme.css"/>
+
+				<div class="top-skillbnr">
+					<a href="javascript:void(0)" class="top-skillbnr__bnr" ng-click="ctrl.changePageWithAnchor('/cast/profile/profile#setting-sns')">
+						<img src="/images/model/sns/topbnr-sns.png" srcset="/images/model/sns/topbnr-sns.png 1x, /images/model/sns/topbnr-sns@2x.png 2x" alt="SNSを更新しよう" />
+					</a>
+				</div>
+
+				<p class="top-alert" th:if="${noticeOne}" ng-cloak=""><span th:attr="ng-click='ctrl.openNoticeDetailModalTh(\''+${noticeOne.id}+'\')'" th:text="${noticeOne.title}"></span></p>
+
+				<div class="top-slide">
+					<ul class="top-slide__list slick">
+						<li class="" >
+							<a class="top-slide__list__item" href="javascript:void(0)" ng-click="ctrl.openDetailModal(ctrl.jobOne.jobToken)" style=" background-image: url('/uploaded/job/{{ctrl.jobOne.jobToken}}/{{ctrl.jobOne.recommendImg}}');" >
+								<div class="top-slide__caption">
+									<span class="top-slide__caption__label">PICK UP</span>
+									<p class="top-slide__caption__text">{{ctrl.jobOne.jobName}}</p>
+								</div>
+							</a>
+						</li>
+						<li class="" ng-repeat="job in ctrl.jobs">
+							<a class="top-slide__list__item" href="javascript:void(0)" ng-click="ctrl.openDetailModal(job.jobToken)" style="background-image: url('/uploaded/job/{{job.jobToken}}/{{job.mainImg}}'); ">
+								<div class="top-slide__caption">
+									<span class="top-slide__caption__label">PICK UP</span>
+									<p class="top-slide__caption__text">{{job.jobName}}</p>
+								</div>
+							</a>
+						</li>
+					</ul>
+				</div><!-- top-slide -->
+
+				<div class="area-wrap">
+
+					<div class="top-tosearch" ng-init="ctrl.addSearchValue(ctrl.castGenreList, ctrl.regionList)">
+						<h2 class="top-tosearch__h"><span>気になるオファーを検索しましょう</span></h2>
+						<ul class="top-tosearch__list">
+							<li class="top-tosearch__list__item category"><a href="javascript:void(0)" ng-click="ctrl.searchWithCondition('genre')">種類で探す</a></li>
+							<li class="top-tosearch__list__item area"><a href="javascript:void(0)" ng-click="ctrl.searchWithCondition('region')">地域から探す</a></li>
+						</ul>
+					</div><!-- top-tosearch -->
+
+					<!--/* 指名案件 */-->
+					<h2 class="top-heading" ng-if="ctrl.offers.length > 0"><span class="top-heading__castname">{{ctrl.auth.nickname}}</span>さんへのオファー</h2>
+					<ul class="top-offerlist" ng-if="ctrl.offers.length > 0">
+						<li class="top-offerlist__item" ng-repeat="offer in ctrl.offers">
+							<a href="javascript:void(0)" ng-click="ctrl.openOfferDetail(offer.offerToken)">
+								<div class="top-offeritem">
+									<div class="top-offeritem__row1">
+										<div class="top-offeritem__img usrimg_s" style="background-image: url('/uploaded/job/{{offer.jobToken}}/{{offer.mainImg}}')"></div>
+										<div class="top-offeritem__text">
+											<p class="top-offeritem__title">{{offer.jobName}}</p>
+											<div class="top-offeritem__index pc">
+												<span class="top-offeritem__offertype">{{ctrl.offerTypeValue[offer.offerType]}}</span>
+												<span class="top-offeritem__area">{{ctrl.getWorkPrefectures(offer.workPrefectureId)}}</span>
+												<div class="top-offeritem__deadend">回答締め切り<span class="top-offeritem__deadend__date">{{offer.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</span></div>
+											</div>
+										</div>
+									</div>
+									<div class="top-offeritem__row2 sp">
+										<span class="top-offeritem__offertype">{{ctrl.offerTypeValue[offer.offerType]}}</span>
+										<span class="top-offeritem__area">{{ctrl.getWorkPrefectures(offer.workPrefectureId)}}</span>
+										<div class="top-offeritem__deadend">回答締め切り<span class="top-offeritem__deadend__date">{{offer.recruitmentEndDatetime | date:'yyyy/MM/dd HH:mm'}}</span></div>
+									</div>
+								</div>
+							</a>
+						</li>
+					</ul>
+
+					<!--/* おすすめ案件 */-->
+					<h2 class="top-heading" th:if="${recommendations}"><span class="top-heading__castname" th:text="${nickname}"></span>さんへのおすすめ</h2>
+					<ul class="top-offerlist">
+						<li class="top-offerlist__item" th:each="recommend : ${recommendations}">
+							<a href="javascript:void(0)" th:attr="ng-click='ctrl.openDetailModal(\''+${recommend.jobId}+'\')'">
+								<div class="top-offeritem">
+									<div class="top-offeritem__row1">
+										<div class="top-offeritem__img usrimg_s" th:style="'background-image: url(/uploaded/job/' + ${recommend.jobId} + '/' + ${recommend.mainImg} + ')'" ></div>
+										<div class="top-offeritem__text">
+											<p class="top-offeritem__title" th:text="${recommend.jobName}" ></p>
+											<!--                  hblab add 25/2/2021-->
+											<div th:if="${recommend.auditionFlag == 1}" >
+												<div class="top-offeritem__a"  >
+													<img th:src="@{/images/model/icon_tag.png}" alt="" />
+													<a href="javascript:void(0)" class="top-offer__suba">オーディション</a>
+												</div>
+											</div>
+											<!--                 end hblab add 25/2/2021-->
+											<div class="top-offeritem__index pc">
+												<span class="top-offeritem__offertype" th:attr="ng-bind='ctrl.getOfferTypeLabel(\''+${recommend.offerType}+'\')'"></span>
+												<span class="top-offeritem__area" th:attr="ng-bind='ctrl.getWorkPrefectures(\''+${recommend.workPrefectureId}+'\')'"></span>
+												<div class="top-offeritem__deadend">応募締め切り<span class="top-offeritem__deadend__date" th:text="${#dates.format(recommend.recruitmentEndDatetime,'yyyy/MM/dd HH:mm')}"></span></div>
+											</div>
+										</div>
+									</div>
+									<div class="top-offeritem__row2 sp">
+										<span class="top-offeritem__offertype" th:attr="ng-bind='ctrl.getOfferTypeLabel(\''+${recommend.offerType}+'\')'"></span>
+										<span class="top-offeritem__area" th:attr="ng-bind='ctrl.getWorkPrefectures(\''+${recommend.workPrefectureId}+'\')'"></span>
+										<div class="top-offeritem__deadend">応募締め切り<span class="top-offeritem__deadend__date" th:text="${#dates.format(recommend.recruitmentEndDatetime,'yyyy/MM/dd HH:mm')}"></span></div>
+									</div>
+								</div>
+							</a>
+						</li>
+					</ul>
+
+					<!--/* 新着 */-->
+					<h2 class="top-heading">新着案件</h2>
+					<ul class="top-offerlist">
+						<li class="top-offerlist__item" th:each="job : ${newJobs}">
+							<a href="javascript:void(0)" th:attr="ng-click='ctrl.openDetailModal(\''+${job.jobToken}+'\')'">
+								<div class="top-offeritem">
+									<div class="top-offeritem__row1">
+										<div class="top-offeritem__img usrimg_s" th:style="'background-image: url(/uploaded/job/' + ${job.jobToken} + '/' + ${job.mainImg} + ')'"></div>
+										<div class="top-offeritem__text">
+											<p class="top-offeritem__title" th:text="${job.jobName}"></p>
+											<!--                  hblab add 25/2/2021-->
+											<div th:if="${job.auditionFlag == 1}" >
+												<div class="top-offeritem__a"  >
+													<img th:src="@{/images/model/icon_tag.png}" alt="" />
+													<a href="javascript:void(0)" class="top-offer__suba">オーディション</a>
+												</div>
+											</div>
+											<!--                  end hblab add 25/2/2021-->
+
+											<div class="top-offeritem__index pc">
+												<span class="top-offeritem__offertype" th:attr="ng-bind='ctrl.getOfferTypeLabel(\''+${job.offerType}+'\')'"></span>
+												<span class="top-offeritem__area" th:attr="ng-bind='ctrl.getWorkPrefectures(\''+${job.workPrefectureId}+'\')'"></span>
+												<div class="top-offeritem__deadend">応募締め切り<span class="top-offeritem__deadend__date" th:text="${#dates.format(job.recruitmentEndDatetime,'yyyy/MM/dd HH:mm')}"></span></div>
+											</div>
+										</div>
+									</div>
+									<div class="top-offeritem__row2 sp">
+										<span class="top-offeritem__offertype" th:attr="ng-bind='ctrl.getOfferTypeLabel(\''+${job.offerType}+'\')'"></span>
+										<span class="top-offeritem__area" th:attr="ng-bind='ctrl.getWorkPrefectures(\''+${job.workPrefectureId}+'\')'"></span>
+										<div class="top-offeritem__deadend">応募締め切り<span class="top-offeritem__deadend__date" th:text="${#dates.format(job.recruitmentEndDatetime,'yyyy/MM/dd HH:mm')}"></span></div>
+									</div>
+								</div>
+							</a>
+						</li>
+					</ul>
+
+					<div class="top-tojob"><a href="javascript:void(0)" class="top-tojob__link btn_orange" ng-click="ctrl.searchNewArrivals()">すべてのオファーを見る</a></div>
+					<!--  hblab add 25/2/2021-->
+					<div class="top-tojob">
+						<img class="img-topjob" th:src="@{/images/castlist/image-casttop2602.png}" ng-click="ctrl.searchNewArrivals2()" alt="" />
+						<a href="javascript:void(0)" class="top-tojob__link btn_wh" ng-click="ctrl.searchNewArrivals2()">オーディションのみを見る</a>
+					</div>
+					<!--  endhblab add 25/2/2021-->
+
+					<div class="top-tosearch">
+						<h2 class="top-tosearch__h"><span>気になるオファーを検索しましょう</span></h2>
+						<ul class="top-tosearch__list">
+							<li class="top-tosearch__list__item category"><a href="javascript:void(0)" ng-click="ctrl.searchWithCondition('genre')">種類で探す</a></li>
+							<li class="top-tosearch__list__item area"><a href="javascript:void(0)" ng-click="ctrl.searchWithCondition('region')">地域から探す</a></li>
+						</ul>
+					</div><!-- top-tosearch -->
+
+				</div><!-- area-wrap -->
+				<!--/* footer */-->
+				<footer class="area-footer" th:include="model/common/login_footer :: footer"></footer>
+			</div><!-- area-all -->
+
+			<script type="text/javascript" src="//cdn.jsdelivr.net/gh/kenwheeler/slick@1.8.1/slick/slick.min.js"></script>
+			<script type="text/javascript">
+				$(function(){
+					$('.slick').slick({
+						autoplay: true,
+						autoplaySpeed: 5000,
+						arrows: true,
+						dots: true,
+						infinite: true
+					});
+				});
+			</script>
+			<!--    hblab add 16/04/2021-->
+			<script th:src="@{/js/jquery/jquery.lazy.js}"></script>
+			<script th:src="@{/js/jquery/jquery.lazy.min.js}"></script>
+			<script>
+				$(function() {
+
+					$('.top-offeritem__img').each(function(){
+						$(this).attr("data-src",$(this).attr("style"));
+						$(this).removeAttr("style");
+						$(this).attr("data-src",$(this)[0].dataset.src.split("(")[1].split(")")[0]);
+						$(this).addClass("lazy");
+					})
+					$('.lazy').lazy({
+						threshold:500
+					});
+				});
+			</script>
+		</article>
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

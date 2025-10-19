@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<body>
+	<div th:fragment="organizer_setting_bank_modal">
+		<script type="text/ng-template" id="organizer_setting_bank_modal">
+			<div class="block">
+					<div class="modal-header">振込口座情報登録</div>
+					<section class="modal-body form setting-bank">
+						<section class="config-pro-inputs__row">
+							<span id="test0706" class="config-pro-inputs__h">銀行名</span>
+							<span class="config-pro-inputs__label">非公開</span>
+							<input type="text" name="bankName" class="config-pro-inputs__inputtext" placeholder="銀行" ng-model="ctrl.cast.bankName" required="" />
+						</section>
+						<section class="config-pro-inputs__row">
+							<span class="config-pro-inputs__h">支店名</span>
+							<span class="config-pro-inputs__label">非公開</span>
+							<input type="text" name="branchName" class="config-pro-inputs__inputtext" placeholder="支店" ng-model="ctrl.cast.branchName" required="" />
+							<span class="config-pro-inputs__asterisk">※支店名のお間違いが非常に多いです。特に「ゆうちょ銀行」の方は今一度お確かめの上ご記入ください。</span>
+						</section>
+						<section class="config-pro-inputs__row">
+							<span class="config-pro-inputs__h">口座番号（普通預金）</span>
+							<span class="config-pro-inputs__label">非公開</span>
+							<input type="text" name="accountNumber" class="config-pro-inputs__inputtext" placeholder="1234567" ng-model="ctrl.cast.accountNumber" required=""
+								th:attr="maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Model).BANK_ACCOUNT_NUMBER_MAX_LENGTH}" />
+							<span class="config-pro-inputs__asterisk">※口座番号のお間違いが非常に多いです。特に「ゆうちょ銀行」の方は今一度お確かめの上ご記入ください。</span>
+						</section>
+						<section class="config-pro-inputs__row">
+							<span class="config-pro-inputs__h">口座名義（全角）</span>
+							<span class="config-pro-inputs__label">非公開</span>
+							<input type="text" name="accountHolderName" class="config-pro-inputs__inputtext" placeholder="美人 時子" ng-model="ctrl.cast.accountHolderName" required="" />
+						</section>
+						<section class="config-pro-inputs__row">
+							<span class="config-pro-inputs__h">口座名義（全角カナ）</span>
+							<span class="config-pro-inputs__label">非公開</span>
+							<input type="text" name="accountHolderNameKana" class="config-pro-inputs__inputtext" placeholder="ビジン トキコ" ng-model="ctrl.cast.accountHolderNameKana" required="" />
+						</section>
+						<section class="config-pro-inputs__row">
+							<span class="config-pro-inputs__h">【備考】口座名義が本名と異なる理由</span>
+							<span class="config-pro-inputs__label">非公開</span>
+							<textarea class="config-pro-inputs__textarea" name="remark" id="" cols="30" rows="4" placeholder="" ng-model="ctrl.cast.remarks"></textarea>
+						</section>
+					</section>
+				<div class="modal-footer">
+					<a class="btn btn-pink" 
+						bootstrap-confirm="ctrl.save(ctrl.cast)"				
+						confirm-header="振込口座情報登録"
+						confirm-message="振込口座情報を登録します。よろしいですか？">
+						<span class="add-on icon-l"></span>登録する
+					</a>
+					<a class="btn btn-white" ng-click="ctrl.dismiss()">戻る</a>
+				</div>
+			</div>
+		</script>
+	</div>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+  <body>
+    <link rel="stylesheet" href="/Users/nagano/try/my_settings/data/CloudCasting/bcc/src/main/resources/static/css/model/default.css" />
+    <div th:fragment="offer_reply_modal">
+      <script type="text/ng-template" id="offer_reply_modal">
+        <div class="modal-bg">
+          <div class="modal-box" ng-if="ctrl.status == 7">
+            <a href="javascript:void(0);" class="modal-box__close" ng-click="ctrl.dismiss()"></a>
+            <p class="modal-box__catch">オファーを保留にして確認</p>
+            <p class="modal-box__text" ng-bind-html="ctrl.text | nl2br"></p>
+            <a href="javascript:void(0);" class="modal-box__btn" ng-click="ctrl.changeStatus()">保留にして確認メッセージを送る</a>
+          </div>
+          <div class="modal-box" ng-if="ctrl.status == 8">
+            <a href="javascript:void(0);" class="modal-box__close" ng-click="ctrl.dismiss()"></a>
+            <p class="modal-box__catch">オファーを受ける</p>
+            <p class="modal-box__text" ng-bind-html="ctrl.text | nl2br"></p>
+            <a href="javascript:void(0);" class="modal-box__btn" ng-click="ctrl.changeStatus()">オファーを受ける</a>
+          </div>
+          <div class="modal-box" ng-if="ctrl.status == 2 || ctrl.status == 3">
+            <a href="javascript:void(0);" class="modal-box__close" ng-click="ctrl.dismiss()"></a>
+            <p class="modal-box__catch">オファーを断る</p>
+            <p class="modal-box__text" ng-bind-html="ctrl.text | nl2br"></p>
+            <a href="javascript:void(0);" class="modal-box__btn" ng-click="ctrl.changeStatus()">オファーを断る</a>
+          </div>
+        </div>
+      </script>
+    </div>
+    <!-- タグマネージャータグ -->
+    <script id="tagjs" type="text/javascript">
+        (function () {
+            var tagjs = document.createElement("script");
+            var s = document.getElementsByTagName("script")[0];
+            tagjs.async = true;
+            tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+            s.parentNode.insertBefore(tagjs, s);
+        }());
+    </script>
+    <noscript>
+      <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+    </noscript>
+    <th:block th:include="common/google_tagmanager"></th:block>
+  </body>
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns:th="http://www.thymeleaf.org" ng-app="BijinApp" th:with="active='offer',pagenamejp='オファー管理',pagenameen='OFFER'">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>募集オファー作成｜プロダクション機能</title>
+
+		<th:block th:include="enterprise/parts/css :: common"></th:block>
+		<link rel="stylesheet" th:href="@{/css/enterprise/style.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" href="/css/enterprise/add.css" />
+		<link rel="stylesheet" href="/css/enterprise/offer-regist.css" />
+
+		<th:block th:include="enterprise/parts/js :: base"></th:block>
+		<script th:src="@{/js/enterprise/app.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- controller -->
+		<script th:src="@{/js/enterprise/controller/offer/offer-recruit-step4-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- service -->
+		<script th:src="@{/js/common/service/error-handler.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/bootstrap-modal.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/job-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/service/settlement-order-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- resource -->
+		<script th:src="@{/js/enterprise/resource/job-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/admin/resource/offer-type-resource.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- value -->
+		<script th:src="@{/js/common/value/prefecture-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/hour-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/min-value-short.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/appearance-fee-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/information-place-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/help-message.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/offer-type.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/value/consumption-tax-value.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- directive -->
+		<script th:src="@{/js/common/directive/gcs-datefield.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{/js/common/directive/gcs-file-dropzone.js(v=${@environment.getProperty('content.version')})}"></script>
+		<!-- filter -->
+		<script th:src="@{/js/common/filter/nl2br.js}"></script>
+	</head>
+	<body ng-controller="OfferRecruitStep4Controller as ctrl" th:attr="ng-init='ctrl.init('+${client}+','+${job}+');'">
+		<div class="area-all">
+
+			<th:block th:include="enterprise/parts/header :: header"></th:block>
+
+			<div class="area-main">
+				<div class="prt-aboutofferhead">
+					<p class="prt-aboutofferhead__text">
+						△ CAUTION<br />
+						画面から作成したオファーは「貴社で登録したキャストのみに公開」され、その他のキャストには公開されることはありません。<br />
+						登録したキャスト以外へオファーを行う場合は、通常のCLOUDCASTING（<a href="#" class="link" target="_blank">https://cloudcasting.jp</a>）からアカウント登録・オファーを作成してください。
+					</p>
+				</div><!-- .prt-aboutofferhead -->
+
+				<ul class="prt-offerflow">
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">1</p></div>
+						<p class="prt-offerflow__text">基本情報の設定</p>
+					</li>
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">2</p></div>
+						<p class="prt-offerflow__text">日程・<br />エントリー要項の設定</p>
+					</li>
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">3</p></div>
+						<p class="prt-offerflow__text">原稿の作成</p>
+					</li>
+					<li class="prt-offerflow__item prt-offerflow__item--current">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">4</p></div>
+						<p class="prt-offerflow__text">プレビュー</p>
+					</li>
+					<li class="prt-offerflow__item">
+						<div class="prt-offerflow__num"><p class="prt-offerflow__num__num">5</p></div>
+						<p class="prt-offerflow__text">事務局中継</p>
+					</li>
+				</ul><!-- .prt-offerflow -->
+
+				<p class="prt-offercaption">オファー内容を確認後、「申請する」ボタンから<br />オファー申請を行ってください</p>
+
+				<form class="area-form">
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">事業者情報</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h required">依頼主名</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.client.name}}</p></div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">オファー概要<a href="/enterprise/offer-recruit/1/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a></h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h required">ID</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.jobToken}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h required">オファー<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.jobName}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h required">対象サービス・商品・番組<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.main}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h required">参考URL</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.url}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h required">依頼したいこと</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.getOfferTypeLabel(ctrl.job.offerType)}}</p></div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							稼働日について
+							<span class="prt-formbox__hcaption">撮影日や投稿日など、依頼する仕事の納品日を入力します。</span>
+							<a href="/enterprise/offer-recruit/2/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">開始日<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.workStartDatetime | date: 'short'}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">終了日<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.workEndDatetime | date: 'short'}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">集合時間<span ng-if="ctrl.offerFieldRequire.concentratingTime" class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.workMeetingDatetime | date: 'short'}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">稼働日に関する補足<span ng-if="ctrl.offerFieldRequire.workingdayNote" class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text" ng-bind-html="ctrl.job.workDetails | nl2br"></p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">悪天候の場合<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.weatherCondition == 1"><p class="prt-formlist__text">雨天決行</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.weatherCondition == 2"><p class="prt-formlist__text">雨天調整</p></div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.weatherCondition == 2">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">悪天候の場合について<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.inBadCondition}}</p></div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							場所について
+							<span class="prt-formbox__hcaption">撮影スタジオなど、実働が伴う場合の出演場所を入力します。</span>
+							<a href="/enterprise/offer-recruit/2/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">都道府県<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId1">北海道</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId2">青森県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId3">岩手県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId4">宮城県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId5">秋田県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId6">山形県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId7">福島県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId8">茨城県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId9">栃木県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId10">群馬県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId11">埼玉県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId12">千葉県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId13">東京都</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId14">神奈川県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId15">新潟県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId16">富山県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId17">石川県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId18">福井県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId19">山梨県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId20">長野県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId21">岐阜県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId22">静岡県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId23">愛知県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId24">三重府</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId25">滋賀県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId26">京都府</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId27">大阪府</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId28">兵庫県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId29">奈良県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId30">和歌山県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId31">鳥取県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId32">島根県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId33">岡山県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId34">広島県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId35">山口県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId36">徳島県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId37">香川県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId38">愛媛県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId39">高知県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId40">福岡県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId41">佐賀県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId42">長崎県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId43">熊本県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId44">大分県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId45">宮崎県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId46">鹿児島県</p>
+									<p class="prt-formlist__text" ng-if="ctrl.job.workPrefectureId47">沖縄県</p>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">場所・施設名<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.placeName">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.workPlace}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">住所<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.address">必須</span></p></div>
+								<div class="prt-formlist__td">{{ctrl.job.workAddress}}</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							準備物について
+							<span class="prt-formbox__hcaption">衣装やヘアメイクなど、準備物に関する情報を入力します。</span>
+							<a href="/enterprise/offer-recruit/2/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">依頼主で用意するもの<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.preparedByClient">必須</span></p></div>
+								<div class="prt-formlist__td">{{ctrl.show.clientPreparation}}</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.show.clientPreparationEtc">
+								<div class="prt-formlist__th">その他を選択</div>
+								<div class="prt-formlist__td" ng-bind-html="ctrl.job.clientPreparationDetail | nl2br"></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">ご用意いただきたいもの<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.prepareByCast">必須</span></p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.castPreparation == 1">あり</div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.castPreparation == 0">なし</div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.castPreparation == 1">
+								<div class="prt-formlist__th" ng-if="ctrl.job.castPreparation == 1">持ち物について</div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.castPreparation == 1" ng-bind-html="ctrl.job.castPreparationDetail | nl2br"></div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							SNSについて
+							<span class="prt-formbox__hcaption">URLや#タグなど、SNS投稿に関する情報を入力します。</span>
+							<a href="/enterprise/offer-recruit/2/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">SNSへの投稿</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.snsUsage == 1"><p class="prt-formlist__text">あり</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.snsUsage == 0"><p class="prt-formlist__text">任意</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.snsUsage == 2"><p class="prt-formlist__text">なし</p></div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.snsUsage == 1">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">投稿回数</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.snsPostCount}}回</p></div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.snsUsage == 1 || ctrl.job.snsUsage == 0">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">投稿時必須項目</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.snsPostCondition == 1"><p class="prt-formlist__text">あり</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.snsPostCondition == 0"><p class="prt-formlist__text">なし</p></div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.snsPostCondition == 1 && ctrl.job.snsUsage != 2">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">ハッシュタグ</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.snsUrl}}</p></div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.snsUsage == 1 || ctrl.job.snsUsage == 0">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">投稿前の事前チェック</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.snsCheckOptionBeforePosting == 1"><p class="prt-formlist__text">あり</p></div>
+								<div class="prt-formlist__td" ng-if="!ctrl.job.snsCheckOptionBeforePosting || ctrl.job.snsCheckOptionBeforePosting == 0"><p class="prt-formlist__text">なし</p></div>
+							</li>
+						<!--  <li class="prt-formlist__item" ng-if="ctrl.job.snsPostCondition == 1">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">必須文言 / URLなど</p></div>
+								<div class="prt-formlist__td" ng-bind-html="ctrl.job.snsPostConditionDetail | nl2br"></div>
+							</li> -->
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							著作物の利用期間について
+							<span class="prt-formbox__hcaption">撮影した写真や記事など、著作物の利用期間を入力します。</span>
+							<a href="/enterprise/offer-recruit/2/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">著作物の利用期間</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.copyrightedMatterialLimit == 1"><p class="prt-formlist__text">あり</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.copyrightedMatterialLimit == 0"><p class="prt-formlist__text">なし</p></div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.copyrightedMatterialLimit == 1">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">期限</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.imageUsageStart && ctrl.job.imageUsageNoLimit != 1"><p class="prt-formlist__text">{{ctrl.job.imageUsageStart | date}} 〜 {{ctrl.job.imageUsageEnd | date}}</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.imageUsageNoLimit == 1"><p class="prt-formlist__text">無期限</p></div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							著作物の利用場所と情報解禁日について
+							<span class="prt-formbox__hcaption">著作物の利用範囲や競合範囲など、契約に関する詳細を入力します。</span>
+							<a href="/enterprise/offer-recruit/2/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item" ng-if="ctrl.job.copyrightedMatterialLimit == 1">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">著作物の利用場所<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.copyrightedUsingPlace">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.informationPlace}}</p></div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.copyrightedMatterialLimit == 1">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">著作物の利用場所（その他）</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text" ng-bind-html="ctrl.job.copyrightedMatterialPlaceDetail | nl2br"></p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">競合排他有無</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.acceptsSuggestions == 1"><p class="prt-formlist__text">あり</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.acceptsSuggestions == 0"><p class="prt-formlist__text">なし</p></div>
+							</li>
+							<li class="prt-formlist__item" ng-if="ctrl.job.acceptsSuggestions == 1">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">競合指定範囲</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.contentionScope}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">競合排他期間</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.contentionStart | date}} 〜 {{ctrl.job.contentionEnd | date}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">情報解禁日<span class="prt-formlist__required" ng-if="ctrl.offerFieldRequire.informationReleaseDate">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.informationRelease | date}}</p></div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							起用予定者について
+							<span class="prt-formbox__hcaption">報酬や人数など、オファーへの参加条件を入力します。</span>
+							<a href="/enterprise/offer-recruit/2/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">キャスト報酬<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.appearanceFee | number}}円</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">キャスト人数<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.applicantCount}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">性別</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.gender == 1"><p class="prt-formlist__text">女性</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.gender == 2"><p class="prt-formlist__text">男性</p></div>
+								<div class="prt-formlist__td" ng-if="ctrl.job.gender == 3"><p class="prt-formlist__text">性別不問</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">年齢<span class="recruit-offer-box__help prt-formlist__required" ng-if="ctrl.offerFieldRequire.age">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.ageInRangeText}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">その他応募資格<span class="recruit-offer-box__help prt-formlist__required" ng-if="ctrl.offerFieldRequire.otherQualifications">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text" ng-bind-html="ctrl.job.recruitmentNotes | nl2br"></p></div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							募集 / 選考期間について
+							<span class="prt-formbox__hcaption">公開日や結果発表日など、オファー期間を入力します。</span>
+							<a href="/enterprise/offer-recruit/2/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">公開日時<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.recruitmentStartDatetime | date: 'short'}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">締切日時<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.recruitmentEndDatetime | date: 'short'}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">選考方法<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.selectionMethod}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">選考結果発表日<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td">
+									<p class="prt-formlist__text">{{ctrl.job.selectionAnnouncement | date: 'short'}} <span style="color: #333;">19時まで</span></p><br>
+									<span style="font-family: HiraginoSans-W3;line-height: 1.67;color: #bf0000;">
+										選考時間は設定した日付の19時までです。<br>
+										19時を過ぎると [未判定] のキャストは自動的に [不合格] となります。<br>
+										設定した日付の19時までに全応募者の選考をお願いいたします。
+									</span>
+								</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							原稿について
+							<span class="prt-formbox__hcaption">登録するオファーの魅力や詳細などをフリーテキストで入力します。</span>
+							<a href="/enterprise/offer-recruit/3/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">オファーに関する詳細原稿<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text" ng-bind-html="ctrl.job.jobDetails | nl2br"></p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">オファーに掲載するメイン画像<span class="prt-formlist__required">必須</span></p></div>
+								<div class="prt-formlist__td"><div class="prt-formlist__img"><img src="/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.mainImg}}" alt="" /></div></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">画像タイトル</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.catchCopy}}</p></div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							オファーに追加する画像
+							<span class="prt-formbox__hcaption">画像を追加入力します。（最大３つまで）</span>
+							<a href="/enterprise/offer-recruit/3/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">追加画像１</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__img" ng-if="ctrl.job.img1"><img src="/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.img1}}" alt="" /></div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">追加画像１（タイトル）</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.img1Caption}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">追加画像２</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__img" ng-if="ctrl.job.img2"><img src="/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.img2}}" alt="" /></div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">追加画像２（タイトル）</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.img2Caption}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">追加画像３</p></div>
+								<div class="prt-formlist__td">
+									<div class="prt-formlist__img" ng-if="ctrl.job.img3">
+										<img src="/uploaded/job/{{ctrl.job.jobToken}}/{{ctrl.job.img3}}" alt="" />
+									</div>
+								</div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">追加画像３（タイトル）</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.img3Caption}}</p></div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							応募時にアップしてもらう画像
+							<span class="prt-formbox__hcaption">応募者に登録してもらう動画や画像を指定します。</span>
+							<a href="/enterprise/offer-recruit/3/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">応募時にアップしてほしい画像　１</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.picture1Caption}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">応募時にアップしてほしい画像　２</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.picture2Caption}}</p></div>
+							</li>
+							<!--HBLAB 20210208 show video caption-->
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th">動画の確認</div>
+								<div class="prt-formlist__td">{{ctrl.job.movieCaption}}</div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-formbox">
+						<h2 class="prt-formbox__h prt-formbox__h--widthedit">
+							その他の設問
+							<span class="prt-formbox__hcaption">応募者に回答してもらう設問を入力します。（最大５つまで）</span>
+							<a href="/enterprise/offer-recruit/3/{{ctrl.job.jobToken}}" class="prt-formbox__heditlink">編集する</a>
+						</h2>
+						<ul class="prt-formlist">
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">その他の設問１</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.freeQuestion1}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">その他の設問２</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.freeQuestion2}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">その他の設問３</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.freeQuestion3}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">その他の設問４</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.freeQuestion4}}</p></div>
+							</li>
+							<li class="prt-formlist__item">
+								<div class="prt-formlist__th"><p class="prt-formlist__h">その他の設問５</p></div>
+								<div class="prt-formlist__td"><p class="prt-formlist__text">{{ctrl.job.freeQuestion5}}</p></div>
+							</li>
+						</ul><!-- .prt-formlist -->
+					</div><!-- .prt-formbox -->
+
+					<div class="prt-flexbox prt-flexbox--center prt-flexbox--mb3rem prt-flexbox--mt5rem">
+						<ul class="prt-createofferbnrs">
+							<li class="prt-createofferbnrs__item">
+								<div class="prt-createofferbnr prt-createofferbnr--white"><a ng-click="ctrl.draftSave()">下書き保存</a></div>
+							</li>
+							<li class="prt-createofferbnrs__item">
+								<div class="prt-createofferbnr prt-createofferbnr--blue"><a ng-click="ctrl.save()"><span>申請する</span></a></div>
+							</li>
+						</ul><!-- .prt-createofferbnrs -->
+					</div><!-- .prt-flexbox -->
+				</form><!-- .area-form -->
+			</div><!-- .area-main -->
+
+			<!--/* sidemenu */-->
+			<th:block th:include="enterprise/parts/sidemenu :: sidemenu"></th:block>
+
+			<!--/* footer */-->
+			<th:block th:include="enterprise/parts/footer :: footer"></th:block>
+
+		</div><!-- .area-all -->
+		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+		<script>
+			$(function(){
+				var btneach = $('.prt-tablist__item.each');
+				var btnbundle = $('.prt-tablist__item.bundle');
+				var areaeach = $('#each');
+				var areabundle = $('#bundle');
+
+				btneach.on('click', function(){
+					btneach.addClass('current');
+					btnbundle.removeClass('current');
+					areaeach.removeClass('area-form--none');
+					areabundle.addClass('area-form--none');
+				});
+				btnbundle.on('click', function(){
+					btnbundle.addClass('current');
+					btneach.removeClass('current');
+					areabundle.removeClass('area-form--none');
+					areaeach.addClass('area-form--none');
+				});
+			});
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

@@ -1,0 +1,50 @@
+<th:block th:fragment="header-min1025">
+  <div class="header-bl__content" ng-controller="ClientHeaderController as header" ng-init="header.getClient()">
+
+    <th:block th:unless="${noSearch}">
+      <!--/*<form class="header-searchbox" ng-submit="ctrl.search()">*/-->
+      <form class="header-searchbox" th:attr="ng-submit='header.searchCastByWord('+${isLogin}+')'">
+        <input type="text" class="header-searchbox__input" placeholder="キャスト検索" ng-model="header.keyword" />
+        <a href="javascript:void(0)" class="header-searchbox__btn" th:attr="ng-click='header.searchCastByWord('+${isLogin}+')'" ></a>
+      </form><!-- .header-searchbox -->
+    </th:block>
+
+    <ul class="header-menu">
+      <th:block th:unless="${isLogin}">
+        <li class="header-menu__item person"><a href="/client/login-form">ログイン</a></li>
+        <li class="header-menu__item greenbtn">
+          <a href="/client/public/register">無料で新規登録</a>
+          <div class="header-signup">
+            <ul class="header-signup__list">
+              <li class="header-signup__client"><a href="/client/public/register">企業の方はこちら</a></li>
+              <li class="header-signup__cast"><a href="/cast/" target="_blank">キャストの方はこちら</a></li>
+            </ul>
+          </div><!-- .header-signup -->
+        </li>
+      </th:block>
+
+      <th:block th:if="${isLogin}">
+        <li class="header-menu__item fav"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/cast-confirm')"><span>お気に入りリスト</span></a></li>
+        <li class="header-menu__item makeoffer"><a href="javascript:void(0)" ng-click="header.redirectLink('/client/create/job')"><span>新規オファー作成</span></a></li>
+
+        <li class="header-menu__item account">
+          <label class="header-menu__account-name" for="dropmenu" ng-cloak="">
+            <span class="header-menu__account-icon" style="background-image: url('/uploaded/client/{{header.client.id}}/{{header.client.token}}/{{header.client.icon}}')" ng-if="header.client.icon != null"></span>
+            <span class="header-menu__account-icon" style="background-image: url('/images/client/icon_noImage_register.png')" ng-if="header.client.icon == null"></span>
+            {{header.client.companyName}}
+          </label>
+          <input type="checkbox" id="dropmenu" />
+          <ul class="header-menu__drop">
+            <li><a href="javascript:void(0)" ng-click="header.redirectLink('/client/edit')">アカウント設定</a></li>
+            <li><a target="_blank" href="https://guide.cloudcasting.jp">ヘルプ・ご利用ガイド</a></li>
+            <li><a href="javascript:void(0)" ng-click="header.redirectLink('/contact/')">お問い合わせ</a></li>
+            <li><a href="javascript:void(0)" ng-click="header.redirectLink('/client/notification')">お知らせ</a></li>
+            <li><a href="javascript:void(0)" ng-click="header.redirectLink('/client/logout')">ログアウト</a></li>
+          </ul>
+        </li>
+
+      </th:block>
+
+    </ul><!-- .header-menu -->
+  </div>
+</th:block>

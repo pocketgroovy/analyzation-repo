@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org"
+xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+layout:decorate="~{common/new_layout}" th:with="usertype='client', active='top'">
+
+	<head>
+		<link rel="stylesheet" th:href="@{/css/client/notification.css(v=${@environment.getProperty('content.version')})}" />
+	</head>
+	<body class="top-login-after">
+		<article layout:fragment="contents" class="main" id="layout" >
+
+			<th:block th:unless="${auth.allianceCustomCommon}" th:include="client/common/login-header"></th:block>
+			<th:block th:if="${auth.allianceCustomCommon}" th:include="client/alliance/common/header-post-login :: header-post-login"></th:block>
+
+			<div class="notification-all">
+				<div style="background: #fff;">
+					<div class="head-frame" style=""><h2 style="">お知らせ</h2></div>
+
+					<div class="notification-detail">
+						<h3 class="notification-detail__h" th:text="${notification.title}"></h3>
+						<div class="notification-detail__headrow">
+							<span class="notification-detail__date" th:text="${#dates.format(notification.startDisplayDatetime,'yyyy/M/d')}"></span>
+							<span class="notification-detail__label" th:text="${T(jp.cloudcasting.bijin.portal.Constants.Notification).GENRE.get(notification.genre)}" th:classappend="${notification.genre == 2 ? 'red' : ''}"></span>
+						</div>
+						<div class="notification-detail__thumb">
+							<img th:src="@{/uploaded/notice/{id}/{image}(id=${notification.id},image=${notification.mainImg})}" alt="" />
+						</div>
+
+						<th:block th:if="${notification.detail}">
+							<th:block th:each="line: ${notification.detail.split('\r\n|\r|\n', -1)}">
+								<p class="notification-detail__text" th:utext="${line}"></p>
+							</th:block>
+						</th:block>
+
+						<p class="notification-detail__text" th:if="${notification.url != null}">
+							<a class="link" th:href="${notification.url}" target="_blank" th:if="${notification.url != null}" th:text="${notification.url}"></a>
+						</p>
+					</div>
+
+					<div class="notification-detail__back">
+						<a href="/client/notification">お知らせ一覧</a>
+					</div>
+
+				</div>
+				<!-- /.home-offer -->
+				<!-- /.login-after-inner -->
+				<!-- /.login-after-wrapper -->
+			</div>
+		</article>
+
+		<!-- タグマネージャータグ -->
+		<script id="tagjs" type="text/javascript">
+			(function () {
+				var tagjs = document.createElement("script");
+				var s = document.getElementsByTagName("script")[0];
+				tagjs.async = true;
+				tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+				s.parentNode.insertBefore(tagjs, s);
+			}());
+		</script>
+		<noscript>
+			<iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+		</noscript>
+	</body>
+</html>

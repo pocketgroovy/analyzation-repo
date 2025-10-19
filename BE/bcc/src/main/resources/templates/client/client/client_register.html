@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:include="client/common/head :: head" />
+</head>
+<body id="login">
+<div class="container wrapper">
+    <div class="low">
+        <div class="main">
+            <h1><img th:src="@{/images/client/logo_white.png}" style="margin:0 auto;" /></h1>
+            <br /><br /><br />
+            <form class="form-group" method="post" th:action="@{/client-register-mail/}">
+                <div class="form-group-inner">
+                    <div class="input-group" id="login-username">
+                        <span class="input-group-addon w30 login-username">
+                            <span class="entypo-user icon-l"></span>
+                        </span>
+                        <input name="email" type="text" class="form-control login-username"
+                               placeholder="メールアドレス" required="" autofocus="" th:attr="ng-pattern=${'/'+T(jp.cloudcasting.bijin.portal.Constants.Input).REGEXP_ALPHANUMERIC+'/'},
+                               maxlength=${T(jp.cloudcasting.bijin.portal.Constants.Client).EMAIL_MAX_LENGTH}" />
+                    </div>
+                </div>
+                <div class="submit">
+                    <div class="button">
+                        <button type="submit">メール送信</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>
+

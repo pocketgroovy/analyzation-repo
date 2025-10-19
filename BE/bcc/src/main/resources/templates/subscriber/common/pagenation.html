@@ -1,0 +1,23 @@
+<div class="search-pagenation-right" th:fragment="subscriber-pagenation">
+	<div class='tac' style="text-align: right !important;">
+		<pagination
+			th:attr="max-size=${T(jp.cloudcasting.bijin.portal.Constants.View).PAGE_LINK_MAX_NUM}"
+			total-items="ctrl.page.totalElements"
+			items-per-page="ctrl.page.size"
+			boundary-links="true"
+			class="pagination-sm"
+			ng-model="ctrl.page.number"
+			ng-change="ctrl.load()"
+			previous-text="&lsaquo;"
+			next-text="&rsaquo;"
+			first-text="&laquo;"
+			last-text="&raquo;">
+		</pagination>
+	</div>
+	<div style="margin-top: -40px; margin-bottom: 40px;" ng-cloak="">{{ctrl.page.totalElements}}件中
+		<span ng-if="ctrl.page.number == 0" ng-cloak="">{{((ctrl.page.number) * ctrl.page.size) + 1}}</span>
+		<span ng-if="ctrl.page.number != 0" ng-cloak="">{{((ctrl.page.number-1) * ctrl.page.size) + 1}}</span>〜
+		<span ng-if="ctrl.page.number != 0" ng-cloak="">{{((ctrl.page.number-1) * ctrl.page.size) + ctrl.page.numberOfElements}}</span>
+		<span ng-if="ctrl.page.number == 0" ng-cloak="">{{((ctrl.page.number) * ctrl.page.size) + ctrl.page.numberOfElements}}</span>件表示
+	</div>
+</div>

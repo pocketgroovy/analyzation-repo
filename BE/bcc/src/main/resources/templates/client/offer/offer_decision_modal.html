@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="offer_decision_modal">
+<script type="text/ng-template" id="offer_decision_modal">
+<form class="block" name="forms.form" novalidate="">
+    <div class="modal-header">起用します</div>
+    <section class="modal-body form">
+        <section>
+            <div>
+                <p>指名オファーした相手を起用します。本当によろしいですか？</p>
+            </div>
+        </section>
+    </section>
+    <div class="modal-footer">
+        <a class="btn btn-pink" ng-click="ctrl.save()">
+            <span class="add-on entypo-upload-cloud icon-l"></span> 起用
+        </a>
+        <a class="btn btn-white" bootstrap-confirm="ctrl.dismiss()"
+                confirm-header="キャンセル"
+                confirm-message="起用をキャンセルします。よろしいですか？" >キャンセル
+        </a>
+    </div>
+</form>
+</script>
+</div>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

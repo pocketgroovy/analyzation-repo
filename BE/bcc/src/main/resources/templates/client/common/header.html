@@ -1,0 +1,18 @@
+<header class="login-after-header" th:fragment="login-header(category)">
+  <div class="login-after-header__inner">
+	<div class="login-after-header__name" th:classappend="${true} ? ${category}">
+	  <span th:if="${category} == 'home'">CLOUDCASTINGへようこそ</span>
+	  <span th:if="${category} == 'job'">オファー管理</span>
+	  <span th:if="${category} == 'message'">メッセージ管理</span>
+	  <span th:if="${category} == 'search'">キャスト検索</span>
+	  <span th:if="${category} == 'settlement'">決済履歴</span>
+	  <span th:if="${category} == 'edit'">アカウント情報編集</span>
+	</div>
+	<div class="login-after-header__btnbox">
+		<a href="/client/cast-confirm" class="login-after-header__btnbox__favlink">お気に入りリスト</a>
+	  <a class="login-after-header__btnbox__bnr" href="/client/create/offer">
+			<span>新規オファー作成</span>
+	  </a>
+	</div>
+  </div>
+</header>

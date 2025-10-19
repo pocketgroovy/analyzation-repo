@@ -1,0 +1,89 @@
+<div th:unless="${auth.allianceCustomCommon}" class="search-headtab" th:fragment="search_navi(category)">
+    <style>
+    .search-headtab {
+      padding: 26px 16px;
+      color: #51b8b9;
+      font-size: 16px;
+      line-height: 20px;
+      text-align: center; }
+      .search-headtab__list {
+        width: 100%;
+        max-width: 960px;
+        margin: 0 auto;
+        background-color: #fff;
+        display: flex; }
+      .search-headtab__item {
+        /*
+        タレント検索が復活したらこのコメントアウトを外して、calc(100% / 2)を消す
+        width: calc(100% / 3);
+        */
+        width: calc(100% / 2);
+        border-top: 1px solid #51b8b9;
+        border-bottom: 1px solid #51b8b9;
+        border-left: 1px solid #51b8b9; }
+        .search-headtab__item:first-child {
+          border-radius: 2px 0 0 2px; }
+        .search-headtab__item:last-child {
+          border-right: 1px solid #51b8b9;
+          border-radius: 0 2px 2px 0; }
+        .search-headtab__item a {
+          padding: 18px;
+          display: block;
+          color: #51b8b9; }
+        .search-headtab__item span {
+          padding-left: 28px;
+          background: url("/images/client/icon_search_tab_green.png") no-repeat left center/auto 20px;
+          display: inline-block; }
+        .search-headtab__item.current {
+          background-color: #51b8b9; }
+          .search-headtab__item.current span {
+            background: url("/images/client/icon_search_white.png") no-repeat left center/auto 20px; }
+          .search-headtab__item.current a {
+            color: #fff; }
+
+    @media screen and (max-width: 768px) {
+      .search-headtab {
+        padding: 0;
+        font-size: 14px; }
+        .search-headtab__item:first-child,
+        .search-headtab__item:last-child {
+          border-radius: 0; }
+        .search-headtab__item,
+        .search-headtab__item:last-child {
+          border: none;
+          position: relative; }
+          .search-headtab__item + .search-headtab__item {
+            border-left: 1px solid #e1e1e9; }
+          .search-headtab__item::before {
+            content: "";
+            position: absolute;
+            bottom: 0; left: -1px; right: 0;
+            height: 4px;
+            background-color: #51b8b9; }
+        .search-headtab__item a {
+          padding-left: 0;
+          padding-right: 0; }
+        .search-headtab__item span,
+        .search-headtab__item.current span {
+          padding: 0;
+          background: none; }
+    }
+    </style>
+    <ul class="search-headtab__list">
+        <li class="search-headtab__item" th:classappend="${category == 'cast'} ? 'current'">
+            <a href="/client/cast/">
+                <span class="pc">キャスト検索</span><span class="sp">キャスト</span>
+            </a>
+        </li>
+        <!-- <li class="search-headtab__item" th:classappend="${category == 'talent'} ? 'current'">
+            <a href="/client/cast/talent_search_top">
+                <span class="pc">タレント・著名人検索</span><span class="sp">タレント・著名人</span>
+            </a>
+        </li> -->
+        <li class="search-headtab__item" th:classappend="${category == 'skill'} ? 'current'">
+            <a href="/client/cast/skill_search_top">
+                <span class="pc">スキルから検索</span><span class="sp">スキル</span>
+            </a>
+        </li>
+    </ul>
+</div><!-- .search-headtab -->

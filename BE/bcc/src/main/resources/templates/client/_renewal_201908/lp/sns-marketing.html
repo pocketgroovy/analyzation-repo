@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja" xmlns="http://www.w3.org/1999/xhtml"
+xmlns:th="http://www.thymeleaf.org" ng-app="BijinAppLp">
+	<head>
+		<!-- Google Tag Manager -->
+		<script>
+			/*<![CDATA[*/
+			(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+				new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+			j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+			'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+		})(window,document,'script','dataLayer','GTM-5VZL8HV');
+		/*]]>*/
+		</script>
+		<!-- End Google Tag Manager -->
+		<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width" />
+
+		<th:block th:include="client/_renewal_201908/parts/meta :: meta"></th:block>
+
+		<th:block th:include="client/_renewal_201908/parts/index_js :: header-js"></th:block>
+		<script type="text/javascript" th:src="@{/js/client/controller/lp/pre-login-lp-controller.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/client/jquery/common.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script type="text/javascript" th:src="@{/js/common/filter/nl2br.js(v=${@environment.getProperty('content.version')})}"></script>
+		<link rel="stylesheet" href="/css/modal/bootstrap.css" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/common.css(v=${@environment.getProperty('content.version')})}" />
+		<link rel="stylesheet" th:href="@{/css/client/after201909/beforelogin.css(v=${@environment.getProperty('content.version')})}" />
+
+		<!-- recaptcha -->
+		<script th:inline="javascript">
+			var recaptchaSiteKey = [[${@environment.getProperty('recaptcha.siteKey')}]];
+		</script>
+		<script th:src="@{/js/common/service/verify-recaptcha-util.js(v=${@environment.getProperty('content.version')})}"></script>
+		<script th:src="@{https://www.google.com/recaptcha/api.js(render=${@environment.getProperty('recaptcha.siteKey')})}"></script>
+
+	</head>
+	<body ng-controller="PreLoginControllerController as ctrl" th:attr="ng-init='ctrl.init(\''+${_csrf.token}+'\',\'' + ${prefix} + '\')'" class="logouttop-body" th:classappend="${isLogin} ? 'logouttop-body--login60' : ''">
+
+		<th:block th:unless="${isLogin}" th:include="client/_renewal_201908/parts/header-pre-login :: header-pre-login"></th:block>
+		<th:block th:if="${isLogin}" th:include="client/_renewal_201908/parts/header-post-login :: header-post-login"></th:block>
+
+		<ul class="logout-breadcrumb">
+			<li class="logout-breadcrumb__item"><a href="/">トップページ（どんなタレント・キャスティングも、カンタン、スマートに発注）</a></li>
+			<li class="logout-breadcrumb__item">SNSマーケティング（インフルエンサーを活用したSNSマーケティングはお任せ）</li>
+		</ul><!-- .logout-breadcrumb -->
+
+		<th:block th:include="client/_renewal_201908/lp/parts/logoutlp_menu :: logoutlp_menu"></th:block>
+
+		<div class="logoutlp-mv logoutlp-mv--sns" ng-show="!ctrl.confirm">
+			<!-- ここにmvの記述が入る -->
+			<div class="logoutlp-mv__l logoutlp-mv__l--sns">
+				<img src="/images/logoutlp/sns_header.png" srcset="/images/logoutlp/sns_header.png 1x,/images/logoutlp/sns_header_2x.png 2x" width="400" height="300" alt="" />
+			</div>
+			<div class="logoutlp-mv__r">
+				<p class="logoutlp-mv__p-top"><span class="logoutlp-mv__p-top--big">“インフルエンサー</span>を<span class="logoutlp-mv__p-top--big">活用”</span>した<br />SNSマーケティングを依頼するなら</p>
+				<p class="logoutlp-mv__p-bottom">インフルエンサーをアンバサダーやイベントゲストとしてキャスティング</p>
+				<img src="/images/logoutlp/sns_icon_set.png" srcset="/images/logoutlp/sns_icon_set.png 1x,/images/logoutlp/sns_icon_set_2x.png 2x" width="480" height="120" alt="インフルエンサーをイベントに招待する、マイクロインフルエンサーのレビューを大量に集める、インフルエンサーにアカウント運用を任せる" /> 
+			</div>
+		</div><!-- .logoutlp-mv -->
+
+		<p class="logoutlp-catch" ng-show="!ctrl.confirm">ブランドアンバサダーの起用やイベント招待、観光体験など、SNSで影響力のあるインフルエンサーにプロモーション協力を依頼する</p>
+
+		<div class="logoutlp-target" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-target__h">こんなご要望ありませんか？</h2>
+			<ul class="logoutlp-targetlist">
+				<li class="logoutlp-targetlist__item">コスパが良いインフルエンサーマーケティングを試したい</li>
+				<li class="logoutlp-targetlist__item">公式アカウントのフォロワー数を伸ばしたい</li>
+				<li class="logoutlp-targetlist__item">大勢のマイクロインフルエンサーを一括起用したい</li>
+				<li class="logoutlp-targetlist__item">SNS検索結果にブランドの出現率を増やしたい</li>
+				<li class="logoutlp-targetlist__item">人気のタレントをアンバサダーとして起用したい</li>
+				<li class="logoutlp-targetlist__item">人気インフルエンサーと商品開発したい</li>
+			</ul><!-- .logoutlp-targetlist -->
+		</div><!-- .logoutlp-target -->
+
+		<div class="logoutlp-feature" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-feature__h">ブランドにマッチするインフルエンサーが<br />	見つかる・簡単に依頼できる！</h2>
+			<p class="logoutlp-feature__caption">
+				体験PRからアカウント運用まで、インフルエンサーを起用したSNSマーケティングは、<br />
+				日本最大級の タレント・モデルの【仕事依頼・講演依頼サイト】クラウドキャスティング(CLOUDCASTING)にお任せください。<br />
+				提携する100を超えるプロダクションと約2万人のキャストの中から、ブランドにマッチするインフルエンサーを探していただくことが可能です。
+			</p>
+			<ul class="logoutlp-featurelist">
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">さまざまなキャストが多数登録</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist01.png" width="72" height="56" alt="" /></div>
+					<p class="logoutlp-featurelist__text">アスリート、タレント、作家、芸人など、さまざまな才能を持つキャストが登録しています。年齢・性別も幅広く、プロフェッショナルとして活躍する方も多数。</p>
+				</li>
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">業界最高水準のコスパ</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist02.png" width="50" height="56" alt="" /></div>
+					<p class="logoutlp-featurelist__text">オファー登録は一切無料、起用人数に応じたシンプルな料金設定です。これまで属人的だったキャスティング業務をシステム化することにより実現。</p>
+				</li>
+				<li class="logoutlp-featurelist__item">
+					<p class="logoutlp-featurelist__h">充実のサポート体制</p>
+					<div class="logoutlp-featurelist__img"><img src="/images/logoutlp/featurelist03.png" width="61" height="56" alt="" /></div>
+					<p class="logoutlp-featurelist__text">出演の依頼や見積りに関して詳細な内容をお伺いし、専門スタッフがピッタリのキャストを見つけるためのサポートをいたします。</p>
+				</li>
+			</ul><!-- .logoutlp-featurelist -->
+		</div><!-- .logoutlp-feature -->
+
+		<div class="logoutlp-lecture" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-lecture__h">ブランドのアンバサダーとして活動する<br />インフルエンサーをキャスティング</h2>
+			<p class="logoutlp-lecture__caption">
+				商品・サービス体験、イベント参加、アカウント運用など、インフルエンサーに依頼いただけます。<br />
+				専門のスタッフによるサポートも可能です。まずはお気軽にお問い合わせください。
+			</p>
+			<ul class="logoutlp-lecturelist">
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/sns_case_01.png" srcset="/images/logoutlp/sns_case_01.png 1x,/images/logoutlp/sns_case_01_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>ファッション・コスメ系</strong><br />インフルエンサーに依頼する</h3>
+						<p class="logoutlp-lecturelist__text">
+							・アイテムを活かしたコーデを投稿してもらう<br />
+							・コスメ好きに新商品をレビューしてもらう
+						</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/sns_case_02.png" srcset="/images/logoutlp/sns_case_02.png 1x,/images/logoutlp/sns_case_02_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>料理・グルメ系</strong><br />インフルエンサーに依頼する</h3>
+						<p class="logoutlp-lecturelist__text">
+							・商品を活かしたレシピを考えてもらう<br />
+							・店舗に招待しグルメレポートを投稿してもらう
+						</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/sns_case_03.png" srcset="/images/logoutlp/sns_case_03.png 1x,/images/logoutlp/sns_case_03_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>ハーフ・外国人系</strong><br />インフルエンサーに依頼する</h3>
+						<p class="logoutlp-lecturelist__text">
+							・観光情報を翻訳し国外に発信してもらう<br />
+							・海外ユーザーにECサイトを紹介してもらう
+						</p>
+					</div>
+				</li>
+				<li class="logoutlp-lecturelist__item">
+					<div class="logoutlp-lecturelist__img">
+						<img src="/images/logoutlp/sns_case_04.png" srcset="/images/logoutlp/sns_case_04.png 1x,/images/logoutlp/sns_case_04_2x.png 2x" width="80" height="80" alt="" />
+					</div>
+					<div class="logoutlp-lecturelist__content">
+						<h3 class="logoutlp-lecturelist__h"><strong>その他 専門系</strong><br />インフルエンサーに依頼する</h3>
+						<p class="logoutlp-lecturelist__text">
+							・専門的な知識を商品開発に取り入れる<br />
+							・ニッチなコミュニティに商品を知ってもらう
+						</p>
+					</div>
+				</li>
+			</ul><!-- .logoutlp-lecturelist -->
+			<div class="logoutlp-lecture__bnr"><a href="#contact-form">お問い合わせ</a></div>
+		</div><!-- .logoutlp-lecture -->
+
+		<div class="logoutlp-casts" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-casts__h">人気インフルエンサー 例<span class="logoutlp-casts__h__note">（あいうえお順）</span></h2>
+			<p class="logoutlp-casts__caption">
+				クラウドキャスティングでは人気を集める多くのプロフェッショナルな方々にも多くご登録頂いております。<br />
+				その中からオススメの方々を一部ご紹介いたします。Web上でご紹介できない方も多数いらっしゃいますので<br />
+				ご要望の際はお気軽にお問い合わせください。
+			</p>
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">ファッション系</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_fashion_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">AIRI</p>
+						<p class="logoutlp-castslist__text">インスタグラマー</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_fashion_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">kotori ¨̮</p>
+						<p class="logoutlp-castslist__text">WEARISTA / インスタグラマー</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_fashion_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">瀬戸あゆみ</p>
+						<p class="logoutlp-castslist__text">モデル / デザイナー</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_fashion_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">武智志穂</p>
+						<p class="logoutlp-castslist__text">モデル / インフルエンサー</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_fashion_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">田向星華</p>
+						<p class="logoutlp-castslist__text">ティーンモデル</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_fashion_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">NOBU</p>
+						<p class="logoutlp-castslist__text">スタイリスト</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox -->
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">料理・グルメ系</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_gourmet_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">会田希</p>
+						<p class="logoutlp-castslist__text">食育健康アドバイザー</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_gourmet_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">スイーツ王子 Rui</p>
+						<p class="logoutlp-castslist__text">スイーツ評論家</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_gourmet_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">mayu</p>
+						<p class="logoutlp-castslist__text">フードスペシャリスト</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_gourmet_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">momo</p>
+						<p class="logoutlp-castslist__text">キャラ料理研究家</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_gourmet_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">MoMo</p>
+						<p class="logoutlp-castslist__text">フードスタイリスト</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_gourmet_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">yukari.0222</p>
+						<p class="logoutlp-castslist__text">デリスタグラマー</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox -->
+			<div class="logoutlp-castsbox">
+				<h3 class="logoutlp-castsbox__h">海外・クリエイター</h3>
+				<ul class="logoutlp-castslist">
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_overseas_01.jpg')"></div>
+						<p class="logoutlp-castslist__name">Yiiingya（インヤ）</p>
+						<p class="logoutlp-castslist__text">タイ人女優</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_overseas_02.jpg')"></div>
+						<p class="logoutlp-castslist__name">ソヨン</p>
+						<p class="logoutlp-castslist__text">韓国トップインフルエンサー</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_overseas_03.jpg')"></div>
+						<p class="logoutlp-castslist__name">D</p>
+						<p class="logoutlp-castslist__text">デザイナー / アートディレクター</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_overseas_04.jpg')"></div>
+						<p class="logoutlp-castslist__name">halno</p>
+						<p class="logoutlp-castslist__text">クリエイター</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_overseas_05.jpg')"></div>
+						<p class="logoutlp-castslist__name">MNL48</p>
+						<p class="logoutlp-castslist__text">AKB48海外姉妹グループ</p>
+					</li>
+					<li class="logoutlp-castslist__item">
+						<div class="logoutlp-castslist__img usrimg_s" style="background-image: url('/images/logoutlp/sns_cast_overseas_06.jpg')"></div>
+						<p class="logoutlp-castslist__name">Lily</p>
+						<p class="logoutlp-castslist__text">インフルエンサー</p>
+					</li>
+				</ul><!-- .logoutlp-castslist -->
+			</div><!-- .logoutlp-castsbox -->
+			<div class="logoutlp-casts__catch">
+				その他、専門家・ユーチューバー・インフルエンサーなどへの出演依頼も<br />
+				ご要望に合わせてご提案することができますので、まずはお気軽にお問い合わせください。<br />
+				※WEBサイトで紹介されていないタレントへの依頼のご要望も承ります。 
+			</div>
+			<div class="logoutlp-casts__link"><a href="https://guide.cloudcasting.jp/terms_celebrity/" target="_blank">著名人キャスティングサービス利用規約</a></div>
+		</div><!-- .logoutlp-casts -->
+
+		<div class="logoutlp-price" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-price__h">キャスト報酬（ギャラ）のご参考</h2>
+			<p class="logoutlp-price__catch">
+				インフルエンサーへの報酬の相場観は、フォロワーあたり1円程度（例：10万フォロワーの場合10万円）となり<br />
+				インフルエンサーが抱えるフォロワー数に応じて変動します。<br />
+				本人の趣味趣向に合致するか？企画参加に報酬以外のメリットがあるか？などにより、相場より低い報酬でも依頼を受けてもらえることも。
+			</p>
+			<div class="logoutlp-price__img logoutlp-price__img--bottom0 pc"><img src="/images/logoutlp/sns_comment_pc.png" width="684" height="84" alt="インフルエンサーへの報酬の相場観は、フォロワーあたり1円程度" /></div>
+			<div class="logoutlp-price__img logoutlp-price__img--bottom0 sp"><img src="/images/logoutlp/sns_comment_sp.png" alt="インフルエンサーへの報酬の相場観は、フォロワーあたり1円程度" /></div>
+		</div><!-- .logoutlp-price -->
+
+		<div class="logoutlp-tocontact" ng-show="!ctrl.confirm">
+			<p class="logoutlp-tocontact__text">ご依頼や御見積はこちらから<br class="sp" />お気軽にご相談下さい</p>
+			<div class="logoutlp-tocontact__bnr"><a href="#contact-form">お問い合わせ</a></div>
+			<p class="logoutlp-tocontact__caption">サイトで紹介されていない講師への登壇依頼要望も承ります。ご依頼や御見積はこちらからお気軽にご相談下さい</p>
+		</div><!-- .logoutlp-tocontact -->
+
+		<div class="logoutlp-flow" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-flow__h">ご利用の流れ</h2>
+			<ul class="logoutlp-flowlist">
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP1</p>
+					<p class="logoutlp-flowlist__catch">お問い合わせ</p>
+					<p class="logoutlp-flowlist__text logoutlp-flowlist__text--green"><a href="#contact-form">こちらのお問い合わせフォームに必要事項を入力し送信してください。</a></p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP2</p>
+					<p class="logoutlp-flowlist__catch">内容確認と候補者の選択</p>
+					<p class="logoutlp-flowlist__text">運営事業者であるBIJIN&amp;Co.株式会社の担当者より、お電話やメール等でご要望を詳しく確認させていただきます。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP3</p>
+					<p class="logoutlp-flowlist__catch">候補者の出演交渉必要に応じ代案提示</p>
+					<p class="logoutlp-flowlist__text">ご要望の出演者へ弊社から出演交渉を行います。<br />（条件が合わない場合などは代わりの候補者をご提案いたします）</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP4</p>
+					<p class="logoutlp-flowlist__catch">所属事務所との企画詳細確認</p>
+					<p class="logoutlp-flowlist__text">出演条件の確定をうけご発注を頂き次第実施確定いたします。</p>
+				</li>
+				<li class="logoutlp-flowlist__item">
+					<p class="logoutlp-flowlist__step">STEP5</p>
+					<p class="logoutlp-flowlist__catch">実施確定</p>
+				</li>
+			</ul><!-- .logoutlp-flowlist -->
+			<div class="logoutlp-flow__bnr"><a href="#contact-form">お問い合わせ</a></div>
+		</div><!-- .logoutlp-flow -->
+
+		<div class="logoutlp-faq" ng-show="!ctrl.confirm">
+			<h2 class="logoutlp-faq__h">よくある質問</h2>
+			<ul class="logoutlp-faqlist">
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q">
+						<span class="logoutlp-faqlist__q__icon"></span>
+						クラウドキャスティングで依頼するメリットは何ですか？
+					</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						クラウドキャスティングでは、多数のインフルエンサーから一斉に参加者を募ることができるため、コストを押さえ、参加意欲が高い方を起用できます。
+						もちろん、経験豊富なスタッフによるサポートも可能です。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q">
+						<span class="logoutlp-faqlist__q__icon"></span>
+						多数のインフルエンサーとのやり取りをお願いできますか？
+					</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						可能です。経験豊富なスタッフがサポートいたします。この場合、通常のクラウドキャスティングのご利用料金と別途ディレクション費20%をいただきます。
+						パッケージプランがお得です、ぜひご活用ください。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q">
+						<span class="logoutlp-faqlist__q__icon"></span>
+						実施はまだ決まっていませんが、募集をかけることはできますか？
+					</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						可能です。滞在先・滞在期間など詳細情報を明記の上、お問い合わせフォームからご連絡ください。
+						システム上から出演依頼を登録いただく場合は、交通費・宿泊費などを含めた報酬を設定の上、登録申請を行ってください。
+					</p>
+				</li>
+				<li class="logoutlp-faqlist__item">
+					<p class="logoutlp-faqlist__q">
+						<span class="logoutlp-faqlist__q__icon"></span>
+						投稿する文章の内容を指示することはできますか？
+					</p>
+					<p class="logoutlp-faqlist__a">
+						<span class="logoutlp-faqlist__a__icon"></span>
+						可能です。通常、オーディションにおいても審査会場への実働が発生する場合、１人出演あたりシステム利用料が発生する仕組みですので、
+						オーディションを行う場合は、メディア向けのサブスクリプションプランをご活用いただくことをお勧めします。
+					</p>
+				</li>
+			</ul><!-- .logoutlp-faqlist -->
+		</div><!-- .logoutlp-faq -->
+
+		<th:block th:include="client/_renewal_201908/lp/parts/contact_form :: contact_form"></th:block>
+
+		<th:block th:include="client/_renewal_201908/lp/parts/contact_confirm :: contact_confirm"></th:block>
+
+		<th:block th:include="client/_renewal_201908/parts/footer-pre-login :: footer-pre-login"></th:block>
+		<a href="#" class="area-footer-publish__gototop hidden2"></a>
+
+		<script type="text/javascript">
+		  // ページ内スムーススクロール
+		  $('a[href^="#"]').click(function() {
+		  	var speed = 400;
+		  	var href= $(this).attr("href");
+		  	var target = $(href == "#" || href == "" ? 'html' : href);
+		  	var position = target.offset().top - 60;
+		  	$('body,html').animate({scrollTop:position}, speed, 'swing');
+		  	return false;
+		  });
+		</script>
+		<th:block th:include="common/google_tagmanager"></th:block>
+	</body>
+</html>

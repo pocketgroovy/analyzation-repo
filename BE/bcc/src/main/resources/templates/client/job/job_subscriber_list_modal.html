@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="job_subscriber_list_modal">
+    <style>
+        .modal-content{
+            width: 640px;
+            border-radius: 2px;
+            margin: 155px auto 0;}
+        .increase-head {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e7ebeb;
+            color: #48485a;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+        .modal-share{
+            padding: 1.5rem;
+            max-width: 640px;
+            margin: 0 auto;}
+        .modal-share__header--category {
+            width: 4rem;
+            margin-right: 0.75rem;
+            padding: 0.56rem;
+            border-radius: 3px;
+            display: inline-block;
+            font-size: 0.75rem;
+            line-height: 1;
+            text-align: center; }
+        .modal-share__header.recruitment,.modal-share__header.nomination{
+            display: flex;
+            align-items: center;  }
+        .modal-share__header.recruitment .modal-share__header--category {
+            border: 1px solid #56b8b8;
+            color: #56b8b8;
+            font-size: 13px;}
+        .modal-share__header.nomination .modal-share__header--category {
+            border: 1px solid #fdb650;
+            font-size: 13px;
+            color: #fdb650; }
+        .modal-share__header--title {
+            font-size: 13px;
+            color: #48485a;}
+        .modal-share__header .modal-share__header--category {
+            border: 1px solid #56b8b8;
+            color: #56b8b8; }
+        .modal-share__url{
+            margin: 1.5rem 0;  }
+        .modal-share__block{
+            display: flex;
+            margin-bottom: 1.5rem;}
+        .modal-share__pass{
+            margin-right: 2rem;
+            display: inline-block;  }
+        .modal-share__url--item1, .modal-share__pass--item1, .modal-share__deadline--item1{
+            font-size: 14px;
+            color: #48485a;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            display: inline-block;}
+        .modal-share__pass--item2{
+            display: flex  }
+        .modal-share__pass--item2 input{
+            width: 111px;
+            text-align: center;
+            border: 1px solid #d3d8dc;
+            height: 36px;
+            padding: 0.6875rem .75rem;
+            border-radius: 2px 0 0 2px;}
+        .modal-share__pass--item2 a{
+            width: 111px;
+            background: #56b8b8;
+            height: 36px;
+            color: #fff;
+            padding: 0.5rem .75rem .5rem 2rem;
+            text-align: center;
+            font-size: 13px;
+            border-radius:  0 2px 2px 0;
+            background: url("../images/client/icon_copy_white.png") no-repeat left center,#58b8b8;
+            background-size: 12px;
+            background-position-x: 12px;
+        }
+        .modal-share__deadline--item2{
+            color: #da2647;
+            font-size: 18px;
+            padding: 0.6875rem 0;}
+        .modal-share__deadline--item2 span{
+            font-size: 13px;
+            color: #48485a;  }
+        .modal-share__warning-text--item1{
+            font-size: 12px;
+            color: #da2647;
+            margin-bottom: 1rem;}
+        .modal-share__warning-text--item2{
+            font-size: 12px;
+            color: #48485a;  }
+        /*↓閉じるbtn*/
+        .modal_bottom_offer {
+            background: #f6f6f6;
+            padding: 1rem 1.5rem;
+            text-align: right; }
+        .modal_bottom_offer .increase-btn {
+            text-align: right;
+            padding: 0.95rem 0;}
+        .increase-btn__close {
+            padding: 7px 16px 8px;
+            border: solid 1px #e1e1e9;
+            border-radius: 2px;
+            color: #858b94;
+            font-size: 0.8rem;
+            background: #fff;}
+        @media screen and (max-width: 768px){
+            .modal-content{
+                width: 100% !important;
+                margin: 0 !important;  }
+            .modal-share-frame{
+                width: 100%;  }
+            .modal-share{
+                padding: 1rem;  }
+            .modal-share__pass--item2 input.form-url-link{
+                width: 80%;  }
+            .modal-share__pass--item2 a{
+                padding: .5rem 0 .5rem .75rem;
+                background-size: 12px;
+                font-size: .75rem;
+                background-position-x: 8px;  }
+            .candidate-list-url {
+                width: 100% !important;
+                height: 14px;
+                color: #56b8b8;
+                text-decoration: underline;
+            }
+            .candidate-list-url a{
+                font-size: 14px;
+                font-weight: normal;
+                font-stretch: normal;
+                font-style: normal;
+                line-height: normal;
+                letter-spacing: normal;
+                word-break: break-all;
+            }
+            .modal-share__pass-sp {
+                margin-top: 20px;
+            }
+            .modal-share__block {
+                display: block;
+                margin-bottom: 1.5rem;
+            }
+        }
+        .candidate-list-url {
+            width: 492px;
+            height: 14px;
+            color: #56b8b8;
+            text-decoration: underline;
+        }
+        .candidate-list-url a{
+            font-size: 14px;
+            font-weight: normal;
+            font-stretch: normal;
+            font-style: normal;
+            line-height: normal;
+            letter-spacing: normal;
+        }
+    </style>
+<script type="text/ng-template" id="job_subscriber_list_modal">
+
+<div class="block">
+    <div class="modal-share-frame">
+        <div class="increase-head">候補者リスト</div>
+        <div class="modal-share">
+            <div class="modal-share__header recruitment" ng-if="ctrl.job.jobType == 0">
+                <span class="modal-share__header--category">募集</span>
+                <span class="modal-share__header--title">
+                    {{ctrl.job.jobName}}
+                </span>
+            </div>
+            <div class="modal-share__header nomination" ng-if="ctrl.job.jobType == 1">
+                <span class="modal-share__header--category">指名</span>
+                <span class="modal-share__header--title">
+                    {{ctrl.job.jobName}}
+                </span>
+            </div>
+            <div class="modal-share__url">
+                <p class="modal-share__url--item1">候補者リストのURL</p>
+                <br/>
+                <p class="candidate-list-url"><a href="{{ctrl.subscriberUrl}}" target="_blank">{{ctrl.subscriberUrl}}</a></p>
+            </div>
+            <div class="modal-share__block">
+                <div class="modal-share__pass modal-share__pass-sp">
+                    <p class="modal-share__pass--item1">パスワード</p>
+                    <div class="modal-share__pass--item2">
+                        <input type="text" id="" class="form-password" value="{{ctrl.job.token}}" />
+                        <a href="javascript:void(0);" data-clipboard-target="#foo" ng-click="ctrl.copyToClipboard(ctrl.job.token)">コピーする</a>
+                    </div>
+                </div>
+                <div class="modal-share__deadline modal-share__pass-sp">
+                    <p class="modal-share__deadline--item1">有効期限</p>
+                    <p class="modal-share__deadline--item2">{{ctrl.displayEndDatetime | date:'yyyy年M月d日'}}<span>まで</span></p>
+                </div>
+            </div>
+            <div class="modal-share__warning-text">
+                <p class="modal-share__warning-text--item1">※このURLから関係者に共有することができます。関係者外への共有は利用規約違反となり罰則対象となります。取扱注意ください。</p>
+                <span class="modal-share__warning-text--item2">※期限を過ぎるとこのページは自動的に削除されます</span>
+            </div>
+        </div>
+        <div class="modal_bottom_offer">
+            <div class="increase-btn">
+            <a class="increase-btn__close" ng-click="ctrl.dismiss()">閉じる</a>
+            </div>
+        </div>
+    </div>
+
+
+
+
+</div><!-- /.block -->
+</script>
+</div><!-- /th:fragment="subscriber_modal -->
+<th:block th:include="common/google-analytics :: google-analytics"></th:block>
+<!-- タグマネージャータグ -->
+<script id="tagjs" type="text/javascript">
+    (function () {
+        var tagjs = document.createElement("script");
+        var s = document.getElementsByTagName("script")[0];
+        tagjs.async = true;
+        tagjs.src = "//s.yjtag.jp/tag.js#site=TSDT5T1";
+        s.parentNode.insertBefore(tagjs, s);
+    }());
+</script>
+<noscript>
+    <iframe src="//b.yjtag.jp/iframe?c=TSDT5T1" width="1" height="1" frameborder="0" scrolling="no" marginheight="0" marginwidth="0"></iframe>
+</noscript>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>

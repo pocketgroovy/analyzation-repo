@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	  xmlns:th="http://www.thymeleaf.org"
+	  xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="side_menu (active)" class="vartical-nav" role="navigation" id="menu">
+	<a class="vartical-nav-brand" th:href="@{/admin/top}" style="outline: none;">
+		<img th:src="@{/images/admin/logo_black.png}" width="185px" />
+	</a>
+	<div class="vartical-nav-user">
+		<div class="user-info">
+			<div class="shop-name" th:text="${auth.user.email}"></div>
+			<div class="user-name" th:text="${auth.user.name}"></div>
+		</div>
+	</div>
+	<div style="height: calc(100vh - 211px);overflow-y: scroll;">
+		<ul>
+			<li class="first" th:classappend="${active == 'client'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/client}" style="outline: none;"><span class="entypo-users icon-l"></span> クライアント管理</a>
+			</li>
+			<li th:classappend="${active == 'job'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/job}" style="outline: none;"><span class="entypo-folder icon-l"></span> 募集案件管理</a>
+			</li>
+			<!--
+			<li th:classappend="${active == 'draft'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/drafts}" style="outline: none;"><span class="entypo-folder icon-l"></span> 下書き募集案件管理</a>
+			</li>
+			-->
+			<li th:classappend="${active == 'subscriber'} ? 'active disableClick' : ''">
+    	  		<a th:href="@{/admin/subscriber}" style="outline: none;"><span class="entypo-users icon-l"></span> 応募者管理</a>
+    		</li>
+    	    <li th:classappend="${active == 'message'} ? 'active disableClick' : ''">
+    	        <a th:href="@{/admin/message}" style="outline: none;"><span class="entypo-mail icon-l"></span> メッセージ管理</a>
+    	    <li th:classappend="${active == 'sns-draft'} ? 'active disableClick' : ''">
+    	        <a th:href="@{/admin/post-draft}" style="outline: none;"><span class="entypo-mail icon-l"></span> 投稿下書き管理</a>
+    	    </li>
+    	    <li th:classappend="${active == 'sns-report'} ? 'active disableClick' : ''">
+    	        <a th:href="@{/admin/post-report}" style="outline: none;"><span class="entypo-mail icon-l"></span> 投稿報告管理</a>
+    	    </li>
+    	    <li th:classappend="${active == 'sns-insight'} ? 'active disableClick' : ''">
+    	        <a th:href="@{/admin/post-insight}" style="outline: none;"><span class="entypo-mail icon-l"></span> インサイト管理</a>
+    	    </li>
+			<li th:classappend="${active == 'agency'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/agency}" style="outline: none;"><span class="entypo-archive icon-l"></span> 代理店管理</a>
+			</li>
+			<li th:classappend="${active == 'organizer'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/organizer}" style="outline: none;"><span class="entypo-archive icon-l"></span> <!-- オーガナイザー管理 -->プロダクション管理</a>
+			</li>
+			<li th:classappend="${active == 'cast-recommend'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/cast-recommend}" style="outline: none;"><span class="entypo-folder icon-l"></span> プロダクションからの提案</a>
+			</li>
+			<li th:classappend="${active == 'offer'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/offer}" style="outline: none;"><span class="entypo-folder icon-l"></span> 指名案件管理</a>
+			</li>
+			<!--
+			<li th:classappend="${active == 'draft_offer'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/offer_draft}" style="outline: none;"><span class="entypo-folder icon-l"></span> 下書き指名案件管理</a>
+			</li>
+			-->
+			<li th:classappend="${active == 'cast/model-list'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/cast/model-list}" style="outline: none;"><span class="entypo-folder icon-l"></span>キャスト一覧</a>
+			</li>
+			<li th:if="${auth.adminRole != 0}" th:classappend="${active == 'genre'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/genre}" style="outline: none;"><span class="entypo-folder icon-l"></span>タグ管理</a>
+			</li>
+			<li th:if="${auth.adminRole != 0}" th:classappend="${active == 'connection-genre'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/connection-genre}" style="outline: none;"><span class="entypo-folder icon-l"></span>業種と商材のタグ管理</a>
+			</li>
+			<li th:if="${auth.adminRole != 0}" th:classappend="${active == 'castlist'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/castlist}" style="outline: none;"><span class="entypo-folder icon-l"></span>Castlist管理</a>
+			</li>
+			<li th:if="${auth.adminRole != 0}" th:classappend="${active == 'csv/result'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/csv/result}" style="outline: none;"><span class="entypo-folder icon-l"></span>CSV結果</a>
+			</li>
+            <li th:classappend="${active == 'increaseRemuneration'} ? 'active disableClick' : ''">
+                <a th:href="@{/admin/increaseRemuneration}" style="outline: none;"><span class="entypo-credit-card icon-l"></span>増額管理</a>
+            </li>
+			<li th:classappend="${active == 'settlement'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/settlement}" style="outline: none;"><span class="entypo-credit-card icon-l"></span>決済管理</a>
+			</li>
+			<li th:classappend="${active == 'cancel'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/cancel}" style="outline: none;"><span class="entypo-credit-card icon-l"></span>キャンセル管理</a>
+			</li>
+			<li th:classappend="${active == 'report'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/report}" style="outline: none;"><span class="entypo-folder icon-l"></span>完了報告</a>
+			</li>
+			<li th:classappend="${active == 'cast-detail'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/cast-detail}" style="outline: none;"><span class="entypo-folder icon-l"></span>出演明細書管理</a>
+			</li>
+			<li th:if="${auth.adminRole != 0}" th:classappend="${active == 'notice'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/notice}" style="outline: none;"><span class="entypo-folder icon-l"></span>通知管理</a>
+			</li>
+			<li th:classappend="${active == 'violation'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/violation}" style="outline: none;"><span class="entypo-folder icon-l"></span>通報管理</a>
+			</li>
+            <li th:classappend="${active == 'instagram'} ? 'active disableClick' : ''">
+                <a th:href="@{/admin/instagram}" style="outline: none;"><span class="entypo-folder icon-l"></span>instagram follower数更新</a>
+            </li>
+			<li th:classappend="${active == 'reward'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/reward}" style="outline: none;"><span class="entypo-folder icon-l"></span>著名人実績報酬更新</a>
+			</li>
+			<li th:if="${auth.adminRole == 2}" th:classappend="${active == 'bankAccount'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/bankAccount}" style="outline: none;"><span class="entypo-folder icon-l"></span>口座情報出力</a>
+			</li>
+			<li th:if="${auth.adminRole == 2}" th:classappend="${active == 'bankAccount'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/payment}" style="outline: none;"><span class="entypo-folder icon-l"></span>支払調書管理</a>
+			</li>
+			<li th:if="${auth.adminRole == 2 or auth.adminRole == 1}" th:classappend="${active == 'paymentstatement'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/paymentstatement}" style="outline: none;"><span class="entypo-credit-card icon-l"></span>キャスト支払明細書管理</a>
+			</li>
+			<li th:if="${auth.adminRole == 2 or auth.adminRole == 1}" th:classappend="${active == 'paymentstatementproduction'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/organizer-paymentstatement}" style="outline: none;"><span class="entypo-credit-card icon-l"></span>プロダクション支払明細書管理</a>
+			</li>
+			<li th:if="${auth.adminRole == 2}" th:classappend="${active == 'myNumber'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/confirmation-file}" style="outline: none;"><span class="entypo-folder icon-l"></span>マイナンバー確認書類</a>
+			</li>
+			<li th:classappend="${active == 'jobTemplate'} ? 'active disableClick' : ''">
+                <a th:href="@{/admin/job-template}" style="outline: none;"><span class="entypo-folder icon-l"></span>オファーテンプレート</a>
+			</li>
+			<li th:classappend="${active == 'popupNotification'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/popup-notification}" style="outline: none;"><span class="entypo-folder icon-l"></span>キャストポップアップ告知</a>
+			</li>
+			<li th:classappend="${active == 'client-carousel' ? 'active disableClick' : ''}">
+				<a th:href="@{/admin/client-carousel}" style="outline: none;"><span class="entypo-folder icon-l"></span>カルーセル管理</a>
+			</li>
+			<li th:classappend="${active == 'offerType'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/offer-type-list}" style="outline: none;"><span class="entypo-folder icon-l"></span>依頼したいこと一覧</a>
+			</li>
+			<li th:classappend="${active == 'alliance'} ? 'active disableClick' : ''">
+				<a th:href="@{/admin/alliance}" style="outline: none;"><span class="entypo-folder icon-l"></span>アライアンス一覧</a>
+			</li>
+		</ul>
+	</div>
+
+		<div class="vartical-nav-bottom">
+			<a th:href="@{/admin/logout}" class="nav-shop">
+				<span class="entypo-logout icon-ll"></span> ログアウト
+			</a>
+		</div>
+</nav>
+<th:block th:include="common/google_tagmanager"></th:block>
+</body>
+</html>
